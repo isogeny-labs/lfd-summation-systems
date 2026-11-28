@@ -1,8 +1,10 @@
 # ECC2K-130 short transfer vector search
 
-Status: exact controls passed; short-vector search incomplete. The two
-bounded PARI reductions returned no basis before their caps. Neither timeout
-is evidence that short target-preserving vectors are absent.
+Status: exact controls passed and a target-preserving O_K vector of degree
+1,163 was certified. The original-basis PARI reductions timed out; a
+cyclotomic-unit basis change made the same lattice reducible. The result is
+conditional on the recorded ppav being a Jacobian and is a cover-map
+component, not an end-to-end relation-finding result.
 
 ## Exact setup
 
@@ -48,11 +50,55 @@ The result files preserve these as `censored_timeout`. The script recomputes
 every returned candidate's degree using exact integer arithmetic before
 reporting it, but neither capped call returned a candidate.
 
+## Structured unit and completed reductions
+
+The pinned polarization unit is a product of 69 circular units in the
+real conductor-917 field. `optimize_unit_signs.py` uses their real
+embeddings, the trial polarization, and the Cartan weight to screen choices
+of inverse factors. It fixes seed `20261129` and uses 100 annealing runs of
+90,000 steps. This double-precision screen only selected a vector; it
+does not certify its degree or optimality.
+
+`unit_precondition.py` constructs the selected algebraic unit exactly from
+the recorded 35 flip indices. It checks that the induced 260-by-260 change
+of O_K basis has determinant of absolute value 1, and computes the
+preconditioned Gram matrix with exact integers. The selected unit has
+degree **5,091** and nonzero target residue. Its matrix has maximum entry
+bit length 15, versus very large coefficients in the original basis.
+
+Both PARI `qflllgram` modes completed in this basis. Flags 0 and 1 returned
+the same best basis vector, whose degree and target residue were recomputed
+independently against the original Gram matrix:
+
+```
+degree                 1163
+target residue         370943053133358845097284002776898450217
+source Gram SHA-256     ed7e497ce4ab9d5ebf8be18f0a30e5468d296108a8f46a8ec55b91a451377b6d
+reduced Gram SHA-256    c1fe7efebc5f0d7c89de186c1ed42626cbf977896a94c105dd5527756c8870a3
+```
+
+The exact 260 coordinates are in `UNIT_RESULT.json` and
+`UNIT_RESULT_FLAG1.json`. They agree byte for byte. Reproduce from the
+repository root:
+
+```sh
+python3 experiments/ecc2k130-weil-factor/short-transfer-search/optimize_unit_signs.py
+python3 experiments/ecc2k130-weil-factor/short-transfer-search/unit_precondition.py --controls-only --seconds 30 --output experiments/ecc2k130-weil-factor/short-transfer-search/UNIT_CONTROLS.json
+python3 experiments/ecc2k130-weil-factor/short-transfer-search/unit_precondition.py --seconds 180 --output experiments/ecc2k130-weil-factor/short-transfer-search/UNIT_RESULT.json
+python3 experiments/ecc2k130-weil-factor/short-transfer-search/unit_precondition.py --flag 1 --seconds 60 --output experiments/ecc2k130-weil-factor/short-transfer-search/UNIT_RESULT_FLAG1.json
+```
+
+The vector's nonzero target residue proves that its trace-pullback acts
+invertibly on the order-r rational subgroup, conditional on the algebraic
+map and Jacobian interpretation in the preceding notes. Degree 1,163 is
+above the 58 upper bound for the *minimum* vector in the full homomorphism
+lattice; these are different lattice scopes. The result does not establish
+that a genus-130 curve or evaluatable map exists.
+
 ## Remaining gate
 
-Find a short vector in the full homomorphism lattice or its O_K sublattice,
-verify its exact degree and nonzero target residue, then construct an
-actual genus-130 curve and map before any relation-cost comparison. A
-different reduction strategy may exploit the cyclotomic structure instead
-of presenting a 260-by-260 Gram matrix with very large coefficients to a
-generic LLL implementation.
+Search the full homomorphism lattice for a degree near its bound, and
+continue reduction or structured combinations in O_K. The main geometric
+gate is to construct an actual genus-130 curve and evaluatable map. Only
+then can relation yield, solver degree, and full target-specific cost be
+compared with rho and other matched methods.
