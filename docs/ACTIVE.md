@@ -18,7 +18,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [x] Bound random APS towers and check labeled isogeny example (Codex, started 2026-11-28, branch codex/aps-pkm-labeled-tower-bound-20261128, PR #94)
 - [x] Screen O-aware S5 norm relation circuit for soundness and cost (Codex, started 2026-11-28, branch research/norm-s5-screen-continuation-20261128, PR #93, #95, #97, #98, #99 and #100 merged during the screen; completion PR #101)
 - [x] Correct direct eliminant's target-specific control status in the crossed S3 report (Codex, started 2026-11-28, branch codex/direct-eliminant-control-20261128, PR #92)
-- [ ] Compare crossed S3 solver cost on matched binary four-summand relations (Codex, started 2026-11-28, branch research/crossed-s3-solver-20261128, PR #89 and #90 merged before completion; continuation PR #91)
+- [x] Compare crossed S3 solver cost on matched binary four-summand relations (Codex, started 2026-11-28, branch research/crossed-s3-cost-20261128, PR #89, #90 and #91 merged before completion; cold-cost completion PR #102)
 - [x] Check binary-field O-aware crossed S3 witnesses against direct four-point addition (Codex, started 2026-11-28, branch research/binary-crossed-s3-20261128, PR #88)
 - [x] Check an O-aware crossed S3 summation network against direct four-point relations and record its solver-cost test (Codex, started 2026-11-28, branch research/crossed-s3-witness-20261128, PR #87)
 - [x] Repair the merged active index and calibrate the quadratic LRF status (Codex, started 2026-11-27, branch codex/repair-active-lrf-20261127, PR #86)
@@ -84,12 +84,6 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [ ] <task> (<runtime>, started YYYY-MM-DD, branch <branch>, PR #<n>) -->
 
 ## Blocked / questions for the owner
-
-- PR #91 (crossed S3 solver cost): the frozen GB-only replay completed 81/81
-  runs and crossed trees lost 9/9 matched queries; maximum F4 degree was lower
-  in 2/9 but matrix work and time rose. The original full-solve path hit an
-  msolve parametrization loop. Input construction, point extraction and cold
-  full-query cost still need a separate method before any total-cost claim.
 
 - PR #46: before submitting to ePrint, decide whether to port the sharper growth constants proved in Lean in ml-cryptanalysis PR #356 (LFD >= floor((k+1)/14)+1 from k = 27) into this paper, or leave them for a revision.
 
