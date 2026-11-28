@@ -18,7 +18,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [x] Bound random APS towers and check labeled isogeny example (Codex, started 2026-11-28, branch codex/aps-pkm-labeled-tower-bound-20261128, PR #94)
 - [x] Screen O-aware S5 norm relation circuit for soundness and cost (Codex, started 2026-11-28, branch research/norm-s5-screen-continuation-20261128, PR #93, #95, #97, #98, #99 and #100 merged during the screen; completion PR #101)
 - [x] Correct direct eliminant's target-specific control status in the crossed S3 report (Codex, started 2026-11-28, branch codex/direct-eliminant-control-20261128, PR #92)
-- [ ] Compare crossed S3 solver cost on matched binary four-summand relations (Codex, started 2026-11-28, branch research/crossed-s3-cost-20261128, PR #89, #90 and #91 merged before completion; cold-cost continuation pending)
+- [ ] Compare crossed S3 solver cost on matched binary four-summand relations (Codex, started 2026-11-28, branch research/crossed-s3-cost-20261128, PR #89, #90 and #91 merged before completion; cold-cost continuation PR #102)
 - [x] Check binary-field O-aware crossed S3 witnesses against direct four-point addition (Codex, started 2026-11-28, branch research/binary-crossed-s3-20261128, PR #88)
 - [x] Check an O-aware crossed S3 summation network against direct four-point relations and record its solver-cost test (Codex, started 2026-11-28, branch research/crossed-s3-witness-20261128, PR #87)
 - [x] Repair the merged active index and calibrate the quadratic LRF status (Codex, started 2026-11-27, branch codex/repair-active-lrf-20261127, PR #86)
