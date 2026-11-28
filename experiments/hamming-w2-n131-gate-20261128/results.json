@@ -1,0 +1,55 @@
+{
+  "field_degree": 131,
+  "frobenius_targets_granted": 131,
+  "prime_subgroup_order": 680564733841876926932320129493409985129,
+  "rho_sqrt_order_log2": 64.5,
+  "rows": [
+    {
+      "abscissas": 8647,
+      "log2_inverse_probability_lower": 91.81060905053704,
+      "ordered_pair_cap": 299082436,
+      "point_cap": 17294,
+      "probability_upper_denominator": 680564733841876926932320129493409985129,
+      "probability_upper_numerator": 156719196464,
+      "weight": 2
+    },
+    {
+      "abscissas": 374792,
+      "log2_inverse_probability_lower": 80.93511573208728,
+      "ordered_pair_cap": 561876173056,
+      "point_cap": 749584,
+      "probability_upper_denominator": 680564733841876926932320129493409985129,
+      "probability_upper_numerator": 294423114681344,
+      "weight": 3
+    },
+    {
+      "abscissas": 12091432,
+      "log2_inverse_probability_lower": 70.91161344108738,
+      "ordered_pair_cap": 584810911242496,
+      "point_cap": 24182864,
+      "probability_upper_denominator": 680564733841876926932320129493409985129,
+      "probability_upper_numerator": 306440917491067904,
+      "weight": 4
+    },
+    {
+      "abscissas": 309694088,
+      "log2_inverse_probability_lower": 61.554039795250205,
+      "ordered_pair_cap": 383641712568606976,
+      "point_cap": 619388176,
+      "probability_upper_denominator": 680564733841876926932320129493409985129,
+      "probability_upper_numerator": 201028257385950055424,
+      "weight": 5
+    },
+    {
+      "abscissas": 6559349864,
+      "log2_inverse_probability_lower": 52.74476563472537,
+      "ordered_pair_cap": 172100282553427273984,
+      "point_cap": 13118699728,
+      "probability_upper_denominator": 680564733841876926932320129493409985129,
+      "probability_upper_numerator": 90180548057995891567616,
+      "weight": 6
+    }
+  ],
+  "schema": "hamming-w2-n131-gate/v1",
+  "torsion_choices_granted": 4
+}
