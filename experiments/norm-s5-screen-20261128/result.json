@@ -1,0 +1,268 @@
+{
+  "sage": "10.10.rc0",
+  "inner_terms": 24,
+  "inner_degree": 12,
+  "outer_terms": 729,
+  "outer_degree": 32,
+  "outer_variable_degrees": [
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "queries": [
+    {
+      "n": 3,
+      "a": 0,
+      "target": 0,
+      "base": [
+        0,
+        1
+      ],
+      "counts": {
+        "total": 16,
+        "generic": 4,
+        "generic_positive": 4,
+        "exceptional": 12,
+        "exceptional_positive": 3,
+        "exceptional_naive_false_positive": 0,
+        "exceptional_naive_false_negative": 0,
+        "checked_specializations": 16
+      },
+      "naive_exception_examples": []
+    },
+    {
+      "n": 3,
+      "a": 1,
+      "target": 0,
+      "base": [
+        0,
+        2,
+        3
+      ],
+      "counts": {
+        "total": 81,
+        "generic": 36,
+        "generic_positive": 8,
+        "exceptional": 45,
+        "exceptional_positive": 8,
+        "exceptional_naive_false_positive": 0,
+        "exceptional_naive_false_negative": 0,
+        "checked_specializations": 81
+      },
+      "naive_exception_examples": []
+    },
+    {
+      "n": 4,
+      "a": 0,
+      "target": 0,
+      "base": [
+        0,
+        1,
+        6,
+        7
+      ],
+      "counts": {
+        "total": 256,
+        "generic": 144,
+        "generic_positive": 72,
+        "exceptional": 112,
+        "exceptional_positive": 35,
+        "exceptional_naive_false_positive": 0,
+        "exceptional_naive_false_negative": 0,
+        "checked_specializations": 256
+      },
+      "naive_exception_examples": []
+    },
+    {
+      "n": 4,
+      "a": 0,
+      "target": 8,
+      "base": [
+        0,
+        1,
+        6,
+        7
+      ],
+      "counts": {
+        "total": 256,
+        "generic": 144,
+        "generic_positive": 0,
+        "exceptional": 112,
+        "exceptional_positive": 0,
+        "exceptional_naive_false_positive": 0,
+        "exceptional_naive_false_negative": 0,
+        "checked_specializations": 256
+      },
+      "naive_exception_examples": []
+    },
+    {
+      "n": 4,
+      "a": 1,
+      "target": 0,
+      "base": [
+        0,
+        1,
+        6,
+        7
+      ],
+      "counts": {
+        "total": 256,
+        "generic": 144,
+        "generic_positive": 72,
+        "exceptional": 112,
+        "exceptional_positive": 35,
+        "exceptional_naive_false_positive": 0,
+        "exceptional_naive_false_negative": 0,
+        "checked_specializations": 256
+      },
+      "naive_exception_examples": []
+    },
+    {
+      "n": 4,
+      "a": 1,
+      "target": 8,
+      "base": [
+        0,
+        1,
+        6,
+        7
+      ],
+      "counts": {
+        "total": 256,
+        "generic": 144,
+        "generic_positive": 0,
+        "exceptional": 112,
+        "exceptional_positive": 0,
+        "exceptional_naive_false_positive": 0,
+        "exceptional_naive_false_negative": 0,
+        "checked_specializations": 256
+      },
+      "naive_exception_examples": []
+    },
+    {
+      "n": 5,
+      "a": 0,
+      "target": 0,
+      "base": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "counts": {
+        "total": 2401,
+        "generic": 1764,
+        "generic_positive": 220,
+        "exceptional": 637,
+        "exceptional_positive": 43,
+        "exceptional_naive_false_positive": 0,
+        "exceptional_naive_false_negative": 0,
+        "checked_specializations": 2401
+      },
+      "naive_exception_examples": []
+    },
+    {
+      "n": 5,
+      "a": 1,
+      "target": 0,
+      "base": [
+        0,
+        6
+      ],
+      "counts": {
+        "total": 16,
+        "generic": 4,
+        "generic_positive": 0,
+        "exceptional": 12,
+        "exceptional_positive": 0,
+        "exceptional_naive_false_positive": 0,
+        "exceptional_naive_false_negative": 0,
+        "checked_specializations": 16
+      },
+      "naive_exception_examples": []
+    },
+    {
+      "n": 5,
+      "a": 1,
+      "target": 8,
+      "base": [
+        0,
+        6
+      ],
+      "counts": {
+        "total": 16,
+        "generic": 4,
+        "generic_positive": 0,
+        "exceptional": 12,
+        "exceptional_positive": 1,
+        "exceptional_naive_false_positive": 0,
+        "exceptional_naive_false_negative": 0,
+        "checked_specializations": 16
+      },
+      "naive_exception_examples": []
+    }
+  ],
+  "expanded_boolean_diagnostics": [
+    {
+      "n": 3,
+      "a": 0,
+      "target": 0,
+      "leaf_bits": 8,
+      "field_equations": 3,
+      "terms_per_equation": [
+        29,
+        62,
+        56
+      ],
+      "max_boolean_degree": 8
+    },
+    {
+      "n": 4,
+      "a": 0,
+      "target": 0,
+      "leaf_bits": 12,
+      "field_equations": 4,
+      "terms_per_equation": [
+        740,
+        694,
+        766,
+        692
+      ],
+      "max_boolean_degree": 8
+    },
+    {
+      "n": 4,
+      "a": 0,
+      "target": 8,
+      "leaf_bits": 12,
+      "field_equations": 4,
+      "terms_per_equation": [
+        1634,
+        1647,
+        1832,
+        1427
+      ],
+      "max_boolean_degree": 12
+    },
+    {
+      "n": 5,
+      "a": 0,
+      "target": 0,
+      "leaf_bits": 12,
+      "field_equations": 5,
+      "terms_per_equation": [
+        586,
+        677,
+        730,
+        765,
+        636
+      ],
+      "max_boolean_degree": 8
+    }
+  ]
+}
