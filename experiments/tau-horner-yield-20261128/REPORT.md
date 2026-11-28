@@ -46,3 +46,30 @@ also charge factor-base logs, rank, linear algebra, and answer verification,
 and compare with native LRF, direct methods, and generic square-root
 solvers. The present relation-count ratio alone gives no end-to-end
 speedup or lower solving-degree claim.
+
+### Exact complete-scan probe gate
+
+A complete ordinary scan can inspect each unordered multiset of `m` signed
+base points once: `C(B+m-1,m)` candidates. A complete Horner scan inspects
+all `B^m` ordered tuples. Divide each exact candidate count by its exact
+distinct subgroup row count above. The resulting Horner-to-ordinary ratio
+of **candidate inspections per distinct row** is:
+
+| Field, arity | Ordinary canonical probes | Horner ordered probes | Horner / ordinary probes per distinct row |
+| --- | ---: | ---: | ---: |
+| `2^17`, 2 | 29,161 | 58,081 | 0.995902 |
+| `2^17`, 3 | 43,680 | 250,047 | 0.955812 |
+| `2^19`, 2 | 139,128 | 277,729 | 0.994106 |
+| `2^19`, 3 | 47,905 | 274,625 | 0.980306 |
+
+The exact rational ratios and input-results hash are in
+[scan_cost.json](scan_cost.json). Recompute them with
+`python3 experiments/tau-horner-yield-20261128/scan_cost.py --check`.
+This is a *derived probe-count gate*, not measured elapsed time or a
+universal lower bound. It shows that the near-`m!` increase in distinct
+Horner rows is nearly canceled by the near-`m!` increase in tuples to
+inspect when ordinary summation breaks permutation symmetry exactly.
+Horner must still price its transformed-point setup, verification and
+solver work. A solver that skips most candidates or has different
+constraint propagation could change this comparison; that is the
+remaining matched experiment.

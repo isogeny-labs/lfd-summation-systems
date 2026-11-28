@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
+- [x] Price complete tau-Horner versus symmetry-broken ordinary scans per distinct verified row (Codex, started 2026-11-28, branch research/tau-horner-scan-cost-20261128, PR #112)
 - [x] Count exact subgroup-target tau-Horner and ordinary relation rows on the four frozen Koblitz bases (Codex, started 2026-11-28, branch research/tau-horner-exact-yield-20261128, tracking PR #110, completion PR #111)
 - [x] Check whether the frozen tau-Horner Koblitz factor bases satisfy the Frobenius-stability hypothesis (Codex, started 2026-11-28, branch research/tau-horner-frozen-base-20261128, PR #109)
 - [x] Prove tau-Horner relation equivalence on Frobenius-stable factor bases and state its solver-cost gate (Codex, started 2026-11-28, branch research/tau-horner-equivalence-20261128, PR #108)
