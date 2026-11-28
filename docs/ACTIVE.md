@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
-- [x] Measure S5 gate on a primitive four-column N19 subgroup target (Codex, 2026-11-28, tracking PR #125, completion PR pending)
+- [x] Measure S5 gate on a primitive four-column N19 subgroup target (Codex, 2026-11-28, tracking PR #125, completion PR #126)
 - [x] Audit S5 infinity branch and useful relation rank on frozen N19 base (Codex, 2026-11-28, tracking PR #123, completion PR #124)
 - [x] Screen exact quadratic LRF root-coordinate lift against native relation query (Codex, 2026-11-28, PR #121)
 - [x] Measure incremental S5 gate enumeration on the frozen N19 targets (Codex, 2026-11-28, tracking PR #119, completion PR #120)
