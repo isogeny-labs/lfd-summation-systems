@@ -264,5 +264,59 @@
       ],
       "max_boolean_degree": 8
     }
+  ],
+  "inner_boolean_diagnostics": [
+    {
+      "n": 3,
+      "a": 0,
+      "target": 0,
+      "variables": 7,
+      "terms_per_equation": [
+        3,
+        11,
+        8
+      ],
+      "max_boolean_degree": 3
+    },
+    {
+      "n": 4,
+      "a": 0,
+      "target": 0,
+      "variables": 10,
+      "terms_per_equation": [
+        38,
+        29,
+        25,
+        1
+      ],
+      "max_boolean_degree": 3
+    },
+    {
+      "n": 4,
+      "a": 0,
+      "target": 8,
+      "variables": 10,
+      "terms_per_equation": [
+        225,
+        191,
+        209,
+        176
+      ],
+      "max_boolean_degree": 6
+    },
+    {
+      "n": 5,
+      "a": 0,
+      "target": 0,
+      "variables": 11,
+      "terms_per_equation": [
+        25,
+        14,
+        38,
+        23,
+        37
+      ],
+      "max_boolean_degree": 3
+    }
   ]
 }
