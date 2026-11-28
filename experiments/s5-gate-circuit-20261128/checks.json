@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "allowed_tuples": 16,
+      "assignments": 4096,
+      "clauses": 456,
+      "n": 3,
+      "target": 0,
+      "vars": 135
+    },
+    {
+      "allowed_tuples": 16,
+      "assignments": 4096,
+      "clauses": 636,
+      "n": 3,
+      "target": 1,
+      "vars": 184
+    },
+    {
+      "assignments": 64,
+      "clauses": 16357,
+      "n": 19,
+      "target": 238313,
+      "vars": 4407
+    },
+    {
+      "assignments": 64,
+      "clauses": 15725,
+      "n": 19,
+      "target": 165165,
+      "vars": 4249
+    }
+  ],
+  "schema": "s5-gate-semantic-check/v1",
+  "source_sha256": "9841ef5d06dc1ba2e527f04391db4ec3ba26797900d622164a07177ca0bf5924"
+}
