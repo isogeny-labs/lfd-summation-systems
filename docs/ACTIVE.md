@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
+- [x] Remove misplaced APS–PKM note and verifier from LFD repository (Codex, started 2026-11-28, branch codex/revert-misplaced-aps-pkm-20261128, PR #132)
 - [ ] Search ECC2K-130 short target-preserving transfer vector (Codex, started 2026-11-28, branch research/ecc2k130-short-transfer-search-20261128, tracking PR #130, evidence PR #131; exact controls passed, two PARI reductions censored)
 - [x] Prove degree of two-conjugate ECC2K-130 transfer (Codex, started 2026-11-28, branch research/ecc2k130-two-conjugate-degree-20261128, PR #129; conditional degree formula and exact arithmetic)
 - [x] Identify the ECC2K-130 trace-kernel Deligne lattice (Codex, 2026-11-28, branch research/ecc2k130-trace-kernel-lattice-20261128, PR #128; integral module proof and coefficient check)
@@ -35,7 +36,6 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [x] Verify the four-summand complete-output cost gate on frozen binary factor bases (Codex, started 2026-11-28, branch research/m4-output-gate-20261128, tracking PR #105, completion PR #106)
 - [x] Compute exact subgroup-target triple means for the frozen LRF cost cells (Codex, started 2026-11-28, branch research/exact-subgroup-yield-20261128, PR #104)
 - [x] Prove an exact randomized-target yield bound for full-scan three-summand relation collection (Codex, started 2026-11-28, branch research/exact-randomized-yield-bound-20261128, PR #103)
-- [x] Bound random APS towers and check labeled isogeny example (Codex, started 2026-11-28, branch codex/aps-pkm-labeled-tower-bound-20261128, PR #94)
 - [x] Screen O-aware S5 norm relation circuit for soundness and cost (Codex, started 2026-11-28, branch research/norm-s5-screen-continuation-20261128, PR #93, #95, #97, #98, #99 and #100 merged during the screen; completion PR #101)
 - [x] Correct direct eliminant's target-specific control status in the crossed S3 report (Codex, started 2026-11-28, branch codex/direct-eliminant-control-20261128, PR #92)
 - [x] Compare crossed S3 solver cost on matched binary four-summand relations (Codex, started 2026-11-28, branch research/crossed-s3-cost-20261128, PR #89, #90 and #91 merged before completion; cold-cost completion PR #102)
