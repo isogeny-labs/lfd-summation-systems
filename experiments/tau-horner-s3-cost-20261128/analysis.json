@@ -1,0 +1,153 @@
+{
+  "cells": [
+    {
+      "base_setup_wall_s": 0.2956661249991157,
+      "direct_index_validation_wall_s": 2.070215542000369,
+      "ell": 8,
+      "n": 17,
+      "strata": {
+        "planted": {
+          "bootstrap_zero_denominator_draws": 0,
+          "control_wall_s": {
+            "bsgs": 0.02147720799985109,
+            "horner_direct": 0.053970292006852105,
+            "ordinary_direct": 0.02477608300250722
+          },
+          "cpu_per_row_ratio_horner_over_ordinary": 1.7811041105756127,
+          "horner": {
+            "censored_or_capped": 0,
+            "complete": 8,
+            "conflicts": 69790,
+            "cpu_s": 1.111236,
+            "models": 11,
+            "targets": 8,
+            "verified_rows": 11,
+            "wall_s": 1.1343120849924162
+          },
+          "ordinary": {
+            "censored_or_capped": 0,
+            "complete": 8,
+            "conflicts": 22079,
+            "cpu_s": 0.5104660000000001,
+            "models": 9,
+            "targets": 8,
+            "verified_rows": 9,
+            "wall_s": 0.528730751000694
+          },
+          "paired_bootstrap_95pct": [
+            1.4189545232767478,
+            2.3428918474808165
+          ]
+        },
+        "random": {
+          "bootstrap_zero_denominator_draws": 49,
+          "control_wall_s": {
+            "bsgs": 0.08738012501271442,
+            "horner_direct": 0.21826633198361378,
+            "ordinary_direct": 0.09885691599629354
+          },
+          "cpu_per_row_ratio_horner_over_ordinary": 0.5959312371838691,
+          "horner": {
+            "censored_or_capped": 0,
+            "complete": 32,
+            "conflicts": 521951,
+            "cpu_s": 8.718474000000002,
+            "models": 16,
+            "targets": 32,
+            "verified_rows": 16,
+            "wall_s": 8.738362664997112
+          },
+          "ordinary": {
+            "censored_or_capped": 0,
+            "complete": 32,
+            "conflicts": 266138,
+            "cpu_s": 4.571874999999999,
+            "models": 5,
+            "targets": 32,
+            "verified_rows": 5,
+            "wall_s": 4.6024037940005655
+          },
+          "paired_bootstrap_95pct": [
+            0.19859728132088061,
+            1.1507083117801016
+          ]
+        }
+      }
+    },
+    {
+      "base_setup_wall_s": 0.4510326250019716,
+      "direct_index_validation_wall_s": 8.241651958000148,
+      "ell": 9,
+      "n": 19,
+      "strata": {
+        "planted": {
+          "bootstrap_zero_denominator_draws": 0,
+          "control_wall_s": {
+            "bsgs": 0.03174495899293106,
+            "horner_direct": 0.12404658299055882,
+            "ordinary_direct": 0.053777250002895016
+          },
+          "cpu_per_row_ratio_horner_over_ordinary": 1.5869482903940353,
+          "horner": {
+            "censored_or_capped": 0,
+            "complete": 8,
+            "conflicts": 210194,
+            "cpu_s": 3.559055999999992,
+            "models": 13,
+            "targets": 8,
+            "verified_rows": 13,
+            "wall_s": 3.571473750998848
+          },
+          "ordinary": {
+            "censored_or_capped": 0,
+            "complete": 8,
+            "conflicts": 101147,
+            "cpu_s": 1.8976729999999975,
+            "models": 11,
+            "targets": 8,
+            "verified_rows": 11,
+            "wall_s": 1.912703125992266
+          },
+          "paired_bootstrap_95pct": [
+            1.2243710223724373,
+            2.210391074778027
+          ]
+        },
+        "random": {
+          "bootstrap_zero_denominator_draws": 4,
+          "control_wall_s": {
+            "bsgs": 0.11929254399001366,
+            "horner_direct": 0.4975668770057382,
+            "ordinary_direct": 0.21259629099222366
+          },
+          "cpu_per_row_ratio_horner_over_ordinary": 0.8864599807100444,
+          "horner": {
+            "censored_or_capped": 0,
+            "complete": 32,
+            "conflicts": 2564725,
+            "cpu_s": 40.89029800000002,
+            "models": 17,
+            "targets": 32,
+            "verified_rows": 17,
+            "wall_s": 40.907354333983676
+          },
+          "ordinary": {
+            "censored_or_capped": 0,
+            "complete": 32,
+            "conflicts": 1145634,
+            "cpu_s": 18.99372999999998,
+            "models": 7,
+            "targets": 32,
+            "verified_rows": 7,
+            "wall_s": 19.23780324999825
+          },
+          "paired_bootstrap_95pct": [
+            0.3670829284996329,
+            1.6554292562775341
+          ]
+        }
+      }
+    }
+  ],
+  "source_results_sha256": "d7a28b79a0d02ff29909ddbd6dd869cd0b9db240f46b369b9e20025f532fdece"
+}
