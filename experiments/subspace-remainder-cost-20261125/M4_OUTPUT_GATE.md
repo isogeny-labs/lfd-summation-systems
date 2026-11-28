@@ -67,6 +67,33 @@ cells. Replacing `N` by `q` would overstate this mean by the cofactor. The
 four-summand counts above do not, by themselves, establish rich individual
 pair fibers or a cheap way to locate them.
 
+### Exhaustive pair fibers at `n=23, k=11`
+
+The [replay script](exact_pair_fibers_n23.py) enumerates all `2,178,828`
+unordered pairs from the frozen 2,087 signed points, verifies the factor-base
+hash, and records the [exact histogram](exact_pair_fibers_n23.json).
+The pair sums occupy `1,918,327` group elements. The identity has `1,044`
+pair representations: `1,043` opposite-point pairs and the one rational
+order-two point paired with itself. Those are cancellation pairs under sign
+folding and do not give a rich nontrivial fiber.
+
+| Representations of a nonidentity sum | Number of sums |
+| ---: | ---: |
+| 1 | 1,680,070 |
+| 2 | 218,408 |
+| 3 | 18,558 |
+| 4 | 1,230 |
+| 5 | 56 |
+| 6 | 4 |
+
+Thus the largest nonidentity pair fiber in this cell has six
+representations. The script checks the total against `binom(B+1,2)`, the
+sign symmetry of every pair-sum count, the identity count from the torsion
+points, and independent complement lookups for the identity and ten largest
+nonidentity fibers. Re-run it with `--check` from the repository root.
+This is an exhaustive statement for the frozen `n=23` base; it does not
+bound pair fibers in the two `n=29` cells or in a different factor base.
+
 ## Cost interpretation and next falsifier
 
 A solver required to emit **every** signed four-point relation for an
