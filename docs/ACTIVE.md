@@ -85,10 +85,11 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Blocked / questions for the owner
 
-- S5 norm screen: symbolic and finite-grid correctness plus generated inputs
-  are complete. The preregistered paired GB timing is pending a clear local
-  CPU window; the 2026-11-28 09:56-10:00 checks showed load 16-23 from
-  unrelated compiler and research jobs. The task remains open.
+- S5 norm screen: the paired GB panel completed 66/66 processes. The exact
+  one-witness encoding is faster on the positive target-zero n=4/5 queries,
+  but n=5 maximum logged F4 degree rises from 5 to 6. Cold generation,
+  solution extraction, failed-query cost, verification, and matched total
+  cost remain open; the task is still active.
 
 - PR #91 (crossed S3 solver cost): the frozen GB-only replay completed 81/81
   runs and crossed trees lost 9/9 matched queries; maximum F4 degree was lower

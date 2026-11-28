@@ -137,3 +137,43 @@ expressions on every input used to construct their Boolean equations. The
 reciprocal arm's paired solver screen is [frozen separately](PROTOCOL-ONEWITNESS.md).
 Target zero is the point of order two, so a favorable stage result here
 would have a restricted target scope.
+
+## Frozen paired GB-stage result
+
+The [analyzer](analyze.py) verified **66/66** completed processes: input,
+stdout, stderr, and output hashes; msolve 0.11.0 and command flags; zero
+invalid equations; and identical F4 geometry across the three repetitions
+of each arm. There were no timeouts. Each ratio below uses tree runs from
+the same panel and host window. Raw records are in `runs*.json` and the
+three `raw*` directories; machine-readable derived data is in
+[`analysis.json`](analysis.json). The host had 14 CPU cores, about 55% idle
+CPU and 14 GB unused memory at the pre-run check, with two unrelated
+single-core research jobs visible.
+
+| Candidate | n, target | Tree median wall s | Candidate median wall s | Candidate/tree CPU | Candidate/tree F4 matrix cells | Max logged F4 degree tree / candidate |
+|---|---|---:|---:|---:|---:|---:|
+| One witness | 3, 0 | 0.0086 | 0.0074 | 0.84 | 0.22 | 4 / 4 |
+| One witness | 4, 0 | 0.0198 | 0.0105 | 0.50 | 0.11 | 6 / 6 |
+| One witness | 4, 8 | 0.0137 | 0.0132 | 0.96 | 1.36 | 4 / 7 |
+| One witness | 5, 0 | 0.5406 | 0.2300 | 0.42 | 0.27 | 5 / 6 |
+| Reciprocal | 3, 0 | 0.0081 | 0.0072 | 0.85 | 0.22 | 4 / 4 |
+| Reciprocal | 4, 0 | 0.0184 | 0.0098 | 0.50 | 0.11 | 6 / 6 |
+| Reciprocal | 5, 0 | 0.5401 | 0.2266 | 0.42 | 0.27 | 5 / 6 |
+| Full S5 | 3, 0 | 0.0081 | 0.0068 | 0.81 | 0.08 | 4 / 8 |
+| Full S5 | 4, 0 | 0.0179 | 0.0132 | 0.70 | 0.52 | 6 / 8 |
+| Full S5 | 4, 8 | 0.0133 | 0.0251 | 2.01 | 35.85 | 4 / 12 |
+| Full S5 | 5, 0 | 0.5373 | 0.8075 | 1.50 | 0.65 | 5 / 9 |
+
+The one-witness encoding has a **measured GB-stage improvement** on the
+positive target-zero n=4/5 queries. The reciprocal quadratic changes the
+input size but not observed F4 geometry relative to the inner resultant on
+these queries. The fully eliminated S5 presentation loses at n=5 and on
+the zero-relation n=4,target-8 control. These are encoding and target-specific
+observations, not an improvement in maximum logged F4 degree: the n=5
+one-witness maximum rises from 5 to 6. The n=3 timings are close to process
+startup cost.
+
+The result excludes cold input generation, relation extraction, failed
+queries beyond the fixed control, point verification, linear algebra and
+same-target rho. In particular, the present ANF generator uses an
+exponential truth-table synthesis. A complete-cost advantage remains open.
