@@ -1,0 +1,80 @@
+{
+  "base_source_sha256": "441bddd5a1912bec1448af2b92f5d460e544b5c3f85d2f07d4f9e7aa8b77f772",
+  "cells": [
+    {
+      "B": 2087,
+      "N": 8390136,
+      "all_group_multisets": 792732069690,
+      "burnside_fixed_counts": {
+        "1111": 790466463585,
+        "211": 379222791,
+        "22": 364777,
+        "31": 181989,
+        "4": 307
+      },
+      "cofactor": 24,
+      "direct_control_count": 80,
+      "direct_control_points": 12,
+      "factor_base_sha256": "e38a86bf4431638ef20ee65036f217721aa9322ba657150a69f174c08b4c24b2",
+      "independent_generating_function_count": 33031014684,
+      "k": 11,
+      "mean_full_group": 94483.816435157,
+      "mean_subgroup": 94485.280383536,
+      "n": 23,
+      "q": 349589,
+      "quotient_classes_present": 24,
+      "subgroup_landing_multisets": 33031014684
+    },
+    {
+      "B": 8193,
+      "N": 536882624,
+      "all_group_multisets": 187879147280385,
+      "burnside_fixed_counts": {
+        "1111": 70403262549167,
+        "211": 8596010863,
+        "22": 2108167,
+        "31": 1049261,
+        "4": 443
+      },
+      "cofactor": 64,
+      "direct_control_count": 43,
+      "direct_control_points": 12,
+      "factor_base_sha256": "931f5eb29fa453552035410139b5b8c72c2aa88162e93a925458808b2499536d",
+      "independent_generating_function_count": 2935618888983,
+      "k": 13,
+      "mean_full_group": 349944.54817816,
+      "mean_subgroup": 349945.407983463,
+      "n": 29,
+      "q": 8388791,
+      "quotient_classes_present": 64,
+      "subgroup_landing_multisets": 2935618888983
+    },
+    {
+      "B": 16337,
+      "N": 536882624,
+      "all_group_multisets": 2969186546149565,
+      "burnside_fixed_counts": {
+        "1111": 1113036864666835,
+        "211": 68138269275,
+        "22": 8359811,
+        "31": 4173529,
+        "4": 955
+      },
+      "cofactor": 64,
+      "direct_control_count": 43,
+      "direct_control_points": 12,
+      "factor_base_sha256": "9efcb6e8eb8c63300a5e9babef70fa4502b1ba299638ea1bb4a176d83106c8a3",
+      "independent_generating_function_count": 46393573031495,
+      "k": 14,
+      "mean_full_group": 5530420.269570068,
+      "mean_subgroup": 5530424.232943103,
+      "n": 29,
+      "q": 8388791,
+      "quotient_classes_present": 64,
+      "subgroup_landing_multisets": 46393573031495
+    }
+  ],
+  "manifest_sha256": "1ae9639ecadc09606ca84161f50e313947186580de94f3f768d8c360821ab82d",
+  "method": "quotient by prime subgroup; S4 Burnside and group-ring counts",
+  "source_sha256": "3e12180cbb3f6196d3f7b3442dc70b6f554f1cb1bd2ae71c8751619f330abc49"
+}

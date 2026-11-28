@@ -38,3 +38,8 @@ For fixed bounded cofactor and a sign-quotiented factor base with r=Theta(B) unk
 A generic square-root method costs O(sqrt(q)) group operations, so the architecture bound offers no asymptotic scan-work advantage. It does not compare implementation constants or prove that one inspection equals one group operation. Highly nonuniform selected targets, sublinear indexed queries, target-specific resolution with only a partial row span, fewer unknown logarithms, a different group/factor-base construction, or growing arity can change the premises. Setup reuse across targets changes an amortized question, but not a cold single-target comparison.
 
 The [cold matched receipts](COLD_TARGET_RESULTS.md) supply a finite-workload check of the cost issue: a Python generic solver finishes before the native image method's first verified query on every target tested. A future formulation intended to lower solver degree must also change at least one **total-cost** premise above. Lower degree alone is insufficient if it leaves the B-point scan and relation yield intact.
+
+The [four-summand output gate](M4_OUTPUT_GATE.md) counts the exact relation
+supply on these same factor bases. Higher arity gives many more relations per
+target, but a complete enumerator must emit them; a rank-capped generator
+requires a separate cold-cost test.
