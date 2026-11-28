@@ -15,7 +15,10 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
-- [x] Verify the four-summand complete-output cost gate on frozen binary factor bases (Codex, started 2026-11-28, branch research/m4-output-gate-20261128, tracking PR #105, completion PR #106, n23 pair-fiber follow-up PR #107)
+- [ ] Count exact subgroup-target tau-Horner and ordinary relation rows on the four frozen Koblitz bases (Codex, started 2026-11-28, branch research/tau-horner-exact-yield-20261128)
+- [x] Check whether the frozen tau-Horner Koblitz factor bases satisfy the Frobenius-stability hypothesis (Codex, started 2026-11-28, branch research/tau-horner-frozen-base-20261128, PR #109)
+- [x] Prove tau-Horner relation equivalence on Frobenius-stable factor bases and state its solver-cost gate (Codex, started 2026-11-28, branch research/tau-horner-equivalence-20261128, PR #108)
+- [x] Verify the four-summand complete-output cost gate on frozen binary factor bases (Codex, started 2026-11-28, branch research/m4-output-gate-20261128, tracking PR #105, completion PR #106)
 - [x] Compute exact subgroup-target triple means for the frozen LRF cost cells (Codex, started 2026-11-28, branch research/exact-subgroup-yield-20261128, PR #104)
 - [x] Prove an exact randomized-target yield bound for full-scan three-summand relation collection (Codex, started 2026-11-28, branch research/exact-randomized-yield-bound-20261128, PR #103)
 - [x] Bound random APS towers and check labeled isogeny example (Codex, started 2026-11-28, branch codex/aps-pkm-labeled-tower-bound-20261128, PR #94)
