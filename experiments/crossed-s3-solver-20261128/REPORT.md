@@ -83,3 +83,52 @@ relation failures across queries, linear algebra, and an identical-target
 rho comparison remain outside this measurement. A total-cost advantage is
 therefore unestablished; the crossed candidate has a strong negative stage
 result and should not be promoted without a materially different encoding.
+
+## A4 cold-cost floor against complete direct relation finding
+
+The [A4 protocol](AMENDMENT-A4.md) was committed before the new timings.
+Its cold generator reproduced **all 18 frozen tree/crossed inputs byte for
+byte** without the target-specific answer set. The direct arm produced the
+same ordered relation tuples as the earlier independent Sage point replay
+on all nine queries in an untimed preflight. The direct algorithm builds a
+signed pair table from rational point lifts, finds target complements,
+verifies each signed witness, and serializes the complete relation set.
+
+The [A4 analyzer](analyze_cold.py) checked **270/270** fresh-process cold
+runs: exit state, output hash, frozen input hash for both polynomial arms,
+and independent Sage tuple SHA-256 for the complete direct arm. All three
+arms had ten repetitions per query, including the zero-relation cells.
+Raw files are in `raw-cold/` and [`runs-cold.json`](runs-cold.json); derived
+records are in [`analysis-cold.json`](analysis-cold.json). The original
+81-run GB panel was re-audited from its raw records.
+
+| n, a, target | Relations | Complete direct median wall s | Crossed input setup median s | Derived crossed setup+GB s | Derived/direct wall | Derived/direct CPU |
+|---|---:|---:|---:|---:|---:|---:|
+| 3, 0, 0 | 7 | 0.0312 | 0.0318 | 0.0446 | 1.43 | 1.41 |
+| 3, 1, 0 | 16 | 0.0310 | 0.0320 | 0.0683 | 2.20 | 2.24 |
+| 4, 0, 0 | 107 | 0.0319 | 0.0332 | 0.1112 | 3.48 | 3.59 |
+| 4, 0, 8 | 0 | 0.0319 | 0.0351 | 0.0713 | 2.24 | 2.27 |
+| 4, 1, 0 | 107 | 0.0334 | 0.0352 | 0.1132 | 3.39 | 3.51 |
+| 4, 1, 8 | 0 | 0.0320 | 0.0348 | 0.0710 | 2.22 | 2.26 |
+| 5, 0, 0 | 263 | 0.0382 | 0.0375 | 15.5915 | 408.14 | 420.83 |
+| 5, 1, 0 | 0 | 0.0313 | 0.0357 | 0.0803 | 2.57 | 2.65 |
+| 5, 1, 8 | 1 | 0.0309 | 0.0357 | 0.0832 | 2.69 | 2.74 |
+
+The algebraic totals are **derived sums of separate cold-generation and
+GB medians** from different host windows, not measured complete algebraic
+queries. They omit witness extraction and point verification. The direct
+arm's single-process time already includes both. On the closest cell
+`n=3,a=0,target=0`, even the fastest observed crossed setup plus the
+fastest crossed GB run exceeds the slowest observed complete direct run
+(0.0440 s versus 0.0323 s). The n=3 cells are process-startup dominated;
+an integrated implementation could alter that overhead, so this bound is
+specific to the measured two-process pipeline.
+
+**Conclusion for the frozen grid:** crossed S3 adds no relations, loses to
+one tree on GB work in 9/9 queries, and its setup-plus-GB component floor
+already loses to complete direct pair-table relation finding in 9/9. A
+full extraction replay of this exact encoding cannot reverse that cost
+comparison. This is a negative for this encoding and range, not a theorem
+about every summation-polynomial presentation or larger curve. No matched
+attack-level linear-algebra/rho comparison was undertaken because the
+relation-query candidate did not pass this cost gate.
