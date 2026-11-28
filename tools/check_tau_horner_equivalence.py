@@ -29,6 +29,44 @@ def orbit(modulus: int, multiplier: int, seed: int) -> set[int]:
     return values
 
 
+def binary_mul(a: int, b: int, modulus: int) -> int:
+    """Independent schoolbook GF(2^n) multiplication for the frozen witnesses."""
+    product_value = 0
+    while b:
+        if b & 1:
+            product_value ^= a
+        a <<= 1
+        b >>= 1
+    degree = modulus.bit_length() - 1
+    while product_value.bit_length() > degree:
+        product_value ^= modulus << (product_value.bit_length() - degree - 1)
+    return product_value
+
+
+def check_frozen_koblitz_witnesses() -> None:
+    # EXP-FROB-5e15ed specification.yaml, SHA-256
+    # 8e0f393a29c8dc7354e0c0afb08872e4cc388311bc405757a8f660ae3f1916bf.
+    # Each (x,y) lies in the frozen point base; its Frobenius image leaves it.
+    cells = (
+        (17, 8, (1 << 17) | (1 << 3) | 1, 1, 1, 17, 124076),
+        (17, 6, (1 << 17) | (1 << 3) | 1, 1, 1, 8, 42505),
+        (19, 9, (1 << 19) | (1 << 5) | (1 << 2) | (1 << 1) | 1,
+         0, 1, 32, 76219),
+        (19, 6, (1 << 19) | (1 << 5) | (1 << 2) | (1 << 1) | 1,
+         0, 1, 8, 441754),
+    )
+    for n, ell, modulus, a2, b6, x, y in cells:
+        mul = lambda u, v: binary_mul(u, v, modulus)
+        on_curve = lambda u, v: (mul(v, v) ^ mul(u, v)) == (
+            mul(mul(u, u), u) ^ mul(a2, mul(u, u)) ^ b6
+        )
+        square_x, square_y = mul(x, x), mul(y, y)
+        assert x < (1 << ell) and y < (1 << n)
+        assert on_curve(x, y) and on_curve(square_x, square_y)
+        assert square_x >= (1 << ell)
+        print(f"frozen Koblitz n={n} ell={ell}: x={x}, tau(x)={square_x} leaves base")
+
+
 def main() -> None:
     for modulus, base, targets in (
         (31, tuple(sorted({0} | orbit(31, 2, 1))), range(31)),
@@ -56,6 +94,7 @@ def main() -> None:
     assert ordinary_counts[2] != horner_counts[2]
     assert sum(ordinary_counts.values()) == sum(horner_counts.values()) == 4
     print("nonstable Z/31Z: fixed-target counts differ; full-group means agree")
+    check_frozen_koblitz_witnesses()
 
 
 if __name__ == "__main__":
