@@ -1,0 +1,99 @@
+{
+  "B": 2087,
+  "N": 8390136,
+  "base_source_sha256": "441bddd5a1912bec1448af2b92f5d460e544b5c3f85d2f07d4f9e7aa8b77f772",
+  "direct_lookup_checks": 11,
+  "distinct_pair_sums": 1918327,
+  "factor_base_sha256": "e38a86bf4431638ef20ee65036f217721aa9322ba657150a69f174c08b4c24b2",
+  "factor_base_two_torsion_points": 1,
+  "full_group_mean_pair_representations": 0.259689235,
+  "identity_fiber_count": 1044,
+  "k": 11,
+  "manifest_sha256": "1ae9639ecadc09606ca84161f50e313947186580de94f3f768d8c360821ab82d",
+  "n": 23,
+  "nonidentity_equal_sum_pair_collisions": 282082,
+  "nonidentity_fiber_histogram": {
+    "1": 1680070,
+    "2": 218408,
+    "3": 18558,
+    "4": 1230,
+    "5": 56,
+    "6": 4
+  },
+  "nonidentity_max_fiber": 6,
+  "nonidentity_sums_with_at_least_two_pairs": 238256,
+  "pair_multisets": 2178828,
+  "source_sha256": "7f9a12782910f78cf933a4c40360c2cb2ee534a81e0dc0c7d325467b39f7d5ce",
+  "top_nonidentity_fibers": [
+    {
+      "representations": 6,
+      "sum": [
+        2010675,
+        2393089
+      ]
+    },
+    {
+      "representations": 6,
+      "sum": [
+        2010675,
+        3811890
+      ]
+    },
+    {
+      "representations": 6,
+      "sum": [
+        8252542,
+        2627054
+      ]
+    },
+    {
+      "representations": 6,
+      "sum": [
+        8252542,
+        5634448
+      ]
+    },
+    {
+      "representations": 5,
+      "sum": [
+        788671,
+        389054
+      ]
+    },
+    {
+      "representations": 5,
+      "sum": [
+        788671,
+        648961
+      ]
+    },
+    {
+      "representations": 5,
+      "sum": [
+        1394281,
+        6937775
+      ]
+    },
+    {
+      "representations": 5,
+      "sum": [
+        1394281,
+        8166086
+      ]
+    },
+    {
+      "representations": 5,
+      "sum": [
+        2036272,
+        4873622
+      ]
+    },
+    {
+      "representations": 5,
+      "sum": [
+        2036272,
+        5590950
+      ]
+    }
+  ]
+}
