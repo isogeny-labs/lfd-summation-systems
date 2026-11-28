@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
+- [ ] Measure incremental S5 gate enumeration on the frozen N19 targets (Codex, started 2026-11-28, branch research/s5-incremental-20261128, PR #119)
 - [x] Test compact one-witness S5 gate circuit on the frozen N19 targets (Codex, 2026-11-28, PR #118)
 - [x] Measure N19 four-summand one-witness cold cost against direct pair lookup (Codex, started 2026-11-28, branch research/s5-n19-cold-gate-20261128, tracking PR #116, completion PR #117)
 - [x] Derive exact ECC2K-130 weight-two Hamming relation-probability gate (Codex, started 2026-11-28, branch research/hamming-w2-n131-probability-gate-20261128, PR #115)
