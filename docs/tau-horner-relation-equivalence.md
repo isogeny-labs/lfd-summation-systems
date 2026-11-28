@@ -49,6 +49,29 @@ arm, since every tuple has one sum. A subgroup-target mean can differ and
 must be counted using the actual subgroup and base. Charging the orbit
 closure or any extra base-log columns is essential when comparing costs.
 
+### Boundary for the frozen Koblitz proposal
+
+The four frozen cells of `EXP-FROB-5e15ed` use the polynomial-basis
+abscissa space `V = {deg(x) < ell}` rather than a Frobenius-stable point
+base. Its frozen specification has SHA-256
+`8e0f393a29c8dc7354e0c0afb08872e4cc388311bc405757a8f660ae3f1916bf`.
+Direct rational-point witnesses from that specification's four curves are:
+
+| Field degree `n` | `ell` | Point `(x,y)` | `x(tau P) = x^2` |
+| ---: | ---: | ---: | ---: |
+| 17 | 8 | `(17,124076)` | 257 |
+| 17 | 6 | `(8,42505)` | 64 |
+| 19 | 9 | `(32,76219)` | 1024 |
+| 19 | 6 | `(8,441754)` | 64 |
+
+Each `x` is below `2^ell`, while its square in the specified polynomial
+field is at least `2^ell`. The replay script independently checks each
+point and its Frobenius image against the curve equation. Thus these
+actual point bases fail the theorem's `tau(D)=D` hypothesis. The theorem
+does **not** settle the frozen proposal's claimed yield ratio or its
+solver-cost comparison. That panel requires its own exact relation count,
+symmetry-broken control, and full cost accounting.
+
 ## Reproducible control and next falsifier
 
 Run `python3 tools/check_tau_horner_equivalence.py` from the repository
@@ -56,7 +79,9 @@ root. The script exhausts every target at arities 2, 3, and 4 in `Z/31Z`
 and every target in the order-31 subgroup of `Z/93Z` for a stable base. It
 checks the full frequency table of unordered point rows. A nonstable base
 is a negative control: the fixed-target row tables differ, while their
-full-group mean tuple counts agree.
+full-group mean tuple counts agree. It also verifies the four frozen
+Koblitz noninvariance witnesses above using a separate schoolbook binary
+field arithmetic path.
 
 For the open tau-Horner lead, the next falsifier is a **matched solver-cost**
 comparison against ordinary summation with explicit symmetry breaking.
