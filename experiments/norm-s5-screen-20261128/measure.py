@@ -28,10 +28,12 @@ def main(candidate):
                              check=True).stdout.strip()
     assert "0.11.0" in version, version
     arms = ("tree", candidate)
-    raw = HERE / ("raw" if candidate == "norm" else "raw-onewitness")
+    raw = HERE / ("raw" if candidate == "norm" else f"raw-{candidate}")
     raw.mkdir(exist_ok=True)
     records = []
     for n, a, b, target in CASES:
+        if candidate == "reciprocal" and target != 0:
+            continue
         key = (n, a, b, target)
         baseline = old[key]
         paths = {"tree": BASELINE / baseline["input"],
@@ -80,7 +82,7 @@ def main(candidate):
                           "timeout_s": TIMEOUT, "stage": "groebner_basis_only"}
                 records.append(record)
                 run_file = (HERE / ("runs.json" if candidate == "norm"
-                                    else "runs-onewitness.json"))
+                                    else f"runs-{candidate}.json"))
                 run_file.write_text(json.dumps(records, indent=2) + "\n")
                 print(json.dumps({k: record[k] for k in
                                   ("n", "a", "target", "arm", "repetition",
@@ -89,6 +91,7 @@ def main(candidate):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--candidate", choices=("norm", "onewitness"),
+    parser.add_argument("--candidate", choices=("norm", "onewitness",
+                                                "reciprocal"),
                         default="norm")
     main(parser.parse_args().candidate)

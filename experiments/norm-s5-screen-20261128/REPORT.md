@@ -38,8 +38,13 @@ branch: retain one O-aware pair label `u` for `(x1,x2)`; if `u` is finite,
 require `Res_v(g(v),S3(u,v,t))=0`; if `u=O`, require `S3(x3,x4,t)=0`.
 The inner resultant handles both finite and O right-child sums. `screen.py`
 checks this projected predicate against direct addition on every frozen
-tuple. A polynomial implementation must constrain the O flag and unused
-coordinate bits; that implementation and its solver cost are still open.
+tuple. The generated polynomial implementation constrains the O flag and
+unused coordinate bits; its solver cost is still open.
+The source also asserts the inner resultant and repeated-pair identities
+symbolically with an indeterminate curve coefficient `b`. At `x=0`, the
+repeated-pair expression is `b^2(u+t)^4`; hence its zero locus has the same
+O-branch meaning for every `b!=0`. The measured inputs below specialize to
+`b=1`.
 
 The [reproducible screen](screen.py) independently compared the expanded
 resultant, O-aware S3 witnesses, and direct point addition on all **3,554**
@@ -109,3 +114,94 @@ counts include membership and Boolean field equations:
 This is an input-size improvement on the three target-zero cells, not a
 solver result. The target-eight cell becomes denser and higher degree. The
 paired solver test is specified separately before measurement.
+
+### Order-two target: reciprocal quadratic
+
+At `t=0` and `b=1`, the inner resultant has the exact identity
+
+`Res_v(g(v),S3(u,v,0))=(G0*u^2+G1*u+G2)^2`, where
+`g(v)=G2*v^2+G1*v+G0`.
+
+Field squaring is bijective, so the reciprocal quadratic has the same zero
+set. This is a target-specific alternative presentation of the one-witness
+system, not a different relation predicate. Its generated inputs have:
+
+| n, a, target | Reciprocal variables / equations | Terms / max input degree | One-witness terms / degree |
+|---|---:|---:|---:|
+| 3, 0, 0 | 12 / 30 | 171 / 4 | 165 / 4 |
+| 4, 0, 0 | 17 / 40 | 448 / 4 | 484 / 4 |
+| 5, 0, 0 | 18 / 45 | 551 / 4 | 611 / 4 |
+
+The source asserts the symbolic square identity and evaluates both field
+expressions on every input used to construct their Boolean equations. The
+reciprocal arm's paired solver screen is [frozen separately](PROTOCOL-ONEWITNESS.md).
+Target zero is the point of order two, so a favorable stage result here
+would have a restricted target scope.
+
+## Frozen paired GB-stage result
+
+The [analyzer](analyze.py) verified **66/66** completed processes: input,
+stdout, stderr, and output hashes; msolve 0.11.0 and command flags; zero
+invalid equations; and identical F4 geometry across the three repetitions
+of each arm. There were no timeouts. Each ratio below uses tree runs from
+the same panel and host window. Raw records are in `runs*.json` and the
+three `raw*` directories; machine-readable derived data is in
+[`analysis.json`](analysis.json). The host had 14 CPU cores, about 55% idle
+CPU and 14 GB unused memory at the pre-run check, with two unrelated
+single-core research jobs visible.
+
+| Candidate | n, target | Tree median wall s | Candidate median wall s | Candidate/tree CPU | Candidate/tree F4 matrix cells | Max logged F4 degree tree / candidate |
+|---|---|---:|---:|---:|---:|---:|
+| One witness | 3, 0 | 0.0086 | 0.0074 | 0.84 | 0.22 | 4 / 4 |
+| One witness | 4, 0 | 0.0198 | 0.0105 | 0.50 | 0.11 | 6 / 6 |
+| One witness | 4, 8 | 0.0137 | 0.0132 | 0.96 | 1.36 | 4 / 7 |
+| One witness | 5, 0 | 0.5406 | 0.2300 | 0.42 | 0.27 | 5 / 6 |
+| Reciprocal | 3, 0 | 0.0081 | 0.0072 | 0.85 | 0.22 | 4 / 4 |
+| Reciprocal | 4, 0 | 0.0184 | 0.0098 | 0.50 | 0.11 | 6 / 6 |
+| Reciprocal | 5, 0 | 0.5401 | 0.2266 | 0.42 | 0.27 | 5 / 6 |
+| Full S5 | 3, 0 | 0.0081 | 0.0068 | 0.81 | 0.08 | 4 / 8 |
+| Full S5 | 4, 0 | 0.0179 | 0.0132 | 0.70 | 0.52 | 6 / 8 |
+| Full S5 | 4, 8 | 0.0133 | 0.0251 | 2.01 | 35.85 | 4 / 12 |
+| Full S5 | 5, 0 | 0.5373 | 0.8075 | 1.50 | 0.65 | 5 / 9 |
+
+The one-witness encoding has a **measured GB-stage improvement** on the
+positive target-zero n=4/5 queries. The reciprocal quadratic changes the
+input size but not observed F4 geometry relative to the inner resultant on
+these queries. The fully eliminated S5 presentation loses at n=5 and on
+the zero-relation n=4,target-8 control. These are encoding and target-specific
+observations, not an improvement in maximum logged F4 degree: the n=5
+one-witness maximum rises from 5 to 6. The n=3 timings are close to process
+startup cost.
+
+The result excludes cold input generation, relation extraction, failed
+queries beyond the fixed control, point verification, linear algebra and
+same-target rho. The original ANF generator used an exponential truth-table
+synthesis; the direct circuit generator below replaces it for the two
+one-witness presentations. A complete-cost advantage remains open.
+
+## Cold equation generation after the GB screen
+
+After the GB measurement, [`cold_generate.py`](cold_generate.py) was written
+to construct tree, one-witness, and reciprocal inputs directly from Boolean
+field arithmetic, without enumerating the target-specific relation set or
+the full leaf-bit cube. It reproduced **every frozen input byte for byte**.
+The [setup protocol](SETUP-PROTOCOL.md) was committed before timing.
+[`analyze_setup.py`](analyze_setup.py) verified **110/110** fresh-process
+generations, their zero exit states and generated-input hashes; raw receipts
+are in [`setup-runs.json`](setup-runs.json), with derived data in
+[`analysis-setup.json`](analysis-setup.json).
+
+For the positive `n=5,target=0` query, median cold generation was 0.0350 s
+for the tree, 0.0360 s for one witness, and 0.0343 s for the reciprocal
+presentation. The **derived sum of separate setup and GB medians** is
+0.5756 s for the matched tree, 0.2660 s for one witness (ratio 0.462),
+and 0.2610 s for reciprocal (ratio 0.454 against its own paired tree).
+These are not measured complete-query times. At `n=4,target=0`, the analogous
+one-witness ratio is 0.835; at the zero-relation `n=4,target=8` control it
+is 1.082. The n=3 sums differ by about a millisecond and are dominated by
+fresh-process startup.
+
+The supplied factor base is held fixed and is not constructed in this setup
+measurement. Relation extraction, verified output, failures across an
+actual target campaign, direct pair-table relation finding, and same-target
+rho remain to be charged before any end-to-end comparison.

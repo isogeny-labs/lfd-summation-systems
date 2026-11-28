@@ -318,5 +318,46 @@
       ],
       "max_boolean_degree": 3
     }
+  ],
+  "reciprocal_boolean_diagnostics": [
+    {
+      "n": 3,
+      "a": 0,
+      "target": 0,
+      "variables": 7,
+      "terms_per_equation": [
+        3,
+        11,
+        11
+      ],
+      "max_boolean_degree": 3
+    },
+    {
+      "n": 4,
+      "a": 0,
+      "target": 0,
+      "variables": 10,
+      "terms_per_equation": [
+        21,
+        24,
+        29,
+        1
+      ],
+      "max_boolean_degree": 3
+    },
+    {
+      "n": 5,
+      "a": 0,
+      "target": 0,
+      "variables": 11,
+      "terms_per_equation": [
+        16,
+        13,
+        37,
+        14,
+        27
+      ],
+      "max_boolean_degree": 3
+    }
   ]
 }
