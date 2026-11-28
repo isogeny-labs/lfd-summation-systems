@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
-- [ ] Compute exact subgroup-target triple means for the frozen LRF cost cells (Codex, started 2026-11-28, branch research/exact-subgroup-yield-20261128)
+- [x] Compute exact subgroup-target triple means for the frozen LRF cost cells (Codex, started 2026-11-28, branch research/exact-subgroup-yield-20261128, PR #104)
 - [x] Prove an exact randomized-target yield bound for full-scan three-summand relation collection (Codex, started 2026-11-28, branch research/exact-randomized-yield-bound-20261128, PR #103)
 - [x] Bound random APS towers and check labeled isogeny example (Codex, started 2026-11-28, branch codex/aps-pkm-labeled-tower-bound-20261128, PR #94)
 - [x] Screen O-aware S5 norm relation circuit for soundness and cost (Codex, started 2026-11-28, branch research/norm-s5-screen-continuation-20261128, PR #93, #95, #97, #98, #99 and #100 merged during the screen; completion PR #101)
