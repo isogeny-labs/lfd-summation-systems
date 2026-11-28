@@ -1,0 +1,81 @@
+{
+  "cells": {
+    "negative": {
+      "binary_hashes": [
+        "5f6dea70fb2bb56a2c0454a164e14e3e6626b39aa14e24f9d4e02a1408b378ed"
+      ],
+      "direct_cpu_median_s": 0.10537700000000427,
+      "direct_rows": 0,
+      "direct_wall_median_s": 0.13884670800325694,
+      "incremental_conflicts": [
+        0,
+        0,
+        234012
+      ],
+      "incremental_cpu_repeats_s": [
+        28.556781999999984,
+        27.36306400000001,
+        28.13194900000002
+      ],
+      "incremental_model_counts": [
+        0,
+        0,
+        0
+      ],
+      "incremental_statuses": [
+        "censored",
+        "censored",
+        "complete"
+      ],
+      "incremental_wall_repeats_s": [
+        31.007375749999483,
+        31.007755291997455,
+        29.424813583995274
+      ],
+      "solver_versions": [
+        "c CryptoMiniSat version 5.14.7"
+      ]
+    },
+    "positive": {
+      "binary_hashes": [
+        "5f6dea70fb2bb56a2c0454a164e14e3e6626b39aa14e24f9d4e02a1408b378ed"
+      ],
+      "direct_cpu_median_s": 0.08276600000000012,
+      "direct_rows": 24,
+      "direct_wall_median_s": 0.0873215829997207,
+      "incremental_conflicts": [
+        259231,
+        256671,
+        250271
+      ],
+      "incremental_cpu_repeats_s": [
+        29.979636,
+        29.737936000000005,
+        29.269098
+      ],
+      "incremental_model_counts": [
+        15,
+        15,
+        15
+      ],
+      "incremental_statuses": [
+        "censored",
+        "censored",
+        "censored"
+      ],
+      "incremental_wall_repeats_s": [
+        30.13070341599814,
+        30.023354541997833,
+        30.041987749995315
+      ],
+      "solver_versions": [
+        "c CryptoMiniSat version 5.14.7"
+      ]
+    }
+  },
+  "protocol_sha256": "124317e65696f44e56601d854c2b881e136bb7141ae8b8a5b39bde0208d23d50",
+  "runner_sha256": "de57d98830afc4d8a08158cca44adeec79268bc53b15aaed4d9b92633ca88c5b",
+  "runs_sha256": "5d6b2c74f7303bda8be00a5164f700349cab58edf257b52b0868b6fb62259d4d",
+  "schema": "s5-incremental-analysis/v1",
+  "source_sha256": "5818aa71f2c8ef1138e70ba64581e58699b24c6ef142c74f7462ca7f6f40c704"
+}
