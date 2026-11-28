@@ -41,6 +41,26 @@ H2, H1, H0 = (u+t)**2, u*t, (u*t)**2+1
 q_formula = (G2*H0+G0*H2)**2 + (G2*H1+G1*H2)*(G1*H0+G0*H1)
 assert q == q_formula
 
+# The specialized resultants retain the O branches. For a repeated pair x,
+# the finite partial sum has numerator x^4+1 and denominator x^2; the other
+# projective root is O. These polynomial identities avoid division at x=0.
+inner_finite = (H2*(x3**4+1)**2 + H1*x3**2*(x3**4+1) + H0*x3**4)
+assert q.subs({x4: x3}) == (u+t)**2 * inner_finite
+assert q.subs({x4: x3}).subs({x3: 0}) == (u+t)**4
+outer_coefficients = [R(0) for _ in range(5)]
+for exponents, coefficient in q.dict().items():
+    power_u = exponents[5]
+    without_u = list(exponents)
+    without_u[5] = 0
+    outer_coefficients[power_u] += R.monomial(*without_u) * coefficient
+outer_finite = sum(outer_coefficients[i] * (x1**4+1)**i * x1**(8-2*i)
+                   for i in range(5))
+assert r.subs({x2: x1}) == s3(x3, x4, t)**2 * outer_finite
+assert r.subs({x2: x1}).subs({x1: 0}) == s3(x3, x4, t)**4
+assert r == r.subs({x1: x3, x3: x1, x2: x4, x4: x2})
+assert r == r.subs({x2: x3, x3: x2})
+assert r == r.subs({x1: t, t: x1})
+
 
 def specialize(poly, values, modulus):
     cache = [{0: 1} for _ in range(5)]
@@ -56,11 +76,24 @@ def specialize(poly, values, modulus):
     return out
 
 
+def evaluate_inner(x, y, target, partial, modulus):
+    mul = lambda a, b: ec.mul(a, b, modulus)
+    square = lambda z: mul(z, z)
+    g2, g1 = square(x ^ y), mul(x, y)
+    g0 = square(g1) ^ 1
+    h2, h1 = square(partial ^ target), mul(partial, target)
+    h0 = square(h1) ^ 1
+    return square(mul(g2, h0) ^ mul(g0, h2)) ^ mul(
+        mul(g2, h1) ^ mul(g1, h2),
+        mul(g1, h0) ^ mul(g0, h1))
+
+
 records = json.loads(MANIFEST.read_text())
 queries = {(row["n"], row["a"], row["target"]): row for row in records
            if row["arm"] == "tree"}
 results = []
 anf_records = []
+inner_anf_records = []
 for (n, a, target), row in sorted(queries.items()):
     modulus, b, base = row["modulus"], row["b"], row["base"]
     field = range(1 << n)
@@ -82,6 +115,12 @@ for (n, a, target), row in sorted(queries.items()):
         aware = any(ec.root_match(l, rr, target, b, modulus)
                     for l, rr in itertools.product(left, right))
         assert aware == direct, (n, a, target, quad, "O-aware")
+        one_witness = (any(evaluate_inner(quad[2], quad[3], target,
+                                          partial, modulus) == 0
+                           for partial in left if partial is not None) or
+                       (None in left and
+                        ec.s3(quad[2], quad[3], target, b, modulus) == 0))
+        assert one_witness == direct, (n, a, target, quad, "one witness")
         generic = quad[0] != quad[1] and quad[2] != quad[3]
         counts["total"] += 1
         if generic:
@@ -128,6 +167,23 @@ for (n, a, target), row in sorted(queries.items()):
                             "max_boolean_degree": max(
                                 (mask.bit_count() for poly in anfs for mask in poly),
                                 default=0)})
+        inner_truth = [[] for _ in range(n)]
+        for bits in range(1 << (2*k+n)):
+            x = bits & ((1 << k)-1)
+            y = (bits >> k) & ((1 << k)-1)
+            partial = bits >> (2*k)
+            value = evaluate_inner(x, y, target, partial, modulus)
+            for j in range(n):
+                inner_truth[j].append((value >> j) & 1)
+        inner_anfs = [generator.anf_of_truth(column, 2*k+n)
+                      for column in inner_truth]
+        inner_anf_records.append({"n": n, "a": a, "target": target,
+                                  "variables": 2*k+n,
+                                  "terms_per_equation": [len(poly)
+                                                         for poly in inner_anfs],
+                                  "max_boolean_degree": max(
+                                      (mask.bit_count() for poly in inner_anfs
+                                       for mask in poly), default=0)})
         if "--generate" in sys.argv:
             names = [f"v{j}" for j in range(4*k)]
             membership = generator.anf_of_truth(
@@ -149,5 +205,6 @@ print(json.dumps({"sage": "10.10.rc0", "inner_terms": len(q.monomials()),
                   "inner_degree": q.total_degree(), "outer_terms": len(r.monomials()),
                   "outer_degree": r.total_degree(),
                   "outer_variable_degrees": [r.degree(z) for z in (x1,x2,x3,x4,t)],
-                  "queries": results, "expanded_boolean_diagnostics": anf_records},
+                  "queries": results, "expanded_boolean_diagnostics": anf_records,
+                  "inner_boolean_diagnostics": inner_anf_records},
                  indent=2, default=int))

@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items (top = next)
 - [x] Bound random APS towers and check labeled isogeny example (Codex, started 2026-11-28, branch codex/aps-pkm-labeled-tower-bound-20261128, PR #94)
-- [ ] Screen O-aware S5 norm relation circuit for soundness and cost (Codex, started 2026-11-28, branch research/norm-s5-screen-continuation-20261128, PR #93 merged before completion; continuation PR #95)
+- [ ] Screen O-aware S5 norm relation circuit for soundness and cost (Codex, started 2026-11-28, branch research/norm-s5-screen-continuation-20261128, PR #93 and #95 merged before completion; continuation PR #97)
 - [x] Correct direct eliminant's target-specific control status in the crossed S3 report (Codex, started 2026-11-28, branch codex/direct-eliminant-control-20261128, PR #92)
 - [ ] Compare crossed S3 solver cost on matched binary four-summand relations (Codex, started 2026-11-28, branch research/crossed-s3-solver-20261128, PR #89 and #90 merged before completion; continuation PR #91)
 - [x] Check binary-field O-aware crossed S3 witnesses against direct four-point addition (Codex, started 2026-11-28, branch research/binary-crossed-s3-20261128, PR #88)
@@ -84,6 +84,11 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [ ] <task> (<runtime>, started YYYY-MM-DD, branch <branch>, PR #<n>) -->
 
 ## Blocked / questions for the owner
+
+- S5 norm screen: symbolic and finite-grid correctness plus generated inputs
+  are complete. The preregistered paired GB timing is pending a clear local
+  CPU window; the 2026-11-28 09:56-10:00 checks showed load 16-23 from
+  unrelated compiler and research jobs. The task remains open.
 
 - PR #91 (crossed S3 solver cost): the frozen GB-only replay completed 81/81
   runs and crossed trees lost 9/9 matched queries; maximum F4 degree was lower
