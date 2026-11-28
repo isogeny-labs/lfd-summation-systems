@@ -203,5 +203,44 @@ fresh-process startup.
 
 The supplied factor base is held fixed and is not constructed in this setup
 measurement. Relation extraction, verified output, failures across an
-actual target campaign, direct pair-table relation finding, and same-target
-rho remain to be charged before any end-to-end comparison.
+actual target campaign, and same-target rho remain to be charged before
+any attack-level comparison. The direct pair-table query is charged below.
+
+## Complete direct pair-table baseline on the matched queries
+
+The [cold direct algorithm](direct_mitm.py) lifts the supplied base and
+target abscissas to rational points, builds a signed ordered pair-sum
+table, joins complementary sums, verifies each output by four-point
+addition, and serializes every relation with one signed point witness.
+Its [protocol](MITM-PROTOCOL.md) was committed before timing.
+[`analyze_mitm.py`](analyze_mitm.py) verified **40/40** completed fresh-process
+runs, stable output hashes within each query, and exact ordered-tuple SHA-256
+matches to the earlier **independent Sage point replay**. Raw outputs and
+receipts are in `raw-mitm/` and [`mitm-runs.json`](mitm-runs.json); the
+derived audit is [`analysis-mitm.json`](analysis-mitm.json).
+
+| n, target | Relations | Complete direct pair table median wall s | One-witness setup+GB component sum s | Algebraic component sum / complete direct |
+|---|---:|---:|---:|---:|
+| 3, 0 | 7 | 0.0299 | 0.0411 | 1.37 |
+| 4, 0 | 107 | 0.0314 | 0.0463 | 1.47 |
+| 4, 8 | 0 | 0.0299 | 0.0531 | 1.78 |
+| 5, 0 | 263 | 0.0368 | 0.2660 | 7.22 |
+
+The algebraic figures are **derived sums of separately measured setup and
+GB medians**, and still omit extraction and point verification. They are
+a floor for the specific measured algebraic pipeline, not a lower bound on
+every possible solver for the same mathematical relation. The direct
+pair-table figures already include output and witness verification. Thus
+the one-witness stage improvement over the S3 tree **does not produce a
+total relation-finding win on any frozen query**. The n=5 shortfall is
+especially clear. The reciprocal arm has the same conclusion: its
+setup+GB component sums exceed complete direct pair-table time by factors
+1.37, 1.42, and 7.08 on its three target-zero queries.
+
+**Decision for this screen:** retain the algebraic identity and the measured
+GB-stage result as reproducible evidence, and close the S5/one-witness
+candidate as negative for complete cost on this small-field range. A future
+lead needs a larger matched regime and a concrete cost argument against
+the repository's direct pair-table and LRF methods before it can support
+the thread's end-to-end objective. The exceptional target-zero scope cannot
+be generalized to arbitrary targets from these observations.
