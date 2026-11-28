@@ -1,0 +1,153 @@
+#!/usr/bin/env sage -python
+"""Screen the finite-partial-sum double resultant on the frozen S3 grid."""
+
+import importlib.util
+import itertools
+import json
+import sys
+from pathlib import Path
+
+from sage.all import GF, PolynomialRing
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = Path(__file__).resolve().parent
+SOURCE = ROOT / "binary-crossed-s3-witness-20261128" / "run.py"
+MANIFEST = ROOT / "crossed-s3-solver-20261128" / "manifest.json"
+spec = importlib.util.spec_from_file_location("ec", SOURCE)
+ec = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ec)
+GENERATOR = ROOT / "crossed-s3-solver-20261128" / "generate.py"
+gspec = importlib.util.spec_from_file_location("generator", GENERATOR)
+generator = importlib.util.module_from_spec(gspec)
+gspec.loader.exec_module(generator)
+
+R = PolynomialRing(GF(2), names=("x1", "x2", "x3", "x4", "t", "u", "v"))
+x1, x2, x3, x4, t, u, v = R.gens()
+
+
+def s3(x, y, z):
+    return (x*y + x*z + y*z)**2 + x*y*z + 1
+
+
+f = s3(x1, x2, u)
+g = s3(x3, x4, v)
+h = s3(u, v, t)
+q = g.resultant(h, v)
+r = f.resultant(q, u)
+
+# This identity gives an explicit, division-free inner norm circuit.
+G2, G1, G0 = (x3+x4)**2, x3*x4, (x3*x4)**2+1
+H2, H1, H0 = (u+t)**2, u*t, (u*t)**2+1
+q_formula = (G2*H0+G0*H2)**2 + (G2*H1+G1*H2)*(G1*H0+G0*H1)
+assert q == q_formula
+
+
+def specialize(poly, values, modulus):
+    cache = [{0: 1} for _ in range(5)]
+    out = 0
+    for powers, coefficient in poly.dict().items():
+        assert int(coefficient) == 1 and tuple(powers[5:]) == (0, 0)
+        term = 1
+        for j, exponent in enumerate(powers[:5]):
+            if exponent not in cache[j]:
+                cache[j][exponent] = ec.power(values[j], exponent, modulus)
+            term = ec.mul(term, cache[j][exponent], modulus)
+        out ^= term
+    return out
+
+
+records = json.loads(MANIFEST.read_text())
+queries = {(row["n"], row["a"], row["target"]): row for row in records
+           if row["arm"] == "tree"}
+results = []
+anf_records = []
+for (n, a, target), row in sorted(queries.items()):
+    modulus, b, base = row["modulus"], row["b"], row["base"]
+    field = range(1 << n)
+    lifts = {x: [(x, y) for y in field if ec.on_curve((x, y), a, b, modulus)]
+             for x in base}
+    pairs = {(x, y): {ec.add(p, z, a, modulus)
+                      for p, z in itertools.product(lifts[x], lifts[y])}
+             for x, y in itertools.product(base, repeat=2)}
+    labels = {(x, y): {ec.label(z) for z in pairs[x, y]}
+              for x, y in pairs}
+    counts = dict(total=0, generic=0, generic_positive=0, exceptional=0,
+                  exceptional_positive=0, exceptional_naive_false_positive=0,
+                  exceptional_naive_false_negative=0, checked_specializations=0)
+    examples = []
+    for quad in itertools.product(base, repeat=4):
+        left, right = labels[quad[:2]], labels[quad[2:]]
+        direct = any(ec.label(ec.add(p, z, a, modulus)) == target
+                     for p, z in itertools.product(pairs[quad[:2]], pairs[quad[2:]]))
+        aware = any(ec.root_match(l, rr, target, b, modulus)
+                    for l, rr in itertools.product(left, right))
+        assert aware == direct, (n, a, target, quad, "O-aware")
+        generic = quad[0] != quad[1] and quad[2] != quad[3]
+        counts["total"] += 1
+        if generic:
+            counts["generic"] += 1
+            counts["generic_positive"] += direct
+            assert None not in left and None not in right
+            finite = any(ec.s3(l, rr, target, b, modulus) == 0
+                         for l, rr in itertools.product(left, right))
+            assert finite == direct, (n, a, target, quad, "finite norm")
+        else:
+            counts["exceptional"] += 1
+            counts["exceptional_positive"] += direct
+        # Evaluate the expanded resultant on every tuple, independently of
+        # the root search and point-addition oracle used above.
+        raw = specialize(r, (*quad, target), modulus) == 0
+        counts["checked_specializations"] += 1
+        if generic:
+            assert raw == direct, (n, a, target, quad, "expanded resultant")
+        elif raw != direct:
+            key = ("exceptional_naive_false_positive" if raw else
+                   "exceptional_naive_false_negative")
+            counts[key] += 1
+            if len(examples) < 3:
+                examples.append({"quad": quad, "direct": direct, "raw_zero": raw})
+    assert counts["total"] == len(base)**4
+    assert counts["generic_positive"] + counts["exceptional_positive"] == row["relations"]
+    results.append({"n": n, "a": a, "target": target, "base": base,
+                    "counts": counts, "naive_exception_examples": examples})
+
+    # Exponential truth-table synthesis is a diagnostic of the fully
+    # expanded Boolean equations, not a proposed cold input generator.
+    if (n, a, target) in ((3, 0, 0), (4, 0, 0), (4, 0, 8), (5, 0, 0)):
+        k = row["k"]
+        truth = [[] for _ in range(n)]
+        for bits in range(1 << (4*k)):
+            values = tuple((bits >> (j*k)) & ((1 << k)-1) for j in range(4))
+            value = specialize(r, (*values, target), modulus)
+            for j in range(n):
+                truth[j].append((value >> j) & 1)
+        anfs = [generator.anf_of_truth(column, 4*k) for column in truth]
+        anf_records.append({"n": n, "a": a, "target": target,
+                            "leaf_bits": 4*k, "field_equations": n,
+                            "terms_per_equation": [len(poly) for poly in anfs],
+                            "max_boolean_degree": max(
+                                (mask.bit_count() for poly in anfs for mask in poly),
+                                default=0)})
+        if "--generate" in sys.argv:
+            names = [f"v{j}" for j in range(4*k)]
+            membership = generator.anf_of_truth(
+                [int(x not in base) for x in range(1 << k)], k)
+            equations = []
+            for leaf in range(4):
+                shifted = {mask << (leaf*k) for mask in membership}
+                if shifted:
+                    equations.append(generator.format_poly(shifted, names))
+            equations.extend(generator.format_poly(poly, names)
+                             for poly in anfs if poly)
+            equations.extend(f"{name}^2+{name}" for name in names)
+            path = HERE / "inputs" / f"n{n}_a{a}_b{b}_t{target}_norm.ms"
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(",".join(names) + "\n2\n" +
+                            ",\n".join(equations) + "\n")
+
+print(json.dumps({"sage": "10.10.rc0", "inner_terms": len(q.monomials()),
+                  "inner_degree": q.total_degree(), "outer_terms": len(r.monomials()),
+                  "outer_degree": r.total_degree(),
+                  "outer_variable_degrees": [r.degree(z) for z in (x1,x2,x3,x4,t)],
+                  "queries": results, "expanded_boolean_diagnostics": anf_records},
+                 indent=2, default=int))
