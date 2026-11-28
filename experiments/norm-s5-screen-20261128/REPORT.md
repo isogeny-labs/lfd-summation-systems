@@ -38,8 +38,13 @@ branch: retain one O-aware pair label `u` for `(x1,x2)`; if `u` is finite,
 require `Res_v(g(v),S3(u,v,t))=0`; if `u=O`, require `S3(x3,x4,t)=0`.
 The inner resultant handles both finite and O right-child sums. `screen.py`
 checks this projected predicate against direct addition on every frozen
-tuple. A polynomial implementation must constrain the O flag and unused
-coordinate bits; that implementation and its solver cost are still open.
+tuple. The generated polynomial implementation constrains the O flag and
+unused coordinate bits; its solver cost is still open.
+The source also asserts the inner resultant and repeated-pair identities
+symbolically with an indeterminate curve coefficient `b`. At `x=0`, the
+repeated-pair expression is `b^2(u+t)^4`; hence its zero locus has the same
+O-branch meaning for every `b!=0`. The measured inputs below specialize to
+`b=1`.
 
 The [reproducible screen](screen.py) independently compared the expanded
 resultant, O-aware S3 witnesses, and direct point addition on all **3,554**
@@ -109,3 +114,26 @@ counts include membership and Boolean field equations:
 This is an input-size improvement on the three target-zero cells, not a
 solver result. The target-eight cell becomes denser and higher degree. The
 paired solver test is specified separately before measurement.
+
+### Order-two target: reciprocal quadratic
+
+At `t=0` and `b=1`, the inner resultant has the exact identity
+
+`Res_v(g(v),S3(u,v,0))=(G0*u^2+G1*u+G2)^2`, where
+`g(v)=G2*v^2+G1*v+G0`.
+
+Field squaring is bijective, so the reciprocal quadratic has the same zero
+set. This is a target-specific alternative presentation of the one-witness
+system, not a different relation predicate. Its generated inputs have:
+
+| n, a, target | Reciprocal variables / equations | Terms / max input degree | One-witness terms / degree |
+|---|---:|---:|---:|
+| 3, 0, 0 | 12 / 30 | 171 / 4 | 165 / 4 |
+| 4, 0, 0 | 17 / 40 | 448 / 4 | 484 / 4 |
+| 5, 0, 0 | 18 / 45 | 551 / 4 | 611 / 4 |
+
+The source asserts the symbolic square identity and evaluates both field
+expressions on every input used to construct their Boolean equations. The
+reciprocal arm's paired solver screen is [frozen separately](PROTOCOL-ONEWITNESS.md).
+Target zero is the point of order two, so a favorable stage result here
+would have a restricted target scope.

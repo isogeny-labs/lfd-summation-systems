@@ -29,3 +29,22 @@ A GB-stage win must be followed by complete solution extraction and point
 verification, failed-query accounting, cold setup, and the matched baseline
 before any total-cost claim. A GB-stage loss or timeout is a negative for
 this encoding on the frozen range.
+
+## Target-zero reciprocal presentation
+
+Before any solver timing, a third arm is added on the three target-zero
+queries only. Write `g(v)=G2*v^2+G1*v+G0`; for `b=1` and `t=0` the inner
+resultant is exactly `(G0*u^2+G1*u+G2)^2`. Since squaring is bijective in
+the finite field, replacing its coordinate equations by those of the
+reciprocal quadratic preserves the relation set. This arm is called
+`reciprocal`. It uses the same O flag, left-pair constraints, membership,
+and Boolean equations as `onewitness`. The `n=4,t=8` failure control is
+retained in the `onewitness` panel; this target-specific reduction does not
+apply to it.
+
+Run `python3 measure.py --candidate reciprocal` with the same three
+repetitions, alternating tree/reciprocal order, command, timeout, and raw
+custody. Compare only to the matched tree rows from that invocation, not
+to tree timings from a different host window. This presentation is a
+special-order-two-target candidate; a win does not establish a general
+target method or complete ECDLP advantage.

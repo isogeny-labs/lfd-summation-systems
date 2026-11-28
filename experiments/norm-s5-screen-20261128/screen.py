@@ -40,6 +40,8 @@ G2, G1, G0 = (x3+x4)**2, x3*x4, (x3*x4)**2+1
 H2, H1, H0 = (u+t)**2, u*t, (u*t)**2+1
 q_formula = (G2*H0+G0*H2)**2 + (G2*H1+G1*H2)*(G1*H0+G0*H1)
 assert q == q_formula
+RECIPROCAL = G0*u**2 + G1*u + G2
+assert q.subs({t: 0}) == RECIPROCAL**2
 
 # The specialized resultants retain the O branches. For a repeated pair x,
 # the finite partial sum has numerator x^4+1 and denominator x^2; the other
@@ -60,6 +62,21 @@ assert r.subs({x2: x1}).subs({x1: 0}) == s3(x3, x4, t)**4
 assert r == r.subs({x1: x3, x3: x1, x2: x4, x4: x2})
 assert r == r.subs({x2: x3, x3: x2})
 assert r == r.subs({x1: t, t: x1})
+
+# The inner one-witness construction is valid for arbitrary b != 0, not
+# only the b=1 measurement grid. The zero-fiber identity has a nonzero b^2
+# scalar, so its zero set still represents the O branch.
+RB = PolynomialRing(GF(2), names=("X", "Y", "T", "U", "V", "B"))
+X, Y, T, U, V, B = RB.gens()
+SB = lambda p, q, z: (p*q+p*z+q*z)**2+p*q*z+B
+QB = SB(X, Y, V).resultant(SB(U, V, T), V)
+GB2, GB1, GB0 = (X+Y)**2, X*Y, (X*Y)**2+B
+HB2, HB1, HB0 = (U+T)**2, U*T, (U*T)**2+B
+assert QB == (GB2*HB0+GB0*HB2)**2 + \
+    (GB2*HB1+GB1*HB2)*(GB1*HB0+GB0*HB1)
+assert QB.subs({Y: X}) == (U+T)**2 * (
+    HB2*(X**4+B)**2 + HB1*X**2*(X**4+B) + HB0*X**4)
+assert QB.subs({Y: X}).subs({X: 0}) == B**2*(U+T)**4
 
 
 def specialize(poly, values, modulus):
@@ -88,12 +105,22 @@ def evaluate_inner(x, y, target, partial, modulus):
         mul(g1, h0) ^ mul(g0, h1))
 
 
+def evaluate_reciprocal(x, y, partial, modulus):
+    mul = lambda a, b: ec.mul(a, b, modulus)
+    square = lambda z: mul(z, z)
+    g1 = mul(x, y)
+    g0 = square(g1) ^ 1
+    g2 = square(x ^ y)
+    return mul(g0, square(partial)) ^ mul(g1, partial) ^ g2
+
+
 records = json.loads(MANIFEST.read_text())
 queries = {(row["n"], row["a"], row["target"]): row for row in records
            if row["arm"] == "tree"}
 results = []
 anf_records = []
 inner_anf_records = []
+reciprocal_anf_records = []
 for (n, a, target), row in sorted(queries.items()):
     modulus, b, base = row["modulus"], row["b"], row["base"]
     field = range(1 << n)
@@ -184,6 +211,27 @@ for (n, a, target), row in sorted(queries.items()):
                                   "max_boolean_degree": max(
                                       (mask.bit_count() for poly in inner_anfs
                                        for mask in poly), default=0)})
+        reciprocal_anfs = None
+        if target == 0:
+            reciprocal_truth = [[] for _ in range(n)]
+            for bits in range(1 << (2*k+n)):
+                x = bits & ((1 << k)-1)
+                y = (bits >> k) & ((1 << k)-1)
+                partial_x = bits >> (2*k)
+                value = evaluate_reciprocal(x, y, partial_x, modulus)
+                assert (value == 0) == (evaluate_inner(
+                    x, y, target, partial_x, modulus) == 0)
+                for j in range(n):
+                    reciprocal_truth[j].append((value >> j) & 1)
+            reciprocal_anfs = [generator.anf_of_truth(column, 2*k+n)
+                               for column in reciprocal_truth]
+            reciprocal_anf_records.append({
+                "n": n, "a": a, "target": target,
+                "variables": 2*k+n,
+                "terms_per_equation": [len(poly) for poly in reciprocal_anfs],
+                "max_boolean_degree": max(
+                    (mask.bit_count() for poly in reciprocal_anfs
+                     for mask in poly), default=0)})
         if "--generate" in sys.argv:
             names = [f"v{j}" for j in range(4*k)]
             membership = generator.anf_of_truth(
@@ -246,8 +294,10 @@ for (n, a, target), row in sorted(queries.items()):
                 value = evaluate_inner(x, y, target, partial_x, modulus)
                 assert all(generator.evaluate(remapped_inner[j], global_bits)
                            == ((value >> j) & 1) for j in range(n))
+            inner_start = len(equations)
             for poly in remapped_inner:
                 equations.append(generator.product(finite, poly))
+            inner_end = len(equations)
             target_bits = generator.const_field(target, n)
             for poly in generator.s3_poly(leaves[2], leaves[3],
                                           target_bits, b, modulus):
@@ -259,11 +309,36 @@ for (n, a, target), row in sorted(queries.items()):
             path.parent.mkdir(exist_ok=True)
             path.write_text(",".join(names) + "\n2\n" +
                             ",\n".join(formatted) + "\n")
+            if reciprocal_anfs is not None:
+                remapped_reciprocal = [{remap(mask) for mask in poly}
+                                       for poly in reciprocal_anfs]
+                for bits in range(1 << (2*k+n)):
+                    x = bits & ((1 << k)-1)
+                    y = (bits >> k) & ((1 << k)-1)
+                    partial_x = bits >> (2*k)
+                    global_bits = (x << (2*k)) | (y << (3*k)) | \
+                                  (partial_x << (4*k))
+                    value = evaluate_reciprocal(x, y, partial_x, modulus)
+                    assert all(generator.evaluate(
+                        remapped_reciprocal[j], global_bits) ==
+                        ((value >> j) & 1) for j in range(n))
+                reciprocal_equations = (equations[:inner_start] +
+                                        [generator.product(finite, poly)
+                                         for poly in remapped_reciprocal] +
+                                        equations[inner_end:])
+                reciprocal_formatted = [generator.format_poly(poly, names)
+                                        for poly in reciprocal_equations if poly]
+                reciprocal_formatted.extend(f"{name}^2+{name}" for name in names)
+                reciprocal_path = (HERE / "inputs" /
+                    f"n{n}_a{a}_b{b}_t{target}_reciprocal.ms")
+                reciprocal_path.write_text(",".join(names) + "\n2\n" +
+                                           ",\n".join(reciprocal_formatted) + "\n")
 
 print(json.dumps({"sage": "10.10.rc0", "inner_terms": len(q.monomials()),
                   "inner_degree": q.total_degree(), "outer_terms": len(r.monomials()),
                   "outer_degree": r.total_degree(),
                   "outer_variable_degrees": [r.degree(z) for z in (x1,x2,x3,x4,t)],
                   "queries": results, "expanded_boolean_diagnostics": anf_records,
-                  "inner_boolean_diagnostics": inner_anf_records},
+                  "inner_boolean_diagnostics": inner_anf_records,
+                  "reciprocal_boolean_diagnostics": reciprocal_anf_records},
                  indent=2, default=int))
