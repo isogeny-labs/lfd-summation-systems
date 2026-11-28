@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
-- [ ] Search ECC2K-130 short target-preserving transfer vector (Codex, started 2026-11-28, branch research/ecc2k130-short-transfer-search-20261128)
+- [ ] Search ECC2K-130 short target-preserving transfer vector (Codex, started 2026-11-28, branch research/ecc2k130-short-transfer-search-20261128, PR #130; exact controls passed, two PARI reductions censored)
 - [x] Prove degree of two-conjugate ECC2K-130 transfer (Codex, started 2026-11-28, branch research/ecc2k130-two-conjugate-degree-20261128, PR #129; conditional degree formula and exact arithmetic)
 - [x] Identify the ECC2K-130 trace-kernel Deligne lattice (Codex, 2026-11-28, branch research/ecc2k130-trace-kernel-lattice-20261128, PR #128; integral module proof and coefficient check)
 - [x] Prove target-subgroup transfer for the explicit ECC2K-130 Jacobian candidate (Codex, 2026-11-28, branch research/ecc2k130-target-transfer-20261128, PR #127; conditional proof and arithmetic check)
@@ -104,6 +104,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [ ] <task> (<runtime>, started YYYY-MM-DD, branch <branch>, PR #<n>) -->
 
 ## Blocked / questions for the owner
+
+- PR #130: exact degree and target-residue controls pass for the ECC2K-130 O_K transfer sublattice, but qflllgram flags 0 and 1 both exceeded their 180 s and 150 s caps. A short target-preserving vector has not been certified. Continue with a stronger bounded reduction or a structural method; this is a computational search limit, not an owner decision.
 
 - PR #46: before submitting to ePrint, decide whether to port the sharper growth constants proved in Lean in ml-cryptanalysis PR #356 (LFD >= floor((k+1)/14)+1 from k = 27) into this paper, or leave them for a revision.
 
