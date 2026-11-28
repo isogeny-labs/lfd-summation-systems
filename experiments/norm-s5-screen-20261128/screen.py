@@ -200,6 +200,65 @@ for (n, a, target), row in sorted(queries.items()):
             path.parent.mkdir(exist_ok=True)
             path.write_text(",".join(names) + "\n2\n" +
                             ",\n".join(equations) + "\n")
+        if "--generate-one-witness" in sys.argv:
+            flag_index = 4*k+n
+            names = [f"v{j}" for j in range(flag_index+1)]
+            flag = generator.vpoly(flag_index)
+            finite = generator.xor(generator.ONE, flag)
+            leaves = [[generator.vpoly(leaf*k+bit) if bit < k else set()
+                       for bit in range(n)] for leaf in range(4)]
+            partial = [generator.vpoly(4*k+bit) for bit in range(n)]
+            equations = []
+            membership = generator.anf_of_truth(
+                [int(x not in base) for x in range(1 << k)], k)
+            for leaf in range(4):
+                shifted = {mask << (leaf*k) for mask in membership}
+                if shifted:
+                    equations.append(shifted)
+            for poly in generator.s3_poly(leaves[0], leaves[1], partial,
+                                          b, modulus):
+                equations.append(generator.product(finite, poly))
+            for bit in range(n):
+                equations.append(generator.product(
+                    flag, generator.xor(leaves[0][bit], leaves[1][bit])))
+                equations.append(generator.product(flag, partial[bit]))
+
+            def remap(mask):
+                mapped = 0
+                for bit in range(k):
+                    if mask & (1 << bit):
+                        mapped |= 1 << (2*k+bit)
+                    if mask & (1 << (k+bit)):
+                        mapped |= 1 << (3*k+bit)
+                for bit in range(n):
+                    if mask & (1 << (2*k+bit)):
+                        mapped |= 1 << (4*k+bit)
+                return mapped
+
+            remapped_inner = [{remap(mask) for mask in poly}
+                              for poly in inner_anfs]
+            for bits in range(1 << (2*k+n)):
+                x = bits & ((1 << k)-1)
+                y = (bits >> k) & ((1 << k)-1)
+                partial_x = bits >> (2*k)
+                global_bits = (x << (2*k)) | (y << (3*k)) | \
+                              (partial_x << (4*k))
+                value = evaluate_inner(x, y, target, partial_x, modulus)
+                assert all(generator.evaluate(remapped_inner[j], global_bits)
+                           == ((value >> j) & 1) for j in range(n))
+            for poly in remapped_inner:
+                equations.append(generator.product(finite, poly))
+            target_bits = generator.const_field(target, n)
+            for poly in generator.s3_poly(leaves[2], leaves[3],
+                                          target_bits, b, modulus):
+                equations.append(generator.product(flag, poly))
+            formatted = [generator.format_poly(poly, names)
+                         for poly in equations if poly]
+            formatted.extend(f"{name}^2+{name}" for name in names)
+            path = HERE / "inputs" / f"n{n}_a{a}_b{b}_t{target}_onewitness.ms"
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(",".join(names) + "\n2\n" +
+                            ",\n".join(formatted) + "\n")
 
 print(json.dumps({"sage": "10.10.rc0", "inner_terms": len(q.monomials()),
                   "inner_degree": q.total_degree(), "outer_terms": len(r.monomials()),

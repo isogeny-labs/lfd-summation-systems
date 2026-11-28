@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Frozen matched S5 norm versus O-aware S3 GB-stage replay."""
 
+import argparse
 import hashlib
 import json
 import resource
@@ -11,7 +12,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 BASELINE = HERE.parent / "crossed-s3-solver-20261128"
 CASES = ((3, 0, 1, 0), (4, 0, 1, 0), (4, 0, 1, 8), (5, 0, 1, 0))
-ARMS = ("tree", "norm")
 REPETITIONS = 3
 TIMEOUT = 20
 
@@ -20,25 +20,26 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main():
+def main(candidate):
     old = {(r["n"], r["a"], r["b"], r["target"]): r
            for r in json.loads((BASELINE / "manifest.json").read_text())
            if r["arm"] == "tree"}
     version = subprocess.run(["msolve", "-V"], capture_output=True, text=True,
                              check=True).stdout.strip()
     assert "0.11.0" in version, version
-    raw = HERE / "raw"
+    arms = ("tree", candidate)
+    raw = HERE / ("raw" if candidate == "norm" else "raw-onewitness")
     raw.mkdir(exist_ok=True)
     records = []
     for n, a, b, target in CASES:
         key = (n, a, b, target)
         baseline = old[key]
         paths = {"tree": BASELINE / baseline["input"],
-                 "norm": HERE / "inputs" /
-                 f"n{n}_a{a}_b{b}_t{target}_norm.ms"}
+                 candidate: HERE / "inputs" /
+                 f"n{n}_a{a}_b{b}_t{target}_{candidate}.ms"}
         assert digest(paths["tree"]) == baseline["sha256"]
         for repetition in range(REPETITIONS):
-            for arm in ARMS[repetition % 2:] + ARMS[:repetition % 2]:
+            for arm in arms[repetition % 2:] + arms[:repetition % 2]:
                 source = paths[arm]
                 tag = f"n{n}_a{a}_b{b}_t{target}_{arm}_r{repetition}"
                 stdout_path, stderr_path = raw / f"{tag}.stdout", raw / f"{tag}.stderr"
@@ -78,11 +79,16 @@ def main():
                           "msolve_version": version, "command": cmd,
                           "timeout_s": TIMEOUT, "stage": "groebner_basis_only"}
                 records.append(record)
-                (HERE / "runs.json").write_text(json.dumps(records, indent=2) + "\n")
+                run_file = (HERE / ("runs.json" if candidate == "norm"
+                                    else "runs-onewitness.json"))
+                run_file.write_text(json.dumps(records, indent=2) + "\n")
                 print(json.dumps({k: record[k] for k in
                                   ("n", "a", "target", "arm", "repetition",
                                    "status", "wall_s")}), flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--candidate", choices=("norm", "onewitness"),
+                        default="norm")
+    main(parser.parse_args().candidate)

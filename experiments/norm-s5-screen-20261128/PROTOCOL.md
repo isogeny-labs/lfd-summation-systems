@@ -29,6 +29,7 @@ addition sets in `screen.py` are used only to validate the inputs.
 On one local host, run each arm in a fresh msolve 0.11.0 process, three
 repetitions per query, alternating arm order by repetition. Command:
 `msolve -f INPUT -o OUTPUT -v 2 -g 2 -c 0 -t 1 --random-seed 12345`.
+The driver invocation is `python3 measure.py --candidate norm`.
 Cap each process at 20 seconds; retain timeouts and errors. Record monotonic
 wall time, child CPU, exit state, input/output/log SHA-256, and raw logs.
 Do not start under material competing CPU load. Report per-query medians

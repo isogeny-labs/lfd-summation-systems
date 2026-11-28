@@ -94,3 +94,18 @@ near the tree's degree 4 for target zero. The O gate can raise degree and
 add equations; no GB or complete-query improvement is yet measured. Its
 falsifier is a frozen, paired input with explicit O constraints that loses
 GB work or cold verified relation cost against the same-base O-aware tree.
+
+The generated O-aware one-witness inputs now make the structural comparison
+concrete. They constrain an `O` flag and zero unused coordinate bits. These
+counts include membership and Boolean field equations:
+
+| n, a, target | One-witness variables / equations | Terms / max input degree | Tree variables / equations | Tree terms / max input degree |
+|---|---:|---:|---:|---:|
+| 3, 0, 0 | 12 / 30 | 165 / 4 | 16 / 46 | 283 / 4 |
+| 4, 0, 0 | 17 / 40 | 484 / 4 | 22 / 61 | 685 / 4 |
+| 4, 0, 8 | 17 / 40 | 1,916 / 7 | 22 / 61 | 753 / 4 |
+| 5, 0, 0 | 18 / 45 | 611 / 4 | 24 / 70 | 871 / 4 |
+
+This is an input-size improvement on the three target-zero cells, not a
+solver result. The target-eight cell becomes denser and higher degree. The
+paired solver test is specified separately before measurement.
