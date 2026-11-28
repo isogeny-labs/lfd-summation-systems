@@ -1,0 +1,107 @@
+{
+  "cells": [
+    {
+      "a2": 1,
+      "b6": 1,
+      "base_x_count": 121,
+      "cofactor": 2,
+      "ell": 8,
+      "frobenius_multiplier_mod_full_order": 82771,
+      "horner_distinct_rows": 29221,
+      "horner_nonzero_rows": 29220,
+      "m": 2,
+      "modulus_exponents": [
+        17,
+        3,
+        0
+      ],
+      "n": 17,
+      "ordered_tuples": 58081,
+      "plain_distinct_rows": 14611,
+      "plain_nonzero_rows": 14610,
+      "q": 65587,
+      "ratio_horner_over_plain": 1.999931558414893,
+      "signed_base_points": 241,
+      "subgroup_tuples_each_arm": 29221
+    },
+    {
+      "a2": 1,
+      "b6": 1,
+      "base_x_count": 32,
+      "cofactor": 2,
+      "ell": 6,
+      "frobenius_multiplier_mod_full_order": 82771,
+      "horner_distinct_rows": 126084,
+      "horner_nonzero_rows": 126084,
+      "m": 3,
+      "modulus_exponents": [
+        17,
+        3,
+        0
+      ],
+      "n": 17,
+      "ordered_tuples": 250047,
+      "plain_distinct_rows": 21052,
+      "plain_nonzero_rows": 21052,
+      "q": 65587,
+      "ratio_horner_over_plain": 5.9891696750902526,
+      "signed_base_points": 63,
+      "subgroup_tuples_each_arm": 126122
+    },
+    {
+      "a2": 0,
+      "b6": 1,
+      "base_x_count": 264,
+      "cofactor": 4,
+      "ell": 9,
+      "frobenius_multiplier_mod_full_order": 303557,
+      "horner_distinct_rows": 70621,
+      "horner_nonzero_rows": 70620,
+      "m": 2,
+      "modulus_exponents": [
+        19,
+        5,
+        2,
+        1,
+        0
+      ],
+      "n": 19,
+      "ordered_tuples": 277729,
+      "plain_distinct_rows": 35169,
+      "plain_nonzero_rows": 35168,
+      "q": 130873,
+      "ratio_horner_over_plain": 2.0080468594500838,
+      "signed_base_points": 527,
+      "subgroup_tuples_each_arm": 70623
+    },
+    {
+      "a2": 0,
+      "b6": 1,
+      "base_x_count": 33,
+      "cofactor": 4,
+      "ell": 6,
+      "frobenius_multiplier_mod_full_order": 303557,
+      "horner_distinct_rows": 66461,
+      "horner_nonzero_rows": 66460,
+      "m": 3,
+      "modulus_exponents": [
+        19,
+        5,
+        2,
+        1,
+        0
+      ],
+      "n": 19,
+      "ordered_tuples": 274625,
+      "plain_distinct_rows": 11365,
+      "plain_nonzero_rows": 11364,
+      "q": 130873,
+      "ratio_horner_over_plain": 5.847866256049274,
+      "signed_base_points": 65,
+      "subgroup_tuples_each_arm": 66714
+    }
+  ],
+  "sage_version": "10.10.rc0",
+  "scope": "all order-q subgroup targets, not the frozen 200-target sample",
+  "source_sha256": "b212ad6f3d0a8860ef4d93482bf688b955503a48bf54052c84f438604bcfdc0d"
+}
