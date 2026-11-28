@@ -175,5 +175,33 @@ startup cost.
 
 The result excludes cold input generation, relation extraction, failed
 queries beyond the fixed control, point verification, linear algebra and
-same-target rho. In particular, the present ANF generator uses an
-exponential truth-table synthesis. A complete-cost advantage remains open.
+same-target rho. The original ANF generator used an exponential truth-table
+synthesis; the direct circuit generator below replaces it for the two
+one-witness presentations. A complete-cost advantage remains open.
+
+## Cold equation generation after the GB screen
+
+After the GB measurement, [`cold_generate.py`](cold_generate.py) was written
+to construct tree, one-witness, and reciprocal inputs directly from Boolean
+field arithmetic, without enumerating the target-specific relation set or
+the full leaf-bit cube. It reproduced **every frozen input byte for byte**.
+The [setup protocol](SETUP-PROTOCOL.md) was committed before timing.
+[`analyze_setup.py`](analyze_setup.py) verified **110/110** fresh-process
+generations, their zero exit states and generated-input hashes; raw receipts
+are in [`setup-runs.json`](setup-runs.json), with derived data in
+[`analysis-setup.json`](analysis-setup.json).
+
+For the positive `n=5,target=0` query, median cold generation was 0.0350 s
+for the tree, 0.0360 s for one witness, and 0.0343 s for the reciprocal
+presentation. The **derived sum of separate setup and GB medians** is
+0.5756 s for the matched tree, 0.2660 s for one witness (ratio 0.462),
+and 0.2610 s for reciprocal (ratio 0.454 against its own paired tree).
+These are not measured complete-query times. At `n=4,target=0`, the analogous
+one-witness ratio is 0.835; at the zero-relation `n=4,target=8` control it
+is 1.082. The n=3 sums differ by about a millisecond and are dominated by
+fresh-process startup.
+
+The supplied factor base is held fixed and is not constructed in this setup
+measurement. Relation extraction, verified output, failures across an
+actual target campaign, direct pair-table relation finding, and same-target
+rho remain to be charged before any end-to-end comparison.
