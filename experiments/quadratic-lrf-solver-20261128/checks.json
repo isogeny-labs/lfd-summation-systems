@@ -1,0 +1,76 @@
+{
+  "check_source_sha256": "9c465995122908fc6b321ac6c17e0011dcdb54102023bc8ac40c3cdc6d5adf36",
+  "checks": [
+    {
+      "clauses": 1111,
+      "gate_assignments_checked": 1028,
+      "input_sha256": "14f38a26d7b15ed970b033b10eb6dcdd9551e4ef8db8b34c524874217a1e0c13",
+      "kernel_assignments": 512,
+      "native_stats": {
+        "degenerate": 0,
+        "found": 2,
+        "lin_candidates": 512,
+        "lin_solvable": 1,
+        "max_kernel_dim": 9,
+        "quad_split": 235,
+        "targets": 1
+      },
+      "point": [
+        3073458,
+        1159937
+      ],
+      "point_pairs": [
+        [
+          [
+            185,
+            1687150
+          ],
+          [
+            1615,
+            5216076
+          ]
+        ],
+        [
+          [
+            675,
+            7656247
+          ],
+          [
+            1505,
+            3203289
+          ]
+        ]
+      ],
+      "raw_roots": 4,
+      "root_equations_checked": 1048576,
+      "target": "positive",
+      "vars": 321
+    },
+    {
+      "clauses": 1047,
+      "gate_assignments_checked": 1024,
+      "input_sha256": "37b611d1cb733ec1d464e64c2ffc3b7b14b0cae7810a921dd143141e7d0f129d",
+      "kernel_assignments": 512,
+      "native_stats": {
+        "degenerate": 0,
+        "found": 0,
+        "lin_candidates": 512,
+        "lin_solvable": 1,
+        "max_kernel_dim": 9,
+        "quad_split": 248,
+        "targets": 1
+      },
+      "point": [
+        1077632,
+        4461296
+      ],
+      "point_pairs": [],
+      "raw_roots": 0,
+      "root_equations_checked": 1048576,
+      "target": "negative",
+      "vars": 305
+    }
+  ],
+  "lift_source_sha256": "ad182a3f2b19887353342ea9743f94841cf73beec425f0420c0409fb3c13bc8e",
+  "schema": "quadratic-lrf-semantic/v1"
+}
