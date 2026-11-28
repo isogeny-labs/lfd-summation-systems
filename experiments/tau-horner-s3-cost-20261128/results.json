@@ -1,0 +1,7041 @@
+{
+  "cells": [
+    {
+      "base_setup_wall_s": 0.2956661249991157,
+      "base_x_count": 121,
+      "controls": [
+        {
+          "bsgs": {
+            "cpu_s": 0.003751000000000282,
+            "recovered_scalar": 18969,
+            "wall_s": 0.004575624996505212
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.009161999999999892,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.010534582994296215
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.004762000000000377,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.005269833003694657
+            }
+          },
+          "stratum": "random",
+          "target_index": 0
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0031119999999997816,
+            "recovered_scalar": 57335,
+            "wall_s": 0.003111625002929941
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006932999999999634,
+              "row_keys": [
+                [
+                  [
+                    45,
+                    48403
+                  ],
+                  [
+                    121,
+                    65586
+                  ]
+                ],
+                [
+                  [
+                    101,
+                    65586
+                  ],
+                  [
+                    201,
+                    17184
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.006975708995014429
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0030169999999998254,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0030162080001900904
+            }
+          },
+          "stratum": "random",
+          "target_index": 1
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0025199999999996336,
+            "recovered_scalar": 30521,
+            "wall_s": 0.002519917004974559
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.00702999999999987,
+              "row_keys": [
+                [
+                  [
+                    86,
+                    48403
+                  ],
+                  [
+                    190,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.007041625001875218
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.003079000000000054,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.003078957997786347
+            }
+          },
+          "stratum": "random",
+          "target_index": 2
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.002987000000000073,
+            "recovered_scalar": 55406,
+            "wall_s": 0.0029869579957448877
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.0067950000000003286,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006815375003498048
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0031200000000000117,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0031204580009216443
+            }
+          },
+          "stratum": "random",
+          "target_index": 3
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.001980000000000093,
+            "recovered_scalar": 8313,
+            "wall_s": 0.0019902499989257194
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006593000000000071,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006596457998966798
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.003038999999999792,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0030466669995803386
+            }
+          },
+          "stratum": "random",
+          "target_index": 4
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.002779000000000309,
+            "recovered_scalar": 45997,
+            "wall_s": 0.0027784580015577376
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.00648599999999977,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0064863749939831905
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0029609999999999914,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0029609170014737174
+            }
+          },
+          "stratum": "random",
+          "target_index": 5
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0021049999999998015,
+            "recovered_scalar": 18001,
+            "wall_s": 0.0021054590033600107
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006607999999999947,
+              "row_keys": [
+                [
+                  [
+                    54,
+                    17184
+                  ],
+                  [
+                    86,
+                    65586
+                  ]
+                ],
+                [
+                  [
+                    107,
+                    65586
+                  ],
+                  [
+                    133,
+                    48403
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.006612040997424629
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0030090000000000394,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0030090419968473725
+            }
+          },
+          "stratum": "random",
+          "target_index": 6
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003006000000000064,
+            "recovered_scalar": 46070,
+            "wall_s": 0.003021874996193219
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.007296000000000191,
+              "row_keys": [
+                [
+                  [
+                    11,
+                    1
+                  ],
+                  [
+                    121,
+                    17184
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.007357208000030369
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.003042000000000211,
+              "row_keys": [
+                [
+                  [
+                    148,
+                    65586
+                  ],
+                  [
+                    242,
+                    65586
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.003041584001039155
+            }
+          },
+          "stratum": "random",
+          "target_index": 7
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0028809999999999114,
+            "recovered_scalar": 44303,
+            "wall_s": 0.002884333000110928
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006396000000000068,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0063951249976526015
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.002909999999999968,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0029100419997121207
+            }
+          },
+          "stratum": "random",
+          "target_index": 8
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.002475000000000005,
+            "recovered_scalar": 32490,
+            "wall_s": 0.0024746250055613928
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.0067309999999998205,
+              "row_keys": [
+                [
+                  [
+                    135,
+                    1
+                  ],
+                  [
+                    165,
+                    17184
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.00673800000367919
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.003118999999999872,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.003127333002339583
+            }
+          },
+          "stratum": "random",
+          "target_index": 9
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0029559999999997366,
+            "recovered_scalar": 48847,
+            "wall_s": 0.002954834002593998
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006547000000000303,
+              "row_keys": [
+                [
+                  [
+                    184,
+                    17185
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006547500001033768
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.003047000000000022,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.003056790999835357
+            }
+          },
+          "stratum": "random",
+          "target_index": 10
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.002857999999999805,
+            "recovered_scalar": 46293,
+            "wall_s": 0.002857250001397915
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006852999999999998,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006863249996968079
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.002987000000000073,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0029869170029996894
+            }
+          },
+          "stratum": "random",
+          "target_index": 11
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.002405999999999686,
+            "recovered_scalar": 27440,
+            "wall_s": 0.0024056250040302984
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006641999999999815,
+              "row_keys": [
+                [
+                  [
+                    62,
+                    1
+                  ],
+                  [
+                    108,
+                    48403
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006640624997089617
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0029930000000000234,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.002993000001879409
+            }
+          },
+          "stratum": "random",
+          "target_index": 12
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0025770000000000515,
+            "recovered_scalar": 34967,
+            "wall_s": 0.0025776670008781366
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006531999999999982,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006532666004204657
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0030410000000000714,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0030409169994527474
+            }
+          },
+          "stratum": "random",
+          "target_index": 13
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0026129999999997544,
+            "recovered_scalar": 28171,
+            "wall_s": 0.0026181249995715916
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.0069550000000000445,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.00697612499789102
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.003034999999999677,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0030338329961523414
+            }
+          },
+          "stratum": "random",
+          "target_index": 14
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0029850000000002375,
+            "recovered_scalar": 56366,
+            "wall_s": 0.0029843329975847155
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.0066150000000000375,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006615124999370892
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.002950999999999926,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.002951290996861644
+            }
+          },
+          "stratum": "random",
+          "target_index": 15
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0026969999999999494,
+            "recovered_scalar": 41215,
+            "wall_s": 0.002697916002944112
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.0067949999999998845,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006809000005887356
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0030600000000000627,
+              "row_keys": [
+                [
+                  [
+                    25,
+                    65586
+                  ],
+                  [
+                    67,
+                    65586
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.0030633330025011674
+            }
+          },
+          "stratum": "random",
+          "target_index": 16
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0033530000000001614,
+            "recovered_scalar": 65348,
+            "wall_s": 0.0033527080013300292
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.007032999999999845,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.007049833002383821
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.003001999999999949,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0030018749966984615
+            }
+          },
+          "stratum": "random",
+          "target_index": 17
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0033370000000001454,
+            "recovered_scalar": 64792,
+            "wall_s": 0.0033364999981131405
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.00688600000000017,
+              "row_keys": [
+                [
+                  [
+                    113,
+                    17184
+                  ],
+                  [
+                    171,
+                    65586
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006903042005433235
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0030359999999998166,
+              "row_keys": [
+                [
+                  [
+                    24,
+                    1
+                  ],
+                  [
+                    144,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.0030351249952218495
+            }
+          },
+          "stratum": "random",
+          "target_index": 18
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0016959999999999198,
+            "recovered_scalar": 1074,
+            "wall_s": 0.0016954169987002388
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006504000000000065,
+              "row_keys": [
+                [
+                  [
+                    113,
+                    65586
+                  ],
+                  [
+                    197,
+                    17184
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006503249998786487
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.002893999999999952,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.002892999997129664
+            }
+          },
+          "stratum": "random",
+          "target_index": 19
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003241999999999745,
+            "recovered_scalar": 58432,
+            "wall_s": 0.0032546670045121573
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006438000000000166,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006437958996684756
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0029759999999998676,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.002976457995828241
+            }
+          },
+          "stratum": "random",
+          "target_index": 20
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0026329999999998854,
+            "recovered_scalar": 38785,
+            "wall_s": 0.0026317499941796996
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006647999999999765,
+              "row_keys": [
+                [
+                  [
+                    57,
+                    48403
+                  ],
+                  [
+                    147,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006647665999480523
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0029720000000001967,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.002970833003928419
+            }
+          },
+          "stratum": "random",
+          "target_index": 21
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.002435000000000187,
+            "recovered_scalar": 25602,
+            "wall_s": 0.002435666996461805
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006718000000000224,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.00672024999948917
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.002918999999999894,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.002919375001511071
+            }
+          },
+          "stratum": "random",
+          "target_index": 22
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003286999999999818,
+            "recovered_scalar": 55248,
+            "wall_s": 0.0032968750019790605
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006855999999999973,
+              "row_keys": [
+                [
+                  [
+                    47,
+                    17184
+                  ],
+                  [
+                    117,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006856291998701636
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0030290000000001704,
+              "row_keys": [
+                [
+                  [
+                    3,
+                    65586
+                  ],
+                  [
+                    45,
+                    65586
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.003028292005183175
+            }
+          },
+          "stratum": "random",
+          "target_index": 23
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.002240000000000464,
+            "recovered_scalar": 24048,
+            "wall_s": 0.0022403330003726296
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006369000000000291,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006369332993926946
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0030090000000000394,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0030090419968473725
+            }
+          },
+          "stratum": "random",
+          "target_index": 24
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0024420000000002773,
+            "recovered_scalar": 28271,
+            "wall_s": 0.002441917000396643
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006669999999999732,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006673333002254367
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0029680000000000817,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0029677080019610003
+            }
+          },
+          "stratum": "random",
+          "target_index": 25
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0020759999999997447,
+            "recovered_scalar": 14981,
+            "wall_s": 0.0020765829976880923
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006638000000000588,
+              "row_keys": [
+                [
+                  [
+                    103,
+                    1
+                  ],
+                  [
+                    183,
+                    48403
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006637582999246661
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0031359999999995836,
+              "row_keys": [
+                [
+                  [
+                    60,
+                    65586
+                  ],
+                  [
+                    170,
+                    65586
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.0031429169976036064
+            }
+          },
+          "stratum": "random",
+          "target_index": 26
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0018739999999999313,
+            "recovered_scalar": 7157,
+            "wall_s": 0.0018742910033324733
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.00648399999999949,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006482791999587789
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0029880000000002127,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0029878749992349185
+            }
+          },
+          "stratum": "random",
+          "target_index": 27
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.002585999999999977,
+            "recovered_scalar": 38335,
+            "wall_s": 0.0025861670001177117
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006369000000000291,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006369583003106527
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0029559999999992925,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0029555000000982545
+            }
+          },
+          "stratum": "random",
+          "target_index": 28
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0030020000000003932,
+            "recovered_scalar": 51643,
+            "wall_s": 0.0030112090025795624
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006771999999999778,
+              "row_keys": [
+                [
+                  [
+                    67,
+                    65586
+                  ],
+                  [
+                    117,
+                    17184
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006793334003305063
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0030719999999995196,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0030719170026713982
+            }
+          },
+          "stratum": "random",
+          "target_index": 29
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0022820000000001173,
+            "recovered_scalar": 14641,
+            "wall_s": 0.002289124997332692
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006628000000000078,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006627083996136207
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.003034999999999677,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0030332919995998964
+            }
+          },
+          "stratum": "random",
+          "target_index": 30
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003307000000000393,
+            "recovered_scalar": 61180,
+            "wall_s": 0.003312041000754107
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006658000000000719,
+              "row_keys": [
+                [
+                  [
+                    191,
+                    65586
+                  ],
+                  [
+                    223,
+                    48403
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006658207996224519
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.003155000000000463,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.003156582999508828
+            }
+          },
+          "stratum": "random",
+          "target_index": 31
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.002974000000000032,
+            "recovered_scalar": 48887,
+            "wall_s": 0.0029730419992120005
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006598999999999577,
+              "row_keys": [
+                [
+                  [
+                    8,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    49,
+                    17184
+                  ],
+                  [
+                    243,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.006598332998692058
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0030120000000000147,
+              "row_keys": [
+                [
+                  [
+                    8,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.0030116249981801957
+            }
+          },
+          "stratum": "planted",
+          "target_index": 32
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.002754999999999619,
+            "recovered_scalar": 38495,
+            "wall_s": 0.0027578329973039217
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.00683000000000078,
+              "row_keys": [
+                [
+                  [
+                    18,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    40,
+                    17184
+                  ],
+                  [
+                    248,
+                    65586
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.006830000005720649
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.003153999999999435,
+              "row_keys": [
+                [
+                  [
+                    18,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.003158250001433771
+            }
+          },
+          "stratum": "planted",
+          "target_index": 33
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0024060000000005743,
+            "recovered_scalar": 27521,
+            "wall_s": 0.002406250001513399
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006713999999999665,
+              "row_keys": [
+                [
+                  [
+                    24,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006712957998388447
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.002975000000000172,
+              "row_keys": [
+                [
+                  [
+                    3,
+                    65586
+                  ],
+                  [
+                    135,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    24,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.0029751660040346906
+            }
+          },
+          "stratum": "planted",
+          "target_index": 34
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0026049999999999685,
+            "recovered_scalar": 34447,
+            "wall_s": 0.002604082998004742
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.0066990000000002325,
+              "row_keys": [
+                [
+                  [
+                    28,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    47,
+                    48403
+                  ],
+                  [
+                    61,
+                    65586
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.006701582999085076
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.002965999999999802,
+              "row_keys": [
+                [
+                  [
+                    28,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.0029666670016013086
+            }
+          },
+          "stratum": "planted",
+          "target_index": 35
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.002132000000000467,
+            "recovered_scalar": 14404,
+            "wall_s": 0.0021316250058589503
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006845000000000212,
+              "row_keys": [
+                [
+                  [
+                    30,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006853333004983142
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.003024000000000804,
+              "row_keys": [
+                [
+                  [
+                    30,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.003023500001290813
+            }
+          },
+          "stratum": "planted",
+          "target_index": 36
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0033389999999995368,
+            "recovered_scalar": 57650,
+            "wall_s": 0.0033418750026612543
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006724000000000174,
+              "row_keys": [
+                [
+                  [
+                    34,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006723958998918533
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0030460000000003262,
+              "row_keys": [
+                [
+                  [
+                    34,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.0030464999945252202
+            }
+          },
+          "stratum": "planted",
+          "target_index": 37
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.001986999999999739,
+            "recovered_scalar": 7652,
+            "wall_s": 0.0019860829997924156
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006929000000000407,
+              "row_keys": [
+                [
+                  [
+                    38,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006930084004125092
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.003346999999999767,
+              "row_keys": [
+                [
+                  [
+                    38,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.003360000002430752
+            }
+          },
+          "stratum": "planted",
+          "target_index": 38
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003265999999999991,
+            "recovered_scalar": 53529,
+            "wall_s": 0.0032764169955044053
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.006619999999999848,
+              "row_keys": [
+                [
+                  [
+                    40,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006620041996939108
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0032240000000003377,
+              "row_keys": [
+                [
+                  [
+                    40,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.0032343749990104698
+            }
+          },
+          "stratum": "planted",
+          "target_index": 39
+        }
+      ],
+      "direct_index_setup_wall_s": 2.070215542000369,
+      "ell": 8,
+      "n": 17,
+      "records": [
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2259,
+          "cnf_vars": 534,
+          "conflicts": 8879,
+          "cpu_s": 0.17528400000000033,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            62945,
+            91030
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 0,
+          "target_x": 62945,
+          "validation_scalar": 18969,
+          "verified_rows": 0,
+          "wall_s": 0.18988974999956554
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2377,
+          "cnf_vars": 556,
+          "conflicts": 15601,
+          "cpu_s": 0.2767199999999999,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            62945,
+            91030
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 0,
+          "target_x": 62945,
+          "validation_scalar": 18969,
+          "verified_rows": 0,
+          "wall_s": 0.27705145800428
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2279,
+          "cnf_vars": 539,
+          "conflicts": 12723,
+          "cpu_s": 0.2685160000000003,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            62901,
+            124145
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 1,
+          "target_x": 62901,
+          "validation_scalar": 57335,
+          "verified_rows": 0,
+          "wall_s": 0.2691369999956805
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2449,
+          "cnf_vars": 574,
+          "conflicts": 23491,
+          "cpu_s": 0.4054459999999999,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            62901,
+            124145
+          ],
+          "row_keys": [
+            [
+              [
+                45,
+                48403
+              ],
+              [
+                121,
+                65586
+              ]
+            ],
+            [
+              [
+                101,
+                65586
+              ],
+              [
+                201,
+                17184
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 1,
+          "target_x": 62901,
+          "validation_scalar": 57335,
+          "verified_rows": 2,
+          "wall_s": 0.40651366599922767
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2331,
+          "cnf_vars": 552,
+          "conflicts": 12944,
+          "cpu_s": 0.2475889999999995,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            87015,
+            105376
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 2,
+          "target_x": 87015,
+          "validation_scalar": 30521,
+          "verified_rows": 0,
+          "wall_s": 0.24742762499954551
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2465,
+          "cnf_vars": 578,
+          "conflicts": 24386,
+          "cpu_s": 0.43800900000000004,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            87015,
+            105376
+          ],
+          "row_keys": [
+            [
+              [
+                86,
+                48403
+              ],
+              [
+                190,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 2,
+          "target_x": 87015,
+          "validation_scalar": 30521,
+          "verified_rows": 1,
+          "wall_s": 0.43834758299635723
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2419,
+          "cnf_vars": 574,
+          "conflicts": 8958,
+          "cpu_s": 0.15648300000000004,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            108431,
+            22451
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 3,
+          "target_x": 108431,
+          "validation_scalar": 55406,
+          "verified_rows": 0,
+          "wall_s": 0.15637854200031143
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2553,
+          "cnf_vars": 600,
+          "conflicts": 14193,
+          "cpu_s": 0.26445300000000027,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            108431,
+            22451
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 3,
+          "target_x": 108431,
+          "validation_scalar": 55406,
+          "verified_rows": 0,
+          "wall_s": 0.2670079580057063
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2119,
+          "cnf_vars": 499,
+          "conflicts": 9598,
+          "cpu_s": 0.15734900000000024,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            71117,
+            12159
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 4,
+          "target_x": 71117,
+          "validation_scalar": 8313,
+          "verified_rows": 0,
+          "wall_s": 0.15669224999874132
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2213,
+          "cnf_vars": 515,
+          "conflicts": 14530,
+          "cpu_s": 0.24776699999999946,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            71117,
+            12159
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 4,
+          "target_x": 71117,
+          "validation_scalar": 8313,
+          "verified_rows": 0,
+          "wall_s": 0.24792333399818745
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1695,
+          "cnf_vars": 393,
+          "conflicts": 5471,
+          "cpu_s": 0.08813999999999986,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            1709,
+            34466
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 5,
+          "target_x": 1709,
+          "validation_scalar": 45997,
+          "verified_rows": 0,
+          "wall_s": 0.08853104100126075
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 1745,
+          "cnf_vars": 398,
+          "conflicts": 12452,
+          "cpu_s": 0.18719600000000003,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            1709,
+            34466
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 5,
+          "target_x": 1709,
+          "validation_scalar": 45997,
+          "verified_rows": 0,
+          "wall_s": 0.1886287499946775
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2271,
+          "cnf_vars": 537,
+          "conflicts": 7680,
+          "cpu_s": 0.1384029999999996,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            29167,
+            17809
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 6,
+          "target_x": 29167,
+          "validation_scalar": 18001,
+          "verified_rows": 0,
+          "wall_s": 0.13879445799830137
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2361,
+          "cnf_vars": 552,
+          "conflicts": 31086,
+          "cpu_s": 0.5165039999999999,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            29167,
+            17809
+          ],
+          "row_keys": [
+            [
+              [
+                54,
+                17184
+              ],
+              [
+                86,
+                65586
+              ]
+            ],
+            [
+              [
+                107,
+                65586
+              ],
+              [
+                133,
+                48403
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 6,
+          "target_x": 29167,
+          "validation_scalar": 18001,
+          "verified_rows": 2,
+          "wall_s": 0.5171049590062466
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1895,
+          "cnf_vars": 443,
+          "conflicts": 15532,
+          "cpu_s": 0.24884400000000031,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            43293,
+            130938
+          ],
+          "row_keys": [
+            [
+              [
+                148,
+                65586
+              ],
+              [
+                242,
+                65586
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 7,
+          "target_x": 43293,
+          "validation_scalar": 46070,
+          "verified_rows": 1,
+          "wall_s": 0.25065320800058544
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 1973,
+          "cnf_vars": 455,
+          "conflicts": 15511,
+          "cpu_s": 0.2654240000000001,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            43293,
+            130938
+          ],
+          "row_keys": [
+            [
+              [
+                11,
+                1
+              ],
+              [
+                121,
+                17184
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 7,
+          "target_x": 43293,
+          "validation_scalar": 46070,
+          "verified_rows": 1,
+          "wall_s": 0.2659051250011544
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1739,
+          "cnf_vars": 404,
+          "conflicts": 5101,
+          "cpu_s": 0.08211699999999988,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            71701,
+            77863
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 8,
+          "target_x": 71701,
+          "validation_scalar": 44303,
+          "verified_rows": 0,
+          "wall_s": 0.0835393750021467
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 1781,
+          "cnf_vars": 407,
+          "conflicts": 10177,
+          "cpu_s": 0.13807399999999992,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            71701,
+            77863
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 8,
+          "target_x": 71701,
+          "validation_scalar": 44303,
+          "verified_rows": 0,
+          "wall_s": 0.13862924999557436
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1623,
+          "cnf_vars": 375,
+          "conflicts": 4511,
+          "cpu_s": 0.06683699999999988,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            2229,
+            51546
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 9,
+          "target_x": 2229,
+          "validation_scalar": 32490,
+          "verified_rows": 0,
+          "wall_s": 0.06729879200429423
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 1665,
+          "cnf_vars": 378,
+          "conflicts": 17064,
+          "cpu_s": 0.22401899999999994,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            2229,
+            51546
+          ],
+          "row_keys": [
+            [
+              [
+                135,
+                1
+              ],
+              [
+                165,
+                17184
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 9,
+          "target_x": 2229,
+          "validation_scalar": 32490,
+          "verified_rows": 1,
+          "wall_s": 0.2251947909971932
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1859,
+          "cnf_vars": 434,
+          "conflicts": 8858,
+          "cpu_s": 0.13020999999999977,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            36465,
+            117972
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 10,
+          "target_x": 36465,
+          "validation_scalar": 48847,
+          "verified_rows": 0,
+          "wall_s": 0.13153570799477166
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 1945,
+          "cnf_vars": 448,
+          "conflicts": 25706,
+          "cpu_s": 0.42609900000000045,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            36465,
+            117972
+          ],
+          "row_keys": [
+            [
+              [
+                184,
+                17185
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 10,
+          "target_x": 36465,
+          "validation_scalar": 48847,
+          "verified_rows": 1,
+          "wall_s": 0.4269407500032685
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1983,
+          "cnf_vars": 465,
+          "conflicts": 7871,
+          "cpu_s": 0.12936799999999998,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            14585,
+            31916
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 11,
+          "target_x": 14585,
+          "validation_scalar": 46293,
+          "verified_rows": 0,
+          "wall_s": 0.12973258300189627
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2053,
+          "cnf_vars": 475,
+          "conflicts": 14444,
+          "cpu_s": 0.24096299999999998,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            14585,
+            31916
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 11,
+          "target_x": 14585,
+          "validation_scalar": 46293,
+          "verified_rows": 0,
+          "wall_s": 0.2412901249990682
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2083,
+          "cnf_vars": 490,
+          "conflicts": 6821,
+          "cpu_s": 0.113561,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            52423,
+            116097
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 12,
+          "target_x": 52423,
+          "validation_scalar": 27440,
+          "verified_rows": 0,
+          "wall_s": 0.1142672499991022
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2137,
+          "cnf_vars": 496,
+          "conflicts": 20095,
+          "cpu_s": 0.28470399999999996,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            52423,
+            116097
+          ],
+          "row_keys": [
+            [
+              [
+                62,
+                1
+              ],
+              [
+                108,
+                48403
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 12,
+          "target_x": 52423,
+          "validation_scalar": 27440,
+          "verified_rows": 1,
+          "wall_s": 0.28537420800421387
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1879,
+          "cnf_vars": 439,
+          "conflicts": 5491,
+          "cpu_s": 0.09580800000000023,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            8823,
+            84007
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 13,
+          "target_x": 8823,
+          "validation_scalar": 34967,
+          "verified_rows": 0,
+          "wall_s": 0.09611050000239629
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 1925,
+          "cnf_vars": 443,
+          "conflicts": 12892,
+          "cpu_s": 0.21045800000000064,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            8823,
+            84007
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 13,
+          "target_x": 8823,
+          "validation_scalar": 34967,
+          "verified_rows": 0,
+          "wall_s": 0.21139054199738894
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2223,
+          "cnf_vars": 525,
+          "conflicts": 8608,
+          "cpu_s": 0.14716900000000005,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            78295,
+            41941
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 14,
+          "target_x": 78295,
+          "validation_scalar": 28171,
+          "verified_rows": 0,
+          "wall_s": 0.1472970830000122
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2353,
+          "cnf_vars": 550,
+          "conflicts": 15354,
+          "cpu_s": 0.25686899999999974,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            78295,
+            41941
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 14,
+          "target_x": 78295,
+          "validation_scalar": 28171,
+          "verified_rows": 0,
+          "wall_s": 0.2570413329958683
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2375,
+          "cnf_vars": 563,
+          "conflicts": 8446,
+          "cpu_s": 0.14543100000000003,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            111853,
+            28487
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 15,
+          "target_x": 111853,
+          "validation_scalar": 56366,
+          "verified_rows": 0,
+          "wall_s": 0.14576104199659312
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2541,
+          "cnf_vars": 597,
+          "conflicts": 14361,
+          "cpu_s": 0.26375800000000016,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            111853,
+            28487
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 15,
+          "target_x": 111853,
+          "validation_scalar": 56366,
+          "verified_rows": 0,
+          "wall_s": 0.26422087499668123
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1551,
+          "cnf_vars": 357,
+          "conflicts": 1993,
+          "cpu_s": 0.05295399999999899,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            65813,
+            82579
+          ],
+          "row_keys": [
+            [
+              [
+                25,
+                65586
+              ],
+              [
+                67,
+                65586
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 16,
+          "target_x": 65813,
+          "validation_scalar": 41215,
+          "verified_rows": 1,
+          "wall_s": 0.054396499996073544
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 1573,
+          "cnf_vars": 355,
+          "conflicts": 4392,
+          "cpu_s": 0.07722000000000051,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            65813,
+            82579
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 16,
+          "target_x": 65813,
+          "validation_scalar": 41215,
+          "verified_rows": 0,
+          "wall_s": 0.07757041599688819
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1707,
+          "cnf_vars": 396,
+          "conflicts": 7525,
+          "cpu_s": 0.12176799999999964,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            6371,
+            127648
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 17,
+          "target_x": 6371,
+          "validation_scalar": 65348,
+          "verified_rows": 0,
+          "wall_s": 0.12217779200000223
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 1777,
+          "cnf_vars": 406,
+          "conflicts": 12637,
+          "cpu_s": 0.2005590000000003,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            6371,
+            127648
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 17,
+          "target_x": 6371,
+          "validation_scalar": 65348,
+          "verified_rows": 0,
+          "wall_s": 0.20046000000002095
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2183,
+          "cnf_vars": 515,
+          "conflicts": 9075,
+          "cpu_s": 0.15205200000000002,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            62491,
+            28439
+          ],
+          "row_keys": [
+            [
+              [
+                24,
+                1
+              ],
+              [
+                144,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 18,
+          "target_x": 62491,
+          "validation_scalar": 64792,
+          "verified_rows": 1,
+          "wall_s": 0.15287629199883668
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2285,
+          "cnf_vars": 533,
+          "conflicts": 18111,
+          "cpu_s": 0.3298190000000004,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            62491,
+            28439
+          ],
+          "row_keys": [
+            [
+              [
+                113,
+                17184
+              ],
+              [
+                171,
+                65586
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 18,
+          "target_x": 62491,
+          "validation_scalar": 64792,
+          "verified_rows": 1,
+          "wall_s": 0.3307628329930594
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2079,
+          "cnf_vars": 489,
+          "conflicts": 7131,
+          "cpu_s": 0.12752599999999983,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            42047,
+            123735
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 19,
+          "target_x": 42047,
+          "validation_scalar": 1074,
+          "verified_rows": 0,
+          "wall_s": 0.12821566700586118
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2145,
+          "cnf_vars": 498,
+          "conflicts": 22561,
+          "cpu_s": 0.3628939999999997,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            42047,
+            123735
+          ],
+          "row_keys": [
+            [
+              [
+                113,
+                65586
+              ],
+              [
+                197,
+                17184
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 19,
+          "target_x": 42047,
+          "validation_scalar": 1074,
+          "verified_rows": 1,
+          "wall_s": 0.3634087499958696
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2123,
+          "cnf_vars": 500,
+          "conflicts": 9360,
+          "cpu_s": 0.1607470000000011,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            78939,
+            44869
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 20,
+          "target_x": 78939,
+          "validation_scalar": 58432,
+          "verified_rows": 0,
+          "wall_s": 0.16140687499864725
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2201,
+          "cnf_vars": 512,
+          "conflicts": 15156,
+          "cpu_s": 0.26567599999999914,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            78939,
+            44869
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 20,
+          "target_x": 78939,
+          "validation_scalar": 58432,
+          "verified_rows": 0,
+          "wall_s": 0.26596591700217687
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1343,
+          "cnf_vars": 305,
+          "conflicts": 911,
+          "cpu_s": 0.025089000000000805,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            57347,
+            126178
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 21,
+          "target_x": 57347,
+          "validation_scalar": 38785,
+          "verified_rows": 0,
+          "wall_s": 0.025838167006440926
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 1341,
+          "cnf_vars": 297,
+          "conflicts": 7367,
+          "cpu_s": 0.09987900000000047,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            57347,
+            126178
+          ],
+          "row_keys": [
+            [
+              [
+                57,
+                48403
+              ],
+              [
+                147,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 21,
+          "target_x": 57347,
+          "validation_scalar": 38785,
+          "verified_rows": 1,
+          "wall_s": 0.1017358749959385
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2175,
+          "cnf_vars": 513,
+          "conflicts": 6419,
+          "cpu_s": 0.09375899999999904,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            94763,
+            119141
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 22,
+          "target_x": 94763,
+          "validation_scalar": 25602,
+          "verified_rows": 0,
+          "wall_s": 0.09420708400284639
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2265,
+          "cnf_vars": 528,
+          "conflicts": 13388,
+          "cpu_s": 0.21839500000000095,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            94763,
+            119141
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 22,
+          "target_x": 94763,
+          "validation_scalar": 25602,
+          "verified_rows": 0,
+          "wall_s": 0.21852566699817544
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2323,
+          "cnf_vars": 550,
+          "conflicts": 17780,
+          "cpu_s": 0.32745599999999886,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            28615,
+            66931
+          ],
+          "row_keys": [
+            [
+              [
+                3,
+                65586
+              ],
+              [
+                45,
+                65586
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 23,
+          "target_x": 28615,
+          "validation_scalar": 55248,
+          "verified_rows": 1,
+          "wall_s": 0.3284243329981109
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2473,
+          "cnf_vars": 580,
+          "conflicts": 17361,
+          "cpu_s": 0.32173500000000144,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            28615,
+            66931
+          ],
+          "row_keys": [
+            [
+              [
+                47,
+                17184
+              ],
+              [
+                117,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 23,
+          "target_x": 28615,
+          "validation_scalar": 55248,
+          "verified_rows": 1,
+          "wall_s": 0.3221521660016151
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2271,
+          "cnf_vars": 537,
+          "conflicts": 6484,
+          "cpu_s": 0.11209699999999975,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            118295,
+            18061
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 24,
+          "target_x": 118295,
+          "validation_scalar": 24048,
+          "verified_rows": 0,
+          "wall_s": 0.11219154199352488
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2393,
+          "cnf_vars": 560,
+          "conflicts": 12942,
+          "cpu_s": 0.22119899999999976,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            118295,
+            18061
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 24,
+          "target_x": 118295,
+          "validation_scalar": 24048,
+          "verified_rows": 0,
+          "wall_s": 0.22126904200558783
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1843,
+          "cnf_vars": 430,
+          "conflicts": 7199,
+          "cpu_s": 0.11194400000000063,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            49609,
+            24562
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 25,
+          "target_x": 49609,
+          "validation_scalar": 28271,
+          "verified_rows": 0,
+          "wall_s": 0.11231383400445338
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 1905,
+          "cnf_vars": 438,
+          "conflicts": 13866,
+          "cpu_s": 0.20928299999999883,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            49609,
+            24562
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 25,
+          "target_x": 49609,
+          "validation_scalar": 28271,
+          "verified_rows": 0,
+          "wall_s": 0.21048824999888893
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2219,
+          "cnf_vars": 524,
+          "conflicts": 15018,
+          "cpu_s": 0.24769899999999972,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            112931,
+            92215
+          ],
+          "row_keys": [
+            [
+              [
+                60,
+                65586
+              ],
+              [
+                170,
+                65586
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 26,
+          "target_x": 112931,
+          "validation_scalar": 14981,
+          "verified_rows": 1,
+          "wall_s": 0.24834283399832202
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2325,
+          "cnf_vars": 543,
+          "conflicts": 18093,
+          "cpu_s": 0.3246150000000002,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            112931,
+            92215
+          ],
+          "row_keys": [
+            [
+              [
+                103,
+                1
+              ],
+              [
+                183,
+                48403
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 26,
+          "target_x": 112931,
+          "validation_scalar": 14981,
+          "verified_rows": 1,
+          "wall_s": 0.3258942090033088
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2179,
+          "cnf_vars": 514,
+          "conflicts": 8784,
+          "cpu_s": 0.15559399999999976,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            50607,
+            97144
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 27,
+          "target_x": 50607,
+          "validation_scalar": 7157,
+          "verified_rows": 0,
+          "wall_s": 0.15596925000136252
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2313,
+          "cnf_vars": 540,
+          "conflicts": 13914,
+          "cpu_s": 0.22913499999999987,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            50607,
+            97144
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 27,
+          "target_x": 50607,
+          "validation_scalar": 7157,
+          "verified_rows": 0,
+          "wall_s": 0.22932604199741036
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2223,
+          "cnf_vars": 525,
+          "conflicts": 6790,
+          "cpu_s": 0.11590400000000031,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            108701,
+            57552
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 28,
+          "target_x": 108701,
+          "validation_scalar": 38335,
+          "verified_rows": 0,
+          "wall_s": 0.1159778750006808
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2313,
+          "cnf_vars": 540,
+          "conflicts": 14106,
+          "cpu_s": 0.2304930000000001,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            108701,
+            57552
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 28,
+          "target_x": 108701,
+          "validation_scalar": 38335,
+          "verified_rows": 0,
+          "wall_s": 0.23093345800589304
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2183,
+          "cnf_vars": 515,
+          "conflicts": 7190,
+          "cpu_s": 0.1323099999999998,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            83883,
+            29529
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 29,
+          "target_x": 83883,
+          "validation_scalar": 51643,
+          "verified_rows": 0,
+          "wall_s": 0.1322511249964009
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2289,
+          "cnf_vars": 534,
+          "conflicts": 21805,
+          "cpu_s": 0.3896620000000003,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            83883,
+            29529
+          ],
+          "row_keys": [
+            [
+              [
+                67,
+                65586
+              ],
+              [
+                117,
+                17184
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 29,
+          "target_x": 83883,
+          "validation_scalar": 51643,
+          "verified_rows": 1,
+          "wall_s": 0.38952429100027075
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1935,
+          "cnf_vars": 453,
+          "conflicts": 6855,
+          "cpu_s": 0.09819699999999945,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            115521,
+            35593
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 30,
+          "target_x": 115521,
+          "validation_scalar": 14641,
+          "verified_rows": 0,
+          "wall_s": 0.09879654199903598
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2009,
+          "cnf_vars": 464,
+          "conflicts": 13962,
+          "cpu_s": 0.23081899999999933,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            115521,
+            35593
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 30,
+          "target_x": 115521,
+          "validation_scalar": 14641,
+          "verified_rows": 0,
+          "wall_s": 0.23061529200640507
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1839,
+          "cnf_vars": 429,
+          "conflicts": 10132,
+          "cpu_s": 0.1456700000000009,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            7557,
+            54601
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 31,
+          "target_x": 7557,
+          "validation_scalar": 61180,
+          "verified_rows": 0,
+          "wall_s": 0.1459718750047614
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 1889,
+          "cnf_vars": 434,
+          "conflicts": 20947,
+          "cpu_s": 0.36062800000000006,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            7557,
+            54601
+          ],
+          "row_keys": [
+            [
+              [
+                191,
+                65586
+              ],
+              [
+                223,
+                48403
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 31,
+          "target_x": 7557,
+          "validation_scalar": 61180,
+          "verified_rows": 1,
+          "wall_s": 0.36116575000050943
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 991,
+          "cnf_vars": 217,
+          "conflicts": 0,
+          "cpu_s": 0.017192999999999792,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            16385,
+            17048
+          ],
+          "row_keys": [
+            [
+              [
+                8,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 32,
+          "target_x": 16385,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.018319167000299785
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 937,
+          "cnf_vars": 196,
+          "conflicts": 1009,
+          "cpu_s": 0.043044000000000776,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            16385,
+            17048
+          ],
+          "row_keys": [
+            [
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                49,
+                17184
+              ],
+              [
+                243,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 32,
+          "target_x": 16385,
+          "validation_scalar": null,
+          "verified_rows": 2,
+          "wall_s": 0.04626758399535902
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1707,
+          "cnf_vars": 396,
+          "conflicts": 611,
+          "cpu_s": 0.031860999999999084,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            84257,
+            21899
+          ],
+          "row_keys": [
+            [
+              [
+                18,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 33,
+          "target_x": 84257,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.03358520899928408
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 1689,
+          "cnf_vars": 384,
+          "conflicts": 6501,
+          "cpu_s": 0.09626299999999885,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            84257,
+            21899
+          ],
+          "row_keys": [
+            [
+              [
+                18,
+                1
+              ]
+            ],
+            [
+              [
+                40,
+                17184
+              ],
+              [
+                248,
+                65586
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 33,
+          "target_x": 84257,
+          "validation_scalar": null,
+          "verified_rows": 2,
+          "wall_s": 0.09806629200465977
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1867,
+          "cnf_vars": 436,
+          "conflicts": 1187,
+          "cpu_s": 0.05824200000000057,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            16383,
+            32007
+          ],
+          "row_keys": [
+            [
+              [
+                3,
+                65586
+              ],
+              [
+                135,
+                1
+              ]
+            ],
+            [
+              [
+                24,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 34,
+          "target_x": 16383,
+          "validation_scalar": null,
+          "verified_rows": 2,
+          "wall_s": 0.06069595799635863
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2049,
+          "cnf_vars": 474,
+          "conflicts": 6450,
+          "cpu_s": 0.09655699999999959,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            16383,
+            32007
+          ],
+          "row_keys": [
+            [
+              [
+                24,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 34,
+          "target_x": 16383,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.09831737499916926
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2139,
+          "cnf_vars": 504,
+          "conflicts": 4030,
+          "cpu_s": 0.08947100000000105,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            60853,
+            62282
+          ],
+          "row_keys": [
+            [
+              [
+                28,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 35,
+          "target_x": 60853,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.09654479200253263
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2301,
+          "cnf_vars": 537,
+          "conflicts": 20795,
+          "cpu_s": 0.2669099999999998,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            60853,
+            62282
+          ],
+          "row_keys": [
+            [
+              [
+                28,
+                1
+              ]
+            ],
+            [
+              [
+                47,
+                48403
+              ],
+              [
+                61,
+                65586
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 35,
+          "target_x": 60853,
+          "validation_scalar": null,
+          "verified_rows": 2,
+          "wall_s": 0.26806104100251105
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2143,
+          "cnf_vars": 505,
+          "conflicts": 3912,
+          "cpu_s": 0.063583,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            117963,
+            68035
+          ],
+          "row_keys": [
+            [
+              [
+                30,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 36,
+          "target_x": 117963,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.06526191599550657
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2221,
+          "cnf_vars": 517,
+          "conflicts": 8030,
+          "cpu_s": 0.10936799999999891,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            117963,
+            68035
+          ],
+          "row_keys": [
+            [
+              [
+                30,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 36,
+          "target_x": 117963,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.11040391700225882
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1991,
+          "cnf_vars": 467,
+          "conflicts": 4281,
+          "cpu_s": 0.07848600000000067,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            48057,
+            10552
+          ],
+          "row_keys": [
+            [
+              [
+                34,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 37,
+          "target_x": 48057,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.08075641700270353
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2145,
+          "cnf_vars": 498,
+          "conflicts": 7937,
+          "cpu_s": 0.13464000000000131,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            48057,
+            10552
+          ],
+          "row_keys": [
+            [
+              [
+                34,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 37,
+          "target_x": 48057,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.1471757919935044
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2359,
+          "cnf_vars": 559,
+          "conflicts": 6943,
+          "cpu_s": 0.1374749999999998,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            85373,
+            121133
+          ],
+          "row_keys": [
+            [
+              [
+                38,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 38,
+          "target_x": 85373,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.13817595900036395
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2501,
+          "cnf_vars": 587,
+          "conflicts": 15025,
+          "cpu_s": 0.29207500000000064,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            85373,
+            121133
+          ],
+          "row_keys": [
+            [
+              [
+                38,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 38,
+          "target_x": 85373,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.29216024999914225
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1439,
+          "cnf_vars": 329,
+          "conflicts": 1115,
+          "cpu_s": 0.0341549999999991,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            5461,
+            68719
+          ],
+          "row_keys": [
+            [
+              [
+                40,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 39,
+          "target_x": 5461,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.03539133300364483
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 1489,
+          "cnf_vars": 334,
+          "conflicts": 4043,
+          "cpu_s": 0.07237900000000003,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            5461,
+            68719
+          ],
+          "row_keys": [
+            [
+              [
+                40,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 39,
+          "target_x": 5461,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.07385983399581164
+        }
+      ]
+    },
+    {
+      "base_setup_wall_s": 0.4510326250019716,
+      "base_x_count": 264,
+      "controls": [
+        {
+          "bsgs": {
+            "cpu_s": 0.003947000000000145,
+            "recovered_scalar": 96698,
+            "wall_s": 0.003946916003769729
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.01395300000000077,
+              "row_keys": [
+                [
+                  [
+                    429,
+                    89062
+                  ],
+                  [
+                    471,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.013952374996733852
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.00617399999999968,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006175665999762714
+            }
+          },
+          "stratum": "random",
+          "target_index": 0
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.004111999999999227,
+            "recovered_scalar": 89813,
+            "wall_s": 0.004124334001971874
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015062999999999604,
+              "row_keys": [
+                [
+                  [
+                    70,
+                    130872
+                  ],
+                  [
+                    92,
+                    41811
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.015089291002368554
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006822000000001438,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0068424999990384094
+            }
+          },
+          "stratum": "random",
+          "target_index": 1
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0031169999999995923,
+            "recovered_scalar": 37264,
+            "wall_s": 0.0031161249935394153
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015029000000000181,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.01503495799988741
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006365999999999872,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006365041001117788
+            }
+          },
+          "stratum": "random",
+          "target_index": 2
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003992000000000218,
+            "recovered_scalar": 86387,
+            "wall_s": 0.003992500001913868
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.01442000000000121,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.014431584000703879
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006572000000000244,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0065822500037029386
+            }
+          },
+          "stratum": "random",
+          "target_index": 3
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003619000000000483,
+            "recovered_scalar": 73222,
+            "wall_s": 0.003619249997427687
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014454000000000633,
+              "row_keys": [
+                [
+                  [
+                    103,
+                    130872
+                  ],
+                  [
+                    311,
+                    41811
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.014453042000241112
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006408000000000413,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006408042005205061
+            }
+          },
+          "stratum": "random",
+          "target_index": 4
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003247,
+            "recovered_scalar": 50825,
+            "wall_s": 0.003246792002755683
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014237000000001387,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.014235875001759268
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006420999999999566,
+              "row_keys": [
+                [
+                  [
+                    8,
+                    1
+                  ],
+                  [
+                    302,
+                    130872
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.00642162500298582
+            }
+          },
+          "stratum": "random",
+          "target_index": 5
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0031989999999986196,
+            "recovered_scalar": 47398,
+            "wall_s": 0.0031976669997675344
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014893000000000711,
+              "row_keys": [
+                [
+                  [
+                    393,
+                    89062
+                  ],
+                  [
+                    457,
+                    130872
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.014927541000361089
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006483000000001127,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006483291996119078
+            }
+          },
+          "stratum": "random",
+          "target_index": 6
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.004210999999999743,
+            "recovered_scalar": 98033,
+            "wall_s": 0.004211999999824911
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014925999999999107,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.014936792002117727
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006621000000000876,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006620000000111759
+            }
+          },
+          "stratum": "random",
+          "target_index": 7
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003956000000000515,
+            "recovered_scalar": 81465,
+            "wall_s": 0.003955083004257176
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015990999999999644,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.016006666999601293
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006733000000000544,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006750541993824299
+            }
+          },
+          "stratum": "random",
+          "target_index": 8
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.004228000000001231,
+            "recovered_scalar": 106843,
+            "wall_s": 0.004226958000799641
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015972999999998905,
+              "row_keys": [
+                [
+                  [
+                    207,
+                    41811
+                  ],
+                  [
+                    433,
+                    130872
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.015998792005120777
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006386000000000891,
+              "row_keys": [
+                [
+                  [
+                    43,
+                    130872
+                  ],
+                  [
+                    117,
+                    130872
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006393083000148181
+            }
+          },
+          "stratum": "random",
+          "target_index": 9
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.00358300000000078,
+            "recovered_scalar": 52918,
+            "wall_s": 0.003598499999498017
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.03459000000000145,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.03466450000269106
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.00695699999999988,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.007034124995698221
+            }
+          },
+          "stratum": "random",
+          "target_index": 10
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.002548000000000883,
+            "recovered_scalar": 485,
+            "wall_s": 0.002555582999775652
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015140000000000597,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.015158416994381696
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006735000000000824,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006740791999618523
+            }
+          },
+          "stratum": "random",
+          "target_index": 11
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.004608999999998531,
+            "recovered_scalar": 128574,
+            "wall_s": 0.004609707997587975
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014960000000000306,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.014991999996709637
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006653999999999272,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006663667001703288
+            }
+          },
+          "stratum": "random",
+          "target_index": 12
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003531000000000617,
+            "recovered_scalar": 61710,
+            "wall_s": 0.003530209003656637
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014946000000000126,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.014965582995500881
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006648000000000209,
+              "row_keys": [
+                [
+                  [
+                    153,
+                    1
+                  ],
+                  [
+                    389,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006648292001045775
+            }
+          },
+          "stratum": "random",
+          "target_index": 13
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0030780000000003582,
+            "recovered_scalar": 33474,
+            "wall_s": 0.0030777919964748435
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014992999999998702,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.015066416999616195
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006449999999999179,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006449374996009283
+            }
+          },
+          "stratum": "random",
+          "target_index": 14
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.00414099999999884,
+            "recovered_scalar": 97474,
+            "wall_s": 0.00414075000298908
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.0145079999999993,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0145072910017916
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006651999999998992,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006656666999333538
+            }
+          },
+          "stratum": "random",
+          "target_index": 15
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.00434300000000043,
+            "recovered_scalar": 114929,
+            "wall_s": 0.004343291999248322
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014231000000000549,
+              "row_keys": [
+                [
+                  [
+                    266,
+                    1
+                  ],
+                  [
+                    450,
+                    41811
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.014230957996915095
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006387999999999394,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0063879169974825345
+            }
+          },
+          "stratum": "random",
+          "target_index": 16
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003788999999999376,
+            "recovered_scalar": 83877,
+            "wall_s": 0.0037888750011916272
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014096999999999582,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.014096834005613346
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006374999999998465,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0063744159997440875
+            }
+          },
+          "stratum": "random",
+          "target_index": 17
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0039639999999998565,
+            "recovered_scalar": 85650,
+            "wall_s": 0.003981624999141786
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014806000000000097,
+              "row_keys": [
+                [
+                  [
+                    130,
+                    1
+                  ],
+                  [
+                    292,
+                    89062
+                  ]
+                ],
+                [
+                  [
+                    334,
+                    1
+                  ],
+                  [
+                    424,
+                    89062
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.014834667003015056
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006684999999999164,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006691499998851214
+            }
+          },
+          "stratum": "random",
+          "target_index": 18
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0036050000000003024,
+            "recovered_scalar": 66826,
+            "wall_s": 0.0036046669993083924
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014757000000001241,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.014773875001992565
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006565000000000154,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006563374998222571
+            }
+          },
+          "stratum": "random",
+          "target_index": 19
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0042029999999986245,
+            "recovered_scalar": 93488,
+            "wall_s": 0.004215374996419996
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014939999999999287,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.014939541993953753
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006840000000000401,
+              "row_keys": [
+                [
+                  [
+                    178,
+                    1
+                  ],
+                  [
+                    292,
+                    130872
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006849290999525692
+            }
+          },
+          "stratum": "random",
+          "target_index": 20
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003647000000000844,
+            "recovered_scalar": 58291,
+            "wall_s": 0.003653708001365885
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015102999999999867,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.01513537500431994
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006816999999999851,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.0068245000002207235
+            }
+          },
+          "stratum": "random",
+          "target_index": 21
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.004122999999999877,
+            "recovered_scalar": 84027,
+            "wall_s": 0.004122375001315959
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015509999999999025,
+              "row_keys": [
+                [
+                  [
+                    158,
+                    130872
+                  ],
+                  [
+                    424,
+                    89062
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.015515958002652042
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.007066000000000017,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.007066250000207219
+            }
+          },
+          "stratum": "random",
+          "target_index": 22
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003555000000000419,
+            "recovered_scalar": 59793,
+            "wall_s": 0.003555166993464809
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014997000000001037,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.015016707999166101
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006453999999999738,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006458458003180567
+            }
+          },
+          "stratum": "random",
+          "target_index": 23
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003132000000000801,
+            "recovered_scalar": 40833,
+            "wall_s": 0.003131375000521075
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014299999999998647,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.014298625006631482
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006470000000000198,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006470542000897694
+            }
+          },
+          "stratum": "random",
+          "target_index": 24
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.004387999999998726,
+            "recovered_scalar": 106290,
+            "wall_s": 0.004387124994536862
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.01548000000000016,
+              "row_keys": [
+                [
+                  [
+                    21,
+                    1
+                  ],
+                  [
+                    113,
+                    89062
+                  ]
+                ],
+                [
+                  [
+                    349,
+                    1
+                  ],
+                  [
+                    415,
+                    41811
+                  ]
+                ],
+                [
+                  [
+                    401,
+                    89062
+                  ],
+                  [
+                    433,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 3,
+              "wall_s": 0.015495333995204419
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006937999999999889,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.00694770800328115
+            }
+          },
+          "stratum": "random",
+          "target_index": 25
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0029599999999998516,
+            "recovered_scalar": 27603,
+            "wall_s": 0.0029600830021081492
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015020000000001588,
+              "row_keys": [
+                [
+                  [
+                    154,
+                    130872
+                  ],
+                  [
+                    280,
+                    41811
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.015036333999887574
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006612999999999758,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006623291999858338
+            }
+          },
+          "stratum": "random",
+          "target_index": 26
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003842000000000567,
+            "recovered_scalar": 87858,
+            "wall_s": 0.0038427919935202226
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015419999999998879,
+              "row_keys": [
+                [
+                  [
+                    6,
+                    89062
+                  ],
+                  [
+                    456,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.015454667001904454
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006961000000000439,
+              "row_keys": [
+                [
+                  [
+                    20,
+                    1
+                  ],
+                  [
+                    456,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006971417002205271
+            }
+          },
+          "stratum": "random",
+          "target_index": 27
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.002712000000000714,
+            "recovered_scalar": 11078,
+            "wall_s": 0.0027169999957550317
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014894999999999214,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.014921292000508402
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006842000000000681,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.006852874998003244
+            }
+          },
+          "stratum": "random",
+          "target_index": 28
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.003206999999999738,
+            "recovered_scalar": 38417,
+            "wall_s": 0.003205916997103486
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015569000000001054,
+              "row_keys": [
+                [
+                  [
+                    21,
+                    130872
+                  ],
+                  [
+                    97,
+                    89062
+                  ]
+                ],
+                [
+                  [
+                    109,
+                    41811
+                  ],
+                  [
+                    445,
+                    130872
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.015620082995155826
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006943000000001476,
+              "row_keys": [
+                [
+                  [
+                    66,
+                    1
+                  ],
+                  [
+                    200,
+                    130872
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006950457995117176
+            }
+          },
+          "stratum": "random",
+          "target_index": 29
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0041399999999995885,
+            "recovered_scalar": 88144,
+            "wall_s": 0.004148459003772587
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.0152909999999995,
+              "row_keys": [
+                [
+                  [
+                    166,
+                    89062
+                  ],
+                  [
+                    490,
+                    130872
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.015298250000341795
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006505999999999901,
+              "row_keys": [
+                [
+                  [
+                    97,
+                    130872
+                  ],
+                  [
+                    391,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006506958001409657
+            }
+          },
+          "stratum": "random",
+          "target_index": 30
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.004476000000000369,
+            "recovered_scalar": 115936,
+            "wall_s": 0.004484542005229741
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014458000000001192,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.01447724999889033
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006800000000000139,
+              "row_keys": [],
+              "rows": 0,
+              "wall_s": 0.00682237499859184
+            }
+          },
+          "stratum": "random",
+          "target_index": 31
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0042330000000010415,
+            "recovered_scalar": 101458,
+            "wall_s": 0.0042330409996793605
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015390000000000015,
+              "row_keys": [
+                [
+                  [
+                    6,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    215,
+                    89062
+                  ],
+                  [
+                    453,
+                    130872
+                  ]
+                ],
+                [
+                  [
+                    450,
+                    41811
+                  ],
+                  [
+                    460,
+                    130872
+                  ]
+                ]
+              ],
+              "rows": 3,
+              "wall_s": 0.015459791000466794
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006432000000000215,
+              "row_keys": [
+                [
+                  [
+                    6,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006444332997489255
+            }
+          },
+          "stratum": "planted",
+          "target_index": 32
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0035650000000000404,
+            "recovered_scalar": 56386,
+            "wall_s": 0.003569250002328772
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015324000000001448,
+              "row_keys": [
+                [
+                  [
+                    8,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    232,
+                    1
+                  ],
+                  [
+                    362,
+                    41811
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.015346790998592041
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0069829999999999615,
+              "row_keys": [
+                [
+                  [
+                    8,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006990082998527214
+            }
+          },
+          "stratum": "planted",
+          "target_index": 33
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0035559999999996705,
+            "recovered_scalar": 56984,
+            "wall_s": 0.003564874998119194
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.01594000000000051,
+              "row_keys": [
+                [
+                  [
+                    6,
+                    89062
+                  ]
+                ],
+                [
+                  [
+                    20,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.015965166996465996
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006854000000000582,
+              "row_keys": [
+                [
+                  [
+                    20,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    32,
+                    130872
+                  ],
+                  [
+                    212,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.006853334001789335
+            }
+          },
+          "stratum": "planted",
+          "target_index": 34
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.004300000000000637,
+            "recovered_scalar": 100976,
+            "wall_s": 0.00429962500493275
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.01530499999999968,
+              "row_keys": [
+                [
+                  [
+                    26,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.015328834000683855
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006757999999999598,
+              "row_keys": [
+                [
+                  [
+                    26,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006769125000573695
+            }
+          },
+          "stratum": "planted",
+          "target_index": 35
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.004148000000000707,
+            "recovered_scalar": 86459,
+            "wall_s": 0.004149291999056004
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015449000000000268,
+              "row_keys": [
+                [
+                  [
+                    6,
+                    41811
+                  ],
+                  [
+                    212,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    32,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.015470624995941762
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006925999999999988,
+              "row_keys": [
+                [
+                  [
+                    20,
+                    130872
+                  ],
+                  [
+                    212,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    32,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.00693745900207432
+            }
+          },
+          "stratum": "planted",
+          "target_index": 36
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.0031610000000004135,
+            "recovered_scalar": 41255,
+            "wall_s": 0.003161499997077044
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.015118000000001075,
+              "row_keys": [
+                [
+                  [
+                    34,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.015135124995140359
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.0066030000000001365,
+              "row_keys": [
+                [
+                  [
+                    34,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.006602207999094389
+            }
+          },
+          "stratum": "planted",
+          "target_index": 37
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.00417500000000004,
+            "recovered_scalar": 100097,
+            "wall_s": 0.004174208996118978
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.014689000000000618,
+              "row_keys": [
+                [
+                  [
+                    36,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.014687458002299536
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.006537999999999045,
+              "row_keys": [
+                [
+                  [
+                    36,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.0065382080065319315
+            }
+          },
+          "stratum": "planted",
+          "target_index": 38
+        },
+        {
+          "bsgs": {
+            "cpu_s": 0.004592999999999847,
+            "recovered_scalar": 116689,
+            "wall_s": 0.004593166995618958
+          },
+          "direct": {
+            "horner": {
+              "arm": "horner",
+              "cpu_s": 0.016631999999999536,
+              "row_keys": [
+                [
+                  [
+                    44,
+                    1
+                  ]
+                ]
+              ],
+              "rows": 1,
+              "wall_s": 0.016652792000968475
+            },
+            "ordinary": {
+              "arm": "ordinary",
+              "cpu_s": 0.00663499999999928,
+              "row_keys": [
+                [
+                  [
+                    44,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    267,
+                    1
+                  ],
+                  [
+                    313,
+                    130872
+                  ]
+                ]
+              ],
+              "rows": 2,
+              "wall_s": 0.006642499996814877
+            }
+          },
+          "stratum": "planted",
+          "target_index": 39
+        }
+      ],
+      "direct_index_setup_wall_s": 8.241651958000148,
+      "ell": 9,
+      "n": 19,
+      "records": [
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 4306,
+          "cnf_vars": 996,
+          "conflicts": 39929,
+          "cpu_s": 0.6253320000000002,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            514563,
+            407587
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 0,
+          "target_x": 514563,
+          "validation_scalar": 96698,
+          "verified_rows": 0,
+          "wall_s": 0.6251469589988119
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4880,
+          "cnf_vars": 1131,
+          "conflicts": 152494,
+          "cpu_s": 2.499906999999998,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            514563,
+            407587
+          ],
+          "row_keys": [
+            [
+              [
+                429,
+                89062
+              ],
+              [
+                471,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 0,
+          "target_x": 514563,
+          "validation_scalar": 96698,
+          "verified_rows": 1,
+          "wall_s": 2.5000292499971692
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3354,
+          "cnf_vars": 758,
+          "conflicts": 37788,
+          "cpu_s": 0.602950000000001,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            181125,
+            470725
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 1,
+          "target_x": 181125,
+          "validation_scalar": 89813,
+          "verified_rows": 0,
+          "wall_s": 0.6028727909942972
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3804,
+          "cnf_vars": 862,
+          "conflicts": 74676,
+          "cpu_s": 1.2805020000000003,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            181125,
+            470725
+          ],
+          "row_keys": [
+            [
+              [
+                70,
+                130872
+              ],
+              [
+                92,
+                41811
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 1,
+          "target_x": 181125,
+          "validation_scalar": 89813,
+          "verified_rows": 1,
+          "wall_s": 1.2825798339981702
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2802,
+          "cnf_vars": 620,
+          "conflicts": 23988,
+          "cpu_s": 0.40115800000000185,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            329220,
+            299044
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 2,
+          "target_x": 329220,
+          "validation_scalar": 37264,
+          "verified_rows": 0,
+          "wall_s": 0.40215854100097204
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3116,
+          "cnf_vars": 690,
+          "conflicts": 60880,
+          "cpu_s": 0.8545180000000012,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            329220,
+            299044
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 2,
+          "target_x": 329220,
+          "validation_scalar": 37264,
+          "verified_rows": 0,
+          "wall_s": 0.8535605829965789
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3682,
+          "cnf_vars": 840,
+          "conflicts": 34623,
+          "cpu_s": 0.5896359999999992,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            209975,
+            256995
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 3,
+          "target_x": 209975,
+          "validation_scalar": 86387,
+          "verified_rows": 0,
+          "wall_s": 0.5897362499963492
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4216,
+          "cnf_vars": 965,
+          "conflicts": 65905,
+          "cpu_s": 1.0586459999999973,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            209975,
+            256995
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 3,
+          "target_x": 209975,
+          "validation_scalar": 86387,
+          "verified_rows": 0,
+          "wall_s": 1.057752332999371
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3046,
+          "cnf_vars": 681,
+          "conflicts": 33876,
+          "cpu_s": 0.5200790000000013,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            205361,
+            200621
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 4,
+          "target_x": 205361,
+          "validation_scalar": 73222,
+          "verified_rows": 0,
+          "wall_s": 0.5197944579995237
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3456,
+          "cnf_vars": 775,
+          "conflicts": 131367,
+          "cpu_s": 2.0920539999999987,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            205361,
+            200621
+          ],
+          "row_keys": [
+            [
+              [
+                103,
+                130872
+              ],
+              [
+                311,
+                41811
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 4,
+          "target_x": 205361,
+          "validation_scalar": 73222,
+          "verified_rows": 1,
+          "wall_s": 2.0926698749972275
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3838,
+          "cnf_vars": 879,
+          "conflicts": 37638,
+          "cpu_s": 0.6396490000000007,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            463919,
+            384090
+          ],
+          "row_keys": [
+            [
+              [
+                8,
+                1
+              ],
+              [
+                302,
+                130872
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 5,
+          "target_x": 463919,
+          "validation_scalar": 50825,
+          "verified_rows": 1,
+          "wall_s": 0.6397985829971731
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4356,
+          "cnf_vars": 1000,
+          "conflicts": 59508,
+          "cpu_s": 0.8713060000000024,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            463919,
+            384090
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 5,
+          "target_x": 463919,
+          "validation_scalar": 50825,
+          "verified_rows": 0,
+          "wall_s": 0.8712907079971046
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3098,
+          "cnf_vars": 694,
+          "conflicts": 31281,
+          "cpu_s": 0.48939999999999917,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            133613,
+            361287
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 6,
+          "target_x": 133613,
+          "validation_scalar": 47398,
+          "verified_rows": 0,
+          "wall_s": 0.4905964589997893
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3608,
+          "cnf_vars": 813,
+          "conflicts": 103074,
+          "cpu_s": 1.61523,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            133613,
+            361287
+          ],
+          "row_keys": [
+            [
+              [
+                393,
+                89062
+              ],
+              [
+                457,
+                130872
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 6,
+          "target_x": 133613,
+          "validation_scalar": 47398,
+          "verified_rows": 1,
+          "wall_s": 1.61483558400505
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2786,
+          "cnf_vars": 616,
+          "conflicts": 23240,
+          "cpu_s": 0.3711399999999996,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            17246,
+            440459
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 7,
+          "target_x": 17246,
+          "validation_scalar": 98033,
+          "verified_rows": 0,
+          "wall_s": 0.37133149999863235
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3156,
+          "cnf_vars": 700,
+          "conflicts": 56364,
+          "cpu_s": 0.8461650000000034,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            17246,
+            440459
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 7,
+          "target_x": 17246,
+          "validation_scalar": 98033,
+          "verified_rows": 0,
+          "wall_s": 0.8467102919967147
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3742,
+          "cnf_vars": 855,
+          "conflicts": 37556,
+          "cpu_s": 0.6406179999999986,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            210503,
+            202744
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 8,
+          "target_x": 210503,
+          "validation_scalar": 81465,
+          "verified_rows": 0,
+          "wall_s": 0.6404285419994267
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4308,
+          "cnf_vars": 988,
+          "conflicts": 72344,
+          "cpu_s": 1.289603000000001,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            210503,
+            202744
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 8,
+          "target_x": 210503,
+          "validation_scalar": 81465,
+          "verified_rows": 0,
+          "wall_s": 1.2903074999994715
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3066,
+          "cnf_vars": 686,
+          "conflicts": 52438,
+          "cpu_s": 0.871496999999996,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            51884,
+            380274
+          ],
+          "row_keys": [
+            [
+              [
+                43,
+                130872
+              ],
+              [
+                117,
+                130872
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 9,
+          "target_x": 51884,
+          "validation_scalar": 106843,
+          "verified_rows": 1,
+          "wall_s": 0.8715337500034366
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3548,
+          "cnf_vars": 798,
+          "conflicts": 110081,
+          "cpu_s": 1.7824540000000038,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            51884,
+            380274
+          ],
+          "row_keys": [
+            [
+              [
+                207,
+                41811
+              ],
+              [
+                433,
+                130872
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 9,
+          "target_x": 51884,
+          "validation_scalar": 106843,
+          "verified_rows": 1,
+          "wall_s": 1.78189654200105
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3874,
+          "cnf_vars": 888,
+          "conflicts": 23115,
+          "cpu_s": 0.38970699999999553,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            223773,
+            347513
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 10,
+          "target_x": 223773,
+          "validation_scalar": 52918,
+          "verified_rows": 0,
+          "wall_s": 0.3896267500022077
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4404,
+          "cnf_vars": 1012,
+          "conflicts": 62420,
+          "cpu_s": 0.8995230000000032,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            223773,
+            347513
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 10,
+          "target_x": 223773,
+          "validation_scalar": 52918,
+          "verified_rows": 0,
+          "wall_s": 0.9068091659937636
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 4266,
+          "cnf_vars": 986,
+          "conflicts": 38893,
+          "cpu_s": 0.6558049999999941,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            479925,
+            397658
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 11,
+          "target_x": 479925,
+          "validation_scalar": 485,
+          "verified_rows": 0,
+          "wall_s": 0.6555613750024349
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4756,
+          "cnf_vars": 1100,
+          "conflicts": 69653,
+          "cpu_s": 1.1666710000000045,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            479925,
+            397658
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 11,
+          "target_x": 479925,
+          "validation_scalar": 485,
+          "verified_rows": 0,
+          "wall_s": 1.1686353749973932
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3834,
+          "cnf_vars": 878,
+          "conflicts": 36551,
+          "cpu_s": 0.6230969999999947,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            210745,
+            483125
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 12,
+          "target_x": 210745,
+          "validation_scalar": 128574,
+          "verified_rows": 0,
+          "wall_s": 0.6245089590011048
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4508,
+          "cnf_vars": 1038,
+          "conflicts": 70463,
+          "cpu_s": 1.1787250000000016,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            210745,
+            483125
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 12,
+          "target_x": 210745,
+          "validation_scalar": 128574,
+          "verified_rows": 0,
+          "wall_s": 1.1823263750047772
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 4110,
+          "cnf_vars": 947,
+          "conflicts": 59579,
+          "cpu_s": 1.0437960000000004,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            357662,
+            69279
+          ],
+          "row_keys": [
+            [
+              [
+                153,
+                1
+              ],
+              [
+                389,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 13,
+          "target_x": 357662,
+          "validation_scalar": 61710,
+          "verified_rows": 1,
+          "wall_s": 1.0435143750000861
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4684,
+          "cnf_vars": 1082,
+          "conflicts": 63597,
+          "cpu_s": 1.0034570000000047,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            357662,
+            69279
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 13,
+          "target_x": 357662,
+          "validation_scalar": 61710,
+          "verified_rows": 0,
+          "wall_s": 1.0023825839962228
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3034,
+          "cnf_vars": 678,
+          "conflicts": 14933,
+          "cpu_s": 0.24324299999999643,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            394569,
+            376419
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 14,
+          "target_x": 394569,
+          "validation_scalar": 33474,
+          "verified_rows": 0,
+          "wall_s": 0.2431651669976418
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3404,
+          "cnf_vars": 762,
+          "conflicts": 40601,
+          "cpu_s": 0.5437120000000021,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            394569,
+            376419
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 14,
+          "target_x": 394569,
+          "validation_scalar": 33474,
+          "verified_rows": 0,
+          "wall_s": 0.5430016250029439
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2906,
+          "cnf_vars": 646,
+          "conflicts": 23375,
+          "cpu_s": 0.35079300000000163,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            90260,
+            454304
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 15,
+          "target_x": 90260,
+          "validation_scalar": 97474,
+          "verified_rows": 0,
+          "wall_s": 0.35148566700081574
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3212,
+          "cnf_vars": 714,
+          "conflicts": 47540,
+          "cpu_s": 0.647613,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            90260,
+            454304
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 15,
+          "target_x": 90260,
+          "validation_scalar": 97474,
+          "verified_rows": 0,
+          "wall_s": 0.647711541998433
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 4314,
+          "cnf_vars": 998,
+          "conflicts": 39701,
+          "cpu_s": 0.7299890000000001,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            509349,
+            90838
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 16,
+          "target_x": 509349,
+          "validation_scalar": 114929,
+          "verified_rows": 0,
+          "wall_s": 0.7302399160034838
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4980,
+          "cnf_vars": 1156,
+          "conflicts": 103612,
+          "cpu_s": 1.701713999999998,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            509349,
+            90838
+          ],
+          "row_keys": [
+            [
+              [
+                266,
+                1
+              ],
+              [
+                450,
+                41811
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 16,
+          "target_x": 509349,
+          "validation_scalar": 114929,
+          "verified_rows": 1,
+          "wall_s": 1.7014758329969482
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 4006,
+          "cnf_vars": 921,
+          "conflicts": 39803,
+          "cpu_s": 0.652748999999998,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            110574,
+            417961
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 17,
+          "target_x": 110574,
+          "validation_scalar": 83877,
+          "verified_rows": 0,
+          "wall_s": 0.6524529169982998
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4792,
+          "cnf_vars": 1109,
+          "conflicts": 76789,
+          "cpu_s": 1.2597360000000015,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            110574,
+            417961
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 17,
+          "target_x": 110574,
+          "validation_scalar": 83877,
+          "verified_rows": 0,
+          "wall_s": 1.2601806250022491
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3614,
+          "cnf_vars": 823,
+          "conflicts": 35393,
+          "cpu_s": 0.5722640000000058,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            62460,
+            5348
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 18,
+          "target_x": 62460,
+          "validation_scalar": 85650,
+          "verified_rows": 0,
+          "wall_s": 0.5724215410009492
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4260,
+          "cnf_vars": 976,
+          "conflicts": 143028,
+          "cpu_s": 2.3121649999999967,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            62460,
+            5348
+          ],
+          "row_keys": [
+            [
+              [
+                130,
+                1
+              ],
+              [
+                292,
+                89062
+              ]
+            ],
+            [
+              [
+                334,
+                1
+              ],
+              [
+                424,
+                89062
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 18,
+          "target_x": 62460,
+          "validation_scalar": 85650,
+          "verified_rows": 2,
+          "wall_s": 2.311547500001325
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3590,
+          "cnf_vars": 817,
+          "conflicts": 37472,
+          "cpu_s": 0.6545620000000025,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            310316,
+            125015
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 19,
+          "target_x": 310316,
+          "validation_scalar": 66826,
+          "verified_rows": 0,
+          "wall_s": 0.6550327919976553
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4092,
+          "cnf_vars": 934,
+          "conflicts": 73907,
+          "cpu_s": 1.263982999999996,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            310316,
+            125015
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 19,
+          "target_x": 310316,
+          "validation_scalar": 66826,
+          "verified_rows": 0,
+          "wall_s": 1.2636473749953439
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 4178,
+          "cnf_vars": 964,
+          "conflicts": 75655,
+          "cpu_s": 1.191263000000003,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            224179,
+            276191
+          ],
+          "row_keys": [
+            [
+              [
+                178,
+                1
+              ],
+              [
+                292,
+                130872
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 20,
+          "target_x": 224179,
+          "validation_scalar": 93488,
+          "verified_rows": 1,
+          "wall_s": 1.190564207994612
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4804,
+          "cnf_vars": 1112,
+          "conflicts": 80011,
+          "cpu_s": 1.2887849999999985,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            224179,
+            276191
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 20,
+          "target_x": 224179,
+          "validation_scalar": 93488,
+          "verified_rows": 0,
+          "wall_s": 1.288048708003771
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 4022,
+          "cnf_vars": 925,
+          "conflicts": 35178,
+          "cpu_s": 0.6068140000000005,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            223737,
+            403931
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 21,
+          "target_x": 223737,
+          "validation_scalar": 58291,
+          "verified_rows": 0,
+          "wall_s": 0.846893584006466
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4724,
+          "cnf_vars": 1092,
+          "conflicts": 63958,
+          "cpu_s": 0.9924070000000014,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            223737,
+            403931
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 21,
+          "target_x": 223737,
+          "validation_scalar": 58291,
+          "verified_rows": 0,
+          "wall_s": 0.9934144579965505
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3286,
+          "cnf_vars": 741,
+          "conflicts": 21988,
+          "cpu_s": 0.3495980000000022,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            315474,
+            46477
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 22,
+          "target_x": 315474,
+          "validation_scalar": 84027,
+          "verified_rows": 0,
+          "wall_s": 0.349520208001195
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3636,
+          "cnf_vars": 820,
+          "conflicts": 72316,
+          "cpu_s": 1.062300999999999,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            315474,
+            46477
+          ],
+          "row_keys": [
+            [
+              [
+                158,
+                130872
+              ],
+              [
+                424,
+                89062
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 22,
+          "target_x": 315474,
+          "validation_scalar": 84027,
+          "verified_rows": 1,
+          "wall_s": 1.0624625829950674
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3946,
+          "cnf_vars": 906,
+          "conflicts": 37490,
+          "cpu_s": 0.6128390000000004,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            432437,
+            204248
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 23,
+          "target_x": 432437,
+          "validation_scalar": 59793,
+          "verified_rows": 0,
+          "wall_s": 0.6126521670012153
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4524,
+          "cnf_vars": 1042,
+          "conflicts": 66752,
+          "cpu_s": 1.1190829999999967,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            432437,
+            204248
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 23,
+          "target_x": 432437,
+          "validation_scalar": 59793,
+          "verified_rows": 0,
+          "wall_s": 1.1188587500000722
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 4074,
+          "cnf_vars": 938,
+          "conflicts": 32940,
+          "cpu_s": 0.5246959999999968,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            465501,
+            482112
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 24,
+          "target_x": 465501,
+          "validation_scalar": 40833,
+          "verified_rows": 0,
+          "wall_s": 0.5247511670022504
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4708,
+          "cnf_vars": 1088,
+          "conflicts": 64155,
+          "cpu_s": 0.9857470000000048,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            465501,
+            482112
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 24,
+          "target_x": 465501,
+          "validation_scalar": 40833,
+          "verified_rows": 0,
+          "wall_s": 0.9849630410026293
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3838,
+          "cnf_vars": 879,
+          "conflicts": 37354,
+          "cpu_s": 0.6379019999999999,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            317670,
+            388448
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 25,
+          "target_x": 317670,
+          "validation_scalar": 106290,
+          "verified_rows": 0,
+          "wall_s": 0.6373105410020798
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4372,
+          "cnf_vars": 1004,
+          "conflicts": 96004,
+          "cpu_s": 1.7562499999999952,
+          "expected_models": 3,
+          "models": 3,
+          "public_target": [
+            317670,
+            388448
+          ],
+          "row_keys": [
+            [
+              [
+                21,
+                1
+              ],
+              [
+                113,
+                89062
+              ]
+            ],
+            [
+              [
+                349,
+                1
+              ],
+              [
+                415,
+                41811
+              ]
+            ],
+            [
+              [
+                401,
+                89062
+              ],
+              [
+                433,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 25,
+          "target_x": 317670,
+          "validation_scalar": 106290,
+          "verified_rows": 3,
+          "wall_s": 1.757224666995171
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3454,
+          "cnf_vars": 783,
+          "conflicts": 13683,
+          "cpu_s": 0.25982400000000305,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            229839,
+            421239
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 26,
+          "target_x": 229839,
+          "validation_scalar": 27603,
+          "verified_rows": 0,
+          "wall_s": 0.2598400000060792
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3996,
+          "cnf_vars": 910,
+          "conflicts": 56141,
+          "cpu_s": 0.8842559999999997,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            229839,
+            421239
+          ],
+          "row_keys": [
+            [
+              [
+                154,
+                130872
+              ],
+              [
+                280,
+                41811
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 26,
+          "target_x": 229839,
+          "validation_scalar": 27603,
+          "verified_rows": 1,
+          "wall_s": 0.8836436249985127
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3734,
+          "cnf_vars": 853,
+          "conflicts": 37894,
+          "cpu_s": 0.7092440000000033,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            224323,
+            333389
+          ],
+          "row_keys": [
+            [
+              [
+                20,
+                1
+              ],
+              [
+                456,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 27,
+          "target_x": 224323,
+          "validation_scalar": 87858,
+          "verified_rows": 1,
+          "wall_s": 0.7104584580010851
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4188,
+          "cnf_vars": 958,
+          "conflicts": 74911,
+          "cpu_s": 1.2781320000000014,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            224323,
+            333389
+          ],
+          "row_keys": [
+            [
+              [
+                6,
+                89062
+              ],
+              [
+                456,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 27,
+          "target_x": 224323,
+          "validation_scalar": 87858,
+          "verified_rows": 1,
+          "wall_s": 1.2849781670010998
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2826,
+          "cnf_vars": 626,
+          "conflicts": 22260,
+          "cpu_s": 0.34217599999999415,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            311426,
+            310951
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 28,
+          "target_x": 311426,
+          "validation_scalar": 11078,
+          "verified_rows": 0,
+          "wall_s": 0.34204558299825294
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3128,
+          "cnf_vars": 693,
+          "conflicts": 44440,
+          "cpu_s": 0.6210220000000047,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            311426,
+            310951
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 28,
+          "target_x": 311426,
+          "validation_scalar": 11078,
+          "verified_rows": 0,
+          "wall_s": 0.6208557080026367
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3594,
+          "cnf_vars": 818,
+          "conflicts": 33806,
+          "cpu_s": 0.5681969999999917,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            322640,
+            431359
+          ],
+          "row_keys": [
+            [
+              [
+                66,
+                1
+              ],
+              [
+                200,
+                130872
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 29,
+          "target_x": 322640,
+          "validation_scalar": 38417,
+          "verified_rows": 1,
+          "wall_s": 0.5685816669938504
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4056,
+          "cnf_vars": 925,
+          "conflicts": 112558,
+          "cpu_s": 1.6622749999999993,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            322640,
+            431359
+          ],
+          "row_keys": [
+            [
+              [
+                21,
+                130872
+              ],
+              [
+                97,
+                89062
+              ]
+            ],
+            [
+              [
+                109,
+                41811
+              ],
+              [
+                445,
+                130872
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 29,
+          "target_x": 322640,
+          "validation_scalar": 38417,
+          "verified_rows": 2,
+          "wall_s": 1.6626902089992655
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 4334,
+          "cnf_vars": 1003,
+          "conflicts": 68208,
+          "cpu_s": 1.1176000000000021,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            311294,
+            1361
+          ],
+          "row_keys": [
+            [
+              [
+                97,
+                130872
+              ],
+              [
+                391,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 30,
+          "target_x": 311294,
+          "validation_scalar": 88144,
+          "verified_rows": 1,
+          "wall_s": 1.1173582499977783
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 5180,
+          "cnf_vars": 1206,
+          "conflicts": 147133,
+          "cpu_s": 2.4080960000000022,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            311294,
+            1361
+          ],
+          "row_keys": [
+            [
+              [
+                166,
+                89062
+              ],
+              [
+                490,
+                130872
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 30,
+          "target_x": 311294,
+          "validation_scalar": 88144,
+          "verified_rows": 1,
+          "wall_s": 2.407612250004604
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2902,
+          "cnf_vars": 645,
+          "conflicts": 28006,
+          "cpu_s": 0.4061129999999976,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            137497,
+            440519
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 31,
+          "target_x": 137497,
+          "validation_scalar": 115936,
+          "verified_rows": 0,
+          "wall_s": 0.40642012500029523
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3272,
+          "cnf_vars": 729,
+          "conflicts": 48043,
+          "cpu_s": 0.6642600000000085,
+          "expected_models": 0,
+          "models": 0,
+          "public_target": [
+            137497,
+            440519
+          ],
+          "row_keys": [],
+          "status": "complete",
+          "stratum": "random",
+          "target_index": 31,
+          "target_x": 137497,
+          "validation_scalar": 115936,
+          "verified_rows": 0,
+          "wall_s": 0.663251667006989
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 4106,
+          "cnf_vars": 946,
+          "conflicts": 1026,
+          "cpu_s": 0.03986700000000132,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            262129,
+            99594
+          ],
+          "row_keys": [
+            [
+              [
+                6,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 32,
+          "target_x": 262129,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.04144454100605799
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4852,
+          "cnf_vars": 1124,
+          "conflicts": 16281,
+          "cpu_s": 0.27927100000000105,
+          "expected_models": 3,
+          "models": 3,
+          "public_target": [
+            262129,
+            99594
+          ],
+          "row_keys": [
+            [
+              [
+                6,
+                1
+              ]
+            ],
+            [
+              [
+                215,
+                89062
+              ],
+              [
+                453,
+                130872
+              ]
+            ],
+            [
+              [
+                450,
+                41811
+              ],
+              [
+                460,
+                130872
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 32,
+          "target_x": 262129,
+          "validation_scalar": null,
+          "verified_rows": 3,
+          "wall_s": 0.2803290419979021
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 1838,
+          "cnf_vars": 379,
+          "conflicts": 153,
+          "cpu_s": 0.03072199999999814,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            196621,
+            309990
+          ],
+          "row_keys": [
+            [
+              [
+                8,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 33,
+          "target_x": 196621,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.03166258399869548
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2024,
+          "cnf_vars": 417,
+          "conflicts": 2529,
+          "cpu_s": 0.0707019999999906,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            196621,
+            309990
+          ],
+          "row_keys": [
+            [
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                232,
+                1
+              ],
+              [
+                362,
+                41811
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 33,
+          "target_x": 196621,
+          "validation_scalar": null,
+          "verified_rows": 2,
+          "wall_s": 0.07345250000071246
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3578,
+          "cnf_vars": 814,
+          "conflicts": 3804,
+          "cpu_s": 0.0872420000000016,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            218457,
+            494931
+          ],
+          "row_keys": [
+            [
+              [
+                20,
+                1
+              ]
+            ],
+            [
+              [
+                32,
+                130872
+              ],
+              [
+                212,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 34,
+          "target_x": 218457,
+          "validation_scalar": null,
+          "verified_rows": 2,
+          "wall_s": 0.09048462499777088
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3904,
+          "cnf_vars": 887,
+          "conflicts": 12776,
+          "cpu_s": 0.2564800000000086,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            218457,
+            494931
+          ],
+          "row_keys": [
+            [
+              [
+                6,
+                89062
+              ]
+            ],
+            [
+              [
+                20,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 34,
+          "target_x": 218457,
+          "validation_scalar": null,
+          "verified_rows": 2,
+          "wall_s": 0.25682166700426023
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3318,
+          "cnf_vars": 749,
+          "conflicts": 33530,
+          "cpu_s": 0.5508719999999949,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            216721,
+            291750
+          ],
+          "row_keys": [
+            [
+              [
+                26,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 35,
+          "target_x": 216721,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.5513635000024806
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3964,
+          "cnf_vars": 902,
+          "conflicts": 68702,
+          "cpu_s": 1.209656999999995,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            216721,
+            291750
+          ],
+          "row_keys": [
+            [
+              [
+                26,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 35,
+          "target_x": 216721,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 1.210765124997124
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 2258,
+          "cnf_vars": 484,
+          "conflicts": 565,
+          "cpu_s": 0.05593100000000084,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            442393,
+            195649
+          ],
+          "row_keys": [
+            [
+              [
+                20,
+                130872
+              ],
+              [
+                212,
+                1
+              ]
+            ],
+            [
+              [
+                32,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 36,
+          "target_x": 442393,
+          "validation_scalar": null,
+          "verified_rows": 2,
+          "wall_s": 0.058432166995771695
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 2584,
+          "cnf_vars": 557,
+          "conflicts": 5724,
+          "cpu_s": 0.13435700000000117,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            442393,
+            195649
+          ],
+          "row_keys": [
+            [
+              [
+                6,
+                41811
+              ],
+              [
+                212,
+                1
+              ]
+            ],
+            [
+              [
+                32,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 36,
+          "target_x": 442393,
+          "validation_scalar": null,
+          "verified_rows": 2,
+          "wall_s": 0.13602412500040373
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3830,
+          "cnf_vars": 877,
+          "conflicts": 10277,
+          "cpu_s": 0.189106,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            122330,
+            240324
+          ],
+          "row_keys": [
+            [
+              [
+                34,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 37,
+          "target_x": 122330,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.19036899999628076
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4516,
+          "cnf_vars": 1040,
+          "conflicts": 23143,
+          "cpu_s": 0.3375860000000037,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            122330,
+            240324
+          ],
+          "row_keys": [
+            [
+              [
+                34,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 37,
+          "target_x": 122330,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.33802750000177184
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3150,
+          "cnf_vars": 707,
+          "conflicts": 6764,
+          "cpu_s": 0.13442999999999494,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            280886,
+            155332
+          ],
+          "row_keys": [
+            [
+              [
+                36,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 38,
+          "target_x": 280886,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.1355156249992433
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 3488,
+          "cnf_vars": 783,
+          "conflicts": 20375,
+          "cpu_s": 0.30649599999999955,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            280886,
+            155332
+          ],
+          "row_keys": [
+            [
+              [
+                36,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 38,
+          "target_x": 280886,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.3066644999998971
+        },
+        {
+          "arm": "ordinary",
+          "cnf_clauses": 3990,
+          "cnf_vars": 917,
+          "conflicts": 45028,
+          "cpu_s": 0.8095030000000056,
+          "expected_models": 2,
+          "models": 2,
+          "public_target": [
+            226025,
+            318374
+          ],
+          "row_keys": [
+            [
+              [
+                44,
+                1
+              ]
+            ],
+            [
+              [
+                267,
+                1
+              ],
+              [
+                313,
+                130872
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 39,
+          "target_x": 226025,
+          "validation_scalar": null,
+          "verified_rows": 2,
+          "wall_s": 0.8134310839959653
+        },
+        {
+          "arm": "horner",
+          "cnf_clauses": 4632,
+          "cnf_vars": 1069,
+          "conflicts": 60664,
+          "cpu_s": 0.9645069999999921,
+          "expected_models": 1,
+          "models": 1,
+          "public_target": [
+            226025,
+            318374
+          ],
+          "row_keys": [
+            [
+              [
+                44,
+                1
+              ]
+            ]
+          ],
+          "status": "complete",
+          "stratum": "planted",
+          "target_index": 39,
+          "target_x": 226025,
+          "validation_scalar": null,
+          "verified_rows": 1,
+          "wall_s": 0.9693892919967766
+        }
+      ]
+    }
+  ],
+  "circuit_sha256": "e30a00a48bc961ea98f5900dec3964e1c9c17a01c9a9ae07885c1a7faff3b7b0",
+  "count_helper_sha256": "b212ad6f3d0a8860ef4d93482bf688b955503a48bf54052c84f438604bcfdc0d",
+  "protocol_sha256": "0de12799f9fe7e17bd0046af66dd4ec4e9553af69c5f59a5aed2995845c41994",
+  "sage_version": "10.10.rc0",
+  "source_sha256": "f8078853ce9c99696f5309512f22f6f95b3e742a5ee9b95ea9080e8abb5451c8"
+}
