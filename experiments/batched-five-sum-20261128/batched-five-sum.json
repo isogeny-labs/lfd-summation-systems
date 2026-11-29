@@ -1,0 +1,471 @@
+{
+  "candidate_lookups": {
+    "batched": 512,
+    "separate_targets": 2048
+  },
+  "complement_entries": 256,
+  "curve_a": 1,
+  "curve_b": 26,
+  "curve_order": 131,
+  "factor_base_points": [
+    [
+      11,
+      15
+    ],
+    [
+      118,
+      47
+    ],
+    [
+      97,
+      38
+    ],
+    [
+      8,
+      66
+    ]
+  ],
+  "factor_base_size": 4,
+  "field_prime": 127,
+  "generator": [
+    0,
+    36
+  ],
+  "pair_entries": 64,
+  "point_additions": {
+    "complement_table": 256,
+    "pair_table": 64,
+    "row_verification": 60,
+    "setup": 110,
+    "triple_scan": 512
+  },
+  "protocol_sha256": "6e53a096b91af66239bc6a083ec00f8b8a07e920d2fae5ceafc7d18da51da910",
+  "rank": 5,
+  "raw_join_hits": 980,
+  "recovered_scalar": 37,
+  "relations": [
+    {
+      "coefficients": [
+        0,
+        1,
+        0,
+        4,
+        101
+      ],
+      "rhs": 117,
+      "signed_base_terms": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "target_index": 0
+    },
+    {
+      "coefficients": [
+        0,
+        1,
+        2,
+        0,
+        127
+      ],
+      "rhs": 24,
+      "signed_base_terms": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "target_index": 1
+    },
+    {
+      "coefficients": [
+        0,
+        1,
+        130,
+        128,
+        116
+      ],
+      "rhs": 92,
+      "signed_base_terms": [
+        [
+          3,
+          -1
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          3,
+          -1
+        ]
+      ],
+      "target_index": 3
+    },
+    {
+      "coefficients": [
+        0,
+        129,
+        1,
+        129,
+        101
+      ],
+      "rhs": 117,
+      "signed_base_terms": [
+        [
+          3,
+          -1
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "target_index": 0
+    },
+    {
+      "coefficients": [
+        0,
+        130,
+        3,
+        130,
+        31
+      ],
+      "rhs": 100,
+      "signed_base_terms": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "target_index": 2
+    },
+    {
+      "coefficients": [
+        1,
+        1,
+        130,
+        0,
+        116
+      ],
+      "rhs": 92,
+      "signed_base_terms": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "target_index": 3
+    },
+    {
+      "coefficients": [
+        1,
+        129,
+        1,
+        1,
+        101
+      ],
+      "rhs": 117,
+      "signed_base_terms": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "target_index": 0
+    },
+    {
+      "coefficients": [
+        2,
+        2,
+        130,
+        0,
+        31
+      ],
+      "rhs": 100,
+      "signed_base_terms": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "target_index": 2
+    },
+    {
+      "coefficients": [
+        3,
+        129,
+        0,
+        0,
+        116
+      ],
+      "rhs": 92,
+      "signed_base_terms": [
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "target_index": 3
+    },
+    {
+      "coefficients": [
+        4,
+        130,
+        0,
+        0,
+        31
+      ],
+      "rhs": 100,
+      "signed_base_terms": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "target_index": 2
+    },
+    {
+      "coefficients": [
+        129,
+        1,
+        0,
+        129,
+        101
+      ],
+      "rhs": 117,
+      "signed_base_terms": [
+        [
+          3,
+          -1
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "target_index": 0
+    },
+    {
+      "coefficients": [
+        130,
+        1,
+        0,
+        1,
+        101
+      ],
+      "rhs": 117,
+      "signed_base_terms": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "target_index": 0
+    }
+  ],
+  "schema": "batched-five-sum/v1",
+  "script_sha256": "026d6bfe63e75ffaca314a95313595a850208521843e2a65f1de6900e46b2b62",
+  "target_coefficients": [
+    [
+      117,
+      30
+    ],
+    [
+      24,
+      4
+    ],
+    [
+      100,
+      100
+    ],
+    [
+      92,
+      15
+    ]
+  ],
+  "target_point": [
+    12,
+    49
+  ],
+  "triple_entries": 512,
+  "unique_rows": 12,
+  "verified": true
+}
