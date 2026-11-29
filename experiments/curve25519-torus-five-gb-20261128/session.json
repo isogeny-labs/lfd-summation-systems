@@ -1,0 +1,20 @@
+{
+  "binary": "/opt/homebrew/Cellar/msolve/0.11.0/bin/msolve",
+  "binary_sha256": "ebeecabcd328d313e49ec11515f23ad1dfa4b81c497ae1bfef8f60f84e951819",
+  "command_flags": [
+    "-g",
+    "2",
+    "-c",
+    "0",
+    "-v",
+    "2",
+    "-t",
+    "1"
+  ],
+  "protocol_sha256": "c41377ddcc74ee9c6a592372af60c1ed3e8c6a1aa54904893f0e40806e881e0e",
+  "runner_sha256": "489ba9d53d49631ad72ca6aa06c082fa6eb78f33e82e2a4d7f739effdfcf2bc2",
+  "schema": "curve25519-torus-five-gb-session/v1",
+  "source_manifest_sha256": "7c09bc9243e6c5f36bb53ec17c9b16a227bb0caca1858a24c9b3e2574d89d92c",
+  "timeout_seconds": 30,
+  "version": "0.11.0"
+}

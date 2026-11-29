@@ -1,0 +1,113 @@
+{
+  "arms": {
+    "random_direct": [
+      {
+        "branch": 0,
+        "status": "unrun"
+      },
+      {
+        "branch": 1,
+        "status": "unrun"
+      },
+      {
+        "branch": 2,
+        "status": "unrun"
+      },
+      {
+        "branch": 3,
+        "status": "unrun"
+      }
+    ],
+    "torus_circuit": [
+      {
+        "branch": 0,
+        "status": "unrun"
+      },
+      {
+        "branch": 1,
+        "status": "unrun"
+      },
+      {
+        "branch": 2,
+        "status": "unrun"
+      },
+      {
+        "branch": 3,
+        "status": "unrun"
+      }
+    ],
+    "torus_direct": [
+      {
+        "branch": 0,
+        "status": "unrun"
+      },
+      {
+        "branch": 1,
+        "status": "unrun"
+      },
+      {
+        "branch": 2,
+        "status": "unrun"
+      },
+      {
+        "branch": 3,
+        "status": "unrun"
+      }
+    ]
+  },
+  "observed_rows": 0,
+  "qualification": "Exact F4 degree only for completed rows; no total IC runtime claim",
+  "runs_sha256": null,
+  "schema": "curve25519-torus-five-gb-audit/v1",
+  "session_sha256": "575fec453398c2c1d6af990dad8ccca58797b78c81f92811e7d5085e331486a5",
+  "unrun": [
+    {
+      "branch": 0,
+      "kind": "torus_direct"
+    },
+    {
+      "branch": 1,
+      "kind": "torus_direct"
+    },
+    {
+      "branch": 2,
+      "kind": "torus_direct"
+    },
+    {
+      "branch": 3,
+      "kind": "torus_direct"
+    },
+    {
+      "branch": 0,
+      "kind": "torus_circuit"
+    },
+    {
+      "branch": 1,
+      "kind": "torus_circuit"
+    },
+    {
+      "branch": 2,
+      "kind": "torus_circuit"
+    },
+    {
+      "branch": 3,
+      "kind": "torus_circuit"
+    },
+    {
+      "branch": 0,
+      "kind": "random_direct"
+    },
+    {
+      "branch": 1,
+      "kind": "random_direct"
+    },
+    {
+      "branch": 2,
+      "kind": "random_direct"
+    },
+    {
+      "branch": 3,
+      "kind": "random_direct"
+    }
+  ]
+}
