@@ -1,0 +1,24 @@
+{
+  "schema": "hamming-adder-exhaustive.v1",
+  "source_sha256": "e890c6410562b167280d5df2a9bab3290ebd93e0d008fb1014b3a814c8a82dcc",
+  "cells": [
+    {
+      "n": 17,
+      "assignments": 131072,
+      "accepted": 834,
+      "variables": 87,
+      "equations": 73,
+      "terms": 204,
+      "max_input_degree": 2
+    },
+    {
+      "n": 19,
+      "assignments": 524288,
+      "accepted": 1160,
+      "variables": 95,
+      "equations": 79,
+      "terms": 220,
+      "max_input_degree": 2
+    }
+  ]
+}
