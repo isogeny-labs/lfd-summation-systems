@@ -1,0 +1,147 @@
+{
+  "auxiliary_variables_per_membership": 106,
+  "five_memberships_excludes_sum_constraint": true,
+  "five_memberships_quadratic_gates": 530,
+  "five_memberships_variables": 535,
+  "index": 12965132697890207,
+  "index_bits": 54,
+  "input_variables_per_membership": 1,
+  "positive_checks": [
+    {
+      "exponent": 2063312858629437,
+      "output_matches": true
+    },
+    {
+      "exponent": 1718600154704374,
+      "output_matches": true
+    },
+    {
+      "exponent": 257899850155702,
+      "output_matches": true
+    },
+    {
+      "exponent": 7095275835850431,
+      "output_matches": true
+    },
+    {
+      "exponent": 6483482442819837,
+      "output_matches": true
+    },
+    {
+      "exponent": 9879493940579777,
+      "output_matches": true
+    },
+    {
+      "exponent": 12552191662060880,
+      "output_matches": true
+    },
+    {
+      "exponent": 4194602744423209,
+      "output_matches": true
+    },
+    {
+      "exponent": 6460995514168875,
+      "output_matches": true
+    },
+    {
+      "exponent": 11602158777065248,
+      "output_matches": true
+    },
+    {
+      "exponent": 8911524075210024,
+      "output_matches": true
+    },
+    {
+      "exponent": 8691060412670019,
+      "output_matches": true
+    },
+    {
+      "exponent": 6489731096061656,
+      "output_matches": true
+    },
+    {
+      "exponent": 10817659898528647,
+      "output_matches": true
+    },
+    {
+      "exponent": 830147748507973,
+      "output_matches": true
+    },
+    {
+      "exponent": 2222639251934177,
+      "output_matches": true
+    }
+  ],
+  "protocol_sha256": "18c8bd02f1aa248df5a19fe60624c5b54a8e58cbe115527fbc2a3155cfdc7e2e",
+  "quadratic_multiplication_gates_per_membership": 106,
+  "schema": "curve25519-torus-dickson-circuit/v1",
+  "script_sha256": "58417300e540f90a3129efecd91161e394d0d96f62b71fd5ca0db9b0ae8f2d1b",
+  "source_sha256": "a50313cc8bd1a44f8a4dee07e981bef2c8151fa1a8a8e6a278d81ca9dbcf73ef",
+  "total_variables_per_membership": 107,
+  "uniform_field_controls": [
+    {
+      "is_root": false,
+      "u": "828846570914165017895727336969842988392150045363137745902212862287542207805"
+    },
+    {
+      "is_root": false,
+      "u": "40341183775580401372314838188433935600261014436719444371930905749233739464383"
+    },
+    {
+      "is_root": false,
+      "u": "28640532791349085785990152925275909836344563281408898977852663822511286133545"
+    },
+    {
+      "is_root": false,
+      "u": "2667984329106987686247448593964506454831888980513921393974809329912380284995"
+    },
+    {
+      "is_root": false,
+      "u": "24318960520762115964420095298592954150074379434965375298733431072390840011745"
+    },
+    {
+      "is_root": false,
+      "u": "55210155115074424263091218739846796228681042635004200026827834551101382679553"
+    },
+    {
+      "is_root": false,
+      "u": "49697968225371490161487138077724080830543019471789255370389853057133009406341"
+    },
+    {
+      "is_root": false,
+      "u": "36369242811174259216000717243783092918803789846192689612105891421736561584676"
+    },
+    {
+      "is_root": false,
+      "u": "15515296268968541480390944671751350191740549152791603819834192196849705958205"
+    },
+    {
+      "is_root": false,
+      "u": "54321356767942205749324495120697245769232447041601463969920572860558375614988"
+    },
+    {
+      "is_root": false,
+      "u": "4919677683474098526431558495774306682549890515121180715517057452104043857353"
+    },
+    {
+      "is_root": false,
+      "u": "6658707802406387176393079929230012954777279488803149646409430718653128833410"
+    },
+    {
+      "is_root": false,
+      "u": "51470155673427988481688306257902564841587249970326501975922208972200600723948"
+    },
+    {
+      "is_root": false,
+      "u": "57494637578301541269175536290976358945286020094158879549566824473682976344987"
+    },
+    {
+      "is_root": false,
+      "u": "38260735214837370628289397186689965392511834762478741197436245590951066059129"
+    },
+    {
+      "is_root": false,
+      "u": "32221022522222162042089613042812351828462281705351935784453953331341500784777"
+    }
+  ]
+}
