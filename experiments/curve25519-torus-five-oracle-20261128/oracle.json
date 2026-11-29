@@ -1,0 +1,855 @@
+{
+  "arms": {
+    "random": {
+      "base_points": [
+        [
+          3309,
+          11531
+        ],
+        [
+          9555,
+          3156
+        ],
+        [
+          11493,
+          4010
+        ],
+        [
+          792,
+          7125
+        ],
+        [
+          3593,
+          3353
+        ],
+        [
+          7263,
+          3782
+        ],
+        [
+          2670,
+          6069
+        ],
+        [
+          1176,
+          618
+        ]
+      ],
+      "branch_counts": [
+        26,
+        0,
+        0,
+        0
+      ],
+      "matches": [
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            0,
+            0,
+            1,
+            4,
+            10
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            0,
+            0,
+            1,
+            8,
+            14
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            0,
+            1,
+            1,
+            9,
+            14
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            0,
+            1,
+            2,
+            10,
+            14
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            0,
+            1,
+            2,
+            11,
+            13
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            0,
+            1,
+            3,
+            11,
+            14
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            0,
+            1,
+            4,
+            12,
+            14
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            0,
+            1,
+            5,
+            13,
+            14
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            0,
+            1,
+            6,
+            14,
+            14
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            0,
+            1,
+            7,
+            14,
+            15
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            0,
+            1,
+            10,
+            12,
+            13
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            0,
+            3,
+            3,
+            3,
+            13
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            0,
+            6,
+            8,
+            8,
+            9
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            1,
+            3,
+            3,
+            15,
+            15
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            1,
+            6,
+            8,
+            9,
+            9
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            2,
+            4,
+            5,
+            8,
+            9
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            2,
+            6,
+            8,
+            9,
+            10
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            2,
+            8,
+            8,
+            9,
+            12
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            3,
+            5,
+            8,
+            9,
+            10
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            3,
+            6,
+            8,
+            9,
+            11
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            4,
+            6,
+            8,
+            9,
+            12
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            5,
+            6,
+            8,
+            9,
+            13
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            5,
+            8,
+            11,
+            11,
+            11
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            6,
+            6,
+            8,
+            9,
+            14
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            6,
+            7,
+            8,
+            9,
+            15
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            7,
+            7,
+            9,
+            11,
+            11
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        }
+      ],
+      "total_matches": 26
+    },
+    "torus": {
+      "base_points": [
+        [
+          4947,
+          8911
+        ],
+        [
+          8854,
+          9620
+        ],
+        [
+          4984,
+          10452
+        ],
+        [
+          5369,
+          11511
+        ],
+        [
+          10403,
+          7277
+        ],
+        [
+          6471,
+          7614
+        ],
+        [
+          5882,
+          7550
+        ],
+        [
+          683,
+          11178
+        ]
+      ],
+      "branch_counts": [
+        16,
+        2,
+        4,
+        0
+      ],
+      "matches": [
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            0,
+            2,
+            3,
+            4,
+            8
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 1,
+          "projected_sign": -1,
+          "signed_indices": [
+            0,
+            7,
+            11,
+            14,
+            14
+          ],
+          "sum": [
+            5337,
+            10036
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            0,
+            8,
+            10,
+            11,
+            12
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 2,
+          "projected_sign": -1,
+          "signed_indices": [
+            1,
+            1,
+            7,
+            7,
+            12
+          ],
+          "sum": [
+            8743,
+            1690
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            1,
+            2,
+            3,
+            4,
+            9
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 2,
+          "projected_sign": 1,
+          "signed_indices": [
+            1,
+            4,
+            7,
+            10,
+            10
+          ],
+          "sum": [
+            8743,
+            9859
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            1,
+            9,
+            10,
+            11,
+            12
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            2,
+            2,
+            3,
+            4,
+            10
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 2,
+          "projected_sign": -1,
+          "signed_indices": [
+            2,
+            2,
+            9,
+            12,
+            15
+          ],
+          "sum": [
+            8743,
+            1690
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            2,
+            3,
+            3,
+            4,
+            11
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            2,
+            3,
+            4,
+            4,
+            12
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            2,
+            3,
+            4,
+            5,
+            13
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            2,
+            3,
+            4,
+            6,
+            14
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": 1,
+          "signed_indices": [
+            2,
+            3,
+            4,
+            7,
+            15
+          ],
+          "sum": [
+            6903,
+            2464
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            2,
+            10,
+            10,
+            11,
+            12
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 1,
+          "projected_sign": 1,
+          "signed_indices": [
+            3,
+            6,
+            6,
+            8,
+            15
+          ],
+          "sum": [
+            5337,
+            1513
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            3,
+            10,
+            11,
+            11,
+            12
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 2,
+          "projected_sign": 1,
+          "signed_indices": [
+            4,
+            9,
+            9,
+            15,
+            15
+          ],
+          "sum": [
+            8743,
+            9859
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            4,
+            10,
+            11,
+            12,
+            12
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            5,
+            10,
+            11,
+            12,
+            13
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            6,
+            10,
+            11,
+            12,
+            14
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        },
+        {
+          "branch": 0,
+          "projected_sign": -1,
+          "signed_indices": [
+            7,
+            10,
+            11,
+            12,
+            15
+          ],
+          "sum": [
+            6903,
+            9085
+          ]
+        }
+      ],
+      "total_matches": 22
+    }
+  },
+  "checker_sha256": "2c7cf84134d11adefc6011a41386112b9d7035403ffd0a91269251b86e7e0520",
+  "curve_order": 11404,
+  "generator": [
+    4324,
+    2510
+  ],
+  "input_manifest_sha256": "7c09bc9243e6c5f36bb53ec17c9b16a227bb0caca1858a24c9b3e2574d89d92c",
+  "p": 11549,
+  "protocol_sha256": "7281b21454b48952adb6bcc9dd7e1d4bce717179a994bc6a8c63f59609ba5cf8",
+  "qualification": "Independent offline oracle; not a relation-finding runtime",
+  "query": {
+    "a": 1887,
+    "b": 469,
+    "target_log": 2134
+  },
+  "sage_version": "10.10.rc0",
+  "schema": "curve25519-small-prime-branch-oracle/v1",
+  "subgroup_order": 2851,
+  "target": [
+    10618,
+    8788
+  ],
+  "target_preimages": [
+    [
+      6903,
+      2464
+    ],
+    [
+      5337,
+      1513
+    ],
+    [
+      8743,
+      9859
+    ],
+    [
+      9026,
+      647
+    ]
+  ],
+  "yield_sha256": "41256960055fd76ba9460c89431d55e12d46a2265c34bf304e000918b5755004"
+}
