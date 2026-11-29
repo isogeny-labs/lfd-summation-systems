@@ -50,3 +50,8 @@ the census. The initial protocol remains visible in the preceding commit.
 The screen is negative for any proposed algebraic oracle whose setup plus
 solver time already exceeds the complete direct query time on each matched
 target. A favorable relation count alone is not a solver advantage.
+
+After the first completed census, unordered signed-point pair/triple counts
+were added as a derived diagnostic. They remove permutation duplicates by
+counting repeated-point cases; the target stream and primary ordered counts
+were not changed. This addition does not estimate independent row rank.

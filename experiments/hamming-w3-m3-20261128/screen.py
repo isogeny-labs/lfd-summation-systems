@@ -126,6 +126,7 @@ def census(n):
             first_pairs.setdefault(total, (i, j))
     pair_wall, pair_cpu = time.perf_counter()-p0, time.process_time()-pc0
     assert sum(pair_counts.values()) == len(points)**2
+    point_set = set(points)
 
     records = []
     for kind, scalar, planted, target in targets:
@@ -142,6 +143,19 @@ def census(n):
                 witness = [i, j, k]
         scan_wall = time.perf_counter()-start
         scan_cpu = time.process_time()-cpu_start
+        pair_diagonal = sum(curve.add(p, p) == target for p in points)
+        repeated_first_two = 0
+        all_equal = 0
+        for p in points:
+            doubled = curve.add(p, p)
+            if curve.add(target, curve.neg(doubled)) in point_set:
+                repeated_first_two += 1
+            if curve.add(doubled, p) == target:
+                all_equal += 1
+        assert (pairs+pair_diagonal) % 2 == 0
+        assert (triples+3*repeated_first_two+2*all_equal) % 6 == 0
+        unique_pairs = (pairs+pair_diagonal)//2
+        unique_triples = (triples+3*repeated_first_two+2*all_equal)//6
         if witness is not None:
             total = None
             for i in witness:
@@ -151,6 +165,8 @@ def census(n):
         records.append({"kind": kind, "target": point_json(target),
                         "scalar": scalar, "planted_indices": planted,
                         "ordered_pairs": pairs, "ordered_triples": triples,
+                        "unordered_point_pairs": unique_pairs,
+                        "unordered_point_triples": unique_triples,
                         "witness_indices": witness, "scan_wall_seconds": scan_wall,
                         "scan_cpu_seconds": scan_cpu,
                         "cold_wall_seconds": setup_wall+pair_wall+scan_wall,
@@ -185,7 +201,9 @@ def main():
                 assert old[key] == new[key], (new["n"], key)
             for before, after in zip(old["targets"], new["targets"]):
                 for key in ("kind", "target", "scalar", "planted_indices",
-                            "ordered_pairs", "ordered_triples", "witness_indices"):
+                            "ordered_pairs", "ordered_triples",
+                            "unordered_point_pairs", "unordered_point_triples",
+                            "witness_indices"):
                     assert before[key] == after[key], (new["n"], key)
         print("verified both cells and all 24 target counts")
     else:
