@@ -19,6 +19,13 @@ query's subgroup identity. The controls and queries use seed 20261128.
 The checker may construct a full subgroup log table to verify outputs;
 this is an offline diagnostic and is excluded from any IC timing claim.
 
+Amendment before the rank run: for each represented query, retain its
+five-column signed coefficient vector, the query coefficient of `Q`,
+and the known `P` coefficient. Deduplicate complete relation rows and
+compute exact coefficient-matrix rank modulo 2851 for both base sizes
+and every control. Verify each row against the subgroup log table;
+do not feed the planted `Q` logarithm into the rank calculation.
+
 Retain zero-hit queries and all control outcomes. This comparison tests
-five-sum support and relation incidence only. It does not measure F4
+five-sum support, relation incidence, and row rank only. It does not measure F4
 solving degree or show the cost of finding a representation.

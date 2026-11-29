@@ -63,18 +63,49 @@ def power(v: tuple[int, int], n: int) -> tuple[int, int]:
     return out
 
 
-def support(logs: list[int], queries: list[int]) -> dict:
+def rank(rows: set[tuple[int, ...]], width: int) -> int:
+    basis: dict[int, list[int]] = {}
+    for row in sorted(rows):
+        v = list(row[:width])
+        for pivot in sorted(basis):
+            if v[pivot]:
+                factor = v[pivot]
+                v = [(x-factor*y) % R for x, y in zip(v, basis[pivot])]
+        pivot = next((i for i, x in enumerate(v) if x), None)
+        if pivot is not None:
+            inv = pow(v[pivot], -1, R)
+            basis[pivot] = [(inv*x) % R for x in v]
+    return len(basis)
+
+
+def support(logs: list[int], queries: list[dict]) -> dict:
     signed = logs + [(-v) % R for v in logs]
     multiplicities: dict[int, int] = {}
+    by_target: dict[int, list[dict]] = {}
+    for q in queries:
+        by_target.setdefault(q["target_log"], []).append(q)
+    relation_rows: set[tuple[int, ...]] = set()
     for ids in itertools.combinations_with_replacement(range(len(signed)), 5):
         value = sum(signed[i] for i in ids) % R
         multiplicities[value] = multiplicities.get(value, 0) + 1
+        if value in by_target:
+            coeffs = [0]*len(logs)
+            for i in ids:
+                coeffs[i % len(logs)] += 1 if i < len(logs) else -1
+            for q in by_target[value]:
+                row = tuple(coeffs + [-q["b"], q["a"]])
+                assert (sum(c*x for c, x in zip(coeffs, logs))
+                        - q["b"]*37 - q["a"]) % R == 0
+                relation_rows.add(row)
     return {
         "base_logs": logs,
         "multisets": sum(multiplicities.values()),
         "support": len(multiplicities),
-        "query_representations": [multiplicities.get(q, 0) for q in queries],
-        "zero_hit_queries": sum(q not in multiplicities for q in queries),
+        "query_representations": [multiplicities.get(q["target_log"], 0) for q in queries],
+        "zero_hit_queries": sum(q["target_log"] not in multiplicities for q in queries),
+        "distinct_relation_rows": len(relation_rows),
+        "independent_row_rank": rank(relation_rows, len(logs)+1),
+        "relation_rows": [list(row) for row in sorted(relation_rows)],
     }
 
 
@@ -140,15 +171,14 @@ def main() -> None:
         target = add(scale(generator, a), scale(q_point, b))
         assert log_table[target] == (a+37*b) % R
         queries.append({"a": a, "b": b, "target_log": log_table[target]})
-    targets = [row["target_log"] for row in queries]
     arms = {}
     for size in (5, 8):
-        structured = support(torus_logs[:size], targets)
+        structured = support(torus_logs[:size], queries)
         controls = []
         for _ in range(16):
             classes = rng.sample(range(1, (R+1)//2), size)
             logs = [v if rng.randrange(2) else R-v for v in classes]
-            controls.append(support(logs, targets))
+            controls.append(support(logs, queries))
         arms[str(size)] = {"torus": structured, "random_controls": controls}
     out = {
         "schema": "curve25519-small-field-torus-yield/v1",

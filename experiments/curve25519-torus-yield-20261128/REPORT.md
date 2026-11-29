@@ -19,6 +19,13 @@ measure **existence of decompositions**, not the cost of finding them.
 | 5 | 1113 | 766 / 975.5 / 1148 | 9 | 2 / 5 / 9 |
 | 8 | 2795 | 2232 / 2783 / 2849 | 16 | 12 / 16 / 16 |
 
+The signed coefficient rows for represented queries were also checked
+modulo 2851. At five columns, the torus arm had 9 distinct rows and
+rank 6 of 6; the controls had median 6 rows, with ranks from 3 to 6.
+At eight columns, the torus arm had 61 distinct rows and rank 9 of 9;
+all 16 controls also reached rank 9. The raw JSON retains every row,
+including the query's `Q` coefficient and right-hand side.
+
 The five-column selected coset did better than the control median in
 this instance. The coset parameters were selected during exploration,
 so the 16 controls do not establish a general statistical advantage.
@@ -34,6 +41,6 @@ verification device, not part of a proposed decomposition algorithm.
 
 Replay: `PYTHONDONTWRITEBYTECODE=1 python3 experiments/curve25519-torus-yield-20261128/check.py`.
 
-SHA-256: `PROTOCOL.md` `6d5ca00b647a431116eee446d42d5a1eb5d4c703f564c3d806d796846f9dcd4e`;
-`check.py` `b3b54929e433c6ebfe1526f2e98835f41e7678d824a6c1bedcd5249855f743e3`;
-`yield.json` `df6b3e65ddf776f7044e6b7cc3840b59a00a6a4a636b316db71238180a6cd4ed`.
+SHA-256: `PROTOCOL.md` `5feda668a69e4ec0331880c1afb52159e7bbb2c4adbcc13f663be8bf498b0035`;
+`check.py` `fba9f4ef6c403fecdabf3569d79da34caf1a2cdf242e3544f66bc15ad7559d85`;
+`yield.json` `41256960055fd76ba9460c89431d55e12d46a2265c34bf304e000918b5755004`.
