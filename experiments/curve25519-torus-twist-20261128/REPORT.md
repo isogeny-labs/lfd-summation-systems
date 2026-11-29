@@ -34,12 +34,16 @@ column, its signed five-sum support gives a uniform-target hit
 probability below `2^-194`. The trace map and target-curve lifting
 usually reduce the actual number of columns further.
 
-Thus a **small-degree chain using only these two readily available
-groups** does not meet the five-summand relation-volume gate on
-Curve25519. This is a bounded smoothness screen. It leaves open
-larger-degree maps, a different auxiliary curve over `F_p`, and a
-different decomposition algorithm. None of those alternatives has a
-verified `O(p^(2/5))` total cost here. The earlier
+Thus a **chain restricted to subgroup factors with prime divisors at
+most 100,000** does not meet the five-summand relation-volume gate on
+Curve25519. This is a bounded smoothness screen. It does not rule out
+using the larger torus factors with a low-degree arithmetic circuit:
+the [large torus-coset follow-up](../curve25519-torus-coset-20261128/REPORT.md)
+constructs such a candidate. Its circuit has many variables, and no
+qualifying five-summand solver-cost bound follows from its low equation
+degree. Larger-degree maps, a different auxiliary curve over `F_p`,
+and a different decomposition algorithm remain open. None of those
+alternatives has a verified `O(p^(2/5))` total cost here. The earlier
 [prime-field auxiliary-fiber panel](https://github.com/isogeny-labs/crypto/blob/main/research/pplus1_aux_twist_relations_20261125/REPORT.md)
 tested matched two-column bases at `p=127`; its result does not supply
 a Curve25519 solver-cost estimate.
