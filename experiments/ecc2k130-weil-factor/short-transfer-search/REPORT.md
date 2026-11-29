@@ -128,6 +128,14 @@ coordinates, so this particular vector is already in `O_K`. This is not
 a proof that 1,163 is the lattice minimum. The full-lattice degree-58
 existence bound remains a separate, unconstructed witness.
 
+The [target-action audit](../../../docs/proofs/ecc2k130-short-transfer-target-action-20261128.md)
+shows that the zero-action sublattice has index `r` and itself contains
+a nonzero vector of degree at most 115 by Blichfeldt's bound. The
+degree-58 bound alone does not certify that its witness preserves the
+rational target subgroup. The explicit degree-1163 vector above does have
+certified nonzero action. Check both integer bounds with
+`python3 experiments/ecc2k130-weil-factor/short-transfer-search/target_action_bound.py`.
+
 Reproduce the full-lattice checks from the repository root:
 
 ```sh
