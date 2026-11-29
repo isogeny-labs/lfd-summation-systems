@@ -1,8 +1,24 @@
 {
   "a": 1604,
   "cofactor": 4,
-  "generator_sha256": "db8dc60e7f695729a1a69d09c0af768fb37fd0cb0424add03d2ee223ab536037",
+  "finite_order_checks": {
+    "random": {
+      "finite_reorder_failures": 0,
+      "nonzero_total_multisets": 15504,
+      "zero_total_multisets": 0
+    },
+    "torus": {
+      "finite_reorder_failures": 0,
+      "nonzero_total_multisets": 15502,
+      "zero_total_multisets": 2
+    }
+  },
+  "generator_sha256": "6c6a870adf1d3ffd47d80c9e4a6d3988c9c50725472eb414f69f885c1297c099",
   "p": 11549,
+  "pair_root_checks": {
+    "random": 64,
+    "torus": 64
+  },
   "positive_witnesses": [
     {
       "all_equations_zero": true,
@@ -125,8 +141,8 @@
       "serialized_input_zero": true
     }
   ],
-  "protocol_sha256": "1f10f03600b79a77e87b28e5da0fe2841f813d6d51d63202fdb7a14ced38e029",
-  "qualification": "Finite-intermediate source-pinned inputs and witness checks; solver not run",
+  "protocol_sha256": "733c1064f9fc04c2ab54abaeeac43f6f06afd184dfd7c69438c1510d81a2288b",
+  "qualification": "Nonzero-target finite-intermediate input gate; solver not run",
   "random_preimage_xs": [
     3309,
     9555,

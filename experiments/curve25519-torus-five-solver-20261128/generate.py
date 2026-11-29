@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import itertools
 import json
 from pathlib import Path
 
@@ -139,6 +140,56 @@ def eval_circuit_values(leaf: int, x: int) -> dict[sp.Symbol, int]:
     return out
 
 
+def check_finite_order(logs: list[int]) -> dict[str, int]:
+    signed = logs + [(-x) % R for x in logs]
+    zero_totals = 0
+    nonzero_totals = 0
+    for ids in itertools.combinations_with_replacement(range(len(signed)), 5):
+        remaining = [signed[i] for i in ids]
+        total = sum(remaining) % R
+        if total == 0:
+            zero_totals += 1
+            continue
+        nonzero_totals += 1
+        removed = []
+        for length in (5, 4, 3):
+            assert len(remaining) == length
+            current = sum(remaining) % R
+            assert current != 0
+            # If all entries equalled current, (length-1)*current=0.
+            # This is impossible because 0<length-1<R and R is prime.
+            index = next(i for i, x in enumerate(remaining) if x != current)
+            removed.append(remaining.pop(index))
+        ordered = remaining + list(reversed(removed))
+        assert sum(ordered) % R == total
+        assert all(sum(ordered[:k]) % R != 0 for k in (2, 3, 4))
+    return {"nonzero_total_multisets": nonzero_totals,
+            "zero_total_multisets": zero_totals,
+            "finite_reorder_failures": 0}
+
+
+def check_pair_roots(points: list[tuple[int, int]]) -> int:
+    z = sp.Symbol("pair_root")
+    count = 0
+    for v in points:
+        for w in points:
+            poly = sp.Poly(s3(v[0], w[0], z), z, modulus=P)
+            finite = [ec.add(v, w), ec.add(v, (w[0], -w[1] % P))]
+            roots = [q[0] for q in finite if q is not None]
+            if v[0] != w[0]:
+                assert len(roots) == 2
+                expected = sp.Poly((v[0]-w[0])**2*(z-roots[0])*(z-roots[1]),
+                                   z, modulus=P)
+                assert poly == expected
+            elif roots:
+                assert len(roots) == 1 and poly.degree() == 1
+                assert poly.eval(roots[0]) % P == 0
+            else:
+                assert poly.degree() == 0 and poly.eval(0) % P != 0
+            count += 1
+    return count
+
+
 def main() -> None:
     source = json.loads(SOURCE.read_text())
     assert (source["p"], source["prime_subgroup_order"], source["torus_order"]) == (P, R, S)
@@ -180,6 +231,10 @@ def main() -> None:
     assert all(v is not None for v in random_points)
     assert all(ec.scale(v, 4) == ec.scale(generator, k) for v, k in zip(random_points, control_logs))
     random_xs = [v[0] for v in random_points]
+    finite_order_checks = {
+        "torus": check_finite_order([row["projected_log"] for row in torus_columns]),
+        "random": check_finite_order(control_logs),
+    }
 
     # Independent arithmetic checks of the S3 formula.
     for i in range(1, 100):
@@ -187,6 +242,8 @@ def main() -> None:
         joined = ec.add(v, w)
         if joined is not None:
             assert int(s3(v[0], w[0], joined[0])) % P == 0
+    pair_root_checks = {"torus": check_pair_roots(torus_points),
+                        "random": check_pair_roots(random_points)}
 
     inputs = HERE / "inputs"
     inputs.mkdir(exist_ok=True)
@@ -262,8 +319,10 @@ def main() -> None:
         "target_query": query, "target_point": list(target),
         "torsion_points": [None if v is None else list(v) for v in torsion],
         "torus_constant": torus_constant, "random_preimage_xs": random_xs,
+        "finite_order_checks": finite_order_checks,
+        "pair_root_checks": pair_root_checks,
         "systems": systems, "positive_witnesses": positive_witnesses,
-        "qualification": "Finite-intermediate source-pinned inputs and witness checks; solver not run",
+        "qualification": "Nonzero-target finite-intermediate input gate; solver not run",
     }
     (HERE / "manifest.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"inputs": len(systems), "witness_checks": len(positive_witnesses),
