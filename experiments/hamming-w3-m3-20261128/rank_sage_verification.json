@@ -1,0 +1,30 @@
+{
+  "schema": "hamming-w3-rank-sage-verification.v1",
+  "rank_results_sha256": "73e50a7ba962cd0e3499210d0b7d596c1267f4a2bb7635f3816682b201d1693a",
+  "verified": [
+    {
+      "n": 17,
+      "arm": "signed",
+      "targets": 12,
+      "pooled_rank": 119
+    },
+    {
+      "n": 17,
+      "arm": "frobenius",
+      "targets": 12,
+      "pooled_rank": 7
+    },
+    {
+      "n": 19,
+      "arm": "signed",
+      "targets": 12,
+      "pooled_rank": 665
+    },
+    {
+      "n": 19,
+      "arm": "frobenius",
+      "targets": 12,
+      "pooled_rank": 35
+    }
+  ]
+}
