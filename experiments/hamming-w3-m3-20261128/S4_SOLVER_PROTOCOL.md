@@ -27,6 +27,19 @@ block at each field size before solver use. Save variable count, generator
 count, term count, and maximum **input** degree separately from any
 observed solver degree. Do not infer solving degree from generator degree.
 
+## Pre-solver amendment: binary adder-tree arm
+
+After measuring only the bare split-S3 input, add a binary adder-tree
+encoding as a separately labeled experimental arm. This amendment precedes
+any Hamming-constraint or solver measurement. Each internal node of a
+balanced tree adds the binary counts of its children with quadratic
+full-adder equations. Set every root count bit above bit 1 to zero.
+For fixed input bits, every auxiliary count and carry bit must be unique;
+verify that property constructively and exhaustively test all input
+assignments for each frozen field degree. Its low input degree does not
+predict Groebner solving degree or total cost. Keep the C/FC/QFC and
+monomial arms as controls.
+
 ## Matched cost and stop rule
 
 On the same host as the native direct collector, time fresh-process cold
