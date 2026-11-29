@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
+- [x] Measure projected useful rank of weight-three Koblitz rows (Codex, started 2026-11-28, branch research/hamming-w3-rank-20261128, PR #150)
 - [x] Measure full-output direct collection on frozen weight-three Koblitz targets (Codex, started 2026-11-28, tracking PR #147 merged before evidence; completion PR #149, 14,495 independently checked rows)
 - [x] Measure native direct pair-table floor on frozen weight-three Koblitz targets (Codex, started 2026-11-28, tracking PR #143 merged before timing evidence; completion PR #146, six checked native runs)
 - [x] Screen weight-three three-summand Koblitz yield (Codex, started 2026-11-28, tracking PR #139 merged before evidence; completion PR #142, exact 24-target coverage and direct cost)
