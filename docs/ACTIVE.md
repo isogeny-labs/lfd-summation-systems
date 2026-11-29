@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
-- [ ] Verify full ECC2K-130 transfer lattice (Codex, started 2026-11-28, branch research/ecc2k130-full-transfer-lattice-20261128)
+- [x] Verify full ECC2K-130 transfer lattice (Codex, started 2026-11-28, branch research/ecc2k130-full-transfer-lattice-20261128, PR #134; exact index and determinant, two completed reductions)
 - [x] Remove misplaced APS–PKM note and verifier from LFD repository (Codex, started 2026-11-28, branch codex/revert-misplaced-aps-pkm-20261128, PR #132)
 - [ ] Search ECC2K-130 short target-preserving transfer vector (Codex, started 2026-11-28, branch research/ecc2k130-short-transfer-search-20261128, tracking PR #130, controls PR #131, degree-1163 evidence PR #133; full-lattice and geometric gates remain open)
 - [x] Prove degree of two-conjugate ECC2K-130 transfer (Codex, started 2026-11-28, branch research/ecc2k130-two-conjugate-degree-20261128, PR #129; conditional degree formula and exact arithmetic)

@@ -95,6 +95,47 @@ above the 58 upper bound for the *minimum* vector in the full homomorphism
 lattice; these are different lattice scopes. The result does not establish
 that a genus-130 curve or evaluatable map exists.
 
+## Full homomorphism lattice
+
+`full_lattice.py` checks the entire `Hom_(F_(2^131))(E,B)` integral lattice
+for the pinned module, beyond the `O_K` sublattice. Let
+`T=O_K+Z*v/D` be the recorded ppav lattice, with `D=263*p2` and
+`p2=146505763881528721`. An `O_F`-linear map from the elliptic module
+`O_F` to `T` is determined by `b in T` with `alpha*b in T`. For
+`b=a+t*v/D`, this condition reduces to `t*(alpha*v-k*v)=0 mod D`, where
+`k=(alpha*v)_0` because `v_0=1`. The exact coordinate gcd is `263`, so
+the least admissible `t` is `p2`. Therefore
+
+```
+Hom(E,B) = O_K + Z*(v/263),     [Hom(E,B):O_K] = 263.
+```
+
+The script expresses this extra generator in the certified cyclotomic-unit
+basis and constructs the integral degree Gram matrix. Its determinant is
+exactly `7^130*p2^2`, matching the previously recorded full-lattice
+formula. The Gram SHA-256 is
+`1c04f931d040b457213be7695c2758a03052033753453e44e67b03aa7598f947`;
+its largest entry has 19 bits. These index, integrality, and determinant
+checks are in `FULL_CONTROLS.json`.
+
+Both PARI `qflllgram` modes completed in the full lattice. Each returned
+minimum **among its 260 reduced basis vectors** of degree 1,163; the
+best vector has target residue
+`165394784958704872221552055564694390719`. The exact numerator over
+263 is in `FULL_RESULT.json` and `FULL_RESULT_FLAG1.json`, and the two
+files agree on this vector. Its numerator is divisible by 263 in all 260
+coordinates, so this particular vector is already in `O_K`. This is not
+a proof that 1,163 is the lattice minimum. The full-lattice degree-58
+existence bound remains a separate, unconstructed witness.
+
+Reproduce the full-lattice checks from the repository root:
+
+```sh
+python3 experiments/ecc2k130-weil-factor/short-transfer-search/full_lattice.py --controls-only --seconds 30 --output experiments/ecc2k130-weil-factor/short-transfer-search/FULL_CONTROLS.json
+python3 experiments/ecc2k130-weil-factor/short-transfer-search/full_lattice.py --seconds 120 --output experiments/ecc2k130-weil-factor/short-transfer-search/FULL_RESULT.json
+python3 experiments/ecc2k130-weil-factor/short-transfer-search/full_lattice.py --flag 1 --seconds 120 --output experiments/ecc2k130-weil-factor/short-transfer-search/FULL_RESULT_FLAG1.json
+```
+
 ## Remaining gate
 
 Search the full homomorphism lattice for a degree near its bound, and
