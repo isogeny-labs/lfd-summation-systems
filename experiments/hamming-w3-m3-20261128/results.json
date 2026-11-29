@@ -1,0 +1,625 @@
+{
+  "schema": "hamming-w3-m3.v1",
+  "cells": [
+    {
+      "n": 17,
+      "modulus": 131081,
+      "normal_alpha": 3,
+      "abscissas_before_lift": 834,
+      "signed_base_points": 783,
+      "group_order": 130972,
+      "subgroup_order": 239,
+      "subgroup_cofactor": 548,
+      "subgroup_generator": [
+        57068,
+        38443
+      ],
+      "setup_wall_seconds": 0.019705749989952892,
+      "setup_cpu_seconds": 0.019701999999999997,
+      "pair_table_wall_seconds": 4.469667249999475,
+      "pair_table_cpu_seconds": 4.461773,
+      "distinct_pair_sums": 111895,
+      "ordered_pair_attempts": 613089,
+      "targets": [
+        {
+          "kind": "planted",
+          "target": [
+            7071,
+            26158
+          ],
+          "scalar": null,
+          "planted_indices": [
+            543,
+            148,
+            447
+          ],
+          "ordered_pairs": 0,
+          "ordered_triples": 4908,
+          "unordered_point_pairs": 0,
+          "unordered_point_triples": 823,
+          "witness_indices": [
+            0,
+            86,
+            411
+          ],
+          "scan_wall_seconds": 0.005258540986687876,
+          "scan_cpu_seconds": 0.005243000000000109,
+          "cold_wall_seconds": 4.4946315409761155,
+          "cold_cpu_seconds": 4.486718
+        },
+        {
+          "kind": "planted",
+          "target": [
+            114519,
+            15410
+          ],
+          "scalar": null,
+          "planted_indices": [
+            238,
+            432,
+            513
+          ],
+          "ordered_pairs": 4,
+          "ordered_triples": 4689,
+          "unordered_point_pairs": 2,
+          "unordered_point_triples": 786,
+          "witness_indices": [
+            1,
+            20,
+            256
+          ],
+          "scan_wall_seconds": 0.005345500001567416,
+          "scan_cpu_seconds": 0.005346000000000295,
+          "cold_wall_seconds": 4.494718499990995,
+          "cold_cpu_seconds": 4.486821
+        },
+        {
+          "kind": "planted",
+          "target": [
+            43557,
+            72239
+          ],
+          "scalar": null,
+          "planted_indices": [
+            64,
+            587,
+            359
+          ],
+          "ordered_pairs": 4,
+          "ordered_triples": 4608,
+          "unordered_point_pairs": 2,
+          "unordered_point_triples": 771,
+          "witness_indices": [
+            0,
+            177,
+            542
+          ],
+          "scan_wall_seconds": 0.005402999988291413,
+          "scan_cpu_seconds": 0.005402000000000129,
+          "cold_wall_seconds": 4.494775999977719,
+          "cold_cpu_seconds": 4.486877
+        },
+        {
+          "kind": "planted",
+          "target": [
+            50988,
+            65821
+          ],
+          "scalar": null,
+          "planted_indices": [
+            560,
+            140,
+            359
+          ],
+          "ordered_pairs": 2,
+          "ordered_triples": 2706,
+          "unordered_point_pairs": 1,
+          "unordered_point_triples": 451,
+          "witness_indices": [
+            0,
+            83,
+            778
+          ],
+          "scan_wall_seconds": 0.005415583000285551,
+          "scan_cpu_seconds": 0.00541500000000017,
+          "cold_wall_seconds": 4.494788582989713,
+          "cold_cpu_seconds": 4.48689
+        },
+        {
+          "kind": "planted",
+          "target": [
+            107124,
+            117224
+          ],
+          "scalar": null,
+          "planted_indices": [
+            346,
+            253,
+            381
+          ],
+          "ordered_pairs": 6,
+          "ordered_triples": 2400,
+          "unordered_point_pairs": 3,
+          "unordered_point_triples": 400,
+          "witness_indices": [
+            0,
+            263,
+            621
+          ],
+          "scan_wall_seconds": 0.005197042002691887,
+          "scan_cpu_seconds": 0.005189999999999806,
+          "cold_wall_seconds": 4.4945700419921195,
+          "cold_cpu_seconds": 4.4866649999999995
+        },
+        {
+          "kind": "planted",
+          "target": [
+            68585,
+            73066
+          ],
+          "scalar": null,
+          "planted_indices": [
+            361,
+            214,
+            526
+          ],
+          "ordered_pairs": 4,
+          "ordered_triples": 4770,
+          "unordered_point_pairs": 2,
+          "unordered_point_triples": 798,
+          "witness_indices": [
+            0,
+            115,
+            285
+          ],
+          "scan_wall_seconds": 0.005308000007062219,
+          "scan_cpu_seconds": 0.005301999999999474,
+          "cold_wall_seconds": 4.49468099999649,
+          "cold_cpu_seconds": 4.486776999999999
+        },
+        {
+          "kind": "subgroup",
+          "target": [
+            57888,
+            11935
+          ],
+          "scalar": 138,
+          "planted_indices": null,
+          "ordered_pairs": 4,
+          "ordered_triples": 2628,
+          "unordered_point_pairs": 2,
+          "unordered_point_triples": 438,
+          "witness_indices": [
+            0,
+            126,
+            310
+          ],
+          "scan_wall_seconds": 0.00542683299863711,
+          "scan_cpu_seconds": 0.0054280000000002104,
+          "cold_wall_seconds": 4.494799832988065,
+          "cold_cpu_seconds": 4.486903
+        },
+        {
+          "kind": "subgroup",
+          "target": [
+            75826,
+            87934
+          ],
+          "scalar": 69,
+          "planted_indices": null,
+          "ordered_pairs": 4,
+          "ordered_triples": 2775,
+          "unordered_point_pairs": 2,
+          "unordered_point_triples": 463,
+          "witness_indices": [
+            0,
+            166,
+            497
+          ],
+          "scan_wall_seconds": 0.0053307080088416114,
+          "scan_cpu_seconds": 0.005330999999999975,
+          "cold_wall_seconds": 4.494703707998269,
+          "cold_cpu_seconds": 4.486806
+        },
+        {
+          "kind": "subgroup",
+          "target": [
+            34270,
+            3881
+          ],
+          "scalar": 210,
+          "planted_indices": null,
+          "ordered_pairs": 8,
+          "ordered_triples": 2457,
+          "unordered_point_pairs": 4,
+          "unordered_point_triples": 410,
+          "witness_indices": [
+            0,
+            14,
+            649
+          ],
+          "scan_wall_seconds": 0.0053448329999810085,
+          "scan_cpu_seconds": 0.005325000000000024,
+          "cold_wall_seconds": 4.494717832989409,
+          "cold_cpu_seconds": 4.4868
+        },
+        {
+          "kind": "subgroup",
+          "target": [
+            32534,
+            115811
+          ],
+          "scalar": 56,
+          "planted_indices": null,
+          "ordered_pairs": 2,
+          "ordered_triples": 2634,
+          "unordered_point_pairs": 1,
+          "unordered_point_triples": 439,
+          "witness_indices": [
+            0,
+            61,
+            713
+          ],
+          "scan_wall_seconds": 0.005442416004370898,
+          "scan_cpu_seconds": 0.005442000000000391,
+          "cold_wall_seconds": 4.4948154159937985,
+          "cold_cpu_seconds": 4.486917
+        },
+        {
+          "kind": "subgroup",
+          "target": [
+            87286,
+            121889
+          ],
+          "scalar": 111,
+          "planted_indices": null,
+          "ordered_pairs": 4,
+          "ordered_triples": 2628,
+          "unordered_point_pairs": 2,
+          "unordered_point_triples": 438,
+          "witness_indices": [
+            0,
+            236,
+            414
+          ],
+          "scan_wall_seconds": 0.005366083001717925,
+          "scan_cpu_seconds": 0.005366999999999678,
+          "cold_wall_seconds": 4.4947390829911456,
+          "cold_cpu_seconds": 4.486841999999999
+        },
+        {
+          "kind": "subgroup",
+          "target": [
+            48772,
+            114181
+          ],
+          "scalar": 148,
+          "planted_indices": null,
+          "ordered_pairs": 0,
+          "ordered_triples": 2646,
+          "unordered_point_pairs": 0,
+          "unordered_point_triples": 442,
+          "witness_indices": [
+            0,
+            385,
+            439
+          ],
+          "scan_wall_seconds": 0.005279459001030773,
+          "scan_cpu_seconds": 0.005271999999999721,
+          "cold_wall_seconds": 4.494652458990458,
+          "cold_cpu_seconds": 4.486746999999999
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "modulus": 524327,
+      "normal_alpha": 3,
+      "abscissas_before_lift": 1160,
+      "signed_base_points": 1331,
+      "group_order": 523492,
+      "subgroup_order": 130873,
+      "subgroup_cofactor": 4,
+      "subgroup_generator": [
+        385982,
+        301867
+      ],
+      "setup_wall_seconds": 0.03826862500864081,
+      "setup_cpu_seconds": 0.03823599999999949,
+      "pair_table_wall_seconds": 14.19632020899735,
+      "pair_table_cpu_seconds": 14.159083,
+      "distinct_pair_sums": 391477,
+      "ordered_pair_attempts": 1771561,
+      "targets": [
+        {
+          "kind": "planted",
+          "target": [
+            397666,
+            337053
+          ],
+          "scalar": null,
+          "planted_indices": [
+            582,
+            1144,
+            794
+          ],
+          "ordered_pairs": 2,
+          "ordered_triples": 6204,
+          "unordered_point_pairs": 1,
+          "unordered_point_triples": 1038,
+          "witness_indices": [
+            0,
+            403,
+            893
+          ],
+          "scan_wall_seconds": 0.010548375008511357,
+          "scan_cpu_seconds": 0.010526999999999731,
+          "cold_wall_seconds": 14.245137209014501,
+          "cold_cpu_seconds": 14.207846
+        },
+        {
+          "kind": "planted",
+          "target": [
+            399870,
+            145979
+          ],
+          "scalar": null,
+          "planted_indices": [
+            740,
+            1272,
+            826
+          ],
+          "ordered_pairs": 2,
+          "ordered_triples": 6012,
+          "unordered_point_pairs": 1,
+          "unordered_point_triples": 1005,
+          "witness_indices": [
+            2,
+            352,
+            852
+          ],
+          "scan_wall_seconds": 0.010456999996677041,
+          "scan_cpu_seconds": 0.010428000000000992,
+          "cold_wall_seconds": 14.245045834002667,
+          "cold_cpu_seconds": 14.207747000000001
+        },
+        {
+          "kind": "planted",
+          "target": [
+            418726,
+            367995
+          ],
+          "scalar": null,
+          "planted_indices": [
+            7,
+            964,
+            523
+          ],
+          "ordered_pairs": 4,
+          "ordered_triples": 6252,
+          "unordered_point_pairs": 2,
+          "unordered_point_triples": 1045,
+          "witness_indices": [
+            0,
+            355,
+            1267
+          ],
+          "scan_wall_seconds": 0.010258416994474828,
+          "scan_cpu_seconds": 0.010239999999999583,
+          "cold_wall_seconds": 14.244847251000465,
+          "cold_cpu_seconds": 14.207559
+        },
+        {
+          "kind": "planted",
+          "target": [
+            521886,
+            130374
+          ],
+          "scalar": null,
+          "planted_indices": [
+            1310,
+            1044,
+            910
+          ],
+          "ordered_pairs": 0,
+          "ordered_triples": 6066,
+          "unordered_point_pairs": 0,
+          "unordered_point_triples": 1015,
+          "witness_indices": [
+            1,
+            75,
+            1313
+          ],
+          "scan_wall_seconds": 0.010771417000796646,
+          "scan_cpu_seconds": 0.010756000000000654,
+          "cold_wall_seconds": 14.245360251006787,
+          "cold_cpu_seconds": 14.208075000000001
+        },
+        {
+          "kind": "planted",
+          "target": [
+            35226,
+            143812
+          ],
+          "scalar": null,
+          "planted_indices": [
+            1312,
+            934,
+            638
+          ],
+          "ordered_pairs": 6,
+          "ordered_triples": 2595,
+          "unordered_point_pairs": 3,
+          "unordered_point_triples": 433,
+          "witness_indices": [
+            0,
+            104,
+            1183
+          ],
+          "scan_wall_seconds": 0.010212042005150579,
+          "scan_cpu_seconds": 0.010159999999999059,
+          "cold_wall_seconds": 14.24480087601114,
+          "cold_cpu_seconds": 14.207479
+        },
+        {
+          "kind": "planted",
+          "target": [
+            432845,
+            184325
+          ],
+          "scalar": null,
+          "planted_indices": [
+            431,
+            173,
+            600
+          ],
+          "ordered_pairs": 6,
+          "ordered_triples": 2991,
+          "unordered_point_pairs": 3,
+          "unordered_point_triples": 499,
+          "witness_indices": [
+            0,
+            370,
+            1146
+          ],
+          "scan_wall_seconds": 0.010061666995170526,
+          "scan_cpu_seconds": 0.010045999999999111,
+          "cold_wall_seconds": 14.24465050100116,
+          "cold_cpu_seconds": 14.207365
+        },
+        {
+          "kind": "subgroup",
+          "target": [
+            121196,
+            480848
+          ],
+          "scalar": 88144,
+          "planted_indices": null,
+          "ordered_pairs": 8,
+          "ordered_triples": 2766,
+          "unordered_point_pairs": 4,
+          "unordered_point_triples": 461,
+          "witness_indices": [
+            0,
+            112,
+            1189
+          ],
+          "scan_wall_seconds": 0.010272250001435168,
+          "scan_cpu_seconds": 0.010217999999998284,
+          "cold_wall_seconds": 14.244861084007425,
+          "cold_cpu_seconds": 14.207536999999999
+        },
+        {
+          "kind": "subgroup",
+          "target": [
+            209597,
+            448384
+          ],
+          "scalar": 115936,
+          "planted_indices": null,
+          "ordered_pairs": 12,
+          "ordered_triples": 2676,
+          "unordered_point_pairs": 6,
+          "unordered_point_triples": 446,
+          "witness_indices": [
+            0,
+            103,
+            1221
+          ],
+          "scan_wall_seconds": 0.010279666996211745,
+          "scan_cpu_seconds": 0.010253000000002288,
+          "cold_wall_seconds": 14.244868501002202,
+          "cold_cpu_seconds": 14.207572000000003
+        },
+        {
+          "kind": "subgroup",
+          "target": [
+            212399,
+            38558
+          ],
+          "scalar": 51565,
+          "planted_indices": null,
+          "ordered_pairs": 8,
+          "ordered_triples": 2865,
+          "unordered_point_pairs": 4,
+          "unordered_point_triples": 478,
+          "witness_indices": [
+            0,
+            390,
+            395
+          ],
+          "scan_wall_seconds": 0.010341041008359753,
+          "scan_cpu_seconds": 0.010339000000001874,
+          "cold_wall_seconds": 14.24492987501435,
+          "cold_cpu_seconds": 14.207658000000002
+        },
+        {
+          "kind": "subgroup",
+          "target": [
+            426887,
+            276018
+          ],
+          "scalar": 130384,
+          "planted_indices": null,
+          "ordered_pairs": 4,
+          "ordered_triples": 2838,
+          "unordered_point_pairs": 2,
+          "unordered_point_triples": 473,
+          "witness_indices": [
+            0,
+            262,
+            945
+          ],
+          "scan_wall_seconds": 0.010065166003187187,
+          "scan_cpu_seconds": 0.010051000000000698,
+          "cold_wall_seconds": 14.244654000009177,
+          "cold_cpu_seconds": 14.207370000000001
+        },
+        {
+          "kind": "subgroup",
+          "target": [
+            104644,
+            29607
+          ],
+          "scalar": 129877,
+          "planted_indices": null,
+          "ordered_pairs": 2,
+          "ordered_triples": 2892,
+          "unordered_point_pairs": 1,
+          "unordered_point_triples": 483,
+          "witness_indices": [
+            0,
+            622,
+            780
+          ],
+          "scan_wall_seconds": 0.010219624993624166,
+          "scan_cpu_seconds": 0.010212000000002774,
+          "cold_wall_seconds": 14.244808458999614,
+          "cold_cpu_seconds": 14.207531000000003
+        },
+        {
+          "kind": "subgroup",
+          "target": [
+            252417,
+            502079
+          ],
+          "scalar": 77009,
+          "planted_indices": null,
+          "ordered_pairs": 6,
+          "ordered_triples": 2754,
+          "unordered_point_pairs": 3,
+          "unordered_point_triples": 460,
+          "witness_indices": [
+            0,
+            637,
+            958
+          ],
+          "scan_wall_seconds": 0.01042304199654609,
+          "scan_cpu_seconds": 0.010398999999999603,
+          "cold_wall_seconds": 14.245011876002536,
+          "cold_cpu_seconds": 14.207718
+        }
+      ]
+    }
+  ]
+}
