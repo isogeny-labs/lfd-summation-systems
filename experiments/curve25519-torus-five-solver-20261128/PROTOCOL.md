@@ -13,9 +13,18 @@ prime-field msolve input with five leaf coordinates `(x_i,y_i)`, three
 intermediate x-coordinates, five lift equations, and a chain of four
 standard three-point summation equations. Independently check the
 three-point equation against group addition on at least 99 identities.
-This chain covers finite intermediate sums. Record its exceptional
-infinity limitation; it is not a complete decomposition predicate until
-those branches are added or a completeness proof excludes them.
+The chain uses finite intermediate sums. Amend the gate before rerun:
+prove that every five-term relation among nonzero prime-subgroup
+columns with nonzero target can be reordered to keep its two-, three-,
+and four-term projected partial sums nonzero when the subgroup order
+exceeds five. Check this reordering exhaustively over the two frozen
+eight-column signed bases. A nonzero projected partial sum implies its
+full-curve preimage partial sum is finite. This addresses the identity
+branch for the fixed nonzero target, without claiming a general
+identity-target construction.
+Check the exact roots of the three-point polynomial against both
+finite sums `V+W` and `V-W` for every ordered pair of preimage base
+points in both arms, including equal x-coordinates.
 For torus membership generate (a) the direct degree-15 Dickson
 equation and (b) the binary quadratic Dickson circuit. For the random
 same-size base generate the exact product polynomial of its eight
