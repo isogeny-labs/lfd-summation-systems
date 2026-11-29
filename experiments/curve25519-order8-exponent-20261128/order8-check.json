@@ -1,0 +1,65 @@
+{
+  "d": "20800338683988658368647408995589388737092878452977063003340006470870624536394",
+  "exceptions": [],
+  "first_montgomery_u": 6,
+  "five_sum_unordered_support": "binomial(2*B+4,5), with B columns up to sign",
+  "j": "39240375672115510010799456308813573486606784421612167109713554819120306934551",
+  "l": "7237005577332262213973186563042994240857116359379907606001950938285454250989",
+  "max_uniform_target_hit_probability": "min(1,binomial(2*B+4,5)/l)",
+  "orbit_checks": [
+    {
+      "base_scalar": 1,
+      "cofactor_projected_orbit_size": 2,
+      "orbit_size": 16
+    },
+    {
+      "base_scalar": 2,
+      "cofactor_projected_orbit_size": 2,
+      "orbit_size": 16
+    },
+    {
+      "base_scalar": 3,
+      "cofactor_projected_orbit_size": 2,
+      "orbit_size": 16
+    },
+    {
+      "base_scalar": 4,
+      "cofactor_projected_orbit_size": 2,
+      "orbit_size": 16
+    },
+    {
+      "base_scalar": 5,
+      "cofactor_projected_orbit_size": 2,
+      "orbit_size": 16
+    },
+    {
+      "base_scalar": 6,
+      "cofactor_projected_orbit_size": 2,
+      "orbit_size": 16
+    },
+    {
+      "base_scalar": 7,
+      "cofactor_projected_orbit_size": 2,
+      "orbit_size": 16
+    },
+    {
+      "base_scalar": 8,
+      "cofactor_projected_orbit_size": 2,
+      "orbit_size": 16
+    }
+  ],
+  "order8_generator": [
+    "55188659117513257062467267217118295137698188065244968500265048394206261417927",
+    "55188659117513257062467267217118295137698188065244968500265048394206261417927"
+  ],
+  "p": "57896044618658097711785492504343953926634992332820282019728792003956564819949",
+  "previous_script_sha256": "2a75add025bd99d10b8ba41909dc39a34f90927e6b2be4c6a22b52565a067b40",
+  "proof_scope": "support bound and exact point identities only",
+  "protocol_sha256": "1b0868c5dbd44a02c7dc8bca5412028fc4fe98d65a8e36ba571b362203c47f6d",
+  "schema": "curve25519-order8-exponent/v1",
+  "script_sha256": "75195bfa0fbe91f6221b54cc25ce224164ebddb0c38d8dcc228833ef4337fb08",
+  "twice_generator": [
+    "1",
+    "0"
+  ]
+}
