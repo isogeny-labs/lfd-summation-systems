@@ -1,0 +1,339 @@
+{
+  "a": 1604,
+  "cofactor": 4,
+  "generator_sha256": "db8dc60e7f695729a1a69d09c0af768fb37fd0cb0424add03d2ee223ab536037",
+  "p": 11549,
+  "positive_witnesses": [
+    {
+      "all_equations_zero": true,
+      "branch": 1,
+      "kind": "torus_direct",
+      "leaf_points": [
+        [
+          4947,
+          2638
+        ],
+        [
+          5369,
+          11511
+        ],
+        [
+          5882,
+          7550
+        ],
+        [
+          5882,
+          7550
+        ],
+        [
+          683,
+          371
+        ]
+      ],
+      "relation_row": [
+        -1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        -1,
+        -469,
+        1887
+      ],
+      "serialized_input_zero": true
+    },
+    {
+      "all_equations_zero": true,
+      "branch": 1,
+      "kind": "torus_circuit",
+      "leaf_points": [
+        [
+          4947,
+          2638
+        ],
+        [
+          5369,
+          11511
+        ],
+        [
+          5882,
+          7550
+        ],
+        [
+          5882,
+          7550
+        ],
+        [
+          683,
+          371
+        ]
+      ],
+      "relation_row": [
+        -1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        -1,
+        -469,
+        1887
+      ],
+      "serialized_input_zero": true
+    },
+    {
+      "all_equations_zero": true,
+      "branch": 0,
+      "kind": "random_direct",
+      "leaf_points": [
+        [
+          3309,
+          18
+        ],
+        [
+          9555,
+          8393
+        ],
+        [
+          11493,
+          7539
+        ],
+        [
+          792,
+          7125
+        ],
+        [
+          7263,
+          3782
+        ]
+      ],
+      "relation_row": [
+        -1,
+        -1,
+        -1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        -469,
+        1887
+      ],
+      "serialized_input_zero": true
+    }
+  ],
+  "protocol_sha256": "1f10f03600b79a77e87b28e5da0fe2841f813d6d51d63202fdb7a14ced38e029",
+  "qualification": "Finite-intermediate source-pinned inputs and witness checks; solver not run",
+  "random_preimage_xs": [
+    3309,
+    9555,
+    11493,
+    792,
+    3593,
+    7263,
+    2670,
+    1176
+  ],
+  "schema": "curve25519-small-prime-five-summand-input/v1",
+  "source_code_sha256": "fba9f4ef6c403fecdabf3569d79da34caf1a2cdf242e3544f66bc15ad7559d85",
+  "source_sha256": "41256960055fd76ba9460c89431d55e12d46a2265c34bf304e000918b5755004",
+  "subgroup_order": 2851,
+  "systems": [
+    {
+      "branch": 0,
+      "equations": 14,
+      "file": "inputs/torus_direct_branch0.ms",
+      "kind": "torus_direct",
+      "max_input_degree": 15,
+      "sha256": "3196a3e893c795a1bf88f73b5fad2d60bd2cd5d2d94baea6bb1423253bf35814",
+      "target_preimage": [
+        6903,
+        2464
+      ],
+      "terms": 107,
+      "variables": 13
+    },
+    {
+      "branch": 1,
+      "equations": 14,
+      "file": "inputs/torus_direct_branch1.ms",
+      "kind": "torus_direct",
+      "max_input_degree": 15,
+      "sha256": "9d19a07bc75ea59336da3b0429ddb168901ae1db1a87c31ac9e6e2f83bf84f82",
+      "target_preimage": [
+        5337,
+        1513
+      ],
+      "terms": 107,
+      "variables": 13
+    },
+    {
+      "branch": 2,
+      "equations": 14,
+      "file": "inputs/torus_direct_branch2.ms",
+      "kind": "torus_direct",
+      "max_input_degree": 15,
+      "sha256": "86cce251776fcd92542425d4d16def005be1c8e742b07237f4d9b300c4162388",
+      "target_preimage": [
+        8743,
+        9859
+      ],
+      "terms": 107,
+      "variables": 13
+    },
+    {
+      "branch": 3,
+      "equations": 14,
+      "file": "inputs/torus_direct_branch3.ms",
+      "kind": "torus_direct",
+      "max_input_degree": 15,
+      "sha256": "9dc1328ade3df9ee6be9ddd13958cb897eb65d9bb504319036ca73f936c5d34d",
+      "target_preimage": [
+        9026,
+        647
+      ],
+      "terms": 107,
+      "variables": 13
+    },
+    {
+      "branch": 0,
+      "equations": 44,
+      "file": "inputs/torus_circuit_branch0.ms",
+      "kind": "torus_circuit",
+      "max_input_degree": 4,
+      "sha256": "587b88887c3e5fae6f1c676a92bc612640308463b1bda3122ab43721be9bcd5a",
+      "target_preimage": [
+        6903,
+        2464
+      ],
+      "terms": 162,
+      "variables": 43
+    },
+    {
+      "branch": 1,
+      "equations": 44,
+      "file": "inputs/torus_circuit_branch1.ms",
+      "kind": "torus_circuit",
+      "max_input_degree": 4,
+      "sha256": "93bb2ba7b30fdd945b712bf97f99eaf088e3ec80cc149a29604e2d497a59f38b",
+      "target_preimage": [
+        5337,
+        1513
+      ],
+      "terms": 162,
+      "variables": 43
+    },
+    {
+      "branch": 2,
+      "equations": 44,
+      "file": "inputs/torus_circuit_branch2.ms",
+      "kind": "torus_circuit",
+      "max_input_degree": 4,
+      "sha256": "bd3b2a8a080eb252bedd9d059bf3c66b72435bf22e69e2a25f008e14cc83d2c0",
+      "target_preimage": [
+        8743,
+        9859
+      ],
+      "terms": 162,
+      "variables": 43
+    },
+    {
+      "branch": 3,
+      "equations": 44,
+      "file": "inputs/torus_circuit_branch3.ms",
+      "kind": "torus_circuit",
+      "max_input_degree": 4,
+      "sha256": "08cfd3cc94890be484b3a5af9c1f887a6e94ec68db6adae7ca3d79d18472bcbe",
+      "target_preimage": [
+        9026,
+        647
+      ],
+      "terms": 162,
+      "variables": 43
+    },
+    {
+      "branch": 0,
+      "equations": 14,
+      "file": "inputs/random_direct_branch0.ms",
+      "kind": "random_direct",
+      "max_input_degree": 8,
+      "sha256": "45974d617343f01a1cab520cb1533558ed5644c934701cfccec6ed860827c8d4",
+      "target_preimage": [
+        6903,
+        2464
+      ],
+      "terms": 107,
+      "variables": 13
+    },
+    {
+      "branch": 1,
+      "equations": 14,
+      "file": "inputs/random_direct_branch1.ms",
+      "kind": "random_direct",
+      "max_input_degree": 8,
+      "sha256": "9ba7c2e563e52c15051c8940223e8704d6fa58c46fbf6cb401e8faa8e23ac74a",
+      "target_preimage": [
+        5337,
+        1513
+      ],
+      "terms": 107,
+      "variables": 13
+    },
+    {
+      "branch": 2,
+      "equations": 14,
+      "file": "inputs/random_direct_branch2.ms",
+      "kind": "random_direct",
+      "max_input_degree": 8,
+      "sha256": "9f215217ae9de665bb743514e33637922c3205e7b4202272c8d03e4f5fa949df",
+      "target_preimage": [
+        8743,
+        9859
+      ],
+      "terms": 107,
+      "variables": 13
+    },
+    {
+      "branch": 3,
+      "equations": 14,
+      "file": "inputs/random_direct_branch3.ms",
+      "kind": "random_direct",
+      "max_input_degree": 8,
+      "sha256": "5c90d74cf73cac182192235f1f4438a15b2cb1a7d4c6d95d64b237fb07c44bac",
+      "target_preimage": [
+        9026,
+        647
+      ],
+      "terms": 107,
+      "variables": 13
+    }
+  ],
+  "target_point": [
+    10618,
+    8788
+  ],
+  "target_query": {
+    "a": 1887,
+    "b": 469,
+    "target_log": 2134
+  },
+  "torsion_points": [
+    null,
+    [
+      0,
+      0
+    ],
+    [
+      2077,
+      0
+    ],
+    [
+      7868,
+      0
+    ]
+  ],
+  "torus_constant": 10264
+}
