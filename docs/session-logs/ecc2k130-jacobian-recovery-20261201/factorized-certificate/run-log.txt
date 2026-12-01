@@ -1,0 +1,10 @@
+2026-12-01 | LFD-ECC2K130-JACOBIAN | written-only iteration
+GitHub connector: main head f1e92db5cac58765cf688dbe9ebbd38111a3e4a7; canonical source, root instructions, ACTIVE, latest log, obstruction report and workspace records read. PRs 57/72/73/74/128 confirmed merged; predecessor branch 404; docs/AGENTS.md 404. Research-KB manifest and older live lead protocol read, live research-KB/lease/Conductor interfaces unavailable.
+Command: git ls-remote https://github.com/isogeny-labs/lfd-summation-systems.git HEAD
+Result: fatal: unable to access ... Could not resolve host: github.com
+Commands: command -v rustc; command -v cargo; command -v gh
+Result: no executable paths returned.
+Command: cd /mnt/data/lfd-ecc2k130-jacobian-deck-multipliers-20261201 && sha256sum -c SHA256SUMS
+Result: CHECKPOINT.md OK; run-log.txt OK; workspace_index_handoff.json OK.
+Written verification only: arithmetic field/minimality, trace tower, pole bounds, deterministic interpolation theorem, factorized rank and negative controls in CHECKPOINT.md.
+No native scientific computation admitted or executed. No timing, numerical rank, evaluated matrix, PR or index mutation. No paid compute. No random experiment.

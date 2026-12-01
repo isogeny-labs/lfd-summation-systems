@@ -1,0 +1,17 @@
+{
+  "lead_id": "LFD-ECC2K130-JACOBIAN",
+  "date": "2026-12-01",
+  "disposition": "active",
+  "source_head": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "predecessor_prs": [57, 72, 73, 74, 128],
+  "proposed_branch": "research/ecc2k130-jacobian-hermitian-gluing",
+  "claim": "Written proof of minimal F256 splitting field, full-rank deterministic interpolation and held-out exact equality criterion, and rank-five factorization of frozen toy projector conditional on prior line-bundle and multiplier identities.",
+  "evidence": ["CHECKPOINT.md", "run-log.txt", "SHA256SUMS"],
+  "validation": "author mathematical checks only; previous checkpoint manifest verified; native Rust and independent review absent",
+  "blocker": "No shared lease, tracking successor PR, Conductor admission, git transport or Rust toolchain",
+  "next": "Admitted Rust evaluation of nine factor matrices, 81 paired identities, disjoint held-out tests and independent dense projector versus LR; retain rank-15 incomplete-average control",
+  "workspace_index_updated": false,
+  "remote_modified": false,
+  "paid_compute": false,
+  "jacobian_existence": "open"
+}

@@ -1,0 +1,16 @@
+{
+  "lead_id": "LFD-ECC2K130-JACOBIAN",
+  "repository": "isogeny-labs/lfd-summation-systems",
+  "base_commit": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "predecessors": [57,72,74],
+  "title": "Exact order-131 rational ambient line-bundle extension obstruction",
+  "status": "active",
+  "evidence_grade": "producer written proof; deterministic Rust replay and independent review pending",
+  "claim": "Invariant integral Hermitian forms on the augmentation lattice extend to cyclic-invariant ambient forms iff their determinant vanishes modulo 131. The quotient of these form groups has order 131. Frozen PR57 pullback theta N cannot extend as a rational ambient line bundle; N^131 is its minimal positive extendable power.",
+  "scope": "specific representation interface, not a Torelli or Jacobian nonexistence obstruction; no transfer cost or speed claim",
+  "artifacts": ["CHECKPOINT.md","controls.rs","run-log.txt","SHA256SUMS"],
+  "index_observed_blob": "418a8fe17f13640d3d12c931894d37ce306b51b5",
+  "index_written": false,
+  "blockers": ["shared ownership/lease and tracking draft", "pinned local Rust toolchain and admission", "independent mathematical review", "intrinsic section representation"],
+  "next": "Replay exact controls; qualify a dimension-two intrinsic section/translation model for the nonextendable positive Hermitian form, without substituting tensor-power sections."
+}
