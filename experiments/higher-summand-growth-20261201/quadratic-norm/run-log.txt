@@ -1,0 +1,8 @@
+2026-12-01 — read-only analytical iteration. GitHub main f1e92db5cac58765cf688dbe9ebbd38111a3e4a7 fetched; associated PRs reconciled. Exact source blob receipts and failed lookups in CHECKPOINT.md.
+Command: cd /mnt/data/lfd-higher-summand-affine-resultant-20261201 && sha256sum -c SHA256SUMS
+Output: CHECKPOINT.md OK; run-log.txt OK; workspace_index_handoff.json OK.
+Command: command -v lean lake elan rustc conductor git
+Output: /usr/bin/git (only).
+Command: timeout 12 git ls-remote https://github.com/isogeny-labs/lfd-summation-systems.git refs/heads/main
+Output: fatal: unable to access 'https://github.com/isogeny-labs/lfd-summation-systems.git/': Could not resolve host: github.com. Exit 128.
+No lease, worktree, PR edit, Lean assembly probe, experiment, resource charge, signed verifier, or fresh independent review. No new Lean source authored. Seven deterministic written controls and two derivations checked by producer only. No timing or computation measurements. Source/API receipt review is not kernel validation.

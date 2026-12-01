@@ -1,0 +1,20 @@
+{
+  "lead": "LFD-HIGHER-SUMMAND-GROWTH",
+  "repository": "isogeny-labs/lfd-summation-systems",
+  "source_commit": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "predecessor_pr": 45,
+  "related_prs": [49, 50, 58],
+  "date": "2026-12-01",
+  "disposition": "active",
+  "result": "Written proof and uncompiled Lean adapter from raw-grid nonvanishing to actual normalized m-summand source unit ideal",
+  "evidence_status": "source-only; self-reviewed; not independently verified",
+  "local_evidence": ["CHECKPOINT.md", "GrowthSliceGridUnit.lean", "run-log.txt", "SHA256SUMS"],
+  "new_lean_kernel_receipts": 0,
+  "new_scientific_runs": 0,
+  "paid_compute": false,
+  "remote_mutations": false,
+  "ownership_lease": "unavailable; no shared edits",
+  "workspace_index_updated": false,
+  "remaining": ["Lean assembly and axioms", "actual Semaev raw nonvanishing and selected target existence", "source slice membership", "FEI connection and independent review"],
+  "next": "Acquire lease and tracking PR, kernel-check GrowthSliceGridUnit with pinned toolchain; then connect actual padded resultant zero property to raw nonvanishing."
+}

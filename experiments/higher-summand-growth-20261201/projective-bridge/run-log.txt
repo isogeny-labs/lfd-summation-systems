@@ -1,0 +1,25 @@
+Current live source references (GitHub connector receipts):
+main=f1e92db5cac58765cf688dbe9ebbd38111a3e4a7
+N8 proof=33ea515f7460a17b4f17e37df052736b7e7fb0b8 (main commit and predecessor match)
+AGENTS.md=16dce767a08cc83c1157f1f9f2465051ba118615
+GrowthSlice.lean=f94bd14b09ed0ba46db331a836e36d279b28e452
+GrowthReduction.lean=e33fcc3f6a77cb1d1613b2632072faae6da44fcd
+SummandGrowthTransfer.lean=f64e443cb120ae98a86e426d575b949a99dde2de
+check_identities.py=043b6680f63b8372b7dcc7121513845898bf7d6f
+workspace results index=418a8fe17f13640d3d12c931894d37ce306b51b5
+PR45,49,50,58 merged; no new matching successor identified; lead unchecked.
+Previous artifact verification:
+CHECKPOINT.md: OK
+GrowthSliceSourceBridge.lean: OK
+run-log.txt: OK
+workspace_index_handoff.json: OK
+Tool availability:
+lean: absent from PATH
+lake: absent from PATH
+rustc: absent from PATH
+cargo: absent from PATH
+gh: absent from PATH
+/usr/bin/git
+Git access:
+fatal: unable to access 'https://github.com/isogeny-labs/lfd-summation-systems.git/': Could not resolve host: github.com
+New computation: none. Six written controls. No Lean run, no independent reviewer, no paid compute, no remote write.

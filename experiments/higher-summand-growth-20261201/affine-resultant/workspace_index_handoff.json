@@ -1,0 +1,17 @@
+{
+  "lead": "LFD-HIGHER-SUMMAND-GROWTH",
+  "repository": "isogeny-labs/lfd-summation-systems",
+  "main_commit": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "predecessor_prs": [45,49,50,58],
+  "disposition": "active",
+  "publication": "local checkpoint only; authoritative index unchanged",
+  "evidence": "CHECKPOINT.md",
+  "classification": "written alternative proof route, not independently reviewed or kernel checked",
+  "new_obligation": "padded degree-(d,2) determinant injection and squared-linear determinant formula; recursive nonzero target polynomials and selected-family source membership",
+  "lower_slope": "1/14 prior written, conditional formal connections open",
+  "sharp_slope": "1/4 conjectural",
+  "blockers": ["shared ownership and tracking draft unavailable", "Lean/Lake unavailable", "previous normalization adapters uncompiled", "analytic CurveModel/FEI construction and independent review open"],
+  "next": "qualify pinned degreeLT coefficient-map representation and prove Lemmas N and S, bind to actual recursive Semaev definition; then compile normalization/unit adapters and connect GrowthSlice",
+  "new_experiments": 0,
+  "paid_compute": false
+}
