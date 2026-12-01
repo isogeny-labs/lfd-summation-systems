@@ -1,0 +1,3 @@
+# Equivariant sign-lift gate, PR #191
+
+LFD-ECC2K130-NONGALOIS-COVER. Merged #186 and #176 retained. Written proof: rank N=130 on relative mod-two etale cohomology, single-branch endpoint ker N/im N is the 129-letter Frobenius permutation module modulo constants; exact elementary-divisor and local fiber gates distinguish equal-characteristic-polynomial controls. Primitive factor extension has two possible elementary-divisor types. [Report](../../research/ecc2k130-nongalois-followup/sign-module-20261201/REPORT.md), [checkpoint](../../research/ecc2k130-nongalois-followup/sign-module-20261201/CHECKPOINT.json). No compiled or independent review receipt. Writer released after publication; full cover existence and transfer open.
