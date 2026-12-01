@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "lead_id": "LFD-ECC2K130-NONGALOIS-COVER",
+  "date": "2026-12-01",
+  "state": "open",
+  "iteration": "sign-lift-frobenius-gate",
+  "standing": "written proof; hand-checked control; independent review and Rust replay pending",
+  "source_main": "d5808fc9ae271c0d70cdf31b20c5bb4d5458fb4f",
+  "predecessor_prs": [
+    84,
+    159,
+    176,
+    178,
+    184
+  ],
+  "results_pr": 186,
+  "branch": "research/ecc2k130-sign-lift-frobenius-results-20261201",
+  "ownership": "same bounded writer as tracking-only #184; release after publication; not a completed lead",
+  "results": {
+    "primitive_131_factor_multiplicity": 2,
+    "endpoint_relative_dimension": 16900,
+    "endpoint_relative_p_rank": "260+128r",
+    "endpoint_relative_deficit": "128(130-r)",
+    "single_branch_endpoint": [
+      2,
+      390,
+      388,
+      16512
+    ],
+    "control_genera": [
+      1,
+      4,
+      4,
+      10
+    ],
+    "control_p_ranks": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "manual_count_rows": 4,
+    "new_rust_tests_executed": 0
+  },
+  "evidence": [
+    "REPORT.md",
+    "controls.rs",
+    "control-counts.csv"
+  ],
+  "validation": {
+    "rust": "1.90.0 requested, not installed; DNS failure provisioning",
+    "seeds": "none; deterministic",
+    "scope": "no paid compute, no timing or cryptanalytic claim",
+    "independent_review": false,
+    "formal_verification": false
+  },
+  "next": "Replay and independently review; then investigate the etale A_131 torsor with the exact relative unit-root constraint for D_131. Preserve conductor slack and prior closures.",
+  "open": [
+    "full sign lift and frozen Weil match",
+    "target action",
+    "evaluatable map",
+    "relation yield",
+    "all transfer costs"
+  ],
+  "workspace_index": "inspected; no matching entry; publication/index handoff pending",
+  "runtime": {
+    "family": "GPT-6.2",
+    "effort": "not exposed",
+    "agent_cap": "not exposed",
+    "peak_actual_workers": 1
+  },
+  "evidence_git_blob_sha": {
+    "REPORT.md": "2751de67187cbce039ea14aeaf458e1b861d42ca",
+    "control-counts.csv": "356ea4434c86b3caabcf4642deb1cfb204f0c5a2",
+    "controls.rs": "e35ba6d8e08d0ea751264bcac367e939600ee148"
+  },
+  "evidence_commit": "a25c5c3e7d2a629136977c197427fd3a9985dc09",
+  "workspace_index_handoff": {
+    "id": "RES-ecc2k130-sign-lift-frobenius",
+    "kind": "proposal",
+    "standing": "proposal",
+    "claim": "Written necessary mod-2 Frobenius and relative p-rank gate; exact hand-control, Rust and independent review pending; not a curve construction.",
+    "target": "workspace:docs/results/index.json",
+    "disposition": "source draft pending independent review; index record may be proposed only, not upgraded to exact-checked or lean-proven"
+  }
+}

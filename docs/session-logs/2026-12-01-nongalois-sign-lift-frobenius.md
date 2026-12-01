@@ -1,0 +1,3 @@
+# Sign-lift Frobenius gate
+
+LFD-ECC2K130-NONGALOIS-COVER, PR #186, successor to #176/#178 and tracking-only #184. Written proof and exact hand-checked S3 geometric control: [report](../../research/ecc2k130-nongalois-followup/sign-lift-frobenius-20261201/REPORT.md), [checkpoint](../../research/ecc2k130-nongalois-followup/sign-lift-frobenius-20261201/CHECKPOINT.json). The relative mod-two zeta numerator contains Phi_131 exactly twice; at the genus-131 sign endpoint the relative p-rank defect is 128(130-r). Rust verifier not executed: compiler absent and provisioning DNS failed. Review, pinned replay, full nonabelian lift and transfer remain open. No paid computation.
