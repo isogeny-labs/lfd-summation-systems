@@ -44,6 +44,10 @@ jobs:
         run: |
           rustc --version
           python -m pytest -q experiments/lfd-completion-20261118/test_replay.py
+      - name: ECC2K non-Galois sign-cover residue and arithmetic controls
+        run: |
+          rustup toolchain install 1.90.0 --profile minimal --no-self-update
+          RUSTUP_TOOLCHAIN=1.90.0 bash research/ecc2k130-nongalois-followup/sign-ramification-20261201/verify.sh "$RUNNER_TEMP/ecc2k130-sign-residue"
       - name: Saved hashes, audit report, sweep counts, submission abstract and PDF metadata
         # Before the steps below, which rewrite a timing field and redraw figures in the checkout.
         run: |
