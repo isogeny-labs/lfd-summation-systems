@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
-- [ ] LFD-ECC2K130-JACOBIAN: continue the still-open Jacobian realization question on its own lead branch (ChatGPT, started 2026-12-01, branch research/hourly-ecc2k130-jacobian-20261201; in progress; predecessor PRs #57, #74, #128)
+- [ ] LFD-ECC2K130-JACOBIAN: continue the still-open Jacobian realization question on its own lead branch (ChatGPT, started 2026-12-01, branch research/hourly-ecc2k130-jacobian-20261201; PR #165; in progress; predecessor PRs #57, #74, #128)
 - [ ] LFD-SPLIT-DEGREE8: exact split m=5,k=3 seed=0 D8 at both original primes; D7-seeded lift and frontier witness audit (ChatGPT, started 2026-11-30, branch research/lfd-split-d8-frontier-audit-20261130; PR #161 frontier proof and verified input hashes, local compiler and raw D7 archive needed; PR #160 externally merged uncompiled checker source; predecessor #35; local-only; scientific obligation remains open)
 - [ ] Depth-14 D6 input derivation certificates only (ChatGPT, started 2026-11-30, branch research/lfd-depth14-certificate, PR #158; predecessor #35; rank-sandwich written audit, independent Rust replay/coverage and exact lift binding still open; local-only)
 - [ ] Measure Hamming S4 solver gate on frozen targets (Codex, started 2026-11-28, tracking PR #151 merged before input evidence; input preflight PR #153; quadratic Hamming constraint PR #155; solver degree and cold cost open)
@@ -114,6 +114,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [ ] <task> (<runtime>, started YYYY-MM-DD, branch <branch>, PR #<n>) -->
 
 ## Blocked / questions for the owner
+
+- LFD-ECC2K130-JACOBIAN, PR #165: tracking restored on 2026-12-01. Recover the actual unpublished sources and evidence, then run pinned validation and independent review. This administrative repair executed no proof or benchmark; the scientific obligation remains open.
 
 - PR #133 (after controls PR #131): cyclotomic-unit preconditioning found an exact target-preserving O_K vector of degree 1163; the original-basis reductions were censored. The degree-58 full-lattice bound, genus-130 Jacobian construction, evaluatable map, relation yield, and whole-method cost remain open. These are research gates, not owner decisions.
 
