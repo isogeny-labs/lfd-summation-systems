@@ -1,0 +1,16 @@
+{
+  "lead": "LFD-DEPTH14-INPUT-CERTIFICATE",
+  "source_repo": "isogeny-labs/lfd-summation-systems",
+  "predecessor_pr": 158,
+  "standing": "written proof draft; not independently reviewed; uncompiled scheduler",
+  "disposition": "active",
+  "original_certificates_complete": 0,
+  "original_certificates_required": 2,
+  "checkpoint": "CHECKPOINT.md",
+  "instrument": "lcm_forest.rs",
+  "verification": "none for new scientific execution; original generator SHA256 and Git blob hashes verified",
+  "workspace_index_written": false,
+  "blocked_by": ["shared ownership/admission", "local Rust toolchain", "historical proof and basis custody"],
+  "next": "qualify independent matched full-pair versus forest verifier on authorized local host; exact basis replay or replacement and lift binding",
+  "paid_compute": false
+}

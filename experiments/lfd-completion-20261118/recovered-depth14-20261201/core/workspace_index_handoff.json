@@ -1,0 +1,17 @@
+{
+  "lead": "LFD-DEPTH14-INPUT-CERTIFICATE",
+  "repository": "isogeny-labs/lfd-summation-systems",
+  "main_snapshot": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "predecessor_pr": 158,
+  "standing": "written-proof-local-preparation-only",
+  "primes": [65537, 163841],
+  "constructed_subspace_rank": 35682,
+  "sector_ranks": [17900, 17782],
+  "historical_containing_rank": 448922,
+  "completed_certificates": 0,
+  "remote_index_updated": false,
+  "blockers": ["shared lease and execution admission", "authorized local Rust toolchain", "historical proof and basis byte custody"],
+  "next": "Qualify controls and replay authenticated proof prefix; check intersections before adding ranks; bind actual basis and lifts.",
+  "paid_compute": false,
+  "checkpoint": "CHECKPOINT.md"
+}
