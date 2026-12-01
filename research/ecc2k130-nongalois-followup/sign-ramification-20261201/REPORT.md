@@ -1,6 +1,6 @@
 # Quadratic sign-cover ramification on the frozen ECC2K base curve
 
-Lead: `LFD-ECC2K130-NONGALOIS-COVER`. Tracking PR: [#162](https://github.com/isogeny-labs/lfd-summation-systems/pull/162).
+Lead: `LFD-ECC2K130-NONGALOIS-COVER`. Results PR: [#176](https://github.com/isogeny-labs/lfd-summation-systems/pull/176); initial tracking: [#162](https://github.com/isogeny-labs/lfd-summation-systems/pull/162), merged before evidence.
 
 ## Result and scope
 

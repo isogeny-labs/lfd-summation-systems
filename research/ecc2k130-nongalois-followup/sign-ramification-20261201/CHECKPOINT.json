@@ -133,6 +133,7 @@
     "reviews/redteam-review.md",
     "SHA256SUMS"
   ],
-  "tracking_pr_status": "PR162 merged while the evidence was being completed; publish the complete evidence in a successor PR",
-  "publication_base_commit": "3c48aee683fc9c270cb0bf5107709eb73cc7b615"
+  "tracking_pr_status": "PR162 merged before evidence; complete results published in successor PR176",
+  "publication_base_commit": "3c48aee683fc9c270cb0bf5107709eb73cc7b615",
+  "results_pr": "https://github.com/isogeny-labs/lfd-summation-systems/pull/176"
 }

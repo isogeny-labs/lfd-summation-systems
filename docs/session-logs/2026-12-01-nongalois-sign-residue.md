@@ -1,6 +1,6 @@
 # ECC2K non-Galois cover continuation: exact sign-ramification classification
 
-Date: 2026-12-01. Lead: `LFD-ECC2K130-NONGALOIS-COVER`. PR: [#162](https://github.com/isogeny-labs/lfd-summation-systems/pull/162). Source main: `f1e92db5cac58765cf688dbe9ebbd38111a3e4a7`.
+Date: 2026-12-01. Lead: `LFD-ECC2K130-NONGALOIS-COVER`. Results PR: [#176](https://github.com/isogeny-labs/lfd-summation-systems/pull/176), after tracking PR #162 merged before evidence. Source main: `f1e92db5cac58765cf688dbe9ebbd38111a3e4a7`.
 
 ## Completed bounded iteration
 
