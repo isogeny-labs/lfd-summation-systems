@@ -1,6 +1,11 @@
 //! Standalone deterministic candidate; not an admitted SVP search.
 //! Coefficients use Z[alpha], alpha^2+alpha+2=0, and the canonical
 //! zeta power basis with the final coefficient c[L-1] = 0.
+// Recovered modules from #170; registered for compilation and test discovery.
+// Integration is not an independent replay receipt.
+pub mod degree_pairing;
+pub mod valuation;
+
 use num_bigint::BigInt as Z;
 use num_traits::{Zero, One};
 #[derive(Clone, Debug, PartialEq, Eq)]

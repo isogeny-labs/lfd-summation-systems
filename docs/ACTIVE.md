@@ -28,7 +28,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [x] Audit short ECC2K-130 transfer target action (Codex, started 2026-11-28, branch research/ecc2k130-short-transfer-target-action-20261128, PR #136; separate full and zero-action bounds checked)
 - [x] Verify full ECC2K-130 transfer lattice (Codex, started 2026-11-28, branch research/ecc2k130-full-transfer-lattice-20261128, PR #134; exact index and determinant, two completed reductions)
 - [x] Remove misplaced APS–PKM note and verifier from LFD repository (Codex, started 2026-11-28, branch codex/revert-misplaced-aps-pkm-20261128, PR #132)
-- [ ] Search ECC2K-130 short target-preserving transfer vector (ChatGPT, in progress 2026-12-01, branch research/ecc2k130-short-transfer-qualify-20261201; #170 externally merged source-only verifier; owner qualification iteration; degree-58 and independent replay remain open)
+- [ ] Search ECC2K-130 short target-preserving transfer vector (ChatGPT, in progress 2026-12-01, branch research/ecc2k130-short-transfer-module-qualification-20261201; successor of #174, owner module-qualification iteration; degree-58 and independent replay remain open)
 - [x] Prove degree of two-conjugate ECC2K-130 transfer (Codex, started 2026-11-28, branch research/ecc2k130-two-conjugate-degree-20261128, PR #129; conditional degree formula and exact arithmetic)
 - [x] Identify the ECC2K-130 trace-kernel Deligne lattice (Codex, 2026-11-28, branch research/ecc2k130-trace-kernel-lattice-20261128, PR #128; integral module proof and coefficient check)
 - [x] Prove target-subgroup transfer for the explicit ECC2K-130 Jacobian candidate (Codex, 2026-11-28, branch research/ecc2k130-target-transfer-20261128, PR #127; conditional proof and arithmetic check)
