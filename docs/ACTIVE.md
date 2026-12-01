@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
-- [ ] LFD-ECC2K130-JACOBIAN: continue the still-open Jacobian realization question on its own lead branch (ChatGPT, started 2026-12-01, branch research/hourly-ecc2k130-jacobian-20261201; PR #165; in progress; predecessor PRs #57, #74, #128)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: classify and verify quadratic sign-cover ramification profiles through different budget 260 (Codex, started 2026-12-01, branch research/ecc2k130-nongalois-residue-20261201; PR #162; owner Codex nongalois-residue-20261201; successors of merged PR #84 and PR #159; active writer, do not duplicate)
 - [ ] LFD-SPLIT-DEGREE8: exact split m=5,k=3 seed=0 D8 at both original primes; D7-seeded lift and frontier witness audit (ChatGPT, started 2026-11-30, branch research/lfd-split-d8-frontier-audit-20261130; PR #161 frontier proof and verified input hashes, local compiler and raw D7 archive needed; PR #160 externally merged uncompiled checker source; predecessor #35; local-only; scientific obligation remains open)
 - [ ] Depth-14 D6 input derivation certificates only (ChatGPT, started 2026-11-30, branch research/lfd-depth14-certificate, PR #158; predecessor #35; rank-sandwich written audit, independent Rust replay/coverage and exact lift binding still open; local-only)
 - [ ] Measure Hamming S4 solver gate on frozen targets (Codex, started 2026-11-28, tracking PR #151 merged before input evidence; input preflight PR #153; quadratic Hamming constraint PR #155; solver degree and cold cost open)
@@ -79,7 +79,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [x] Paper round (LFD/FFD manuscript): growth for every number of summands through a two-summand slice (Corollary cor:growthm), independent checks, GrowthSlice.lean, cost-model null; PR #49 merged the experiments only, the manuscript, Lean and CI parts follow in the next PR (Claude, started 2026-11-23, branch claude/kind-volta-2ddkid, PR #49)
 - [x] Survey transfer/cover routes (GHS Weil descent, covers, Jacobian transfers) that could change the group for ECC2K-130 (prime n=131) and pick one measurable next step, after PR #44 ruled out every LRF-internal lever (Claude, started 2026-11-23, branch claude/index-calculus-root-finding-e95kd6, PR #47)
 - [x] Prepare the LFD paper for ePrint up to the submit button: author block, PDF build and checks, form-ready abstract, field-by-field EPRINT.md, proof-status consistency, and a draft outside-review request (Claude, started 2026-11-22, branch claude/eprint-prep-20261122, PR #46)
-- [ ] Prove prime-field growth beyond depth 14 and for m > 4; distinguish proven bounds from the conjectured sharp law (Codex, started 2026-11-21, branch formal/higher-summand-growth-20261121, PR #45; in progress)
+- [ ] Prove prime-field growth beyond depth 14 and for m > 4; distinguish proven bounds from the conjectured sharp law (ChatGPT, started 2026-12-01, branch research/hourly-higher-summand-growth-20261201; PR #163; in progress; predecessor PRs #45, #49, #50, #58)
 - [ ] Relation yield per linear system for LRF: baseline, factor-base / summand-count variants and a Frobenius-orbit (Koblitz) variant at prime n, each measured against the baseline on the same instances (Claude, started 2026-11-21, branch claude/index-calculus-root-finding-e95kd6, PR #44)
   - [x] 1. Baseline funnel + cost model (m=3/m=4, monomial V), 5 seeds, LRF cross-checked vs enumeration (0 mismatches)
   - [x] 2. Determinacy model delta=k+dimV2-n; optimal operating point is a square system (delta in {0,1}), m=3
@@ -115,7 +115,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Blocked / questions for the owner
 
-- LFD-ECC2K130-JACOBIAN, PR #165: tracking restored on 2026-12-01. Recover the actual unpublished sources and evidence, then run pinned validation and independent review. This administrative repair executed no proof or benchmark; the scientific obligation remains open.
+- LFD-HIGHER-SUMMAND-GROWTH, PR #163: tracking restored on 2026-12-01. Recover the actual unpublished sources and evidence, then run the pinned validation and independent review. This administrative repair did not execute a proof or benchmark; scientific completion remains open.
 
 - PR #133 (after controls PR #131): cyclotomic-unit preconditioning found an exact target-preserving O_K vector of degree 1163; the original-basis reductions were censored. The degree-58 full-lattice bound, genus-130 Jacobian construction, evaluatable map, relation yield, and whole-method cost remain open. These are research gates, not owner decisions.
 
