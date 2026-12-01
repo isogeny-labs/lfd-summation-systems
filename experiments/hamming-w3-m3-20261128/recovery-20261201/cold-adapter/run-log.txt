@@ -1,0 +1,19 @@
+test_all_frozen_cells (test_cold_target.TestColdTarget.test_all_frozen_cells) ... ok
+test_exact_parity_not_merely_count (test_cold_target.TestColdTarget.test_exact_parity_not_merely_count) ... ok
+test_input_mutation (test_cold_target.TestColdTarget.test_input_mutation) ... ok
+test_invalid_targets (test_cold_target.TestColdTarget.test_invalid_targets) ... ok
+test_row_rejects_duplicates_unsorted_bad_indices (test_cold_target.TestColdTarget.test_row_rejects_duplicates_unsorted_bad_indices) ... ok
+test_expired_before_launch (test_run_cold_direct.TestStage.test_expired_before_launch) ... ok
+test_launch_failure (test_run_cold_direct.TestStage.test_launch_failure) ... ok
+test_nonzero (test_run_cold_direct.TestStage.test_nonzero) ... ok
+test_success_and_append_only (test_run_cold_direct.TestStage.test_success_and_append_only) ... ok
+test_timeout_preserves_partial (test_run_cold_direct.TestStage.test_timeout_preserves_partial) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.901s
+
+OK
+Python 3.13.5
+py_compile: passed
+Native input SHA verified against frozen upstream receipt.
+Only synthetic subprocesses used for orchestration tests. No native or algebraic solver launched. No rank computation executed.

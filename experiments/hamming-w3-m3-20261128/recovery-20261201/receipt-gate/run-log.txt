@@ -1,0 +1,24 @@
+test_audit_over_cap (test_receipt_gate.Controls.test_audit_over_cap) ... ok
+test_boolean_exit (test_receipt_gate.Controls.test_boolean_exit) ... ok
+test_censored (test_receipt_gate.Controls.test_censored) ... ok
+test_duplicate_json (test_receipt_gate.Controls.test_duplicate_json) ... ok
+test_missing_stage (test_receipt_gate.Controls.test_missing_stage) ... ok
+test_nonfinite (test_receipt_gate.Controls.test_nonfinite) ... ok
+test_over_cap (test_receipt_gate.Controls.test_over_cap) ... ok
+test_parity_failed (test_receipt_gate.Controls.test_parity_failed) ... ok
+test_pooled_native (test_receipt_gate.Controls.test_pooled_native) ... ok
+test_source_pin (test_receipt_gate.Controls.test_source_pin) ... ok
+test_target_bytes (test_receipt_gate.Controls.test_target_bytes) ... ok
+test_unaccounted_stage (test_receipt_gate.Controls.test_unaccounted_stage) ... ok
+test_valid (test_receipt_gate.Controls.test_valid) ... ok
+test_wrong_original_target (test_receipt_gate.Controls.test_wrong_original_target) ... ok
+test_wrong_pair_count (test_receipt_gate.Controls.test_wrong_pair_count) ... ok
+test_wrong_rank (test_receipt_gate.Controls.test_wrong_rank) ... ok
+test_wrong_rows_digest (test_receipt_gate.Controls.test_wrong_rows_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.001s
+
+OK
+py_compile receipt_gate.py test_receipt_gate.py: passed
+No actual benchmark, rank, or solver run. Synthetic metadata controls only.
