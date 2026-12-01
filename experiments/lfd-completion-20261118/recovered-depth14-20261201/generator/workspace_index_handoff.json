@@ -1,0 +1,20 @@
+{
+  "lead_id": "LFD-DEPTH14-INPUT-CERTIFICATE",
+  "disposition": "active",
+  "evidence_grade": "written proof; uncompiled Rust candidate; not a completed certificate",
+  "predecessor_pr": 158,
+  "source_commit": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "requirements_blob": "54c43bed76dd00a1d49d2c35ae0073d1a9d60438",
+  "primes": [65537,163841],
+  "generator_cone_rank": 24158,
+  "generator_cone_plus": 12132,
+  "generator_cone_minus": 12026,
+  "rank_is_additive_to_historical_prefix": false,
+  "completed_input_certificates": 0,
+  "historical_derivations_replayed_this_run": 0,
+  "new_tests_executed": 0,
+  "remote_index_updated": false,
+  "paid_compute_used": false,
+  "checkpoint": "CHECKPOINT.md",
+  "next": "Obtain lease and historical proof custody, qualify deterministic hybrid checker locally, perform matched replay and bind old bases or certify replacement and rerun lifts."
+}

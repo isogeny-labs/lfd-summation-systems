@@ -1,0 +1,15 @@
+{
+  "lead_id": "LFD-DEPTH14-INPUT-CERTIFICATE",
+  "date": "2026-12-01",
+  "repository": "isogeny-labs/lfd-summation-systems",
+  "source_revision": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "predecessor_pr": 158,
+  "standing": "written parity-resolved rank lower-certificate rule and uncompiled Rust candidate; no independent review or fresh replay",
+  "disposition": "active",
+  "certificates_completed": 0,
+  "new_scientific_runs": 0,
+  "remote_index_updated": false,
+  "evidence": ["CHECKPOINT.md", "sector_pivots.rs", "depth14-p65537-D6.txt", "depth14-p163841-D6.txt", "run-log.txt", "SHA256SUMS"],
+  "blocker": "shared ownership and admission, authorized local Rust tooling, original archive custody",
+  "next": "qualify prior and parity-resolved replay modules, recover and independently replay frozen prefixes under original caps, compare separate per-degree bounds and costs; bind archived bases or certify replacement and rerun lifts"
+}

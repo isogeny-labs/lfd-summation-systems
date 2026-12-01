@@ -1,0 +1,12 @@
+Date: 2026-12-01
+GitHub connector: live source, default branch, scope instructions, predecessors and workspace index read; experiment scoped AGENTS paths returned 404. No write.
+Local command: git ls-remote https://github.com/isogeny-labs/lfd-summation-systems.git HEAD
+Result: fatal: unable to access ... Could not resolve host: github.com (exit 128).
+Local command: command -v rustc cargo git; command -v conductor gh; find / -name rustc -type f
+Result: git available, no Rust, conductor or gh executable located. No compiler invocation.
+Local command: unzip -p prior generator-cone ZIP ...; sha256sum depth14-*.txt; git hash-object depth14-p65537-D6.txt depth14-p163841-D6.txt
+Result: a11b35b4252ad5ac43af547beec8cb825d91847f7e81ed23dbf95a02d4b6d3fd  depth14-p163841-D6.txt
+a878bcd04861493e4798275f0d69454c1870c4c0d813135b1e9f943675f006bb  depth14-p65537-D6.txt
+c79d3976aa836ccece58c594203937ff5ef7ef92
+adef3d639b3c5c44ca42fa4ec2d1115c2259c474
+Scientific computation: none; written proof and source preparation only. Four Rust tests prepared, zero executed. No paid work.

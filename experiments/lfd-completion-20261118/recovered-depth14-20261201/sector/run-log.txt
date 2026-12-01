@@ -1,0 +1,13 @@
+2026-12-01 — source reconciliation and written analysis only
+GitHub connector: fetched root/scoped instructions, ACTIVE, requirements, latest dedicated checkpoint, original inputs, historical closure and replay/coverage records; scoped instructions 404. PR #35/#158 merged; main default; dedicated branch search empty. Workspace index no matching entry. Shared lease/Conductor and research-KB/atlas service not exposed.
+Local command: git ls-remote https://github.com/isogeny-labs/lfd-summation-systems.git HEAD
+Result: fatal: unable to access ... Could not resolve host: github.com
+Local commands: command -v rustc; find / -name rustc -type f 2>/dev/null | head
+Result: no compiler found. No scientific programs executed.
+Local command: git hash-object depth14-p65537-D6.txt depth14-p163841-D6.txt (each file checked)
+c79d3976aa836ccece58c594203937ff5ef7ef92  p65537
+adef3d639b3c5c44ca42fa4ec2d1115c2259c474  p163841
+Local command: sha256sum depth14*.txt
+Both match previous input hashes and this manifest.
+Previous manifest check: CHECKPOINT.md, swap_leads.rs, integration.md, workspace_index_handoff.json passed; coverage.rs, run-log.txt and two input files absent from previous directory. Both input texts recovered again into this separate directory. No missing proof bytes reconstructed.
+Written controls: exact generator-cone count and sector separation, strict and carry cases, equal-lead coefficient signs checked by algebra and combinatorics. No Rust tests run. No timing measurements or randomized experiments. No remote edits, paid compute or admission bypass.
