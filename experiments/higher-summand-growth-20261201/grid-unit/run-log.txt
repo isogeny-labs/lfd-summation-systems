@@ -1,0 +1,31 @@
+CHECKPOINT.md: OK
+run-log.txt: OK
+workspace_index_handoff.json: OK
+
+Tool availability (command -v):
+lean: unavailable
+lake: unavailable
+elan: unavailable
+rustc: unavailable
+cargo: unavailable
+conductor: unavailable
+gh: unavailable
+
+Source checkout probe:
+fatal: unable to access 'https://github.com/isogeny-labs/lfd-summation-systems.git/': Could not resolve host: github.com
+
+Static candidate declarations (not a build):
+theorem reduced_eq_zero_of_grid (m k : ℕ) (S : Finset K)
+theorem eval_expand_normalForm (m k : ℕ) (x : Fin m → K)
+theorem fermat_power_mem_chain (p m k : ℕ) [Fact p.Prime]
+theorem unit_of_grid_nonzero (p m k : ℕ) [Fact p.Prime]
+theorem expand_rawEmbed_eq {m : ℕ} (k : ℕ) (hk : 0 < k)
+theorem unit_of_raw_grid_nonzero (p m k : ℕ) [Fact p.Prime] (hk : 0 < k)
+#print axioms reduced_eq_zero_of_grid
+#print axioms eval_expand_normalForm
+#print axioms fermat_power_mem_chain
+#print axioms unit_of_grid_nonzero
+#print axioms expand_rawEmbed_eq
+#print axioms unit_of_raw_grid_nonzero
+
+No kernel execution, experimental computation, timing, remote writes, or independent review performed.

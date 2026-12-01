@@ -79,7 +79,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [x] Paper round (LFD/FFD manuscript): growth for every number of summands through a two-summand slice (Corollary cor:growthm), independent checks, GrowthSlice.lean, cost-model null; PR #49 merged the experiments only, the manuscript, Lean and CI parts follow in the next PR (Claude, started 2026-11-23, branch claude/kind-volta-2ddkid, PR #49)
 - [x] Survey transfer/cover routes (GHS Weil descent, covers, Jacobian transfers) that could change the group for ECC2K-130 (prime n=131) and pick one measurable next step, after PR #44 ruled out every LRF-internal lever (Claude, started 2026-11-23, branch claude/index-calculus-root-finding-e95kd6, PR #47)
 - [x] Prepare the LFD paper for ePrint up to the submit button: author block, PDF build and checks, form-ready abstract, field-by-field EPRINT.md, proof-status consistency, and a draft outside-review request (Claude, started 2026-11-22, branch claude/eprint-prep-20261122, PR #46)
-- [ ] Prove prime-field growth beyond depth 14 and for m > 4; distinguish proven bounds from the conjectured sharp law (ChatGPT, started 2026-12-01, branch research/hourly-higher-summand-growth-20261201; PR #163; in progress; predecessor PRs #45, #49, #50, #58)
+- [ ] Prove prime-field growth beyond depth 14 and for m > 4; distinguish proven bounds from the conjectured sharp law (ChatGPT, started 2026-12-01, branch research/hourly-higher-summand-growth-recovery-20261201; PR #171; in progress; predecessors #45, #49, #50, #58, #163)
 - [ ] Relation yield per linear system for LRF: baseline, factor-base / summand-count variants and a Frobenius-orbit (Koblitz) variant at prime n, each measured against the baseline on the same instances (Claude, started 2026-11-21, branch claude/index-calculus-root-finding-e95kd6, PR #44)
   - [x] 1. Baseline funnel + cost model (m=3/m=4, monomial V), 5 seeds, LRF cross-checked vs enumeration (0 mismatches)
   - [x] 2. Determinacy model delta=k+dimV2-n; optimal operating point is a square system (delta in {0,1}), m=3
@@ -115,7 +115,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Blocked / questions for the owner
 
-- LFD-HIGHER-SUMMAND-GROWTH, PR #163: tracking restored on 2026-12-01. Recover the actual unpublished sources and evidence, then run the pinned validation and independent review. This administrative repair did not execute a proof or benchmark; scientific completion remains open.
+- LFD-HIGHER-SUMMAND-GROWTH, PR #171: recovered proof candidates and original manifests in `experiments/higher-summand-growth-20261201`; pinned Lean 4.19.0 and independent review still needed. #163 merged tracking only. Scientific completion remains open.
 
 - PR #133 (after controls PR #131): cyclotomic-unit preconditioning found an exact target-preserving O_K vector of degree 1163; the original-basis reductions were censored. The degree-58 full-lattice bound, genus-130 Jacobian construction, evaluatable map, relation yield, and whole-method cost remain open. These are research gates, not owner decisions.
 
