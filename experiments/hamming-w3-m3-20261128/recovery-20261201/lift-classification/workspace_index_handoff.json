@@ -1,0 +1,17 @@
+{
+  "lead": "LFD-HAMMING-S4-SOLVER",
+  "repository": "isogeny-labs/lfd-summation-systems",
+  "source_commit": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "protocol_blob": "ed706ad5641aa637281e6765cc1dded64920b362",
+  "predecessor_prs": [151,153,155],
+  "disposition": "active",
+  "standing": "written proof, independent review pending; no new measured evidence",
+  "claim": "Finite split-S3 false abscissa models on a rational non-two-torsion target are exactly reciprocal nonlifting first-pair models with u=0 and x3=1/x(R).",
+  "evidence": "CHECKPOINT.md",
+  "verification": "three written F8 arithmetic controls; no executable scientific test",
+  "solver_runs": 0,
+  "cold_measurements": 0,
+  "remote_write": false,
+  "next": "Acquire lease/admission and execute existing direct integration control n=17 target index 4; independently check reciprocal-mask false-model count in Rust before candidate comparison.",
+  "blockers": ["shared ownership", "execution admission", "matched host", "Rust and solver toolchain", "independent review"]
+}

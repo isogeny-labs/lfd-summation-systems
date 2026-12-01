@@ -1,0 +1,46 @@
+# LFD-HAMMING-S4-SOLVER — exact direct-resultant versus finite-split gap
+2026-12-01. Written proof / read-only preparation. No solver or scientific computation executed. No remote changes or shared lease.
+
+## Live reconciliation
+GitHub returned main head f1e92db5cac58765cf688dbe9ebbd38111a3e4a7. Root AGENTS blob 16dce767a08cc83c1157f1f9f2465051ba118615, CLAUDE blob 1f4bf62001e214f4724c2d87df2058e98f4c2685 and ACTIVE blob 55c1d6be15ec206c42a29c3b025c82c06b8966f2 were read. ACTIVE still explicitly says solver degree and cold cost open. PR search returned #151, #153 and #155, no successor; changed-file lists confirm protocol, input preflight and adder amendment respectively. Search returned no matching dedicated branch. Merge status is inherited from ACTIVE/prior checkpoint, not independently timed by PR metadata. Scoped docs/AGENTS.md, experiments/AGENTS.md and experiment-local AGENTS.md returned 404; session logs 2026-11-30 and 2026-12-01 returned 404. Session log 2026-11-28 (be9ac2050694067e1efa57bf9b6704c9ca39bb8f) contains no Hamming-specific entry. Protocol ed706ad5641aa637281e6765cc1dded64920b362, preflight fbd6ad8401094d85c8adade666f7c52dec4e5d39, adder report ff99000c8e31167509d06869ff99513a80337d20 and source a3bd97b7cdcba39e83cf8802569afb0b99636fbb read. The frozen 60-second solver cap, full cold target cost and exact witness parity remain unchanged.
+
+Workspace AGENTS, results index 418a8fe17f13640d3d12c931894d37ce306b51b5 and atlas 2bfb41aec6eb5df12c18e99e5fe2a24afe34bb7e read. Exact lead search returned no matches; related HAMORB/NLFROB closures are not reopened. Live research-kb and Conductor/lease/admission tools not exposed; no shared lease verified, no local checkout or matched host identified. rustc/cargo/conductor/gh not found on PATH, and filesystem search for rustc returned no files. No experiment launched. Existing local lift-classification and cold adapter checkpoints read. No repository branch or workspace result index edited; local handoff only.
+
+Prior art: `experiments/semaev-matched-20261124/README.md` blob 8f10e84c1ff5bad3ffcea6f3911fafdf3b508e3f records the general irreducible-quadratic and infinity gap, and a null small-field Buchberger timing result. This iteration does not reclaim that general observation. It derives the exact exceptional class and its multiplicity for the particular frozen curve and Hamming set, to qualify the raw direct-versus-split correctness comparison. It is distinct from the previous finite-split false-model count.
+
+## Written theorem
+Let F be a finite field of characteristic 2, E: y^2+xy=x^3+1, R rational with r=x(R) nonzero, and H an arbitrary set of field elements (in the experiment H is the frozen weight-at-most-three ball). Write
+
+    Q_{s,t}(U) = (s+t)^2 U^2 + st U + (st)^2 + 1.
+
+This is the frozen finite S3. Consider the *nominal degree-(2,2)* Sylvester determinant of Q_{a,b} and Q_{c,r} (the direct S4), and the finite split predicate: there exists u in F with both Qs zero. This compares ordered abscissa triples (a,b,c) in H^3, not signed witnesses, auxiliary assignments, or counts of intermediate roots.
+
+**Theorem:** a raw direct zero with no finite split root, apart from the simultaneous leading-coefficient-zero case, occurs exactly when c has no rational lift on E and the unordered pair {a,b} is either {c,r} or {c^(-1),r^(-1)}. Both pairs consist of distinct nonzero elements. In these cases the two quadratics have a common irreducible degree-two factor, and no rational u. The two unordered pairs are distinct. This theorem excludes the infinity case a=b and c=r from its scope; do not silently remove the latter in a general solver.
+
+### Proof
+1. Homogenize each Q to degree two. Neither Q is identically zero: if st=0 and s+t=0, then s=t=0 and the constant is 1. The Sylvester determinant vanishes iff the two homogeneous forms share a projective root over the algebraic closure. A common infinite root exists iff a=b and c=r. Outside that simultaneous-leading-zero case there must be a common finite root. If it is not rational, its minimal polynomial has degree exactly two (each Q has degree at most two), so both Qs are irreducible quadratics proportional over F. In particular their leading and linear coefficients are nonzero (finite fields are perfect).
+2. For rational non-two-torsion R, the finite Q_{c,r} has a root in F iff c rationally lifts. Forward direction: the S3 lifting property gives C+U=R after choosing signs; Frobenius sends C and U to themselves or their negatives. If exactly one is nonrational, twice it would vanish; if both are nonrational, 2R would vanish. Both impossible. Reverse direction for c != r: choose a rational lift C, then R+C is finite and supplies the root. For c=r choose C=R; 2R is finite. This includes c=0, where T=(0,1) is rational. Consequently c nonlifting iff Q_{c,r} has no finite F-root, and a nonlifting c is nonzero and distinct from r. It gives an irreducible quadratic with nonzero linear coefficient.
+3. Let q=cr, s=c+r, and lambda=(a+b)/s. Proportionality of the quadratics forces ab=lambda^2 q by the linear coefficients. Thus {a,b}={lambda c,lambda r}, by their sum and product. The constant coefficient condition gives
+
+    lambda^4 q^2 + 1 = lambda^2(q^2+1),
+    (lambda^2+1)(lambda^2 q^2+1)=0.
+
+In a field of characteristic 2 this gives lambda=1 or lambda=1/q. Hence the pair is {c,r} or {1/r,1/c}. Conversely each such pair makes Q_{a,b} proportional to Q_{c,r}, which is irreducible when c does not lift. The pair classes cannot coincide: if c=1/c and r=1/r then c=r=1, impossible; the other possibility c=1/r is impossible because c is nonlifting while r and its reciprocal lift. For nonzero x, rational liftability is Tr(x+x^(-1))=0, invariant under reciprocal. This proves both necessity and sufficiency.
+
+### Exact count, reusing the previous finite-split control
+Define L(H)=#{c in H nonzero : Tr(c+c^(-1))=1}, and M(H)=#{c in H nonzero : c^(-1) in H and Tr(c+c^(-1))=1}. Let I denote membership indicators. The number of direct-only ordered triples **from irreducible quadratics** is
+
+    2 I(r in H) L(H) + 2 I(1/r in H) M(H).
+
+Each unordered pair contributes two orientations, and the two classes are disjoint. Counts for different c are disjoint by the third coordinate. This formula does not count infinity cases. In particular, if r is outside H (as the earlier frozen-panel argument reports; not rechecked here), then infinity is absent and the complete direct-only count is exactly 2 I(1/r in H) M(H). The previous finite-split false-model count for u=0 is I(1/r in H) M(H). Thus in the r-outside-H stratum, the raw direct-only ordered triple count is exactly twice that earlier finite-split false ordered four-tuple count. They concern different objects; neither is a count of signed witnesses. If r and 1/r are both outside H then the projected finite split and direct raw zero sets agree, and the earlier finite-split theorem gives rational liftability. These facts are correctness diagnostics, not an input modification or solver-speed result.
+
+### Written independent controls
+Use F8=F2[t]/(t^3+t+1), t=alpha, H=F8. Let r=1, R=(1,0), c=alpha. Trace(alpha)=0 and trace(alpha^-1)=1 by alpha^3=alpha+1, alpha^-1=alpha^2+1 and alpha^4=alpha^2+alpha. Thus c is nonlifting.
+- Pair (a,b)=(alpha,1): equal Qs, direct determinant zero, no rational root by step 2. Reversing a,b gives the other orientation.
+- Pair (a,b)=(alpha^-1,1): coefficients are the first Q multiplied by alpha^-2, as follows from step 3 with q=alpha. The pair is distinct from the first; same irreducible obstruction. Its reversal gives the fourth orientation.
+- Rational positive control c=r=1, a=b=1: both Qs equal U, so u=0 is a genuine finite root; the direct result does not imply an irreducible gap.
+- Infinity-only control in F8: a=b=0, c=r=1. Q_{0,0}=1, Q_{1,1}=U. No finite root, both homogenizations vanish at infinity, determinant zero. The rational points T,T,R sum to R. This is not a nonlifting case and cannot be counted by the displayed formula.
+These are hand-checked algebraic controls. No Rust or other scientific computation, no randomization, no timing, no independent external review. Prior written proof used the standard defining S3 property; this iteration does too.
+
+## Disposition and exact next iteration
+Active; the current solver-degree/cold-cost gate is not closer to a measured pass. This iteration provides a candidate correctness oracle for the two raw solver arms without changing the protocol. Acquire shared ownership and Conductor admission, open the tracking-first draft follow-up, and execute the existing n=17 target-index-4 cold direct integration control on matched host (400 signed rows, signed rank 115, folded rank 7, historical expectations only). Under admitted Rust toolchain compute L(H), M(H), target reciprocal membership and the r-outside-H assumption on the original normal-basis manifests; independently compare both raw candidate counts (before witness recovery) with these predictions. Keep actual signed witness parity and the frozen cost stop rule, solver order and observed degree. Do not change frozen inputs or count proof diagnostics as measured performance. No paid compute or remote writes. Workspace results index remains untouched pending lease/admission.
