@@ -1,0 +1,16 @@
+{
+  "lead": "LFD-HIGHER-SUMMAND-GROWTH",
+  "date": "2026-12-01",
+  "repository": "isogeny-labs/lfd-summation-systems",
+  "source_commit": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "predecessor": "formal/higher-summand-growth-20261121",
+  "predecessor_prs": [45, 49, 50, 58],
+  "status": "active_written_proof_candidate",
+  "evidence_eligible": false,
+  "new_result": "Projective resultant induction including infinity proves the written Semaev zero-property bridge; elementary E0 point-count and prime construction supply selected-curve unit-target existence without Hasse or Dirichlet, with optional multiset count.",
+  "evidence": ["CHECKPOINT.md", "run-log.txt", "SHA256SUMS"],
+  "verification": {"hand_controls": 6, "new_kernel_proofs": 0, "independent_review": false, "new_computational_runs": 0, "remote_write": false, "paid_compute": false},
+  "blocker": "Shared ownership/admission and local pinned Lean unavailable; actual definition binding and FEI proof remain open.",
+  "next": "Acquire lease and tracking draft; formalize projective Sylvester root criterion, leading coefficient, S3 base and recurrence zero property; integrate elementary point count with existing counting lemma and GrowthSlice; independently verify.",
+  "index_updated": false
+}
