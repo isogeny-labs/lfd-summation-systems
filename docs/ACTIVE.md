@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items (top = next)
 - [ ] LFD-SPLIT-DEGREE8: exact split m=5,k=3 seed=0 D8 at both original primes; D7-seeded lift and frontier witness audit (ChatGPT, started 2026-11-30, branch research/lfd-split-d8-frontier-audit-20261130; PR #161 frontier proof and verified input hashes, local compiler and raw D7 archive needed; PR #160 externally merged uncompiled checker source; predecessor #35; local-only; scientific obligation remains open)
-- [ ] Depth-14 D6 input derivation certificates only at the two original primes; local-only and no paid compute (ChatGPT, started 2026-12-01, branch research/hourly-depth14-input-certificate-20261201; in progress; predecessor PRs #35, #158)
+- [ ] Depth-14 D6 input derivation certificates only at the two original primes; local-only and no paid compute (ChatGPT, started 2026-12-01, branch research/hourly-depth14-input-certificate-20261201; PR #166; in progress; predecessor PRs #35, #158)
 - [ ] Measure Hamming S4 solver gate on frozen targets (Codex, started 2026-11-28, tracking PR #151 merged before input evidence; input preflight PR #153; quadratic Hamming constraint PR #155; solver degree and cold cost open)
 - [x] Measure projected useful rank of weight-three Koblitz rows (Codex, started 2026-11-28, branch research/hamming-w3-rank-20261128, PR #150)
 - [x] Measure full-output direct collection on frozen weight-three Koblitz targets (Codex, started 2026-11-28, tracking PR #147 merged before evidence; completion PR #149, 14,495 independently checked rows)
@@ -113,6 +113,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [ ] <task> (<runtime>, started YYYY-MM-DD, branch <branch>, PR #<n>) -->
 
 ## Blocked / questions for the owner
+
+- LFD-DEPTH14-INPUT-CERTIFICATE, PR #166: tracking restored on 2026-12-01. Recover the actual unpublished sources and evidence, then run pinned validation and independent review. This administrative repair executed no proof or benchmark; the scientific obligation remains open.
 
 - PR #133 (after controls PR #131): cyclotomic-unit preconditioning found an exact target-preserving O_K vector of degree 1163; the original-basis reductions were censored. The degree-58 full-lattice bound, genus-130 Jacobian construction, evaluatable map, relation yield, and whole-method cost remain open. These are research gates, not owner decisions.
 
