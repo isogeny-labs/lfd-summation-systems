@@ -1,0 +1,14 @@
+{
+  "lead": "LFD-ECC2K130-JACOBIAN",
+  "date": "2026-12-01",
+  "source_commit_latest_listed": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "predecessor_prs": [57,72,73,74],
+  "status": "active_written_proof_unreviewed",
+  "claim": "Explicit normalized rational-function deck multipliers on the frozen degree-nine dimension-two theta control, with symbolic idempotent rank-five projector. Group law and rank have two written derivations. No matrix or genus-130 recognition result.",
+  "evidence": ["CHECKPOINT.md", "run-log.txt", "SHA256SUMS"],
+  "ownership": "not acquired; no remote changes or admitted experiment",
+  "workspace_index_updated": false,
+  "next": "Acquire lease and admission; pin Rust and splitting field; execute all nine 45x45 matrices and check group law, rank, idempotence and held-out evaluations with negative controls.",
+  "limits": ["independent review absent", "Rust unavailable", "no numerical projector", "no genus-130 verdict", "no transfer-cost measurement"],
+  "paid_compute_usd": 0
+}

@@ -1,0 +1,6 @@
+2026-12-01 — isolated analytic qualification of nonsplit odd-isogeny theta descent.
+Fetched GitHub canonical main, source, scoped/root instructions, PRs, reports, workspace index and KB source list; details and hashes in CHECKPOINT.md. Predecessor branch no commit (422); scoped docs AGENTS, December 1 log, and attempted atlas path 404. No open Jacobian PR found by search; not exhaustive. No shared ownership/Conductor interface or repository checkout available.
+Prior checkpoint: sha256sum -c SHA256SUMS => CHECKPOINT.md OK, run-log.txt OK, workspace_index_handoff.json OK.
+git ls-remote https://github.com/isogeny-labs/lfd-summation-systems.git HEAD => Could not resolve host: github.com.
+command -v rustc; command -v cargo => neither returned a path. No toolchain install or paid compute. New Rust verifier not compiled/executed. No new computational benchmark, no timing and no randomized seeds. All reported controls are exact handwritten calculations; executable replay remains a gate.
+Remote mutations: none. Workspace index not modified. Independent review: not obtained.

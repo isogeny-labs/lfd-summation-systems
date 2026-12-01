@@ -1,0 +1,12 @@
+{
+  "lead": "LFD-ECC2K130-JACOBIAN",
+  "date": "2026-12-01",
+  "status": "active; written local preparation, not admitted or independently reviewed",
+  "source_commit": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "predecessors": [57, 72, 73, 74],
+  "claim": "For the frozen dimension-two nonextendable Hermitian control, explicit symmetric Picard correction is necessary; the corrected descended bundle pulls back by a degree-nine isogeny to O(2O+P) external-product O(14O+P), with 45 explicit basis products and predicted deck-invariant dimension five.",
+  "evidence": ["CHECKPOINT.md", "run-log.txt"],
+  "execution": "Written proof and exact hand controls only; no compiler, shared lease or admission; no remote index write",
+  "next": "Derive rational trivialization and deck-action multipliers; verify group law, rank-five projector and direct divisor evaluations after ownership/admission.",
+  "whole_class_jacobian_verdict": "open"
+}

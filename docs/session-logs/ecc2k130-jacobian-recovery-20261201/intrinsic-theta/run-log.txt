@@ -1,0 +1,8 @@
+2026-12-01 bounded local preparation
+GitHub connector read main, scoped instructions, canonical/explicit ppav notes, active queue, latest session and Jacobian report; PR 57,72,73,74 merged. Open PR search empty; not exhaustive. Workspace index and ownership search read, lease not acquired.
+Local command: git ls-remote https://github.com/isogeny-labs/lfd-summation-systems.git HEAD
+Result: fatal: unable to access ... Could not resolve host: github.com
+Local command: command -v rustc; also inspected /root/.cargo/bin/rustc, /home/oai/.cargo/bin/rustc, /usr/local/cargo/bin/rustc, /opt/rust/bin/rustc. No compiler found.
+Local command: cd /mnt/data/lfd-ecc2k130-jacobian-hermitian-extension-20261201 && sha256sum -c SHA256SUMS
+Result: CHECKPOINT.md OK; controls.rs OK; run-log.txt OK; workspace_index_handoff.json OK.
+Written mathematical controls: H determinant 5; T* H T diag(3,15); kernel degree 9; product dimension 45; nontrivial delta correction via x and x+1 divisors; cyclic axis restrictions; valuation-based basis independence. No new numerical runs; no independent reviewer; no paid compute.

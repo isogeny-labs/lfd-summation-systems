@@ -1,0 +1,16 @@
+{
+  "lead_id": "LFD-ECC2K130-JACOBIAN",
+  "repository": "isogeny-labs/lfd-summation-systems",
+  "base_commit": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "predecessors": [57,72,73,74],
+  "title": "Exact nonsplit degree-three theta descent control in characteristic two",
+  "status": "active",
+  "evidence_grade": "producer written proof; Rust replay pending; no independent review",
+  "claim": "An explicit ordinary F4 elliptic 3-isogeny with nonsplit kernel admits a directly calculated rational rank-one projector; the rational-kernel twist demonstrates why rational-point bijectivity is needed for equality of theta counts.",
+  "scope": "genus-one control only; no genus-130 evaluation, exclusion or existence result",
+  "artifacts": ["CHECKPOINT.md","controls.rs","run-log.txt","SHA256SUMS"],
+  "index_observed_blob": "418a8fe17f13640d3d12c931894d37ce306b51b5",
+  "index_written": false,
+  "blockers": ["shared ownership/lease and tracking draft", "pinned local Rust toolchain", "independent review", "compressed PR57 line-bundle representation"],
+  "next": "Replay deterministic controls after admission; seek explicit translation/section representation for the fixed PR57 polarization or a dimension-two non-product control."
+}
