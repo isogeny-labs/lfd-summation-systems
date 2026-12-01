@@ -1,0 +1,31 @@
+{
+  "lead": "LFD-HAMMING-S4-SOLVER",
+  "status": "active-preparation-only",
+  "source_commit": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "predecessors": [
+    151,
+    153,
+    155
+  ],
+  "evidence": [
+    "CHECKPOINT.md",
+    "target-manifest.json",
+    "cold_target.py",
+    "rank_one.py",
+    "run_cold_direct.py",
+    "test_cold_target.py",
+    "run-log.txt",
+    "SHA256SUMS",
+    "test_run_cold_direct.py"
+  ],
+  "observations": {
+    "frozen_input_sha_verified": true,
+    "target_slices_checked": 24,
+    "orchestration_unit_tests_passed": 10,
+    "new_scientific_runs": 0,
+    "new_solver_degrees": 0
+  },
+  "blocker": "shared ownership, draft tracking successor, execution admission, pinned same-host runner; end-to-end integration review pending",
+  "next": "review complete driver and rank adapter, then run matched actual cold direct baseline on frozen targets under real admission",
+  "remote_index_updated": false
+}
