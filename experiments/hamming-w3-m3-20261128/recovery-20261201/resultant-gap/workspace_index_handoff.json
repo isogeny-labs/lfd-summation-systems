@@ -1,0 +1,17 @@
+{
+  "lead": "LFD-HAMMING-S4-SOLVER",
+  "repository": "isogeny-labs/lfd-summation-systems",
+  "source_commit": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "protocol_blob": "ed706ad5641aa637281e6765cc1dded64920b362",
+  "predecessor_prs": [151,153,155],
+  "disposition": "active",
+  "standing": "written proof; independent review pending; no solver evidence",
+  "claim": "Exact irreducible-quadratic raw resultant-only class and multiplicity; if r is outside H, direct-only ordered triple count equals twice the prior finite-split false ordered model count.",
+  "evidence": "CHECKPOINT.md",
+  "verification": "four written F8 controls; no executable scientific test",
+  "solver_runs": 0,
+  "cold_measurements": 0,
+  "remote_write": false,
+  "next": "Acquire ownership/admission and run existing n=17 target index 4 cold direct integration control; independently compute L(H), M(H), reciprocal membership and compare raw candidate counts in admitted Rust run.",
+  "blockers": ["shared ownership", "execution admission", "matched host", "Rust and solver toolchain", "independent review"]
+}
