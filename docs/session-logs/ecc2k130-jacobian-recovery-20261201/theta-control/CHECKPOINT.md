@@ -1,0 +1,53 @@
+# LFD-ECC2K130-JACOBIAN — exact nonsplit odd-isogeny theta projector control
+2026-12-01. Producer-only written mathematical qualification; no independent reviewer, no new large-genus conclusion. Dedicated intended successor `research/ecc2k130-jacobian-hermitian-gluing`, pending the shared lease and tracking draft.
+
+## Source and ownership reconciliation
+GitHub connector confirms main = f1e92db5cac58765cf688dbe9ebbd38111a3e4a7. Canonical `docs/ecc2k130-weil-factor-A.md` blob acaeb99e68f2c4e87ebbbd6eecaba857206a4a72 and `docs/ACTIVE.md` blob 55c1d6be15ec206c42a29c3b025c82c06b8966f2 are unchanged. Root AGENTS.md 16dce767a08cc83c1157f1f9f2465051ba118615, CLAUDE.md 1f4bf62001e214f4724c2d87df2058e98f4c2685 retrieved; docs/AGENTS.md 404. The predecessor branch returns 422 (no commit found), not proof of deletion. PRs 57,72,73,74 fetched and confirmed merged; open Jacobian PR search empty (not exhaustive). No superseding result located. Read session log `docs/session-logs/2026-11-28.md` be9ac2050694067e1efa57bf9b6704c9ca39bb8f, `docs/session-logs/2026-12-01.md` 404; `docs/ecc2k130-explicit-ppav.md` 16616e3bf70a845d61181a3d767974508a556741 and `docs/ecc2k130-isogeny-class-obstruction.md` 5f5c67855b1c89f016edbb7786deb20b668d993f; round2/jacobian-obstructions/REPORT.md 34315f553356a9ea3586488a7e1404bf031fe30b; lead3_deligne/REPORT.md d18f5f4f63b3537516a3a5a67ae97b21f3d8c79c. The live workspace index blob 418a8fe17f13640d3d12c931894d37ce306b51b5 has 119 parsed entries, no exact ECC2K130 / lead-id match. Workspace AGENTS.md retrieved, lease search identifies policy but no usable shared ownership API. research-kb sources.toml c35589d6b4295774af0b2ff3b7eae32c135da9c1 retrieved, live KB/atlas/Conductor interfaces unavailable; attempted atlas path in crypto-autoresearcher returned 404 (not evidence of no prior art). Organization code search for exact lead id empty, not exhaustive. Local git remote DNS failed. No shared lease verified; no remote edits/branch/worktree/PR, no paid compute or admission bypass. Isolated analytic preparation only. Prior checkpoint `lfd-ecc2k130-jacobian-polarized-line-orbits-20261201` manifest verified 3/3. No short-transfer or cover-lane work.
+
+## Obligation
+Prior checkpoint reduces theta evaluation to the invariant section of a fixed pullback line bundle, with possible nonsplit kernel. Qualify the descent on an explicit ordinary characteristic-two odd-degree isogeny where the kernel is not pointwise rational, and on the rational-kernel twist as a negative control for the rational-point bijectivity assertion. This is a low-dimensional control of the geometric interface, not a genus-130 test or a rerun of a closed family.
+
+## 1. Explicit ordinary nonsplit 3-isogeny
+Let k=F4, w^2+w+1=0, c=w^2, so c^2=w, c^3=1, c+1=w. Let u^2+u=w in k2=F16; u^4=u+1. Use the curve
+
+    E: y^2+xy=x^3+w.
+
+It is smooth ordinary (a1=1, discriminant w != 0). P=(c,cu) is on E: (cu)^2+c(cu)=c^2*w=w^2=1+w=c. The RHS at x=c is 1+w=c. Doubling formula x(2P)=x(P)^2+w/x(P)^2 = w+1=c, so 2P=-P (P is nonzero and x(2P)=x(P); equality 2P=P would imply P=O). Thus K={O,P,-P} is an etale order-3 subgroup; Frobenius exchanges P and -P. The quotient phi:E->E/K is separable degree three and defined over k. Direct rational point count: x=0 has the point T=(0,c); x=w has U=(w,1) and -U=(w,c); x=1,c have no rational points by the trace criterion on (y/x)^2+y/x. Together with O, #E(k)=4. The quotient has the same point count (isogenous curves), so phi is a bijection on k-rational points as K(k)={O}.
+
+Explicit quotient coordinates: set d=x+c and define
+
+    A=1+c/d^2; B=1/d^2+c*x^2/d^3;
+    X=x*A; Y=y*A+B.
+
+These are the normalized Velu coordinates, obtained by summing x and y translates over K (subtracting the kernel-point coordinate constants). For X, the two slopes for Q+P and Q-P differ by delta=c/d; the sum of their abscissas is delta^2+delta=xc/d^2. For Y, let lambda=(y+cu)/d, D=delta^2+delta, x_plus=lambda^2+lambda+x+c. Then the sum of the two translated ordinates equals delta*(x+x_plus)+(lambda+delta+1)*D; adding y+c and substituting the curve equations gives the stated Y. This derivation has no enumeration or use of a rational kernel basis over k. Standard quotient construction reference: https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/Velu/Isogeny.html (documentation inspected, no local Lean replay).
+
+Independent target-equation check: E': Y^2+XY=X^3+cX+1. Substitute x=d+c, w=c^2. After clearing d^6 the difference is the following polynomial, whose every coefficient vanishes using c^2+c+1=0:
+
+    c*x^3*(d^2+c)^2 + c^2*(d^2+c)^2*d^2
+    +(c*d^2+d+1)^2 + x*(d^2+c)*(c*d^2+d+1)*d
+    +c*x*(d^2+c)*d^4 + d^6 = 0.
+
+The displayed E' is smooth (discriminant 1+c^2=c !=0). X has a double pole at every point of K and no other pole; Y has a triple pole at each (the invariant coordinate has its pole at phi(O)). Thus these coordinates represent the quotient map, with the points of K mapping to O'. Direct rational-point map:
+
+    O -> O'; T -> (0,1); U -> (c,1); -U -> (c,w).
+
+These four points of E' are distinct. Thus bijectivity is also directly verified, not just inferred from isogeny invariance.
+
+## 2. Explicit section space and nonsplit descent
+Choose M=O_E'(O'), the known theta line bundle on the elliptic quotient. N=phi^*M=O_E(D_K), where D_K=O+P+(-P) (simple points). This control does NOT assume uniqueness of a rational symmetric representative; E has rational 2-torsion, and M is specified explicitly. Represent sections as rational functions f with div(f)+D_K >=0. In this representation the pullback linearization is ordinary translation on functions because D_K is K-invariant. For f=1/(x+c), define g=f∘tau_P, h=f∘tau_-P. They have simple poles at pairs of points of K. Hence 1,f,g form a basis over k2: f has a pole at -P, g does not; g has a pole at O, f does not. Riemann-Roch gives dimension 3. The trace f+g+h is invariant, descends to a function with at most a simple pole at O', hence is constant. Evaluate at T: x(T)=0, x(T±P)=1; thus f(T)=w, g(T)=h(T)=c, and the trace is w. This also proves h=w+f+g as functions.
+
+Frobenius fixes f and exchanges g,h. A k-rational basis is {1,f,v} where v=u*g+(u+1)*h. Indeed u^4=u+1, and v=g+(u+1)(w+f), proving independence. Over characteristic two, 1/3=1. The averaging projector P_K is exactly
+
+    P_K(1)=1, P_K(f)=w, P_K(v)=w,
+    P_K(a+b*f+e*v)=(a+w*b+w*e)*1   (a,b,e in k).
+
+So image rank=1 and kernel dimension=2, with basis f+w,v+w. This is a direct nonsplit rational descent example, not a character-basis computation over an artificially rationalized kernel. In particular the nonzero input f+w projects to zero. For seed f the output is the nonzero constant w, as a section of N: its zero divisor is D_K, with multiplicity one at each point. Do not confuse the scalar rational function with its divisor as a section of O(D_K). On E(k), exactly O is a theta zero, and no point is singular. Direct quotient evaluation of theta O' gives the same results (T_theta=1, S_theta=0). The 2-torsion rationality difference from the genus-130 candidate is intentional and limits the scope.
+
+## 3. Matched negative control: rational kernel twist
+Change a2 from 0 to w, leaving a1=1, a6=w. E_tw: y^2+xy=x^3+w*x^2+w. Then P_tw=(c,0) and -P_tw=(c,c) are both rational; the same doubling equation holds. Both E_tw and its quotient have 6 rational points (twist of trace 1, trace -1). The same normalized map X,Y above applies (a2 cancels in the translated ordinate), with the quotient equation having additional term w*X^2. Here K_tw(k) has order 3; the rational-point map has image order 2, not 6. Pullback theta has three rational simple zeros whereas quotient theta has one. The trace identity f+g+h=w still holds (at T the slope is 1 and x(T±P_tw)=1). Thus projector correctness persists but equality of rational theta counts fails unless the rational-point bijectivity hypothesis is checked. This is a negative control for a specific hypothesis, not evidence against the genus-130 candidate, whose rational-point orders are prime and coprime to the frozen isogeny degree.
+
+## 4. Consequence for the large-genus question
+The small example validates the previous interface by direct calculation: for nonsplit odd-degree kernels a rational invariant section can be produced without having a rational pointwise kernel basis, and its zero locus can be checked through the quotient. In this example we compressed the projector to a one-row matrix only because an explicit section basis and translation action were obtained. It does not provide either of those data for PR57. General algebraic observation: over F2, whenever a principal quotient and rational line bundle linearization are fixed, the average is a rank-one F2-linear map; its kernel has codimension 1. Exactly half of the sections of the full section space project nontrivially. This does not establish that uniform section sampling or compressed representation is feasible. It does not imply a common good section for all line choices. No randomized experiment undertaken. The large genus-130 section space still has dimension 38,531,015,900,842,053,623. No theta values, residues, singularities or rational point counts for the candidate have been evaluated. Neither the random-model count nor splitting-field size supplies a nonexistence proof. All previously closed classes remain closed.
+
+## Validation and next step
+Hand-verified both exact curve equations, order-three point, Frobenius action, rational point map, rank-one projector and zero-projection control, and rational-kernel twist control. `controls.rs` is a standalone deterministic Rust replay candidate that enumerates the F16 control points and compares direct group translations with rational formulas. No compiler found, so this source has not been compiled or executed; no exhaustive verification result is claimed. No timing, random seeds (N/A), paid computation, or independent reviewer. Exact future replay command: `rustc --edition=2021 -D warnings controls.rs -o controls && ./controls` under a locally admitted, pinned Rust compiler (version still to be recorded). Independent mathematical review remains open. Next: acquire shared lease / tracking PR; independently execute the controls; derive an algebraic theta-space representation on the geometrically split E^130 source using the frozen PR57 polarization, or record a precise missing line-bundle/translation interface and a dimension-2 non-product polarization control. Do not materialize the full section space or reopen other leads. The general Jacobian question remains active, not settled.
