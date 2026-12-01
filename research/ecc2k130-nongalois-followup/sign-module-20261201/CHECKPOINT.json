@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "lead_id": "LFD-ECC2K130-NONGALOIS-COVER",
+  "date": "2026-12-01",
+  "state": "open",
+  "iteration": "equivariant-sign-lift-module",
+  "source_main": "ae32ae880a31b0fedefa4137a1b553ac3a1e3dab",
+  "predecessor_prs": [
+    84,
+    159,
+    176,
+    178,
+    186
+  ],
+  "results_pr": 191,
+  "branch": "research/ecc2k130-sign-module-20261201",
+  "ownership": "tracking draft and ACTIVE, bounded writer releases after publication",
+  "standing": "written proof and exact hand controls; not independently reviewed; Rust not executed",
+  "frozen": {
+    "sign_genus": 131,
+    "branch": "O rational, jump 259",
+    "cover_degree": 131,
+    "relative_p_rank": 388
+  },
+  "results": {
+    "rank_N": 130,
+    "branch_module_dimension": 128,
+    "primitive_primary_dimension": 260,
+    "primitive_fixed_dimensions": [
+      130,
+      260
+    ],
+    "matched_branch_control_fixed_dimensions": [
+      [
+        1,
+        2,
+        64
+      ],
+      [
+        2,
+        4,
+        128
+      ],
+      [
+        2,
+        3,
+        65
+      ]
+    ],
+    "scientific_tests_executed": 0
+  },
+  "evidence": [
+    "REPORT.md",
+    "controls.rs"
+  ],
+  "validation": {
+    "rust": "1.90.0 not installed; DNS failure",
+    "seed": "none, deterministic",
+    "review": "pending",
+    "paid_compute": false
+  },
+  "next": "Replay controls with pinned Rust and independent proof review. Obtain actual equivariant H1 of etale Y/D or small genuine geometric control, test reconstructed branch profile and primitive extension. Preserve full Weil, transfer, yield, cost gates.",
+  "workspace_index": {
+    "standing": "proposal",
+    "prior_pr": 260,
+    "record": "RES-ecc2k130-sign-module",
+    "status": "handoff pending; prior index PR open"
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "not exposed",
+    "agent_cap": "not exposed",
+    "peak_workers": 1
+  }
+}
