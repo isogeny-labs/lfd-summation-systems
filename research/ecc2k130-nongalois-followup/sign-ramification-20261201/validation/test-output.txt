@@ -1,0 +1,37 @@
+
+running 11 tests
+test tests::all_genera_family_through_full_different_budget ... all-genera family: 129 cases, genera 3..=131, odd jumps 3..=259, different 4..=260, zero reduced residues
+ok
+test tests::cartier_invariance_and_as_residue_invariance_through_budget ... ok
+test tests::degree_two_and_mixed_residue_controls ... ok
+test tests::elliptic_counts_match_frobenius_recurrence ... ok
+test tests::exact_local_parity_counts ... ok
+test tests::fields_and_as_trace_match_exhaustive_root_enumeration ... ok
+test tests::global_principal_part_counts_match_product_formula ... closed-place counts B_1..B_8=[4, 2, 0, 2, 8, 8, 16, 34]
+abstract principal-part profile [(1, 1)]: coefficient-compatible=0, coefficient-incompatible=1, places-available=true
+abstract principal-part profile [(1, 1), (1, 1)]: coefficient-compatible=1, coefficient-incompatible=0, places-available=true
+abstract principal-part profile [(1, 1), (1, 1), (1, 1)]: coefficient-compatible=0, coefficient-incompatible=1, places-available=true
+abstract principal-part profile [(1, 1), (1, 1), (1, 1), (1, 1)]: coefficient-compatible=1, coefficient-incompatible=0, places-available=true
+abstract principal-part profile [(2, 1)]: coefficient-compatible=1, coefficient-incompatible=2, places-available=true
+abstract principal-part profile [(1, 1), (2, 1)]: coefficient-compatible=2, coefficient-incompatible=1, places-available=true
+abstract principal-part profile [(1, 3)]: coefficient-compatible=1, coefficient-incompatible=1, places-available=true
+abstract principal-part profile [(1, 5)]: coefficient-compatible=2, coefficient-incompatible=2, places-available=true
+abstract principal-part profile [(1, 1), (1, 3)]: coefficient-compatible=1, coefficient-incompatible=1, places-available=true
+abstract principal-part profile [(2, 3)]: coefficient-compatible=6, coefficient-incompatible=6, places-available=true
+abstract principal-part profile [(3, 1)]: coefficient-compatible=3, coefficient-incompatible=4, places-available=false
+abstract principal-part profile [(2, 1), (3, 1)]: coefficient-compatible=11, coefficient-incompatible=10, places-available=false
+abstract principal-part profile [(1, 1), (2, 1), (1, 5)]: coefficient-compatible=6, coefficient-incompatible=6, places-available=true
+profile availability: 13 abstract coefficient checks, 11 profiles have available closed places, 2 degree-three negative availability controls
+ok
+test tests::local_reductions_and_residues ... ok
+test tests::rational_point_controls_and_twists ... ok
+test tests::twist_identity_hasse_bounds_and_unramified_isogeny_control ... ok
+test tests::zeta_function_equation_and_elliptic_factor ... zeta y_over_x L_D=[1, 1, 5, 3, 10, 4, 8] quotient_by_L_E=[1, 0, 3, 0, 4]
+zeta y L_D=[1, 0, 3, -2, 6, 0, 8] quotient_by_L_E=[1, -1, 2, -2, 4]
+zeta y_over_h L_D=[1, 1, 3, 1, 6, 4, 8] quotient_by_L_E=[1, 0, 1, 0, 4]
+zeta xy_over_h L_D=[1, 2, 4, 4, 5, 8, 16, 16, 16] quotient_by_L_E=[1, 1, 1, 1, 2, 4, 8]
+zeta x L_D=[1, 1, 2] quotient_by_L_E=[1]
+ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

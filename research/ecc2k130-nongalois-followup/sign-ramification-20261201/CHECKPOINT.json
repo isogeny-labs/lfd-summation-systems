@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "lead_id": "LFD-ECC2K130-NONGALOIS-COVER",
+  "repository": "isogeny-labs/lfd-summation-systems",
+  "date": "2026-12-01",
+  "iteration": "quadratic-sign-residue-classification",
+  "iteration_status": "complete: written proof, two independent assistant mathematical reviews, compiled exact Rust controls",
+  "lead_status": "open: nonabelian lifting and frozen Weil constraints remain unresolved",
+  "tracking_pr": "https://github.com/isogeny-labs/lfd-summation-systems/pull/162",
+  "branch": "research/ecc2k130-sign-ramification-results-20261201",
+  "source_main_commit": "f1e92db5cac58765cf688dbe9ebbd38111a3e4a7",
+  "predecessor_prs": [
+    84,
+    159
+  ],
+  "ownership": {
+    "owner": "Codex nongalois-residue-20261201",
+    "mechanism": "docs/ACTIVE.md task entry and draft PR under repository AGENTS.md",
+    "other_writers": "none in this task; subagents restricted to scratch review and controls",
+    "handoff": "bounded implementation complete; continue from current PR/default branch after reconciliation"
+  },
+  "prior_checkpoint_recovery": {
+    "recorded_result_available": true,
+    "original_sandbox_files_recovered": false,
+    "original_hashes_verified": false,
+    "current_work": "independent reconstruction from recorded statement and pinned repository sources"
+  },
+  "fixed_curve": {
+    "constant_field": "F_2",
+    "equation": "y^2+x*y=x^3+1",
+    "invariant_differential": "dx/x"
+  },
+  "frozen_control_panel": {
+    "different_budget": 260,
+    "genus_family_inclusive": [
+      3,
+      131
+    ],
+    "extension_degrees": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "field_moduli_hex": [
+      "0x3",
+      "0x7",
+      "0xb",
+      "0x13",
+      "0x25",
+      "0x43",
+      "0x83",
+      "0x11b"
+    ],
+    "functions": [
+      "y/x",
+      "y",
+      "y/(x^2+x+1)",
+      "x*y/(x^2+x+1)",
+      "x"
+    ],
+    "randomness": "none; exhaustive deterministic controls",
+    "resource_scope": "local bounded CPU; no paid compute; no performance inference"
+  },
+  "results": {
+    "rust_tests_passed": 11,
+    "rust_tests_failed": 0,
+    "genus_family_cases": 129,
+    "point_count_rows": 40,
+    "point_count_values_including_twists": 80,
+    "coefficient_profiles": 13,
+    "profiles_with_available_places": 11,
+    "unavailable_degree_three_controls": 2,
+    "closed_places_degree_1_through_8": [
+      4,
+      2,
+      0,
+      2,
+      8,
+      8,
+      16,
+      34
+    ],
+    "pr159_arithmetic_replay": "compiled and passed unchanged"
+  },
+  "proof_status": {
+    "necessary_residue_condition": "reviewed written proof",
+    "genus_one_sufficiency": "reviewed written proof using Riemann-Roch and residue theorem",
+    "coefficient_count_formula": "reviewed written proof and exact finite controls",
+    "all_genera_family": "reviewed written proof; all 129 budget-limited cases verified",
+    "conductor_equality_transposition_condition": "reviewed written proof",
+    "formal_kernel_verification": false,
+    "novelty_claim": false
+  },
+  "toolchain": "rustc 1.90.0 (1159e78c4 2025-09-14), x86_64-unknown-linux-gnu",
+  "validation_command": "RUSTUP_TOOLCHAIN=1.90.0 bash research/ecc2k130-nongalois-followup/sign-ramification-20261201/verify.sh /tmp/ecc2k130-sign-residue",
+  "actual_local_command": "RUSTC=/workspace/scratch/f09b9da20eca/as-controls/toolchain/rustup/toolchains/1.90.0-x86_64-unknown-linux-gnu/bin/rustc bash research/ecc2k130-nongalois-followup/sign-ramification-20261201/verify.sh /workspace/scratch/f09b9da20eca/sign-residue-validation",
+  "source_sha256": {
+    "as_sign_controls.rs": "11131da4ef1d3c44e6086a179cd986006ef6eceb08dc5ff0d79d0cdba499df5a",
+    "pr159-replay.rs": "ceced52ea20ae5729394972f48b06f5af0e357f4654332a3f5e61b19d8e61a79",
+    "predecessor_document": "1c43e2a9decc72d923636c3d97a35089b56e33830871ae7a88f9b9a7be2b1f0f"
+  },
+  "required_remaining_gates": [
+    "remote repository CI on the published head",
+    "existing repository review/merge gates"
+  ],
+  "next_iteration": {
+    "objective": "nonabelian sign lifting coupled to the frozen Frobenius/Weil constraints",
+    "start": "Choose an explicit quadratic sign cover and formulate the natural S_n embedding/lifting obligation. At g(D)=131 enforce transposition-only inertia; otherwise charge local conductor differences to 2*(131-g(D)). Produce a precise new obstruction or the smallest exact lifting control.",
+    "avoid_repetition": "Do not repeat sign-genus enumeration or reopen the merged affine closure without material new evidence."
+  },
+  "unresolved": [
+    "existence of the required genus-131 symmetric-monodromy cover",
+    "the prescribed Weil polynomial",
+    "target-preserving map and evaluatable transfer",
+    "relation yield and complete transfer cost"
+  ],
+  "evidence": [
+    "REPORT.md",
+    "REVIEW.md",
+    "as_sign_controls.rs",
+    "pr159-replay.rs",
+    "point-counts.csv",
+    "verify.sh",
+    "validation/test-output.txt",
+    "validation/pr159-output.txt",
+    "validation/toolchain.txt",
+    "reviews/residue-review.md",
+    "reviews/redteam-review.md",
+    "SHA256SUMS"
+  ],
+  "tracking_pr_status": "PR162 merged before evidence; complete results published in successor PR176",
+  "publication_base_commit": "3c48aee683fc9c270cb0bf5107709eb73cc7b615",
+  "results_pr": "https://github.com/isogeny-labs/lfd-summation-systems/pull/176"
+}
