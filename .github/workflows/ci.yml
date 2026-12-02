@@ -48,6 +48,20 @@ jobs:
         run: |
           rustup toolchain install 1.90.0 --profile minimal --no-self-update
           RUSTUP_TOOLCHAIN=1.90.0 bash research/ecc2k130-nongalois-followup/sign-ramification-20261201/verify.sh "$RUNNER_TEMP/ecc2k130-sign-residue"
+      - name: ECC2K S5 sign-lift replay (not a target cover verdict)
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          old=research/ecc2k130-nongalois-followup/sign-quintic-control-20261202/controls.rs
+          new=research/ecc2k130-nongalois-followup/sign-quintic-replay-20261202/controls.rs
+          test "$(git hash-object "$old")" = 3cd13faa0ec2270863981a1b6df5b8b764fa6e31
+          sha256sum "$old" "$new"
+          rustc +1.90.0 --version --verbose
+          for src in "$old" "$new"; do
+            rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/sign-quintic-test"
+            timeout 90s "$RUNNER_TEMP/sign-quintic-test" --nocapture --test-threads=1
+          done
+          echo 'PASS: bounded S5 sign-lift controls (not a target cover verdict)'
       - name: ECC2K-130 short-transfer verifier qualification (not SVP replay)
         timeout-minutes: 6
         run: bash experiments/ecc2k130-weil-factor/short-transfer-search/verifier-candidate/qualify.sh
