@@ -1,0 +1,49 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "predecessors": [
+    84,
+    159,
+    162,
+    176,
+    178,
+    290,
+    300,
+    307
+  ],
+  "tracking_pr": 311,
+  "branch": "research/ecc2k130-order31-twist-20261202",
+  "writer": "released after publication",
+  "standing": "proposal; written conditional reduction and unexecuted Rust control",
+  "source": {
+    "main": "7cadaa9911c094e0ebab5745f852dd2949f8b6df",
+    "old_controls_blob": "2d539d8068d6de70dd92332997337af384b111c0",
+    "old_receipt_blob": "9a7231f00a50a81102d583e84e48e4257b8ffe5f",
+    "mod4_report_blob": "2ed82297494a898a5fdc94e4414ead455b0c3ee3"
+  },
+  "result": {
+    "criterion": "F^31+I=c(F)N on h^2 primary; unique c of degree <5",
+    "discrepancy": "(H_minus-H_plus)/2 mod 2 = c*0x15 mod 0x3d",
+    "geometric_scalar": null,
+    "twist_nullity": null
+  },
+  "checks": {
+    "hand": "conditional derivation and polynomial reduction",
+    "rust": "unexecuted locally; pinned CI pending",
+    "toolchain": "1.90.0",
+    "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test research/ecc2k130-nongalois-followup/sign-quintic-order31-twist-20261202/controls.rs -o /tmp/order31-twist; timeout 90s /tmp/order31-twist --nocapture --test-threads=1",
+    "seed_manifest": [],
+    "resource": "bounded 90s test; no paid compute"
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "open": [
+    "CI receipt and independent review",
+    "independent mod-four Hensel cross-check",
+    "S131 existence, frozen Weil, action/evaluation/yield/cost"
+  ],
+  "next": "Recover pinned CI; if all gates pass classify geometric c and twist, compare independent zeta-derived discrepancy."
+}
