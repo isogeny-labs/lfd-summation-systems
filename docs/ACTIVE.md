@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
-- [ ] LFD-HIGHER-SUMMAND-GROWTH: shifted Newton row correction (ChatGPT, started 2026-12-02, branch research/higher-summand-shifted-newton-20261202; PR #324; bounded writer active; successor #321; preserve old counterexample; Lean qualification pending)
+- [ ] LFD-HIGHER-SUMMAND-GROWTH: shifted Newton row correction (ChatGPT, started 2026-12-02, branch research/higher-summand-shifted-newton-20261202; PR #324; bounded writer released; six shifted-row and regression candidates published; pinned Lean qualification and matrix equality pending)
 - [ ] LFD-ECC2K130-JACOBIAN: finite orbit first-jet replay (ChatGPT, started 2026-12-02, branch research/jacobian-orbit-jet-replay-20261202; PR #322; bounded writer active; successor #319)
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: order-31 sparse carry parity/SCC preflight (ChatGPT, 2026-12-02, branch research/ecc2k130-order31-carry-preflight-20261202; PR #323; bounded writer released; written proof and uncompiled Rust; actual census and independent factor open)
 - [x] Classify and verify quadratic sign-cover ramification profiles through different budget 260 (Codex, 2026-12-01, results PR #176 merged as 1198d7ab915c5248f9ebf48bc43af4df8a9fccfe; 11 Rust tests, 129 genus-family controls, two mathematical reviews; PR159 arithmetic replay compiled; remote CI tracked separately)
