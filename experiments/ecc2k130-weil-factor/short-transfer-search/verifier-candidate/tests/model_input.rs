@@ -277,3 +277,49 @@ fn frozen_archived_degree_and_action_replay() {
         assert_eq!(pinned_degree(&corrupt,&w),None);
     }
 }
+
+
+// Fractional degree regression candidate, 2026-12-02, PR #268.
+// Frozen model and existing lib.rs fractional controls; no search or randomness.
+// Distinct contraction order: multiply W*n, then apply the tridiagonal Cartan matrix.
+fn cartan_degree_control(n: &[Q], w: &[Q]) -> BigInt {
+    let wn = product(w,n);
+    let mut s = BigInt::from(0);
+    for i in 0..n.len() {
+        let mut v = wn[i].mul(&Q::int(2));
+        if i > 0 { v = v.sub(&wn[i-1]); }
+        if i+1 < n.len() { v = v.sub(&wn[i+1]); }
+        s += &n[i].0 * (&v.0 - &v.1) + BigInt::from(2) * &n[i].1 * &v.1;
+    }
+    let den = BigInt::from(131u64*263*263);
+    assert_eq!(&s % &den, BigInt::from(0), "nonintegral direct degree");
+    assert!(s > BigInt::from(0));
+    s / den
+}
+
+#[test]
+fn frozen_fractional_positive_degree_and_scaling() {
+    let u = rows(&matrix_field(MODEL,"unit_coefficients_1_alpha_over_zeta",130).unwrap());
+    let m = rows(&matrix_field(MODEL,"m_numerator_coefficients_1_alpha_over_zeta",130).unwrap());
+    let w = product(&u,&m);
+    let g = paired(&row_field(MODEL,"generator_numerator",260).unwrap());
+    let d = BigInt::from(263);
+    // Reuse the published membership/valuation regression fixture.
+    let mut ui = 1i64;
+    let frac: Vec<_> = (0..130).map(|_| {
+        let x = Q::pair(ui,62*ui%263); ui = (1+18*ui)%263; x
+    }).collect();
+    let zero = short_transfer_quadratic_kernel_controls::f_minus_one(&frac);
+    let mut good = zero.clone(); good[0].0 += &d;
+    for (name,n) in [("generator",g),("prior_zero_action",zero),("prior_nonzero_action",good)] {
+        assert!(member(&n),"{name}");
+        assert_ne!(&n[0].0 % &d,BigInt::from(0),"{name}: not fractional");
+        let expected = cartan_degree_control(&n,&w);
+        assert_eq!(pinned_degree(&n,&w),Some(expected.clone()),"{name}");
+        let integral = scaled(&n);
+        assert_eq!(pinned_degree(&integral,&w),Some(expected*&d*&d),"{name}: scaling");
+        let mut corrupt = n.clone(); corrupt[1].0 += BigInt::from(1);
+        assert!(!member(&corrupt));
+        assert_eq!(pinned_degree(&corrupt,&w),None);
+    }
+}
