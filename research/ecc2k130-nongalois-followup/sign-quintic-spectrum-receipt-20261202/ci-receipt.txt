@@ -1,0 +1,31 @@
+Source: https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/46819303610/job/143249417488
+Run head: 2d46c8b6c56c6bb7b71448234e98998dc93b7ba4
+Python self-tests step 12: success. Original PR232 run 46819114543 cancelled and step skipped. Lean job of recovered main run failed at every-module audit; no overall green CI claim.
+Selected actual log lines (ANSI color stripped):
+2026-12-02T05:47:41.3430457Z timeout 90s "$RUNNER_TEMP/quintic-primitive-screen" --nocapture --test-threads=1
+2026-12-02T05:47:41.3548957Z e8ff486f92b296488c39c60f790583c18554852a76a3bafc046d70be3e2e7fba  research/ecc2k130-nongalois-followup/sign-quintic-primitive-screen-20261202/controls.rs
+2026-12-02T05:47:41.6675886Z test tests::matched_primitive_screen ... variant=false m=1 E=4 C=3 Lcoef=0
+2026-12-02T05:47:41.6676313Z variant=false m=2 E=8 C=5 Lcoef=0
+2026-12-02T05:47:41.6676561Z variant=false m=3 E=4 C=3 Lcoef=-2
+2026-12-02T05:47:41.6676774Z variant=false m=4 E=16 C=29 Lcoef=3
+2026-12-02T05:47:41.6676983Z variant=false m=5 E=44 C=43 Lcoef=2
+2026-12-02T05:47:41.6677182Z variant=false m=6 E=56 C=65 Lcoef=2
+2026-12-02T05:47:41.6679307Z variant=false m=7 E=116 C=115 Lcoef=-8
+2026-12-02T05:47:41.6688880Z variant=false m=8 E=288 C=333 Lcoef=10
+2026-12-02T05:47:41.6725433Z variant=false m=9 E=508 C=507 Lcoef=4
+2026-12-02T05:47:41.6885856Z variant=false m=10 E=968 C=1025 Lcoef=12
+2026-12-02T05:47:41.7589293Z variant=false m=11 E=2116 C=1851 Lcoef=-48
+2026-12-02T05:47:41.7589855Z variant=false p_rank_C=4 L_C_mod2=0x11 relative_mod2=0xf phi5_multiplicity=0
+2026-12-02T05:47:41.7590363Z variant=true m=1 E=4 C=4 Lcoef=1
+2026-12-02T05:47:41.7590684Z variant=true m=2 E=8 C=8 Lcoef=2
+2026-12-02T05:47:41.7591005Z variant=true m=3 E=4 C=7 Lcoef=1
+2026-12-02T05:47:41.7591316Z variant=true m=4 E=16 C=32 Lcoef=5
+2026-12-02T05:47:41.7591639Z variant=true m=5 E=44 C=54 Lcoef=8
+2026-12-02T05:47:41.7592363Z variant=true m=6 E=56 C=77 Lcoef=14
+2026-12-02T05:47:41.7592697Z variant=true m=7 E=116 C=116 Lcoef=12
+2026-12-02T05:47:41.7601305Z variant=true m=8 E=288 C=368 Lcoef=32
+2026-12-02T05:47:41.7637757Z variant=true m=9 E=508 C=547 Lcoef=44
+2026-12-02T05:47:41.7798165Z variant=true m=10 E=968 C=868 Lcoef=64
+2026-12-02T05:47:41.8502970Z variant=true m=11 E=2116 C=2182 Lcoef=72
+2026-12-02T05:47:41.8504081Z variant=true p_rank_C=4 L_C_mod2=0x1b relative_mod2=0x9 phi5_multiplicity=0
+2026-12-02T05:47:41.8505275Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s

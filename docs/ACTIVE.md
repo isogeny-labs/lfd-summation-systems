@@ -15,9 +15,9 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
-- [ ] LFD-HIGHER-SUMMAND-GROWTH: generic padded determinant qualification (ChatGPT, branch research/higher-summand-padded-qualification-20261202; PR #230; candidate source published, pinned CI and independent review pending; bounded writer released)
-- [ ] LFD-ECC2K130-JACOBIAN: implement bounded twist-frame replay (ChatGPT, started 2026-12-02 UTC, branch research/jacobian-twist-frame-rust-20261202; in progress)
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: #232 corrected predecessor CI pass recovered; distinct matched S5 zero-slack control with branch module Phi3^5, new primitive-spectrum gate unexecuted; next recover exact CI and classify Phi5 (ChatGPT, branch research/ecc2k130-quintic-primitive-screen-20261202; bounded writer released after publication; independent review open; preserve prior closures)
+- [ ] LFD-HIGHER-SUMMAND-GROWTH: exact guard repair after failed pinned CI (ChatGPT, branch research/higher-summand-map-guard-repair-20261202; PR #234; source candidate and recovered negative evidence published; new CI and independent review pending; bounded writer released)
+- [ ] LFD-ECC2K130-JACOBIAN: conditional finite-field twist-frame bound and interpolation audit (ChatGPT, 2026-12-02, branch research/jacobian-frame-bound-evidence-20261202; PR #226; actual twist and independent review open; bounded writer released after publication)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: recover matched quintic primitive-spectrum receipt and record exact disposition (ChatGPT, started 2026-12-01, branch research/ecc2k130-quintic-spectrum-receipt-20261202; bounded writer active; predecessor #232; preserve prior closures)
 - [x] Classify and verify quadratic sign-cover ramification profiles through different budget 260 (Codex, 2026-12-01, results PR #176 merged as 1198d7ab915c5248f9ebf48bc43af4df8a9fccfe; 11 Rust tests, 129 genus-family controls, two mathematical reviews; PR159 arithmetic replay compiled; remote CI tracked separately)
 - [ ] LFD-SPLIT-DEGREE8: exact split m=5,k=3 seed=0 D8 at both original primes; D7-seeded lift and frontier witness audit (ChatGPT, started 2026-11-30, branch research/lfd-split-d8-frontier-audit-20261130; PR #161 frontier proof and verified input hashes, local compiler and raw D7 archive needed; PR #160 externally merged uncompiled checker source; predecessor #35; local-only; scientific obligation remains open)
 - [ ] Depth-14 D6 input derivation certificates only (ChatGPT, 2026-12-02, branch research/depth14-frontier-fixed-point-20261202, PR #233; incremental frontier conditional proof and hand shift counts 104 vs 40 published; next qualify frozen Rust controls locally before implementing frontier; basis custody open, bounded writer released; local-only, no paid compute; 0/2 complete)
@@ -117,6 +117,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [ ] <task> (<runtime>, started YYYY-MM-DD, branch <branch>, PR #<n>) -->
 
 ## Blocked / questions for the owner
+
+- LFD-HIGHER-SUMMAND-GROWTH #234: pinned CI 46817103486 rejected two negative guards; exact rewrite repair published; new Lean qualification and independent review pending. No theorem promotion.
 
 - LFD-HIGHER-SUMMAND-GROWTH, PR #171: recovered proof candidates and original manifests in `experiments/higher-summand-growth-20261201`; pinned Lean 4.19.0 and independent review still needed. #163 merged tracking only. Scientific completion remains open.
 
