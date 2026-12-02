@@ -395,3 +395,62 @@ fn frozen_acceptance_rejects_model_substitution() {
     let degree = pinned_degree(&zero,&verifier.w).unwrap();
     assert!(!verifier.accepts(&zero,&degree));
 }
+
+// Composed fractional acceptance qualification, PR #301 (2026-12-02).
+// Existing deterministic controls only; not a short-vector search.
+// The two prior fractional tests checked arithmetic and action separately,
+// while frozen_acceptance_rejects_model_substitution checked acceptance on
+// integral witnesses. Exercise the combined boundary with fractional inputs.
+// Run report: main c065aa43c82563808a9fd0e45ba69de53a042c05;
+// prior test blob c5d3b197c562a6787d6b9df6ad91af744edfa7bb;
+// #292 historical 15/15 receipt 97b6a45005bf47b7d72291a8039d14e5106bda85.
+// New test is uncompiled/unexecuted at publication. Existing qualify.sh,
+// Rust 1.90.0, cargo test --locked, 120s caps; no randomized treatment.
+// Coordinator source review only, independent review pending.
+#[test]
+fn frozen_acceptance_composes_fractional_controls() {
+    let verifier = FrozenAcceptance::load(MODEL,C).unwrap();
+    let d = BigInt::from(263);
+    let raw_generator = paired(&row_field(MODEL,"generator_numerator",260).unwrap());
+    assert_eq!(raw_generator[0].0,BigInt::from(1));
+    assert!(member(&raw_generator));
+
+    // Direct residue comparison against the frozen generator, without the
+    // recurrence in member(). Since its first coordinate is one, the first
+    // numerator coordinate uniquely determines the coset modulo 263.
+    let direct_member = |n: &[Q]| -> bool {
+        n.len() == 130 && {
+            let k = rem(&n[0].0,&d);
+            n.iter().zip(&raw_generator).all(|(x,g)| {
+                rem(&(&x.0-&k*&g.0),&d) == BigInt::from(0)
+                    && rem(&(&x.1-&k*&g.1),&d) == BigInt::from(0)
+            })
+        }
+    };
+    let mut u = 1i64;
+    let frac: Vec<_> = (0..130).map(|_| {
+        let x = Q::pair(u,62*u%263); u=(1+18*u)%263; x
+    }).collect();
+    let zero = short_transfer_quadratic_kernel_controls::f_minus_one(&frac);
+    let mut good = zero.clone();
+    good[0].0 += &d;
+    for n in [&zero,&good] {
+        assert!(direct_member(n));
+        assert!(member(n));
+        assert_ne!(rem(&n[0].0,&d),BigInt::from(0));
+    }
+    let zero_degree = cartan_degree_control(&zero,&verifier.w);
+    let good_degree = cartan_degree_control(&good,&verifier.w);
+    assert_eq!(pinned_degree(&zero,&verifier.w),Some(zero_degree.clone()));
+    assert_eq!(pinned_degree(&good,&verifier.w),Some(good_degree.clone()));
+    assert_eq!(action(&zero,&verifier.a,&verifier.z,&verifier.r),BigInt::from(0));
+    assert_eq!(action(&good,&verifier.a,&verifier.z,&verifier.r),d);
+    assert!(!verifier.accepts(&zero,&zero_degree));
+    assert!(verifier.accepts(&good,&good_degree));
+    assert!(!verifier.accepts(&good,&(&good_degree+BigInt::from(1))));
+    let mut corrupt = good.clone();
+    corrupt[1].0 += BigInt::from(1);
+    assert!(!direct_member(&corrupt));
+    assert!(!member(&corrupt));
+    assert!(!verifier.accepts(&corrupt,&good_degree));
+}
