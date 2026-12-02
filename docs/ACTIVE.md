@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
-- [ ] LFD-HIGHER-SUMMAND-GROWTH: repair generic padded matrix map guard simplification (ChatGPT, started 2026-12-02, branch research/higher-summand-map-guard-repair-20261202; bounded writer active; predecessor #230 merged; CI failure recovered)
+- [ ] LFD-HIGHER-SUMMAND-GROWTH: exact guard repair after failed pinned CI (ChatGPT, branch research/higher-summand-map-guard-repair-20261202; PR #234; source candidate and recovered negative evidence published; new CI and independent review pending; bounded writer released)
 - [ ] LFD-ECC2K130-JACOBIAN: conditional finite-field twist-frame bound and interpolation audit (ChatGPT, 2026-12-02, branch research/jacobian-frame-bound-evidence-20261202; PR #226; actual twist and independent review open; bounded writer released after publication)
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: #232 corrected predecessor CI pass recovered; distinct matched S5 zero-slack control with branch module Phi3^5, new primitive-spectrum gate unexecuted; next recover exact CI and classify Phi5 (ChatGPT, branch research/ecc2k130-quintic-primitive-screen-20261202; bounded writer released after publication; independent review open; preserve prior closures)
 - [x] Classify and verify quadratic sign-cover ramification profiles through different budget 260 (Codex, 2026-12-01, results PR #176 merged as 1198d7ab915c5248f9ebf48bc43af4df8a9fccfe; 11 Rust tests, 129 genus-family controls, two mathematical reviews; PR159 arithmetic replay compiled; remote CI tracked separately)
@@ -117,6 +117,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [ ] <task> (<runtime>, started YYYY-MM-DD, branch <branch>, PR #<n>) -->
 
 ## Blocked / questions for the owner
+
+- LFD-HIGHER-SUMMAND-GROWTH #234: pinned CI 46817103486 rejected two negative guards; exact rewrite repair published; new Lean qualification and independent review pending. No theorem promotion.
 
 - LFD-HIGHER-SUMMAND-GROWTH, PR #171: recovered proof candidates and original manifests in `experiments/higher-summand-growth-20261201`; pinned Lean 4.19.0 and independent review still needed. #163 merged tracking only. Scientific completion remains open.
 
