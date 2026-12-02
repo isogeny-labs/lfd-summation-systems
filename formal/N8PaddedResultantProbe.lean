@@ -647,7 +647,7 @@ noncomputable def newtonProductMatrix (α : ℕ → R) (G : ℕ → R)
 theorem newtonProductMatrix_lower (α : ℕ → R) (G : ℕ → R)
     (a : R) (d e : ℕ) :
     (newtonProductMatrix α G a d e).BlockTriangular
-      (toDual : Fin (d+e) → OrderDual (Fin (d+e))) := by
+      (fun i : Fin (d+e) => (OrderDual.toDual i : OrderDual (Fin (d+e)))) := by
   intro i c hc
   change i.val < c.val at hc
   have hn : i ≠ c := by
@@ -865,4 +865,58 @@ and all fifteen permitted axiom lists; if failure, repair exact diagnostics.
 Only then assemble U*M=H*T and split/reverse the diagonal product. Source
 specialization and prime-field target existence and independent review open.
 Written lower slope 1/14; sharp 1/4 conjectural. No full theorem promotion.
+-/
+
+/-!
+## Newton matrix OrderDual namespace repair (2026-12-02)
+Lead LFD-HIGHER-SUMMAND-GROWTH only. #45/#163/#171/#315 merged; #315
+bounded writer explicitly released. No open same-lead search results before
+tracking #318. Main 8c79eee26f179867a144d426448ea677e5205615.
+Source blob 8b53b7be51422e3e8ecc5caf5833bfb6e18d5c3a identical at #315
+head 3188a7996928756a0c36280ac9b51cc7848807e4, merge
+ca70aaf561208b6fee4ef57ae581e0ce09a9d1c5 and #318 pre-edit head.
+Exact PR CI 46953110250: Python job 143719984318 passed; Lean job
+143719984776 failed at per-module audit; aggregate 143752152831 failed.
+Merge push CI 46952756008 Lean job 143725198187 also reports N8 module
+exit 1. Artifact 15649537812 downloaded for PR CI; SHA256
+8077e0d7f70be86e07d1a97f7a01d044222d6edee65a2ecee301c7ba825f8374
+equals advertised digest. Fresh _temp/lean-check/axioms.log SHA256
+5fb7a43decc23ae06398e878e30c7600991f8e08f2bc0cf1cd0b802a63e769aa;
+build.log SHA256 309fa9dc0ef6d3e1be6035bd5e313a95a70926e66354647c1f16aa4371ae5eee.
+Do not use stale repository-path logs. lake env lean
+N8PaddedResultantProbe.lean exit 1 in 8 s. Line 650:6 type mismatch,
+toDual has metavariable Sort type, expected Fin (d+e) → (Fin (d+e))ᵒᵈ.
+Downstream unknown lower theorem and unsolved determinant at 677/676.
+Of fifteen pending declarations, twelve print only permitted axioms
+(all five row lemmas; T upper/diag/det; U upper/diag/det; H diag).
+H lower missing; H det and conditional determinant depend on sorryAx.
+This is not successful qualification.
+Root cause candidate: unqualified toDual outside the OrderDual namespace.
+Pinned Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b:
+Matrix/Block.lean blob 78acd25b711fea2454b610b5467d2861991b81eb explicitly
+opens OrderDual and det_of_lowerTriangular expects BlockTriangular toDual.
+Order/Synonym.lean blob 21096b3cf031b30c68e8f28d5093772ba5b28e40 defines
+OrderDual.toDual : α ≃ αᵒᵈ := Equiv.refl _; toDual_lt_toDual is Iff.rfl.
+Replace exactly the failed ascription by a typed lambda with fully qualified
+OrderDual.toDual. It is definitionally the intended coerced equivalence;
+no hypothesis, guard, import, heartbeat or axiom allowance change. Reverse
+the single replacement recovers the original source (excluding this comment).
+No new Lean execution or independent review; no claim the repair compiles.
+Validation: sha256sum archive, unzip -l, Python zipfile/hashlib fresh log
+extraction and axiom inspection, pinned Mathlib source, source identity,
+reversible single replacement. command -v lean lake elan rustc cargo git gh
+found git only. No scientific computation, RNG, timing or paid compute.
+Root AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615, goal_brief
+3a3e94b050f1960a7ea721aea729f582f8885dfd read; formal/docs AGENTS and daily
+Dec2 log 404; knowledge ACTIVE 2469b9719705453bce0166975726a6915b80882b
+no match, research-kb/docs/lead-atlas.md 404. Latest Q-weighted checkpoint
+e3db29090b725f63787eac0b05d2e71395671559 read. Workspace #264 draft
+75f5621db8ef0b754d0ad919d8197927bdd5ac25 released, index unchanged pending
+successful qualification. No foreign Conductor gate.
+GPT-6.2, exact build/effort unknown; no exposed effort or delegated worker
+controls, cap unknown, peak one coordinator. Next retrieve fresh pinned CI,
+require module exit 0 and all fifteen permitted axiom lists before
+assembling U*M=H*T and splitting the diagonal product. Source specialization,
+prime-field target existence and independent review still open.
+Written lower slope 1/14, sharp 1/4 conjectural; no full theorem promotion.
 -/
