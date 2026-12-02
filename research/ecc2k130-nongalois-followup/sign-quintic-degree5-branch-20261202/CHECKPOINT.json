@@ -1,0 +1,57 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "pr": 277,
+  "predecessors": [
+    271,
+    276
+  ],
+  "standing": "proposal; written geometry, uncompiled Rust",
+  "writer": "released after publication",
+  "fixture": {
+    "equation": "u^5+u^4+u^2=xy+x+y",
+    "branch_degrees": [
+      5
+    ],
+    "different": 20,
+    "genus": 11,
+    "relative_branch_polynomial": "1+T^5+T^10",
+    "phi5_in_branch": 0,
+    "hand_counts": [
+      4,
+      8,
+      4
+    ]
+  },
+  "inputs": {
+    "predecessor_source_blob": "01c3f92013324384e2ea6b39ddff7f7acae534cf",
+    "seed_manifest": [],
+    "extension_degrees": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "toolchain": "1.90.0",
+    "timeout_seconds": 90
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "concurrency_cap": "unknown",
+    "peak_workers": 1
+  },
+  "execution": "not run; local compiler absent",
+  "next": "Recover source-bound CI receipt; classify actual Phi5 multiplicity; if positive test primary module, otherwise retain negative.",
+  "unresolved": [
+    "independent review",
+    "S131 Weil realization",
+    "target action, evaluation, yield, total cost"
+  ]
+}
