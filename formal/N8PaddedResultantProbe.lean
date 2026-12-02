@@ -190,6 +190,150 @@ theorem natDegree_paddedResultant_le (d e a b : ℕ) (F G : ℕ → R[X])
       natDegree_det_le_rowWeight _ _ (paddedMatrix_degree_entry d e a b F G hF hG)
     _ = _ := sum_rowWeight d e a b
 
+
+/-!
+## Newton recurrence adapter (2026-12-02)
+LFD-HIGHER-SUMMAND-GROWTH only. Uncompiled proof candidate for the
+division-free root-product assembly in experiments/higher-summand-growth-20261201/root-product/CHECKPOINT.md
+(blob 8e44d2abf386035d445efaa9c1815201039b1366).
+Relative coefficient t corresponds to basis index j+t. The recurrence
+branches on the first multiplication by X: either advance the starting
+basis index or stay and multiply by alpha_j. It requires no distinctness,
+division, or domain assumption. All k,j,t quantified, including k=0.
+For matrix dimension N=d+e restrict j+k<N after the generic identity.
+Next after kernel qualification: sum over Q coefficients to obtain
+B_j Q with diagonal Q(alpha_j), construct U/H/T and prove UM=HT.
+No resultant root-product, generic interchange or full growth promotion.
+-/
+
+def newtonPrefix (α : ℕ → R) : ℕ → R[X]
+  | 0 => 1
+  | n + 1 => (Polynomial.X - Polynomial.C (α n)) * newtonPrefix α n
+
+theorem X_mul_newtonPrefix (α : ℕ → R) (j : ℕ) :
+    Polynomial.X * newtonPrefix α j =
+      newtonPrefix α (j+1) + Polynomial.C (α j) * newtonPrefix α j := by
+  simp only [newtonPrefix]
+  ring
+
+/-- Expansion coefficient at relative basis index t after k multiplications. -/
+def newtonCoeff (α : ℕ → R) : ℕ → ℕ → ℕ → R
+  | 0, _, 0 => 1
+  | 0, _, _+1 => 0
+  | k+1, j, 0 => α j * newtonCoeff α k j 0
+  | k+1, j, t+1 =>
+      newtonCoeff α k (j+1) t + α j * newtonCoeff α k j (t+1)
+
+theorem newtonCoeff_outside (α : ℕ → R) (k j t : ℕ) (h : k < t) :
+    newtonCoeff α k j t = 0 := by
+  induction k generalizing j t with
+  | zero =>
+    cases t with
+    | zero => omega
+    | succ t => rfl
+  | succ k ih =>
+    cases t with
+    | zero => omega
+    | succ t =>
+      simp only [newtonCoeff, ih (j+1) t (by omega),
+        ih j (t+1) (by omega), mul_zero, add_zero]
+
+theorem newtonCoeff_diagonal (α : ℕ → R) (k j : ℕ) :
+    newtonCoeff α k j 0 = (α j)^k := by
+  induction k with
+  | zero => simp [newtonCoeff]
+  | succ k ih => simp only [newtonCoeff, ih, pow_succ']
+
+def newtonTerm (α : ℕ → R) (k j t : ℕ) : R[X] :=
+  Polynomial.C (newtonCoeff α k j t) * newtonPrefix α (j+t)
+
+theorem newtonTerm_zero (α : ℕ → R) (k j : ℕ) :
+    newtonTerm α (k+1) j 0 =
+      Polynomial.C (α j) * newtonTerm α k j 0 := by
+  simp only [newtonTerm, newtonCoeff, map_mul, mul_assoc]
+
+theorem newtonTerm_succ (α : ℕ → R) (k j t : ℕ) :
+    newtonTerm α (k+1) j (t+1) =
+      newtonTerm α k (j+1) t +
+        Polynomial.C (α j) * newtonTerm α k j (t+1) := by
+  simp only [newtonTerm, newtonCoeff, map_add, map_mul]
+  have h : j + (t+1) = j+1+t := by omega
+  rw [h]
+  ring
+
+theorem newton_sum_step (α : ℕ → R) (k j : ℕ) :
+    (∑ t ∈ Finset.range (k+2), newtonTerm α (k+1) j t) =
+      (∑ t ∈ Finset.range (k+1), newtonTerm α k (j+1) t) +
+        Polynomial.C (α j) *
+          (∑ t ∈ Finset.range (k+1), newtonTerm α k j t) := by
+  have hlast : newtonTerm α k j (k+1) = 0 := by
+    simp only [newtonTerm, newtonCoeff_outside α k j (k+1) (by omega),
+      map_zero, zero_mul]
+  have hs : (∑ t ∈ Finset.range (k+2), newtonTerm α k j t) =
+      ∑ t ∈ Finset.range (k+1), newtonTerm α k j t := by
+    rw [Finset.sum_range_succ, hlast, add_zero]
+  rw [← hs]
+  rw [Finset.sum_range_succ' (newtonTerm α (k+1) j) (k+1),
+    Finset.sum_range_succ' (newtonTerm α k j) (k+1)]
+  simp only [newtonTerm_succ, newtonTerm_zero, Finset.sum_add_distrib,
+    mul_add, Finset.mul_sum]
+  ring
+
+theorem newton_power_expand (α : ℕ → R) (k j : ℕ) :
+    (Polynomial.X : R[X])^k * newtonPrefix α j =
+      ∑ t ∈ Finset.range (k+1), newtonTerm α k j t := by
+  induction k generalizing j with
+  | zero => simp [newtonTerm, newtonCoeff]
+  | succ k ih =>
+    calc
+      _ = (Polynomial.X : R[X])^k *
+          (Polynomial.X * newtonPrefix α j) := by rw [pow_succ, mul_assoc]
+      _ = (Polynomial.X : R[X])^k * newtonPrefix α (j+1) +
+          Polynomial.C (α j) *
+            ((Polynomial.X : R[X])^k * newtonPrefix α j) := by
+              rw [X_mul_newtonPrefix, mul_add]
+              ring
+      _ = _ := by rw [newton_sum_step, ← ih (j+1), ← ih j]
+
+/-!
+### Producer-side checks and run record
+Hand controls: k=0 coefficient vector [1]; k=1 [alpha_j,1];
+k=2 [alpha_j^2,alpha_j+alpha_(j+1),1];
+k=3 [alpha_j^3,alpha_j^2+alpha_j*alpha_(j+1)+alpha_(j+1)^2,
+alpha_j+alpha_(j+1)+alpha_(j+2),1].
+For alpha=(2,3,5), j=0, k=3: [8,19,10,1].
+With B1=X-2, B2=X^2-5X+6, B3=X^3-10X^2+31X-30,
+8+19B1+10B2+B3=X^3. Mutation 19 -> 18 leaves -(X-2).
+Repeated alpha_j=2 produces [8,12,6,1] for k=3 (binomial control).
+These are handwritten algebra checks, not executable tests.
+Pinned Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b,
+Finset Basic blob 2a517def13c09d33db7ab7262df75f78dbd0a233:
+sum_range_succ and sum_range_succ' generated by to_additive,
+latter isolates index zero after shifted sum. Existing polynomial
+BigOperators blob d36053a924df8f4cd78d7da2888f6d692227cebc.
+Startup main a310d5a251f17c1d032b161e92f25c247f3af49f;
+root AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615;
+goal_brief 3a3e94b050f1960a7ea721aea729f582f8885dfd.
+#45/#163/#171/#262/#263 merged; #262 and #263 explicitly released;
+stale ACTIVE root-product line reconciled. Open PR search empty at startup;
+#269 tracking-first dedicated branch. Scoped formal/docs/experiments/lead
+AGENTS and Dec2 daily session log returned 404. Live padded source blob
+3c5c996fd77cc1fb32c6853477670b05fb0b3c70 and root-product checkpoint read.
+Knowledge ACTIVE blob 2469b9719705453bce0166975726a6915b80882b; workspace
+main index blob a8b9ddad2e5abc39e3c6ae04df3097d7540188ae did not contain
+the lead by text match; prior #264 index handoff remains qualification-only.
+No new qualified result to index.
+Commands: command -v lean lake elan rustc cargo git gh (only git);
+git ls-remote https://github.com/isogeny-labs/lfd-summation-systems.git HEAD
+failed DNS (Could not resolve host: github.com). Connector reads and
+tracking writes succeeded; no local Lean/Rust, RNG, timing, paid compute or
+independent review. GPT-6.2, exact build/effort and concurrency cap unknown;
+no delegation interface exposed, peak one coordinator. Pinned Lean 4.19.0
+from prior qualified checkpoint. All new declarations pending kernel check.
+Lead remains active; bounded writer releases after verified publication.
+Written slope 1/14, conjectured sharp slope 1/4; no full theorem claim.
+-/
+
 end HigherSummandPaddedProbe
 
 #print axioms HigherSummandPaddedProbe.map_paddedMatrix
@@ -200,3 +344,11 @@ end HigherSummandPaddedProbe
 #print axioms HigherSummandPaddedProbe.sum_rowWeight
 #print axioms HigherSummandPaddedProbe.paddedMatrix_degree_entry
 #print axioms HigherSummandPaddedProbe.natDegree_paddedResultant_le
+
+#print axioms HigherSummandPaddedProbe.X_mul_newtonPrefix
+#print axioms HigherSummandPaddedProbe.newtonCoeff_outside
+#print axioms HigherSummandPaddedProbe.newtonCoeff_diagonal
+#print axioms HigherSummandPaddedProbe.newtonTerm_zero
+#print axioms HigherSummandPaddedProbe.newtonTerm_succ
+#print axioms HigherSummandPaddedProbe.newton_sum_step
+#print axioms HigherSummandPaddedProbe.newton_power_expand
