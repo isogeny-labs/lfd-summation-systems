@@ -208,6 +208,19 @@ jobs:
           sha256sum "$src"
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/order31-twist"
           timeout 90s "$RUNNER_TEMP/order31-twist" --nocapture --test-threads=1
+      - name: ECC2K order-31 frozen sparse carry preflight (no high-degree traces)
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-order31-carry-preflight-20261202/preflight.rs
+          rustc +1.90.0 --version
+          sha256sum "$src"
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/order31-carry-tests"
+          timeout 90s "$RUNNER_TEMP/order31-carry-tests" --nocapture --test-threads=1
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings "$src" -o "$RUNNER_TEMP/order31-carry"
+          timeout 90s "$RUNNER_TEMP/order31-carry" | tee "$RUNNER_TEMP/order31-carry.csv"
+          test "$(wc -l < "$RUNNER_TEMP/order31-carry.csv")" -eq 257
+          sha256sum "$RUNNER_TEMP/order31-carry.csv"
       - name: Saved hashes, audit report, sweep counts, submission abstract and PDF metadata
         # Before the steps below, which rewrite a timing field and redraw figures in the checkout.
         run: |
