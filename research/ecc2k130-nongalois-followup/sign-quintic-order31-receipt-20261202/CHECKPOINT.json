@@ -1,0 +1,75 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "predecessors": [
+    290,
+    298,
+    299
+  ],
+  "standing": "proposal; executed arithmetic; conditional geometry",
+  "writer": "released",
+  "source": {
+    "head": "37e3ba4b40cf0cc85e9cd24d4f0df6f8f9827ec9",
+    "blob": "2d539d8068d6de70dd92332997337af384b111c0",
+    "runner_sha256": "2f2c79fedaf7b74639e2fc62635f5774f45290d842f72b1407e78ea40185d4cd",
+    "toolchain": "1.90.0",
+    "seed_manifest": []
+  },
+  "ci": {
+    "cancelled_run": 46905030029,
+    "success_run": 46905218337,
+    "job": 143545732868,
+    "tests": "3/3",
+    "jobs": "3/3"
+  },
+  "actual": {
+    "p_ranks": [
+      1,
+      7,
+      6,
+      28
+    ],
+    "fixed": [
+      1,
+      2,
+      2,
+      4
+    ],
+    "h_nullities": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        10
+      ]
+    ],
+    "pullback_rank": 11,
+    "naturality": 11,
+    "relative_h": "nonsplit",
+    "relative_rational": "split (conditional written deduction)"
+  },
+  "review": "pending",
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "next": "Audit geometric extension class and identify constraints distinguishing target primitive factor; no repeat negative Phi5 screens.",
+  "open": [
+    "independent review",
+    "S131 lift and frozen Weil match",
+    "target action/evaluation/yield/cost"
+  ],
+  "publication_branch": "research/ecc2k130-order31-receipt-publish-20261202",
+  "prepared_commit": "c08d5c24954a29e8614b449d9c95dcf92f81222b"
+}
