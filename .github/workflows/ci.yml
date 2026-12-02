@@ -153,6 +153,27 @@ jobs:
           echo "origin_jet_exit=$status"
           test "$status" = 0
           grep -Fx 'PASS: frozen origin-jet replay (not a genus-130 Jacobian verdict)' "$RUNNER_TEMP/jacobian-origin-jet.log"
+      - name: Frozen Jacobian cubic cusp replay (dimension-two control)
+        run: |
+          src=docs/session-logs/2026-12-02-jacobian-cubic-cusp-replay.rs
+          receipt=docs/session-logs/2026-12-02-jacobian-f8-execution-receipt.md
+          proof=docs/session-logs/2026-12-02-jacobian-double-tangent-cusps.md
+          baseline=docs/session-logs/2026-12-02-jacobian-origin-jet-replay.rs
+          test "$(git hash-object "$receipt")" = 9cced54a84e533205039e9e6152ec07978c7196d
+          test "$(git hash-object "$proof")" = b53f0f9e9b57cde5315e47fcc75e52160e39ac5c
+          test "$(git hash-object "$baseline")" = ac6a62e75dbbfc6c1124fcc563cb607f548d6b45
+          sha256sum "$src" "$receipt" "$proof" "$baseline"
+          rustc +1.85.1 --version --verbose
+          rustc +1.85.1 --edition=2021 -C opt-level=2 -C overflow-checks=yes -D warnings "$src" -o "$RUNNER_TEMP/jacobian-cubic-cusp"
+          set +e
+          timeout 120s "$RUNNER_TEMP/jacobian-cubic-cusp" > "$RUNNER_TEMP/jacobian-cubic-cusp.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/jacobian-cubic-cusp.log"
+          sha256sum "$RUNNER_TEMP/jacobian-cubic-cusp.log"
+          echo "cubic_cusp_exit=$status"
+          test "$status" = 0
+          grep -Fx 'PASS: frozen cubic cusp replay (not a genus-130 Jacobian verdict)' "$RUNNER_TEMP/jacobian-cubic-cusp.log"
       - name: ECC2K modified quintic exact Hasse-Witt rational-primary gate
         run: |
           rustup toolchain install 1.90.0 --profile minimal --no-self-update
