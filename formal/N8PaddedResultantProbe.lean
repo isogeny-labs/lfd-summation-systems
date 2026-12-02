@@ -206,7 +206,7 @@ B_j Q with diagonal Q(alpha_j), construct U/H/T and prove UM=HT.
 No resultant root-product, generic interchange or full growth promotion.
 -/
 
-def newtonPrefix (α : ℕ → R) : ℕ → R[X]
+noncomputable def newtonPrefix (α : ℕ → R) : ℕ → R[X]
   | 0 => 1
   | n + 1 => (Polynomial.X - Polynomial.C (α n)) * newtonPrefix α n
 
@@ -244,7 +244,7 @@ theorem newtonCoeff_diagonal (α : ℕ → R) (k j : ℕ) :
   | zero => simp [newtonCoeff]
   | succ k ih => simp only [newtonCoeff, ih, pow_succ']
 
-def newtonTerm (α : ℕ → R) (k j t : ℕ) : R[X] :=
+noncomputable def newtonTerm (α : ℕ → R) (k j t : ℕ) : R[X] :=
   Polynomial.C (newtonCoeff α k j t) * newtonPrefix α (j+t)
 
 theorem newtonTerm_zero (α : ℕ → R) (k j : ℕ) :
@@ -352,3 +352,52 @@ end HigherSummandPaddedProbe
 #print axioms HigherSummandPaddedProbe.newtonTerm_succ
 #print axioms HigherSummandPaddedProbe.newton_sum_step
 #print axioms HigherSummandPaddedProbe.newton_power_expand
+
+/-!
+## Newton recurrence compiler repair checkpoint (2026-12-02)
+LFD-HIGHER-SUMMAND-GROWTH only. #269 merged and explicitly released.
+Run 46872039722 cancelled. Successor CI 46872589249, tested head
+6c06ea5ce071738f5580147d0367b77feaf18b72: Python self-tests passed, Lean audit
+and aggregate check failed. Artifact 15601580579 archive SHA256
+85f280ba70af42e13c546d636d163526a67025054db352d50604c56f43d32b89 verified.
+Fresh _temp/lean-check/axioms.log SHA256
+4235e423930f9a8d403646a13cb543e441d1a9d802ed52228b3facac54186cb1;
+build.log SHA256 f6d28bb20f145db204cb3f1b51d029c2b4dc1bd7eab3c535f018bb46fc6b88ff.
+Do not use the stale repository-path logs included in that archive.
+Actual lake env lean N8PaddedResultantProbe.lean exited 1 in 3 s.
+Two diagnostics at 209:4 and 247:4: failed to compile definition, consider
+noncomputable because Polynomial.mul' does not have executable code.
+Seven Newton theorem axiom lists were printed: newtonCoeff_diagonal
+[propext]; X_mul_newtonPrefix, newtonCoeff_outside, newtonTerm_zero,
+newtonTerm_succ, newton_sum_step, newton_power_expand each
+[propext, Classical.choice, Quot.sound]. No proof-goal failure reported.
+Module failed; not a qualified module result.
+Repair only: mark newtonPrefix and newtonTerm noncomputable. Statements,
+recurrence, imports and heartbeat limits unchanged. Reverse both token
+edits to recover original source, ignoring this comment. Tested source
+blob and live main source blob 0acc2d22aae50cd6fceb1b5f3c60f421ec695a9f.
+Startup base 5121b2966ccedee50beed574cda4b9edeb6c9cc3; root AGENTS
+16dce767a08cc83c1157f1f9f2465051ba118615, goal_brief
+3a3e94b050f1960a7ea721aea729f582f8885dfd, ACTIVE
+e9f9be7506d0d5dad43cf8d916f8160a27692702. Scoped formal/docs/experiments/lead
+AGENTS and Dec1/Dec2 daily logs returned 404. #45/#163/#171/#269 merged;
+#269 and #262/#263 released; no same-lead open draft at startup.
+#273 tracking-first became ready before repair push (first write attempt
+rejected INVALID_ARGUMENT, no remote source changes). Respect freeze;
+same bounded writer focused successor. No foreign Conductor gate.
+Knowledge ACTIVE 2469b9719705453bce0166975726a6915b80882b and workspace main
+index a8b9ddad2e5abc39e3c6ae04df3097d7540188ae no lead match; workspace
+#264 open at 83986dbd2f644934a1e90e3dee306555aa9fb16d, prior qualified
+components preserved, no new qualification to promote. Root-product
+checkpoint 8e44d2abf386035d445efaa9c1815201039b1366 read.
+Checks: sha256sum archive, unzip -l, unzip -p '*axioms.log', Python
+zipfile/hashlib fresh log digest, source blob identity and reversible edit.
+command -v lean lake elan rustc cargo git gh: only git; git ls-remote DNS
+failure. GitHub connector worked. Lean 4.19.0 pinned, no new Lean execution,
+Rust, RNG, paid compute or independent reviewer. GPT-6.2; exact build/effort,
+cap unknown; peak one coordinator; no delegation interface. Next retrieve
+repaired audit and require zero exit with seven allowed axiom lists before
+Q-weighted expansion and triangular determinant binding. Source
+specialization, target existence and independent review remain open.
+Written slope 1/14; sharp 1/4 conjectural; no full theorem claim.
+-/
