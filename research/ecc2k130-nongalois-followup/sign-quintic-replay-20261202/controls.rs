@@ -132,10 +132,14 @@ mod tests {
             for i in 0..4{t[i][m as usize]=(1i128<<m)+1-c[i] as i128;}
             println!("m={m} E={} C={} D={} Y={}",c[0],c[1],c[2],c[3]);
         }
-        let [e,c,d,y]=t.map(lpoly).map(mod2);
+        let [e,c,d,y]=t.map(|row| lpoly(&row)).map(mod2);
         let pc=(0..12).rev().find(|&i|c[i]!=0).unwrap();
         let pd=(0..12).rev().find(|&i|d[i]!=0).unwrap();
         assert_eq!(pd,6);
+        // Source-bound negative primitive-spectrum control from PR219 CI.
+        assert_eq!(pc,4);
+        assert_eq!(c,[1,0,0,0,1,0,0,0,0,0,0,0]);
+        assert_eq!(e,[1,1,0,0,0,0,0,0,0,0,0,0]);
         assert_eq!(mul(mul(y,mul(e,e)),branch(&[1,4])),
                    mul(mul(d,mul(c,c)),branch(&[1,2,4,4,4])));
         println!("L_C mod 2={c:?} L_D mod 2={d:?} L_Y mod 2 (truncated)={y:?}");
