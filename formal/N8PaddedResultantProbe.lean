@@ -334,6 +334,121 @@ Lead remains active; bounded writer releases after verified publication.
 Written slope 1/14, conjectured sharp slope 1/4; no full theorem claim.
 -/
 
+
+/-!
+## Polynomial-weighted Newton adapter (2026-12-02)
+Uncompiled candidate; depends on the seven qualified recurrence declarations
+in #278, CI 46881906493. Use a finite coefficient array with prescribed degree
+e, not actual degree stripping. The following four statements do not need a
+field, nonzero leading coefficient, or distinct roots. No matrix theorem yet.
+-/
+
+theorem newton_power_expand_padded (α : ℕ → R) (k j e : ℕ) (h : k ≤ e) :
+    (Polynomial.X : R[X])^k * newtonPrefix α j =
+      ∑ t ∈ Finset.range (e+1), newtonTerm α k j t := by
+  induction e with
+  | zero =>
+    have hk : k = 0 := by omega
+    subst k
+    exact newton_power_expand α 0 j
+  | succ e ih =>
+    by_cases hk : k = e+1
+    · subst k
+      exact newton_power_expand α (e+1) j
+    · have hk' : k ≤ e := by omega
+      have hz : newtonTerm α k j (e+1) = 0 := by
+        simp only [newtonTerm, newtonCoeff_outside α k j (e+1) (by omega),
+          map_zero, zero_mul]
+      rw [Finset.sum_range_succ, hz, add_zero]
+      exact ih hk'
+
+noncomputable def paddedPolynomial (e : ℕ) (G : ℕ → R) : R[X] :=
+  ∑ k ∈ Finset.range (e+1), Polynomial.C (G k) * Polynomial.X^k
+
+def weightedNewtonCoeff (α : ℕ → R) (G : ℕ → R) (e j t : ℕ) : R :=
+  ∑ k ∈ Finset.range (e+1), G k * newtonCoeff α k j t
+
+theorem weightedNewtonCoeff_outside (α : ℕ → R) (G : ℕ → R)
+    (e j t : ℕ) (ht : e < t) : weightedNewtonCoeff α G e j t = 0 := by
+  unfold weightedNewtonCoeff
+  apply Finset.sum_eq_zero
+  intro k hk
+  have hkt : k < t := by have := Finset.mem_range.mp hk; omega
+  rw [newtonCoeff_outside α k j t hkt, mul_zero]
+
+theorem weightedNewtonCoeff_diagonal (α : ℕ → R) (G : ℕ → R) (e j : ℕ) :
+    weightedNewtonCoeff α G e j 0 = (paddedPolynomial e G).eval (α j) := by
+  simp only [weightedNewtonCoeff, paddedPolynomial, newtonCoeff_diagonal,
+    Polynomial.eval_finset_sum, Polynomial.eval_mul, Polynomial.eval_C,
+    Polynomial.eval_pow, Polynomial.eval_X]
+
+theorem paddedPolynomial_mul_newtonPrefix (α : ℕ → R) (G : ℕ → R)
+    (e j : ℕ) :
+    paddedPolynomial e G * newtonPrefix α j =
+      ∑ t ∈ Finset.range (e+1),
+        Polynomial.C (weightedNewtonCoeff α G e j t) * newtonPrefix α (j+t) := by
+  calc
+    _ = ∑ k ∈ Finset.range (e+1),
+        Polynomial.C (G k) *
+          ((Polynomial.X : R[X])^k * newtonPrefix α j) := by
+            simp only [paddedPolynomial, Finset.sum_mul, mul_assoc]
+    _ = ∑ k ∈ Finset.range (e+1),
+        ∑ t ∈ Finset.range (e+1),
+          Polynomial.C (G k) * newtonTerm α k j t := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            have hk' : k ≤ e := by have := Finset.mem_range.mp hk; omega
+            rw [newton_power_expand_padded α k j e hk', Finset.mul_sum]
+    _ = ∑ t ∈ Finset.range (e+1),
+        ∑ k ∈ Finset.range (e+1),
+          Polynomial.C (G k) * newtonTerm α k j t := by
+            exact Finset.sum_comm
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro t _
+      simp only [weightedNewtonCoeff, map_sum, map_mul, newtonTerm,
+        Finset.sum_mul, mul_assoc]
+
+/-!
+### Q-weighted checkpoint
+Proof strategy: pad the power expansion by induction on e, adding zero
+terms by newtonCoeff_outside; distribute coefficient multiplication,
+exchange finite sums, then factor the common B_(j+t). Diagonal by
+eval_finset_sum, eval_mul, eval_C, eval_pow, eval_X. All statements quantify
+over arbitrary CommRing, including repeated roots, e=0 and zero Q.
+Hand controls (not executed): e=0 gives G0*B_j; e=2, j=0,
+alpha=(2,3), G=(7,-1,0) gives (5,-1,0), Q(2)=5 and
+5 B0 - B1 = 7-X. Mutation diagonal 7 instead of 5 leaves constant
+error 2. For e=2, G=(1,0,1), repeated alpha=(2,2) gives (5,4,1),
+5+4(X-2)+(X-2)^2=1+X^2. Zero coefficients give all zeros.
+No random experiment or benchmark.
+Pinned Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b:
+Eval/Defs blob 2ba050083966e8b1e4b0505114dc0014eb3e3d6d;
+Ring/Finset blob c73dd83fb59e99e8c7029d9f176ce82d564b8cc4;
+Basic polynomial blob 27b1aeef8692ddacaf15cfcebeef5ea4034c18bf.
+Inspected exact evaluation and distribution signatures, not a Lean run.
+Source base a9b4b87820a390e6c70866c10d9b2a67addcd5be; prior source blob
+8c3243be4697bb65895cd94ba9ae7e8800a637b4. Root AGENTS
+16dce767a08cc83c1157f1f9f2465051ba118615, goal_brief
+3a3e94b050f1960a7ea721aea729f582f8885dfd, ACTIVE
+cbf0228cf27a5d5d7c13ef0ecde18fb2a7acaa34. Scoped formal/docs/experiments/
+lead AGENTS and daily Dec1/Dec2 session logs returned 404. #45/#163/#171/
+#201/#278 merged; #201 and #278 explicit writer release; open same-lead PR
+search empty. Tracking-first #284. Knowledge ACTIVE
+2469b9719705453bce0166975726a6915b80882b no lead match; KB/workspace code
+search no matches. Workspace #264 open, previous 122 qualified index entries
+reported in live PR, no new qualified record yet. Dedicated atlas read
+not established. No foreign Conductor requirement.
+GPT-6.2 exact build and thinking unknown; no delegation or effort control
+exposed, concurrency cap unknown, peak one coordinator.
+No local Lean execution or independent review; pending pinned CI 4.19.0.
+Next: qualify four statements; use paddedPolynomial with exact coefficient
+rows to assemble U/H/T and descending triangular determinant binding.
+Root-product, interchange, arbitrary-summand recursion, actual normalized
+source specialization and prime-field target existence remain open.
+Written slope 1/14; sharp 1/4 conjectural; no full theorem promotion.
+-/
+
 end HigherSummandPaddedProbe
 
 #print axioms HigherSummandPaddedProbe.map_paddedMatrix
@@ -401,3 +516,8 @@ Q-weighted expansion and triangular determinant binding. Source
 specialization, target existence and independent review remain open.
 Written slope 1/14; sharp 1/4 conjectural; no full theorem claim.
 -/
+
+#print axioms HigherSummandPaddedProbe.newton_power_expand_padded
+#print axioms HigherSummandPaddedProbe.weightedNewtonCoeff_outside
+#print axioms HigherSummandPaddedProbe.weightedNewtonCoeff_diagonal
+#print axioms HigherSummandPaddedProbe.paddedPolynomial_mul_newtonPrefix
