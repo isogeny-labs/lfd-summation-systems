@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
-- [ ] LFD-HIGHER-SUMMAND-GROWTH: Newton compiler repair (ChatGPT, started 2026-12-02, branch research/higher-summand-newton-compiler-repair-20261202; #273 frozen tracking only, PR #274; exact CI diagnostics repaired; kernel qualification and independent review pending; bounded writer released)
+- [ ] LFD-HIGHER-SUMMAND-GROWTH: qualify Newton recurrence after CI compiler diagnostics (ChatGPT, started 2026-12-02, branch research/higher-summand-newton-noncomputable-20261202; #269 merged and released, #262/#263 released; bounded writer active)
 - [ ] LFD-ECC2K130-JACOBIAN: preserve exact F8 coefficient descent receipt and audit its scope (ChatGPT, started 2026-12-02, branch research/jacobian-f8-receipt-20261202; predecessor #267 merged, writer released; bounded writer active)
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: qualify distinct primitive-positive geometry (ChatGPT, started 2026-12-02, branch research/ecc2k130-naturality-receipt-20261202, PR #271; executed naturality receipt 2/2 passed; bounded writer released; independent review pending)
 - [x] Classify and verify quadratic sign-cover ramification profiles through different budget 260 (Codex, 2026-12-01, results PR #176 merged as 1198d7ab915c5248f9ebf48bc43af4df8a9fccfe; 11 Rust tests, 129 genus-family controls, two mathematical reviews; PR159 arithmetic replay compiled; remote CI tracked separately)
@@ -29,7 +29,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [x] Audit short ECC2K-130 transfer target action (Codex, started 2026-11-28, branch research/ecc2k130-short-transfer-target-action-20261128, PR #136; separate full and zero-action bounds checked)
 - [x] Verify full ECC2K-130 transfer lattice (Codex, started 2026-11-28, branch research/ecc2k130-full-transfer-lattice-20261128, PR #134; exact index and determinant, two completed reductions)
 - [x] Remove misplaced APS–PKM note and verifier from LFD repository (Codex, started 2026-11-28, branch codex/revert-misplaced-aps-pkm-20261128, PR #132)
-- [ ] Search ECC2K-130 short target-preserving transfer vector (ChatGPT, started 2026-12-02, branch research/ecc2k130-short-transfer-fractional-controls-20261202; #265 merged; bounded owner, fractional degree regression coverage only)
+- [ ] Search ECC2K-130 short target-preserving transfer vector (ChatGPT, started 2026-12-02, branch research/ecc2k130-short-transfer-fractional-receipt-20261202, PR #272; fractional degree regression 14/14 passed; independent scientific review and degree-58 witness outstanding)
 - [x] Prove degree of two-conjugate ECC2K-130 transfer (Codex, started 2026-11-28, branch research/ecc2k130-two-conjugate-degree-20261128, PR #129; conditional degree formula and exact arithmetic)
 - [x] Identify the ECC2K-130 trace-kernel Deligne lattice (Codex, 2026-11-28, branch research/ecc2k130-trace-kernel-lattice-20261128, PR #128; integral module proof and coefficient check)
 - [x] Prove target-subgroup transfer for the explicit ECC2K-130 Jacobian candidate (Codex, 2026-11-28, branch research/ecc2k130-target-transfer-20261128, PR #127; conditional proof and arithmetic check)
