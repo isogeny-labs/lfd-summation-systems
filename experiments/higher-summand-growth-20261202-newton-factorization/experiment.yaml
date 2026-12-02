@@ -1,0 +1,36 @@
+schema: isogeny-labs.deterministic-algebra-check/v1
+lead: LFD-HIGHER-SUMMAND-GROWTH
+question: Does the corrected Newton row transformation match the prescribed-degree Sylvester determinant on degenerate and ordinary controls?
+classification: exact-instance-controls
+universal_proof: formal/N9PaddedRootProduct.lean
+parameters:
+  d: [0, 1, 2, 3, 4]
+  e: [0, 1, 2, 3, 4]
+  a: [-2, 0, 3]
+  roots: [increasing_signed, repeated_two, all_zero, alternating]
+  q: [zero, constant_one, dense, leading_zero, monomial]
+  residue_moduli: [1, 2, 6, 7]
+  rng: none
+  seed: not-applicable-deterministic-cartesian-product
+construction:
+  P: a times the product of the first d root factors
+  Q: coefficient array of prescribed length e+1
+  H: independently recovered by monic subtraction in the Newton basis
+  H_cross_check: compare against the existing newtonCoeff recurrence
+observables:
+  - corrected matrix product equality over integers and the residue rings
+  - exact integer Bareiss determinant versus a^e times root evaluations
+  - determinant one for both basis transformations
+  - recurrence agreement with independently recovered Newton coordinates
+negative_controls:
+  - original top identity block on d=1,e=2,roots=[2,3],P=X-2,Q=1
+  - source factorization violation by changing the constant coefficient of P
+  - altered product-matrix coefficient
+acceptance: all positive controls match exactly and all three negative controls are rejected
+budgets:
+  wall_seconds: 60
+  memory_mb: 256
+implementation: check.rs
+command: rustc --edition=2021 -C overflow-checks=on check.rs -o /tmp/lfd-newton-check && /tmp/lfd-newton-check
+outputs: [controls.csv, controls-summary.json, controls-run.log]
+limits: Finite controls establish no universal theorem, asymptotic growth bound, ECDLP runtime, or relation-finding speedup.
