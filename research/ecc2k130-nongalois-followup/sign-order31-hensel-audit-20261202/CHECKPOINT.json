@@ -1,0 +1,57 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "predecessors": [
+    84,
+    159,
+    162,
+    176,
+    178,
+    283,
+    300,
+    307,
+    311,
+    313
+  ],
+  "tracking_pr": 314,
+  "branch": "research/ecc2k130-order31-hensel-publish-20261202",
+  "writer": "released after publication",
+  "standing": "proposal; exact hand factorization conditional on existing data and geometry",
+  "source": {
+    "main": "254d0e5c730ca4736c516a9aef82eb977b10b18d",
+    "count_receipt_blob": "3ef1aaa5337feff155de71eb7ce8167eb549c1ef",
+    "twist_controls_blob": "83a32aabcac195806a89689f2aeeb78cebc02ed2"
+  },
+  "result": {
+    "positive_factor_mod4_low_to_high": [
+      1,
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "negative_twist_split_factor_mod4_low_to_high": [
+      3,
+      2,
+      3,
+      1,
+      3,
+      1
+    ],
+    "negative_factor": null,
+    "scalar": null
+  },
+  "checks": {
+    "hand": "functional equation, exact mod-four product, coprime Hensel correction",
+    "rust": "no new execution; predecessor run lookup empty",
+    "seed_manifest": [],
+    "paid_compute": false
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "next": "Recover #311 source-bound execution and seek bounded independent negative-factor extraction."
+}
