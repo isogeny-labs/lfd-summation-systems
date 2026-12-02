@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Tactic
 import ICFallDegrees.SummandGrowthTransfer
@@ -576,6 +577,164 @@ prime-field target existence and independent review remain open.
 Written slope 1/14; sharp 1/4 conjectural. No full theorem promotion.
 -/
 
+
+/-!
+## Descending Newton matrices (2026-12-02)
+Candidate only, conditional on the five still-unqualified row declarations
+from #304. No claim of the matrix product equality. All three matrices
+share the exact Fin (d+e) index convention of paddedMatrix.
+-/
+
+noncomputable def newtonBasisMatrix (α : ℕ → R) (N : ℕ) :
+    Matrix (Fin N) (Fin N) R :=
+  fun i c => (newtonPrefix α (N-1-i.val)).coeff (N-1-c.val)
+
+theorem newtonBasisMatrix_upper (α : ℕ → R) (N : ℕ) :
+    (newtonBasisMatrix α N).BlockTriangular id := by
+  intro i c hc
+  change c.val < i.val at hc
+  have hi := i.isLt
+  have hj := c.isLt
+  change (newtonPrefix α (N-1-i.val)).coeff (N-1-c.val) = 0
+  exact newtonPrefix_coeff_above α _ _ (by omega)
+
+theorem newtonBasisMatrix_diag (α : ℕ → R) (N : ℕ) (i : Fin N) :
+    newtonBasisMatrix α N i i = 1 := by
+  exact newtonPrefix_coeff_diagonal α (N-1-i.val)
+
+theorem newtonBasisMatrix_det (α : ℕ → R) (N : ℕ) :
+    (newtonBasisMatrix α N).det = 1 := by
+  rw [Matrix.det_of_upperTriangular (newtonBasisMatrix_upper α N)]
+  simp only [newtonBasisMatrix_diag, Finset.prod_const_one]
+
+noncomputable def newtonRowMatrix (α : ℕ → R) (d e : ℕ) :
+    Matrix (Fin (d+e)) (Fin (d+e)) R :=
+  fun i c => if i.val < e then (if i = c then 1 else 0)
+    else if c.val < e then 0 else newtonBasisMatrix α (d+e) i c
+
+theorem newtonRowMatrix_upper (α : ℕ → R) (d e : ℕ) :
+    (newtonRowMatrix α d e).BlockTriangular id := by
+  intro i c hc
+  have hn : i ≠ c := by
+    intro h
+    subst c
+    exact (lt_irrefl _ hc)
+  by_cases hi : i.val < e
+  · simp only [newtonRowMatrix, if_pos hi, if_neg hn]
+  · by_cases hj : c.val < e
+    · simp only [newtonRowMatrix, if_neg hi, if_pos hj]
+    · simp only [newtonRowMatrix, if_neg hi, if_neg hj]
+      exact newtonBasisMatrix_upper α (d+e) hc
+
+theorem newtonRowMatrix_diag (α : ℕ → R) (d e : ℕ) (i : Fin (d+e)) :
+    newtonRowMatrix α d e i i = 1 := by
+  by_cases hi : i.val < e
+  · simp only [newtonRowMatrix, if_pos hi, if_pos rfl]
+  · simp only [newtonRowMatrix, if_neg hi, newtonBasisMatrix_diag]
+
+theorem newtonRowMatrix_det (α : ℕ → R) (d e : ℕ) :
+    (newtonRowMatrix α d e).det = 1 := by
+  rw [Matrix.det_of_upperTriangular (newtonRowMatrix_upper α d e)]
+  simp only [newtonRowMatrix_diag, Finset.prod_const_one]
+
+noncomputable def newtonProductMatrix (α : ℕ → R) (G : ℕ → R)
+    (a : R) (d e : ℕ) : Matrix (Fin (d+e)) (Fin (d+e)) R :=
+  fun i c => if i.val < e then (if i = c then a else 0)
+    else if c.val ≤ i.val ∧ i.val-c.val ≤ e then
+      weightedNewtonCoeff α G e (d+e-1-i.val) (i.val-c.val)
+    else 0
+
+theorem newtonProductMatrix_lower (α : ℕ → R) (G : ℕ → R)
+    (a : R) (d e : ℕ) :
+    (newtonProductMatrix α G a d e).BlockTriangular toDual := by
+  intro i c hc
+  change i.val < c.val at hc
+  have hn : i ≠ c := by
+    intro h
+    subst c
+    omega
+  have hg : ¬ (c.val ≤ i.val ∧ i.val-c.val ≤ e) := by omega
+  by_cases hi : i.val < e
+  · simp only [newtonProductMatrix, if_pos hi, if_neg hn]
+  · simp only [newtonProductMatrix, if_neg hi, if_neg hg]
+
+theorem newtonProductMatrix_diag (α : ℕ → R) (G : ℕ → R)
+    (a : R) (d e : ℕ) (i : Fin (d+e)) :
+    newtonProductMatrix α G a d e i i =
+      if i.val < e then a
+      else (paddedPolynomial e G).eval (α (d+e-1-i.val)) := by
+  by_cases hi : i.val < e
+  · simp only [newtonProductMatrix, if_pos hi, if_pos rfl]
+  · simp only [newtonProductMatrix, if_neg hi, Nat.sub_self,
+      le_refl, Nat.zero_le, and_self, if_true, weightedNewtonCoeff_diagonal]
+
+theorem newtonProductMatrix_det (α : ℕ → R) (G : ℕ → R)
+    (a : R) (d e : ℕ) :
+    (newtonProductMatrix α G a d e).det =
+      ∏ i : Fin (d+e), if i.val < e then a
+      else (paddedPolynomial e G).eval (α (d+e-1-i.val)) := by
+  rw [Matrix.det_of_lowerTriangular _ (newtonProductMatrix_lower α G a d e)]
+  simp only [newtonProductMatrix_diag]
+
+/-- The determinant consequence is conditional on the actual matrix
+factorization. This does not supply the missing factorization hypothesis. -/
+theorem paddedResultant_of_newton_factorization (α : ℕ → R) (F G : ℕ → R)
+    (a : R) (d e : ℕ)
+    (h : newtonRowMatrix α d e * paddedMatrix d e F G =
+      newtonProductMatrix α G a d e * newtonBasisMatrix α (d+e)) :
+    paddedResultant d e F G =
+      ∏ i : Fin (d+e), if i.val < e then a
+      else (paddedPolynomial e G).eval (α (d+e-1-i.val)) := by
+  have hd := congrArg Matrix.det h
+  rw [Matrix.det_mul, Matrix.det_mul, newtonRowMatrix_det,
+      newtonBasisMatrix_det, one_mul, mul_one, newtonProductMatrix_det] at hd
+  exact hd
+
+/-!
+### Matrix triangularity checkpoint
+T uses descending coefficient indices; U is a top identity and the
+bottom restriction of T (no separate Fin cast); H uses guarded i-c
+weighted coefficients. Ten candidate theorem declarations (T/U/H triangularity, diagonal,
+determinant, and conditional determinant consequence); three new definitions.
+The hypothesis of paddedResultant_of_newton_factorization is NOT proved.
+Next prove coefficient reconstruction and exact finite reindexing for
+U*M=H*T, split/reverse the product, and require pinned qualification.
+Hand control (not executed): d=2,e=1, alpha=(2,3), Q=7-X,
+P=a(X^2-5X+6). T=[[1,-5,6],[0,1,-2],[0,0,1]],
+U=[[1,0,0],[0,1,-2],[0,0,1]], H=[[a,0,0],[-1,4,0],[0,-1,5]].
+Both product matrices have rows (a,-5a,6a),(-1,9,-14),(0,-1,7);
+det=20a. Negative control using transposed H violates the second row
+and produces an upper-right nonzero entry over the integers; no distinct-root
+or leading-unit assumption. For N=0 all statements are empty-index
+or empty-product cases. For e=0, H is diagonal with G0; for d=0,
+U is identity and H=a identity; no inhabited invalid Fin index.
+Pinned Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b:
+Block.lean blob 78acd25b711fea2454b610b5467d2861991b81eb:
+BlockTriangular definition, det_of_upperTriangular and det_of_lowerTriangular
+inspected. Determinant/Basic blob c09346a7bda5e066e0bfc29379af5f2f26316251.
+Startup main 1efb80dfa185e7f463df4da83406d6a8a37c9fcb, source
+c4c95870c84c22ac3f43d4a13378d2a395c4bccd; #45/#163/#171/#201/#304 merged,
+#201/#304 explicitly released, open same-lead search no results. Root AGENTS
+and goal_brief read, ACTIVE blob 4d749fbf6d387947bc8836e9ece109a38d27b4a0.
+Scoped formal/docs/experiments AGENTS and daily Dec2 log returned 404;
+knowledge ACTIVE 2469b9719705453bce0166975726a6915b80882b no lead match,
+knowledge and research-kb docs/lead-atlas.md returned 404.
+Workspace #264 open draft at 75f5621db8ef0b754d0ad919d8197927bdd5ac25,
+prior 123 entries recorded; no new qualified result, index unchanged.
+Qualification check: exact #304 final head 8c0f4889187e84f8c3d4e6023e3c34dd827fc938,
+substantive head 27dd788c65ef3712ae1ccacf7241aa9afd85975e and merge
+417ef852192c98affcc0768fb5ed895efed3dd1e returned no matching workflow runs
+for queried pull_request/push events (no qualification inferred).
+Combined status for final head empty. Local command -v lean lake elan rustc
+cargo git gh returned git only; git ls-remote DNS failed exit 128.
+No Lean execution, RNG, scientific computation, timing, paid compute,
+or independent reviewer. Candidate proofs checked by hand against source
+signatures only. GPT-6.2, exact build/effort unknown, worker cap not exposed,
+peak one coordinator, zero delegated workers.
+Written lower slope 1/14, sharp 1/4 conjectural; source specialization,
+prime-field target existence, independent review remain open.
+-/
+
 end HigherSummandPaddedProbe
 
 #print axioms HigherSummandPaddedProbe.map_paddedMatrix
@@ -654,3 +813,14 @@ Written slope 1/14; sharp 1/4 conjectural; no full theorem claim.
 #print axioms HigherSummandPaddedProbe.newtonPrefix_coeff_diagonal
 #print axioms HigherSummandPaddedProbe.paddedMatrix_top_coeff
 #print axioms HigherSummandPaddedProbe.paddedMatrix_bottom_coeff
+
+#print axioms HigherSummandPaddedProbe.newtonBasisMatrix_upper
+#print axioms HigherSummandPaddedProbe.newtonBasisMatrix_diag
+#print axioms HigherSummandPaddedProbe.newtonBasisMatrix_det
+#print axioms HigherSummandPaddedProbe.newtonRowMatrix_upper
+#print axioms HigherSummandPaddedProbe.newtonRowMatrix_diag
+#print axioms HigherSummandPaddedProbe.newtonRowMatrix_det
+#print axioms HigherSummandPaddedProbe.newtonProductMatrix_lower
+#print axioms HigherSummandPaddedProbe.newtonProductMatrix_diag
+#print axioms HigherSummandPaddedProbe.newtonProductMatrix_det
+#print axioms HigherSummandPaddedProbe.paddedResultant_of_newton_factorization
