@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Tactic
 import ICFallDegrees.SummandGrowthTransfer
 
@@ -86,8 +87,116 @@ example : paddedMatrix 2 2 (quadraticCoeffs (0 : ℤ) 0 1)
           0, 0, 1, 0; 0, 0, 0, 1] : Matrix (Fin 4) (Fin 4) ℤ) := by
   exact matrix_two_two _ _ _ _ _ _
 
+
+/-!
+## Weighted determinant degree adapter (2026-12-02)
+Uncompiled candidate, successor to #241 and tracking-only frozen #250.
+Structure: Matrix over Polynomial R, CommRing R (zero divisors allowed).
+Reuse pinned Mathlib Polynomial.natDegree_prod_le, natDegree_sum_le_of_forall_le,
+natDegree_mul_le_of_le, natDegree_intCast, Matrix.det_apply', Equiv.sum_comp.
+Pinned Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b:
+BigOperators.lean d36053a924df8f4cd78d7da2888f6d692227cebc;
+Degree/Definitions ec0045975d450fa4b5fc7320622ceaecc3527bef;
+determinant c09346a7bda5e066e0bfc29379af5f2f26316251;
+Finset Defs 54b068b17542ec5c0a74dc585543568f2f96178f;
+Finset Basic 2a517def13c09d33db7ab7262df75f78dbd0a233.
+Do not redo finite-product or sum inductions; existing library laws suffice.
+Generic weighted determinant bound is upstream candidate; instance obligations
+are row entry guards and row partition; endpoint is padded resultant bound.
+Inheritance: polynomial ring operations by instance, determinant by Matrix.det,
+row permutation by Equiv, row weights by qualified paddedMatrix convention.
+All rows/columns quantified, no nonzero leading coefficients, no field or
+nonempty-block assumption. Assembly probe in this module pending pinned CI.
+Written controls: d=0,e=2 yields 2*a; d=3,e=0 yields 3*b;
+d=3,e=2,a=0,b=2 yields 6; zero determinant degree 0. No RNG or timing.
+Startup main db54ccfc4093c0e12eeeea7e95560b7e4dc8ffb1; successor base
+38e7aef21b01c02a04a85866eb7460919ccf5179. Root AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615;
+goal_brief 3a3e94b050f1960a7ea721aea729f582f8885dfd; scoped formal/docs/experiments
+AGENTS 404. #45/#163/#171/#241 merged; #241 released; #250 became ready
+before source push; no source write to frozen branch. Same bounded writer.
+KB sources c35589d6b4295774af0b2ff3b7eae32c135da9c1 inspected; atlas read
+UnicodeDecodeError; no KB/LSP/delegation tool exposed. Workspace #264 open,
+prior component index pending integration. This unqualified candidate is
+not a new result-index standing; handoff only pending CI.
+Lean 4.19.0 pinned; command -v lean/lake/elan/rustc/cargo/gh absent.
+No kernel execution, independent review, paid compute or new scientific result.
+GPT-6.2 exact version/effort unknown, cap unknown, peak one coordinator.
+Next: retrieve exact pinned CI logs and qualify/repair four declarations.
+Then generic elimination interchange, canonical recursion, actual normalized
+source specialization, prime-field target existence and independent review.
+Written slope 1/14; sharp 1/4 conjecture; no full theorem claim.
+-/
+
+open scoped BigOperators Polynomial
+
+theorem natDegree_det_le_rowWeight {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (M : Matrix ι ι R[X]) (W : ι → ℕ)
+    (h : ∀ i j, (M i j).natDegree ≤ W i) :
+    M.det.natDegree ≤ ∑ i, W i := by
+  classical
+  rw [Matrix.det_apply']
+  refine Polynomial.natDegree_sum_le_of_forall_le _ _ ?_
+  intro σ _
+  have hp : (∏ i, M (σ i) i).natDegree ≤ ∑ i, W i := calc
+    (∏ i, M (σ i) i).natDegree ≤ ∑ i, (M (σ i) i).natDegree :=
+      Polynomial.natDegree_prod_le _ _
+    _ ≤ ∑ i, W (σ i) := Finset.sum_le_sum fun i _ => h (σ i) i
+    _ = ∑ i, W i := Equiv.sum_comp σ W
+  have hs : (((Equiv.Perm.sign σ : ℤ) : R[X])).natDegree ≤ 0 := by simp
+  simpa only [zero_add] using Polynomial.natDegree_mul_le_of_le hs hp
+
+theorem sum_rowWeight (d e a b : ℕ) :
+    (∑ i : Fin (d + e), if i.val < e then a else b) = e*a + d*b := by
+  rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => if i < e then a else b)]
+  rw [Nat.add_comm d e, Finset.sum_range_add]
+  have ha : (∑ i ∈ Finset.range e, if i < e then a else b) = e*a := by
+    calc
+      _ = ∑ _i ∈ Finset.range e, a := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        rw [if_pos (Finset.mem_range.mp hi)]
+      _ = _ := by simp [nsmul_eq_mul]
+  have hb : (∑ i ∈ Finset.range d, if e+i < e then a else b) = d*b := by
+    calc
+      _ = ∑ _i ∈ Finset.range d, b := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [if_neg (by omega)]
+      _ = _ := by simp [nsmul_eq_mul]
+  rw [ha, hb]
+
+theorem paddedMatrix_degree_entry (d e a b : ℕ) (F G : ℕ → R[X])
+    (hF : ∀ n, (F n).natDegree ≤ a) (hG : ∀ n, (G n).natDegree ≤ b)
+    (i j : Fin (d + e)) :
+    (paddedMatrix d e F G i j).natDegree ≤ (if i.val < e then a else b) := by
+  by_cases h : i.val < e
+  · by_cases h' : i.val ≤ j.val ∧ j.val ≤ i.val + d
+    · simp only [paddedMatrix, if_pos h, if_pos h']
+      exact hF _
+    · simp only [paddedMatrix, if_pos h, if_neg h', Polynomial.natDegree_zero]
+      exact Nat.zero_le _
+  · by_cases h' : i.val - e ≤ j.val ∧ j.val ≤ i.val
+    · simp only [paddedMatrix, if_neg h, if_pos h']
+      exact hG _
+    · simp only [paddedMatrix, if_neg h, if_neg h', Polynomial.natDegree_zero]
+      exact Nat.zero_le _
+
+theorem natDegree_paddedResultant_le (d e a b : ℕ) (F G : ℕ → R[X])
+    (hF : ∀ n, (F n).natDegree ≤ a) (hG : ∀ n, (G n).natDegree ≤ b) :
+    (paddedResultant d e F G).natDegree ≤ e*a + d*b := by
+  unfold paddedResultant
+  calc
+    _ ≤ ∑ i : Fin (d + e), if i.val < e then a else b :=
+      natDegree_det_le_rowWeight _ _ (paddedMatrix_degree_entry d e a b F G hF hG)
+    _ = _ := sum_rowWeight d e a b
+
 end HigherSummandPaddedProbe
 
 #print axioms HigherSummandPaddedProbe.map_paddedMatrix
 #print axioms HigherSummandPaddedProbe.map_paddedResultant
 #print axioms HigherSummandPaddedProbe.matrix_two_two
+
+#print axioms HigherSummandPaddedProbe.natDegree_det_le_rowWeight
+#print axioms HigherSummandPaddedProbe.sum_rowWeight
+#print axioms HigherSummandPaddedProbe.paddedMatrix_degree_entry
+#print axioms HigherSummandPaddedProbe.natDegree_paddedResultant_le
