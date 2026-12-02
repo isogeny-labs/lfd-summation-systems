@@ -629,7 +629,7 @@ theorem newtonRowMatrix_upper (α : ℕ → R) (d e : ℕ) :
 theorem newtonRowMatrix_diag (α : ℕ → R) (d e : ℕ) (i : Fin (d+e)) :
     newtonRowMatrix α d e i i = 1 := by
   by_cases hi : i.val < e
-  · simp only [newtonRowMatrix, if_pos hi, if_pos rfl]
+  · simp [newtonRowMatrix, hi]
   · simp only [newtonRowMatrix, if_neg hi, newtonBasisMatrix_diag]
 
 theorem newtonRowMatrix_det (α : ℕ → R) (d e : ℕ) :
@@ -646,7 +646,8 @@ noncomputable def newtonProductMatrix (α : ℕ → R) (G : ℕ → R)
 
 theorem newtonProductMatrix_lower (α : ℕ → R) (G : ℕ → R)
     (a : R) (d e : ℕ) :
-    (newtonProductMatrix α G a d e).BlockTriangular toDual := by
+    (newtonProductMatrix α G a d e).BlockTriangular
+      (toDual : Fin (d+e) → OrderDual (Fin (d+e))) := by
   intro i c hc
   change i.val < c.val at hc
   have hn : i ≠ c := by
@@ -664,7 +665,7 @@ theorem newtonProductMatrix_diag (α : ℕ → R) (G : ℕ → R)
       if i.val < e then a
       else (paddedPolynomial e G).eval (α (d+e-1-i.val)) := by
   by_cases hi : i.val < e
-  · simp only [newtonProductMatrix, if_pos hi, if_pos rfl]
+  · simp [newtonProductMatrix, hi]
   · simp only [newtonProductMatrix, if_neg hi, Nat.sub_self,
       le_refl, Nat.zero_le, and_self, if_true, weightedNewtonCoeff_diagonal]
 
@@ -824,3 +825,44 @@ Written slope 1/14; sharp 1/4 conjectural; no full theorem claim.
 #print axioms HigherSummandPaddedProbe.newtonProductMatrix_diag
 #print axioms HigherSummandPaddedProbe.newtonProductMatrix_det
 #print axioms HigherSummandPaddedProbe.paddedResultant_of_newton_factorization
+
+/-!
+## Newton matrix diagnostic repair (2026-12-02)
+LFD-HIGHER-SUMMAND-GROWTH only. #45/#163/#171/#308 merged, #308 body
+explicitly releases bounded writer despite stale ACTIVE line; no open same-lead
+search hits. Main ddd227d132b4826f0ff415ccbf56e36757359dc0; tested merge
+7cadaa9911c094e0ebab5745f852dd2949f8b6df and main and #308 head all use
+source blob d6a375ccff79a896be50e444d08b00b7a909eb6e. #304 run 46927649068
+cancelled before Lean audit; #308 merge push run 46933702447 failed.
+Python self-tests passed, Lean build/audit job failed at per-module checks.
+Artifact 15637442974 archive SHA256
+14d4eda50e026ffe94eac2cc1663eee10bedf31071c55ddfbf9ffd17548cda37 verified.
+Fresh _temp/lean-check/axioms.log SHA256
+ deec871534d098ad32de651f9e385e744898cfa791d9aa5e59298f562c240632;
+ fresh build.log SHA256 3f91b48c4bdb90273f205fffc477b9fd62fd15d7c267c56064df3dc4a64458fb.
+Do not use stale experiments/ic-lean log copies in the archive.
+lake env lean N8PaddedResultantProbe.lean exit 1 (6 s). All five #304 row
+lemmas and T upper/diag/det and U upper printed permitted axiom lists.
+U diag line 632 and H diag line 667 left if True goals. U diag/det and H
+diag/det/conditional determinant printed sorryAx; H lower line 649 stuck LT
+metavariable, with downstream unknown identifier at 676 and 823. No module
+qualification. Repair just two positive diagonal simp branches and explicit
+OrderDual codomain on H lower, matching pinned Mathlib Block.lean's
+BlockTriangular and det_of_lowerTriangular signatures. No semantic statement,
+heartbeat, import, or axiom allowance changes. Reverse the three replacements
+recovers the original source byte-for-byte (excluding this checkpoint).
+No new Lean run or independent review; local command -v lean lake elan rustc
+cargo git gh found only git. No new scientific compute, RNG or paid compute.
+AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615 and goal_brief
+3a3e94b050f1960a7ea721aea729f582f8885dfd re-read; formal/AGENTS and daily Dec2
+log 404. Knowledge ACTIVE 2469b9719705453bce0166975726a6915b80882b no lead match;
+research-kb/docs/lead-atlas.md 404. Workspace main index
+ a8b9ddad2e5abc39e3c6ae04df3097d7540188ae stale; #264 draft at
+75f5621db8ef0b754d0ad919d8197927bdd5ac25 unchanged, no qualification to add.
+GPT-6.2, exact build/effort unknown; no worker or effort controls exposed,
+cap unknown, peak one coordinator. Next obtain pinned successful module exit
+and all fifteen permitted axiom lists; if failure, repair exact diagnostics.
+Only then assemble U*M=H*T and split/reverse the diagonal product. Source
+specialization and prime-field target existence and independent review open.
+Written lower slope 1/14; sharp 1/4 conjectural. No full theorem promotion.
+-/
