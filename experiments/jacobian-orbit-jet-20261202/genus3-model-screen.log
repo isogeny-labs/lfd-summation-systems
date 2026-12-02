@@ -1,0 +1,24 @@
+model: y^2+y=x+(a2*x^2+a1*x+a0)/(x^3+x+1)+c
+numerator encoding: bit0=a0 bit1=a1 bit2=a2
+field_moduli=[x+1,x^2+x+1,x^3+x+1]
+numerator,c,N1,N2,N3,affine_regular1,affine_regular2,affine_regular3,match
+1,0,3,9,12,2,8,8,false
+1,1,3,9,6,2,8,2,false
+2,0,5,5,14,4,4,10,false
+2,1,1,5,4,0,4,0,true
+3,0,1,9,4,0,8,0,false
+3,1,5,9,14,4,8,10,false
+4,0,5,9,8,4,8,4,false
+4,1,1,9,10,0,8,6,false
+5,0,1,5,10,0,4,6,false
+5,1,5,5,8,4,4,4,false
+6,0,3,9,12,2,8,8,false
+6,1,3,9,6,2,8,2,false
+7,0,3,5,6,2,4,2,false
+7,1,3,5,12,2,4,8,false
+projective_pole_contributions=[1,1,4]
+translated_cubic_controls=14
+target_weil_descending=[1, -2, 2, -3, 4, -8, 8]
+survivors=[(2, 1)]
+status=zeta-compatible candidates only; explicit divisor map remains open
+PASS: exhaustive 14-model genus-three screen (dimension-two control only)

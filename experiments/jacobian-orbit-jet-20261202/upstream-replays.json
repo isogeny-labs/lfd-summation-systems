@@ -1,0 +1,60 @@
+{
+  "compiler": "rustc 1.85.1 (4eb161250 2025-03-15)",
+  "records": [
+    {
+      "label": "projector",
+      "source": "docs/session-logs/2026-12-01-jacobian-theta-projector-replay.rs",
+      "source_sha256": "49aaf46182055ffc7f62570080b7aa2cbf65b2ee96bc229f2f52454e801c02d6",
+      "receipt": "docs/session-logs/2026-12-02-jacobian-projector-execution-receipt.md",
+      "receipt_sha256": "65f1889eef8070a56a20d7aa1a378f2c95abcc23b679b00a1fde13c37e2d8305",
+      "stdout_sha256": "85b3827706ff8c95d68c61dcc6f8d3742558b531702842bea75480f1d0027ac5",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "matches_archived_stdout_sha256": true
+    },
+    {
+      "label": "twist",
+      "source": "docs/session-logs/2026-12-02-jacobian-twist-frame-replay.rs",
+      "source_sha256": "0812ce269910a98f7780ea9baccb95b6fff698ad7201894bc36e3345c2e7d3ef",
+      "receipt": "docs/session-logs/2026-12-02-jacobian-twist-execution-receipt.md",
+      "receipt_sha256": "648285ce230308daf9312b98ab67eca195611826f37cfeee60dd4c5546e621d1",
+      "stdout_sha256": "7491e67458758728655b5f59d690c347c1c18841028711ded6bf6fd5d2a2b71f",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "matches_archived_stdout_sha256": true
+    },
+    {
+      "label": "f8",
+      "source": "docs/session-logs/2026-12-02-jacobian-f8-exhaustive.rs",
+      "source_sha256": "02a309733821975cec9e7ec8ad4bfb36a1b8011d215f0a8e55ed38916ada3ac4",
+      "receipt": "docs/session-logs/2026-12-02-jacobian-f8-execution-receipt.md",
+      "receipt_sha256": "e04569a54dddd61bf18ea81f3d4365e27660319590d04a2ea84193e6b60052c6",
+      "stdout_sha256": "a21a8069fbbb1a03f85fa621c43fb0004fca41371508ea822956832b07bd6471",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "matches_archived_stdout_sha256": true
+    },
+    {
+      "label": "origin",
+      "source": "docs/session-logs/2026-12-02-jacobian-origin-jet-replay.rs",
+      "source_sha256": "01eb8a0733547c6e5ecef9793d9e2f37830dbb549929f1601cfe282fa13f0b20",
+      "receipt": "docs/session-logs/2026-12-02-jacobian-origin-jet-execution-receipt.md",
+      "receipt_sha256": "02ed5ad63d8c9befd595bcb5357acabd6941856ff871414179f8b6d0d883053c",
+      "stdout_sha256": "3ab3ae82805e76183e299fefa0554b3534c197b9184164baee14fbae5ce0cfcc",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "matches_archived_stdout_sha256": true
+    },
+    {
+      "label": "cubic",
+      "source": "docs/session-logs/2026-12-02-jacobian-cubic-cusp-replay.rs",
+      "source_sha256": "d8289c4dac5c8010a28faa4104f35f9afd0fdf0ff2306c5da77dbcc095fc3e0d",
+      "receipt": "docs/session-logs/2026-12-02-jacobian-cubic-execution-receipt.md",
+      "receipt_sha256": "d755499990bafbba35cccc5e9713e9194070c30b7718faa77092cf1354d057a7",
+      "stdout_sha256": "734fc1da45b068e394cd5f036bf40089e78bd17ebf35fbdeba4fe049cbf10af5",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "matches_archived_stdout_sha256": true
+    }
+  ]
+}

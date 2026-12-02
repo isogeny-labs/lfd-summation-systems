@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# Reproduce the frozen dimension-two control with the pinned Rust compiler.
+# Python is used only as the unchanged reference and for comparing receipts.
+set -euo pipefail
+
+replayRepo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+cd "$replayRepo"
+replayOut=${1:-$(mktemp -d "${TMPDIR:-/tmp}/jacobian-orbit-jet.XXXXXX")}
+mkdir -p "$replayOut"
+replayOut=$(cd "$replayOut" && pwd)
+replaySource=docs/session-logs/2026-12-02-jacobian-orbit-jet-independent-replay.rs
+replayReference=docs/session-logs/2026-12-02-jacobian-orbit-jet-independent-replay.py
+replayReceipt=docs/session-logs/2026-12-02-jacobian-f8-execution-receipt.md
+replayModels=docs/session-logs/2026-12-02-jacobian-genus3-model-screen.rs
+
+sha256sum --check <<'CHECKSUMS'
+e04569a54dddd61bf18ea81f3d4365e27660319590d04a2ea84193e6b60052c6  docs/session-logs/2026-12-02-jacobian-f8-execution-receipt.md
+79f825ed6e2c80b196508ba463620d8e68e8c6436a26dd05723a52032c818786  docs/session-logs/2026-12-02-jacobian-orbit-jet-independent-replay.py
+CHECKSUMS
+
+rustc +1.85.1 --version --verbose > "$replayOut/toolchain.txt"
+cat "$replayOut/toolchain.txt"
+sha256sum "$replaySource" "$replayReference" "$replayReceipt" "$replayModels" > "$replayOut/inputs.sha256"
+
+rustc +1.85.1 --edition=2021 -C opt-level=2 -C overflow-checks=yes -D warnings \
+  "$replaySource" -o "$replayOut/orbit-jet"
+timeout 120s "$replayOut/orbit-jet" > "$replayOut/rust-replay.log" 2>&1
+cat "$replayOut/rust-replay.log"
+
+rustc +1.85.1 --edition=2021 -C opt-level=2 -C overflow-checks=yes -D warnings \
+  --test "$replaySource" -o "$replayOut/orbit-jet-tests"
+timeout 120s "$replayOut/orbit-jet-tests" --test-threads=1 > "$replayOut/rust-tests.log" 2>&1
+cat "$replayOut/rust-tests.log"
+
+timeout 120s python3 "$replayReference" > "$replayOut/python-reference.log" 2>&1
+
+rustc +1.85.1 --edition=2021 -C opt-level=2 -C overflow-checks=yes -D warnings \
+  "$replayModels" -o "$replayOut/genus3-model-screen"
+timeout 120s "$replayOut/genus3-model-screen" > "$replayOut/genus3-model-screen.log" 2>&1
+cat "$replayOut/genus3-model-screen.log"
+
+python3 - "$replayOut" <<'PY'
+import ast
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+outputDir = Path(sys.argv[1])
+pythonLines = (outputDir / "python-reference.log").read_text().splitlines()
+rustLines = (outputDir / "rust-replay.log").read_text().splitlines()
+pythonResult = {}
+for line in pythonLines:
+    if line.startswith(("field_root=", "fixed_g2=", "degree3_orbits=")):
+        pythonResult.update({key.lower(): int(value) for key, value in re.findall(r"(\w+)=(\d+)", line)})
+    elif line.startswith(("affine_jets=", "boundary_jets=")):
+        key, payload = line.split("=", 1)
+        # Round-trip normalizes integer keys and tuples to the Rust JSON format.
+        pythonResult[key] = json.loads(json.dumps(ast.literal_eval(payload)))
+rustPayloads = [line.removeprefix("replay_json=") for line in rustLines if line.startswith("replay_json=")]
+assert len(rustPayloads) == 1, "expected exactly one Rust result"
+rustResult = json.loads(rustPayloads[0])
+expectedKeys = {
+    "field_root", "e64", "e8", "order7", "anti", "fixed_g2",
+    "fixed_wrong_g2", "intersection", "degree3_orbits", "affine_jets", "boundary_jets",
+}
+assert set(pythonResult) == expectedKeys, "incomplete Python reference result"
+for key in sorted(expectedKeys):
+    assert rustResult[key] == pythonResult[key], (key, rustResult[key], pythonResult[key])
+assert pythonLines[-1] == "PASS: independent finite-orbit and first-jet replay (dimension-two control only)"
+assert rustLines[-1] == "PASS: frozen Rust orbit/jet replay and tangent controls (dimension-two control only)"
+assert hashlib.sha256((outputDir / "python-reference.log").read_bytes()).hexdigest() == "e367cf214a80912cc6830c3b5de765a4a05d43deb108ab7d2513fc9d752abfe0"
+assert "release: 1.85.1" in (outputDir / "toolchain.txt").read_text()
+modelLines = (outputDir / "genus3-model-screen.log").read_text().splitlines()
+modelRows = []
+for line in modelLines:
+    if re.fullmatch(r"[1-7],[01](?:,\d+){6},(?:true|false)", line):
+        values = line.split(",")
+        numerator, constant, *counts = map(int, values[:-1])
+        pointCounts, affineCounts = counts[:3], counts[3:]
+        assert pointCounts == [affineCounts[i] + [1, 1, 4][i] for i in range(3)]
+        matches = values[-1] == "true"
+        assert matches == (pointCounts == [1, 5, 4])
+        modelRows.append({"numerator_mask": numerator, "constant": constant, "point_counts": pointCounts, "matches": matches})
+assert len(modelRows) == 14
+assert {(row["numerator_mask"], row["constant"]) for row in modelRows} == {(n, c) for n in range(1, 8) for c in range(2)}
+survivors = [row for row in modelRows if row["matches"]]
+assert [(row["numerator_mask"], row["constant"]) for row in survivors] == [(2, 1)]
+assert "translated_cubic_controls=14" in modelLines
+assert "target_weil_descending=[1, -2, 2, -3, 4, -8, 8]" in modelLines
+assert modelLines[-1] == "PASS: exhaustive 14-model genus-three screen (dimension-two control only)"
+files = ["toolchain.txt", "inputs.sha256", "rust-replay.log", "rust-tests.log", "python-reference.log", "genus3-model-screen.log"]
+qualification = {
+    "schema_version": 1,
+    "scope": "dimension-two Jacobian control; no genus-130 realization claim",
+    "compiler_release": "1.85.1",
+    "python_rust_core_fields_matched": sorted(expectedKeys),
+    "affine_triples_matched": 9,
+    "boundary_triples_matched": 15,
+    "rust_result": rustResult,
+    "model_screen": {"rows": modelRows, "survivors": survivors, "point_counts_target": [1, 5, 4], "weil_polynomial_descending": [1, -2, 2, -3, 4, -8, 8]},
+    "output_sha256": {name: hashlib.sha256((outputDir / name).read_bytes()).hexdigest() for name in files},
+}
+(outputDir / "qualification.json").write_text(json.dumps(qualification, indent=2, sort_keys=True) + "\n")
+print("PASS: pinned Rust/Python agreement for all 24 first-jet triples and finite-orbit invariants")
+PY
+sha256sum "$replayOut/qualification.json"

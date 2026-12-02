@@ -1,0 +1,420 @@
+{
+  "affine_triples_matched": 9,
+  "boundary_triples_matched": 15,
+  "compiler_release": "1.85.1",
+  "model_screen": {
+    "point_counts_target": [
+      1,
+      5,
+      4
+    ],
+    "rows": [
+      {
+        "constant": 0,
+        "matches": false,
+        "numerator_mask": 1,
+        "point_counts": [
+          3,
+          9,
+          12
+        ]
+      },
+      {
+        "constant": 1,
+        "matches": false,
+        "numerator_mask": 1,
+        "point_counts": [
+          3,
+          9,
+          6
+        ]
+      },
+      {
+        "constant": 0,
+        "matches": false,
+        "numerator_mask": 2,
+        "point_counts": [
+          5,
+          5,
+          14
+        ]
+      },
+      {
+        "constant": 1,
+        "matches": true,
+        "numerator_mask": 2,
+        "point_counts": [
+          1,
+          5,
+          4
+        ]
+      },
+      {
+        "constant": 0,
+        "matches": false,
+        "numerator_mask": 3,
+        "point_counts": [
+          1,
+          9,
+          4
+        ]
+      },
+      {
+        "constant": 1,
+        "matches": false,
+        "numerator_mask": 3,
+        "point_counts": [
+          5,
+          9,
+          14
+        ]
+      },
+      {
+        "constant": 0,
+        "matches": false,
+        "numerator_mask": 4,
+        "point_counts": [
+          5,
+          9,
+          8
+        ]
+      },
+      {
+        "constant": 1,
+        "matches": false,
+        "numerator_mask": 4,
+        "point_counts": [
+          1,
+          9,
+          10
+        ]
+      },
+      {
+        "constant": 0,
+        "matches": false,
+        "numerator_mask": 5,
+        "point_counts": [
+          1,
+          5,
+          10
+        ]
+      },
+      {
+        "constant": 1,
+        "matches": false,
+        "numerator_mask": 5,
+        "point_counts": [
+          5,
+          5,
+          8
+        ]
+      },
+      {
+        "constant": 0,
+        "matches": false,
+        "numerator_mask": 6,
+        "point_counts": [
+          3,
+          9,
+          12
+        ]
+      },
+      {
+        "constant": 1,
+        "matches": false,
+        "numerator_mask": 6,
+        "point_counts": [
+          3,
+          9,
+          6
+        ]
+      },
+      {
+        "constant": 0,
+        "matches": false,
+        "numerator_mask": 7,
+        "point_counts": [
+          3,
+          5,
+          6
+        ]
+      },
+      {
+        "constant": 1,
+        "matches": false,
+        "numerator_mask": 7,
+        "point_counts": [
+          3,
+          5,
+          12
+        ]
+      }
+    ],
+    "survivors": [
+      {
+        "constant": 1,
+        "matches": true,
+        "numerator_mask": 2,
+        "point_counts": [
+          1,
+          5,
+          4
+        ]
+      }
+    ],
+    "weil_polynomial_descending": [
+      1,
+      -2,
+      2,
+      -3,
+      4,
+      -8,
+      8
+    ]
+  },
+  "output_sha256": {
+    "genus3-model-screen.log": "8863643b34586a5408a890b0ba8f62fdc7322f06fec16e83a0337dc8692b5928",
+    "inputs.sha256": "51affae9f9f98bb4f1b93d215e4ba009a8f1f61c6036101415d07d304898cf37",
+    "python-reference.log": "e367cf214a80912cc6830c3b5de765a4a05d43deb108ab7d2513fc9d752abfe0",
+    "rust-replay.log": "2991696ddb4127ae2085f3d7f8e465ef0859e5580e8cb2799e4563174a567058",
+    "rust-tests.log": "398db5af05d9e144cf6a10d40ff9247e89f42620183e2452f0c4581950efaf32",
+    "toolchain.txt": "e569d7e196207e57f20aae13320a6b747b909de88c603c401bdb14ee3eeb121c"
+  },
+  "python_rust_core_fields_matched": [
+    "affine_jets",
+    "anti",
+    "boundary_jets",
+    "degree3_orbits",
+    "e64",
+    "e8",
+    "field_root",
+    "fixed_g2",
+    "fixed_wrong_g2",
+    "intersection",
+    "order7"
+  ],
+  "rust_result": {
+    "affine_jets": {
+      "2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          2,
+          4
+        ],
+        [
+          5,
+          2,
+          4
+        ]
+      ],
+      "4": [
+        [
+          6,
+          4,
+          7
+        ],
+        [
+          6,
+          4,
+          7
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "7": [
+        [
+          3,
+          7,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          7,
+          2
+        ]
+      ]
+    },
+    "anti": 14,
+    "boundary_jets": {
+      "-Q,O": [
+        [
+          6,
+          0,
+          5
+        ],
+        [
+          5,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          6
+        ]
+      ],
+      "P,-Q": [
+        [
+          6,
+          6,
+          6
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "P,O": [
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ]
+      ],
+      "Q,O": [
+        [
+          6,
+          0,
+          5
+        ],
+        [
+          5,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          6
+        ]
+      ],
+      "Q,P": [
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          3,
+          0,
+          3
+        ],
+        [
+          6,
+          0,
+          6
+        ]
+      ]
+    },
+    "checks": {
+      "affine_sign_checks": 18,
+      "boundary_checks": 15,
+      "chosen_boundary_representatives": 5,
+      "chosen_pole_chart_control": true,
+      "cover_lifts": 7,
+      "covered_degree3_points": 15,
+      "degree3_orbits_with_affine_lift": 4,
+      "field_inverses": 63,
+      "field_products": 4096,
+      "group_closure_pairs": 3136,
+      "tangent_sign_checks": 6,
+      "wrong_orientation_control": true
+    },
+    "degree3_orbits": 5,
+    "e64": 56,
+    "e8": 4,
+    "field_root": 15,
+    "fixed_g2": 7,
+    "fixed_wrong_g2": 7,
+    "intersection": 1,
+    "order7": 7,
+    "tangent_extension": {
+      "coefficient_order": [
+        "u2",
+        "uv",
+        "v2"
+      ],
+      "f64_slopes": {
+        "2,A": [
+          14,
+          23
+        ],
+        "4,C": [
+          23,
+          25
+        ],
+        "7,B": [
+          14,
+          25
+        ]
+      },
+      "fixed_lines": 12,
+      "invariant_quadratics": {
+        "2,A": [
+          3,
+          5,
+          7
+        ],
+        "4,C": [
+          5,
+          6,
+          2
+        ],
+        "7,B": [
+          6,
+          3,
+          4
+        ]
+      },
+      "quadratics": {
+        "2,A": [
+          5,
+          3,
+          5
+        ],
+        "4,C": [
+          6,
+          5,
+          6
+        ],
+        "7,B": [
+          3,
+          6,
+          3
+        ]
+      },
+      "wrong_action_rejections": 12
+    }
+  },
+  "schema_version": 1,
+  "scope": "dimension-two Jacobian control; no genus-130 realization claim"
+}
