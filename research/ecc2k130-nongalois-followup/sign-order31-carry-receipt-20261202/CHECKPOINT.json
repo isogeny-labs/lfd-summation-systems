@@ -1,0 +1,51 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 334,
+  "branch": "research/ecc2k130-order31-carry-receipt-closeout-20261202",
+  "writer": "released on publication",
+  "standing": "executed predecessor receipt; independent factor and independent review open",
+  "base": "ba16807ad249a68d7432c702e9816eeaf4f30f80",
+  "predecessor": {
+    "pr": 327,
+    "head": "e197f69b0e6c13bb7bb83947d5b7e70753ec4d9c",
+    "run": 46987469924,
+    "job": 143845231751,
+    "ci": "3/3 passed",
+    "rust": "1.90.0",
+    "tests": "5/5 passed"
+  },
+  "evidence": {
+    "report_commit": "18d494159a3af4687a00aab9e9aa3b37cc249bcf",
+    "report_blob": "ad73ff2a451b11649ed81a5d379707ea5d37bd6d",
+    "csv_commit": "d21712a2076e5e11eff93133c793ebf7c9bdd60c",
+    "csv_blob": "c117b9fc1ed5a86b834c49cf61374bd2876c0ec7",
+    "csv_sha256": "78345f4894950cc9b345511395991a490b07cf3e3cbab4e22ad3718246e217a8",
+    "source_blob": "edabfec2dfdfba31d200c95fec477cf4f4c6a480",
+    "source_sha256": "86691a3c0eeb1c7858a01e95ed81d19fc5a68a28d4dc344dec18d61afb2366fd"
+  },
+  "results": {
+    "rows": 256,
+    "ok": 208,
+    "zero": 44,
+    "graph_cap": 4,
+    "local_rust_tests": 0,
+    "negative_factor": null,
+    "odd_core": "written necessary support constraint; mixed valuations open"
+  },
+  "caps": {
+    "state": 200000,
+    "edge": 2000000,
+    "pair": 20000000,
+    "timeout_s": 90
+  },
+  "seed_manifest": [],
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "agent_cap": "unknown",
+    "peak": 1,
+    "paid_compute": false
+  },
+  "next": "Design and qualify bounded odd-core/positive-valuation carry preflight without materializing censored full graph. Compare brute small controls and 208 uncensored nonzero rows, retain caps and failures. No high-degree traces yet.",
+  "workspace_index_pr": 260
+}
