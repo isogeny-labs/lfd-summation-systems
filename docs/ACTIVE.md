@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
+- [ ] Refresh saved Lean audit after Newton proof-library registration (ChatGPT, started 2026-12-02, branch fix/newton-publication-receipt-20261202; follow-up to #331; exact CI failure is stale formal/lakefile.toml hash; regenerate from a real full audit, preserve publication check)
 - [x] LFD-HIGHER-SUMMAND-GROWTH: corrected Newton factorization and split-root resultant (ChatGPT, 2026-12-02, branch research/higher-summand-newton-factorization-20261202; PR #331; nine new declarations kernel-checked; independent review passed; full growth specialization and target existence remain open)
 - [ ] LFD-ECC2K130-JACOBIAN: independent finite-orbit first-jet replay evidence (Codex, started 2026-12-02, branch research/jacobian-orbit-jet-independent-evidence-20261202; PR #326; tracking-only PR #325 auto-merged; exact Python replay passed; independent review open; dimension-two control only)
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: recover source-bound carry census and assess bounded trace feasibility (ChatGPT, started 2026-12-02, branch research/ecc2k130-order31-carry-receipt-20261202; writer active)
