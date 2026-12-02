@@ -1,0 +1,53 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "predecessors": [
+    84,
+    159,
+    176,
+    277,
+    281
+  ],
+  "standing": "proposal; source-bound Rust execution and hand-verified algebra; geometric module conditional",
+  "writer": "released after publication",
+  "source": {
+    "head": "dc8dadc6f507f5da2dd59d1c5822345905154b57",
+    "blob": "56093f9807139af0458f6c3e99ec14f529acc3f4",
+    "sha256": "20b1cabfa10d5877b1cc18c041a009bc66a0e6350b7067070af4f4abeb9419a8",
+    "run": 46883343597,
+    "job": 143468142486,
+    "toolchain": "1.90.0",
+    "tests_passed": 2,
+    "point_count_rows": 11,
+    "ci": "success",
+    "seed_manifest": []
+  },
+  "result": {
+    "p_rank_C": 7,
+    "L_C_mod2": "0x93",
+    "relative_mod2": "0x71",
+    "phi5_multiplicity": 0,
+    "order31_factor": "0x2f",
+    "order31_multiplicity": 1,
+    "branch_coprime": true,
+    "conditional_relative_primary_dimension": 10,
+    "conditional_nullities": {
+      "split": 10,
+      "nonsplit": 5
+    },
+    "predicted_p_rank_Y": 28
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "concurrency_cap": "unknown",
+    "peak_workers": 1
+  },
+  "next": "Derive sign equation and new integral bases, then exact h(F) relative nullity with matched controls and naturality. No repeat Phi5 screen.",
+  "unresolved": [
+    "independent review",
+    "S131 Weil realization",
+    "target action/evaluation/yield/total cost"
+  ],
+  "pr": 283,
+  "source_main": "33546aa1a08f0a3f3c6b760b6318ded9aedb33a4"
+}

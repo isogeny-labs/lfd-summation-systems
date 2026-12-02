@@ -1,0 +1,33 @@
+2026-12-02T12:42:45.8814602Z ##[group]Run src=research/ecc2k130-nongalois-followup/sign-quintic-degree5-branch-20261202/controls.rs
+2026-12-02T12:42:45.8815513Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-quintic-degree5-branch-20261202/controls.rs[0m
+2026-12-02T12:42:45.8815976Z [36;1msha256sum "$src"[0m
+2026-12-02T12:42:45.8816466Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/quintic-degree5"[0m
+2026-12-02T12:42:45.8817093Z [36;1mtimeout 90s "$RUNNER_TEMP/quintic-degree5" --nocapture --test-threads=1[0m
+2026-12-02T12:42:45.8845740Z shell: /usr/bin/bash -e {0}
+2026-12-02T12:42:45.8846014Z env:
+2026-12-02T12:42:45.8846293Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-02T12:42:45.8846724Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-02T12:42:45.8847150Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-02T12:42:45.8847570Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-02T12:42:45.8847941Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-02T12:42:45.8848321Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-02T12:42:45.8848645Z ##[endgroup]
+2026-12-02T12:42:45.8914878Z 20b1cabfa10d5877b1cc18c041a009bc66a0e6350b7067070af4f4abeb9419a8  research/ecc2k130-nongalois-followup/sign-quintic-degree5-branch-20261202/controls.rs
+2026-12-02T12:42:46.1739781Z 
+2026-12-02T12:42:46.1740477Z running 2 tests
+2026-12-02T12:42:46.1741075Z test tests::exact_spectrum ... m=1 E=4 C=4 branches=0 Lcoef=1
+2026-12-02T12:42:46.1741639Z m=2 E=8 C=8 branches=0 Lcoef=2
+2026-12-02T12:42:46.1741883Z m=3 E=4 C=4 branches=0 Lcoef=0
+2026-12-02T12:42:46.1742121Z m=4 E=16 C=36 branches=0 Lcoef=5
+2026-12-02T12:42:46.1742373Z m=5 E=44 C=39 branches=5 Lcoef=4
+2026-12-02T12:42:46.1742607Z m=6 E=56 C=26 branches=0 Lcoef=4
+2026-12-02T12:42:46.1744206Z m=7 E=116 C=116 branches=0 Lcoef=-7
+2026-12-02T12:42:46.1754463Z m=8 E=288 C=412 branches=0 Lcoef=18
+2026-12-02T12:42:46.1802056Z m=9 E=508 C=553 branches=0 Lcoef=28
+2026-12-02T12:42:46.1998510Z m=10 E=968 C=1173 branches=5 Lcoef=52
+2026-12-02T12:42:46.2836196Z m=11 E=2116 C=2061 branches=0 Lcoef=-4
+2026-12-02T12:42:46.2836806Z p_rank_C=7 L_C_mod2=0x93 relative_mod2=0x71 phi5_multiplicity=0
+2026-12-02T12:42:46.2837298Z ok
+2026-12-02T12:42:46.2839432Z test tests::matched_polynomial_controls ... ok
+2026-12-02T12:42:46.2839722Z 
+2026-12-02T12:42:46.2840043Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
