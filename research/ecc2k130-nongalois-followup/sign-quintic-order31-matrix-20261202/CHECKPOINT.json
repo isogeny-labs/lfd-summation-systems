@@ -1,0 +1,62 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "pr": 290,
+  "predecessors": [
+    84,
+    159,
+    176,
+    277,
+    283,
+    288
+  ],
+  "base": "e7d0882249ce57fe1fbe0ed75f50db4c4903f1d8",
+  "tracking_head": "793a7104042948a0a3e548a60047b3f8a2bb7e99",
+  "standing": "proposal; written conditional geometry and unexecuted Rust",
+  "writer": "released after publication",
+  "source_old_blob": "df4bae4f5b0f2193b60568f23c9351e4f419eb71",
+  "source_inputs": {
+    "t": "xy+x+y",
+    "h": "0x3d",
+    "h_squared": "0x551",
+    "seed_manifest": [],
+    "toolchain": "1.90.0"
+  },
+  "expected": {
+    "genera": [
+      1,
+      11,
+      11,
+      51
+    ],
+    "p_ranks": [
+      1,
+      7,
+      6,
+      28
+    ],
+    "pullback_rank": 11,
+    "naturality": 11,
+    "relative_h_nullity": [
+      5,
+      10
+    ],
+    "relative_h_squared_nullity": 10
+  },
+  "actual": {
+    "rust": "not executed",
+    "hand_checks": "Laurent unit, pullback polynomial and rank, primary test derivation",
+    "independent_review": "pending"
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "next": "Recover exact source-bound pinned CI and classify h-primary only if all gates pass. No repeat Phi5 screening.",
+  "open": [
+    "independent review",
+    "S131 Weil realization",
+    "target action/evaluation/yield/cost"
+  ]
+}

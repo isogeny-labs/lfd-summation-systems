@@ -173,6 +173,13 @@ jobs:
           sha256sum "$src"
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/quintic-degree5"
           timeout 90s "$RUNNER_TEMP/quintic-degree5" --nocapture --test-threads=1
+      - name: ECC2K degree-five branch order-31 Hasse-Witt gate (not target verdict)
+        timeout-minutes: 6
+        run: |
+          src=research/ecc2k130-nongalois-followup/sign-quintic-order31-matrix-20261202/controls.rs
+          sha256sum "$src"
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/quintic-order31"
+          timeout 90s "$RUNNER_TEMP/quintic-order31" --nocapture --test-threads=1
       - name: Saved hashes, audit report, sweep counts, submission abstract and PDF metadata
         # Before the steps below, which rewrite a timing field and redraw figures in the checkout.
         run: |
