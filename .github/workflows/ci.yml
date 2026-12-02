@@ -48,6 +48,9 @@ jobs:
         run: |
           rustup toolchain install 1.90.0 --profile minimal --no-self-update
           RUSTUP_TOOLCHAIN=1.90.0 bash research/ecc2k130-nongalois-followup/sign-ramification-20261201/verify.sh "$RUNNER_TEMP/ecc2k130-sign-residue"
+      - name: ECC2K-130 short-transfer verifier qualification (not SVP replay)
+        timeout-minutes: 6
+        run: bash experiments/ecc2k130-weil-factor/short-transfer-search/verifier-candidate/qualify.sh
       - name: Saved hashes, audit report, sweep counts, submission abstract and PDF metadata
         # Before the steps below, which rewrite a timing field and redraw figures in the checkout.
         run: |
