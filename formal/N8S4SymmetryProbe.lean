@@ -20,16 +20,34 @@ theorem det_quadratic_padded (A B C D E F : K) :
     Matrix.det (!![A, B, C, 0; 0, A, B, C;
                    D, E, F, 0; 0, D, E, F] : Matrix (Fin 4) (Fin 4) K) =
       quadraticSylvester A B C D E F := by
-  rw [Matrix.det_succ_row_zero]
-  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero]
-  change
-    (-1 : K)^0 * A * Matrix.det !![A, B, C; E, F, 0; D, E, F] +
-    ((-1 : K)^1 * B * Matrix.det !![0, B, C; D, F, 0; 0, E, F] +
-    ((-1 : K)^2 * C * Matrix.det !![0, A, C; D, E, 0; 0, D, F] +
-    (-1 : K)^3 * 0 * Matrix.det !![0, A, B; D, E, F; 0, D, E])) = _
-  simp only [mul_zero, zero_mul, add_zero, Matrix.det_fin_three]
-  unfold quadraticSylvester
-  ring
+  -- Reduce each closed Fin index separately. The original large `change`
+  -- exhausted the default whnf heartbeat budget in the pinned all-file audit.
+  let M : Matrix (Fin 4) (Fin 4) K :=
+    !![A, B, C, 0; 0, A, B, C; D, E, F, 0; 0, D, E, F]
+  change M.det = quadraticSylvester A B C D E F
+  have h0 : M.submatrix Fin.succ (0 : Fin 4).succAbove =
+      !![A, B, C; E, F, 0; D, E, F] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have h1 : M.submatrix Fin.succ (1 : Fin 4).succAbove =
+      !![0, B, C; D, F, 0; 0, E, F] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have h2 : M.submatrix Fin.succ (2 : Fin 4).succAbove =
+      !![0, A, C; D, E, 0; 0, D, F] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have h3 : M.submatrix Fin.succ (3 : Fin 4).succAbove =
+      !![0, A, B; D, E, F; 0, D, E] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have r0 : M 0 0 = A := rfl
+  have r1 : M 0 1 = B := rfl
+  have r2 : M 0 2 = C := rfl
+  have r3 : M 0 3 = 0 := rfl
+  rw [Matrix.det_succ_row_zero, Fin.sum_univ_four, h0, h1, h2, h3,
+      r0, r1, r2, r3]
+  simp [Matrix.det_fin_three, quadraticSylvester] <;> ring
 
 /-- The existing padded scalar formula instantiated at the S3 coefficients. -/
 def s4 (a b x y z w : K) : K :=

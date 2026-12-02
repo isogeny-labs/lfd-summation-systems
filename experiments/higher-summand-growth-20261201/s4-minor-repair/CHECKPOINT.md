@@ -1,0 +1,23 @@
+# S4 determinant repair: pinned CI evidence
+Lead LFD-HIGHER-SUMMAND-GROWTH only; 2026-12-01 Pacific. #45, #163, #171, #209 and #212 merged, not scientific closure. Written 1/14 slope; sharp 1/4 conjectural. Full fixed-m theorem open.
+
+## Recovered execution evidence
+Lean 4.19.0, Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. #209 run 46795125964 cancelled; final-head run 46795319189 and #212 final-head run 46795740376 failed in all-file audit after pinned builds, ordinary scan and Python self-tests passed. Downloaded artifact 15566098124 (lean-audit, 66203 bytes) from latter run. Actual commands: unzip -l /mnt/data/github-actions-artifact-15566098124.zip; sha256sum same path; unzip -p same path '*axioms.log' | grep -A30 -B4 N8S4SymmetryProbe | tail -100. SHA256 matched GitHub digest 8c117830204bffac5c4dd140627703ed7facd786171e9993872782fd1eb8a68c. Exact relevant excerpt from _temp/lean-check/axioms.log:
+    $ lake env lean N8S4SymmetryProbe.lean
+    N8S4SymmetryProbe.lean:25:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+    'HigherSummandS4Probe.det_quadratic_padded' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+    'HigherSummandS4Probe.swap_first' depends on axioms: [propext, Quot.sound]
+    'HigherSummandS4Probe.swap_last' depends on axioms: [propext, Quot.sound]
+    'HigherSummandS4Probe.swap_middle' depends on axioms: [propext, Quot.sound]
+    'HigherSummandS4Probe.matrix_eq_s4' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+    'HigherSummandS4Probe.matrix_swap_middle' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+    [exit 1, 23 s]
+Three scalar swaps are qualified individually on original blob 80176bc95b231ef9e3a42d510f9dee7330c2795c; module and matrix bindings are not. Independent review pending.
+
+## Submitted repair
+Commit 15162d29c11623e1024ae9a9514b29e4dab83170, blob 357cbbbe6ad6f8bd2e0f3f4a2548f02812f78e33, formal/N8S4SymmetryProbe.lean. Replace large failed change with four explicit minor equalities (ext, fin_cases, rfl), first-row entry equalities and four-term Laplace expansion. Inspected all four minors by deleting column j from rows 1..3; retained statements, scalar swaps and controls unchanged. No raised limits. Pinned Mathlib determinant Basic c09346a7bda5e066e0bfc29379af5f2f26316251 and Fin sum family inspected. New source uncompiled; rfl/simp may still need repair. Local command -v lean lake elan rustc cargo gh produced no paths. No local Lean/Rust run, timings or paid work. Verified remote commit and diff. Existing pinned CI is qualification route.
+
+## Ownership and handoff
+Main e42871c6d0e4ff3b0ca6e0d8f1f0638b7d8443b0 at startup. Prior bounded writer released and open same-lead PR search empty. Root AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615, CLAUDE 1f4bf62001e214f4724c2d87df2058e98f4c2685, goal_brief 3a3e94b050f1960a7ea721aea729f582f8885dfd, live ACTIVE, Nov23 session 7c1fae155f462176ede921e7277fa576b718e96c, canonical proof 33ea515f7460a17b4f17e37df052736b7e7fb0b8 and recursion checkpoint f6b725b51857b834a8dec043fbb61e67656a0247 read. Scoped formal, formal/ICFallDegrees, experiments, lead-root AGENTS and Dec1/Dec2 session paths returned 404. Workspace AGENTS 3b25afb19de9e68ba40ad16b9ccd93595f1e91d0 and research-kb registry c35589d6b4295774af0b2ff3b7eae32c135da9c1 read; KB search and agent dispatch unavailable, attempted atlas README paths returned 404. No exhaustive novelty claim. Workspace docs/results/index.json a8b9ddad2e5abc39e3c6ae04df3097d7540188ae has no matching lead/higher-summand/GrowthSlice row. Handoff: failed audit, 3 scalar swaps no sorryAx, unqualified repair #216; do not promote shared index to proven. Shared index unchanged.
+Dedicated branch research/higher-summand-s4-minor-repair-20261202, tracking-only commit 300854471660e864670e554e5450ddb11ccefc37, draft #216; checked live draft before writes. Repo ownership is ACTIVE/draft PR, no imported Conductor gate. Coordinator GPT-6.2, effort and concurrency cap unknown, peak one coordinator, zero delegated workers, no independent review.
+Next: inspect fresh pinned CI, retrieve audit, require module exit 0 and all six clean axiom lists. Equivalent command: cd formal && lake env lean N8S4SymmetryProbe.lean; then root python3 scripts/lean_check_all.py --out <new-audit-dir>. If closed Fin index rfl fails, simplify individual succAbove reductions, no raised limits. Then independent review and generic padded interchange/native recursion, normalized source, rational target existence and CurveModel/FEI. Active, bounded writer released after publication; no merge request.
