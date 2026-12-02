@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
-- [ ] LFD-HIGHER-SUMMAND-GROWTH: coefficient support and descending row binding (ChatGPT, started 2026-12-02, branch research/higher-summand-row-binding-successor-302-20261202; #302 frozen tracking-only; same bounded writer active)
+- [ ] LFD-HIGHER-SUMMAND-GROWTH: coefficient support and descending row binding (ChatGPT, started 2026-12-02, branch research/higher-summand-row-binding-20261202; PR #302; bounded writer active; predecessor #294)
 - [ ] LFD-ECC2K130-JACOBIAN: publish cubic cusp certificate (ChatGPT, started 2026-12-02, branch research/jacobian-cusp-certificate-successor-295-20261202; #295 frozen tracking-only, same bounded writer)
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: order-31 nonsplit / rational split receipt recovered (ChatGPT, started 2026-12-02, branch research/ecc2k130-order31-receipt-publish-20261202; #290 final CI passed; #298/#299 tracking-only; conditional geometry and independent review open; bounded writer released)
 - [x] Classify and verify quadratic sign-cover ramification profiles through different budget 260 (Codex, 2026-12-01, results PR #176 merged as 1198d7ab915c5248f9ebf48bc43af4df8a9fccfe; 11 Rust tests, 129 genus-family controls, two mathematical reviews; PR159 arithmetic replay compiled; remote CI tracked separately)
