@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "lead_id": "LFD-ECC2K130-NONGALOIS-COVER",
+  "iteration": "explicit-S5-sign-equation-and-normalized-fiber-replay",
+  "source_main": "d3ed32d51dcc5b6a9574eef87aef41e4920585ad",
+  "tracking_pr": 219,
+  "predecessors": [
+    84,
+    159,
+    176,
+    178,
+    186,
+    191,
+    206,
+    211,
+    214
+  ],
+  "branch": "research/ecc2k130-quintic-replay-20261202",
+  "ownership": "bounded isolated writer; handoff after publication; preserve review gates",
+  "status": "written derivation and hand controls; CI execution and independent review pending",
+  "frozen_source_blob": "3cd13faa0ec2270863981a1b6df5b8b764fa6e31",
+  "results": {
+    "sign_equation": "z^2+z=1+(xy+1)^(-3)",
+    "counts_E_C_D_Y_m1_m2_m3": [
+      [
+        4,
+        3,
+        5,
+        1
+      ],
+      [
+        8,
+        5,
+        15,
+        7
+      ],
+      [
+        4,
+        3,
+        5,
+        1
+      ]
+    ],
+    "p_rank_D": 6,
+    "p_rank_C": "pending executed replay",
+    "p_rank_Y": "conditional 2*p_rank_C+14",
+    "scientific_tests_executed": 0
+  },
+  "validation": {
+    "toolchain": "Rust 1.90.0",
+    "local": "unavailable, DNS failure",
+    "ci": "bounded existing CI step; receipt pending",
+    "seed": "none",
+    "review": "pending",
+    "paid_compute": false
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "agent_cap": "not exposed",
+    "peak_workers": 1
+  },
+  "next": "retrieve exact CI receipt; use actual mod-2 spectrum to decide whether a primitive primary extension is present, then test actual equivariant 2-torsion; no polynomial-only splitting inference",
+  "workspace_index": {
+    "pr": 260,
+    "standing": "proposal"
+  },
+  "evidence": [
+    "REPORT.md",
+    "controls.rs",
+    "CHECKPOINT.json"
+  ],
+  "unresolved": [
+    "S131 existence",
+    "frozen Weil class",
+    "evaluatable transfer/map degree",
+    "target action",
+    "relation yield",
+    "total transfer cost"
+  ]
+}
