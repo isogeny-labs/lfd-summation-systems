@@ -1,0 +1,3 @@
+# Independent signed numerator precision gate
+
+LFD-ECC2K130-NONGALOIS-COVER only, #320 successor to merged #316. Written polynomial-prefix ambiguity (all 32 lifts through degree 25, not geometric realizability); exact high-degree Euler precision reduction and Teichmuller carry-trace identity. Hand controls only, no new Rust execution. Report/checkpoint in research/ecc2k130-nongalois-followup/sign-order31-signed-euler-20261202/. Independent negative factor, sparse carry feasibility and review remain open. No paid compute; bounded writer released on publication. Prior affine/conductor exclusions unchanged; no target result.
