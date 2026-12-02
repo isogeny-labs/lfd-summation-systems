@@ -1,0 +1,44 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 327,
+  "branch": "research/ecc2k130-order31-carry-ci-20261202",
+  "writer": "released on publication",
+  "standing": "written proof and CI qualification; new execution pending",
+  "base": "8b97cf3d4e5aae70ac4ef47813e976bc899b165a",
+  "predecessor": {
+    "pr": 323,
+    "head": "776091a79f2851de1bcbf5738fa7d2dd35895fb6",
+    "run": 46977048582,
+    "ci": "success; frozen new preflight absent from job steps",
+    "source_blob": "edabfec2dfdfba31d200c95fec477cf4f4c6a480"
+  },
+  "panel": {
+    "precision": [
+      2,
+      3
+    ],
+    "strata": 16,
+    "subsets": 8,
+    "rows": 256,
+    "seed_manifest": [],
+    "pair_cap": 20000000,
+    "edge_cap": 2000000,
+    "state_cap": 200000,
+    "timeout_seconds": 90
+  },
+  "results": {
+    "new_rust_tests_executed": 0,
+    "actual_census": null,
+    "negative_factor": null,
+    "valuation_pruning": "written proof; three hand controls"
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1,
+    "paid_compute": false
+  },
+  "next": "Recover pinned preflight CI job receipt and all rows, check source hash and unique keys; then assess bounded trace feasibility.",
+  "workspace_index_pr": 260
+}
