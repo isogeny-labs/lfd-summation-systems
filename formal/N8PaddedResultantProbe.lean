@@ -17,6 +17,12 @@ in N8S4SymmetryProbe.lean (PR #222, audit run 46802411215).
 Degree bound (written only): if e F-rows have entry degrees <= a and d G-rows
 have entry degrees <= b, each permutation product has degree <= e*a+d*b,
 as does their signed sum. For the recursion a=0,b=2 gives 2*d.
+CI 46817103486 (head 4660ebeb488db5e610f2a0e4acca1ab1be79d4c0) failed at
+lines 54 and 57: unrestricted simp normalized the guards away from h'.
+Use exact if_pos/if_neg rewrites and map_zero only. matrix_two_two had
+clean axioms; map_paddedMatrix and its consumer had sorryAx. Repair
+unqualified until a new pinned run completes. Artifact 15574609669,
+SHA256 87840c701371c1f544a4173679a1e9f52c30aa72dc409995886f0a1383977a64.
 Next: qualify these exact declarations, instantiate polynomial coeff_map,
 formalize row-sensitive degree bound, then generic padded interchange.
 No full theorem, source slice, target-existence or slope promotion.
@@ -50,11 +56,11 @@ theorem map_paddedMatrix (f : R →+* S) (d e : ℕ) (F G : ℕ → R) :
     paddedMatrix d e (fun n => f (F n)) (fun n => f (G n)) i j
   by_cases h : i.val < e
   · by_cases h' : i.val ≤ j.val ∧ j.val ≤ i.val + d
-    · simp [paddedMatrix, h, h']
-    · simp [paddedMatrix, h, h']
+    · simp only [paddedMatrix, if_pos h, if_pos h']
+    · simp only [paddedMatrix, if_pos h, if_neg h', map_zero]
   · by_cases h' : i.val - e ≤ j.val ∧ j.val ≤ i.val
-    · simp [paddedMatrix, h, h']
-    · simp [paddedMatrix, h, h']
+    · simp only [paddedMatrix, if_neg h, if_pos h']
+    · simp only [paddedMatrix, if_neg h, if_neg h', map_zero]
 
 theorem map_paddedResultant (f : R →+* S) (d e : ℕ) (F G : ℕ → R) :
     f (paddedResultant d e F G) =
