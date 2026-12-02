@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "lead_id": "LFD-ECC2K130-NONGALOIS-COVER",
+  "date": "2026-12-01",
+  "state": "open",
+  "iteration": "geometric-cubic-module-and-endpoint-branch-fibers",
+  "source_main": "e73e24d7a296152cc37d2b1153e871abe3054b82",
+  "tracking_pr": 203,
+  "results_pr": 206,
+  "branch": "research/ecc2k130-geometric-module-results-20261202",
+  "standing": "written proof, hand controls, independent review and compiled replay pending",
+  "results": {
+    "cubic_relative_dimension": 2,
+    "cubic_F": "identity",
+    "cubic_rank_N": 1,
+    "endpoint_branch_module": "F2^B_C / pullback F2^B = kernel fiber-sum",
+    "endpoint_dimension": "128*r",
+    "scientific_tests_executed": 0
+  },
+  "evidence": [
+    "REPORT.md",
+    "controls.rs"
+  ],
+  "validation": {
+    "rust": "1.90.0 unavailable; DNS timeout",
+    "seed": "none",
+    "review": "pending",
+    "paid_compute": false
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "not exposed",
+    "agent_cap": "not exposed",
+    "peak_workers": 1
+  },
+  "ownership": "bounded writer released on publication",
+  "next": "Independent review and pinned Rust replay; obtain actual higher-degree non-Galois intermediate control; full Weil match and transfer/cost gates open.",
+  "workspace_index": {
+    "prior_pr": 260,
+    "standing": "proposal",
+    "record": "RES-ecc2k130-geometric-sign-module"
+  }
+}
