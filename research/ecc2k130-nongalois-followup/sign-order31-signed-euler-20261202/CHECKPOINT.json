@@ -1,0 +1,41 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 320,
+  "branch": "research/ecc2k130-order31-signed-euler-20261202",
+  "writer": "released after publication",
+  "standing": "proposal",
+  "source": {
+    "main": "b480dd64ee1c19b36c01839c5640ea1215c30d8d",
+    "pr316": "181001e50762dc1cdc385677b63aa67e1b00b985",
+    "pr314": "e0b9e26e95831f04401fa9df4e7b87c6b9faae2d"
+  },
+  "result": {
+    "prefix_only_ambiguity": "32 lifts for M<=25, polynomial-level only",
+    "exact_low_counts_through": 15,
+    "high_count_precision": "2+v2(m) bits for m=16..30",
+    "carry_state_box_k2": 11025,
+    "carry_state_box_k3": 137241,
+    "independent_negative_factor": null,
+    "hand_controls": [
+      "x+1 all m mod4",
+      "x^2+x+1 m=1,2 mod4"
+    ],
+    "executed_rust_tests": 0,
+    "review": "pending"
+  },
+  "evidence": {
+    "report_blob": "96732e6a298c389ae3d6e06f7ee40c83dee7bd47",
+    "report_commit": "6d6ed7f2effe438705c24202a296206c42150a72",
+    "workspace_index_pr": 260
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1,
+    "paid_compute": false,
+    "seed_manifest": []
+  },
+  "blocker": "sparse carry feasibility, pinned Rust replay and independent mathematical review; predecessor overall CI failed unrelated Lean",
+  "next": "Rust 1.90.0 deterministic sparse support/carry preflight, exact small field controls, state/edge and memory cap before selecting high-degree execution; no direct degree-30 enumeration"
+}
