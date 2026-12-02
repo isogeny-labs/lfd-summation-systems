@@ -278,6 +278,30 @@ jobs:
           MPLBACKEND: Agg
         run: python scripts/plot_ic_lfd_figures.py
 
+  jacobian_orbit_jet:
+    name: Jacobian orbit, jet and genus-three controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Install pinned Rust compiler
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Reproduce frozen arithmetic and bounded normalization candidates
+        run: bash scripts/check_jacobian_orbit_jet_replay.sh "$RUNNER_TEMP/jacobian-orbit-jet"
+      - name: Keep exact replay evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jacobian-orbit-jet
+          path: |
+            ${{ runner.temp }}/jacobian-orbit-jet/*.log
+            ${{ runner.temp }}/jacobian-orbit-jet/*.json
+            ${{ runner.temp }}/jacobian-orbit-jet/*.txt
+            ${{ runner.temp }}/jacobian-orbit-jet/*.sha256
+
   lean:
     name: Lean build and axiom audit
     runs-on: ubuntu-24.04
@@ -325,7 +349,7 @@ jobs:
   check:
     name: check
     if: ${{ always() }}
-    needs: [python, lean]
+    needs: [python, lean, jacobian_orbit_jet]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -333,6 +357,8 @@ jobs:
         env:
           PYTHON_RESULT: ${{ needs.python.result }}
           LEAN_RESULT: ${{ needs.lean.result }}
+          JACOBIAN_RESULT: ${{ needs.jacobian_orbit_jet.result }}
         run: |
           test "$PYTHON_RESULT" = success
           test "$LEAN_RESULT" = success
+          test "$JACOBIAN_RESULT" = success

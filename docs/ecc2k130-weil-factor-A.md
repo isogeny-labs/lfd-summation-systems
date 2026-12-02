@@ -554,3 +554,37 @@ upheld. Scope and label corrections:
   (order about 2^17030) costs about 2^680 by large-genus index calculus.
 - **A as a factor of a larger Jacobian.** GHS covers of P^1 and all geometrically Galois covers of E are closed.
   Non-Galois maps to E, and curves with no map to E, remain open.
+
+## Dimension-two construction control: explicit normalization (2026-12-02)
+
+The separate abelian-surface control now has an explicit genus-three model.
+The [global geometry review](session-logs/2026-12-02-jacobian-global-geometry-review.md)
+and [independent arithmetic review](session-logs/2026-12-02-jacobian-orbit-jet-arithmetic-review.md)
+identify the three preferred cuspidal divisors' smooth normalizations, under
+the stated finite certificate contract, with the smooth projective model of
+
+```text
+C*: y^2+y = x + x/(x^3+x+1) + 1   over F2.
+```
+
+This conclusion uses an exhaustive classification within a fourteen-model
+Artin-Schreier family, together with proved membership in that family.
+Equality of Weil polynomials alone is not an isomorphism argument. The
+point counts over F2, F4 and F8 are respectively 1, 5 and 4, and
+
+```text
+P_C*(X) = (X^4-X^3-X^2-2X+4)(X^2-X+2).
+```
+
+The [execution receipt](session-logs/2026-12-02-jacobian-rust-model-execution-receipt.md)
+records Rust 1.85.1 replay of the five upstream computations with exact
+archived output hashes, agreement with all 24 frozen first-jet triples,
+direct descent checks of all twelve node branch lines, and the complete
+fourteen-model screen. The boundary control is made precise: four of the
+five degree-three orbits admit alternate affine lifts, while the nonzero
+two-torsion orbit requires a boundary chart.
+
+Explicit rational functions mapping C* to the archived divisors and their
+abelian surface are still required. This control has an extra elliptic
+factor and is not a genus-130 Jacobian realization. The high-dimensional
+Torelli and evaluatable-transfer questions above remain open.

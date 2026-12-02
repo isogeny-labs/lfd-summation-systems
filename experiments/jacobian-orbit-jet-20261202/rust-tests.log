@@ -1,0 +1,11 @@
+
+running 6 tests
+test tests::changed_frozen_column_is_rejected ... ok
+test tests::frozen_receipt_is_accepted ... ok
+test tests::out_of_field_column_is_rejected ... ok
+test tests::swapped_orientation_is_rejected ... ok
+test tests::truncated_stdout_is_rejected ... ok
+test tests::wrong_column_order_is_rejected ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
