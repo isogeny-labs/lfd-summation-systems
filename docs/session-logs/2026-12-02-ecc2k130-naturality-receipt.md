@@ -1,0 +1,3 @@
+# LFD-ECC2K130-NONGALOIS-COVER — executed naturality receipt
+
+PR #271, predecessor #266 merged. CI 46862674813 job 143395981272 step 18: two pinned Rust tests pass, rank 11, 11/11 identities and matched corruptions, 1/1 rank deficiency rejection. Full run success. Exact source-bound receipt and trace-splitting scope counterexample in `research/ecc2k130-nongalois-followup/sign-quintic-naturality-receipt-20261202/REPORT.md`; structured checkpoint alongside. Proposal standing, independent review pending. Writer released. Next distinct primitive-positive geometry; do not reopen two negative quintics. No target realization or transfer claim.
