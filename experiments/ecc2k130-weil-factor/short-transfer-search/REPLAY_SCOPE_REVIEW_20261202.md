@@ -1,0 +1,23 @@
+# Archived short-transfer replay: scope review
+
+2026-12-02. LFD-ECC2K130-SHORT-TRANSFER only. Coordinator source-level review, not an independent reviewer or new execution.
+
+## Pairing identity
+
+The original Gram construction and Rust scalar contraction agree algebraically under the same polarization. Write c=a+alpha*b, Wc=A+alpha*B, and C for the 130-dimensional Cartan matrix (diagonal 2, adjacent entries -1). Since alpha*(A+alpha*B)=-2B+alpha*(A-B), the numerator of Omega(c,alpha*Wc) is a^T C(A-B)+2b^T C B. Symmetrization in search.py leaves this scalar unchanged when dividing the quadratic form by 2.
+
+Append a zero coefficient to each row, obtaining length 131. The cyclic Cartan operator restricts to C on the first 130 coordinates and annihilates constants, so subtracting the last coefficient for cyclotomic reduction does not change the contraction. Under conjugation alpha -> -1-alpha and zeta -> zeta^-1, applying L(x+y*alpha)=x-y to conjugate(c)*(A+alpha*B) gives a^rev*(A-B)+2b^rev*B. Its cyclic contraction is 2L(t0)-L(t1)-L(t130), the three slots in degree_pairing.rs. For numerator n=263*c, homogeneity supplies the additional denominator 263^2. This is a symbolic source comparison conditional on the polarization, not a reconstruction of the full Gram or determinant.
+
+## Coverage gap
+
+Every positive pinned-W degree assertion in frozen_archived_degree_and_action_replay uses a numerator divisible coordinatewise by 263. The full-archive test explicitly asserts this. Fractional controls in lib.rs and valuation.rs test membership and target divisibility, not the degree pairing against original W. The corrupt-coordinate control fails membership before pairing. Consequently the executed 13 tests qualify the archived integral witness but not positive degree computation on genuinely fractional members. Full-basis integrality and determinant were recorded by original full_lattice.py, not re-executed by this receipt. The Rust membership predicate checks the pinned generator residue pattern, not the full stabilizing gcd or equality with Hom. Historical primality and root selection assertions are not independently replayed by the Rust test. Denominator normalization depends on invertibility modulo r.
+
+The 58 bound on the full lattice, 115 bound on the kernel, archived 1163 witness, and conditional genus-130 Jacobian/map realization remain distinct. No optimality or whole-method claim.
+
+## Run report and checkpoint
+
+Startup main 68dbb2fefbbeb9371d13eb04bdd248238e254ec4; AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615; scoped AGENTS at docs, experiments, parent, lead and verifier returned 404. #133/#134/#136/#164/#170/#174/#244/#249/#260 read live and merged; initial open exact-lead search empty, prior writer released. #260 receipt on main blob b1416e22f3dfcb3feeb674ef52e27e77e3b2e5c0. #264 externally made ready tracking-only at 5be2ae4d5120cd816480667ca3b5ddbc12afb480; no further writes. Focused successor #265 tracking commit 946a81e76d5efdd6184533ea8844b3d4bff1cacf.
+
+Reviewed source blobs: model_input.rs e270a1a529a53f88086b4695915dca8d7f60bde7; lib.rs bc04074ccf27498211f49b4bd084559153e0cbde; degree_pairing.rs 6e37bc3e4e26a9cbf7ace7635f3ba4c1be3be8fd; valuation.rs dfce95ed9d5ddbb59d33527c7fb981cd13cd6760; qualify.sh fbccc9d9c41c5a7ddbb4f8102f1a5c96b1dc876e; search.py 7954fb5e83bbe3c6609616068b6cb4354133de2e; full_lattice.py 481aa4712e9df3398af4d4a6414be28e902bfa16; degree proof 02232cb563c674e271710d4134bfb47e3b84821e; action proof 24be90b3d05122e2608f507f61287aea2fd69bfc; FULL_CONTROLS 4282138245613960d110fdceae772898495627af; REPORT 8f00d42adeb394b0234e8682bfcae2bb9974dc7a; session 2026-11-28 be9ac2050694067e1efa57bf9b6704c9ca39bb8f. Workspace AGENTS 3b25afb19de9e68ba40ad16b9ccd93595f1e91d0; results index a8b9ddad2e5abc39e3c6ae04df3097d7540188ae no exact lead entry or landed new result to promote. KB ACTIVE e004f6d46b43b711876ab8225b0603cc4af0804f; lead-atlas AGENTS 404; live KB/atlas search not exposed.
+
+Checks: source reads and symbolic hand derivation only; historical 13/13 CI receipt inherited, no new Rust execution, randomness, timed benchmark or paid search. Previous censoring unchanged. GPT-6.2, effort/concurrency cap not exposed, one coordinator, no child-agent controls. Next obligation: qualify fractional-degree coverage against frozen evidence before accepting a genuinely fractional witness, with independent scientific review still pending. Active, draft, no readiness or merge requested.
