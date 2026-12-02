@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items (top = next)
-- [ ] LFD-HIGHER-SUMMAND-GROWTH: qualify repaired Newton recurrence (ChatGPT, started 2026-12-02, branch research/higher-summand-newton-qualification-20261202; #274 merged and released; PR #278; bounded writer active)
+- [ ] LFD-HIGHER-SUMMAND-GROWTH: qualify repaired Newton recurrence (ChatGPT, started 2026-12-02, branch research/higher-summand-newton-qualification-20261202; #274 merged and released; PR #278; seven Newton declarations kernel-qualified, Q-weighted expansion and independent review pending; bounded writer released)
 - [ ] LFD-ECC2K130-JACOBIAN: audit geometric section identification and Galois orientation (ChatGPT, started 2026-12-02, branch research/jacobian-geometric-section-audit-20261202; predecessor #270 merged, writer released; bounded writer active)
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: distinct degree-five branch spectrum (ChatGPT, started 2026-12-02, branch research/ecc2k130-degree5-branch-spectrum-20261202; #276 tracking merged before evidence; bounded writer active)
 - [x] Classify and verify quadratic sign-cover ramification profiles through different budget 260 (Codex, 2026-12-01, results PR #176 merged as 1198d7ab915c5248f9ebf48bc43af4df8a9fccfe; 11 Rust tests, 129 genus-family controls, two mathematical reviews; PR159 arithmetic replay compiled; remote CI tracked separately)
