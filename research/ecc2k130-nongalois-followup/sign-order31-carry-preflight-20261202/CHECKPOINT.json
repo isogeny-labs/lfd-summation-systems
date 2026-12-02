@@ -1,0 +1,46 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 323,
+  "branch": "research/ecc2k130-order31-carry-preflight-20261202",
+  "writer": "released on publication",
+  "standing": "proposal; uncompiled implementation and written proof",
+  "source": {
+    "main": "896bd4e6f5ad357061735425d26c119b2196b7ee",
+    "predecessor_pr": 320,
+    "report_blob": "96732e6a298c389ae3d6e06f7ee40c83dee7bd47",
+    "checkpoint_blob": "07a0f1c97dcce8b5228289e4f848a3bf77f5d0ec"
+  },
+  "panel": {
+    "model": "Y integral affine equations",
+    "precision": [
+      2,
+      3
+    ],
+    "strata": 16,
+    "subsets": 8,
+    "rows": 256,
+    "seed_manifest": [],
+    "pair_cap": 20000000,
+    "edge_cap": 2000000,
+    "state_cap": 200000
+  },
+  "results": {
+    "parity_edge_formula": "written proof",
+    "cycle_pruning": "written proof",
+    "hand_controls": 3,
+    "rust_tests_implemented": 5,
+    "rust_tests_executed": 0,
+    "actual_census": null,
+    "negative_factor": null
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1,
+    "paid_compute": false
+  },
+  "blocker": "pinned Rust unavailable locally, execution and independent review pending; no high-degree execution admitted",
+  "next": "Run pinned preflight and recover exact support/edge/cycle rows with censoring, then decide whether a bounded trace method is feasible.",
+  "workspace_index_pr": 260
+}
