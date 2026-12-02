@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "lead_id": "LFD-ECC2K130-NONGALOIS-COVER",
+  "date": "2026-12-01",
+  "iteration": "geometric-S5-endpoint-control",
+  "source_main": "b32e9c075382f11435a7f2db2013807e3d31b502",
+  "tracking_pr": 211,
+  "results_pr": 214,
+  "branch": "research/ecc2k130-quintic-sign-results-20261202",
+  "predecessors": [
+    84,
+    159,
+    176,
+    178,
+    186,
+    191,
+    206
+  ],
+  "status": "written proof; independent review and compiled replay pending",
+  "results": {
+    "degree": 5,
+    "geometric_group": "S5",
+    "arithmetic_group": "S5",
+    "Y_D": "etale degree 5 non-Galois",
+    "genera": {
+      "E": 1,
+      "C": 11,
+      "D": 11,
+      "Y": 51
+    },
+    "different": 20,
+    "branch_degrees": [
+      1,
+      4
+    ],
+    "branch_jumps": [
+      3,
+      3
+    ],
+    "branch_module_block_sizes": [
+      2,
+      4,
+      4
+    ],
+    "fixed_dimensions": [
+      3,
+      6,
+      10
+    ],
+    "C_points_m1_m2_m3": [
+      3,
+      5,
+      3
+    ],
+    "p_rank_D": 6,
+    "p_rank_C": "uncomputed",
+    "scientific_tests_executed": 0
+  },
+  "validation": {
+    "rust": "1.90.0 unavailable; DNS failure",
+    "seed": "none",
+    "review": "pending",
+    "paid_compute": false
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "agent_cap": "not exposed",
+    "peak_workers": 1
+  },
+  "ownership": "bounded writer released after publication",
+  "evidence": [
+    "REPORT.md",
+    "controls.rs"
+  ],
+  "next": "Compile/review; determine actual p-rank and W Frobenius module, assess nonsplit primitive extension. Target existence and transfer costs open.",
+  "workspace_index": {
+    "pr": 260,
+    "standing": "proposal",
+    "record": "RES-ecc2k130-quintic-sign-control"
+  }
+}
