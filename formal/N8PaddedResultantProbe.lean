@@ -736,6 +736,133 @@ Written lower slope 1/14, sharp 1/4 conjectural; source specialization,
 prime-field target existence, independent review remain open.
 -/
 
+
+/-!
+## Shifted Newton row correction (2026-12-02)
+Preserve the qualified original U and its conditional theorem verbatim.
+The top identity block is refuted by the #321 written counterexample.
+The corrected U is a separate definition; no unconditional matrix
+factorization or root-product theorem is claimed here.
+-/
+
+/-- Concatenation of a prefix and a prefix starting at the next root. -/
+theorem newtonPrefix_append (α : ℕ → R) (d s : ℕ) :
+    newtonPrefix α d * newtonPrefix (fun n => α (d+n)) s =
+      newtonPrefix α (d+s) := by
+  induction s with
+  | zero => simp [newtonPrefix]
+  | succ s ih =>
+    rw [show d + (s+1) = d+s+1 by omega]
+    change newtonPrefix α d *
+      ((Polynomial.X - Polynomial.C (α (d+s))) *
+        newtonPrefix (fun n => α (d+n)) s) =
+      (Polynomial.X - Polynomial.C (α (d+s))) * newtonPrefix α (d+s)
+    rw [← ih]
+    ring
+
+/-- The upper block changes the monomial shifts of P to shifted Newton
+prefixes. The bottom block is unchanged. Both off-blocks vanish. -/
+noncomputable def shiftedNewtonRowMatrix (α : ℕ → R) (d e : ℕ) :
+    Matrix (Fin (d+e)) (Fin (d+e)) R :=
+  fun i c => if i.val < e then
+    if c.val < e then
+      (newtonPrefix (fun n => α (d+n)) (e-1-i.val)).coeff (e-1-c.val)
+    else 0
+  else if c.val < e then 0 else newtonBasisMatrix α (d+e) i c
+
+theorem shiftedNewtonRowMatrix_upper (α : ℕ → R) (d e : ℕ) :
+    (shiftedNewtonRowMatrix α d e).BlockTriangular id := by
+  intro i c hc
+  change c.val < i.val at hc
+  by_cases hi : i.val < e
+  · have hj : c.val < e := by omega
+    simp only [shiftedNewtonRowMatrix, if_pos hi, if_pos hj]
+    exact newtonPrefix_coeff_above (fun n => α (d+n)) _ _ (by omega)
+  · by_cases hj : c.val < e
+    · simp only [shiftedNewtonRowMatrix, if_neg hi, if_pos hj]
+    · simp only [shiftedNewtonRowMatrix, if_neg hi, if_neg hj]
+      exact newtonBasisMatrix_upper α (d+e) hc
+
+theorem shiftedNewtonRowMatrix_diag (α : ℕ → R) (d e : ℕ)
+    (i : Fin (d+e)) : shiftedNewtonRowMatrix α d e i i = 1 := by
+  by_cases hi : i.val < e
+  · simp only [shiftedNewtonRowMatrix, if_pos hi]
+    exact newtonPrefix_coeff_diagonal (fun n => α (d+n)) _
+  · simp only [shiftedNewtonRowMatrix, if_neg hi, newtonBasisMatrix_diag]
+
+theorem shiftedNewtonRowMatrix_det (α : ℕ → R) (d e : ℕ) :
+    (shiftedNewtonRowMatrix α d e).det = 1 := by
+  rw [Matrix.det_of_upperTriangular (shiftedNewtonRowMatrix_upper α d e)]
+  simp only [shiftedNewtonRowMatrix_diag, Finset.prod_const_one]
+
+/-- Conditional only: the corrected product equality is still an obligation. -/
+theorem paddedResultant_of_shifted_newton_factorization
+    (α : ℕ → R) (F G : ℕ → R) (a : R) (d e : ℕ)
+    (h : shiftedNewtonRowMatrix α d e * paddedMatrix d e F G =
+      newtonProductMatrix α G a d e * newtonBasisMatrix α (d+e)) :
+    paddedResultant d e F G =
+      ∏ i : Fin (d+e), if i.val < e then a
+      else (paddedPolynomial e G).eval (α (d+e-1-i.val)) := by
+  have hd := congrArg Matrix.det h
+  rw [Matrix.det_mul, Matrix.det_mul, shiftedNewtonRowMatrix_det,
+      newtonBasisMatrix_det, one_mul, mul_one, newtonProductMatrix_det] at hd
+  exact hd
+
+/-- Regression for the old top identity block, with prescribed degrees 1,2.
+The first row's second coefficient is -2 on the left and -5 on the right. -/
+theorem old_newton_factorization_counterexample :
+    newtonRowMatrix (fun n => if n = 0 then (2 : ℤ) else 3) 1 2 *
+      paddedMatrix 1 2
+        (fun n => if n = 0 then (-2 : ℤ) else if n = 1 then 1 else 0)
+        (fun n => if n = 0 then (1 : ℤ) else 0) ≠
+      newtonProductMatrix (fun n => if n = 0 then (2 : ℤ) else 3)
+        (fun n => if n = 0 then (1 : ℤ) else 0) 1 1 2 *
+      newtonBasisMatrix (fun n => if n = 0 then (2 : ℤ) else 3) 3 := by
+  intro h
+  have hc := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℤ => M 0 1) h
+  norm_num [Matrix.mul_apply, Fin.sum_univ_succ, newtonRowMatrix,
+    paddedMatrix, newtonProductMatrix, newtonBasisMatrix, newtonPrefix,
+    sub_mul, Polynomial.coeff_sub, Polynomial.coeff_X_mul,
+    Polynomial.coeff_C_mul] at hc
+
+/-!
+### Durable checkpoint: shifted row adapter
+Lead LFD-HIGHER-SUMMAND-GROWTH only; predecessor #321 and canonical
+#45/#163/#171 merged; #201/#321 bounded writers released. Startup main
+b19ddcfbf43e0ba55d093bc24eaeeefc8b24cf1e; original formal source
+efdfc7fad10c8cb884982413b928afe3b5691e3a, qualification checkpoint
+724b47c67d66ed7c1f4a15c99ce888c5afe7f892. No open same-lead PR found.
+AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615; goal_brief
+3a3e94b050f1960a7ea721aea729f582f8885dfd. Tracking-first draft #324;
+no foreign Conductor gate. Scoped formal/docs/experiments AGENTS and
+Dec2 daily log return 404. research-kb README b4b845e3151e764c7542c0b82c29b13f653b236c
+explains live catalog is git-ignored; docs/lead-atlas.md returned 404.
+Knowledge ACTIVE 2469b9719705453bce0166975726a6915b80882b no lead match.
+Workspace main results index 127827fd385d9d7466f2b650b3f0478671c04584
+stale; live #264 e31930e61206ac38058012f61744233be0364321 retains 124
+records and exact #321 evidence. No new qualified result; index unchanged.
+Six new theorem candidates and one definition. All old declarations
+retained, including conditional determinant reduction. Prefix concatenation
+by induction on s, no distinct-root, field or leading-unit hypotheses.
+Hand control d=1,e=2, a=1, roots 2,3, P=X-2, Q=1 padded to 2:
+old U row (1,0,0) gives (-2) at column 1; shifted U row (1,-3,0)
+gives -5, and corrected top row (1,-5,6). For alpha_1=0 the old
+top row agrees, a matched positive hand control. d=0 gives U=T;
+e=0 gives U=T on the bottom block only. These are written checks,
+not executed tests. Negative regression tactic also awaits kernel check.
+No new Lean execution: command -v lean lake elan rustc cargo git gh
+found only git; git ls-remote github.com failed DNS exit 128. No scientific
+computation, RNG, timing, paid compute or independent review. GPT-6.2,
+exact build/effort unknown; no exposed effort or worker controls, cap
+unknown, peak one coordinator. Source-only candidate, not qualified.
+Next: qualify six declarations in pinned Lean 4.19.0, repair exact
+diagnostics (especially finite numeral reduction in regression), prove
+coefficient reconstruction and the two finite-index row bindings for
+corrected U*M=H*T; split product and check generic elimination interchange.
+Arbitrary-m source specialization, prime-field target existence and
+independent review remain open. Written slope 1/14; sharp 1/4 conjectural.
+-/
+
 end HigherSummandPaddedProbe
 
 #print axioms HigherSummandPaddedProbe.map_paddedMatrix
@@ -920,3 +1047,10 @@ assembling U*M=H*T and splitting the diagonal product. Source specialization,
 prime-field target existence and independent review still open.
 Written lower slope 1/14, sharp 1/4 conjectural; no full theorem promotion.
 -/
+
+#print axioms HigherSummandPaddedProbe.newtonPrefix_append
+#print axioms HigherSummandPaddedProbe.shiftedNewtonRowMatrix_upper
+#print axioms HigherSummandPaddedProbe.shiftedNewtonRowMatrix_diag
+#print axioms HigherSummandPaddedProbe.shiftedNewtonRowMatrix_det
+#print axioms HigherSummandPaddedProbe.paddedResultant_of_shifted_newton_factorization
+#print axioms HigherSummandPaddedProbe.old_newton_factorization_counterexample
