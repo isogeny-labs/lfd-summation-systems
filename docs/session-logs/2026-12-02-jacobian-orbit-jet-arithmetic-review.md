@@ -1,6 +1,6 @@
 # Independent arithmetic review of the dimension-two Jacobian control
 
-2026-12-02 UTC. Parent task: PR #333, `LFD-ECC2K130-JACOBIAN`.
+2026-12-02 UTC. Parent evidence: PR #337 (tracking PR #333), `LFD-ECC2K130-JACOBIAN`.
 This is a second agent's mathematical and implementation review, not an
 external human review. Its conclusions concern the frozen dimension-two
 control. The genus-130 realization question remains open.

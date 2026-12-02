@@ -1,6 +1,6 @@
 # LFD-ECC2K130-JACOBIAN: Rust replay and explicit genus-three control
 
-2026-12-02. Parent task PR #333. Exact local execution with pinned Rust
+2026-12-02. Evidence PR #337; tracking-only PR #333 merged before this evidence. Exact local execution with pinned Rust
 1.85.1, one coordinator and three delegated agents. This bounded continuation
 is complete. The general genus-130 realization remains open.
 

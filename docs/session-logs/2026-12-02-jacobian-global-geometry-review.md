@@ -1,6 +1,6 @@
 # LFD-ECC2K130-JACOBIAN: independent review of the global geometry
 
-2026-12-02. Independent agent review within parent task PR #333. This is a
+2026-12-02. Independent agent review within parent evidence PR #337 (tracking PR #333). This is a
 written mathematical review of the dimension-two control, not a formal proof
 certification or a genus-130 realization claim. After the written review,
 this reviewer executed the exhaustive 14-model Rust screen in Section 8.
