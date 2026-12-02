@@ -449,6 +449,133 @@ source specialization and prime-field target existence remain open.
 Written slope 1/14; sharp 1/4 conjectural; no full theorem promotion.
 -/
 
+
+/-!
+## Descending coefficient-row adapter (2026-12-02)
+Uncompiled candidates following #294 weighted Newton qualification,
+checkpoint blob e3db29090b725f63787eac0b05d2e71395671559.
+Arbitrary CommRing; prescribed degree, never actual-degree stripping.
+-/
+theorem coeff_paddedPolynomial (e : ℕ) (G : ℕ → R) (n : ℕ) :
+    (paddedPolynomial e G).coeff n = if n ≤ e then G n else 0 := by
+  rw [paddedPolynomial, Polynomial.finset_sum_coeff]
+  simp only [Polynomial.coeff_C_mul_X_pow]
+  by_cases hn : n ≤ e
+  · rw [if_pos hn]
+    calc
+      _ = (if n = n then G n else 0) := by
+        apply Finset.sum_eq_single n
+        · intro b _ hb
+          rw [if_neg (Ne.symm hb)]
+        · intro h
+          exact (h (Finset.mem_range.mpr (by omega))).elim
+      _ = _ := by simp
+  · rw [if_neg hn]
+    apply Finset.sum_eq_zero
+    intro b hb
+    have hbr := Finset.mem_range.mp hb
+    rw [if_neg (show n ≠ b by omega)]
+
+theorem newtonPrefix_coeff_above (α : ℕ → R) (j n : ℕ) (h : j < n) :
+    (newtonPrefix α j).coeff n = 0 := by
+  induction j generalizing n with
+  | zero =>
+    simp only [newtonPrefix, Polynomial.coeff_one, if_neg (show n ≠ 0 by omega)]
+  | succ j ih =>
+    have hx : (Polynomial.X * newtonPrefix α j).coeff n =
+        (newtonPrefix α j).coeff (n-1) := by
+      simpa only [pow_one, if_pos (show 1 ≤ n by omega)] using
+        (Polynomial.coeff_X_pow_mul' (newtonPrefix α j) 1 n)
+    rw [newtonPrefix, sub_mul, Polynomial.coeff_sub, hx, Polynomial.coeff_C_mul,
+      ih (n-1) (by omega), ih n (by omega), mul_zero, sub_zero]
+
+theorem newtonPrefix_coeff_diagonal (α : ℕ → R) (j : ℕ) :
+    (newtonPrefix α j).coeff j = 1 := by
+  induction j with
+  | zero => simp [newtonPrefix]
+  | succ j ih =>
+    rw [newtonPrefix, sub_mul, Polynomial.coeff_sub, Polynomial.coeff_X_mul,
+      Polynomial.coeff_C_mul, ih,
+      newtonPrefix_coeff_above α j (j+1) (by omega), mul_zero, sub_zero]
+
+theorem paddedMatrix_top_coeff (d e : ℕ) (F G : ℕ → R)
+    (i c : Fin (d+e)) (hi : i.val < e) :
+    paddedMatrix d e F G i c =
+      ((Polynomial.X : R[X])^(e-1-i.val) * paddedPolynomial d F).coeff
+        (d+e-1-c.val) := by
+  have hc := c.isLt
+  rw [paddedMatrix, if_pos hi, Polynomial.coeff_X_pow_mul', coeff_paddedPolynomial]
+  by_cases hg : i.val ≤ c.val ∧ c.val ≤ i.val+d
+  · have hs : e-1-i.val ≤ d+e-1-c.val := by omega
+    have hd : d+e-1-c.val-(e-1-i.val) ≤ d := by omega
+    have he : d-(c.val-i.val) = d+e-1-c.val-(e-1-i.val) := by omega
+    simp only [if_pos hg, if_pos hs, if_pos hd, he]
+  · rw [if_neg hg]
+    by_cases hs : e-1-i.val ≤ d+e-1-c.val
+    · have hd : ¬ d+e-1-c.val-(e-1-i.val) ≤ d := by omega
+      simp only [if_pos hs, if_neg hd]
+    · simp only [if_neg hs]
+
+theorem paddedMatrix_bottom_coeff (d e : ℕ) (F G : ℕ → R)
+    (i c : Fin (d+e)) (hi : ¬ i.val < e) :
+    paddedMatrix d e F G i c =
+      ((Polynomial.X : R[X])^(d-1-(i.val-e)) * paddedPolynomial e G).coeff
+        (d+e-1-c.val) := by
+  have hc := c.isLt
+  have hir := i.isLt
+  rw [paddedMatrix, if_neg hi, Polynomial.coeff_X_pow_mul', coeff_paddedPolynomial]
+  by_cases hg : i.val-e ≤ c.val ∧ c.val ≤ i.val
+  · have hs : d-1-(i.val-e) ≤ d+e-1-c.val := by omega
+    have hd : d+e-1-c.val-(d-1-(i.val-e)) ≤ e := by omega
+    have he : e-(c.val-(i.val-e)) =
+        d+e-1-c.val-(d-1-(i.val-e)) := by omega
+    simp only [if_pos hg, if_pos hs, if_pos hd, he]
+  · rw [if_neg hg]
+    by_cases hs : d-1-(i.val-e) ≤ d+e-1-c.val
+    · have hd : ¬ d+e-1-c.val-(d-1-(i.val-e)) ≤ e := by omega
+      simp only [if_pos hs, if_neg hd]
+    · simp only [if_neg hs]
+
+/-!
+### Bounded checkpoint
+Five candidates: padded coefficient support, Newton prefix upper support
+and diagonal, top and bottom descending coefficient rows. Guard cases
+separated before comparing shifted indices; omega uses inhabited Fin bounds.
+Hand controls, not executed: d=2,e=1 rows (F2,F1,F0),(G1,G0,0),(0,G1,G0).
+d=0,e=2: F0 times identity; d=2,e=0: G0 times identity; d=e=0 no indices.
+Alpha=(2,3): B2=X^2-5X+6, coefficient at 2 is 1, at 3 is 0.
+Incorrect first bottom shift d instead of d-1, d=2,e=1,Q=X,
+gives truncated row (0,0,0) instead of (1,0,0).
+Pinned Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b:
+Basic blob 27b1aeef8692ddacaf15cfcebeef5ea4034c18bf;
+Coeff blob 0f8054b4278b699efce06cbd87862732cba4049b.
+Inspected finset_sum_coeff, coeff_C_mul_X_pow, coeff_X_pow_mul',
+coeff_X_mul, coeff_C_mul, coeff_sub, coeff_one.
+Startup main c065aa43c82563808a9fd0e45ba69de53a042c05;
+AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615;
+goal_brief 3a3e94b050f1960a7ea721aea729f582f8885dfd;
+ACTIVE 364168414b7b8e49f48104dccdfda515474f3c95.
+#45/#163/#171/#201/#294 merged; #201/#294 writers released.
+No open same-lead search hits at startup. Tracking-first #302/#303 became
+ready externally before substantive write; freezes respected, same writer.
+Scoped formal/docs/experiments AGENTS and Dec2 daily log 404.
+Knowledge ACTIVE 2469b9719705453bce0166975726a6915b80882b no lead match;
+research-kb/docs/lead-atlas.md and knowledge/docs/lead-atlas.md 404.
+Workspace main index a8b9ddad2e5abc39e3c6ae04df3097d7540188ae stale,
+live draft #264 at 75f5621db8ef0b754d0ad919d8197927bdd5ac25 retains prior
+qualification; no newly qualified entry. No foreign Conductor gate.
+Local command -v lean lake elan rustc cargo git gh: only git;
+git ls-remote DNS failure exit 128. Connector publication.
+No new Lean run, RNG, scientific computation, benchmark, paid compute
+or independent review. GPT-6.2 exact build/effort unknown; no delegation
+or effort control exposed, cap unknown, peak one coordinator.
+Next qualify five declarations in pinned Lean 4.19.0, then define T and
+prove diagonal and below-diagonal zeros, assemble U*M=H*T with exact
+finite reindexing. Root-product, interchange, source specialization,
+prime-field target existence and independent review remain open.
+Written slope 1/14; sharp 1/4 conjectural. No full theorem promotion.
+-/
+
 end HigherSummandPaddedProbe
 
 #print axioms HigherSummandPaddedProbe.map_paddedMatrix
@@ -521,3 +648,9 @@ Written slope 1/14; sharp 1/4 conjectural; no full theorem claim.
 #print axioms HigherSummandPaddedProbe.weightedNewtonCoeff_outside
 #print axioms HigherSummandPaddedProbe.weightedNewtonCoeff_diagonal
 #print axioms HigherSummandPaddedProbe.paddedPolynomial_mul_newtonPrefix
+
+#print axioms HigherSummandPaddedProbe.coeff_paddedPolynomial
+#print axioms HigherSummandPaddedProbe.newtonPrefix_coeff_above
+#print axioms HigherSummandPaddedProbe.newtonPrefix_coeff_diagonal
+#print axioms HigherSummandPaddedProbe.paddedMatrix_top_coeff
+#print axioms HigherSummandPaddedProbe.paddedMatrix_bottom_coeff
