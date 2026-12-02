@@ -323,3 +323,75 @@ fn frozen_fractional_positive_degree_and_scaling() {
         assert_eq!(pinned_degree(&corrupt,&w),None);
     }
 }
+
+
+// Model-bound acceptance harness candidate. The trust anchor is the original
+// embedded MODEL/C bytes, with their immutable Git blob pins checked by
+// qualify.sh. This is test scope, not a general-purpose certificate API.
+// Exact byte equality is intentional: no alternate JSON serialization,
+// floating-point conversion, or externally supplied W enters acceptance.
+struct FrozenAcceptance {
+    w: Vec<Q>,
+    r: BigInt,
+    a: BigInt,
+    z: BigInt,
+}
+impl FrozenAcceptance {
+    fn load(raw_model: &str, raw_controls: &str) -> Result<Self> {
+        if raw_model != MODEL || raw_controls != C {
+            return Err("unbound model or controls");
+        }
+        if scalar(raw_model, "m_denominator")? != BigInt::from(131) {
+            return Err("wrong polarization denominator");
+        }
+        let u = rows(&matrix_field(raw_model,"unit_coefficients_1_alpha_over_zeta",130)?);
+        let m = rows(&matrix_field(raw_model,"m_numerator_coefficients_1_alpha_over_zeta",130)?);
+        let r = scalar(raw_controls,"target_order")?;
+        let a = scalar(raw_controls,"alpha_mod_target")?;
+        let z = scalar(raw_controls,"zeta_mod_target")?;
+        if r <= BigInt::from(263)
+            || rem(&(&a*&a+&a+BigInt::from(2)),&r) != BigInt::from(0)
+            || rem(&(&a*&z),&r) != BigInt::from(1)
+            || z == BigInt::from(1)
+            || z.modpow(&BigInt::from(131),&r) != BigInt::from(1) {
+            return Err("wrong target parameters");
+        }
+        Ok(Self { w: product(&u,&m), r,a,z })
+    }
+    // The claimed degree is not trusted. n is the numerator over 263.
+    // The numerator action is zero iff the normalized action is zero,
+    // since 263 is invertible modulo the pinned prime target order.
+    fn accepts(&self,n:&[Q],claimed:&BigInt)->bool {
+        pinned_degree(n,&self.w).as_ref() == Some(claimed)
+            && action(n,&self.a,&self.z,&self.r) != BigInt::from(0)
+            && divide_f_minus_one(n).is_none()
+    }
+}
+
+#[test]
+fn frozen_acceptance_rejects_model_substitution() {
+    let verifier = FrozenAcceptance::load(MODEL,C).unwrap();
+    let uv = quoted_row(U0,"best_good_coefficients_1_alpha_over_zeta",260).unwrap();
+    let n = scaled(&paired(&uv));
+    assert!(verifier.accepts(&n,&BigInt::from(1163)));
+    assert!(!verifier.accepts(&n,&BigInt::from(58)));
+    let mut one = vec![Q::int(0);130]; one[0] = Q::int(263);
+    let mut fake = vec![Q::int(0);130]; fake[0] = Q::int(131*29);
+    // Prior symbolic counterexample: the primitive is not a certificate API.
+    assert_eq!(pinned_degree(&one,&fake),Some(BigInt::from(58)));
+    assert_eq!(action(&one,&verifier.a,&verifier.z,&verifier.r),BigInt::from(263));
+    assert!(!verifier.accepts(&one,&BigInt::from(58)));
+    let altered = MODEL.replacen("437757780494337091951988197658988350132737717997465355587049346062029111324172260417750806326929091768161885455208692",
+        "437757780494337091951988197658988350132737717997465355587049346062029111324172260417750806326929091768161885455208693",1);
+    assert_ne!(altered,MODEL);
+    assert!(FrozenAcceptance::load(&altered,C).is_err());
+    let altered_controls = C.replacen("680564733841876926932320129493409985129",
+        "680564733841876926932320129493409985131",1);
+    assert_ne!(altered_controls,C);
+    assert!(FrozenAcceptance::load(MODEL,&altered_controls).is_err());
+    let mut corrupt = n.clone(); corrupt[1].0 += BigInt::from(1);
+    assert!(!verifier.accepts(&corrupt,&BigInt::from(1163)));
+    let zero = short_transfer_quadratic_kernel_controls::f_minus_one(&one);
+    let degree = pinned_degree(&zero,&verifier.w).unwrap();
+    assert!(!verifier.accepts(&zero,&degree));
+}
