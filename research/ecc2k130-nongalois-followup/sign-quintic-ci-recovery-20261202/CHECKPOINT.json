@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "lead_id": "LFD-ECC2K130-NONGALOIS-COVER",
+  "iteration": "quintic-CI-recovery-and-primitive-spectrum-gate",
+  "source_main": "4f48b7665a2591e242dc147bc4010875117f6824",
+  "tracking_pr": 224,
+  "branch": "research/ecc2k130-quintic-ci-recovery-20261202",
+  "predecessors": [
+    84,
+    159,
+    176,
+    178,
+    186,
+    191,
+    206,
+    211,
+    214,
+    219
+  ],
+  "ownership": "bounded isolated writer; release after publication; do not duplicate while active",
+  "status": "frozen predecessor controls executed; extended replay failed compile; correction published pending CI and review",
+  "receipt": {
+    "run": 46804271015,
+    "job": 143198379905,
+    "step": 11,
+    "date_utc": "2026-12-02T03:42:21Z",
+    "frozen_blob": "3cd13faa0ec2270863981a1b6df5b8b764fa6e31",
+    "frozen_sha256": "15626bcef3d9665c3cb5663f5217f5f2cab1d8cbcb71c901c51c8384eb39abcd",
+    "extended_failed_blob": "24da381ed3b256f2e6d2fdd29e2c6c73bae0ba6a",
+    "extended_failed_sha256": "2f1fd337c048a02e8338e0a878f3404388d5877ff578e02c51c6d006f4330f17",
+    "tests_passed": 2,
+    "extended_tests_executed": 0,
+    "error": "E0631",
+    "job_conclusion": "failure",
+    "receipt_file": "ci-receipt.txt"
+  },
+  "results": {
+    "C_weil_coefficients_1_to_11": [
+      0,
+      0,
+      -2,
+      3,
+      2,
+      2,
+      -8,
+      10,
+      4,
+      12,
+      -48
+    ],
+    "p_rank_C": 4,
+    "mod2_C": "(1+T)^4",
+    "mod2_relative_C_E": "(1+T)^3",
+    "primitive_phi5_multiplicity": 0,
+    "conditional_mod2_W": "(1+T)^16",
+    "conditional_p_rank_D": 6,
+    "conditional_p_rank_Y": 22,
+    "conditional_dim_W": 16,
+    "conditional_rank_N": 3
+  },
+  "validation": {
+    "toolchain": "Rust 1.90.0 remote",
+    "corrected_extended_replay": "pending",
+    "seed": "none",
+    "review": "pending",
+    "paid_compute": false,
+    "local": "rustc absent; GitHub DNS failure"
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "agent_cap": "not exposed",
+    "peak_workers": 1
+  },
+  "workspace_index": {
+    "pr": 260,
+    "standing": "proposal"
+  },
+  "next": "Retrieve corrected extended CI receipt. Do not test primitive extension on current quintic: no Phi5 primary factor. Select a matched genuine non-Galois control with established primitive relative spectrum before attempting equivariant torsion.",
+  "unresolved": [
+    "full S131 existence",
+    "frozen Weil class",
+    "evaluatable transfer/map degree",
+    "target action",
+    "relation yield",
+    "total transfer cost"
+  ]
+}
