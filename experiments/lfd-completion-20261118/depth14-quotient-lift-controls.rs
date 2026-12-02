@@ -183,3 +183,125 @@ fn check(p:u32,gs:&[Row],expected_w:usize,expected_seed:usize,
             pivots:1,shifts:4,carry_zero:0,duplicates:0,emitted:4},true);
     }
 }
+
+
+// Successor: explicit quotient adapter, UNCOMPILED/UNEXECUTED.
+// W is an independently certified filtered space at degree D (toy D=2).
+// rho=W.remainder is linear, idempotent, kernel W: triangular monic
+// elimination eliminates exactly W pivot coordinates. It preserves
+// degree <=D and all degree D+1 coordinates. For K in im(rho), the full
+// preimage is W direct-sum K. A graded echelon basis of K has its low
+// rows spanning K intersect M_<=D: the largest high pivot of any
+// combination with nonzero high-row coefficient survives.
+// Changing a low representative f by w in W changes rho(v*f) by
+// rho(v*w), already in initial K provided all W shifts were included.
+// Therefore the quotient iteration is section-independent modulo K.
+// Induction gives inclusion in true closure. At a verified fixed point,
+// W+K is closed because its low part is W plus the low K span and all
+// their shifts reduce into K. This proves equality by leastness.
+// Constant membership must test rho(1), not assume 1 is a free coordinate.
+// Hand controls: X-1 quotient ranks 4 then fixed; XY quotient ranks
+// 4,9,13,14 (subtract rank W=1 from frozen direct monomial counts).
+// XY has constant only after third adding pass, but cap=3 still returns
+// Err because no no-change pass was checked. No new full certificate.
+//
+// Run report: LFD-DEPTH14-INPUT-CERTIFICATE only, local/no paid compute.
+// Main f7dd6e562dc41934a7e44fe64fba52fec91e88de; AGENTS
+// 16dce767a08cc83c1157f1f9f2465051ba118615, CLAUDE
+// 1f4bf62001e214f4724c2d87df2058e98f4c2685, goal_brief
+// 3a3e94b050f1960a7ea721aea729f582f8885dfd. Scoped docs/experiments/
+// completion AGENTS and shared 12-01/12-02 session logs 404.
+// #166/#167/#221 merged, ACTIVE writer released, depth14 and depth-14
+// open PR searches empty before tracking #227 adf09a741248d1e54bb10d949703e239f2799e34.
+// Original frozen control blob be6ab923504276f4f7f9c17a58e58e8b4e9ea055
+// unchanged as prefix; implicit scheduler 241315dc597512f3bd57ee8c46d0a8b6b563146b.
+// Requirements 54c43bed76dd00a1d49d2c35ae0073d1a9d60438 both false;
+// original ordered hash metadata checked, basis bytes not recovered:
+// 65537 eeac52ef422214ffe21d411fa9b6da488de2b63e20871875dbd94e81cb3d8c38
+// / a58c6c7d982c6f3e1144d8a79223e23aeba34bd965f940ffe8a9182defd0fb24;
+// 163841 e0c4afd72517d56c3b0f78369ce9aaee4a7872b087cdaf383b4c682e5676c170
+// / 44a89923b4cee5ef2a831892a83a24f0df98a325fbcbafbc70ec0bb77efde905.
+// Workspace index a8b9ddad2e5abc39e3c6ae04df3097d7540188ae has no settled
+// depth14 result; no promotion. Exact lead KB/knowledge/workspace search
+// empty; dedicated atlas not exposed. GPT-6.2, exact build/effort/run hash
+// unknown; worker controls/cap not exposed, peak one coordinator, no
+// independent review. command -v rustc cargo git gh: git only; git
+// ls-remote DNS exit128. Connected GitHub used. Two hand rank controls,
+// two new tests unexecuted, no RNG/timing/scientific execution.
+// Next: authorized local host record and pin rustc --version --verbose,
+// rustc --edition=2021 --test depth14-quotient-lift-controls.rs -o /tmp/depth14-quotient-controls
+// /tmp/depth14-quotient-controls --test-threads=1 --nocapture
+// Qualify trace/forest first as previously specified, then sparse adapter
+// and replay of every replacement derivation. No D6 or lift claim, 0/2.
+
+fn quotient_seed(w:&Space,gs:&[Row])->Space{
+    let mut q=Space::new(w.p,w.d+1);
+    let leads:Vec<u32>=gs.iter().map(|g|lead(g).unwrap() as u32).collect();
+    seeds::schedule(2,w.d,&leads,||true,|i,h|{
+        q.insert(w.remainder(shift(&gs[i],h as usize)));true
+    }).expect("toy seed schedule");
+    for g in w.rows.iter().flatten(){
+        for v in VARS{assert!(q.contains(w.remainder(shift(g,v))));}
+    }
+    q
+}
+fn quotient_pass(w:&Space,q:&mut Space)->bool{
+    assert_eq!(q.p,w.p);assert_eq!(q.d,w.d+1);
+    let old=q.rows;let mut changed=false;
+    for (m,g) in old.into_iter().enumerate(){
+        if m.count_ones()<=w.d{if let Some(g)=g{
+            assert_eq!(w.remainder(g),g);
+            for v in VARS{changed|=q.insert(w.remainder(shift(&g,v)));}
+        }}
+    }
+    changed
+}
+fn quotient_close(w:&Space,q:&mut Space,cap:usize)->Result<Vec<usize>,Vec<usize>>{
+    let mut ranks=vec![q.rank()];
+    for _ in 0..cap{
+        if !quotient_pass(w,q){return Ok(ranks)}
+        ranks.push(q.rank());
+    }
+    Err(ranks)
+}
+fn quotient_preimage(w:&Space,q:&Space)->Space{
+    let mut x=w.lift();
+    for g in q.rows.iter().flatten(){
+        assert_eq!(w.remainder(*g),*g);assert!(x.insert(*g));
+    }
+    assert_eq!(x.rank(),w.rank()+q.rank());x
+}
+fn check_quotient(p:u32,gs:&[Row],expected:&[usize],unit:bool){
+    let w=from_input(p,2,gs[0]);let mut q=quotient_seed(&w,gs);
+    let constant=w.remainder(mono(0));assert!(!q.contains(constant));
+    let mut explicit=w.lift();
+    for g in w.rows.iter().flatten(){for v in VARS{explicit.insert(shift(g,v));}}
+    assert!(explicit.same(&quotient_preimage(&w,&q)));
+    let mut cap=q.clone();
+    assert_eq!(quotient_close(&w,&mut cap,0),Err(vec![expected[0]]));
+    if unit{
+        assert_eq!(quotient_close(&w,&mut cap,2),Err(expected[..3].to_vec()));
+        assert!(!cap.contains(constant));
+        assert_eq!(quotient_close(&w,&mut cap,1),Err(expected[2..].to_vec()));
+        assert!(cap.contains(constant)); // lower witness, not closedness
+    }
+    assert_eq!(quotient_close(&w,&mut q,16).unwrap(),expected.to_vec());
+    let full=quotient_preimage(&w,&q);let direct=from_input(p,3,gs[0]);
+    assert!(direct.same(&full));assert_eq!(q.contains(constant),unit);
+    assert_eq!(full.contains(mono(0)),unit);
+    for g in q.rows.iter().flatten().filter(|g|lead(g).unwrap().count_ones()<=w.d){
+        for z in w.rows.iter().flatten(){for v in VARS{
+            let mut sum=*g;for j in 0..16{sum[j]=(sum[j]+z[j])%p;}
+            let a=w.remainder(shift(&sum,v));let b=w.remainder(shift(g,v));
+            let mut delta=[0;16];for j in 0..16{delta[j]=(a[j]+p-b[j])%p;}
+            assert!(q.contains(delta));
+        }}
+    }
+}
+#[test]fn quotient_nonunit_control(){
+    for p in [65537,163841]{let mut g=mono(1);g[0]=p-1;
+        let mut h=mono(2);h[0]=p-1;check_quotient(p,&[g,h],&[4],false);}
+}
+#[test]fn quotient_late_unit_control(){
+    for p in [65537,163841]{check_quotient(p,&[mono(5)],&[4,9,13,14],true);}
+}
