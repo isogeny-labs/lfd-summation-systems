@@ -1,0 +1,29 @@
+2026-12-02T14:42:36.0818472Z ##[group]Run src=research/ecc2k130-nongalois-followup/sign-quintic-order31-matrix-20261202/controls.rs
+2026-12-02T14:42:36.0819325Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-quintic-order31-matrix-20261202/controls.rs[0m
+2026-12-02T14:42:36.0819855Z [36;1msha256sum "$src"[0m
+2026-12-02T14:42:36.0820580Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/quintic-order31"[0m
+2026-12-02T14:42:36.0821277Z [36;1mtimeout 90s "$RUNNER_TEMP/quintic-order31" --nocapture --test-threads=1[0m
+2026-12-02T14:42:36.0863197Z shell: /usr/bin/bash -e {0}
+2026-12-02T14:42:36.0863489Z env:
+2026-12-02T14:42:36.0863808Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-02T14:42:36.0864293Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-02T14:42:36.0864756Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-02T14:42:36.0865210Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-02T14:42:36.0865646Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-02T14:42:36.0866084Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-02T14:42:36.0866448Z ##[endgroup]
+2026-12-02T14:42:36.0943838Z 2f2c79fedaf7b74639e2fc62635f5774f45290d842f72b1407e78ea40185d4cd  research/ecc2k130-nongalois-followup/sign-quintic-order31-matrix-20261202/controls.rs
+2026-12-02T14:42:36.6234470Z 
+2026-12-02T14:42:36.6234950Z running 3 tests
+2026-12-02T14:42:36.6249132Z test tests::geometric_primary_and_naturality ... E genus=1 p_rank=1 rational_fixed=1 h_nullities=(0, 0) F_columns=[1]
+2026-12-02T14:42:36.6250412Z Cdouble genus=11 p_rank=7 rational_fixed=2 h_nullities=(5, 5) F_columns=[1, 4, 80, 200, 97, 243, 3, ee, 27e, 16, 28]
+2026-12-02T14:42:36.6251179Z Ddouble genus=11 p_rank=6 rational_fixed=2 h_nullities=(0, 0) F_columns=[1, 2a1, 2a2, 2a, 82, 222, 201, 8, 20, 81, 201]
+2026-12-02T14:42:36.6253240Z Ydouble genus=51 p_rank=28 rational_fixed=4 h_nullities=(5, 10) F_columns=[1, 4, 80, 200, 97, 243, 3, ee, 27e, 16, 28, 15151ff7760, 40436fff6, 101012cc96, 4040451124, 10000104404, 410000, 17f7f01f802, 1b1b00d880, 18989004a80, 2222011082, 8888004082, 2020010000, 8080000200, 8073, 88b7, aa94, 8a4, 8887, 0, 2203, 8003, 500007b3, 510005e6, 150004b9, 41000175, 11000442, 0, 400007f, 10000017, 40000028, 2a0000000004c, 2a2000000004e, 2a0000000076, 82000000004b, 2220000000053, 2000000000001, 80000000030, 200000000010, 800000000021, 2000000000001]
+2026-12-02T14:42:36.6255983Z P_columns=[1, 200000000d2, 40000000133, 80000000273, 100000000453, 200000000013, 400000000000, 800000000020, 1000000000040, 2000000000000, 4000000000000] rank=11 naturality=11/11
+2026-12-02T14:42:36.6256903Z relative_h_nullity=5 order31_primary=nonsplit
+2026-12-02T14:42:36.6257423Z ok
+2026-12-02T14:42:36.6257999Z test tests::integral_equations_and_series ... ok
+2026-12-02T14:42:36.6258808Z test tests::matched_primary_controls ... matched split=(10,10) nonsplit=(5,10) absent=(0,0)
+2026-12-02T14:42:36.6259485Z ok
+2026-12-02T14:42:36.6259597Z 
+2026-12-02T14:42:36.6259855Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
