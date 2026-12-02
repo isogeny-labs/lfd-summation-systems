@@ -1,0 +1,42 @@
+N9PaddedRootProduct.lean:34:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ j ∈ Finset.range ?n, ?f (?n - 1 - j)
+R : Type u_1
+inst✝ : CommRing R
+P : R[X]
+n : ℕ
+hP : ∀ (k : ℕ), n ≤ k → P.coeff k = 0
+⊢ ∑ i ∈ Finset.range n, C (P.coeff (n - 1 - i)) * X ^ (n - 1 - i) = P
+N9PaddedRootProduct.lean:244:10: error: type mismatch
+  Finset.prod_range_reflect ?m.125614 d
+has type
+  ∏ j ∈ Finset.range d, ?m.125614 (d - 1 - j) = ∏ j ∈ Finset.range d, ?m.125614 j : Prop
+but is expected to have type
+  ∏ k ∈ Finset.range d, eval (α (d - 1 - k)) (paddedPolynomial e G) =
+    ∏ k ∈ Finset.range d, eval (α k) (paddedPolynomial e G) : Prop
+'HigherSummandPaddedProbe.polynomial_descending_reconstruction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.descending_product_coeff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.shiftedNewton_mul_top_coeff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.shiftedNewton_mul_bottom_coeff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.newtonProduct_mul_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.newtonProduct_mul_bottom_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.shifted_newton_factorization' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.paddedResultant_split_indexed' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.paddedResultant_split_root_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

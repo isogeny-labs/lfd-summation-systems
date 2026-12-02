@@ -1,0 +1,273 @@
+{
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "project": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "lake": "/home/agent/.elan/bin/lake",
+  "lean": "/home/agent/.elan/bin/lean",
+  "manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "packages": [
+    {
+      "name": "mathlib",
+      "expected": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "actual": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "match": true
+    },
+    {
+      "name": "plausible",
+      "expected": "77e08eddc486491d7b9e470926b3dbe50319451a",
+      "actual": "77e08eddc486491d7b9e470926b3dbe50319451a",
+      "match": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+      "actual": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+      "match": true
+    },
+    {
+      "name": "importGraph",
+      "expected": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+      "actual": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+      "match": true
+    },
+    {
+      "name": "proofwidgets",
+      "expected": "c4919189477c3221e6a204008998b0d724f49904",
+      "actual": "c4919189477c3221e6a204008998b0d724f49904",
+      "match": true
+    },
+    {
+      "name": "aesop",
+      "expected": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+      "actual": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+      "match": true
+    },
+    {
+      "name": "Qq",
+      "expected": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+      "actual": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+      "match": true
+    },
+    {
+      "name": "batteries",
+      "expected": "f5d04a9c4973d401c8c92500711518f7c656f034",
+      "actual": "f5d04a9c4973d401c8c92500711518f7c656f034",
+      "match": true
+    },
+    {
+      "name": "Cli",
+      "expected": "02dbd02bc00ec4916e99b04b2245b30200e200d0",
+      "actual": "02dbd02bc00ec4916e99b04b2245b30200e200d0",
+      "match": true
+    }
+  ],
+  "baseline_module": "N8PaddedResultantProbe",
+  "dependency_build": "passed",
+  "module_exit": 0,
+  "axiom_declarations": 39,
+  "axiom_lists": {
+    "HigherSummandPaddedProbe.map_paddedMatrix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.map_paddedResultant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.matrix_two_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.natDegree_det_le_rowWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.sum_rowWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.paddedMatrix_degree_entry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.natDegree_paddedResultant_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.X_mul_newtonPrefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonCoeff_outside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonCoeff_diagonal": [
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonTerm_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonTerm_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newton_sum_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newton_power_expand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newton_power_expand_padded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.weightedNewtonCoeff_outside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.weightedNewtonCoeff_diagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.paddedPolynomial_mul_newtonPrefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.coeff_paddedPolynomial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonPrefix_coeff_above": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonPrefix_coeff_diagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.paddedMatrix_top_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.paddedMatrix_bottom_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonBasisMatrix_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonBasisMatrix_diag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonBasisMatrix_det": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonRowMatrix_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonRowMatrix_diag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonRowMatrix_det": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonProductMatrix_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonProductMatrix_diag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonProductMatrix_det": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.paddedResultant_of_newton_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonPrefix_append": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.shiftedNewtonRowMatrix_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.shiftedNewtonRowMatrix_diag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.shiftedNewtonRowMatrix_det": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.paddedResultant_of_shifted_newton_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.old_newton_factorization_counterexample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "only_allowed_axioms": true,
+  "source_blob": "1316d2d8689686aadeec4ca11fb4af62bab62ba2",
+  "source_sha256": "d0cd53abf07db5b6fd1e5cb8fd44e6f9a20c626bf822272fab0ec1f6dc983e08",
+  "baseline_log_sha256": "f4bd4a2aba6c81b2e8ec11873fa4b086e5b763540a06f9736f1c9178059c92f5",
+  "cache_log_sha256": "f14da2eb8e7c88ae9b5fc019977d312acd5ce63f2f9b119fa2f159a4c5cfdec7",
+  "dependency_log_sha256": "fe85d73f179d0b286f2c78fe8cfc0a8bee94206826b5e947dc57b692d2cda721",
+  "commands": [
+    "lake exe cache get",
+    "lake build ICFallDegrees.SummandGrowthTransfer",
+    "lake env lean -o .lake/build/lib/lean/N8PaddedResultantProbe.olean N8PaddedResultantProbe.lean"
+  ]
+}

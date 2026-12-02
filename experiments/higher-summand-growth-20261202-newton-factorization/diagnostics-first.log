@@ -1,0 +1,148 @@
+N9PaddedRootProduct.lean:28:23: error: invalid field 'coeff', the environment does not contain 'GetElem.getElem.coeff'
+  P
+has type
+  R[X]
+N9PaddedRootProduct.lean:28:23: error: invalid field notation, type is not of the form (C ...) where C is a constant
+  P
+has type
+  ?m.35.1 R X ?m.36
+N9PaddedRootProduct.lean:29:32: error: invalid field 'coeff', the environment does not contain 'GetElem.getElem.coeff'
+  P
+has type
+  R[X]
+N9PaddedRootProduct.lean:29:32: error: invalid field notation, type is not of the form (C ...) where C is a constant
+  P
+has type
+  ?m.35.1 R X ?m.36
+N9PaddedRootProduct.lean:27:50: error: failed to prove index is valid, possible solutions:
+  - Use `have`-expressions to prove the index is valid
+  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid
+  - Use `a[i]?` notation instead, result is an `Option` type
+  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid
+R : Type u_1
+inst✝ : CommRing R
+X : ?m.24
+⊢ ?m.34 R X
+N9PaddedRootProduct.lean:31:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ i, ?f ↑i
+R : Type u_1
+inst✝ : CommRing R
+idx✝ : Type u_2
+X : idx✝
+P : R[X]
+n : ℕ
+hP : ∀ (k : ℕ), n ≤ k → sorry = 0
+⊢ ∑ i, Polynomial.C sorry * Polynomial.X ^ (n - 1 - ↑i) = P
+N9PaddedRootProduct.lean:42:23: error: invalid field 'coeff', the environment does not contain 'GetElem.getElem.coeff'
+  P
+has type
+  R[X]
+N9PaddedRootProduct.lean:42:23: error: invalid field notation, type is not of the form (C ...) where C is a constant
+  P
+has type
+  ?m.8550.1 R X ?m.8551
+N9PaddedRootProduct.lean:43:18: error: invalid field 'coeff', the environment does not contain 'GetElem.getElem.coeff'
+  P
+has type
+  R[X]
+N9PaddedRootProduct.lean:43:18: error: invalid field notation, type is not of the form (C ...) where C is a constant
+  P
+has type
+  ?m.8550.1 R X ?m.8551
+N9PaddedRootProduct.lean:44:6: error: invalid field notation, type is not of the form (C ...) where C is a constant
+  Polynomial.X ^ (n - 1 - ↑i) * Q
+has type
+  ?m.18045
+N9PaddedRootProduct.lean:44:50: error: invalid field notation, type is not of the form (C ...) where C is a constant
+  P * Q
+has type
+  ?m.18624
+N9PaddedRootProduct.lean:41:40: error: failed to prove index is valid, possible solutions:
+  - Use `have`-expressions to prove the index is valid
+  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid
+  - Use `a[i]?` notation instead, result is an `Option` type
+  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid
+R : Type u_1
+inst✝ : CommRing R
+X : ?m.8539
+⊢ ?m.8549 R X
+N9PaddedRootProduct.lean:41:40: error: failed to prove index is valid, possible solutions:
+  - Use `have`-expressions to prove the index is valid
+  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid
+  - Use `a[i]?` notation instead, result is an `Option` type
+  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid
+R : Type u_1
+inst✝ : CommRing R
+X : ?m.8539
+P : R[X]
+⊢ ?m.8596 R X
+N9PaddedRootProduct.lean:45:30: error: failed to synthesize
+  GetElem (Type u_1) idx✝ ?m.24780 ?m.24781
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+N9PaddedRootProduct.lean:46:5: error: unknown identifier 'polynomial_descending_reconstruction'
+N9PaddedRootProduct.lean:71:10: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ i, ?f ↑i
+R : Type u_1
+inst✝ : CommRing R
+α F G : ℕ → R
+d e : ℕ
+i c : Fin (d + e)
+hi : ↑i < e
+P : Polynomial R := newtonPrefix (fun n => α (d + n)) (e - 1 - ↑i)
+f : ℕ → R := fun k => P.coeff (e - 1 - k) * (Polynomial.X ^ (e - 1 - k) * paddedPolynomial d F).coeff (d + e - 1 - ↑c)
+⊢ (∑ k, if ↑k < e then f ↑k else 0) = ∑ k ∈ Finset.range e, f k
+N9PaddedRootProduct.lean:84:12: error: unknown identifier 'descending_product_coeff'
+N9PaddedRootProduct.lean:111:13: error: unknown identifier 'descending_product_coeff'
+N9PaddedRootProduct.lean:169:36: error: unknown identifier 'X'
+N9PaddedRootProduct.lean:169:34: error: failed to prove index is valid, possible solutions:
+  - Use `have`-expressions to prove the index is valid
+  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid
+  - Use `a[i]?` notation instead, result is an `Option` type
+  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid
+R : Type u_1
+inst✝ : CommRing R
+α G : ℕ → R
+a : R
+d e : ℕ
+i c : Fin (d + e)
+hi : ¬↑i < e
+hir : ↑i < d + e
+⊢ ?m.41065 R sorry
+N9PaddedRootProduct.lean:215:4: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∏ i, ?f ↑i
+R : Type u_1
+inst✝ : CommRing R
+α F G : ℕ → R
+a : R
+d e : ℕ
+hF : paddedPolynomial d F = Polynomial.C a * newtonPrefix α d
+⊢ (∏ i, if ↑i < e then a else Polynomial.eval (α (d + e - 1 - ↑i)) (paddedPolynomial e G)) =
+    a ^ e * ∏ j, Polynomial.eval (α ↑j) (paddedPolynomial e G)
+N9PaddedRootProduct.lean:246:14: error: unknown constant 'HigherSummandPaddedProbe.polynomial_descending_reconstruction'
+N9PaddedRootProduct.lean:247:14: error: unknown constant 'HigherSummandPaddedProbe.descending_product_coeff'
+'HigherSummandPaddedProbe.shiftedNewton_mul_top_coeff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.shiftedNewton_mul_bottom_coeff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.newtonProduct_mul_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.newtonProduct_mul_bottom_coeff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.shifted_newton_factorization' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.paddedResultant_split_indexed' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.paddedResultant_split_root_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
