@@ -1,0 +1,55 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "pr": 246,
+  "initial_tracker": 243,
+  "predecessor": 236,
+  "status": "written proof and proposed Rust instrument; independent review and compiled receipt pending",
+  "sign": "z^2+z=1+t^-1+t^-3",
+  "hand_counts": [
+    [
+      4,
+      4,
+      1,
+      2
+    ],
+    [
+      8,
+      8,
+      11,
+      12
+    ],
+    [
+      4,
+      7,
+      1,
+      5
+    ]
+  ],
+  "matrix_dimensions": [
+    1,
+    11,
+    11,
+    51
+  ],
+  "expected_pranks": [
+    1,
+    4,
+    6,
+    22
+  ],
+  "seeds": [],
+  "execution": "not executed locally: rustc absent; github.com DNS failure",
+  "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test controls.rs -o /tmp/quintic-hasse-witt && timeout 90s /tmp/quintic-hasse-witt --nocapture --test-threads=1",
+  "next": "recover exact CI receipt and review integral bases, then classify rational-primary fixed dimension",
+  "evidence": [
+    "REPORT.md",
+    "controls.rs"
+  ],
+  "writer": "released on publication",
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "concurrency_cap": "unknown",
+    "peak_workers": 1
+  }
+}
