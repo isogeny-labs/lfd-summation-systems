@@ -1,0 +1,15 @@
+2026-12-02T07:38:30.6136603Z HEAD is now at d555433 Merge 2b2e250c0fefad31531b8cf648956254535e0604 into ac53cb255e1a0165375e87bd698adb9029642331
+2026-12-02T07:40:57.6772437Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-quintic-hasse-witt-20261202/controls.rs[0m
+2026-12-02T07:40:57.6772907Z [36;1msha256sum "$src"[0m
+2026-12-02T07:40:57.6773516Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/quintic-hasse-witt"[0m
+2026-12-02T07:40:57.6774161Z [36;1mtimeout 90s "$RUNNER_TEMP/quintic-hasse-witt" --nocapture --test-threads=1[0m
+2026-12-02T07:40:57.7889539Z   1.90.0-x86_64-unknown-linux-gnu unchanged - rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-02T07:40:57.7927422Z 1540a343481bbc02b3927f8079385b31b04002c677c0d0705bc2bcd6d8f10aa8  research/ecc2k130-nongalois-followup/sign-quintic-hasse-witt-20261202/controls.rs
+2026-12-02T07:40:58.1834915Z running 2 tests
+2026-12-02T07:40:58.1836762Z test tests::integral_equations_and_series ... ok
+2026-12-02T07:40:58.1844965Z test tests::rational_primary_fixed_dimensions ... E genus=1 p_rank=1 rational_fixed=1 F_columns=[1]
+2026-12-02T07:40:58.1845671Z Cprime genus=11 p_rank=4 rational_fixed=2 F_columns=[1, 4, 80, 200, 94, 240, 3, 90, 200, 3e, 28]
+2026-12-02T07:40:58.1846230Z Dprime genus=11 p_rank=6 rational_fixed=2 F_columns=[1, 2a3, 8, 2a0, 23, aa, 21, 89, 220, 81, 201]
+2026-12-02T07:40:58.1847876Z Yprime genus=51 p_rank=22 rational_fixed=3 F_columns=[1, 4, 80, 200, 94, 240, 3, 90, 200, 3e, 28, 15151a00896, 404f9c400, 10102619b2, 4040945524, 10000514404, 410000, 15050008082, 1fcfc01e200, 1313009802, 4a4a005082, 12828014282, a0a0010000, 8080000200, 8884, 2240, 8033, 88a4, aa84, 8003, 2200, 8003, 51000015, 4000600, 5000019b, 11000535, 55000415, 1000003f, 44000028, 1000003f, 40000028, 2a20000000002, 80000000000, 2a0000000002d, 22000000000a, aa0000000043, 200000000031, 880000000061, 2200000000030, 800000000021, 2000000000001]
+2026-12-02T07:40:58.1849416Z relative_rational_fixed=1 rational_primary=nonsplit
+2026-12-02T07:40:58.1850039Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
