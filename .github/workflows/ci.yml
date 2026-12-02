@@ -92,6 +92,25 @@ jobs:
           echo "replay_exit=$status"
           test "$status" = 0
           grep -Fx 'PASS: frozen split projector replay (not a twist or Jacobian verdict)' "$RUNNER_TEMP/jacobian-theta-replay.log"
+      - name: ECC2K-130 bounded twist-frame replay (not Jacobian verdict)
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          src=docs/session-logs/2026-12-02-jacobian-twist-frame-replay.rs
+          receipt=docs/session-logs/2026-12-02-jacobian-projector-execution-receipt.md
+          test "$(git hash-object "$receipt")" = cd2dc1fcbc1cf306d83358087ac3b043a40461f0
+          sha256sum "$src" "$receipt"
+          rustc +1.85.1 --version --verbose
+          rustc +1.85.1 --edition=2021 -C opt-level=2 -C overflow-checks=yes "$src" -o "$RUNNER_TEMP/jacobian-twist-replay"
+          set +e
+          timeout 120s "$RUNNER_TEMP/jacobian-twist-replay" > "$RUNNER_TEMP/jacobian-twist-replay.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/jacobian-twist-replay.log"
+          sha256sum "$RUNNER_TEMP/jacobian-twist-replay.log"
+          echo "twist_exit=$status"
+          test "$status" = 0
+          grep -Fx 'PASS: bounded twist-frame replay (not a Jacobian verdict)' "$RUNNER_TEMP/jacobian-twist-replay.log"
       - name: Saved hashes, audit report, sweep counts, submission abstract and PDF metadata
         # Before the steps below, which rewrite a timing field and redraw figures in the checkout.
         run: |
