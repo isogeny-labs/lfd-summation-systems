@@ -221,6 +221,14 @@ jobs:
           timeout 90s "$RUNNER_TEMP/order31-carry" | tee "$RUNNER_TEMP/order31-carry.csv"
           test "$(wc -l < "$RUNNER_TEMP/order31-carry.csv")" -eq 257
           sha256sum "$RUNNER_TEMP/order31-carry.csv"
+      - name: Corrected Newton factorization exact algebra controls
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          cd experiments/higher-summand-growth-20261202-newton-factorization
+          rustc +1.90.0 --edition=2021 -C overflow-checks=on -D warnings check.rs -o "$RUNNER_TEMP/newton-factorization-controls"
+          timeout 60s "$RUNNER_TEMP/newton-factorization-controls"
+          git diff --exit-code -- controls.csv controls-summary.json
       - name: Saved hashes, audit report, sweep counts, submission abstract and PDF metadata
         # Before the steps below, which rewrite a timing field and redraw figures in the checkout.
         run: |

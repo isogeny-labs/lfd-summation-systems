@@ -1,0 +1,11 @@
+'HigherSummandPaddedProbe.polynomial_descending_reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.descending_product_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.shiftedNewton_mul_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.shiftedNewton_mul_bottom_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.newtonProduct_mul_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.newtonProduct_mul_bottom_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.shifted_newton_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.paddedResultant_split_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.paddedResultant_split_root_product' depends on axioms: [propext, Classical.choice, Quot.sound]

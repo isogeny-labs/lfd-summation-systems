@@ -1,0 +1,77 @@
+{
+  "schema": "isogeny-labs.lean-component-receipt/v1",
+  "source": "formal/N9PaddedRootProduct.lean",
+  "source_sha256": "ee9dfd2a7457ed74ee90702c8fe8cf45e8c2cdd33c804757f458795bd89b5e4d",
+  "source_git_blob": "9ab5d30baa5d85e1d709e1dcfa9dd1af376a2619",
+  "lean_version": "4.19.0",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "module_check": {
+    "command": "lake env lean N9PaddedRootProduct.lean",
+    "exit_code": 0,
+    "log": "lean-module.log"
+  },
+  "registered_target": {
+    "command": "lake build PaddedResultantProof",
+    "exit_code": 0,
+    "log": "lean-build.log"
+  },
+  "source_scan_files": 290,
+  "source_scan": "passed using canonical lean_code and PROHIBITED",
+  "axioms": {
+    "HigherSummandPaddedProbe.polynomial_descending_reconstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.descending_product_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.shiftedNewton_mul_top_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.shiftedNewton_mul_bottom_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonProduct_mul_top_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.newtonProduct_mul_bottom_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.shifted_newton_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.paddedResultant_split_indexed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.paddedResultant_split_root_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "other_axioms": [],
+  "repository_wide_ci": "pending publication",
+  "log_sha256": {
+    "lean-module.log": "daec9c7c61cda7163a0e8a742c98745668b303cba87b887abc1429ce5008feaf",
+    "lean-build.log": "bfaaad1c29f90b6d2821dbfbfede3b514fe1dec37f4e988fbbc4eba2c7221d7c",
+    "baseline-module.log": "f4bd4a2aba6c81b2e8ec11873fa4b086e5b763540a06f9736f1c9178059c92f5",
+    "diagnostics-first.log": "3d912e10f741d489da7cccdc5ee99fdc5477d685029ad43088c8d33166377bcc",
+    "diagnostics-second.log": "b3f1d7ee0d3bff812bec232dd78e5401cfaa377c78df372197e90a3004eda065"
+  },
+  "full_growth_theorem": "open"
+}

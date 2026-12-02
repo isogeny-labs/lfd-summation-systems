@@ -1,0 +1,59 @@
+{
+  "status": "pass",
+  "evidence_kind": "bounded exact arithmetic controls; not a universal proof or Lean kernel receipt",
+  "seed": 20261202,
+  "degree_grid": {
+    "d": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "e": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "samples_per_degree_pair_per_ring": 12,
+  "cases": 1920,
+  "cases_by_ring": {
+    "Z": 192,
+    "Z/1Z": 192,
+    "Z/2Z": 192,
+    "Z/3Z": 192,
+    "Z/4Z": 192,
+    "Z/5Z": 192,
+    "Z/6Z": 192,
+    "Z/8Z": 192,
+    "Z/9Z": 192,
+    "Z/12Z": 192
+  },
+  "matrix_equality_mismatches": 0,
+  "determinant_formula_mismatches": 0,
+  "newton_coordinate_crosscheck": "monic descending elimination independent of recurrence",
+  "controls": {
+    "old_top_identity_rejected": {
+      "lhs_0_1": -2,
+      "rhs_0_1": -5
+    },
+    "unshifted_top_prefix_rejected": true,
+    "transposed_H_rejected": true,
+    "root_factorization_premise_omission_rejected": true,
+    "odd_degree_sign": -1,
+    "constant_padding": {
+      "prescribed_2_2": 0,
+      "actual_0_0": 1
+    },
+    "zero_divisor_resultant_zero_without_common_root": {
+      "ring": "Z/6Z",
+      "P": "2(X-1)",
+      "Q": "3",
+      "prescribed_degrees": [
+        1,
+        1
+      ]
+    }
+  }
+}

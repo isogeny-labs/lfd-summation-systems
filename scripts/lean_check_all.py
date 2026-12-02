@@ -72,7 +72,7 @@ def main():
         match = PROHIBITED.search(lean_code(path.read_text()))
         if match:
             raise SystemExit(f'Unapproved source construct {match.group()} in {path}')
-    modules = ['ICFallDegrees'] + [f'ICFallDegrees.{p.stem}' for p in library]
+    modules = ['ICFallDegrees', 'PaddedResultantProof'] + [f'ICFallDegrees.{p.stem}' for p in library]
 
     with (args.out / 'build.log').open('w') as log:
         if not args.skip_build:

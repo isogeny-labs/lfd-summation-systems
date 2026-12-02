@@ -1,0 +1,19 @@
+Command: rustc --edition=2021 -C overflow-checks=on check.rs -o /tmp/lfd-newton-check
+Command: timeout 60 /tmp/lfd-newton-check
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: x86_64-unknown-linux-gnu
+release: 1.100.1
+LLVM version: 23.1.5
+Exit code: 0
+{
+  "integer_cases": 1500,
+  "residue_ring_cases": 6000,
+  "moduli": [1,2,6,7],
+  "negative_controls_rejected": 3,
+  "failures": 0,
+  "rng": "none",
+  "universal_proof_claimed_from_controls": false
+}
