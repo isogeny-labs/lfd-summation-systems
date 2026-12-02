@@ -1,0 +1,34 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "predecessors": [
+    300,
+    306
+  ],
+  "tracking_pr": 307,
+  "standing": "proposal; written conditional integral proof",
+  "writer": "released",
+  "source": {
+    "main": "417ef852192c98affcc0768fb5ed895efed3dd1e",
+    "receipt_blob": "699942055e8fbfd3d4a7f1ee51dc3fe3da702737",
+    "checkpoint_blob": "54822a5749e81b7bb708a4eb2759b100837abf20"
+  },
+  "result": {
+    "criterion": "H_plus = H_minus mod 4 iff split, given rank hypotheses",
+    "twist": "c -> c+1; both nonsplit possible if c not in F2",
+    "target": "H_plus = Phi131 mod 4"
+  },
+  "checks": "written proof and three exact hand controls; no new Rust tests",
+  "seed_manifest": [],
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "next": "Obtain matched constant-twist order-31 nullity and mod-four Hensel factors; independent review",
+  "open": [
+    "independent review",
+    "S131 existence and frozen Weil match",
+    "action/evaluation/yield/total cost"
+  ]
+}
