@@ -62,6 +62,14 @@ jobs:
             timeout 90s "$RUNNER_TEMP/sign-quintic-test" --nocapture --test-threads=1
           done
           echo 'PASS: bounded S5 sign-lift controls (not a target cover verdict)'
+      - name: ECC2K distinct quintic primitive-spectrum screen (not target verdict)
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-quintic-primitive-screen-20261202/controls.rs
+          sha256sum "$src"
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/quintic-primitive-screen"
+          timeout 90s "$RUNNER_TEMP/quintic-primitive-screen" --nocapture --test-threads=1
       - name: ECC2K-130 short-transfer verifier qualification (not SVP replay)
         timeout-minutes: 6
         run: bash experiments/ecc2k130-weil-factor/short-transfer-search/verifier-candidate/qualify.sh
