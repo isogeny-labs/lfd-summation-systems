@@ -111,6 +111,27 @@ jobs:
           echo "twist_exit=$status"
           test "$status" = 0
           grep -Fx 'PASS: bounded twist-frame replay (not a Jacobian verdict)' "$RUNNER_TEMP/jacobian-twist-replay.log"
+      - name: ECC2K-130 frozen F8 coefficient descent (not Jacobian verdict)
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          src=docs/session-logs/2026-12-02-jacobian-f8-exhaustive.rs
+          receipt=docs/session-logs/2026-12-02-jacobian-twist-execution-receipt.md
+          proof=docs/session-logs/2026-12-02-jacobian-f8-descent.md
+          test "$(git hash-object "$receipt")" = b1dc1bf6d38f9636f3965b907a1a87302d5fd88d
+          test "$(git hash-object "$proof")" = dc82aeb527b215537fe27accd6f820076250531d
+          sha256sum "$src" "$receipt" "$proof"
+          rustc +1.85.1 --version --verbose
+          rustc +1.85.1 --edition=2021 -C opt-level=2 -C overflow-checks=yes -D warnings "$src" -o "$RUNNER_TEMP/jacobian-f8"
+          set +e
+          timeout 120s "$RUNNER_TEMP/jacobian-f8" > "$RUNNER_TEMP/jacobian-f8.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/jacobian-f8.log"
+          sha256sum "$RUNNER_TEMP/jacobian-f8.log"
+          echo "f8_exit=$status"
+          test "$status" = 0
+          grep -Fx 'PASS: frozen F8 coefficient descent (not a geometric or Jacobian verdict)' "$RUNNER_TEMP/jacobian-f8.log"
       - name: ECC2K modified quintic exact Hasse-Witt rational-primary gate
         run: |
           rustup toolchain install 1.90.0 --profile minimal --no-self-update
