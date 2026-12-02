@@ -1,0 +1,36 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "pr": 261,
+  "predecessor": 255,
+  "base": "c1c75ad576dfa0bd4ebad385a9d3bd0ac159c1f8",
+  "report_commit": "0418ba6471165339f09c6fcbf780718d068893ff",
+  "report_blob": "081411cb9f9563d99bb2b71491add75f36ed57e4",
+  "source_blob": "df4bae4f5b0f2193b60568f23c9351e4f419eb71",
+  "receipt_blob": "cab82ed9c88f8772b73b314722903182c988e961",
+  "status": "written successor audit; proposal standing; no independent-agent review",
+  "new_identity": "q=u^4 H+t(1+u+u^3)+u+u^3+u^4; F_Y P=P F_D and rank(P)=11",
+  "checks": {
+    "hand_naturality_columns": [
+      9,
+      10
+    ],
+    "passed": 2,
+    "new_rust_execution": false
+  },
+  "seeds": [],
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "concurrency_cap": "unknown",
+    "peak_workers": 1
+  },
+  "writer": "released after publication",
+  "next": "Implement full 11-column pullback naturality and rank regression in pinned Rust; then qualify distinct primitive-positive geometry. Preserve previous negative screens.",
+  "unresolved": [
+    "independent-agent review",
+    "full naturality replay",
+    "primitive-positive geometry",
+    "S131 Weil realization",
+    "target action, evaluation, relation yield and total cost"
+  ]
+}
