@@ -126,3 +126,154 @@ fn rounded_input_and_row_swap_are_detected() {
     let u = matrix_field(MODEL, "unit_coefficients_1_alpha_over_zeta", 130).unwrap();
     assert_ne!(fingerprint(&u[1]), 0xebdbc8c18de4286c);
 }
+
+
+// Candidate archived replay: pinned original model, not a new search.
+// Archive Git blobs: U0 f4aad02cd218fd8eeef3df907d2446cc1f084162,
+// U1 37d26e9eef61192fc6ce497bc8efd436d1e625e3,
+// F0 1e7b72156a9ca303241f769dbec7db439073da56,
+// F1 3c507fecb13b2c107be308208a76ce2749dd5366,
+// C 70d19f1b5cecc056c67b3a380a350462a2314ecb.
+// These tests are an unexecuted integration candidate.
+use short_transfer_quadratic_kernel_controls::{Q, member, divide_f_minus_one,
+    degree_pairing::pinned_degree};
+const U0: &str = include_str!("../../UNIT_RESULT.json");
+const U1: &str = include_str!("../../UNIT_RESULT_FLAG1.json");
+const F0: &str = include_str!("../../FULL_RESULT.json");
+const F1: &str = include_str!("../../FULL_RESULT_FLAG1.json");
+const C: &str = include_str!("../../CONTROLS.json");
+
+fn scalar(raw: &str, key: &str) -> Result<BigInt> {
+    let mut rd = field(raw, key)?;
+    let x = rd.integer()?;
+    rd.boundary()?;
+    Ok(x)
+}
+fn quoted_row(raw: &str, key: &str, len: usize) -> Result<Vec<BigInt>> {
+    let mut rd = field(raw, key)?;
+    rd.expect('[')?;
+    let mut out = Vec::with_capacity(len);
+    for i in 0..len {
+        if i != 0 { rd.expect(',')?; }
+        rd.expect('"')?;
+        let tail = rd.rest;
+        let end = tail.find('"').ok_or("unclosed integer string")?;
+        let token = &tail[..end];
+        let mut local = Reader { rest: token };
+        let n = local.integer()?;
+        if !local.rest.is_empty() || n.to_string() != token {
+            return Err("noncanonical decimal string");
+        }
+        rd.rest = &tail[end+1..];
+        out.push(n);
+    }
+    rd.expect(']')?;
+    rd.boundary()?;
+    Ok(out)
+}
+fn paired(v: &[BigInt]) -> Vec<Q> {
+    assert_eq!(v.len(),260);
+    (0..130).map(|i| Q(v[i].clone(),v[130+i].clone())).collect()
+}
+fn rows(a: &[Vec<BigInt>;2]) -> Vec<Q> {
+    assert_eq!(a[0].len(),130);
+    assert_eq!(a[1].len(),130);
+    (0..130).map(|i| Q(a[0][i].clone(),a[1][i].clone())).collect()
+}
+fn product(a: &[Q], b: &[Q]) -> Vec<Q> {
+    assert_eq!(a.len(),130);
+    assert_eq!(b.len(),130);
+    let mut c = vec![Q::int(0);131];
+    for (i,x) in a.iter().enumerate() {
+        for (j,y) in b.iter().enumerate() {
+            let k = (i+j)%131;
+            c[k] = c[k].add(&x.mul(y));
+        }
+    }
+    (0..130).map(|i| c[i].sub(&c[130])).collect()
+}
+fn rem(a: &BigInt,p: &BigInt) -> BigInt { ((a%p)+p)%p }
+fn action(n: &[Q], a: &BigInt, z: &BigInt, r: &BigInt) -> BigInt {
+    n.iter().rev().fold(BigInt::from(0), |t,x| rem(&(t*z+&x.0+a*&x.1),r))
+}
+fn scaled(n: &[Q]) -> Vec<Q> { n.iter().map(|x| x.mul(&Q::int(263))).collect() }
+
+#[test]
+fn archive_decimal_strings_and_scalar_negative_controls() {
+    for bad in [r#"{"k":["01"]}"#,r#"{"k":[" 1"]}"#,r#"{"k":["1 "]}"#,
+                r#"{"k":["1e2"]}"#,r#"{"k":["-0"]}"#,r#"{"k":[1]}"#,
+                r#"{"k":["1","2"]}"#,r#"{"k":["1"],"k":["2"]}"#] {
+        assert!(quoted_row(bad,"k",1).is_err(),"{bad}");
+    }
+    assert_eq!(quoted_row(r#"{"k":["-1","0","9007199254740993"]}"#,"k",3)
+        .unwrap()[2].to_string(),"9007199254740993");
+    for bad in [r#"{"k":1.5}"#,r#"{"k":1e2}"#,r#"{"k":"1"}"#] {
+        assert!(scalar(bad,"k").is_err(),"{bad}");
+    }
+    assert_eq!(scalar(r#"{"k":9007199254740993}"#,"k").unwrap().to_string(),"9007199254740993");
+}
+
+#[test]
+fn frozen_archived_degree_and_action_replay() {
+    // Bind W=131*u*m to original ppav, not the search preconditioner.
+    assert_eq!(scalar(MODEL,"m_denominator").unwrap(),BigInt::from(131));
+    let u = rows(&matrix_field(MODEL,"unit_coefficients_1_alpha_over_zeta",130).unwrap());
+    let m = rows(&matrix_field(MODEL,"m_numerator_coefficients_1_alpha_over_zeta",130).unwrap());
+    let w = product(&u,&m);
+    let g = row_field(MODEL,"generator_numerator",260).unwrap();
+    let d = BigInt::from(263);
+    assert_eq!(g[0],BigInt::from(1));
+    assert!(member(&paired(&g)));
+    let r = scalar(C,"target_order").unwrap();
+    let a = scalar(C,"alpha_mod_target").unwrap();
+    let z = scalar(C,"zeta_mod_target").unwrap();
+    assert_eq!(rem(&(&a*&a+&a+BigInt::from(2)),&r),BigInt::from(0));
+    assert_eq!(rem(&(&a*&z),&r),BigInt::from(1));
+    assert_eq!(z.modpow(&BigInt::from(131),&r),BigInt::from(1));
+    assert_ne!(z,BigInt::from(1));
+
+    let mut one = vec![Q::int(0);130]; one[0] = Q::int(1);
+    let mut alpha = one.clone(); alpha[0] = Q::pair(0,1);
+    let mut zero = vec![Q::int(0);130]; zero[0] = Q::int(-1); zero[1] = Q::pair(0,1);
+    for (v,key) in [(&one,"q_one"),(&alpha,"q_alpha"),(&zero,"q_frobenius_minus_one")] {
+        assert_eq!(pinned_degree(&scaled(v),&w),Some(scalar(C,key).unwrap()),"{key}");
+    }
+    assert_eq!(action(&one,&a,&z,&r),BigInt::from(1));
+    assert_eq!(action(&zero,&a,&z,&r),BigInt::from(0));
+    assert!(divide_f_minus_one(&scaled(&zero)).is_some());
+
+    let uk = "best_good_coefficients_1_alpha_over_zeta";
+    let fk = "best_good_numerator_over_263_1_alpha_over_zeta";
+    let uv = quoted_row(U0,uk,260).unwrap();
+    let fv = quoted_row(F0,fk,260).unwrap();
+    assert_eq!(uv,quoted_row(U1,uk,260).unwrap());
+    assert_eq!(fv,quoted_row(F1,fk,260).unwrap());
+    for raw in [U0,U1] {
+        for (key,expected) in [("target_order",&r),("alpha_mod_target",&a),("zeta_mod_target",&z)] {
+            assert_eq!(&scalar(raw,key).unwrap(),expected);
+        }
+        assert_eq!(scalar(raw,"best_good_degree").unwrap(),BigInt::from(1163));
+        let v=paired(&uv);
+        let n=scaled(&v);
+        assert!(member(&n));
+        assert_eq!(pinned_degree(&n,&w),Some(BigInt::from(1163)));
+        assert_eq!(action(&v,&a,&z,&r),scalar(raw,"best_good_target_residue").unwrap());
+        assert_ne!(action(&v,&a,&z,&r),BigInt::from(0));
+        assert!(divide_f_minus_one(&n).is_none());
+    }
+    for raw in [F0,F1] {
+        let n=paired(&fv);
+        assert_eq!(scalar(raw,"hom_lattice_index_over_O_K").unwrap(),d);
+        assert_eq!(scalar(raw,"best_good_degree").unwrap(),BigInt::from(1163));
+        assert!(member(&n));
+        assert!(fv.iter().all(|x| x%&d==BigInt::from(0)));
+        assert_eq!(pinned_degree(&n,&w),Some(BigInt::from(1163)));
+        let recorded=scalar(raw,"best_good_target_residue").unwrap();
+        assert_ne!(recorded,BigInt::from(0));
+        assert_eq!(action(&n,&a,&z,&r),rem(&(&d*&recorded),&r));
+        assert!(divide_f_minus_one(&n).is_none());
+        let mut corrupt=n.clone(); corrupt[1].0+=BigInt::from(1);
+        assert!(!member(&corrupt));
+        assert_eq!(pinned_degree(&corrupt,&w),None);
+    }
+}
