@@ -1,0 +1,68 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 316,
+  "branch": "research/ecc2k130-order31-twist-receipt-20261202",
+  "writer": "released on publication",
+  "standing": "proposal",
+  "source": {
+    "main": "ca70aaf561208b6fee4ef57ae581e0ce09a9d1c5",
+    "pr311_final": "dcc42e2652d21ed3f225c71a61fabe6b32785b68",
+    "controls_blob": "83a32aabcac195806a89689f2aeeb78cebc02ed2",
+    "controls_sha256": "d1464f64e9320e33e0459b6e6682aee312b1d0fe446a0c3fcc269fd88baab647"
+  },
+  "receipt": {
+    "runs": [
+      46936993665,
+      46934754091
+    ],
+    "jobs": [
+      143661125591,
+      143660432305
+    ],
+    "tests_passed_each": 5,
+    "overall_ci": "failure",
+    "toolchain": "1.90.0",
+    "seed_manifest": []
+  },
+  "result": {
+    "c": "0x19",
+    "twist_c": "0x18",
+    "delta": "0x5",
+    "twist_delta": "0x10",
+    "nullities": [
+      5,
+      10
+    ],
+    "negative_factor_predicted": [
+      3,
+      2,
+      3,
+      1,
+      1,
+      1
+    ],
+    "twisted_negative_factor_predicted": [
+      1,
+      2,
+      1,
+      1,
+      3,
+      1
+    ],
+    "independent_negative_factor": null
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1,
+    "paid_compute": false
+  },
+  "next": "Bounded independent negative Hensel factor extraction; independent review; retain draft and no target claim.",
+  "evidence": {
+    "report_blob": "efe26d9eccdaad9c250533014d4a92d9581f6305",
+    "report_commit": "00cb3f34f37d303d4c614ce16f35d6e448d9e065",
+    "workspace_index_pr": 260,
+    "workspace_index_head": "5f22130d030f1faea83d3b1a9f27a6fbf77380b1"
+  }
+}
