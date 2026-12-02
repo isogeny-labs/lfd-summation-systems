@@ -1,0 +1,57 @@
+2026-12-02T03:42:21.5055958Z 15626bcef3d9665c3cb5663f5217f5f2cab1d8cbcb71c901c51c8384eb39abcd  research/ecc2k130-nongalois-followup/sign-quintic-control-20261202/controls.rs
+2026-12-02T03:42:21.5056970Z 2f1fd337c048a02e8338e0a878f3404388d5877ff578e02c51c6d006f4330f17  research/ecc2k130-nongalois-followup/sign-quintic-replay-20261202/controls.rs
+2026-12-02T03:42:21.5148964Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-02T03:42:21.5149458Z binary: rustc
+2026-12-02T03:42:21.5149934Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-02T03:42:21.5150430Z commit-date: 2025-09-14
+2026-12-02T03:42:21.5150815Z host: x86_64-unknown-linux-gnu
+2026-12-02T03:42:21.5151226Z release: 1.90.0
+2026-12-02T03:42:21.5151604Z LLVM version: 20.1.8
+2026-12-02T03:42:21.7346871Z 
+2026-12-02T03:42:21.7347859Z running 2 tests
+2026-12-02T03:42:21.7348535Z test tests::actual_branch_module_and_matched_negative ... ok
+2026-12-02T03:42:21.7349224Z test tests::frozen_counts_and_prank ... m=1 E=4 C=3 branches=1 Lcoef=0
+2026-12-02T03:42:21.7349821Z m=2 E=8 C=5 branches=1 Lcoef=0
+2026-12-02T03:42:21.7350370Z m=3 E=4 C=3 branches=1 Lcoef=-2
+2026-12-02T03:42:21.7350707Z m=4 E=16 C=29 branches=5 Lcoef=3
+2026-12-02T03:42:21.7351024Z m=5 E=44 C=43 branches=1 Lcoef=2
+2026-12-02T03:42:21.7351452Z m=6 E=56 C=65 branches=1 Lcoef=2
+2026-12-02T03:42:21.7351937Z m=7 E=116 C=115 branches=1 Lcoef=-8
+2026-12-02T03:42:21.7359818Z m=8 E=288 C=333 branches=5 Lcoef=10
+2026-12-02T03:42:21.7395503Z m=9 E=508 C=507 branches=1 Lcoef=4
+2026-12-02T03:42:21.7550683Z m=10 E=968 C=1025 branches=1 Lcoef=12
+2026-12-02T03:42:21.8262007Z m=11 E=2116 C=1851 branches=1 Lcoef=-48
+2026-12-02T03:42:21.8262608Z p_rank_C=4 p_rank_D=6 p_rank_Y=22 dim_W=16 rank_N=3
+2026-12-02T03:42:21.8263172Z ok
+2026-12-02T03:42:21.8263408Z 
+2026-12-02T03:42:21.8263847Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+2026-12-02T03:42:21.8264274Z 
+2026-12-02T03:42:21.8661226Z error[E0631]: type mismatch in function arguments
+2026-12-02T03:42:21.8662001Z    --> research/ecc2k130-nongalois-followup/sign-quintic-replay-20261202/controls.rs:135:29
+2026-12-02T03:42:21.8662636Z     |
+2026-12-02T03:42:21.8663360Z 100 |     fn lpoly(t:&[i128;12])->[i128;12]{
+2026-12-02T03:42:21.8664325Z     |     --------------------------------- found signature defined here
+2026-12-02T03:42:21.8664838Z ...
+2026-12-02T03:42:21.8665226Z 135 |         let [e,c,d,y]=t.map(lpoly).map(mod2);
+2026-12-02T03:42:21.8665792Z     |                         --- ^^^^^ expected due to this
+2026-12-02T03:42:21.8666275Z     |                         |
+2026-12-02T03:42:21.8666734Z     |                         required by a bound introduced by this call
+2026-12-02T03:42:21.8667213Z     |
+2026-12-02T03:42:21.8667603Z     = note: expected function signature `fn(_) -> _`
+2026-12-02T03:42:21.8668137Z                found function signature `fn(&_) -> _`
+2026-12-02T03:42:21.8668721Z note: required by a bound in `array::<impl [T; N]>::map`
+2026-12-02T03:42:21.8669417Z    --> /rustc/1159e78c4747b02ef996e55082b704c09b970588/library/core/src/array/mod.rs:539:5
+2026-12-02T03:42:21.8670151Z help: consider wrapping the function in a closure
+2026-12-02T03:42:21.8670626Z     |
+2026-12-02T03:42:21.8671087Z 135 |         let [e,c,d,y]=t.map(|t: [i128; 12]| lpoly(&t)).map(mod2);
+2026-12-02T03:42:21.8671638Z     |                             +++++++++++++++      ++++
+2026-12-02T03:42:21.8688235Z help: consider adjusting the signature so it does not borrow its argument
+2026-12-02T03:42:21.8688808Z     |
+2026-12-02T03:42:21.8689296Z 100 -     fn lpoly(t:&[i128;12])->[i128;12]{
+2026-12-02T03:42:21.8689794Z 100 +     fn lpoly(t:[i128;12])->[i128;12]{
+2026-12-02T03:42:21.8690276Z     |
+2026-12-02T03:42:21.8690439Z 
+2026-12-02T03:42:21.8814693Z error: aborting due to 1 previous error
+2026-12-02T03:42:21.8815007Z 
+2026-12-02T03:42:21.8815297Z For more information about this error, try `rustc --explain E0631`.
+2026-12-02T03:42:21.8846436Z ##[error]Process completed with exit code 1.
