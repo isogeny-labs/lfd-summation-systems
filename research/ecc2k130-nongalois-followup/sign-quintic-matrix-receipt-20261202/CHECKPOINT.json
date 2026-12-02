@@ -1,0 +1,49 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "pr": 255,
+  "tracker": 254,
+  "predecessor": 246,
+  "base": "807a1571aed1331756d89dec063cb140ecc57834",
+  "source_head": "2b2e250c0fefad31531b8cf648956254535e0604",
+  "source_blob": "df4bae4f5b0f2193b60568f23c9351e4f419eb71",
+  "run": 46834267191,
+  "job": 143298823949,
+  "step": 16,
+  "tests": {
+    "passed": 2,
+    "failed": 0,
+    "whole_ci": "cancelled jobs; aggregate failure"
+  },
+  "stable_rank": [
+    1,
+    4,
+    6,
+    22
+  ],
+  "fixed": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "relative": {
+    "dimension": 16,
+    "fixed": 1,
+    "polynomial": "Phi1^2 Phi3^7",
+    "rational_primary": "nonsplit conditional on prior geometry and basis proofs"
+  },
+  "seeds": [],
+  "status": "executed control; independent review pending",
+  "writer": "released on publication",
+  "next": "independent normalization/basis review; distinct primitive-positive geometry",
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "concurrency_cap": "unknown",
+    "peak_workers": 1
+  },
+  "evidence": [
+    "REPORT.md",
+    "ci-receipt.txt"
+  ]
+}
