@@ -1,0 +1,22 @@
+Source: GitHub Actions ci run 46810827197, Python self-tests job 143220444388, step 11, 2026-12-02T04:36:36Z–04:36:37Z.
+All ci jobs success (Python, Lean, check).
+Original source SHA256 15626bcef3d9665c3cb5663f5217f5f2cab1d8cbcb71c901c51c8384eb39abcd
+Corrected source SHA256 05e7ccd3c58aebdf309e86b8bcf619d4a446aa439c5f514bf6f9b97aa7ed6556
+Frozen test result: ok. 2 passed; 0 failed
+Corrected test result: ok. 2 passed; 0 failed
+m,E,C,D,Y
+1,4,3,5,1
+2,8,5,15,7
+3,4,3,5,1
+4,16,29,19,35
+5,44,43,35,51
+6,56,65,87,115
+7,116,115,159,169
+8,288,333,331,395
+9,508,507,473,397
+10,968,1025,1135,1367
+11,2116,1851,1985,1739
+p_rank_C=4 p_rank_D=6 predicted_p_rank_Y=22 predicted_dim_W=16 rank_N=3
+PASS: bounded S5 sign-lift controls (not a target cover verdict)
+Transcribed exact values from job log; Y p-rank predicted, not full zeta replay.
+Separate run 46810821408 was CodeQL only.

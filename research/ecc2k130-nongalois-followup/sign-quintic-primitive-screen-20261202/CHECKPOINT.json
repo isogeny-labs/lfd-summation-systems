@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "lead_id": "LFD-ECC2K130-NONGALOIS-COVER",
+  "iteration": "distinct-matched-quintic-primitive-screen",
+  "tracking_pr": 232,
+  "source_main": "54f134ed211ad59431bfc5a341930072bb22b4e5",
+  "predecessors": [
+    84,
+    159,
+    176,
+    178,
+    186,
+    191,
+    206,
+    214,
+    219,
+    224
+  ],
+  "ownership": "isolated PR/ACTIVE bounded writer; released after publication",
+  "status": "corrected predecessor scientific CI recovered; distinct matched geometry written; new Rust panel unexecuted, primitive presence unknown",
+  "receipt": {
+    "run": 46810827197,
+    "job": 143220444388,
+    "step": 11,
+    "conclusion": "success",
+    "original_tests_passed": 2,
+    "corrected_tests_passed": 2,
+    "original_sha256": "15626bcef3d9665c3cb5663f5217f5f2cab1d8cbcb71c901c51c8384eb39abcd",
+    "corrected_sha256": "05e7ccd3c58aebdf309e86b8bcf619d4a446aa439c5f514bf6f9b97aa7ed6556"
+  },
+  "candidate": {
+    "curve": "u^5+u^4+u^2=xy+1",
+    "base": "y^2+xy=x^3+1",
+    "genus_C": 11,
+    "genus_D": 11,
+    "genus_Y": 51,
+    "branch_cycles": [
+      3,
+      12
+    ],
+    "base_cycles": [
+      1,
+      4
+    ],
+    "K_char": "(1+T+T^2)^5",
+    "hand_counts": [
+      4,
+      8,
+      7
+    ],
+    "phi5_in_K": false,
+    "phi5_in_relative_C_E": null
+  },
+  "panel": {
+    "seed": "none",
+    "degrees": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "variants": [
+      "u^5+u^2",
+      "u^5+u^4+u^2"
+    ],
+    "toolchain": "1.90.0",
+    "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test controls.rs -o /tmp/primitive-screen && timeout 90s /tmp/primitive-screen --nocapture --test-threads=1",
+    "executed": false
+  },
+  "review": "pending",
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "agent_cap": "not exposed",
+    "peak_workers": 1,
+    "paid_compute": false
+  },
+  "next": "Recover actual new CI receipt; screen relative Phi5, only if positive pursue equivariant torsion. Preserve negative if zero.",
+  "unresolved": [
+    "full S131 existence",
+    "frozen Weil class",
+    "target map degree and evaluation",
+    "target action",
+    "relation yield",
+    "complete transfer cost"
+  ],
+  "workspace_index_pr": 260,
+  "evidence": [
+    "REPORT.md",
+    "CHECKPOINT.json",
+    "controls.rs",
+    "ci-receipt.txt",
+    "GIT-BLOBS.json"
+  ]
+}
