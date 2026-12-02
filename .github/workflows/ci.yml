@@ -51,6 +51,25 @@ jobs:
       - name: ECC2K-130 short-transfer verifier qualification (not SVP replay)
         timeout-minutes: 6
         run: bash experiments/ecc2k130-weil-factor/short-transfer-search/verifier-candidate/qualify.sh
+      - name: ECC2K-130 frozen theta projector replay (not Jacobian verdict)
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          src=docs/session-logs/2026-12-01-jacobian-theta-projector-replay.rs
+          test "$(git hash-object "$src")" = 38c2d06e047de14904818d33f51ac3171ffcc218
+          sha256sum "$src"
+          rustup toolchain install 1.85.1 --profile minimal --no-self-update
+          rustc +1.85.1 --version --verbose
+          rustc +1.85.1 --edition=2021 -C opt-level=2 "$src" -o "$RUNNER_TEMP/jacobian-theta-replay"
+          set +e
+          timeout 120s "$RUNNER_TEMP/jacobian-theta-replay" > "$RUNNER_TEMP/jacobian-theta-replay.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/jacobian-theta-replay.log"
+          sha256sum "$RUNNER_TEMP/jacobian-theta-replay.log"
+          echo "replay_exit=$status"
+          test "$status" = 0
+          grep -Fx 'PASS: frozen split projector replay (not a twist or Jacobian verdict)' "$RUNNER_TEMP/jacobian-theta-replay.log"
       - name: Saved hashes, audit report, sweep counts, submission abstract and PDF metadata
         # Before the steps below, which rewrite a timing field and redraw figures in the checkout.
         run: |
