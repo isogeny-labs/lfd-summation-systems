@@ -1,0 +1,3 @@
+# Executed order-31 constant-twist receipt
+
+LFD-ECC2K130-NONGALOIS-COVER only; PR #316. Two source-bound #311 CI Rust gates pass all five tests; both original and twist nonsplit (c=0x19, c'=0x18). Overall CI failed (Lean and aggregate). Conditional predicted negative mod-four factors in `research/ecc2k130-nongalois-followup/sign-order31-twist-receipt-20261202/REPORT.md`; exact raw excerpts and CHECKPOINT.json retained. Workspace #260 indexed at proposal standing. Independent negative factor extraction and mathematical review remain open; no target verdict, new local run, timing or paid compute. Bounded writer released.
