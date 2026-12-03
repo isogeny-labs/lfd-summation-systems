@@ -60,7 +60,7 @@
     "peak": 1,
     "paid_compute": false
   },
-  "next": "Retrieve exact weighted BC gate receipt; then qualify sparse list construction/consumer against scalar and dense reference, with complete setup and shared BNC indexing. No frozen census until full meter and independent review.",
+  "next": "Implement and qualify setup-inclusive sparse vs dense controls, shared BNC indexing and remaining meter; no frozen census before review and full accounting.",
   "remaining": [
     "signed numerator",
     "precisions 4-6",
@@ -73,7 +73,7 @@
   ],
   "owner": "bounded writer released on final tracking update",
   "weighted_bc_alternative": {
-    "standing": "written proof and unexecuted small-control instrument; no full meter",
+    "standing": "three source-bound hosted small controls passed; no complete meter",
     "report_commit": "e3905775aa3f00c0b7f4930339922f4c4edf9364",
     "report_blob": "e6b6c5b09b0bbc542c694d87454c7828801c6bd0",
     "code_commit": "fb39e237d53011b228c7fa682755af87969644a8",
@@ -88,7 +88,7 @@
     "largest_row_residual_before_consumers": "281926-5a",
     "planned_matrix_pairs": 65536,
     "planned_tests": 3,
-    "executed_tests": 0,
+    "executed_tests": 3,
     "seed_manifest": [],
     "rust": "1.90.0",
     "compile_command": "rustc --test -O -C overflow-checks=yes -D warnings weighted_bc_controls.rs -o /tmp/weighted_bc_controls",
@@ -97,12 +97,17 @@
     "review": "self-review only",
     "qualification": {
       "gate_commit": "6f8da12308efc7292cc6f58eea81af6dc421eacf",
-      "workflow": 47208495966,
-      "status": "pending at observation",
+      "workflow": 47208736279,
+      "status": "weighted gate passed 3/3; overall CI failed publication guard line 105",
       "prior_workflow": 47198605824,
       "prior_job": 144583628390,
       "prior_disposition": "weighted gate absent; publication artifact guard failed",
-      "executed_weighted_tests": 0
+      "executed_weighted_tests": 3,
+      "job": 144620210715,
+      "source_head": "c55e468e08eb8a38bbf12168bf8c57bb46a762ce",
+      "source_sha256": "8772ea2bd943ddb4b87017eccde4c7784b65264ef1c34f5cc6e41e6dd6221929",
+      "receipt_blob": "89b262ca2ae8884fb41ab56a484dc120fae296fd",
+      "receipt_commit": "f4e1524e7e8d99fced651f4e3027f2e8f55decdb"
     }
   },
   "sparse_word_screen": {
@@ -113,6 +118,12 @@
     "dense_comparison": "D_j=width*(5*b1+2*b2+6*b3)",
     "setup_and_complete_meter": "not included; must separately charge",
     "seed_manifest": [],
-    "executed_tests": 0
+    "executed_tests": 0,
+    "setup_screen": {
+      "formula": "w*(2+I1+2*I3)+ell+I1*hcount+I3*tcount",
+      "scope": "conditional subtotal only; no sparse code execution",
+      "report_commit": "b6799d926b45a6b1852fb615eaa77b91e1b1c955",
+      "report_blob": "df6111aeeca4452016a8c06e05770c45e570fdd9"
+    }
   }
 }
