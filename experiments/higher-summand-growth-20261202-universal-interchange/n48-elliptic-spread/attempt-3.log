@@ -1,0 +1,25 @@
+ICFallDegrees/GrowthEllipticSpread.lean:60:2: error: failed to synthesize
+  AddMonoidHomClass ((shortCurve a b).FunctionField →+* (shortCurve (f a) (f b)).FunctionField) ?m.10233 ?m.10234
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.map_point_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.fieldMap_monomial_relation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.mapped_frobenius_exists_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.fieldDerivation_map_frobenius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

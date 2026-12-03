@@ -1,0 +1,35 @@
+{
+  "kind": "author_checkpoint_integrity_verification",
+  "source_path": "formal/ICFallDegrees/DifferentialWronskianValuation.lean",
+  "source_sha256": "0432bd9d3b68ccaa79cf9a7367b3edc9afe82e23cccd1b56adf625b56491019b",
+  "source_git_blob_sha1": "b519ee9a04eed099a1ba8f3800f9b6c403fe1c94",
+  "kernel_execution_owner": "interchange_proof",
+  "checks": {
+    "final_exit_zero": true,
+    "exact_source_blob_and_sha256": true,
+    "exact_log_and_manifest": true,
+    "exact_direct_project_dependencies": true,
+    "exact_ordered_selected_audits": true,
+    "selected_audits_count": 15,
+    "permitted_axioms_only": true,
+    "no_final_warnings_or_errors": true,
+    "no_source_placeholder_or_resource_override": true,
+    "no_lean_execution_by_author": true
+  },
+  "artifact_sha256": {
+    "formal/ICFallDegrees/DifferentialWronskianValuation.lean": "0432bd9d3b68ccaa79cf9a7367b3edc9afe82e23cccd1b56adf625b56491019b",
+    "formal/lake-manifest.json": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+    "formal/ICFallDegrees/DifferentialWronskianCofactors.lean": "7fcadac80fdc800595f3e1225ceb25209755b09dfd8aa21d4f663d04857ee613",
+    "formal/ICFallDegrees/DifferentialValuation.lean": "cc8a36e4dc8669dbf972790df7a7d9814ed39dcec522d431223dd4e358ccfdfb",
+    "formal/ICFallDegrees/GrowthEllipticDerivationInfinity.lean": "9e8cd7c7c960c1ed32929f57431c91b3274811b25c592079448b41860e560e63",
+    "formal/ICFallDegrees/GrowthEllipticDerivationLocal.lean": "869acbefc1edb1305baa184221a6ef3a792a2fcc80c598a9b6920fd7ba8408a4",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n41-wronskian-valuations/PROOF_MAP.md": "82667a583b647486dececfd124d53a95ce0e4dc4bef8644f33f0322764f81f71",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n41-wronskian-valuations/CHECKPOINT.md": "369898b76c04b59a8ab60168ebfe601ec154dc9149e20411c7b0ba5cd8b74068",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n41-wronskian-valuations/summary.json": "ac8e7d82533fe40d43d883d20b3861dd912a6304c5946ba0a140e4251d425512",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n41-wronskian-valuations/compile.log": "ca47a75bdf416ffa2496014dc10c56540569f2ae1783e3f9b54c2f171b0951cf",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n41-wronskian-valuations/attempt-1.log": "9baecc3c7e8c3ebc2d35b968ca7e7971dccfceb3bfb4552058030366e4ec6a79",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n41-wronskian-valuations/attempt-1-source-receipt.json": "4950ed1a49a3647abd710fb09b6892b4201d533b64139f35a1ecf4e4d47daec8",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n41-wronskian-valuations/attempt-2.log": "2cf72e9f5967ba1e106b56832679b9aad59445b7fd5d6f02b19ea5e691dde462"
+  },
+  "scope": "Integrity check of the supplied source-bound local qualification, not a new Lean execution or the separate independent semantic review."
+}

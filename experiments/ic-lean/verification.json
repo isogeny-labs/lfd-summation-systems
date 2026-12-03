@@ -3517,6 +3517,8 @@
   },
   "source_sha256": {
     "formal/ICFallDegrees.lean": "7ba14b9d4826c0bd043b4de5d5989494c85205a89df56364f4d0ec14963457aa",
+    "formal/N10PaddedInterchangeProbe.lean": "da12321091ea184113b65339f8869a0761aeeb05d1934fd95baa00ef66fecead",
+    "formal/N11PaddedInterchangeDescent.lean": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da",
     "formal/N8ActualCircuitSpreadAudit.lean": "1de48da30f3a0f1f40888cfc04d305a641f4341833ce7f03bfca43fd23b9de15",
     "formal/N8ActualCofactorCrossAudit.lean": "c719879862b7a7f488eebdce8ee9f31afafad3e7d5734741199e0314e82c73ef",
     "formal/N8ActualCofactorNonzeroAudit.lean": "ade9264de4c0a358052f11409a285ec66bb1ce4d1748f0bd48b812f4b5408f1d",
@@ -3807,7 +3809,7 @@
     "formal/ICFallDegrees/UnitInstance.lean": "7f3f799aa01a3fd1fe3c1f9cbdd1b873403692efc2f9eaeeed470d8f04bd067b",
     "formal/ICFallDegrees/VariableClosure.lean": "f07aa209c215186c0a4bc5e6345c2b914109c1712c0b2ecea3a27e8c4891dbb3",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
-    "formal/lakefile.toml": "6be5476955ad7be494a606f93b9f52a1ab5c2640e0c5937d3939f3ae2ced727a",
+    "formal/lakefile.toml": "3154dd0b93c15834d46e4d0a649f1418d74324957b39dc325e850663df92a4ec",
     "formal/lake-manifest.json": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
     "scripts/verify_lean_fall_degrees.py": "30e73945f10dfbdaabe076874579f272a06a545d8312b8165576839682a5b1f3"
   },

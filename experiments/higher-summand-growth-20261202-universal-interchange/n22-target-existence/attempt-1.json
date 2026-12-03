@@ -1,0 +1,10 @@
+{
+  "source_sha256": "bdb805d20fb5931410f4be30a979679e85d12310e5a1ea22ffccc99ae2d40a67",
+  "log_sha256": "2c5e77018d8db717dc8fbdd6070fc453fcf6e3c069b3f701f66c0f2f56ec5cfa",
+  "status": "failed",
+  "issues": [
+    "simplifier unfolds C before degree rewrite",
+    "nested tactic term indentation",
+    "unrestricted simp changes X-C 1 before degree rewrite"
+  ]
+}

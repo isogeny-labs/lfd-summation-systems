@@ -1,0 +1,399 @@
+⚠ [2817/3095] Replayed ICFallDegrees.FilteredSpan
+warning: ././././ICFallDegrees/FilteredSpan.lean:23:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.FilteredSpan.coefficient_rowMap':
+  [Nontrivial K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2822/3095] Replayed ICFallDegrees.HomogeneousFirstFall
+warning: ././././ICFallDegrees/HomogeneousFirstFall.lean:119:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.HomogeneousFirstFall.degree_and_top_of_add':
+  [Nontrivial K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2852/3095] Replayed ICFallDegrees.GrowthSecant
+warning: ././././ICFallDegrees/GrowthSecant.lean:96:26: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././ICFallDegrees/GrowthSecant.lean:96:26: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [2861/3095] Replayed ICFallDegrees.GrowthRationalLogNumerator
+warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:48:4: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:48:43: 'simp' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:49:10: 'simp' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:48:43: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:49:10: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [2874/3095] Replayed ICFallDegrees.GrowthRatFuncHigherLeibniz
+warning: ././././ICFallDegrees/GrowthRatFuncHigherLeibniz.lean:71:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././ICFallDegrees/GrowthRatFuncHigherLeibniz.lean:71:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [2881/3095] Replayed ICFallDegrees.GrowthPolynomialWronskianBasis
+info: ././././ICFallDegrees/GrowthPolynomialWronskianBasis.lean:244:0: 'ICFallDegrees.GrowthPolynomialWronskianBasis.polynomial_wronskian_ne_zero_of_basis_char_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthPolynomialWronskianBasis.lean:245:0: 'ICFallDegrees.GrowthPolynomialWronskianBasis.polynomial_wronskian_ne_zero_of_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2884/3095] Replayed ICFallDegrees.GrowthPrimeBoundedRationalWronskian
+info: ././././ICFallDegrees/GrowthPrimeBoundedRationalWronskian.lean:94:0: 'ICFallDegrees.GrowthPrimeBoundedRationalWronskian.polynomial_wronskian_ne_zero_of_independent_degree_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthPrimeBoundedRationalWronskian.lean:95:0: 'ICFallDegrees.GrowthPrimeBoundedRationalWronskian.rational_wronskian_ne_zero_of_bounded_polynomial_representatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2886/3095] Replayed ICFallDegrees.GrowthRatFuncModel
+warning: ././././ICFallDegrees/GrowthRatFuncModel.lean:61:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2895/3095] Replayed ICFallDegrees.GrowthActualCofactorQuotient
+warning: ././././ICFallDegrees/GrowthActualCofactorQuotient.lean:105:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././ICFallDegrees/GrowthActualCofactorQuotient.lean:112:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2902/3095] Replayed ICFallDegrees.GrowthPrimeE6BoxClearing
+warning: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:83:46: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:83:46: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:170:0: 'ICFallDegrees.GrowthPrimeE6BoxClearing.boxNumerator_natDegree_lt_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:171:0: 'ICFallDegrees.GrowthPrimeE6BoxClearing.box_wronskian_ne_zero_of_box_char_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:173:0: 'ICFallDegrees.GrowthPrimeE6BoxClearing.boxDenominator_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:174:0: 'ICFallDegrees.GrowthPrimeE6BoxClearing.box_monomial_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:175:0: 'ICFallDegrees.GrowthPrimeE6BoxClearing.boxNumerator_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:176:0: 'ICFallDegrees.GrowthPrimeE6BoxClearing.box_wronskian_ne_zero_of_degree_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2903/3095] Replayed ICFallDegrees.GrowthPrimeE6BoxCofactor
+info: ././././ICFallDegrees/GrowthPrimeE6BoxCofactor.lean:64:0: 'ICFallDegrees.GrowthPrimeE6BoxCofactor.e6_cofactor_ne_zero_of_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthPrimeE6BoxCofactor.lean:65:0: 'ICFallDegrees.GrowthPrimeE6BoxCofactor.e6_cofactor_nonzero_and_degree_of_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2904/3095] Replayed ICFallDegrees.GrowthPrimeE6BoxCofactorRatio
+warning: ././././ICFallDegrees/GrowthPrimeE6BoxCofactorRatio.lean:91:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././ICFallDegrees/GrowthPrimeE6BoxCofactorRatio.lean:100:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: ././././ICFallDegrees/GrowthPrimeE6BoxCofactorRatio.lean:102:0: 'ICFallDegrees.GrowthPrimeE6BoxCofactorRatio.e6_cofactor_ratio_of_box_replacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2905/3095] Replayed ICFallDegrees.GrowthPrimeE6BoxReplacementGap
+info: ././././ICFallDegrees/GrowthPrimeE6BoxReplacementGap.lean:61:0: 'ICFallDegrees.GrowthPrimeE6BoxReplacementGap.e6_box_replacement_l1_le_four_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2907/3095] Replayed ICFallDegrees.GrowthCircuitErasedBasis
+warning: ././././ICFallDegrees/GrowthCircuitErasedBasis.lean:47:5: unused variable `hx`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [2910/3095] Replayed ICFallDegrees.GrowthPrimeE6BoxCircuitPair
+info: ././././ICFallDegrees/GrowthPrimeE6BoxCircuitPair.lean:73:0: 'ICFallDegrees.GrowthPrimeE6BoxCircuitPair.e6_bounded_circuit_pair_le_four_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2911/3095] Replayed ICFallDegrees.GrowthBoxSpread
+info: ././././ICFallDegrees/GrowthBoxSpread.lean:150:0: 'ICFallDegrees.GrowthBoxSpread.circuit_sigma_lt_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthBoxSpread.lean:151:0: 'ICFallDegrees.GrowthBoxSpread.fei_of_box_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2912/3095] Replayed ICFallDegrees.GrowthCircuitPairBound
+warning: ././././ICFallDegrees/GrowthCircuitPairBound.lean:57:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [2914/3095] Replayed ICFallDegrees.GrowthPrimeE6NativeBoxSpread
+info: ././././ICFallDegrees/GrowthPrimeE6NativeBoxSpread.lean:71:0: 'ICFallDegrees.GrowthPrimeE6NativeBoxSpread.e6_native_box_spread' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2915/3095] Replayed ICFallDegrees.GrowthPrimeBoxCircuitTransfer
+info: ././././ICFallDegrees/GrowthPrimeBoxCircuitTransfer.lean:56:0: 'ICFallDegrees.GrowthPrimeBoxCircuitTransfer.fixed_e6_box_spread_of_circuit_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2926/3095] Replayed ICFallDegrees.ScalarExtensionTransport
+warning: ././././ICFallDegrees/ScalarExtensionTransport.lean:73:6: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+ℹ [2930/3095] Replayed ICFallDegrees.GrowthPrimeBoxNonmembership
+info: ././././ICFallDegrees/GrowthPrimeBoxNonmembership.lean:89:0: 'ICFallDegrees.GrowthPrimeBoxNonmembership.e6_not_one_of_box_spread' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthPrimeBoxNonmembership.lean:90:0: 'ICFallDegrees.GrowthPrimeBoxNonmembership.e6_not_one_of_bounded_circuit_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2931/3095] Replayed ICFallDegrees.GrowthPrimeE6NativeNonmembership
+warning: ././././ICFallDegrees/GrowthPrimeE6NativeNonmembership.lean:45:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: ././././ICFallDegrees/GrowthPrimeE6NativeNonmembership.lean:62:0: 'ICFallDegrees.GrowthPrimeE6NativeNonmembership.e6_native_box_spread_large_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthPrimeE6NativeNonmembership.lean:63:0: 'ICFallDegrees.GrowthPrimeE6NativeNonmembership.e6_not_one_of_large_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2932/3095] Replayed ICFallDegrees.GrowthRationalPrimeNative
+info: ././././ICFallDegrees/GrowthRationalPrimeNative.lean:462:0: 'ICFallDegrees.GrowthRationalPrimeNative.parameter_native_box_spread' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthRationalPrimeNative.lean:463:0: 'ICFallDegrees.GrowthRationalPrimeNative.not_one_of_large_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2933/3095] Replayed ICFallDegrees.SummandGrowthTransfer
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:365:0: 'ICFallDegrees.SummandGrowthTransfer.map_closure_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:366:0: 'ICFallDegrees.SummandGrowthTransfer.not_one_of_specialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:367:0: 'ICFallDegrees.SummandGrowthTransfer.no_lfd_bound_of_specialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:368:0: 'ICFallDegrees.SummandGrowthTransfer.prime_growth_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:369:0: 'ICFallDegrees.SummandGrowthTransfer.order_two_pair_specialization' depends on axioms: [propext, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:370:0: 'ICFallDegrees.SummandGrowthTransfer.pairIterate_closed' depends on axioms: [propext]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:371:0: 'ICFallDegrees.SummandGrowthTransfer.card_sumTargets_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:372:0: 'ICFallDegrees.SummandGrowthTransfer.exists_target_outside_sums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:373:0: 'ICFallDegrees.SummandGrowthTransfer.normalized_square_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:374:0: 'ICFallDegrees.SummandGrowthTransfer.nf_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:375:0: 'ICFallDegrees.SummandGrowthTransfer.actual_normal_power_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:376:0: 'ICFallDegrees.SummandGrowthTransfer.binary_weight_power_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:377:0: 'ICFallDegrees.SummandGrowthTransfer.prime_input_power_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:378:0: 'ICFallDegrees.SummandGrowthTransfer.binaryLift_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:379:0: 'ICFallDegrees.SummandGrowthTransfer.binaryLift_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:380:0: 'ICFallDegrees.SummandGrowthTransfer.binaryLift_s3_power_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:475:0: 'ICFallDegrees.SummandGrowthTransfer.normalForm_rawEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:558:0: 'ICFallDegrees.SummandGrowthTransfer.raw_normalized_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:559:0: 'ICFallDegrees.SummandGrowthTransfer.actual_s3_power_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:560:0: 'ICFallDegrees.SummandGrowthTransfer.prime_input_power_derived' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2934/3095] Replayed N8PaddedResultantProbe
+info: ././././N8PaddedResultantProbe.lean:868:0: 'HigherSummandPaddedProbe.map_paddedMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:869:0: 'HigherSummandPaddedProbe.map_paddedResultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:870:0: 'HigherSummandPaddedProbe.matrix_two_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:872:0: 'HigherSummandPaddedProbe.natDegree_det_le_rowWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:873:0: 'HigherSummandPaddedProbe.sum_rowWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:874:0: 'HigherSummandPaddedProbe.paddedMatrix_degree_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:875:0: 'HigherSummandPaddedProbe.natDegree_paddedResultant_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:877:0: 'HigherSummandPaddedProbe.X_mul_newtonPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:878:0: 'HigherSummandPaddedProbe.newtonCoeff_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:879:0: 'HigherSummandPaddedProbe.newtonCoeff_diagonal' depends on axioms: [propext]
+info: ././././N8PaddedResultantProbe.lean:880:0: 'HigherSummandPaddedProbe.newtonTerm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:881:0: 'HigherSummandPaddedProbe.newtonTerm_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:882:0: 'HigherSummandPaddedProbe.newton_sum_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:883:0: 'HigherSummandPaddedProbe.newton_power_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:934:0: 'HigherSummandPaddedProbe.newton_power_expand_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:935:0: 'HigherSummandPaddedProbe.weightedNewtonCoeff_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:936:0: 'HigherSummandPaddedProbe.weightedNewtonCoeff_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:937:0: 'HigherSummandPaddedProbe.paddedPolynomial_mul_newtonPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:939:0: 'HigherSummandPaddedProbe.coeff_paddedPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:940:0: 'HigherSummandPaddedProbe.newtonPrefix_coeff_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:941:0: 'HigherSummandPaddedProbe.newtonPrefix_coeff_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:942:0: 'HigherSummandPaddedProbe.paddedMatrix_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:943:0: 'HigherSummandPaddedProbe.paddedMatrix_bottom_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:945:0: 'HigherSummandPaddedProbe.newtonBasisMatrix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:946:0: 'HigherSummandPaddedProbe.newtonBasisMatrix_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:947:0: 'HigherSummandPaddedProbe.newtonBasisMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:948:0: 'HigherSummandPaddedProbe.newtonRowMatrix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:949:0: 'HigherSummandPaddedProbe.newtonRowMatrix_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:950:0: 'HigherSummandPaddedProbe.newtonRowMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:951:0: 'HigherSummandPaddedProbe.newtonProductMatrix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:952:0: 'HigherSummandPaddedProbe.newtonProductMatrix_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:953:0: 'HigherSummandPaddedProbe.newtonProductMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:954:0: 'HigherSummandPaddedProbe.paddedResultant_of_newton_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:1051:0: 'HigherSummandPaddedProbe.newtonPrefix_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:1052:0: 'HigherSummandPaddedProbe.shiftedNewtonRowMatrix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:1053:0: 'HigherSummandPaddedProbe.shiftedNewtonRowMatrix_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:1054:0: 'HigherSummandPaddedProbe.shiftedNewtonRowMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:1055:0: 'HigherSummandPaddedProbe.paddedResultant_of_shifted_newton_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:1056:0: 'HigherSummandPaddedProbe.old_newton_factorization_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2935/3095] Replayed N9PaddedRootProduct
+info: ././././N9PaddedRootProduct.lean:251:0: 'HigherSummandPaddedProbe.polynomial_descending_reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N9PaddedRootProduct.lean:252:0: 'HigherSummandPaddedProbe.descending_product_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:253:0: 'HigherSummandPaddedProbe.shiftedNewton_mul_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:254:0: 'HigherSummandPaddedProbe.shiftedNewton_mul_bottom_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:255:0: 'HigherSummandPaddedProbe.newtonProduct_mul_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:256:0: 'HigherSummandPaddedProbe.newtonProduct_mul_bottom_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:257:0: 'HigherSummandPaddedProbe.shifted_newton_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:258:0: 'HigherSummandPaddedProbe.paddedResultant_split_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:259:0: 'HigherSummandPaddedProbe.paddedResultant_split_root_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2936/3095] Replayed N10PaddedInterchangeProbe
+info: ././././N10PaddedInterchangeProbe.lean:176:0: 'HigherSummandPaddedProbe.paddedPolynomial_natDegree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:177:0: 'HigherSummandPaddedProbe.paddedPolynomial_reconstruct_of_natDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:178:0: 'HigherSummandPaddedProbe.eval_paddedResultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:179:0: 'HigherSummandPaddedProbe.interchangeLeftInner_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:180:0: 'HigherSummandPaddedProbe.interchangeRightInner_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:181:0: 'HigherSummandPaddedProbe.interchange_eval_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:182:0: 'HigherSummandPaddedProbe.interchangeLeftInner_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:183:0: 'HigherSummandPaddedProbe.interchangeRightInner_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:184:0: 'HigherSummandPaddedProbe.interchange_scalar_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:185:0: 'HigherSummandPaddedProbe.interchange_oriented_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:324:0: 'HigherSummandPaddedProbe.padded_rotate_pow_val' depends on axioms: [propext, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:325:0: 'HigherSummandPaddedProbe.padded_rotate_block_val' depends on axioms: [propext, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:326:0: 'HigherSummandPaddedProbe.padded_swap_matrix' depends on axioms: [propext, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:327:0: 'HigherSummandPaddedProbe.padded_rotate_even_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:328:0: 'HigherSummandPaddedProbe.paddedResultant_swap_even_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:329:0: 'HigherSummandPaddedProbe.interchange_canonical_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:330:0: 'HigherSummandPaddedProbe.padded_odd_swap_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2937/3095] Replayed N11PaddedInterchangeDescent
+info: ././././N11PaddedInterchangeDescent.lean:214:0: 'HigherSummandPaddedProbe.map_paddedPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:215:0: 'HigherSummandPaddedProbe.map_interchangeQw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:216:0: 'HigherSummandPaddedProbe.map_interchangeQz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:217:0: 'HigherSummandPaddedProbe.map_interchangeLeftInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:218:0: 'HigherSummandPaddedProbe.map_interchangeRightInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:219:0: 'HigherSummandPaddedProbe.map_interchangeCanonicalInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:220:0: 'HigherSummandPaddedProbe.map_interchangeLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:221:0: 'HigherSummandPaddedProbe.map_interchangeCanonicalRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:222:0: 'HigherSummandPaddedProbe.newtonPrefix_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:223:0: 'HigherSummandPaddedProbe.paddedPolynomial_natDegree_of_top_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:224:0: 'HigherSummandPaddedProbe.exists_newtonPrefix_factorization_of_splits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:225:0: 'HigherSummandPaddedProbe.interchange_canonical_of_top_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:226:0: 'HigherSummandPaddedProbe.interchange_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3314/3327] Built N26OrderTwoTargetTransport
+info: ././././N26OrderTwoTargetTransport.lean:76:0: 'HigherSummandTargetTransport.source_target_eq_rationalZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N26OrderTwoTargetTransport.lean:77:0: 'HigherSummandTargetTransport.order_two_curve_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N26OrderTwoTargetTransport.lean:78:0: 'HigherSummandTargetTransport.order_two_target_guards' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N26OrderTwoTargetTransport.lean:79:0: 'HigherSummandTargetTransport.e0_target_transport_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3315/3327] Built N17PaddedDegreeReduction
+info: ././././N17PaddedDegreeReduction.lean:108:0: 'HigherSummandPaddedProbe.paddedMatrix_succ_two_firstColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N17PaddedDegreeReduction.lean:109:0: 'HigherSummandPaddedProbe.paddedMatrix_succ_two_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N17PaddedDegreeReduction.lean:110:0: 'HigherSummandPaddedProbe.paddedResultant_succ_left_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N17PaddedDegreeReduction.lean:111:0: 'HigherSummandPaddedProbe.paddedResultant_coeff_add_padding_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N17PaddedDegreeReduction.lean:112:0: 'HigherSummandPaddedProbe.paddedResultant_coeff_padding_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3316/3327] Built N13PaddedPowerEvaluation
+info: ././././N13PaddedPowerEvaluation.lean:60:0: 'HigherSummandPaddedProbe.newtonPrefix_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N13PaddedPowerEvaluation.lean:61:0: 'HigherSummandPaddedProbe.scalar_linear_power_natDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N13PaddedPowerEvaluation.lean:62:0: 'HigherSummandPaddedProbe.paddedResultant_even_linear_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N13PaddedPowerEvaluation.lean:63:0: 'HigherSummandPaddedProbe.paddedResultant_quadratic_linear_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N13PaddedPowerEvaluation.lean:64:0: 'HigherSummandPaddedProbe.paddedResultant_quartic_linear_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3317/3327] Built N24PrimeProgression
+info: ././././N24PrimeProgression.lean:59:0: 'HigherSummandPrimeSupply.progression_residue_mod_three' depends on axioms: [propext]
+info: ././././N24PrimeProgression.lean:60:0: 'HigherSummandPrimeSupply.progression_residue_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N24PrimeProgression.lean:61:0: 'HigherSummandPrimeSupply.exists_prime_gt_two_pow_dvd_sub_one_mod_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3318/3327] Built N12SummationRecursion
+info: ././././N12SummationRecursion.lean:235:0: 'HigherSummandPaddedProbe.map_quadraticCoeffs' depends on axioms: [propext]
+info: ././././N12SummationRecursion.lean:236:0: 'HigherSummandPaddedProbe.paddedPolynomial_quadraticCoeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:237:0: 'HigherSummandPaddedProbe.coeff_paddedPolynomial_quadraticCoeffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N12SummationRecursion.lean:238:0: 'HigherSummandRecursion.map_s3Coeffs' depends on axioms: [propext, Quot.sound]
+info: ././././N12SummationRecursion.lean:239:0: 'HigherSummandRecursion.map_s3Polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:240:0: 'HigherSummandRecursion.s3Polynomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:241:0: 'HigherSummandRecursion.s3Polynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:242:0: 'HigherSummandRecursion.s3_swap_first' depends on axioms: [propext, Quot.sound]
+info: ././././N12SummationRecursion.lean:243:0: 'HigherSummandRecursion.s3_swap_last' depends on axioms: [propext, Quot.sound]
+info: ././././N12SummationRecursion.lean:244:0: 'HigherSummandRecursion.map_s3Tensor' depends on axioms: [propext, Quot.sound]
+info: ././././N12SummationRecursion.lean:245:0: 'HigherSummandRecursion.s3Tensor_symm' depends on axioms: [propext]
+info: ././././N12SummationRecursion.lean:246:0: 'HigherSummandRecursion.interchangeQw_s3Tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:247:0: 'HigherSummandRecursion.interchangeQz_s3Tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:248:0: 'HigherSummandRecursion.summationPolynomial_succ_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:249:0: 'HigherSummandRecursion.map_summationPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:250:0: 'HigherSummandRecursion.summationPolynomial_congr_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:251:0: 'HigherSummandRecursion.summationPolynomial_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:252:0: 'HigherSummandRecursion.summationPolynomial_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:253:0: 'HigherSummandRecursion.summationPolynomial_C_eval_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:254:0: 'HigherSummandRecursion.summationValue_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:255:0: 'HigherSummandRecursion.map_summationValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:256:0: 'HigherSummandRecursion.summationValue_congr_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:257:0: 'HigherSummandRecursion.summationValue_succ_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:258:0: 'HigherSummandRecursion.summationValue_update_C_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3319/3327] Built N18S3Nonvanishing
+info: ././././N18S3Nonvanishing.lean:92:0: 'HigherSummandRecursion.s3Polynomial_eq_zero_forces_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N18S3Nonvanishing.lean:93:0: 'HigherSummandRecursion.s3Polynomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N18S3Nonvanishing.lean:94:0: 'HigherSummandRecursion.characteristic_two_nonzero_disc_zero_s3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3320/3327] Built N20SummationNonvanishing
+info: ././././N20SummationNonvanishing.lean:139:0: 'HigherSummandPaddedProbe.map_newtonPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N20SummationNonvanishing.lean:140:0: 'HigherSummandRecursion.s3Tensor_root_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N20SummationNonvanishing.lean:141:0: 'HigherSummandRecursion.interchangeLeftInner_s3_ne_zero_of_splits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N20SummationNonvanishing.lean:142:0: 'HigherSummandRecursion.summationPolynomial_ne_zero_of_isAlgClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N20SummationNonvanishing.lean:143:0: 'HigherSummandRecursion.summationPolynomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3321/3327] Built N8S4SymmetryProbe
+warning: ././././N8S4SymmetryProbe.lean:50:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: ././././N8S4SymmetryProbe.lean:111:0: 'HigherSummandS4Probe.det_quadratic_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8S4SymmetryProbe.lean:112:0: 'HigherSummandS4Probe.swap_first' depends on axioms: [propext, Quot.sound]
+info: ././././N8S4SymmetryProbe.lean:113:0: 'HigherSummandS4Probe.swap_last' depends on axioms: [propext, Quot.sound]
+info: ././././N8S4SymmetryProbe.lean:114:0: 'HigherSummandS4Probe.swap_middle' depends on axioms: [propext, Quot.sound]
+info: ././././N8S4SymmetryProbe.lean:115:0: 'HigherSummandS4Probe.matrix_eq_s4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8S4SymmetryProbe.lean:116:0: 'HigherSummandS4Probe.matrix_swap_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3322/3327] Built N14SummationGrouping
+info: ././././N14SummationGrouping.lean:94:0: 'HigherSummandRecursion.paddedResultant_s3_s3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N14SummationGrouping.lean:95:0: 'HigherSummandRecursion.summationValue_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N14SummationGrouping.lean:96:0: 'HigherSummandRecursion.canonical_s3_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N14SummationGrouping.lean:97:0: 'HigherSummandRecursion.summationValue_grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N14SummationGrouping.lean:98:0: 'HigherSummandRecursion.s4_order_two_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N14SummationGrouping.lean:99:0: 'HigherSummandRecursion.summationValue_order_two_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3323/3327] Built N16SummationSymmetry
+info: ././././N16SummationSymmetry.lean:181:0: 'HigherSummandRecursion.summationValue_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N16SummationSymmetry.lean:182:0: 'HigherSummandRecursion.sequenceOfFin_apply' depends on axioms: [propext]
+info: ././././N16SummationSymmetry.lean:183:0: 'HigherSummandRecursion.summationTuple_of_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N16SummationSymmetry.lean:184:0: 'HigherSummandRecursion.summationTuple_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N16SummationSymmetry.lean:185:0: 'HigherSummandRecursion.summationTuple_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N16SummationSymmetry.lean:186:0: 'HigherSummandRecursion.summationValue_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3324/3327] Built N19NativeRecursionBridge
+info: ././././N19NativeRecursionBridge.lean:54:0: 'HigherSummandRecursion.sequenceOfFin_rotate_block' depends on axioms: [propext, Quot.sound]
+info: ././././N19NativeRecursionBridge.lean:55:0: 'HigherSummandRecursion.summationValue_first_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3325/3327] Built N22FiniteFieldTarget
+info: ././././N22FiniteFieldTarget.lean:185:0: 'HigherSummandFiniteTarget.cube_surjective_of_coprime_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N22FiniteFieldTarget.lean:186:0: 'HigherSummandFiniteTarget.exists_curve_point_avoiding_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N22FiniteFieldTarget.lean:187:0: 'HigherSummandFiniteTarget.exists_curve_point_avoiding_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N22FiniteFieldTarget.lean:188:0: 'HigherSummandFiniteTarget.exists_summation_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N22FiniteFieldTarget.lean:189:0: 'HigherSummandFiniteTarget.characteristic_five_no_exceptional_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3326/3327] Built N21SummationPairSpecialization
+info: ././././N21SummationPairSpecialization.lean:178:0: 'HigherSummandRecursion.two_pow_pair_stage' depends on axioms: [propext, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:179:0: 'HigherSummandRecursion.summationValue_order_two_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:180:0: 'HigherSummandRecursion.summationValue_order_two_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:181:0: 'HigherSummandRecursion.sequenceOfFin_swap_val' depends on axioms: [propext, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:182:0: 'HigherSummandRecursion.pairSourceSequence_swap_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:183:0: 'HigherSummandRecursion.pairSourceSequence_move_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:184:0: 'HigherSummandRecursion.pairSourceSequence_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:185:0: 'HigherSummandRecursion.pairSource_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:186:0: 'HigherSummandRecursion.pairSource_odd_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:187:0: 'HigherSummandRecursion.s3_one_linear_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:188:0: 'HigherSummandRecursion.s4_order_two_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:189:0: 'HigherSummandRecursion.pairSource_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.

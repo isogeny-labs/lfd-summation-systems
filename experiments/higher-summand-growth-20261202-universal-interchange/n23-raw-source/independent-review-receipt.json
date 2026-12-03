@@ -1,0 +1,39 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T08:25:54.193012+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root/runtime_restore",
+  "parent_pr": 365,
+  "verdict": "pass for literal raw source, exact parity identities, outer-normal-form transport and conditional actual-input LFD adapters",
+  "source_path": "formal/ICFallDegrees/HigherSummandRaw.lean",
+  "source_sha256": "275a2174bb3458b4b84effb0fa804a2ef1001235902f133f4dd1e31bc9787ae4",
+  "source_git_blob_sha1": "7683756fcdb41112241c9b5241d37cb0ea779488",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 13,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "raw_is_literal_N12_recursion_over_MvPolynomial": true,
+    "eval_raw_matches_N22_prefix_family": true,
+    "target_at_index_j_plus_two_and_prefix_locality": true,
+    "parity_scalars_powers_and_translated_target_exact": true,
+    "odd_field_identity_mapped_into_coefficient_ring": true,
+    "zero_scalar_factors_allowed": true,
+    "chain_rows_and_depths_preserved": true,
+    "source_chain_ideal_transports_to_target_ideal": true,
+    "outer_target_normal_form_retained": true,
+    "normal_form_congruence_needs_no_degree_premise": true,
+    "strict_no_wrap_only_for_surviving_slice_at_k_ge_m": true,
+    "source_cutoff_degree_bounds_target_normal_form": true,
+    "prime_ideal_hX_FEI_and_unit_remain_explicit": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "e7d3c729cc812e004dd9bc438d7d72b446d7cc5ceb8168979f5c8c3aa5108e40",
+    "summary.json": "6a6a0dd16cbff48ddfd992dad915774a85f59c3ae63bc362c46852a245d706e7",
+    "compile.log": "ac27fc48b2e49da3612212b72dcd32ebb141d3d8dc16d36b0943d53db809e4f6"
+  },
+  "scope": "Source normalization/slice and conditional growth only; model/FEI and native producer execution remain separate."
+}

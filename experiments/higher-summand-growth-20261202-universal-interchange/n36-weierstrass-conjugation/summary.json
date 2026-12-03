@@ -1,0 +1,114 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/WeierstrassConjugation.olean",
+    "ICFallDegrees/WeierstrassConjugation.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 7.797,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/WeierstrassConjugation.lean",
+  "source_sha256": "935864f0f0b494fa0d05b68ce861025633aeb16530d365a82bbbb463eafa2ecb",
+  "source_git_blob_sha1": "fbdf500ad75e81f20e2c7a2bb074b9f57395eb15",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/GrowthNonTorsionTargetLocal.lean": "1fb1bd5b64ecefb0c7329abbed6c6bb28806ae9eb80d296f3796cdeb92f5c0ee"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "4d5044fa5ea7e60e11b4b8c33d525e02d6aef91e704a599809890393b825eeb8",
+  "declaration_count": 16,
+  "declaration_axioms": {
+    "ICFallDegrees.WeierstrassConjugation.aeval_mk_eq_mk_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.polynomial_comp_negPolynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.negPolynomial_comp_negPolynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_Y": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_involutive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.mul_coordinateConjugation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.pointEval_coordinateConjugation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.fieldConjugation_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.fieldConjugation_involutive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.fieldConjugation_polynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.fieldConjugation_X": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.fieldConjugation_Y": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.WeierstrassConjugation.fraction_mul_fieldConjugation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

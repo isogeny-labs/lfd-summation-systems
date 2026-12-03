@@ -1,0 +1,131 @@
+ICFallDegrees/GrowthEllipticBranchLocal.lean:61:2: error: 'change' tactic failed, pattern
+  fieldY W ^ 2 = (fieldX W - (constants W) t) * (fieldX W ^ 2 + (constants W) t * fieldX W + (constants W) (t ^ 2 + a))
+is not definitionally equal to target
+  (algebraMap W.CoordinateRing W.FunctionField) (coordinateY (shortCurve a b)) ^ 2 =
+    ((algebraMap W.CoordinateRing W.FunctionField) (coordinateX (shortCurve a b)) -
+        (algebraMap W.CoordinateRing W.FunctionField) ((algebraMap K (shortCurve a b).CoordinateRing) t)) *
+      ((algebraMap W.CoordinateRing W.FunctionField) (coordinateX (shortCurve a b)) ^ 2 +
+          (algebraMap W.CoordinateRing W.FunctionField) ((algebraMap K (shortCurve a b).CoordinateRing) t) *
+            (algebraMap W.CoordinateRing W.FunctionField) (coordinateX (shortCurve a b)) +
+        ((algebraMap W.CoordinateRing W.FunctionField) ((algebraMap K (shortCurve a b).CoordinateRing) t) ^ 2 +
+          (algebraMap W.CoordinateRing W.FunctionField) ((algebraMap K (shortCurve a b).CoordinateRing) a)))
+ICFallDegrees/GrowthEllipticBranchLocal.lean:76:31: error: unsolved goals
+case hroot
+K : Type u_1
+inst✝ : Field K
+a b t : K
+hroot : cubic a b t = 0
+hder : 3 * t ^ 2 + a ≠ 0
+⊢ cubic a b t = 0
+ICFallDegrees/GrowthEllipticBranchLocal.lean:99:10: error: unknown constant 'Set.image_insert'
+ICFallDegrees/GrowthEllipticBranchLocal.lean:97:15: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+a b t : K
+hroot : cubic a b t = 0
+hder : 3 * t ^ 2 + a ≠ 0
+W : WeierstrassCurve.Affine K := shortCurve a b
+B : Type u_1 := BranchLocalRing a b t hroot
+f : W.CoordinateRing →+* B := algebraMap W.CoordinateRing B
+⊢ Ideal.span (⇑f '' {CoordinateRing.XClass W t, coordinateY W}) =
+    Ideal.span {f (CoordinateRing.XClass W t), f (coordinateY W)}
+ICFallDegrees/GrowthEllipticBranchLocal.lean:109:75: error: numerals are data in Lean, but the expected type is a proposition
+  ?m.23038 ∈ ?m.23037 : Prop
+ICFallDegrees/GrowthEllipticBranchLocal.lean:109:81: error: application type mismatch
+  @decide ℕ
+argument
+  ℕ
+has type
+  Type : Type 1
+but is expected to have type
+  Prop : Type
+ICFallDegrees/GrowthEllipticBranchLocal.lean:109:33: error: application type mismatch
+  @Ideal.pow_mem_of_mem ?m.22769 ?m.22770 (Ideal.subset_span (Set.mem_singleton ?m.22850))
+argument
+  Ideal.subset_span (Set.mem_singleton ?m.22850)
+has type
+  ?m.22850 ∈ ↑(Ideal.span {?m.22850}) : Prop
+but is expected to have type
+  Ideal ?m.22769 : Type ?u.22768
+ICFallDegrees/GrowthEllipticBranchLocal.lean:191:45: error: unsolved goals
+case hroot
+K : Type u_1
+inst✝ : Field K
+a b t : K
+hroot : cubic a b t = 0
+hder : 3 * t ^ 2 + a ≠ 0
+W : WeierstrassCurve.Affine K := shortCurve a b
+v : Valuation (shortCurve a b).FunctionField ℤₘ₀ := branchValuation a b t hroot hder
+f : W.CoordinateRing →+* W.FunctionField := algebraMap W.CoordinateRing W.FunctionField
+⊢ cubic a b t = 0
+ICFallDegrees/GrowthEllipticBranchLocal.lean:198:34: error: unknown constant 'Multiplicative.ofAdd_nsmul'
+ICFallDegrees/GrowthEllipticBranchLocal.lean:186:42: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+a b t : K
+hroot : cubic a b t = 0
+hder : 3 * t ^ 2 + a ≠ 0
+W : WeierstrassCurve.Affine K := shortCurve a b
+v : Valuation (shortCurve a b).FunctionField ℤₘ₀ := branchValuation a b t hroot hder
+f : W.CoordinateRing →+* W.FunctionField := algebraMap W.CoordinateRing W.FunctionField
+hunit : v (f (branchFactor a b t)) = 1
+he : fieldY W ^ 2 = (fieldX W - (constants W) t) * f (branchFactor a b t)
+hv : ↑(Multiplicative.ofAdd (-1)) ^ 2 = v (fieldX W - (constants W) t)
+⊢ Multiplicative.ofAdd 1 ^ 2 = Multiplicative.ofAdd 2
+ICFallDegrees/GrowthEllipticBranchLocal.lean:214:6: error: type mismatch, term
+  Eq.symm hR
+after simplification has type
+  0 = evalEval t 0 (polynomial { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := a, a₆ := b }) : Prop
+but is expected to have type
+  t ^ 3 + a * t + b = 0 : Prop
+ICFallDegrees/GrowthEllipticBranchLocal.lean:217:6: error: type mismatch, term
+  h.right
+after simplification has type
+  ¬-a + -(3 * t ^ 2) = 0 : Prop
+but is expected to have type
+  ¬3 * t ^ 2 + a = 0 : Prop
+'ICFallDegrees.GrowthEllipticBranchLocal.branchEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticBranchLocal.branchFactor_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticBranchLocal.branch_factor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBranchLocal.branchFactor_isUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_maximal_principal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBranchLocal.branchParameter_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_not_field' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_dvr' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_Y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_unit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_X_sub' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_constant' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBranchLocal.allPointLocal_dvr' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

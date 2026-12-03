@@ -1,0 +1,34 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T07:55:57.148094+00:00",
+  "reviewer": "/root/interchange_review",
+  "parent_pr": 365,
+  "verdict": "pass for exact left-padding factors over arbitrary commutative rings",
+  "source_path": "formal/N17PaddedDegreeReduction.lean",
+  "source_sha256": "33177eb52181f68f2244e53e2c9f835e33e138a5f1f5ca892fc76552d6276864",
+  "source_git_blob_sha1": "34738fdae4c438a2fbe0d8a8241b39e56b9dffde",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 5,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "first_column_only_zero_based_row_two": true,
+    "cofactor_sign_positive": true,
+    "minor_keeps_row_order": true,
+    "minor_boundary_uses_top_coefficient_zero": true,
+    "natDegree_le_r_le_d_retained": true,
+    "difference_exponent_not_actual_degree_assumption": true,
+    "degree_zero_and_zero_polynomial_handled": true,
+    "G_two_zero_and_zero_ring_handled": true,
+    "no_cancellation_or_domain_assumption": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "8eb86daa4f1e8bd34a2b504fce012a9dff122a6fc0eed9a609ee235a0c9b3e13",
+    "summary.json": "aa1b48a1c3971803f56808650686ab09ea1f911e962c137fd8206a8cd97ba330",
+    "compile.log": "cb8e4ec6eb8f51ef440eda2cd0aeaca58c35047a2aa9843351522731a5a797e7"
+  },
+  "scope": "Exact determinant identity only; nonvanishing of either factor, target existence and growth are separate."
+}

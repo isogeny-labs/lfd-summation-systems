@@ -1,0 +1,70 @@
+ICFallDegrees/GrowthEllipticFrobenius.lean:68:6: error: type mismatch, term
+  hbpow
+after simplification has type
+  ↑b ^ p = x ^ p : Prop
+but is expected to have type
+  (FiniteField.frobeniusAlgHom (ZMod p) F).toRingHom ↑b = (FiniteField.frobeniusAlgHom (ZMod p) F).toRingHom x : Prop
+ICFallDegrees/GrowthEllipticFrobenius.lean:71:4: error: unknown constant 'Polynomial.X_pow_sub_C_irreducible_of_prime'
+ICFallDegrees/GrowthEllipticFrobenius.lean:75:4: error: tactic 'rfl' failed, the left-hand side
+  x ^ p - (algebraMap (↥Fp) F) xp
+is not definitionally equal to the right-hand side
+  0
+p : ℕ
+inst✝² : Fact (Nat.Prime p)
+F : Type u_1
+inst✝¹ : Field F
+inst✝ : Algebra (ZMod p) F
+x : F
+hx : x ∉ frobeniusField p F
+hgen : (↥(frobeniusField p F))⟮x⟯ = ⊤
+Fp : IntermediateField (ZMod p) F := frobeniusField p F
+xp : ↥Fp := ⟨x ^ p, ⋯⟩
+P : (↥Fp)[X] := X ^ p - C xp
+hnoroot : ∀ (b : ↥Fp), b ^ p ≠ xp
+hirr : Irreducible P
+hmonic : P.Monic
+⊢ x ^ p - (algebraMap (↥Fp) F) xp = 0
+ICFallDegrees/GrowthEllipticFrobenius.lean:112:38: error: invalid `▸` notation, failed to compute motive for the substitution
+'ICFallDegrees.GrowthEllipticFrobenius.mem_frobeniusField_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.pow_mem_frobeniusField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.derivation_pow_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.derivation_eq_zero_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.not_mem_of_derivation_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.finrank_frobenius_of_adjoin' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.derivationConstants_eq_bot_of_finrank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.derivation_eq_zero_iff_mem_of_finrank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.adjoin_standard_coordinates_eq_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.adjoin_frobenius_X_eq_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.standard_frobenius_finrank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.standard_derivation_eq_zero_iff_mem' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.standard_derivation_eq_zero_iff_pow' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

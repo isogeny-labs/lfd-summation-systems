@@ -1,0 +1,21 @@
+{
+  "kind": "six_field_gate_source_inspection",
+  "source_author": "runtime_restore",
+  "kernel_execution_owner": "interchange_proof",
+  "new_source_exists_at_gate": false,
+  "lean_version": "4.19.0",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "artifact_sha256": {
+    "formal/ICFallDegrees/GrowthEllipticPlaces.lean": "c754474102d9e6449a88443b2f398f072dfa0b070adb7523e5e8019d4335b893",
+    "formal/ICFallDegrees/GrowthEllipticNormFiber.lean": "a9ce4107d42f06de61b7c1c55c50b7b42a98350f4ea4ae6cde45f707c9e92904",
+    "formal/ICFallDegrees/GrowthEllipticConjugationValuation.lean": "1ddcd430d9163f9798937998df9b4bd64e147a8e9e542244356929b0bccf0290",
+    "formal/ICFallDegrees/GrowthNonTorsionTargetSecant.lean": "593abd6ae1f4a1bcbc7ccc14c9582b60d3d3b34e6a2394e3bc50f71e2eb63a80",
+    "formal/ICFallDegrees/GrowthNonTorsionInfinitySecant.lean": "589badb7b2b1cf4ed6178fd6532c17e49b78089a9d36d9470711419dba2e5935",
+    "formal/ICFallDegrees/GrowthNonTorsionTargetLocal.lean": "1fb1bd5b64ecefb0c7329abbed6c6bb28806ae9eb80d296f3796cdeb92f5c0ee",
+    "formal/ICFallDegrees/GrowthSecant.lean": "a0dfc8454179798d3bbd6033ec152bf87c1d1f5a8a5ed4b1a8d90da8b03eec00",
+    "formal/ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5",
+    "formal/lake-manifest.json": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n45-coordinate-support/PROOF_MAP.md": "6cbb8b1c009422bdcb7798930bb4709d67f3e4d3a7f0a7c6f8684d81a0c68bbb"
+  },
+  "staged_scope": "actual pole/cancellation lemmas first; support cardinality after actual N46 fraction-product/exponent APIs qualify"
+}

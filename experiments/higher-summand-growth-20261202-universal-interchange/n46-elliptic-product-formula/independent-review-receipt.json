@@ -1,0 +1,50 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T10:18:59.163327+00:00",
+  "reviewer": "/root",
+  "source_author": "/root/interchange_review",
+  "parent_pr": 370,
+  "verdict": "pass for actual nonzero-function finite support, product formula and integer exponents",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticProductFormula.lean",
+  "source_sha256": "19a08decab99391255c7f6fb963f5dcfa1e4c8e2e8bca3d50605ff5796066240",
+  "source_git_blob_sha1": "9367ec383397f6f0981f0a03da10fbb31e194ed2",
+  "kernel_evidence": {
+    "execution_by": "/root/interchange_proof (sole compiler)",
+    "exit_code": 0,
+    "audited_declarations": 28,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true,
+    "exact_direct_project_import_set_verified": true,
+    "exact_command_log_and_audit_map_verified": true,
+    "no_diagnostics": true
+  },
+  "semantic_checks": {
+    "actual_fraction_representation": true,
+    "both_coordinate_factors_nonzero": true,
+    "enclosure_unit_outside": true,
+    "exact_nonunit_support_membership_iff": true,
+    "cancellation_points_removed": true,
+    "coordinate_products_extended_only_by_unit_factors": true,
+    "actual_fraction_product_by_quotient": true,
+    "finite_superset_product_and_zero_sum": true,
+    "algebraic_closedness_only_for_global_formula": true,
+    "actual_units_based_exponent": true,
+    "positive_pole_sign": true,
+    "guarded_multiplication_division_power_laws": true,
+    "zero_function_convention_not_interpreted_as_unit_value": true,
+    "no_assumed_divisor_or_global_product_model": true,
+    "repair_diff_preserves_all_statements": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "55ca34fe6488657c2fa08f5a2b2be1e953667e47e2ad4a205d22f8baa452bb77",
+    "summary.json": "bbfcac8910e8a58d9a0a70f27ecc9e4ec65f9b6a0ec49a6bd2a3e5ffad12f2f1",
+    "compile.log": "3eff3deddd5c0f1fd4de3d206840efa9b1ecf5c0a5a0dcdd1c9bf0c06ba1496b",
+    "PROOF_MAP.md": "158917e3ba6430924948903062a403a66676f69179af6d3a4443ec0be5ac7968",
+    "CHECKPOINT.md": "4244bd9903bfb1dd38db47f9b5460bc7b79057fbbe443b5e42a3e4a66afa0e37",
+    "checkpoint-receipt.json": "8b20fee565d2d3a40f53d640d3a7a8a3772b6fa95f8758168c2d7cb980bf42a6",
+    "CANDIDATE_REPAIRS.md": "2ac4eb91bb404e0f7373003bb4538ad96c2ad72e66ef4f73bd966c8bae82fe3f",
+    "candidate-repairs.diff": "f15e437e91b67c7da5658f827d1a217055100b2fd740b9dc44d601487fd12269",
+    "candidate-repairs-receipt.json": "77ce9a0bf1a1a64da4325ac51031ae8947f88a19a94f1e70efbd93e685f87489"
+  },
+  "scope": "Actual finite support, nonzero-fraction product formula and integer exponent laws; downstream support cardinality, height, spread and FEI have separate reviews."
+}

@@ -1,0 +1,22 @@
+name = "ic_fall_degrees"
+version = "0.1.0"
+defaultTargets = ["ICFallDegrees", "PaddedResultantProof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "ICFallDegrees"
+
+[[lean_lib]]
+name = "PaddedResultantProof"
+roots = [
+  "N8PaddedResultantProbe", "N8S4SymmetryProbe", "N9PaddedRootProduct",
+  "N10PaddedInterchangeProbe", "N11PaddedInterchangeDescent",
+  "N12SummationRecursion", "N13PaddedPowerEvaluation", "N14SummationGrouping",
+  "N16SummationSymmetry", "N17PaddedDegreeReduction", "N18S3Nonvanishing",
+  "N19NativeRecursionBridge", "N20SummationNonvanishing", "N21SummationPairSpecialization",
+  "N22FiniteFieldTarget", "N24PrimeProgression", "N26OrderTwoTargetTransport"
+]

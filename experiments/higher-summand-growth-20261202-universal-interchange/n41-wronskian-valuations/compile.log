@@ -1,0 +1,24 @@
+$ lake env lean -o .lake/build/lib/lean/ICFallDegrees/DifferentialWronskianValuation.olean ICFallDegrees/DifferentialWronskianValuation.lean
+'DifferentialWronskianValuation.valuation_int_unit_smul' depends on axioms: [propext, Classical.choice]
+'DifferentialWronskianValuation.valuation_det_le_row_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskianValuation.prod_exp_eq_exp_sum' depends on axioms: [propext, Quot.sound]
+'DifferentialWronskianValuation.normalizedMatrix_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskianValuation.normalized_det_le_of_row_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DifferentialWronskianValuation.normalized_det_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskianValuation.normalized_const_mul_det_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DifferentialWronskianValuation.normalized_det_le_exp_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskianValuation.normalized_det_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskianValuation.infinity_normalized_iterate_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DifferentialWronskianValuation.infinity_normalized_det_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskianValuation.target_normalized_det_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskianValuation.target_normalized_det_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskianValuation.branch_normalized_det_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskianValuation.branch_normalized_det_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[exit 0, 12.251 s]

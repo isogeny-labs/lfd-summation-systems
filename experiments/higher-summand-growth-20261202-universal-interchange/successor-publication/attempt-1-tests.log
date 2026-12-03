@@ -1,0 +1,38 @@
+test_adoption_refuses_newer_current_sources_without_writes (__main__.HostedSnapshotTests.test_adoption_refuses_newer_current_sources_without_writes) ... ok
+test_exact_adoption_preserves_original_bytes (__main__.HostedSnapshotTests.test_exact_adoption_preserves_original_bytes) ... ok
+test_historical_read_only_ignores_newer_current_sources (__main__.HostedSnapshotTests.test_historical_read_only_ignores_newer_current_sources) ... ok
+test_n49_accepts_only_the_ten_exact_new_audits (__main__.HostedSnapshotTests.test_n49_accepts_only_the_ten_exact_new_audits) ... ok
+test_output_path_cannot_alias_canonical_directory (__main__.HostedSnapshotTests.test_output_path_cannot_alias_canonical_directory) ... ok
+test_refuses_archive_digest_mismatch (__main__.HostedSnapshotTests.test_refuses_archive_digest_mismatch) ... ok
+test_refuses_conflicting_repeated_answer (__main__.HostedSnapshotTests.test_refuses_conflicting_repeated_answer) ... ok
+test_refuses_differing_evidence_before_canonical_write (__main__.HostedSnapshotTests.test_refuses_differing_evidence_before_canonical_write) ... ok
+test_refuses_duplicate_archive_member (__main__.HostedSnapshotTests.test_refuses_duplicate_archive_member) ... ok
+test_refuses_duplicate_json_keys (__main__.HostedSnapshotTests.test_refuses_duplicate_json_keys) ... ok
+test_refuses_extra_archive_member (__main__.HostedSnapshotTests.test_refuses_extra_archive_member) ... ok
+test_refuses_misnamed_component_answer (__main__.HostedSnapshotTests.test_refuses_misnamed_component_answer) ... ok
+test_refuses_missing_audit_block (__main__.HostedSnapshotTests.test_refuses_missing_audit_block) ... FAIL
+test_refuses_mutated_local_inventory (__main__.HostedSnapshotTests.test_refuses_mutated_local_inventory) ... ok
+test_refuses_non_source_claim_change (__main__.HostedSnapshotTests.test_refuses_non_source_claim_change) ... ok
+test_refuses_nonzero_audit_exit (__main__.HostedSnapshotTests.test_refuses_nonzero_audit_exit) ... ok
+test_refuses_unsupported_axiom (__main__.HostedSnapshotTests.test_refuses_unsupported_axiom) ... ok
+test_refuses_wrong_actual_checkout_log (__main__.HostedSnapshotTests.test_refuses_wrong_actual_checkout_log) ... ok
+test_refuses_wrong_artifact_run (__main__.HostedSnapshotTests.test_refuses_wrong_artifact_run) ... ok
+test_refuses_wrong_source_hash (__main__.HostedSnapshotTests.test_refuses_wrong_source_hash) ... ok
+
+======================================================================
+FAIL: test_refuses_missing_audit_block (__main__.HostedSnapshotTests.test_refuses_missing_audit_block)
+----------------------------------------------------------------------
+successor_snapshot_validator.ValidationError: Unaccounted log bytes before command/exit block
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/0fa0dde44471/lfd-summation-systems/experiments/higher-summand-growth-20261202-universal-interchange/successor-publication/test_verify_hosted_snapshot.py", line 290, in test_refuses_missing_audit_block
+    with self.assertRaisesRegex(V.ValidationError, "file count"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "file count" does not match "Unaccounted log bytes before command/exit block"
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.616s
+
+FAILED (failures=1)

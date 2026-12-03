@@ -1,0 +1,69 @@
+{
+  "schema": "isogeny-labs.independent-registration-review/v1",
+  "reviewer": "/root/interchange_review",
+  "reviewed_utc": "2026-12-03T10:43:37.984040+00:00",
+  "verdict": "pass for structural registration and accurate blocked local status; no full-root qualification",
+  "changed_sources": [
+    "formal/ICFallDegrees.lean",
+    "formal/ICFallDegrees/Audit.lean"
+  ],
+  "source_sha256_after": {
+    "formal/ICFallDegrees.lean": "6e642cc33137008a59e7b6226006b64b826f56a4d531e340e7bae0b8892f940a",
+    "formal/ICFallDegrees/Audit.lean": "b23a8eebc9be6bfe5befec5b778f3cc5d03f4d1517e1a42e146884b9158ba84f"
+  },
+  "project_modules_checked": 330,
+  "all_leaf_sources_unchanged": true,
+  "configuration_sha256": {
+    "formal/lakefile.toml": "e786bc2b58ecce430b21db0064957865c3510778fe36744d762b163e22bcb186",
+    "formal/lake-manifest.json": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+    "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+  },
+  "acyclic_project_import_graph": true,
+  "root_importers": [
+    "ICFallDegrees.Audit"
+  ],
+  "audit_count_before": 679,
+  "audit_count_after": 689,
+  "prior_audit_sequence_preserved": true,
+  "added_audited_names": [
+    "ICFallDegrees.GrowthEllipticSpread.actual_spread_bound",
+    "ICFallDegrees.GrowthEllipticSpread.actual_fei",
+    "ICFallDegrees.GrowthEllipticSpread.actual_fei_linear",
+    "ICFallDegrees.HigherSummandGrowth.e0_discriminant",
+    "ICFallDegrees.HigherSummandGrowth.e0_good_characteristic",
+    "ICFallDegrees.HigherSummandGrowth.inputs_lfd_bound",
+    "ICFallDegrees.HigherSummandGrowth.e0_inputs_lfd_gt",
+    "ICFallDegrees.HigherSummandGrowth.exists_prime_growth",
+    "ICFallDegrees.HigherSummandGrowth.exists_lastFallDegree_of_bounds",
+    "ICFallDegrees.HigherSummandGrowth.exists_prime_lfd_window"
+  ],
+  "all_added_names_match_qualified_leaf_receipts": true,
+  "focused_root_command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees.olean",
+    "ICFallDegrees.lean"
+  ],
+  "focused_root_exit_code": 1,
+  "full_root_qualified": false,
+  "full_audit_elaborated": false,
+  "missing_direct_root_artifacts": 79,
+  "observed_missing_artifact": "ICFallDegrees/LowerBounds.olean",
+  "hosted_all_module_gate_required": true,
+  "new_lean_execution": false,
+  "scientific_controls_rerun": false,
+  "evidence_sha256": {
+    "PROOF_MAP.md": "24fabfcedc86f4f06aa3eab39134e8aa9a1e181802660ddbdb5a315f2c4a3ac5",
+    "gate-receipt.json": "8e7cb03a26136cd89b73096b643687ab151018564e8cb1c54bad1991dd80ecfc",
+    "summary.json": "86d6a6895db466c8fb80e4bd6d04b0665522585fc60fe209250b2f31c08fd093",
+    "CHECKPOINT.md": "fc651ef7d6e38f9126b4358337f22e907408c93a3455073429eb70036a387afc",
+    "root-before.lean": "7ba14b9d4826c0bd043b4de5d5989494c85205a89df56364f4d0ec14963457aa",
+    "root-after.lean": "6e642cc33137008a59e7b6226006b64b826f56a4d531e340e7bae0b8892f940a",
+    "audit-before.lean": "c7cc0a22cc8969d64ef824b43cfd5d0e40d8086af5e8e082c1bee4e259848ccd",
+    "audit-after.lean": "b23a8eebc9be6bfe5befec5b778f3cc5d03f4d1517e1a42e146884b9158ba84f",
+    "root-focused.log": "47e48887fc90fccc111aef3285c2096611f97740efcc03b9563a5725266d4f97",
+    "INDEPENDENT_REVIEW.md": "55f78c842a2e0cd2d6bbfb1f9c188cab62bcf1192c69d2f44b12da06b10981ca"
+  }
+}

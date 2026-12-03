@@ -1,0 +1,9 @@
+{
+  "status": "candidate repair frozen before second compilation",
+  "frozen_utc": "2026-12-03T07:49:19.197622+00:00",
+  "source_path": "formal/N18S3Nonvanishing.lean",
+  "source_sha256": "76f9fa63a69e874ff06f5943440a8009e4454e9a830a63fdf7d9f4f9ad792ef3",
+  "previous_candidate_sha256": "cd86075c826ec629032f22b9c93e9ec916c1e5ae789be5b8d822a0168961e073",
+  "observed_failure_log_sha256": "9dc438123a1eba316b63d1402c27d37ef1a96ffe7c5bf0042b64d33ad41cba57",
+  "change": "Added exact kernel-decide facts for two=zero and twentyseven nonzero in ZMod2; positive theorem statements and proofs unchanged. No native_decide."
+}

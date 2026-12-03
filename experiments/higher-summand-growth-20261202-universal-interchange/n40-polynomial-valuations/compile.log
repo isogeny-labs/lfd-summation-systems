@@ -1,0 +1,15 @@
+$ lake env lean -o .lake/build/lib/lean/ICFallDegrees/PolynomialValuationMultiplicity.olean ICFallDegrees/PolynomialValuationMultiplicity.lean
+'ICFallDegrees.PolynomialValuationMultiplicity.valuation_polynomial_of_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.PolynomialValuationMultiplicity.pointEval_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.PolynomialValuationMultiplicity.targetValuation_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.PolynomialValuationMultiplicity.branchValuation_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[exit 0, 5.852 s]

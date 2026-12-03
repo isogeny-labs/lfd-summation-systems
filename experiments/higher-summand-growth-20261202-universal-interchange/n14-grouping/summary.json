@@ -1,0 +1,66 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/N14SummationGrouping.olean",
+    "N14SummationGrouping.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 5.129,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/N14SummationGrouping.lean",
+  "source_sha256": "d921742378a127706ad0c9a6ecdfa00c842cbe12216932f6f0f7b0a49878cf69",
+  "source_git_blob_sha1": "a17465a69248136f04b5aebfdf17c9edf564e4de",
+  "direct_project_dependency_sha256": {
+    "N12SummationRecursion.lean": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267",
+    "N13PaddedPowerEvaluation.lean": "fb2a4687c4ecac00b846584f3a79437bea4a5489d9c0920f9fd3a1c043b49dfb",
+    "N8S4SymmetryProbe.lean": "b097ad5ba37565d6aad2c62dad6a022643e8409260a4b48b8fd0fa3933a08a4e"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "0bb73890828263b86b5b888f964d549c3409e8db63e3d0bad6643ddbf92af83e",
+  "declaration_count": 6,
+  "declaration_axioms": {
+    "HigherSummandRecursion.paddedResultant_s3_s3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationValue_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.canonical_s3_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationValue_grouping": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.s4_order_two_polynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationValue_order_two_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

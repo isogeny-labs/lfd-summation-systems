@@ -1,0 +1,40 @@
+'ICFallDegrees.WeierstrassConjugation.aeval_mk_eq_mk_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.polynomial_comp_negPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.negPolynomial_comp_negPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_Y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_involutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.mul_coordinateConjugation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.pointEval_coordinateConjugation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.fieldConjugation_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.fieldConjugation_involutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.fieldConjugation_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.fieldConjugation_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.fieldConjugation_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.fraction_mul_fieldConjugation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

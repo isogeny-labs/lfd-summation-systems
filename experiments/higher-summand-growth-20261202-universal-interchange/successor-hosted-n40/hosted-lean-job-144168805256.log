@@ -1,0 +1,1516 @@
+﻿2026-12-03T10:03:29.4983357Z Current runner version: '2.338.2'
+2026-12-03T10:03:29.5016919Z ##[group]Runner Image Provisioner
+2026-12-03T10:03:29.5018070Z Hosted Compute Agent
+2026-12-03T10:03:29.5018809Z Version: 20261111.635
+2026-12-03T10:03:29.5019951Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T10:03:29.5020961Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T10:03:29.5021904Z Worker ID: {96c07205-49e9-4227-95d0-aeb97a991622}
+2026-12-03T10:03:29.5022892Z Region: eastus2
+2026-12-03T10:03:29.5023565Z Cloud: Azure
+2026-12-03T10:03:29.5024301Z ##[endgroup]
+2026-12-03T10:03:29.5026598Z ##[group]Operating System
+2026-12-03T10:03:29.5027501Z Ubuntu
+2026-12-03T10:03:29.5028145Z 24.04.5
+2026-12-03T10:03:29.5028843Z LTS
+2026-12-03T10:03:29.5029712Z ##[endgroup]
+2026-12-03T10:03:29.5030545Z ##[group]Runner Image
+2026-12-03T10:03:29.5031482Z Image: ubuntu-24.04
+2026-12-03T10:03:29.5032253Z Version: 20261122.23.1
+2026-12-03T10:03:29.5034067Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T10:03:29.5036214Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-03T10:03:29.5037604Z ##[endgroup]
+2026-12-03T10:03:29.5039149Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T10:03:29.5042246Z Contents: read
+2026-12-03T10:03:29.5043007Z Metadata: read
+2026-12-03T10:03:29.5043730Z ##[endgroup]
+2026-12-03T10:03:29.5046549Z Secret source: Actions
+2026-12-03T10:03:29.5047803Z Cache mode: write
+2026-12-03T10:03:29.5048847Z Prepare workflow directory
+2026-12-03T10:03:29.5570555Z Prepare all required actions
+2026-12-03T10:03:29.5670318Z Getting action download info
+2026-12-03T10:03:29.8039816Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-03T10:03:29.9438889Z Download action repository 'leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee' (SHA:ba3fdfe5c4476c925da13bf11a005ddb47e47aee)
+2026-12-03T10:03:30.0883294Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-03T10:03:30.2896036Z Getting action download info
+2026-12-03T10:03:30.4987156Z Download action repository 'actions/cache@caa296126883cff596d87d8935842f9db880ef25' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+2026-12-03T10:03:30.7368521Z Complete job name: Lean build and axiom audit
+2026-12-03T10:03:30.8234692Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-03T10:03:30.8235967Z with:
+2026-12-03T10:03:30.8236775Z   repository: isogeny-labs/lfd-summation-systems
+2026-12-03T10:03:30.8241469Z   token: ***
+2026-12-03T10:03:30.8242223Z   ssh-strict: true
+2026-12-03T10:03:30.8243004Z   ssh-user: git
+2026-12-03T10:03:30.8243758Z   persist-credentials: true
+2026-12-03T10:03:30.8244534Z   clean: true
+2026-12-03T10:03:30.8245347Z   sparse-checkout-cone-mode: true
+2026-12-03T10:03:30.8246173Z   fetch-depth: 1
+2026-12-03T10:03:30.8246912Z   fetch-tags: false
+2026-12-03T10:03:30.8247711Z   show-progress: true
+2026-12-03T10:03:30.8248483Z   lfs: false
+2026-12-03T10:03:30.8249291Z   submodules: false
+2026-12-03T10:03:30.8250266Z   set-safe-directory: true
+2026-12-03T10:03:30.8251104Z   allow-unsafe-pr-checkout: false
+2026-12-03T10:03:30.8252167Z ##[endgroup]
+2026-12-03T10:03:31.1216491Z Syncing repository: isogeny-labs/lfd-summation-systems
+2026-12-03T10:03:31.1219218Z ##[group]Getting Git version info
+2026-12-03T10:03:31.1221057Z Working directory is '/home/runner/work/lfd-summation-systems/lfd-summation-systems'
+2026-12-03T10:03:31.1223150Z [command]/usr/bin/git version
+2026-12-03T10:03:31.1280177Z git version 2.56.1
+2026-12-03T10:03:31.1302263Z ##[endgroup]
+2026-12-03T10:03:31.1313025Z Temporarily overriding HOME='/home/runner/work/_temp/23f7437f-231e-4490-9ddc-3f1ccc969b49' before making global git config changes
+2026-12-03T10:03:31.1318158Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T10:03:31.1323409Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lfd-summation-systems/lfd-summation-systems
+2026-12-03T10:03:31.1370422Z Deleting the contents of '/home/runner/work/lfd-summation-systems/lfd-summation-systems'
+2026-12-03T10:03:31.1380850Z ##[group]Determining repository object format
+2026-12-03T10:03:31.1383673Z ##[endgroup]
+2026-12-03T10:03:31.1390561Z ##[group]Initializing the repository
+2026-12-03T10:03:31.1393917Z [command]/usr/bin/git init /home/runner/work/lfd-summation-systems/lfd-summation-systems
+2026-12-03T10:03:31.1496516Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T10:03:31.1499740Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T10:03:31.1502245Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T10:03:31.1504128Z hint: call:
+2026-12-03T10:03:31.1504867Z hint:
+2026-12-03T10:03:31.1506071Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T10:03:31.1507730Z hint:
+2026-12-03T10:03:31.1509315Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T10:03:31.1512127Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T10:03:31.1514180Z hint:
+2026-12-03T10:03:31.1515108Z hint: 	git branch -m <name>
+2026-12-03T10:03:31.1516072Z hint:
+2026-12-03T10:03:31.1517770Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T10:03:31.1521363Z Initialized empty Git repository in /home/runner/work/lfd-summation-systems/lfd-summation-systems/.git/
+2026-12-03T10:03:31.1526770Z [command]/usr/bin/git remote add origin https://github.com/isogeny-labs/lfd-summation-systems
+2026-12-03T10:03:31.1583519Z ##[endgroup]
+2026-12-03T10:03:31.1586436Z ##[group]Disabling automatic garbage collection
+2026-12-03T10:03:31.1588593Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T10:03:31.1630484Z ##[endgroup]
+2026-12-03T10:03:31.1632222Z ##[group]Setting up auth
+2026-12-03T10:03:31.1633369Z Removing SSH command configuration
+2026-12-03T10:03:31.1635523Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T10:03:31.1688102Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T10:03:31.2118796Z Removing HTTP extra header
+2026-12-03T10:03:31.2123069Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T10:03:31.2169628Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T10:03:31.2370650Z Removing includeIf entries pointing to credentials config files
+2026-12-03T10:03:31.2375040Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T10:03:31.2407135Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T10:03:31.2600357Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4930a027-0c7e-4e8f-a1af-f8680964c2a4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T10:03:31.2639252Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git.path /home/runner/work/_temp/git-credentials-4930a027-0c7e-4e8f-a1af-f8680964c2a4.config
+2026-12-03T10:03:31.2674579Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4930a027-0c7e-4e8f-a1af-f8680964c2a4.config
+2026-12-03T10:03:31.2711256Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4930a027-0c7e-4e8f-a1af-f8680964c2a4.config
+2026-12-03T10:03:31.2746546Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4930a027-0c7e-4e8f-a1af-f8680964c2a4.config
+2026-12-03T10:03:31.2778949Z ##[endgroup]
+2026-12-03T10:03:31.2780464Z ##[group]Fetching the repository
+2026-12-03T10:03:31.2785181Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9a91ddea29e0b8c7d61a8e98463d37492b7a084c:refs/remotes/pull/370/merge
+2026-12-03T10:03:33.2209824Z From https://github.com/isogeny-labs/lfd-summation-systems
+2026-12-03T10:03:33.2210825Z  * [new ref]         9a91ddea29e0b8c7d61a8e98463d37492b7a084c -> pull/370/merge
+2026-12-03T10:03:33.2213515Z ##[endgroup]
+2026-12-03T10:03:33.2214442Z ##[group]Determining the checkout info
+2026-12-03T10:03:33.2215070Z ##[endgroup]
+2026-12-03T10:03:33.2221016Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T10:03:33.2287571Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T10:03:33.2322639Z ##[group]Checking out the ref
+2026-12-03T10:03:33.2327280Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/370/merge
+2026-12-03T10:03:34.0027712Z Note: switching to 'refs/remotes/pull/370/merge'.
+2026-12-03T10:03:34.0028559Z 
+2026-12-03T10:03:34.0028976Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T10:03:34.0029927Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T10:03:34.0030804Z state without impacting any branches by switching back to a branch.
+2026-12-03T10:03:34.0031224Z 
+2026-12-03T10:03:34.0031604Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T10:03:34.0032299Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T10:03:34.0032731Z 
+2026-12-03T10:03:34.0032977Z   git switch -c <new-branch-name>
+2026-12-03T10:03:34.0033287Z 
+2026-12-03T10:03:34.0033464Z Or undo this operation with:
+2026-12-03T10:03:34.0033752Z 
+2026-12-03T10:03:34.0033963Z   git switch -
+2026-12-03T10:03:34.0034259Z 
+2026-12-03T10:03:34.0034645Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T10:03:34.0035140Z 
+2026-12-03T10:03:34.0035711Z HEAD is now at 9a91dde Merge d171620cfb1b30aecc3145cf54f1a17b67cde313 into dc4f2feaa050c0180cddd3b52269fb8466cf6ac8
+2026-12-03T10:03:34.0076684Z ##[endgroup]
+2026-12-03T10:03:34.0121989Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T10:03:34.0149548Z 9a91ddea29e0b8c7d61a8e98463d37492b7a084c
+2026-12-03T10:03:34.0652500Z ##[group]Run leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+2026-12-03T10:03:34.0653047Z with:
+2026-12-03T10:03:34.0653379Z   auto-config: false
+2026-12-03T10:03:34.0653766Z   lake-package-directory: formal
+2026-12-03T10:03:34.0654147Z   use-mathlib-cache: false
+2026-12-03T10:03:34.0654479Z   build: default
+2026-12-03T10:03:34.0654776Z   test: default
+2026-12-03T10:03:34.0655178Z   lint: default
+2026-12-03T10:03:34.0655519Z   mk_all-check: false
+2026-12-03T10:03:34.0655878Z   check-reservoir-eligibility: false
+2026-12-03T10:03:34.0656232Z   leanchecker: false
+2026-12-03T10:03:34.0656533Z   lean4checker: false
+2026-12-03T10:03:34.0656873Z   nanoda: false
+2026-12-03T10:03:34.0657200Z   nanoda-allow-sorry: true
+2026-12-03T10:03:34.0657531Z   axiom-audit: false
+2026-12-03T10:03:34.0657918Z   axiom-audit-allow: propext,Classical.choice,Quot.sound
+2026-12-03T10:03:34.0658335Z   use-github-cache: true
+2026-12-03T10:03:34.0658723Z   reinstall-transient-toolchain: false
+2026-12-03T10:03:34.0659172Z ##[endgroup]
+2026-12-03T10:03:34.0730500Z ##[start-action display=install elan;id=__leanprover_lean-action.__run]
+2026-12-03T10:03:34.0786967Z ##[group]Run : Install Elan
+2026-12-03T10:03:34.0787444Z [36;1m: Install Elan[0m
+2026-12-03T10:03:34.0787981Z [36;1m${GITHUB_ACTION_PATH}/scripts/install_elan.sh[0m
+2026-12-03T10:03:34.0824986Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T10:03:34.0825730Z ##[endgroup]
+2026-12-03T10:03:34.0928468Z ##[group]Elan Installation Output
+2026-12-03T10:03:34.1528324Z info: downloading installer
+2026-12-03T10:03:34.8606099Z info: downloading https://releases.lean-lang.org/lean4/v4.19.0/lean-4.19.0-linux.tar.zst
+2026-12-03T10:03:38.8444871Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.19.0
+2026-12-03T10:03:42.2402680Z Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+2026-12-03T10:03:42.2923347Z Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+2026-12-03T10:03:42.2940671Z ##[endgroup]
+2026-12-03T10:03:42.2941192Z 
+2026-12-03T10:03:42.2968956Z ##[end-action id=__leanprover_lean-action.__run;outcome=success;conclusion=success;duration_ms=8223]
+2026-12-03T10:03:42.2972656Z ##[start-action display=Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.cache-restore]
+2026-12-03T10:03:42.5808353Z ##[group]Run actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+2026-12-03T10:03:42.5808830Z with:
+2026-12-03T10:03:42.5809215Z   path: formal/.lake
+2026-12-03T10:03:42.5810285Z   key: lake-Linux-X64-86fb0afe31431406bdc5b1691b843128a5731c4792d5e6c1bbcd745af8097b7d-cab4ae8733ce9cd788b913e812c857e9c2430c17b48e7404012064c58ce4e81b-9a91ddea29e0b8c7d61a8e98463d37492b7a084c
+2026-12-03T10:03:42.5811723Z   restore-keys: lake-Linux-X64-86fb0afe31431406bdc5b1691b843128a5731c4792d5e6c1bbcd745af8097b7d-cab4ae8733ce9cd788b913e812c857e9c2430c17b48e7404012064c58ce4e81b
+2026-12-03T10:03:42.5812499Z   enableCrossOsArchive: false
+2026-12-03T10:03:42.5812851Z   fail-on-cache-miss: false
+2026-12-03T10:03:42.5813206Z   lookup-only: false
+2026-12-03T10:03:42.5813518Z ##[endgroup]
+2026-12-03T10:03:42.8969821Z Cache not found for input keys: lake-Linux-X64-86fb0afe31431406bdc5b1691b843128a5731c4792d5e6c1bbcd745af8097b7d-cab4ae8733ce9cd788b913e812c857e9c2430c17b48e7404012064c58ce4e81b-9a91ddea29e0b8c7d61a8e98463d37492b7a084c, lake-Linux-X64-86fb0afe31431406bdc5b1691b843128a5731c4792d5e6c1bbcd745af8097b7d-cab4ae8733ce9cd788b913e812c857e9c2430c17b48e7404012064c58ce4e81b
+2026-12-03T10:03:42.9028048Z ##[end-action id=__leanprover_lean-action.cache-restore;outcome=success;conclusion=success;duration_ms=605]
+2026-12-03T10:03:42.9040046Z ##[start-action display=configure `lean-action`;id=__leanprover_lean-action.config]
+2026-12-03T10:03:42.9222518Z ##[group]Run : Configure Lean Action
+2026-12-03T10:03:42.9222945Z [36;1m: Configure Lean Action[0m
+2026-12-03T10:03:42.9223366Z [36;1m${GITHUB_ACTION_PATH}/scripts/config.sh[0m
+2026-12-03T10:03:42.9251820Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T10:03:42.9252259Z env:
+2026-12-03T10:03:42.9252578Z   AUTO_CONFIG: false
+2026-12-03T10:03:42.9252938Z   BUILD: default
+2026-12-03T10:03:42.9253230Z   TEST: default
+2026-12-03T10:03:42.9253571Z   LINT: default
+2026-12-03T10:03:42.9253849Z ##[endgroup]
+2026-12-03T10:03:42.9755785Z ##[group]Configure lean-action
+2026-12-03T10:03:42.9789031Z ##[end-action id=__leanprover_lean-action.config;outcome=success;conclusion=success;duration_ms=74]
+2026-12-03T10:03:42.9792148Z ##[start-action display=reinstall transient toolchain;id=__leanprover_lean-action.__run_2]
+2026-12-03T10:03:42.9800525Z ##[end-action id=__leanprover_lean-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T10:03:42.9803973Z ##[start-action display=ensure all files are imported;id=__leanprover_lean-action.mk_all]
+2026-12-03T10:03:42.9808913Z ##[end-action id=__leanprover_lean-action.mk_all;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T10:03:42.9811744Z ##[start-action display=detect mathlib;id=__leanprover_lean-action.detect-mathlib]
+2026-12-03T10:03:42.9818292Z ##[end-action id=__leanprover_lean-action.detect-mathlib;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T10:03:42.9820914Z ##[start-action display=get mathlib cache;id=__leanprover_lean-action.__run_3]
+2026-12-03T10:03:42.9848237Z ##[end-action id=__leanprover_lean-action.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T10:03:42.9861632Z ##[start-action display=build isogeny-labs/lfd-summation-systems;id=__leanprover_lean-action.build]
+2026-12-03T10:03:42.9867572Z ##[end-action id=__leanprover_lean-action.build;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T10:03:42.9871439Z ##[start-action display=test isogeny-labs/lfd-summation-systems;id=__leanprover_lean-action.test]
+2026-12-03T10:03:42.9877248Z ##[end-action id=__leanprover_lean-action.test;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T10:03:42.9880806Z ##[start-action display=lint isogeny-labs/lfd-summation-systems;id=__leanprover_lean-action.lint]
+2026-12-03T10:03:42.9886367Z ##[end-action id=__leanprover_lean-action.lint;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T10:03:42.9888745Z ##[start-action display=Run actions/cache/save@caa296126883cff596d87d8935842f9db880ef25;id=__leanprover_lean-action.__actions_cache]
+2026-12-03T10:03:43.1292975Z ##[group]Run actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+2026-12-03T10:03:43.1293498Z with:
+2026-12-03T10:03:43.1293792Z   path: formal/.lake
+2026-12-03T10:03:43.1294681Z   key: lake-Linux-X64-86fb0afe31431406bdc5b1691b843128a5731c4792d5e6c1bbcd745af8097b7d-cab4ae8733ce9cd788b913e812c857e9c2430c17b48e7404012064c58ce4e81b-9a91ddea29e0b8c7d61a8e98463d37492b7a084c
+2026-12-03T10:03:43.1295626Z   enableCrossOsArchive: false
+2026-12-03T10:03:43.1295980Z ##[endgroup]
+2026-12-03T10:03:43.2677792Z [warning]Path Validation Error: Path(s) specified in the action for caching do(es) not exist, hence no cache is being saved.
+2026-12-03T10:03:43.2740934Z ##[end-action id=__leanprover_lean-action.__actions_cache;outcome=success;conclusion=success;duration_ms=285]
+2026-12-03T10:03:43.2744051Z ##[start-action display=check reservoir eligibility;id=__leanprover_lean-action.__run_4]
+2026-12-03T10:03:43.2750198Z ##[end-action id=__leanprover_lean-action.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T10:03:43.2754004Z ##[start-action display=check environment with leanchecker;id=__leanprover_lean-action.__run_5]
+2026-12-03T10:03:43.2761005Z ##[end-action id=__leanprover_lean-action.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T10:03:43.2763807Z ##[start-action display=check environment with nanoda;id=__leanprover_lean-action.nanoda]
+2026-12-03T10:03:43.2768291Z ##[end-action id=__leanprover_lean-action.nanoda;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T10:03:43.2771390Z ##[start-action display=audit axioms with axiom-audit;id=__leanprover_lean-action.axiom-audit]
+2026-12-03T10:03:43.2775869Z ##[end-action id=__leanprover_lean-action.axiom-audit;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T10:03:43.2932719Z ##[group]Run lake exe cache get
+2026-12-03T10:03:43.2933125Z [36;1mlake exe cache get[0m
+2026-12-03T10:03:43.2980086Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:03:43.2980451Z ##[endgroup]
+2026-12-03T10:04:20.9880853Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4.git
+2026-12-03T10:04:20.9881999Z info: mathlib: checking out revision 'c44e0c8ee63ca166450922a373c7409c5d26b00b'
+2026-12-03T10:04:22.0832972Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-03T10:04:22.0833884Z info: plausible: checking out revision '77e08eddc486491d7b9e470926b3dbe50319451a'
+2026-12-03T10:04:22.2721564Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-03T10:04:22.5130158Z info: LeanSearchClient: checking out revision '25078369972d295301f5a1e53c3e5850cf6d9d4c'
+2026-12-03T10:04:22.5130893Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-03T10:04:22.5131683Z info: importGraph: checking out revision 'e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b'
+2026-12-03T10:04:22.9572528Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-03T10:04:22.9573328Z info: proofwidgets: checking out revision 'c4919189477c3221e6a204008998b0d724f49904'
+2026-12-03T10:04:23.9995689Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-03T10:04:23.9996318Z info: aesop: checking out revision '5d50b08dedd7d69b3d9b3176e0d58a23af228884'
+2026-12-03T10:04:24.2502371Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-03T10:04:24.2503125Z info: Qq: checking out revision 'fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02'
+2026-12-03T10:04:27.0866317Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-03T10:04:27.0866983Z info: batteries: checking out revision 'f5d04a9c4973d401c8c92500711518f7c656f034'
+2026-12-03T10:04:27.3024649Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-03T10:04:27.3025253Z info: Cli: checking out revision '02dbd02bc00ec4916e99b04b2245b30200e200d0'
+2026-12-03T10:04:27.5039155Z ✔ [2/12] Built Cache.Lean
+2026-12-03T10:04:27.7041220Z ✔ [3/12] Built Cache.Lean:c.o
+2026-12-03T10:04:28.8052370Z ✔ [4/12] Built Cache.IO
+2026-12-03T10:04:29.7063821Z ✔ [5/12] Built Cache.Hashing
+2026-12-03T10:04:30.9091280Z ✔ [6/12] Built Cache.Requests
+2026-12-03T10:04:31.1092525Z ✔ [7/12] Built Cache.Hashing:c.o
+2026-12-03T10:04:31.8100614Z ✔ [8/12] Built Cache.Main
+2026-12-03T10:04:31.8101298Z ✔ [9/12] Built Cache.IO:c.o
+2026-12-03T10:04:32.2095118Z ✔ [10/12] Built Cache.Requests:c.o
+2026-12-03T10:04:32.6099275Z ✔ [11/12] Built Cache.Main:c.o
+2026-12-03T10:04:33.2105948Z ✔ [12/12] Built cache
+2026-12-03T10:04:34.5978106Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-03T10:04:34.5978907Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-03T10:04:34.5979267Z 
+2026-12-03T10:04:34.5979751Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-03T10:04:34.5980755Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-03T10:04:34.5981198Z 
+2026-12-03T10:04:34.5981552Z 100 1075k  100 1075k    0     0  9672k      0 --:--:-- --:--:-- --:--:-- 9672k
+2026-12-03T10:04:34.5982074Z 
+2026-12-03T10:04:34.6319689Z installing leantar 0.1.15
+2026-12-03T10:04:35.6971852Z Attempting to download 6641 file(s)
+2026-12-03T10:04:36.8833500Z 
+2026-12-03T10:04:36.9838125Z Downloaded: 1 file(s) [attempted 1/6641 = 0%]
+2026-12-03T10:04:37.0850446Z Downloaded: 101 file(s) [attempted 101/6641 = 1%]
+2026-12-03T10:04:37.1852663Z Downloaded: 219 file(s) [attempted 219/6641 = 3%]
+2026-12-03T10:04:37.2853993Z Downloaded: 354 file(s) [attempted 354/6641 = 5%]
+2026-12-03T10:04:37.3868794Z Downloaded: 487 file(s) [attempted 487/6641 = 7%]
+2026-12-03T10:04:37.4864337Z Downloaded: 624 file(s) [attempted 624/6641 = 9%]
+2026-12-03T10:04:37.5865396Z Downloaded: 757 file(s) [attempted 757/6641 = 11%]
+2026-12-03T10:04:37.6869243Z Downloaded: 890 file(s) [attempted 890/6641 = 13%]
+2026-12-03T10:04:37.7862745Z Downloaded: 1025 file(s) [attempted 1025/6641 = 15%]
+2026-12-03T10:04:37.8877047Z Downloaded: 1163 file(s) [attempted 1163/6641 = 17%]
+2026-12-03T10:04:37.9879347Z Downloaded: 1300 file(s) [attempted 1300/6641 = 19%]
+2026-12-03T10:04:38.0892940Z Downloaded: 1432 file(s) [attempted 1432/6641 = 21%]
+2026-12-03T10:04:38.1902126Z Downloaded: 1570 file(s) [attempted 1570/6641 = 23%]
+2026-12-03T10:04:38.2927901Z Downloaded: 1702 file(s) [attempted 1702/6641 = 25%]
+2026-12-03T10:04:38.3940933Z Downloaded: 1837 file(s) [attempted 1837/6641 = 27%]
+2026-12-03T10:04:38.4931608Z Downloaded: 1974 file(s) [attempted 1974/6641 = 29%]
+2026-12-03T10:04:38.5955788Z Downloaded: 2110 file(s) [attempted 2110/6641 = 31%]
+2026-12-03T10:04:38.6970470Z Downloaded: 2244 file(s) [attempted 2244/6641 = 33%]
+2026-12-03T10:04:38.7980673Z Downloaded: 2382 file(s) [attempted 2382/6641 = 35%]
+2026-12-03T10:04:38.8971090Z Downloaded: 2509 file(s) [attempted 2509/6641 = 37%]
+2026-12-03T10:04:38.9971484Z Downloaded: 2647 file(s) [attempted 2647/6641 = 39%]
+2026-12-03T10:04:39.0998793Z Downloaded: 2781 file(s) [attempted 2781/6641 = 41%]
+2026-12-03T10:04:39.2026543Z Downloaded: 2914 file(s) [attempted 2914/6641 = 43%]
+2026-12-03T10:04:39.3022811Z Downloaded: 3054 file(s) [attempted 3054/6641 = 45%]
+2026-12-03T10:04:39.4022571Z Downloaded: 3187 file(s) [attempted 3187/6641 = 47%]
+2026-12-03T10:04:39.5022101Z Downloaded: 3320 file(s) [attempted 3320/6641 = 49%]
+2026-12-03T10:04:39.6036324Z Downloaded: 3455 file(s) [attempted 3455/6641 = 52%]
+2026-12-03T10:04:39.7039295Z Downloaded: 3587 file(s) [attempted 3587/6641 = 54%]
+2026-12-03T10:04:39.8060506Z Downloaded: 3722 file(s) [attempted 3722/6641 = 56%]
+2026-12-03T10:04:39.9063184Z Downloaded: 3852 file(s) [attempted 3852/6641 = 58%]
+2026-12-03T10:04:40.0071733Z Downloaded: 3980 file(s) [attempted 3980/6641 = 59%]
+2026-12-03T10:04:40.1082266Z Downloaded: 4112 file(s) [attempted 4112/6641 = 61%]
+2026-12-03T10:04:40.2079628Z Downloaded: 4238 file(s) [attempted 4238/6641 = 63%]
+2026-12-03T10:04:40.3101546Z Downloaded: 4373 file(s) [attempted 4373/6641 = 65%]
+2026-12-03T10:04:40.4101469Z Downloaded: 4505 file(s) [attempted 4505/6641 = 67%]
+2026-12-03T10:04:40.5103826Z Downloaded: 4646 file(s) [attempted 4646/6641 = 69%]
+2026-12-03T10:04:40.6118479Z Downloaded: 4782 file(s) [attempted 4782/6641 = 72%]
+2026-12-03T10:04:40.7113774Z Downloaded: 4915 file(s) [attempted 4915/6641 = 74%]
+2026-12-03T10:04:40.8149164Z Downloaded: 5047 file(s) [attempted 5047/6641 = 75%]
+2026-12-03T10:04:40.9147805Z Downloaded: 5192 file(s) [attempted 5192/6641 = 78%]
+2026-12-03T10:04:41.0146273Z Downloaded: 5329 file(s) [attempted 5329/6641 = 80%]
+2026-12-03T10:04:41.1160457Z Downloaded: 5467 file(s) [attempted 5467/6641 = 82%]
+2026-12-03T10:04:41.2153406Z Downloaded: 5606 file(s) [attempted 5606/6641 = 84%]
+2026-12-03T10:04:41.3153773Z Downloaded: 5741 file(s) [attempted 5741/6641 = 86%]
+2026-12-03T10:04:41.4162648Z Downloaded: 5874 file(s) [attempted 5874/6641 = 88%]
+2026-12-03T10:04:41.5186631Z Downloaded: 6006 file(s) [attempted 6006/6641 = 90%]
+2026-12-03T10:04:41.6209254Z Downloaded: 6148 file(s) [attempted 6148/6641 = 92%]
+2026-12-03T10:04:41.7242751Z Downloaded: 6288 file(s) [attempted 6288/6641 = 94%]
+2026-12-03T10:04:41.8284463Z Downloaded: 6423 file(s) [attempted 6423/6641 = 96%]
+2026-12-03T10:04:41.9190626Z Downloaded: 6558 file(s) [attempted 6558/6641 = 98%]
+2026-12-03T10:04:41.9191352Z Downloaded: 6641 file(s) [attempted 6641/6641 = 100%] (100% success)
+2026-12-03T10:05:03.5049964Z Decompressing 6641 file(s)
+2026-12-03T10:05:03.5050415Z Unpacked in 21563 ms
+2026-12-03T10:05:03.5050933Z Completed successfully!
+2026-12-03T10:05:03.6052737Z ##[group]Run lake build ICFallDegrees.GeneratedPrimeUpper
+2026-12-03T10:05:03.6053474Z [36;1mlake build ICFallDegrees.GeneratedPrimeUpper[0m
+2026-12-03T10:05:03.6093075Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:05:03.6093604Z ##[endgroup]
+2026-12-03T10:05:05.7401556Z ✔ [1238/1247] Built ICFallDegrees.Closure
+2026-12-03T10:05:07.2471598Z ✔ [1239/1247] Built ICFallDegrees.SparsePolynomial
+2026-12-03T10:05:07.4453995Z ✔ [1240/1247] Built ICFallDegrees.VariableClosure
+2026-12-03T10:05:08.7501391Z ✔ [1241/1247] Built ICFallDegrees.SparseCertificate
+2026-12-03T10:05:08.8501909Z ⚠ [1242/1247] Built ICFallDegrees.SparseCoefficient
+2026-12-03T10:05:08.8530022Z warning: ././././ICFallDegrees/SparseCoefficient.lean:25:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.SparsePolynomial.meaning_coefficient':
+2026-12-03T10:05:08.8531667Z   [DecidableEq K]
+2026-12-03T10:05:08.8532838Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:05:08.8533836Z   omit [DecidableEq K] in theorem ...
+2026-12-03T10:05:08.8534552Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:05:08.8535954Z warning: ././././ICFallDegrees/SparseCoefficient.lean:39:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.SparsePolynomial.meaning_variable':
+2026-12-03T10:05:08.8537235Z   [DecidableEq K]
+2026-12-03T10:05:08.8538073Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:05:08.8550600Z   omit [DecidableEq K] in theorem ...
+2026-12-03T10:05:08.8551736Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:05:09.3507051Z ⚠ [1243/1247] Built ICFallDegrees.FilteredSpan
+2026-12-03T10:05:09.3508042Z warning: ././././ICFallDegrees/FilteredSpan.lean:23:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.FilteredSpan.coefficient_rowMap':
+2026-12-03T10:05:09.3508941Z   [Nontrivial K]
+2026-12-03T10:05:09.3509954Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:05:09.3510685Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:05:09.3513552Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:05:10.8534382Z ⚠ [1244/1247] Built ICFallDegrees.SparseDAG
+2026-12-03T10:05:10.8535672Z warning: ././././ICFallDegrees/SparseDAG.lean:173:38: try 'simp' instead of 'simpa'
+2026-12-03T10:05:10.8536599Z note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-03T10:05:11.0538079Z ⚠ [1245/1247] Built ICFallDegrees.SparseLowerCertificate
+2026-12-03T10:05:11.0539835Z warning: ././././ICFallDegrees/SparseLowerCertificate.lean:41:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.SparseLowerCertificate.meaning_project':
+2026-12-03T10:05:11.0540988Z   [Nontrivial K]
+2026-12-03T10:05:11.0541834Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:05:11.0542759Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:05:11.0543543Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:05:11.0545101Z warning: ././././ICFallDegrees/SparseLowerCertificate.lean:59:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.SparseLowerCertificate.rowCheck_spec':
+2026-12-03T10:05:11.0546340Z   [Nontrivial K]
+2026-12-03T10:05:11.0547180Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:05:11.0548133Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:05:11.0549578Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:07:00.4559294Z ✔ [1246/1247] Built ICFallDegrees.GeneratedPrimeLower
+2026-12-03T10:12:22.5797177Z ✔ [1247/1247] Built ICFallDegrees.GeneratedPrimeUpper
+2026-12-03T10:12:22.5845334Z Build completed successfully.
+2026-12-03T10:12:22.5990689Z ##[group]Run lake build
+2026-12-03T10:12:22.5991085Z [36;1mlake build[0m
+2026-12-03T10:12:22.6116952Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:12:22.6117433Z ##[endgroup]
+2026-12-03T10:12:26.4531233Z ✔ [1152/1200] Built ICFallDegrees.FirstFall
+2026-12-03T10:12:26.5484558Z ✔ [1186/1271] Built ICFallDegrees.LowerBounds
+2026-12-03T10:12:26.8505200Z ✔ [1286/1389] Built ICFallDegrees.Certificate
+2026-12-03T10:12:26.9531184Z ⚠ [1395/1433] Replayed ICFallDegrees.SparseCoefficient
+2026-12-03T10:12:26.9558079Z warning: ././././ICFallDegrees/SparseCoefficient.lean:25:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.SparsePolynomial.meaning_coefficient':
+2026-12-03T10:12:26.9610680Z   [DecidableEq K]
+2026-12-03T10:12:26.9640829Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:12:26.9670336Z   omit [DecidableEq K] in theorem ...
+2026-12-03T10:12:26.9700753Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:12:26.9731363Z warning: ././././ICFallDegrees/SparseCoefficient.lean:39:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.SparsePolynomial.meaning_variable':
+2026-12-03T10:12:26.9750474Z   [DecidableEq K]
+2026-12-03T10:12:26.9760625Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:12:26.9790241Z   omit [DecidableEq K] in theorem ...
+2026-12-03T10:12:26.9810476Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:12:26.9850772Z ⚠ [1396/1433] Replayed ICFallDegrees.FilteredSpan
+2026-12-03T10:12:26.9880961Z warning: ././././ICFallDegrees/FilteredSpan.lean:23:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.FilteredSpan.coefficient_rowMap':
+2026-12-03T10:12:26.9900537Z   [Nontrivial K]
+2026-12-03T10:12:26.9910531Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:12:26.9940066Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:12:26.9960524Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:12:26.9990643Z ⚠ [1397/1433] Replayed ICFallDegrees.SparseLowerCertificate
+2026-12-03T10:12:27.0000947Z warning: ././././ICFallDegrees/SparseLowerCertificate.lean:41:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.SparseLowerCertificate.meaning_project':
+2026-12-03T10:12:27.0029981Z   [Nontrivial K]
+2026-12-03T10:12:27.0030862Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:12:27.0080162Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:12:27.0101520Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:12:27.0121181Z warning: ././././ICFallDegrees/SparseLowerCertificate.lean:59:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.SparseLowerCertificate.rowCheck_spec':
+2026-12-03T10:12:27.0140192Z   [Nontrivial K]
+2026-12-03T10:12:27.0170559Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:12:27.0200324Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:12:27.0220236Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:12:27.0250794Z ⚠ [1398/1433] Replayed ICFallDegrees.SparseDAG
+2026-12-03T10:12:27.0290488Z warning: ././././ICFallDegrees/SparseDAG.lean:173:38: try 'simp' instead of 'simpa'
+2026-12-03T10:12:27.0300429Z note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-03T10:12:27.2533680Z ✔ [1402/1433] Built ICFallDegrees.NormalFormBound
+2026-12-03T10:12:28.6621938Z ✔ [1403/1433] Built ICFallDegrees.SparseTrustChecks
+2026-12-03T10:12:30.4651669Z ✔ [1404/1433] Built ICFallDegrees.PointIdeal
+2026-12-03T10:12:31.6681655Z ⚠ [1406/1434] Built ICFallDegrees.QuadraticFamily
+2026-12-03T10:12:31.6711047Z warning: ././././ICFallDegrees/QuadraticFamily.lean:143:2: try 'simp at hd' instead of 'simpa using hd'
+2026-12-03T10:12:31.6770706Z note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-03T10:12:31.6830643Z warning: ././././ICFallDegrees/QuadraticFamily.lean:150:40: try 'simp' instead of 'simpa'
+2026-12-03T10:12:31.6850523Z note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-03T10:12:31.6910542Z warning: ././././ICFallDegrees/QuadraticFamily.lean:154:40: try 'simp' instead of 'simpa'
+2026-12-03T10:12:31.6924903Z note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-03T10:12:31.6926578Z warning: ././././ICFallDegrees/QuadraticFamily.lean:171:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:12:31.6927911Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:12:31.6929713Z warning: ././././ICFallDegrees/QuadraticFamily.lean:171:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:12:31.7040566Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:12:31.7069980Z warning: ././././ICFallDegrees/QuadraticFamily.lean:175:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:12:31.7110649Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:12:31.7141903Z warning: ././././ICFallDegrees/QuadraticFamily.lean:175:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:12:31.7190493Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:12:31.7250656Z warning: ././././ICFallDegrees/QuadraticFamily.lean:177:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:12:31.7280541Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:12:31.7340880Z warning: ././././ICFallDegrees/QuadraticFamily.lean:177:80: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:12:31.7370662Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:12:31.7430524Z warning: ././././ICFallDegrees/QuadraticFamily.lean:182:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:12:31.7460721Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:12:34.0801367Z ⚠ [1409/1434] Built ICFallDegrees.LowerCertificateSupport
+2026-12-03T10:12:34.0841251Z warning: ././././ICFallDegrees/LowerCertificateSupport.lean:40:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.LowerCertificateSupport.rowSpace_coefficient_zero':
+2026-12-03T10:12:34.0870119Z   [Nontrivial K]
+2026-12-03T10:12:34.0930115Z   [DecidableEq K]
+2026-12-03T10:12:34.0960836Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:12:34.0990149Z   omit [Nontrivial K] [DecidableEq K] in theorem ...
+2026-12-03T10:12:34.1050348Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:12:34.1072828Z warning: ././././ICFallDegrees/LowerCertificateSupport.lean:49:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.LowerCertificateSupport.rowSpace_no_low':
+2026-12-03T10:12:34.1140052Z   [DecidableEq K]
+2026-12-03T10:12:34.1180618Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:12:34.1250039Z   omit [DecidableEq K] in theorem ...
+2026-12-03T10:12:34.1270273Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:12:37.9847957Z ✔ [1410/1434] Built ICFallDegrees.FiniteQuotient
+2026-12-03T10:12:39.7885954Z ✔ [1411/1434] Built ICFallDegrees.BooleanPair
+2026-12-03T10:12:40.9921670Z ✔ [1414/1436] Built ICFallDegrees.GeneratedBinaryOrdinary
+2026-12-03T10:12:42.8981726Z ⚠ [1416/1436] Built ICFallDegrees.RawPresentation
+2026-12-03T10:12:42.9000973Z warning: ././././ICFallDegrees/RawPresentation.lean:83:2: try 'simp at he' instead of 'simpa using he'
+2026-12-03T10:12:42.9030539Z note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-03T10:12:44.0041537Z ✔ [1417/1436] Built ICFallDegrees.Prime257System
+2026-12-03T10:12:44.2011324Z ✔ [1418/1436] Built ICFallDegrees.QuotientLowerBound
+2026-12-03T10:12:44.2040943Z ✔ [1420/1436] Built ICFallDegrees.GeneratedBinaryKoblitz
+2026-12-03T10:12:46.5068468Z ✔ [1422/1438] Built ICFallDegrees.GridQuotient
+2026-12-03T10:12:47.4072922Z ✔ [1425/1439] Built ICFallDegrees.PrimeCounterexample
+2026-12-03T10:12:47.9091246Z ✔ [1427/1440] Built ICFallDegrees.BooleanRaw
+2026-12-03T10:12:51.4231571Z ✔ [1428/1440] Built ICFallDegrees.BooleanSharp
+2026-12-03T10:12:51.6231495Z ✔ [1431/1546] Built ICFallDegrees.SparsePrimeCertificate
+2026-12-03T10:12:51.6250552Z ⚠ [1432/1546] Built ICFallDegrees.HomogeneousFirstFall
+2026-12-03T10:12:51.6311096Z warning: ././././ICFallDegrees/HomogeneousFirstFall.lean:119:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.HomogeneousFirstFall.degree_and_top_of_add':
+2026-12-03T10:12:51.6340081Z   [Nontrivial K]
+2026-12-03T10:12:51.6370553Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:12:51.6400052Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:12:51.6430187Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:12:52.4241456Z ✔ [1662/1702] Built ICFallDegrees.GeneratedPrimeFirstFall
+2026-12-03T10:12:56.2471536Z ✔ [1663/1702] Built ICFallDegrees.SquareChainRefutation
+2026-12-03T10:12:56.4471289Z ⚠ [1664/1702] Built ICFallDegrees.BinaryFamily
+2026-12-03T10:12:56.4511330Z warning: ././././ICFallDegrees/BinaryFamily.lean:115:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryFamily.normalized_lfd_three':
+2026-12-03T10:12:56.4570858Z   [CharP K 2]
+2026-12-03T10:12:56.4630861Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:12:56.4670380Z   omit [CharP K 2] in theorem ...
+2026-12-03T10:12:56.4671398Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:12:56.4754571Z warning: ././././ICFallDegrees/BinaryFamily.lean:121:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryFamily.normalized_first_strict_fall_three':
+2026-12-03T10:12:56.4790366Z   [CharP K 2]
+2026-12-03T10:12:56.4840678Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:12:56.4841978Z   omit [CharP K 2] in theorem ...
+2026-12-03T10:12:56.4970523Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:12:56.4981085Z warning: ././././ICFallDegrees/BinaryFamily.lean:140:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryFamily.normalized_ideal_proper':
+2026-12-03T10:12:56.5070338Z   [CharP K 2]
+2026-12-03T10:12:56.5100616Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:12:56.5180163Z   omit [CharP K 2] in theorem ...
+2026-12-03T10:12:56.5265579Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:12:57.9501254Z ✔ [1665/1702] Built ICFallDegrees.QuadraticNoLow
+2026-12-03T10:12:58.6561469Z ✔ [1666/1702] Built ICFallDegrees.CyclicNAF
+2026-12-03T10:12:59.8531790Z ✔ [1667/1702] Built ICFallDegrees.CyclicInverseRewrite
+2026-12-03T10:13:01.2581407Z ✔ [1668/1703] Built ICFallDegrees.LocalReductionBound
+2026-12-03T10:13:01.2590891Z ✔ [1669/1703] Built ICFallDegrees.BinaryFiber
+2026-12-03T10:13:02.0571693Z ✔ [1670/1703] Built ICFallDegrees.AffineTransport
+2026-12-03T10:13:07.5731197Z ✔ [1672/1704] Built ICFallDegrees.BinaryDescent
+2026-12-03T10:13:10.5821226Z ✔ [1675/1704] Built ICFallDegrees.CyclicCarryWindow
+2026-12-03T10:13:10.5890991Z ⚠ [1676/1704] Built ICFallDegrees.BinaryTriple
+2026-12-03T10:13:10.5980645Z warning: ././././ICFallDegrees/BinaryTriple.lean:123:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:13:10.6021649Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:13:13.1862902Z ⚠ [1678/1704] Built ICFallDegrees.PresentationTransport
+2026-12-03T10:13:13.1921098Z warning: ././././ICFallDegrees/PresentationTransport.lean:17:12: try 'simp' instead of 'simpa'
+2026-12-03T10:13:13.1950502Z note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-03T10:13:13.8881384Z ✔ [1679/1704] Built ICFallDegrees.CyclicProductBridge
+2026-12-03T10:13:18.9981252Z ⚠ [1680/1704] Built ICFallDegrees.ScalarExtensionTransport
+2026-12-03T10:13:19.0040894Z warning: ././././ICFallDegrees/ScalarExtensionTransport.lean:73:6: try 'simp' instead of 'simpa'
+2026-12-03T10:13:19.0070203Z note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-03T10:13:19.7995060Z ⚠ [1681/1704] Built ICFallDegrees.BinaryInverseCoordinates
+2026-12-03T10:13:19.8021163Z warning: ././././ICFallDegrees/BinaryInverseCoordinates.lean:24:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryInverseCoordinates.form_degree':
+2026-12-03T10:13:19.8022517Z   [CharP K 2]
+2026-12-03T10:13:19.8023883Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:19.8025019Z   omit [CharP K 2] in theorem ...
+2026-12-03T10:13:19.8025818Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:19.8027485Z warning: ././././ICFallDegrees/BinaryInverseCoordinates.lean:30:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryInverseCoordinates.boolean_degree':
+2026-12-03T10:13:19.8028992Z   [CharP K 2]
+2026-12-03T10:13:19.8029994Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:19.8031103Z   omit [CharP K 2] in theorem ...
+2026-12-03T10:13:19.8031873Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:19.8060443Z warning: ././././ICFallDegrees/BinaryInverseCoordinates.lean:34:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryInverseCoordinates.square_form':
+2026-12-03T10:13:19.8061846Z   [Nontrivial K]
+2026-12-03T10:13:19.8062659Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:19.8063693Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:13:19.8064416Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:19.8066042Z warning: ././././ICFallDegrees/BinaryInverseCoordinates.lean:65:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryInverseCoordinates.conjugate_cycle':
+2026-12-03T10:13:19.8089797Z   [Nontrivial K]
+2026-12-03T10:13:19.8150147Z   [CharP K 2]
+2026-12-03T10:13:19.8210644Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:19.8269995Z   omit [Nontrivial K] [CharP K 2] in theorem ...
+2026-12-03T10:13:19.8330150Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:19.8361019Z warning: ././././ICFallDegrees/BinaryInverseCoordinates.lean:69:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryInverseCoordinates.target_zero_s3':
+2026-12-03T10:13:19.8389886Z   [Nontrivial K]
+2026-12-03T10:13:19.8442474Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:19.8461144Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:13:19.8500441Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:19.8530914Z warning: ././././ICFallDegrees/BinaryInverseCoordinates.lean:119:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryInverseCoordinates.component_reconstruction':
+2026-12-03T10:13:19.8550093Z   [Nontrivial K]
+2026-12-03T10:13:19.8580373Z   [CharP K 2]
+2026-12-03T10:13:19.8610383Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:19.8639847Z   omit [Nontrivial K] [CharP K 2] in theorem ...
+2026-12-03T10:13:19.8670361Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:19.8700914Z warning: ././././ICFallDegrees/BinaryInverseCoordinates.lean:128:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryInverseCoordinates.prime_field_fixed':
+2026-12-03T10:13:19.8730116Z   [Nontrivial K]
+2026-12-03T10:13:19.8760309Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:19.8789931Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:13:19.8820278Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:19.8850743Z warning: ././././ICFallDegrees/BinaryInverseCoordinates.lean:135:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryInverseCoordinates.form_frobenius':
+2026-12-03T10:13:19.8880069Z   [Nontrivial K]
+2026-12-03T10:13:19.8909962Z   [Algebra (ZMod 2) K]
+2026-12-03T10:13:19.8941101Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:19.8970056Z   omit [Nontrivial K] [Algebra (ZMod 2) K] in theorem ...
+2026-12-03T10:13:19.9002597Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:19.9030975Z warning: ././././ICFallDegrees/BinaryInverseCoordinates.lean:154:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryInverseCoordinates.mapped_component_degree':
+2026-12-03T10:13:19.9059955Z   [Nontrivial K]
+2026-12-03T10:13:19.9090059Z   [CharP K 2]
+2026-12-03T10:13:19.9120345Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:19.9150015Z   omit [Nontrivial K] [CharP K 2] in theorem ...
+2026-12-03T10:13:19.9180183Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:22.6071536Z ⚠ [1683/1707] Built ICFallDegrees.QuadraticHomogeneousFamily
+2026-12-03T10:13:22.6131421Z warning: ././././ICFallDegrees/QuadraticHomogeneousFamily.lean:28:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.QuadraticHomogeneousFamily.coefficient_pivots':
+2026-12-03T10:13:22.6190361Z   [Nontrivial K]
+2026-12-03T10:13:22.6192000Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:22.6220269Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:13:22.6240239Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:22.6262549Z warning: ././././ICFallDegrees/QuadraticHomogeneousFamily.lean:36:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.QuadraticHomogeneousFamily.q_homogeneous':
+2026-12-03T10:13:22.6295870Z   [Nontrivial K]
+2026-12-03T10:13:22.6296813Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:22.6333488Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:13:22.6336847Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:22.6338747Z warning: ././././ICFallDegrees/QuadraticHomogeneousFamily.lean:60:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.QuadraticHomogeneousFamily.witness_homogeneous':
+2026-12-03T10:13:22.6340816Z   [Nontrivial K]
+2026-12-03T10:13:22.6341750Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:22.6342630Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:13:22.6343375Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:22.6344950Z warning: ././././ICFallDegrees/QuadraticHomogeneousFamily.lean:76:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.QuadraticHomogeneousFamily.origin_values':
+2026-12-03T10:13:22.6346262Z   [Nontrivial K]
+2026-12-03T10:13:22.6347138Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:22.6348139Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:13:22.6349538Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:22.6351346Z warning: ././././ICFallDegrees/QuadraticHomogeneousFamily.lean:79:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.QuadraticHomogeneousFamily.origin_derivatives':
+2026-12-03T10:13:22.6352852Z   [Nontrivial K]
+2026-12-03T10:13:22.6353632Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:22.6355143Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:13:22.6356062Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:22.7056327Z ✔ [1686/1711] Built ICFallDegrees.PowerIdeals
+2026-12-03T10:13:23.2060759Z ⚠ [1688/1712] Built ICFallDegrees.BinaryS3Bounds
+2026-12-03T10:13:23.2099736Z warning: ././././ICFallDegrees/BinaryS3Bounds.lean:31:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryS3Bounds.affine_degree':
+2026-12-03T10:13:23.2150835Z   [Algebra (ZMod 2) K]
+2026-12-03T10:13:23.2190384Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:23.2219891Z   omit [Algebra (ZMod 2) K] in theorem ...
+2026-12-03T10:13:23.2249954Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:23.2270482Z warning: ././././ICFallDegrees/BinaryS3Bounds.lean:40:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryS3Bounds.affine_square_identity':
+2026-12-03T10:13:23.2279737Z   [Algebra (ZMod 2) K]
+2026-12-03T10:13:23.2310122Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:23.2352246Z   omit [Algebra (ZMod 2) K] in theorem ...
+2026-12-03T10:13:23.2369955Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:23.2400706Z warning: ././././ICFallDegrees/BinaryS3Bounds.lean:58:8: automatically included section variable(s) unused in theorem '_private.ICFallDegrees.BinaryS3Bounds.0.ICFallDegrees.BinaryS3Bounds.product_degree':
+2026-12-03T10:13:23.2419856Z   [Algebra (ZMod 2) K]
+2026-12-03T10:13:23.2430156Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:23.2459718Z   omit [Algebra (ZMod 2) K] in theorem ...
+2026-12-03T10:13:23.2489905Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:23.2501553Z warning: ././././ICFallDegrees/BinaryS3Bounds.lean:62:8: automatically included section variable(s) unused in theorem '_private.ICFallDegrees.BinaryS3Bounds.0.ICFallDegrees.BinaryS3Bounds.add_degree':
+2026-12-03T10:13:23.2519746Z   [Algebra (ZMod 2) K]
+2026-12-03T10:13:23.2550099Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:23.2569706Z   omit [Algebra (ZMod 2) K] in theorem ...
+2026-12-03T10:13:23.2580420Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:23.2610504Z warning: ././././ICFallDegrees/BinaryS3Bounds.lean:91:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryS3Bounds.normalization_identity':
+2026-12-03T10:13:23.2639705Z   [Algebra (ZMod 2) K]
+2026-12-03T10:13:23.2660108Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:23.2669765Z   omit [Algebra (ZMod 2) K] in theorem ...
+2026-12-03T10:13:23.2699932Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:25.9122122Z ✔ [1690/1712] Built ICFallDegrees.LowDegreeCoefficients
+2026-12-03T10:13:31.4204754Z ⚠ [1693/1712] Built ICFallDegrees.BinaryExtensionFields
+2026-12-03T10:13:31.4206044Z warning: ././././ICFallDegrees/BinaryExtensionFields.lean:19:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:13:31.4280659Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:13:31.4310654Z warning: ././././ICFallDegrees/BinaryExtensionFields.lean:20:75: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:13:31.4370470Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:13:31.4400492Z warning: ././././ICFallDegrees/BinaryExtensionFields.lean:21:85: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:13:31.4460277Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:13:31.4490450Z warning: ././././ICFallDegrees/BinaryExtensionFields.lean:22:88: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:13:31.4550275Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:13:31.4580396Z warning: ././././ICFallDegrees/BinaryExtensionFields.lean:29:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:13:31.4610292Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:13:34.0310587Z ⚠ [1695/1712] Built ICFallDegrees.PrimeM2Homogeneous
+2026-12-03T10:13:34.0380982Z warning: ././././ICFallDegrees/PrimeM2Homogeneous.lean:28:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.PrimeM2Homogeneous.raw_normalization_identity':
+2026-12-03T10:13:34.0410074Z   [Nontrivial K]
+2026-12-03T10:13:34.0437534Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:34.0500094Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:13:34.0530265Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:34.0580301Z warning: ././././ICFallDegrees/PrimeM2Homogeneous.lean:34:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.PrimeM2Homogeneous.tail_small':
+2026-12-03T10:13:34.0620015Z   [Nontrivial K]
+2026-12-03T10:13:34.0650477Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:34.0710179Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:13:34.0762438Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:34.0820971Z warning: ././././ICFallDegrees/PrimeM2Homogeneous.lean:46:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.PrimeM2Homogeneous.derivative_zero_family_identity':
+2026-12-03T10:13:34.0879963Z   [Nontrivial K]
+2026-12-03T10:13:34.0910391Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:13:34.0979256Z   omit [Nontrivial K] in theorem ...
+2026-12-03T10:13:34.1000425Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:13:34.1061056Z warning: ././././ICFallDegrees/PrimeM2Homogeneous.lean:56:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:13:34.1130267Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:13:36.0381285Z ✔ [1697/1717] Built ICFallDegrees.GeneralQuadraticTop
+2026-12-03T10:13:36.7341205Z ✔ [1700/1717] Built ICFallDegrees.Prime257Homogeneous
+2026-12-03T10:13:38.8390879Z ✔ [1703/1754] Built ICFallDegrees.Prime257Counterexample
+2026-12-03T10:13:42.0461107Z ✔ [1747/1760] Built ICFallDegrees.GeneralQuadraticClassification
+2026-12-03T10:13:42.8490695Z ✔ [1749/1760] Built ICFallDegrees.MooreMatrix
+2026-12-03T10:13:48.1570876Z ✔ [1750/1760] Built ICFallDegrees.PrimeM2General
+2026-12-03T10:13:49.5630958Z ⚠ [1752/1822] Built ICFallDegrees.SplitChainLower
+2026-12-03T10:13:49.5734122Z warning: ././././ICFallDegrees/SplitChainLower.lean:34:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:13:49.5783838Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:13:49.5830550Z warning: ././././ICFallDegrees/SplitChainLower.lean:37:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:13:49.5890252Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:13:49.5920313Z warning: ././././ICFallDegrees/SplitChainLower.lean:53:85: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:13:49.5950148Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:13:49.6010288Z warning: ././././ICFallDegrees/SplitChainLower.lean:109:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:13:49.6040210Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:13:49.6080475Z warning: ././././ICFallDegrees/SplitChainLower.lean:117:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:13:49.6130258Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:13:49.6160363Z warning: ././././ICFallDegrees/SplitChainLower.lean:225:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:13:49.6200235Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:13:53.9688739Z ✔ [1769/1822] Built ICFallDegrees.PrimeM2Sharp
+2026-12-03T10:13:54.8730632Z ✔ [1772/1824] Built ICFallDegrees.N5Cert
+2026-12-03T10:13:56.0717942Z ✔ [1773/1824] Built ICFallDegrees.ExactK6Cert
+2026-12-03T10:13:56.5781065Z ✔ [1774/1824] Built ICFallDegrees.BinaryWeight
+2026-12-03T10:14:09.4920826Z ✔ [1775/1824] Built ICFallDegrees.TruncatedFirstFall
+2026-12-03T10:14:26.0157217Z ✔ [1778/1824] Built ICFallDegrees.BinaryDimensionTwoSystems
+2026-12-03T10:14:32.5280868Z ✔ [1779/1824] Built ICFallDegrees.DepthReduction
+2026-12-03T10:14:35.3291027Z ✔ [1780/1827] Built ICFallDegrees.PrimeM2Truncated
+2026-12-03T10:14:46.5444239Z ✔ [1783/1827] Built ICFallDegrees.N5CertDataP11
+2026-12-03T10:14:48.6501231Z ✔ [1784/1828] Built ICFallDegrees.PrimeFieldConclusions
+2026-12-03T10:14:48.8497794Z ⚠ [1788/1828] Built ICFallDegrees.BinaryDimensionTwoCurves
+2026-12-03T10:14:48.8520233Z warning: ././././ICFallDegrees/BinaryDimensionTwoCurves.lean:83:2: 'all_goals rfl' tactic does nothing
+2026-12-03T10:14:48.8550573Z note: this linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-03T10:14:48.8570606Z warning: ././././ICFallDegrees/BinaryDimensionTwoCurves.lean:83:12: this tactic is never executed
+2026-12-03T10:14:48.8579945Z note: this linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-03T10:14:51.0530352Z ✔ [1794/1837] Built ICFallDegrees.PrimeM2Lower
+2026-12-03T10:14:51.9571411Z ✔ [1800/1837] Built ICFallDegrees.BinaryDimensionTwoBases
+2026-12-03T10:14:57.1751055Z ✔ [2730/2796] Built ICFallDegrees.SelectorAssembly
+2026-12-03T10:14:57.8761027Z ✔ [2731/2796] Built ICFallDegrees.ChainQuotient
+2026-12-03T10:15:05.6941080Z ✔ [2734/2796] Built ICFallDegrees.SelectorUnivariate
+2026-12-03T10:15:06.7940028Z ✔ [2735/2796] Built ICFallDegrees.GrowthPoleArithmetic
+2026-12-03T10:15:08.7981132Z ✔ [2736/2796] Built ICFallDegrees.GrowthCounting
+2026-12-03T10:15:09.3989098Z ✔ [2737/2796] Built ICFallDegrees.DepthRestriction
+2026-12-03T10:15:11.6094143Z ✔ [2738/2796] Built ICFallDegrees.CarryLower
+2026-12-03T10:15:13.7201008Z ✔ [2739/2800] Built ICFallDegrees.CurveBounds
+2026-12-03T10:15:15.3210828Z ✔ [2741/2802] Built ICFallDegrees.ChainClosureBridge
+2026-12-03T10:15:17.0237389Z ✔ [2743/2802] Built ICFallDegrees.GrowthRationalPoleArithmetic
+2026-12-03T10:15:20.4327734Z ✔ [2745/2802] Built ICFallDegrees.DepthRestrictionM2
+2026-12-03T10:15:23.5370748Z ✔ [2746/2802] Built ICFallDegrees.SelectorGrid
+2026-12-03T10:15:27.9431415Z ✔ [2747/2802] Built ICFallDegrees.ChainTranslation
+2026-12-03T10:15:30.9451229Z ✔ [2748/2804] Built ICFallDegrees.DepthReductionBridge
+2026-12-03T10:15:41.3565315Z ✔ [2752/2804] Built ICFallDegrees.SelectorFibre
+2026-12-03T10:15:47.2690748Z ✔ [2753/2804] Built ICFallDegrees.ChainModelMap
+2026-12-03T10:15:56.4820740Z ✔ [2758/2804] Built ICFallDegrees.SelectorBound
+2026-12-03T10:15:56.7830828Z ✔ [2759/2804] Built ICFallDegrees.N5CertDataP40961
+2026-12-03T10:16:08.3100818Z ✔ [2760/2804] Built ICFallDegrees.GrowthReduction
+2026-12-03T10:16:13.7242262Z ✔ [2761/2804] Built ICFallDegrees.N5CertSound
+2026-12-03T10:16:14.2261053Z ✔ [2764/2804] Built ICFallDegrees.ShiftWitness
+2026-12-03T10:16:19.0360900Z ✔ [2765/2804] Built ICFallDegrees.GrowthCriterion
+2026-12-03T10:16:25.2431331Z ✔ [2766/2804] Built ICFallDegrees.SelectorExtension
+2026-12-03T10:16:26.0430914Z ✔ [2767/2804] Built ICFallDegrees.GrowthSpread
+2026-12-03T10:17:47.4641154Z ✔ [2768/2804] Built ICFallDegrees.M3CarryLower
+2026-12-03T10:18:08.3010697Z ✔ [2769/2804] Built ICFallDegrees.ExactK6LowerSound
+2026-12-03T10:18:18.7110821Z ✔ [2770/2805] Built ICFallDegrees.ExactK6UpperSound
+2026-12-03T10:18:23.4221103Z ✔ [2772/2805] Built ICFallDegrees.GrowthComplexRatFuncDerivative
+2026-12-03T10:18:28.0328200Z ✔ [2773/2805] Built ICFallDegrees.N5CertWitness
+2026-12-03T10:18:35.3474556Z ✔ [2774/2805] Built ICFallDegrees.GrowthSchema
+2026-12-03T10:18:38.3522899Z ⚠ [2775/2805] Built ICFallDegrees.GrowthSecant
+2026-12-03T10:18:38.3538867Z warning: ././././ICFallDegrees/GrowthSecant.lean:96:26: 'ring' tactic does nothing
+2026-12-03T10:18:38.3574972Z note: this linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-03T10:18:38.3577737Z warning: ././././ICFallDegrees/GrowthSecant.lean:96:26: this tactic is never executed
+2026-12-03T10:18:38.3578745Z note: this linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-03T10:18:45.4641272Z ✔ [2776/2809] Built ICFallDegrees.CarryAllM
+2026-12-03T10:18:54.5731176Z ✔ [2779/2809] Built ICFallDegrees.N5CertWitnessDataP40961
+2026-12-03T10:19:02.3910777Z ✔ [2780/2809] Built ICFallDegrees.N5CertWitnessDataP11
+2026-12-03T10:19:04.4950959Z ✔ [2781/2809] Built ICFallDegrees.GrowthRationalUnit
+2026-12-03T10:19:06.7973584Z ✔ [2783/2819] Built ICFallDegrees.GrowthSecantFactorization
+2026-12-03T10:19:08.9020881Z ✔ [2785/2819] Built ICFallDegrees.GrowthUnitCertificate
+2026-12-03T10:19:11.2049474Z ✔ [2790/2827] Built ICFallDegrees.GrowthTwoTorsion
+2026-12-03T10:19:22.1340004Z ✔ [2802/2829] Built ICFallDegrees.UnitInstance
+2026-12-03T10:19:26.5446701Z ✔ [2805/2829] Built ICFallDegrees.GrowthMain
+2026-12-03T10:19:31.1490808Z ✔ [2806/2832] Built ICFallDegrees.DepthFourteen
+2026-12-03T10:19:34.8553087Z ✔ [2808/2948] Built ICFallDegrees.GrowthExistence
+2026-12-03T10:19:36.6623313Z ✔ [2944/3038] Built ICFallDegrees.GrowthRationalCoordinates
+2026-12-03T10:19:39.4693160Z ⚠ [2947/3040] Built ICFallDegrees.GrowthRatFuncModel
+2026-12-03T10:19:39.4720742Z warning: ././././ICFallDegrees/GrowthRatFuncModel.lean:61:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:19:39.4750502Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:19:42.2760999Z ✔ [2949/3040] Built ICFallDegrees.GrowthRationalFrobenius
+2026-12-03T10:19:42.6770695Z ✔ [2950/3040] Built ICFallDegrees.ExactK6DataP1153
+2026-12-03T10:19:45.6801616Z ⚠ [2951/3040] Built ICFallDegrees.GrowthCharZeroDeterminant
+2026-12-03T10:19:45.6851105Z warning: ././././ICFallDegrees/GrowthCharZeroDeterminant.lean:62:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.GrowthCharZeroDeterminant.multiplierMatrix_eq':
+2026-12-03T10:19:45.6910253Z   [Fintype ι]
+2026-12-03T10:19:45.6940329Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-03T10:19:45.6970129Z   omit [Fintype ι] in theorem ...
+2026-12-03T10:19:45.6970871Z note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-03T10:19:45.9850954Z ℹ [2952/3040] Built ICFallDegrees.GrowthFiniteStabilization
+2026-12-03T10:19:45.9880901Z info: ././././ICFallDegrees/GrowthFiniteStabilization.lean:81:0: 'ICFallDegrees.GrowthFiniteStabilization.exists_stationary_step' depends on axioms: [propext,
+2026-12-03T10:19:45.9899996Z  Classical.choice,
+2026-12-03T10:19:45.9930012Z  Quot.sound]
+2026-12-03T10:19:45.9950020Z info: ././././ICFallDegrees/GrowthFiniteStabilization.lean:82:0: 'ICFallDegrees.GrowthFiniteStabilization.eventual_stabilization' depends on axioms: [propext,
+2026-12-03T10:19:45.9951164Z  Classical.choice,
+2026-12-03T10:19:45.9980046Z  Quot.sound]
+2026-12-03T10:19:52.0990962Z ℹ [2953/3040] Built ICFallDegrees.GrowthBoxSpread
+2026-12-03T10:19:52.1037445Z info: ././././ICFallDegrees/GrowthBoxSpread.lean:150:0: 'ICFallDegrees.GrowthBoxSpread.circuit_sigma_lt_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:19:52.1080696Z info: ././././ICFallDegrees/GrowthBoxSpread.lean:151:0: 'ICFallDegrees.GrowthBoxSpread.fei_of_box_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:19:54.8051054Z ✔ [2954/3040] Built ICFallDegrees.GrowthCircuitFullSupport
+2026-12-03T10:19:55.6061150Z ⚠ [2955/3040] Built ICFallDegrees.GrowthFixedE6IntegralInputs
+2026-12-03T10:19:55.6100779Z warning: ././././ICFallDegrees/GrowthFixedE6IntegralInputs.lean:60:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:19:55.6120378Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:19:55.6130608Z warning: ././././ICFallDegrees/GrowthFixedE6IntegralInputs.lean:60:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:19:55.6160316Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:19:55.6210939Z info: ././././ICFallDegrees/GrowthFixedE6IntegralInputs.lean:76:0: 'ICFallDegrees.GrowthFixedE6IntegralInputs.map_chain_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:19:55.6213401Z info: ././././ICFallDegrees/GrowthFixedE6IntegralInputs.lean:77:0: 'ICFallDegrees.GrowthFixedE6IntegralInputs.map_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:19:55.6240976Z info: ././././ICFallDegrees/GrowthFixedE6IntegralInputs.lean:78:0: 'ICFallDegrees.GrowthFixedE6IntegralInputs.map_e6_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:19:57.1075219Z ✔ [2956/3044] Built ICFallDegrees.GrowthWronskianDegree
+2026-12-03T10:19:58.6148684Z ✔ [2958/3044] Built ICFallDegrees.GrowthRationalWronskianRec
+2026-12-03T10:19:59.5181209Z ✔ [2959/3044] Built ICFallDegrees.GrowthRationalGridExclusion
+2026-12-03T10:25:53.2467396Z ✔ [2960/3044] Built ICFallDegrees.ExactK6KernelLowerP1153
+2026-12-03T10:25:56.3109552Z ℹ [2961/3044] Built ICFallDegrees.GrowthPrimeIntegralUnit
+2026-12-03T10:25:56.3146871Z info: ././././ICFallDegrees/GrowthPrimeIntegralUnit.lean:53:0: 'ICFallDegrees.GrowthPrimeIntegralUnit.square_diff_char_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:25:56.3173579Z info: ././././ICFallDegrees/GrowthPrimeIntegralUnit.lean:54:0: 'ICFallDegrees.GrowthPrimeIntegralUnit.eliminant_mod_two_eq_one' depends on axioms: [propext,
+2026-12-03T10:25:56.3180792Z  Classical.choice,
+2026-12-03T10:25:56.3184333Z  Quot.sound]
+2026-12-03T10:26:00.6280052Z ℹ [2962/3045] Built ICFallDegrees.GrowthBoundedDegreeLeastClosure
+2026-12-03T10:26:00.6284498Z info: ././././ICFallDegrees/GrowthBoundedDegreeLeastClosure.lean:82:0: 'ICFallDegrees.GrowthBoundedDegreeLeastClosure.exists_least_stable' depends on axioms: [propext,
+2026-12-03T10:26:00.6285421Z  Classical.choice,
+2026-12-03T10:26:00.6288190Z  Quot.sound]
+2026-12-03T10:26:00.6291807Z info: ././././ICFallDegrees/GrowthBoundedDegreeLeastClosure.lean:83:0: 'ICFallDegrees.GrowthBoundedDegreeLeastClosure.degreeWindow_finite' depends on axioms: [propext,
+2026-12-03T10:26:00.6295555Z  Classical.choice,
+2026-12-03T10:26:00.6298419Z  Quot.sound]
+2026-12-03T10:26:00.6299529Z info: ././././ICFallDegrees/GrowthBoundedDegreeLeastClosure.lean:84:0: 'ICFallDegrees.GrowthBoundedDegreeLeastClosure.exists_least_bounded_degree_stable' depends on axioms: [propext,
+2026-12-03T10:26:00.6302919Z  Classical.choice,
+2026-12-03T10:26:00.6305628Z  Quot.sound]
+2026-12-03T10:26:02.9250144Z ✔ [2963/3045] Built ICFallDegrees.GrowthWronskianDeterminant
+2026-12-03T10:26:06.3273597Z ⚠ [2967/3046] Built ICFallDegrees.GrowthRationalLogNumerator
+2026-12-03T10:26:06.3301112Z warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:48:4: try 'simp' instead of 'simpa'
+2026-12-03T10:26:06.3330525Z note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-03T10:26:06.3360097Z warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:48:43: 'simp' tactic does nothing
+2026-12-03T10:26:06.3393374Z note: this linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-03T10:26:06.3425665Z warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:49:10: 'simp' tactic does nothing
+2026-12-03T10:26:06.3443497Z note: this linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-03T10:26:06.3503561Z warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:48:43: this tactic is never executed
+2026-12-03T10:26:06.3540301Z note: this linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-03T10:26:06.3572887Z warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:49:10: this tactic is never executed
+2026-12-03T10:26:06.3604982Z note: this linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-03T10:26:11.3404499Z ✔ [2968/3046] Built ICFallDegrees.GrowthRationalChainUnit
+2026-12-03T10:26:16.1474721Z ℹ [2969/3046] Built ICFallDegrees.GrowthConcreteClosureStep
+2026-12-03T10:26:16.1504321Z info: ././././ICFallDegrees/GrowthConcreteClosureStep.lean:137:0: 'ICFallDegrees.GrowthConcreteClosureStep.step_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:26:16.1514695Z info: ././././ICFallDegrees/GrowthConcreteClosureStep.lean:138:0: 'ICFallDegrees.GrowthConcreteClosureStep.step_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:26:16.1518784Z info: ././././ICFallDegrees/GrowthConcreteClosureStep.lean:139:0: 'ICFallDegrees.GrowthConcreteClosureStep.exists_concrete_least_stable' depends on axioms: [propext,
+2026-12-03T10:26:16.1524438Z  Classical.choice,
+2026-12-03T10:26:16.1527047Z  Quot.sound]
+2026-12-03T10:26:16.1534064Z info: ././././ICFallDegrees/GrowthConcreteClosureStep.lean:140:0: 'ICFallDegrees.GrowthConcreteClosureStep.least_stable_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:26:18.5510788Z ✔ [2971/3046] Built ICFallDegrees.GrowthWronskianCofactor
+2026-12-03T10:26:21.7586837Z ✔ [2974/3046] Built ICFallDegrees.GrowthPolynomialQuotientBridge
+2026-12-03T10:26:27.7709711Z ⚠ [2975/3046] Built ICFallDegrees.GrowthCharZeroComplexUnit
+2026-12-03T10:26:27.7714721Z warning: ././././ICFallDegrees/GrowthCharZeroComplexUnit.lean:71:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:26:27.7743071Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:26:32.0781283Z ℹ [2976/3046] Built ICFallDegrees.GrowthConcreteClosureEquivalence
+2026-12-03T10:26:32.0811657Z info: ././././ICFallDegrees/GrowthConcreteClosureEquivalence.lean:108:0: 'ICFallDegrees.GrowthConcreteClosureEquivalence.mem_embedded_iff' depends on axioms: [propext,
+2026-12-03T10:26:32.0843309Z  Classical.choice,
+2026-12-03T10:26:32.0899853Z  Quot.sound]
+2026-12-03T10:26:32.0901337Z info: ././././ICFallDegrees/GrowthConcreteClosureEquivalence.lean:109:0: 'ICFallDegrees.GrowthConcreteClosureEquivalence.actual_le_of_step_closed' depends on axioms: [propext,
+2026-12-03T10:26:32.0905669Z  Classical.choice,
+2026-12-03T10:26:32.0990276Z  Quot.sound]
+2026-12-03T10:26:32.1051340Z info: ././././ICFallDegrees/GrowthConcreteClosureEquivalence.lean:110:0: 'ICFallDegrees.GrowthConcreteClosureEquivalence.actual_least_stable' depends on axioms: [propext,
+2026-12-03T10:26:32.1080216Z  Classical.choice,
+2026-12-03T10:26:32.1139732Z  Quot.sound]
+2026-12-03T10:26:32.1200827Z info: ././././ICFallDegrees/GrowthConcreteClosureEquivalence.lean:111:0: 'ICFallDegrees.GrowthConcreteClosureEquivalence.exists_finite_exact_closure' depends on axioms: [propext,
+2026-12-03T10:26:32.1260117Z  Classical.choice,
+2026-12-03T10:26:32.1293136Z  Quot.sound]
+2026-12-03T10:26:35.0836138Z ✔ [2977/3051] Built ICFallDegrees.GrowthWronskianTightDegree
+2026-12-03T10:26:39.2880977Z ✔ [2979/3051] Built ICFallDegrees.GrowthRatFuncLogDerivative
+2026-12-03T10:26:45.2931034Z ⚠ [2980/3051] Built ICFallDegrees.GrowthCharZeroSeparatedFamily
+2026-12-03T10:26:45.2993826Z warning: ././././ICFallDegrees/GrowthCharZeroSeparatedFamily.lean:45:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:26:45.3017471Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:26:49.7021008Z ℹ [2981/3053] Built ICFallDegrees.GrowthConcreteClosureStages
+2026-12-03T10:26:49.7038665Z info: ././././ICFallDegrees/GrowthConcreteClosureStages.lean:90:0: 'ICFallDegrees.GrowthConcreteClosureStages.stages_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:26:49.7089837Z info: ././././ICFallDegrees/GrowthConcreteClosureStages.lean:91:0: 'ICFallDegrees.GrowthConcreteClosureStages.stages_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:26:49.7124193Z info: ././././ICFallDegrees/GrowthConcreteClosureStages.lean:92:0: 'ICFallDegrees.GrowthConcreteClosureStages.stages_exact_by_finrank' depends on axioms: [propext,
+2026-12-03T10:26:49.7125443Z  Classical.choice,
+2026-12-03T10:26:49.7128574Z  Quot.sound]
+2026-12-03T10:26:49.7132163Z info: ././././ICFallDegrees/GrowthConcreteClosureStages.lean:93:0: 'ICFallDegrees.GrowthConcreteClosureStages.inClosure_iff_finite_stage' depends on axioms: [propext,
+2026-12-03T10:26:49.7135814Z  Classical.choice,
+2026-12-03T10:26:49.7136169Z  Quot.sound]
+2026-12-03T10:26:52.8055995Z ✔ [2983/3055] Built ICFallDegrees.GrowthRatFuncDerivativeRules
+2026-12-03T10:26:56.0169731Z ✔ [2986/3056] Built ICFallDegrees.GrowthRatFuncIteratedLinear
+2026-12-03T10:26:59.2129024Z ✔ [2989/3060] Built ICFallDegrees.GrowthRatFuncScaledRecurrence
+2026-12-03T10:27:01.5239997Z ✔ [2992/3062] Built ICFallDegrees.ExactK6KernelUpperP1153
+2026-12-03T10:27:02.3220996Z ✔ [2995/3063] Built ICFallDegrees.GrowthRatFuncPolynomialRecurrence
+2026-12-03T10:27:05.4262060Z ✔ [2999/3065] Built ICFallDegrees.GrowthRatFuncWronskianNormalization
+2026-12-03T10:27:06.6311269Z ✔ [3003/3065] Built ICFallDegrees.ExactK6InstanceP1153
+2026-12-03T10:27:09.1425904Z ✔ [3004/3065] Built ICFallDegrees.GrowthRatFuncInfinityDegree
+2026-12-03T10:27:10.1421589Z ✔ [3005/3065] Built ICFallDegrees.GrowthRatFuncCofactorDegree
+2026-12-03T10:27:11.7448504Z ✔ [3006/3065] Built ICFallDegrees.GrowthRatFuncCofactorReplacement
+2026-12-03T10:27:12.9515267Z ✔ [3009/3070] Built ICFallDegrees.GrowthRatFuncWronskianLinearChange
+2026-12-03T10:27:13.9524033Z ✔ [3010/3070] Built ICFallDegrees.ExactK6Deeper
+2026-12-03T10:27:15.7545228Z ✔ [3011/3072] Built ICFallDegrees.GrowthInfinityCofactorDegree
+2026-12-03T10:27:16.8577931Z ✔ [3016/3072] Built ICFallDegrees.GrowthActualMinorReplacement
+2026-12-03T10:27:19.3665350Z ⚠ [3018/3073] Built ICFallDegrees.GrowthRatFuncHigherLeibniz
+2026-12-03T10:27:19.3731312Z warning: ././././ICFallDegrees/GrowthRatFuncHigherLeibniz.lean:71:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:27:19.3737068Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:27:19.3749727Z warning: ././././ICFallDegrees/GrowthRatFuncHigherLeibniz.lean:71:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:27:19.3754489Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:27:19.7666236Z ✔ [3021/3075] Built ICFallDegrees.GrowthFiniteCofactorMultiplicity
+2026-12-03T10:27:22.3696327Z ✔ [3022/3077] Built ICFallDegrees.GrowthRatFuncScalarJetTriangular
+2026-12-03T10:27:22.4749786Z ✔ [3026/3077] Built ICFallDegrees.GrowthActualCofactorCross
+2026-12-03T10:27:25.5781064Z ✔ [3027/3079] Built ICFallDegrees.GrowthRatFuncWronskianCommonScalar
+2026-12-03T10:27:25.7816453Z ✔ [3030/3081] Built ICFallDegrees.GrowthRatFuncRootMultiplicityCross
+2026-12-03T10:27:28.3904177Z ✔ [3035/3083] Built ICFallDegrees.GrowthRatFuncPolynomialWronskianMap
+2026-12-03T10:27:29.3932105Z ✔ [3037/3083] Built ICFallDegrees.GrowthFiniteCofactorGap
+2026-12-03T10:27:31.2993587Z ✔ [3038/3085] Built ICFallDegrees.GrowthRatFuncCommonDenominator
+2026-12-03T10:27:32.2065555Z ✔ [3042/3088] Built ICFallDegrees.GrowthPolynomialWronskianMonomials
+2026-12-03T10:27:35.4108755Z ✔ [3044/3129] Built ICFallDegrees.GrowthRatFuncDenominatorIndependence
+2026-12-03T10:27:36.4111705Z ✔ [3799/3908] Built ICFallDegrees.GrowthPolynomialWronskianDistinctDegree
+2026-12-03T10:27:44.1289970Z ℹ [6820/6872] Built ICFallDegrees.GrowthPrimeAdmissible
+2026-12-03T10:27:44.1299029Z info: ././././ICFallDegrees/GrowthPrimeAdmissible.lean:24:0: 'ICFallDegrees.GrowthPrimeAdmissible.exists_admissible_prime_above' depends on axioms: [propext,
+2026-12-03T10:27:44.1361428Z  Classical.choice,
+2026-12-03T10:27:44.1380570Z  Quot.sound]
+2026-12-03T10:27:55.8601610Z ℹ [6821/6872] Built ICFallDegrees.GrowthPolynomialWronskianBasis
+2026-12-03T10:27:55.8638977Z info: ././././ICFallDegrees/GrowthPolynomialWronskianBasis.lean:244:0: 'ICFallDegrees.GrowthPolynomialWronskianBasis.polynomial_wronskian_ne_zero_of_basis_char_bound' depends on axioms: [propext,
+2026-12-03T10:27:55.8641101Z  Classical.choice,
+2026-12-03T10:27:55.8681158Z  Quot.sound]
+2026-12-03T10:27:55.8704323Z info: ././././ICFallDegrees/GrowthPolynomialWronskianBasis.lean:245:0: 'ICFallDegrees.GrowthPolynomialWronskianBasis.polynomial_wronskian_ne_zero_of_basis' depends on axioms: [propext,
+2026-12-03T10:27:55.8732872Z  Classical.choice,
+2026-12-03T10:27:55.8762383Z  Quot.sound]
+2026-12-03T10:27:58.6641339Z ✔ [6822/6872] Built ICFallDegrees.GrowthGeneralRationalWronskian
+2026-12-03T10:28:00.3671312Z ℹ [6823/6872] Built ICFallDegrees.GrowthIntegralBezoutTransfer
+2026-12-03T10:28:00.3699822Z info: ././././ICFallDegrees/GrowthIntegralBezoutTransfer.lean:70:0: 'ICFallDegrees.GrowthIntegralBezoutTransfer.unit_image_ideal_of_bezout' depends on axioms: [propext,
+2026-12-03T10:28:00.3714486Z  Classical.choice,
+2026-12-03T10:28:00.3740039Z  Quot.sound]
+2026-12-03T10:28:00.3770687Z info: ././././ICFallDegrees/GrowthIntegralBezoutTransfer.lean:71:0: 'ICFallDegrees.GrowthIntegralBezoutTransfer.field_image_ideal_of_bezout' depends on axioms: [propext,
+2026-12-03T10:28:00.3799974Z  Classical.choice,
+2026-12-03T10:28:00.3826307Z  Quot.sound]
+2026-12-03T10:28:02.9730972Z ✔ [6824/6872] Built ICFallDegrees.GrowthActualCofactorNonzero
+2026-12-03T10:28:03.2739834Z ℹ [6826/6892] Built ICFallDegrees.GrowthPrimeBoundedRationalWronskian
+2026-12-03T10:28:03.2799793Z info: ././././ICFallDegrees/GrowthPrimeBoundedRationalWronskian.lean:94:0: 'ICFallDegrees.GrowthPrimeBoundedRationalWronskian.polynomial_wronskian_ne_zero_of_independent_degree_bound' depends on axioms: [propext,
+2026-12-03T10:28:03.2810785Z  Classical.choice,
+2026-12-03T10:28:03.2830961Z  Quot.sound]
+2026-12-03T10:28:03.2836622Z info: ././././ICFallDegrees/GrowthPrimeBoundedRationalWronskian.lean:95:0: 'ICFallDegrees.GrowthPrimeBoundedRationalWronskian.rational_wronskian_ne_zero_of_bounded_polynomial_representatives' depends on axioms: [propext,
+2026-12-03T10:28:03.2838167Z  Classical.choice,
+2026-12-03T10:28:03.2862742Z  Quot.sound]
+2026-12-03T10:28:06.7859814Z ⚠ [6827/6892] Built ICFallDegrees.GrowthActualCofactorQuotient
+2026-12-03T10:28:06.7860827Z warning: ././././ICFallDegrees/GrowthActualCofactorQuotient.lean:105:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:28:06.7864953Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:28:06.7869216Z warning: ././././ICFallDegrees/GrowthActualCofactorQuotient.lean:112:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:28:06.7873189Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:28:08.9891384Z ✔ [6828/6892] Built ICFallDegrees.GrowthRationalMobius
+2026-12-03T10:28:11.3050755Z ℹ [6829/6892] Built N24PrimeProgression
+2026-12-03T10:28:11.3083659Z info: ././././N24PrimeProgression.lean:59:0: 'HigherSummandPrimeSupply.progression_residue_mod_three' depends on axioms: [propext]
+2026-12-03T10:28:11.3110812Z info: ././././N24PrimeProgression.lean:60:0: 'HigherSummandPrimeSupply.progression_residue_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:28:11.3134952Z info: ././././N24PrimeProgression.lean:61:0: 'HigherSummandPrimeSupply.exists_prime_gt_two_pow_dvd_sub_one_mod_three' depends on axioms: [propext,
+2026-12-03T10:28:11.3139069Z  Classical.choice,
+2026-12-03T10:28:11.3139706Z  Quot.sound]
+2026-12-03T10:28:11.6001341Z ✔ [6830/6892] Built ICFallDegrees.GrowthActualReplacementSpread
+2026-12-03T10:28:14.8006678Z ℹ [6831/6892] Built N26OrderTwoTargetTransport
+2026-12-03T10:28:14.8013987Z info: ././././N26OrderTwoTargetTransport.lean:76:0: 'HigherSummandTargetTransport.source_target_eq_rationalZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:28:14.8019090Z info: ././././N26OrderTwoTargetTransport.lean:77:0: 'HigherSummandTargetTransport.order_two_curve_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:28:14.8026038Z info: ././././N26OrderTwoTargetTransport.lean:78:0: 'HigherSummandTargetTransport.order_two_target_guards' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:28:14.8031034Z info: ././././N26OrderTwoTargetTransport.lean:79:0: 'HigherSummandTargetTransport.e0_target_transport_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:28:15.3008849Z ✔ [6832/6892] Built ICFallDegrees.GrowthCircuitInterface
+2026-12-03T10:28:17.7111296Z ⚠ [6833/6892] Built ICFallDegrees.GrowthCircuitErasedBasis
+2026-12-03T10:28:17.7190287Z warning: ././././ICFallDegrees/GrowthCircuitErasedBasis.lean:47:5: unused variable `hx`
+2026-12-03T10:28:17.7197978Z note: this linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-03T10:28:20.9221557Z ✔ [6834/6892] Built ICFallDegrees.GrowthCircuitReplacementSum
+2026-12-03T10:28:21.9231055Z ⚠ [6835/6892] Built ICFallDegrees.GrowthPrimeE6BoxClearing
+2026-12-03T10:28:21.9270131Z warning: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:83:46: this tactic is never executed
+2026-12-03T10:28:21.9274985Z note: this linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-03T10:28:21.9276002Z warning: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:83:46: 'ring' tactic does nothing
+2026-12-03T10:28:21.9315146Z note: this linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-03T10:28:21.9330883Z info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:170:0: 'ICFallDegrees.GrowthPrimeE6BoxClearing.boxNumerator_natDegree_lt_two_mul' depends on axioms: [propext,
+2026-12-03T10:28:21.9389782Z  Classical.choice,
+2026-12-03T10:28:21.9395712Z  Quot.sound]
+2026-12-03T10:28:21.9397361Z info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:171:0: 'ICFallDegrees.GrowthPrimeE6BoxClearing.box_wronskian_ne_zero_of_box_char_bound' depends on axioms: [propext,
+2026-12-03T10:28:21.9420001Z  Classical.choice,
+2026-12-03T10:28:21.9450031Z  Quot.sound]
+2026-12-03T10:28:21.9466138Z info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:173:0: 'ICFallDegrees.GrowthPrimeE6BoxClearing.boxDenominator_ne_zero' depends on axioms: [propext,
+2026-12-03T10:28:21.9480005Z  Classical.choice,
+2026-12-03T10:28:21.9510174Z  Quot.sound]
+2026-12-03T10:28:21.9540880Z info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:174:0: 'ICFallDegrees.GrowthPrimeE6BoxClearing.box_monomial_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:28:21.9554002Z info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:175:0: 'ICFallDegrees.GrowthPrimeE6BoxClearing.boxNumerator_linearIndependent' depends on axioms: [propext,
+2026-12-03T10:28:21.9583200Z  Classical.choice,
+2026-12-03T10:28:21.9629668Z  Quot.sound]
+2026-12-03T10:28:21.9630991Z info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:176:0: 'ICFallDegrees.GrowthPrimeE6BoxClearing.box_wronskian_ne_zero_of_degree_bound' depends on axioms: [propext,
+2026-12-03T10:28:21.9660101Z  Classical.choice,
+2026-12-03T10:28:21.9663782Z  Quot.sound]
+2026-12-03T10:28:23.4270072Z ✔ [6836/6892] Built ICFallDegrees.GrowthCircuitReplacementFin
+2026-12-03T10:28:26.3284727Z ⚠ [6837/6892] Built ICFallDegrees.GrowthCircuitPairBound
+2026-12-03T10:28:26.3297563Z warning: ././././ICFallDegrees/GrowthCircuitPairBound.lean:57:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:28:26.3302587Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:28:26.5292566Z ℹ [6838/6892] Built ICFallDegrees.GrowthPrimeE6BoxCofactor
+2026-12-03T10:28:26.5317474Z info: ././././ICFallDegrees/GrowthPrimeE6BoxCofactor.lean:64:0: 'ICFallDegrees.GrowthPrimeE6BoxCofactor.e6_cofactor_ne_zero_of_box' depends on axioms: [propext,
+2026-12-03T10:28:26.5339841Z  Classical.choice,
+2026-12-03T10:28:26.5368845Z  Quot.sound]
+2026-12-03T10:28:26.5420537Z info: ././././ICFallDegrees/GrowthPrimeE6BoxCofactor.lean:65:0: 'ICFallDegrees.GrowthPrimeE6BoxCofactor.e6_cofactor_nonzero_and_degree_of_box' depends on axioms: [propext,
+2026-12-03T10:28:26.5426264Z  Classical.choice,
+2026-12-03T10:28:26.5426783Z  Quot.sound]
+2026-12-03T10:28:30.9395098Z ✔ [6839/6892] Built ICFallDegrees.GrowthActualCircuitSpread
+2026-12-03T10:28:31.1371202Z ⚠ [6840/6892] Built ICFallDegrees.GrowthPrimeE6BoxCofactorRatio
+2026-12-03T10:28:31.1384683Z warning: ././././ICFallDegrees/GrowthPrimeE6BoxCofactorRatio.lean:91:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:28:31.1390327Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:28:31.1394858Z warning: ././././ICFallDegrees/GrowthPrimeE6BoxCofactorRatio.lean:100:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:28:31.1399731Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:28:31.1439815Z info: ././././ICFallDegrees/GrowthPrimeE6BoxCofactorRatio.lean:102:0: 'ICFallDegrees.GrowthPrimeE6BoxCofactorRatio.e6_cofactor_ratio_of_box_replacement' depends on axioms: [propext,
+2026-12-03T10:28:31.1441727Z  Classical.choice,
+2026-12-03T10:28:31.1470149Z  Quot.sound]
+2026-12-03T10:28:34.1435493Z ✔ [6841/6892] Built ICFallDegrees.GrowthFixedE6
+2026-12-03T10:28:35.2407840Z ℹ [6842/6892] Built ICFallDegrees.GrowthPrimeBoxCircuitTransfer
+2026-12-03T10:28:35.2421309Z info: ././././ICFallDegrees/GrowthPrimeBoxCircuitTransfer.lean:56:0: 'ICFallDegrees.GrowthPrimeBoxCircuitTransfer.fixed_e6_box_spread_of_circuit_transfer' depends on axioms: [propext,
+2026-12-03T10:28:35.2446156Z  Classical.choice,
+2026-12-03T10:28:35.2460551Z  Quot.sound]
+2026-12-03T10:28:37.6491501Z ℹ [6843/6892] Built ICFallDegrees.GrowthPrimeE6BoxReplacementGap
+2026-12-03T10:28:37.6580006Z info: ././././ICFallDegrees/GrowthPrimeE6BoxReplacementGap.lean:61:0: 'ICFallDegrees.GrowthPrimeE6BoxReplacementGap.e6_box_replacement_l1_le_four_budget' depends on axioms: [propext,
+2026-12-03T10:28:37.6582564Z  Classical.choice,
+2026-12-03T10:28:37.6610610Z  Quot.sound]
+2026-12-03T10:28:40.2560054Z ✔ [6844/6892] Built ICFallDegrees.GrowthFixedE6Existence
+2026-12-03T10:28:45.3601746Z ℹ [6845/6892] Built ICFallDegrees.GrowthTwoTorsionFamily
+2026-12-03T10:28:45.3659723Z info: ././././ICFallDegrees/GrowthTwoTorsionFamily.lean:110:0: 'ICFallDegrees.GrowthTwoTorsionFamily.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:28:45.3661888Z info: ././././ICFallDegrees/GrowthTwoTorsionFamily.lean:111:0: 'ICFallDegrees.GrowthTwoTorsionFamily.lfd_gt_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:28:45.3753407Z info: ././././ICFallDegrees/GrowthTwoTorsionFamily.lean:112:0: 'ICFallDegrees.GrowthTwoTorsionFamily.lfd_linear_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:28:45.3757927Z info: ././././ICFallDegrees/GrowthTwoTorsionFamily.lean:113:0: 'ICFallDegrees.GrowthTwoTorsionFamily.exists_lfd_linear_window' depends on axioms: [propext,
+2026-12-03T10:28:45.3765668Z  Classical.choice,
+2026-12-03T10:28:45.3770215Z  Quot.sound]
+2026-12-03T10:28:46.5591050Z ℹ [6846/6892] Built ICFallDegrees.GrowthPrimeBoxNonmembership
+2026-12-03T10:28:46.5610883Z info: ././././ICFallDegrees/GrowthPrimeBoxNonmembership.lean:89:0: 'ICFallDegrees.GrowthPrimeBoxNonmembership.e6_not_one_of_box_spread' depends on axioms: [propext,
+2026-12-03T10:28:46.5644310Z  Classical.choice,
+2026-12-03T10:28:46.5647192Z  Quot.sound]
+2026-12-03T10:28:46.5653617Z info: ././././ICFallDegrees/GrowthPrimeBoxNonmembership.lean:90:0: 'ICFallDegrees.GrowthPrimeBoxNonmembership.e6_not_one_of_bounded_circuit_transfer' depends on axioms: [propext,
+2026-12-03T10:28:46.5666558Z  Classical.choice,
+2026-12-03T10:28:46.5673101Z  Quot.sound]
+2026-12-03T10:28:49.3621611Z ℹ [6847/6892] Built ICFallDegrees.GrowthPrimeE6BoxCircuitPair
+2026-12-03T10:28:49.3655558Z info: ././././ICFallDegrees/GrowthPrimeE6BoxCircuitPair.lean:73:0: 'ICFallDegrees.GrowthPrimeE6BoxCircuitPair.e6_bounded_circuit_pair_le_four_budget' depends on axioms: [propext,
+2026-12-03T10:28:49.3680247Z  Classical.choice,
+2026-12-03T10:28:49.3713826Z  Quot.sound]
+2026-12-03T10:28:56.9833308Z ⚠ [6848/6892] Built ICFallDegrees.GrowthPrimeNativeWindow
+2026-12-03T10:28:56.9860882Z warning: ././././ICFallDegrees/GrowthPrimeNativeWindow.lean:35:29: unused variable `hk`
+2026-12-03T10:28:56.9919945Z note: this linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-03T10:28:56.9929636Z info: ././././ICFallDegrees/GrowthPrimeNativeWindow.lean:140:0: 'ICFallDegrees.GrowthPrimeNativeWindow.exists_lfd_window_of_native_certificates' depends on axioms: [propext,
+2026-12-03T10:28:56.9931021Z  Classical.choice,
+2026-12-03T10:28:56.9980052Z  Quot.sound]
+2026-12-03T10:28:56.9990655Z info: ././././ICFallDegrees/GrowthPrimeNativeWindow.lean:141:0: 'ICFallDegrees.GrowthPrimeNativeWindow.exists_lfd_theta_of_native_certificates' depends on axioms: [propext,
+2026-12-03T10:28:57.0022843Z  Classical.choice,
+2026-12-03T10:28:57.0041065Z  Quot.sound]
+2026-12-03T10:28:57.0129732Z info: ././././ICFallDegrees/GrowthPrimeNativeWindow.lean:142:0: 'ICFallDegrees.GrowthPrimeNativeWindow.fixed_e6_good_characteristic' depends on axioms: [propext,
+2026-12-03T10:28:57.0149562Z  Classical.choice,
+2026-12-03T10:28:57.0179575Z  Quot.sound]
+2026-12-03T10:28:57.0189739Z info: ././././ICFallDegrees/GrowthPrimeNativeWindow.lean:143:0: 'ICFallDegrees.GrowthPrimeNativeWindow.fixed_e6_prime_theta_of_native_certificates' depends on axioms: [propext,
+2026-12-03T10:28:57.0223440Z  Classical.choice,
+2026-12-03T10:28:57.0249941Z  Quot.sound]
+2026-12-03T10:28:57.2861181Z ℹ [6849/6892] Built ICFallDegrees.GrowthFermatDiagonalObstruction
+2026-12-03T10:28:57.2895050Z info: ././././ICFallDegrees/GrowthFermatDiagonalObstruction.lean:166:0: 'ICFallDegrees.GrowthFermatDiagonalObstruction.e6_diagonal_grid_root' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:28:57.2921425Z info: ././././ICFallDegrees/GrowthFermatDiagonalObstruction.lean:167:0: 'ICFallDegrees.GrowthFermatDiagonalObstruction.e6_not_unit_of_fermat' depends on axioms: [propext,
+2026-12-03T10:28:57.2948146Z  Classical.choice,
+2026-12-03T10:28:57.2983068Z  Quot.sound]
+2026-12-03T10:28:57.3050579Z info: ././././ICFallDegrees/GrowthFermatDiagonalObstruction.lean:168:0: 'ICFallDegrees.GrowthFermatDiagonalObstruction.e6_not_unit_of_fermat_factor' depends on axioms: [propext,
+2026-12-03T10:28:57.3056125Z  Classical.choice,
+2026-12-03T10:28:57.3129665Z  Quot.sound]
+2026-12-03T10:28:57.3131026Z info: ././././ICFallDegrees/GrowthFermatDiagonalObstruction.lean:169:0: 'ICFallDegrees.GrowthFermatDiagonalObstruction.exists_bad_admissible_prime' depends on axioms: [propext,
+2026-12-03T10:28:57.3139604Z  Classical.choice,
+2026-12-03T10:28:57.3140125Z  Quot.sound]
+2026-12-03T10:29:04.8989927Z ℹ [6850/6892] Built ICFallDegrees.GrowthPrimeRationalSeed
+2026-12-03T10:29:04.9032660Z info: ././././ICFallDegrees/GrowthPrimeRationalSeed.lean:69:0: 'ICFallDegrees.GrowthPrimeRationalSeed.rational_e6_not_one_linear' depends on axioms: [propext,
+2026-12-03T10:29:04.9036681Z  Classical.choice,
+2026-12-03T10:29:04.9045954Z  Quot.sound]
+2026-12-03T10:29:04.9117534Z info: ././././ICFallDegrees/GrowthPrimeRationalSeed.lean:70:0: 'ICFallDegrees.GrowthPrimeRationalSeed.rational_e6_not_one_at_linear_window' depends on axioms: [propext,
+2026-12-03T10:29:04.9121554Z  Classical.choice,
+2026-12-03T10:29:04.9126183Z  Quot.sound]
+2026-12-03T10:29:10.5101303Z ℹ [6851/6892] Built ICFallDegrees.GrowthPrimeE6NativeBoxSpread
+2026-12-03T10:29:10.5130964Z info: ././././ICFallDegrees/GrowthPrimeE6NativeBoxSpread.lean:71:0: 'ICFallDegrees.GrowthPrimeE6NativeBoxSpread.e6_native_box_spread' depends on axioms: [propext,
+2026-12-03T10:29:10.5160004Z  Classical.choice,
+2026-12-03T10:29:10.5199802Z  Quot.sound]
+2026-12-03T10:29:13.7161513Z ✔ [6852/6892] Built ICFallDegrees.GrowthIntegralBezoutSpecialization
+2026-12-03T10:29:16.3160935Z ℹ [6853/6892] Built ICFallDegrees.GrowthRationalParameterClassification
+2026-12-03T10:29:16.3171921Z info: ././././ICFallDegrees/GrowthRationalParameterClassification.lean:284:0: 'ICFallDegrees.GrowthRationalParameterClassification.parameter_of_grid_zero' depends on axioms: [propext,
+2026-12-03T10:29:16.3200082Z  Classical.choice,
+2026-12-03T10:29:16.3259715Z  Quot.sound]
+2026-12-03T10:29:16.3261281Z info: ././././ICFallDegrees/GrowthRationalParameterClassification.lean:285:0: 'ICFallDegrees.GrowthRationalParameterClassification.grid_zero_iff' depends on axioms: [propext,
+2026-12-03T10:29:16.3290081Z  Classical.choice,
+2026-12-03T10:29:16.3320051Z  Quot.sound]
+2026-12-03T10:29:16.3380659Z info: ././././ICFallDegrees/GrowthRationalParameterClassification.lean:286:0: 'ICFallDegrees.GrowthRationalParameterClassification.unit_complex' depends on axioms: [propext,
+2026-12-03T10:29:16.3409686Z  Classical.choice,
+2026-12-03T10:29:16.3410368Z  Quot.sound]
+2026-12-03T10:29:16.3440939Z info: ././././ICFallDegrees/GrowthRationalParameterClassification.lean:287:0: 'ICFallDegrees.GrowthRationalParameterClassification.lfd_gt_linear' depends on axioms: [propext,
+2026-12-03T10:29:16.3473075Z  Classical.choice,
+2026-12-03T10:29:16.3519774Z  Quot.sound]
+2026-12-03T10:29:16.3524206Z info: ././././ICFallDegrees/GrowthRationalParameterClassification.lean:288:0: 'ICFallDegrees.GrowthRationalParameterClassification.lfd_linear_window' depends on axioms: [propext,
+2026-12-03T10:29:16.3525526Z  Classical.choice,
+2026-12-03T10:29:16.3528415Z  Quot.sound]
+2026-12-03T10:29:16.3531753Z info: ././././ICFallDegrees/GrowthRationalParameterClassification.lean:289:0: 'ICFallDegrees.GrowthRationalParameterClassification.exists_lfd_linear_window' depends on axioms: [propext,
+2026-12-03T10:29:16.3535526Z  Classical.choice,
+2026-12-03T10:29:16.3535918Z  Quot.sound]
+2026-12-03T10:29:16.3539270Z info: ././././ICFallDegrees/GrowthRationalParameterClassification.lean:290:0: 'ICFallDegrees.GrowthRationalParameterClassification.new_members' depends on axioms: [propext,
+2026-12-03T10:29:16.3559918Z  Classical.choice,
+2026-12-03T10:29:16.3589768Z  Quot.sound]
+2026-12-03T10:29:16.3620152Z info: ././././ICFallDegrees/GrowthRationalParameterClassification.lean:291:0: 'ICFallDegrees.GrowthRationalParameterClassification.excluded_members' depends on axioms: [propext,
+2026-12-03T10:29:16.3621598Z  Classical.choice,
+2026-12-03T10:29:16.3625266Z  Quot.sound]
+2026-12-03T10:29:19.0181477Z ⚠ [6854/6892] Built ICFallDegrees.GrowthPrimeE6NativeNonmembership
+2026-12-03T10:29:19.0187674Z warning: ././././ICFallDegrees/GrowthPrimeE6NativeNonmembership.lean:45:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:29:19.0214498Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:29:19.0242295Z info: ././././ICFallDegrees/GrowthPrimeE6NativeNonmembership.lean:62:0: 'ICFallDegrees.GrowthPrimeE6NativeNonmembership.e6_native_box_spread_large_prime' depends on axioms: [propext,
+2026-12-03T10:29:19.0270218Z  Classical.choice,
+2026-12-03T10:29:19.0329837Z  Quot.sound]
+2026-12-03T10:29:19.0360987Z info: ././././ICFallDegrees/GrowthPrimeE6NativeNonmembership.lean:63:0: 'ICFallDegrees.GrowthPrimeE6NativeNonmembership.e6_not_one_of_large_prime' depends on axioms: [propext,
+2026-12-03T10:29:19.0365394Z  Classical.choice,
+2026-12-03T10:29:19.0368615Z  Quot.sound]
+2026-12-03T10:29:20.4201082Z ⚠ [6855/6892] Built ICFallDegrees.GrowthRationalPolynomialDenominators
+2026-12-03T10:29:20.4234221Z warning: ././././ICFallDegrees/GrowthRationalPolynomialDenominators.lean:51:72: 'rfl' tactic does nothing
+2026-12-03T10:29:20.4260287Z note: this linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-03T10:29:20.4339950Z warning: ././././ICFallDegrees/GrowthRationalPolynomialDenominators.lean:53:80: 'rfl' tactic does nothing
+2026-12-03T10:29:20.4369664Z note: this linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-03T10:29:20.4370866Z warning: ././././ICFallDegrees/GrowthRationalPolynomialDenominators.lean:61:62: 'rfl' tactic does nothing
+2026-12-03T10:29:20.4381475Z note: this linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-03T10:29:20.4384786Z warning: ././././ICFallDegrees/GrowthRationalPolynomialDenominators.lean:63:45: 'rfl' tactic does nothing
+2026-12-03T10:29:20.4388607Z note: this linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-03T10:29:20.4392189Z warning: ././././ICFallDegrees/GrowthRationalPolynomialDenominators.lean:51:72: this tactic is never executed
+2026-12-03T10:29:20.4395785Z note: this linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-03T10:29:20.4401294Z warning: ././././ICFallDegrees/GrowthRationalPolynomialDenominators.lean:53:80: this tactic is never executed
+2026-12-03T10:29:20.4407433Z note: this linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-03T10:29:20.4408560Z warning: ././././ICFallDegrees/GrowthRationalPolynomialDenominators.lean:61:62: this tactic is never executed
+2026-12-03T10:29:20.4414030Z note: this linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-03T10:29:20.4415144Z warning: ././././ICFallDegrees/GrowthRationalPolynomialDenominators.lean:63:45: this tactic is never executed
+2026-12-03T10:29:20.4418896Z note: this linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-03T10:29:20.4423015Z info: ././././ICFallDegrees/GrowthRationalPolynomialDenominators.lean:66:0: 'ICFallDegrees.GrowthRationalPolynomialDenominators.clear_denominator' depends on axioms: [propext,
+2026-12-03T10:29:20.4424301Z  Classical.choice,
+2026-12-03T10:29:20.4427529Z  Quot.sound]
+2026-12-03T10:29:28.0347819Z ⚠ [6856/6892] Built ICFallDegrees.GrowthFieldCoefficientRetraction
+2026-12-03T10:29:28.0355236Z warning: ././././ICFallDegrees/GrowthFieldCoefficientRetraction.lean:37:44: try 'simp at hz' instead of 'simpa using hz'
+2026-12-03T10:29:28.0360209Z note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-03T10:29:28.0364060Z warning: ././././ICFallDegrees/GrowthFieldCoefficientRetraction.lean:105:6: try 'simp' instead of 'simpa'
+2026-12-03T10:29:28.0400179Z note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-03T10:29:28.0404863Z info: ././././ICFallDegrees/GrowthFieldCoefficientRetraction.lean:133:0: 'ICFallDegrees.GrowthFieldCoefficientRetraction.scalarRetraction_apply' depends on axioms: [propext,
+2026-12-03T10:29:28.0411384Z  Classical.choice,
+2026-12-03T10:29:28.0411837Z  Quot.sound]
+2026-12-03T10:29:28.0415467Z info: ././././ICFallDegrees/GrowthFieldCoefficientRetraction.lean:134:0: 'ICFallDegrees.GrowthFieldCoefficientRetraction.coefficientProjection_mul_lift' depends on axioms: [propext,
+2026-12-03T10:29:28.0418959Z  Classical.choice,
+2026-12-03T10:29:28.0419565Z  Quot.sound]
+2026-12-03T10:29:28.0423857Z info: ././././ICFallDegrees/GrowthFieldCoefficientRetraction.lean:135:0: 'ICFallDegrees.GrowthFieldCoefficientRetraction.rationalRetraction_lift' depends on axioms: [propext,
+2026-12-03T10:29:28.0431703Z  Classical.choice,
+2026-12-03T10:29:28.0434893Z  Quot.sound]
+2026-12-03T10:29:31.5445776Z ℹ [6857/6892] Built ICFallDegrees.GrowthRationalPrimeNative
+2026-12-03T10:29:31.5489896Z info: ././././ICFallDegrees/GrowthRationalPrimeNative.lean:462:0: 'ICFallDegrees.GrowthRationalPrimeNative.parameter_native_box_spread' depends on axioms: [propext,
+2026-12-03T10:29:31.5491762Z  Classical.choice,
+2026-12-03T10:29:31.5540611Z  Quot.sound]
+2026-12-03T10:29:31.5544926Z info: ././././ICFallDegrees/GrowthRationalPrimeNative.lean:463:0: 'ICFallDegrees.GrowthRationalPrimeNative.not_one_of_large_prime' depends on axioms: [propext,
+2026-12-03T10:29:31.5546584Z  Classical.choice,
+2026-12-03T10:29:31.5550327Z  Quot.sound]
+2026-12-03T10:29:32.1420996Z ⚠ [6858/6892] Built ICFallDegrees.GrowthRationalBezoutIntegerLift
+2026-12-03T10:29:32.1479796Z warning: ././././ICFallDegrees/GrowthRationalBezoutIntegerLift.lean:49:73: 'rfl' tactic does nothing
+2026-12-03T10:29:32.1486812Z note: this linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-03T10:29:32.1494207Z warning: ././././ICFallDegrees/GrowthRationalBezoutIntegerLift.lean:62:73: 'rfl' tactic does nothing
+2026-12-03T10:29:32.1497619Z note: this linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-03T10:29:32.1501166Z warning: ././././ICFallDegrees/GrowthRationalBezoutIntegerLift.lean:49:73: this tactic is never executed
+2026-12-03T10:29:32.1502208Z note: this linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-03T10:29:32.1505765Z warning: ././././ICFallDegrees/GrowthRationalBezoutIntegerLift.lean:62:73: this tactic is never executed
+2026-12-03T10:29:32.1509256Z note: this linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-03T10:29:32.1513278Z info: ././././ICFallDegrees/GrowthRationalBezoutIntegerLift.lean:74:0: 'ICFallDegrees.GrowthRationalBezoutIntegerLift.clear_denominators_on_finset' depends on axioms: [propext,
+2026-12-03T10:29:32.1516849Z  Classical.choice,
+2026-12-03T10:29:32.1519601Z  Quot.sound]
+2026-12-03T10:29:32.1520684Z info: ././././ICFallDegrees/GrowthRationalBezoutIntegerLift.lean:75:0: 'ICFallDegrees.GrowthRationalBezoutIntegerLift.clear_denominators_finite' depends on axioms: [propext,
+2026-12-03T10:29:32.1524063Z  Classical.choice,
+2026-12-03T10:29:32.1526814Z  Quot.sound]
+2026-12-03T10:29:37.6630071Z ℹ [6859/6892] Built ICFallDegrees.GrowthRationalE6Unit
+2026-12-03T10:29:37.6680960Z info: ././././ICFallDegrees/GrowthRationalE6Unit.lean:139:0: 'ICFallDegrees.GrowthRationalE6Unit.finite_span_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:37.6710777Z info: ././././ICFallDegrees/GrowthRationalE6Unit.lean:140:0: 'ICFallDegrees.GrowthRationalE6Unit.unit_descends_from_field_extension' depends on axioms: [propext,
+2026-12-03T10:29:37.6773981Z  Classical.choice,
+2026-12-03T10:29:37.6849682Z  Quot.sound]
+2026-12-03T10:29:37.6851249Z info: ././././ICFallDegrees/GrowthRationalE6Unit.lean:141:0: 'ICFallDegrees.GrowthRationalE6Unit.rational_e6_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:41.8644377Z ℹ [6860/6892] Built ICFallDegrees.GrowthRationalBezoutCertificate
+2026-12-03T10:29:41.8661191Z info: ././././ICFallDegrees/GrowthRationalBezoutCertificate.lean:57:0: 'ICFallDegrees.GrowthRationalBezoutCertificate.integer_multiple_of_rational_bezout' depends on axioms: [propext,
+2026-12-03T10:29:41.8690225Z  Classical.choice,
+2026-12-03T10:29:41.8719892Z  Quot.sound]
+2026-12-03T10:29:46.5711323Z ℹ [6861/6892] Built ICFallDegrees.GrowthFixedE6IntegralBezout
+2026-12-03T10:29:46.5770911Z info: ././././ICFallDegrees/GrowthFixedE6IntegralBezout.lean:64:0: 'ICFallDegrees.GrowthFixedE6IntegralBezout.exists_integer_e6_bezout' depends on axioms: [propext,
+2026-12-03T10:29:46.5830067Z  Classical.choice,
+2026-12-03T10:29:46.5893387Z  Quot.sound]
+2026-12-03T10:29:46.5920848Z info: ././././ICFallDegrees/GrowthFixedE6IntegralBezout.lean:65:0: 'ICFallDegrees.GrowthFixedE6IntegralBezout.exists_e6_unit_specialization_scalar' depends on axioms: [propext,
+2026-12-03T10:29:46.6009692Z  Classical.choice,
+2026-12-03T10:29:46.6010760Z  Quot.sound]
+2026-12-03T10:29:51.5861224Z ℹ [6862/6892] Built ICFallDegrees.SummandGrowthTransfer
+2026-12-03T10:29:51.5894921Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:365:0: 'ICFallDegrees.SummandGrowthTransfer.map_closure_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:51.5980872Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:366:0: 'ICFallDegrees.SummandGrowthTransfer.not_one_of_specialization' depends on axioms: [propext,
+2026-12-03T10:29:51.6017364Z  Classical.choice,
+2026-12-03T10:29:51.6099937Z  Quot.sound]
+2026-12-03T10:29:51.6130792Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:367:0: 'ICFallDegrees.SummandGrowthTransfer.no_lfd_bound_of_specialization' depends on axioms: [propext,
+2026-12-03T10:29:51.6160352Z  Classical.choice,
+2026-12-03T10:29:51.6190063Z  Quot.sound]
+2026-12-03T10:29:51.6224370Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:368:0: 'ICFallDegrees.SummandGrowthTransfer.prime_growth_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:51.6234589Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:369:0: 'ICFallDegrees.SummandGrowthTransfer.order_two_pair_specialization' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:29:51.6249883Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:370:0: 'ICFallDegrees.SummandGrowthTransfer.pairIterate_closed' depends on axioms: [propext]
+2026-12-03T10:29:51.6254934Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:371:0: 'ICFallDegrees.SummandGrowthTransfer.card_sumTargets_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:51.6260010Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:372:0: 'ICFallDegrees.SummandGrowthTransfer.exists_target_outside_sums' depends on axioms: [propext,
+2026-12-03T10:29:51.6261104Z  Classical.choice,
+2026-12-03T10:29:51.6264731Z  Quot.sound]
+2026-12-03T10:29:51.6279867Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:373:0: 'ICFallDegrees.SummandGrowthTransfer.normalized_square_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:51.6310592Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:374:0: 'ICFallDegrees.SummandGrowthTransfer.nf_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:51.6370669Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:375:0: 'ICFallDegrees.SummandGrowthTransfer.actual_normal_power_tower' depends on axioms: [propext,
+2026-12-03T10:29:51.6429978Z  Classical.choice,
+2026-12-03T10:29:51.6489909Z  Quot.sound]
+2026-12-03T10:29:51.6523977Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:376:0: 'ICFallDegrees.SummandGrowthTransfer.binary_weight_power_support' depends on axioms: [propext,
+2026-12-03T10:29:51.6550031Z  Classical.choice,
+2026-12-03T10:29:51.6579991Z  Quot.sound]
+2026-12-03T10:29:51.6611009Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:377:0: 'ICFallDegrees.SummandGrowthTransfer.prime_input_power_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:51.6643829Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:378:0: 'ICFallDegrees.SummandGrowthTransfer.binaryLift_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:51.6699781Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:379:0: 'ICFallDegrees.SummandGrowthTransfer.binaryLift_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:51.6701529Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:380:0: 'ICFallDegrees.SummandGrowthTransfer.binaryLift_s3_power_degree' depends on axioms: [propext,
+2026-12-03T10:29:51.6729972Z  Classical.choice,
+2026-12-03T10:29:51.6760050Z  Quot.sound]
+2026-12-03T10:29:51.6794054Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:475:0: 'ICFallDegrees.SummandGrowthTransfer.normalForm_rawEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:51.6821501Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:558:0: 'ICFallDegrees.SummandGrowthTransfer.raw_normalized_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:51.6850729Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:559:0: 'ICFallDegrees.SummandGrowthTransfer.actual_s3_power_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:51.6880707Z info: ././././ICFallDegrees/SummandGrowthTransfer.lean:560:0: 'ICFallDegrees.SummandGrowthTransfer.prime_input_power_derived' depends on axioms: [propext,
+2026-12-03T10:29:51.6910020Z  Classical.choice,
+2026-12-03T10:29:51.6939905Z  Quot.sound]
+2026-12-03T10:29:58.1970991Z ⚠ [6863/6892] Built ICFallDegrees.GrowthFixedE6NativeUnit
+2026-12-03T10:29:58.2000642Z warning: ././././ICFallDegrees/GrowthFixedE6NativeUnit.lean:45:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:29:58.2030301Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:29:58.2059787Z warning: ././././ICFallDegrees/GrowthFixedE6NativeUnit.lean:45:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:29:58.2061064Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:29:58.2091118Z info: ././././ICFallDegrees/GrowthFixedE6NativeUnit.lean:95:0: 'ICFallDegrees.GrowthFixedE6NativeUnit.map_chain_tail_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:58.2122022Z info: ././././ICFallDegrees/GrowthFixedE6NativeUnit.lean:96:0: 'ICFallDegrees.GrowthFixedE6NativeUnit.map_normalized_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:58.2127641Z info: ././././ICFallDegrees/GrowthFixedE6NativeUnit.lean:97:0: 'ICFallDegrees.GrowthFixedE6NativeUnit.map_e6_inputs_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:29:58.2132803Z info: ././././ICFallDegrees/GrowthFixedE6NativeUnit.lean:98:0: 'ICFallDegrees.GrowthFixedE6NativeUnit.exists_native_e6_unit_scalar' depends on axioms: [propext,
+2026-12-03T10:29:58.2136772Z  Classical.choice,
+2026-12-03T10:29:58.2137273Z  Quot.sound]
+2026-12-03T10:29:58.2141062Z info: ././././ICFallDegrees/GrowthFixedE6NativeUnit.lean:99:0: 'ICFallDegrees.GrowthFixedE6NativeUnit.exists_actual_e6_prime_unit_bound' depends on axioms: [propext,
+2026-12-03T10:29:58.2144684Z  Classical.choice,
+2026-12-03T10:29:58.2147850Z  Quot.sound]
+2026-12-03T10:30:16.4400072Z ℹ [6864/6892] Built N8PaddedResultantProbe
+2026-12-03T10:30:16.4401855Z info: ././././N8PaddedResultantProbe.lean:868:0: 'HigherSummandPaddedProbe.map_paddedMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4430972Z info: ././././N8PaddedResultantProbe.lean:869:0: 'HigherSummandPaddedProbe.map_paddedResultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4460748Z info: ././././N8PaddedResultantProbe.lean:870:0: 'HigherSummandPaddedProbe.matrix_two_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4490362Z info: ././././N8PaddedResultantProbe.lean:872:0: 'HigherSummandPaddedProbe.natDegree_det_le_rowWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4519691Z info: ././././N8PaddedResultantProbe.lean:873:0: 'HigherSummandPaddedProbe.sum_rowWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4521899Z info: ././././N8PaddedResultantProbe.lean:874:0: 'HigherSummandPaddedProbe.paddedMatrix_degree_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4524364Z info: ././././N8PaddedResultantProbe.lean:875:0: 'HigherSummandPaddedProbe.natDegree_paddedResultant_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4579828Z info: ././././N8PaddedResultantProbe.lean:877:0: 'HigherSummandPaddedProbe.X_mul_newtonPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4609646Z info: ././././N8PaddedResultantProbe.lean:878:0: 'HigherSummandPaddedProbe.newtonCoeff_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4611941Z info: ././././N8PaddedResultantProbe.lean:879:0: 'HigherSummandPaddedProbe.newtonCoeff_diagonal' depends on axioms: [propext]
+2026-12-03T10:30:16.4640806Z info: ././././N8PaddedResultantProbe.lean:880:0: 'HigherSummandPaddedProbe.newtonTerm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4662571Z info: ././././N8PaddedResultantProbe.lean:881:0: 'HigherSummandPaddedProbe.newtonTerm_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4669248Z info: ././././N8PaddedResultantProbe.lean:882:0: 'HigherSummandPaddedProbe.newton_sum_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4729706Z info: ././././N8PaddedResultantProbe.lean:883:0: 'HigherSummandPaddedProbe.newton_power_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4764839Z info: ././././N8PaddedResultantProbe.lean:934:0: 'HigherSummandPaddedProbe.newton_power_expand_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4769524Z info: ././././N8PaddedResultantProbe.lean:935:0: 'HigherSummandPaddedProbe.weightedNewtonCoeff_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4774407Z info: ././././N8PaddedResultantProbe.lean:936:0: 'HigherSummandPaddedProbe.weightedNewtonCoeff_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4779227Z info: ././././N8PaddedResultantProbe.lean:937:0: 'HigherSummandPaddedProbe.paddedPolynomial_mul_newtonPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4783970Z info: ././././N8PaddedResultantProbe.lean:939:0: 'HigherSummandPaddedProbe.coeff_paddedPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4786106Z info: ././././N8PaddedResultantProbe.lean:940:0: 'HigherSummandPaddedProbe.newtonPrefix_coeff_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4788246Z info: ././././N8PaddedResultantProbe.lean:941:0: 'HigherSummandPaddedProbe.newtonPrefix_coeff_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4790434Z info: ././././N8PaddedResultantProbe.lean:942:0: 'HigherSummandPaddedProbe.paddedMatrix_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4810915Z info: ././././N8PaddedResultantProbe.lean:943:0: 'HigherSummandPaddedProbe.paddedMatrix_bottom_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4840739Z info: ././././N8PaddedResultantProbe.lean:945:0: 'HigherSummandPaddedProbe.newtonBasisMatrix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4869777Z info: ././././N8PaddedResultantProbe.lean:946:0: 'HigherSummandPaddedProbe.newtonBasisMatrix_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4875510Z info: ././././N8PaddedResultantProbe.lean:947:0: 'HigherSummandPaddedProbe.newtonBasisMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4877666Z info: ././././N8PaddedResultantProbe.lean:948:0: 'HigherSummandPaddedProbe.newtonRowMatrix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4882204Z info: ././././N8PaddedResultantProbe.lean:949:0: 'HigherSummandPaddedProbe.newtonRowMatrix_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4886705Z info: ././././N8PaddedResultantProbe.lean:950:0: 'HigherSummandPaddedProbe.newtonRowMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4891462Z info: ././././N8PaddedResultantProbe.lean:951:0: 'HigherSummandPaddedProbe.newtonProductMatrix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4909662Z info: ././././N8PaddedResultantProbe.lean:952:0: 'HigherSummandPaddedProbe.newtonProductMatrix_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4911933Z info: ././././N8PaddedResultantProbe.lean:953:0: 'HigherSummandPaddedProbe.newtonProductMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.4940750Z info: ././././N8PaddedResultantProbe.lean:954:0: 'HigherSummandPaddedProbe.paddedResultant_of_newton_factorization' depends on axioms: [propext,
+2026-12-03T10:30:16.4970003Z  Classical.choice,
+2026-12-03T10:30:16.5000053Z  Quot.sound]
+2026-12-03T10:30:16.5004588Z info: ././././N8PaddedResultantProbe.lean:1051:0: 'HigherSummandPaddedProbe.newtonPrefix_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.5009101Z info: ././././N8PaddedResultantProbe.lean:1052:0: 'HigherSummandPaddedProbe.shiftedNewtonRowMatrix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.5011483Z info: ././././N8PaddedResultantProbe.lean:1053:0: 'HigherSummandPaddedProbe.shiftedNewtonRowMatrix_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.5018523Z info: ././././N8PaddedResultantProbe.lean:1054:0: 'HigherSummandPaddedProbe.shiftedNewtonRowMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:16.5039691Z info: ././././N8PaddedResultantProbe.lean:1055:0: 'HigherSummandPaddedProbe.paddedResultant_of_shifted_newton_factorization' depends on axioms: [propext,
+2026-12-03T10:30:16.5041096Z  Classical.choice,
+2026-12-03T10:30:16.5070003Z  Quot.sound]
+2026-12-03T10:30:16.5100839Z info: ././././N8PaddedResultantProbe.lean:1056:0: 'HigherSummandPaddedProbe.old_newton_factorization_counterexample' depends on axioms: [propext,
+2026-12-03T10:30:16.5105021Z  Classical.choice,
+2026-12-03T10:30:16.5139662Z  Quot.sound]
+2026-12-03T10:30:19.4422905Z ⚠ [6865/6892] Built N8S4SymmetryProbe
+2026-12-03T10:30:19.4450824Z warning: ././././N8S4SymmetryProbe.lean:50:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-03T10:30:19.4455576Z note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-03T10:30:19.4483034Z info: ././././N8S4SymmetryProbe.lean:111:0: 'HigherSummandS4Probe.det_quadratic_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:19.4511962Z info: ././././N8S4SymmetryProbe.lean:112:0: 'HigherSummandS4Probe.swap_first' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:30:19.4580022Z info: ././././N8S4SymmetryProbe.lean:113:0: 'HigherSummandS4Probe.swap_last' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:30:19.4584510Z info: ././././N8S4SymmetryProbe.lean:114:0: 'HigherSummandS4Probe.swap_middle' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:30:19.4603325Z info: ././././N8S4SymmetryProbe.lean:115:0: 'HigherSummandS4Probe.matrix_eq_s4' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:19.4628816Z info: ././././N8S4SymmetryProbe.lean:116:0: 'HigherSummandS4Probe.matrix_swap_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:23.9579862Z ℹ [6866/6892] Built N17PaddedDegreeReduction
+2026-12-03T10:30:23.9581781Z info: ././././N17PaddedDegreeReduction.lean:108:0: 'HigherSummandPaddedProbe.paddedMatrix_succ_two_firstColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:23.9600904Z info: ././././N17PaddedDegreeReduction.lean:109:0: 'HigherSummandPaddedProbe.paddedMatrix_succ_two_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:23.9630999Z info: ././././N17PaddedDegreeReduction.lean:110:0: 'HigherSummandPaddedProbe.paddedResultant_succ_left_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:23.9661755Z info: ././././N17PaddedDegreeReduction.lean:111:0: 'HigherSummandPaddedProbe.paddedResultant_coeff_add_padding_two' depends on axioms: [propext,
+2026-12-03T10:30:23.9666078Z  Classical.choice,
+2026-12-03T10:30:23.9693057Z  Quot.sound]
+2026-12-03T10:30:23.9750812Z info: ././././N17PaddedDegreeReduction.lean:112:0: 'HigherSummandPaddedProbe.paddedResultant_coeff_padding_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:24.2579780Z ℹ [6867/6892] Built ICFallDegrees.GrowthFixedE6PrimeTheta
+2026-12-03T10:30:24.2581577Z info: ././././ICFallDegrees/GrowthFixedE6PrimeTheta.lean:85:0: 'ICFallDegrees.GrowthFixedE6PrimeTheta.exists_actual_prime_theta_above' depends on axioms: [propext,
+2026-12-03T10:30:24.2610105Z  Classical.choice,
+2026-12-03T10:30:24.2622075Z  Quot.sound]
+2026-12-03T10:30:33.7760901Z ℹ [6868/6892] Built N9PaddedRootProduct
+2026-12-03T10:30:33.7778296Z info: ././././N9PaddedRootProduct.lean:251:0: 'HigherSummandPaddedProbe.polynomial_descending_reconstruction' depends on axioms: [propext,
+2026-12-03T10:30:33.7806862Z  Classical.choice,
+2026-12-03T10:30:33.7850115Z  Quot.sound]
+2026-12-03T10:30:33.7869714Z info: ././././N9PaddedRootProduct.lean:252:0: 'HigherSummandPaddedProbe.descending_product_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:33.7890937Z info: ././././N9PaddedRootProduct.lean:253:0: 'HigherSummandPaddedProbe.shiftedNewton_mul_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:33.7934575Z info: ././././N9PaddedRootProduct.lean:254:0: 'HigherSummandPaddedProbe.shiftedNewton_mul_bottom_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:33.7974155Z info: ././././N9PaddedRootProduct.lean:255:0: 'HigherSummandPaddedProbe.newtonProduct_mul_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:33.8013987Z info: ././././N9PaddedRootProduct.lean:256:0: 'HigherSummandPaddedProbe.newtonProduct_mul_bottom_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:33.8030854Z info: ././././N9PaddedRootProduct.lean:257:0: 'HigherSummandPaddedProbe.shifted_newton_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:33.8060693Z info: ././././N9PaddedRootProduct.lean:258:0: 'HigherSummandPaddedProbe.paddedResultant_split_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:33.8091037Z info: ././././N9PaddedRootProduct.lean:259:0: 'HigherSummandPaddedProbe.paddedResultant_split_root_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:40.2801201Z ℹ [6869/6892] Built ICFallDegrees.GrowthFixedE6PrimeSequence
+2026-12-03T10:30:40.2865645Z info: ././././ICFallDegrees/GrowthFixedE6PrimeSequence.lean:86:0: 'ICFallDegrees.GrowthFixedE6PrimeSequence.exists_actual_growing_prime_theta_sequence' depends on axioms: [propext,
+2026-12-03T10:30:40.2904051Z  Classical.choice,
+2026-12-03T10:30:40.2950390Z  Quot.sound]
+2026-12-03T10:30:44.5843724Z ℹ [6870/6892] Built ICFallDegrees.GrowthExplicitPrimeBound
+2026-12-03T10:30:44.5870897Z info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:367:0: 'ICFallDegrees.GrowthExplicitPrimeBound.eliminant_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:44.5892881Z info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:368:0: 'ICFallDegrees.GrowthExplicitPrimeBound.eliminant_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:44.5930695Z info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:369:0: 'ICFallDegrees.GrowthExplicitPrimeBound.eliminant_det_ne_zero' depends on axioms: [propext,
+2026-12-03T10:30:44.5990948Z  Classical.choice,
+2026-12-03T10:30:44.5995274Z  Quot.sound]
+2026-12-03T10:30:44.6039697Z info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:370:0: 'ICFallDegrees.GrowthExplicitPrimeBound.eliminant_det_mod_prime' depends on axioms: [propext,
+2026-12-03T10:30:44.6041327Z  Classical.choice,
+2026-12-03T10:30:44.6099663Z  Quot.sound]
+2026-12-03T10:30:44.6100943Z info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:371:0: 'ICFallDegrees.GrowthExplicitPrimeBound.no_grid_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:44.6105912Z info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:372:0: 'ICFallDegrees.GrowthExplicitPrimeBound.unit_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:44.6150608Z info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:373:0: 'ICFallDegrees.GrowthExplicitPrimeBound.proper_prime_le_bound' depends on axioms: [propext,
+2026-12-03T10:30:44.6159923Z  Classical.choice,
+2026-12-03T10:30:44.6182810Z  Quot.sound]
+2026-12-03T10:30:44.6210614Z info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:374:0: 'ICFallDegrees.GrowthExplicitPrimeBound.prime_lfd_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:44.6240529Z info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:375:0: 'ICFallDegrees.GrowthExplicitPrimeBound.exists_prime_window_above' depends on axioms: [propext,
+2026-12-03T10:30:44.6269953Z  Classical.choice,
+2026-12-03T10:30:44.6273267Z  Quot.sound]
+2026-12-03T10:30:48.3891355Z ℹ [6871/6892] Built N10PaddedInterchangeProbe
+2026-12-03T10:30:48.3921389Z info: ././././N10PaddedInterchangeProbe.lean:176:0: 'HigherSummandPaddedProbe.paddedPolynomial_natDegree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:48.3955054Z info: ././././N10PaddedInterchangeProbe.lean:177:0: 'HigherSummandPaddedProbe.paddedPolynomial_reconstruct_of_natDegree' depends on axioms: [propext,
+2026-12-03T10:30:48.3959583Z  Classical.choice,
+2026-12-03T10:30:48.3980319Z  Quot.sound]
+2026-12-03T10:30:48.4039727Z info: ././././N10PaddedInterchangeProbe.lean:178:0: 'HigherSummandPaddedProbe.eval_paddedResultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:48.4048793Z info: ././././N10PaddedInterchangeProbe.lean:179:0: 'HigherSummandPaddedProbe.interchangeLeftInner_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:48.4073929Z info: ././././N10PaddedInterchangeProbe.lean:180:0: 'HigherSummandPaddedProbe.interchangeRightInner_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:48.4075753Z info: ././././N10PaddedInterchangeProbe.lean:181:0: 'HigherSummandPaddedProbe.interchange_eval_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:48.4080275Z info: ././././N10PaddedInterchangeProbe.lean:182:0: 'HigherSummandPaddedProbe.interchangeLeftInner_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:48.4100905Z info: ././././N10PaddedInterchangeProbe.lean:183:0: 'HigherSummandPaddedProbe.interchangeRightInner_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:48.4106265Z info: ././././N10PaddedInterchangeProbe.lean:184:0: 'HigherSummandPaddedProbe.interchange_scalar_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:48.4129995Z info: ././././N10PaddedInterchangeProbe.lean:185:0: 'HigherSummandPaddedProbe.interchange_oriented_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:48.4160205Z info: ././././N10PaddedInterchangeProbe.lean:324:0: 'HigherSummandPaddedProbe.padded_rotate_pow_val' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:30:48.4162160Z info: ././././N10PaddedInterchangeProbe.lean:325:0: 'HigherSummandPaddedProbe.padded_rotate_block_val' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:30:48.4166995Z info: ././././N10PaddedInterchangeProbe.lean:326:0: 'HigherSummandPaddedProbe.padded_swap_matrix' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:30:48.4171424Z info: ././././N10PaddedInterchangeProbe.lean:327:0: 'HigherSummandPaddedProbe.padded_rotate_even_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:48.4176050Z info: ././././N10PaddedInterchangeProbe.lean:328:0: 'HigherSummandPaddedProbe.paddedResultant_swap_even_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:48.4180610Z info: ././././N10PaddedInterchangeProbe.lean:329:0: 'HigherSummandPaddedProbe.interchange_canonical_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:48.4182528Z info: ././././N10PaddedInterchangeProbe.lean:330:0: 'HigherSummandPaddedProbe.padded_odd_swap_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:57.9056241Z ℹ [6872/6892] Built N11PaddedInterchangeDescent
+2026-12-03T10:30:57.9080970Z info: ././././N11PaddedInterchangeDescent.lean:214:0: 'HigherSummandPaddedProbe.map_paddedPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:57.9111491Z info: ././././N11PaddedInterchangeDescent.lean:215:0: 'HigherSummandPaddedProbe.map_interchangeQw' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:57.9140701Z info: ././././N11PaddedInterchangeDescent.lean:216:0: 'HigherSummandPaddedProbe.map_interchangeQz' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:57.9174414Z info: ././././N11PaddedInterchangeDescent.lean:217:0: 'HigherSummandPaddedProbe.map_interchangeLeftInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:57.9204394Z info: ././././N11PaddedInterchangeDescent.lean:218:0: 'HigherSummandPaddedProbe.map_interchangeRightInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:57.9234205Z info: ././././N11PaddedInterchangeDescent.lean:219:0: 'HigherSummandPaddedProbe.map_interchangeCanonicalInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:57.9260648Z info: ././././N11PaddedInterchangeDescent.lean:220:0: 'HigherSummandPaddedProbe.map_interchangeLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:57.9290900Z info: ././././N11PaddedInterchangeDescent.lean:221:0: 'HigherSummandPaddedProbe.map_interchangeCanonicalRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:57.9320575Z info: ././././N11PaddedInterchangeDescent.lean:222:0: 'HigherSummandPaddedProbe.newtonPrefix_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:30:57.9354156Z info: ././././N11PaddedInterchangeDescent.lean:223:0: 'HigherSummandPaddedProbe.paddedPolynomial_natDegree_of_top_ne_zero' depends on axioms: [propext,
+2026-12-03T10:30:57.9380084Z  Classical.choice,
+2026-12-03T10:30:57.9401832Z  Quot.sound]
+2026-12-03T10:30:57.9425348Z info: ././././N11PaddedInterchangeDescent.lean:224:0: 'HigherSummandPaddedProbe.exists_newtonPrefix_factorization_of_splits' depends on axioms: [propext,
+2026-12-03T10:30:57.9432739Z  Classical.choice,
+2026-12-03T10:30:57.9435937Z  Quot.sound]
+2026-12-03T10:30:57.9439541Z info: ././././N11PaddedInterchangeDescent.lean:225:0: 'HigherSummandPaddedProbe.interchange_canonical_of_top_ne_zero' depends on axioms: [propext,
+2026-12-03T10:30:57.9440666Z  Classical.choice,
+2026-12-03T10:30:57.9443399Z  Quot.sound]
+2026-12-03T10:30:57.9447098Z info: ././././N11PaddedInterchangeDescent.lean:226:0: 'HigherSummandPaddedProbe.interchange_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:01.4228006Z ℹ [6873/6892] Built ICFallDegrees.GrowthSharpPrimeBound
+2026-12-03T10:31:01.4230207Z info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:242:0: 'ICFallDegrees.GrowthSharpPrimeBound.eliminant_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:01.4261798Z info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:243:0: 'ICFallDegrees.GrowthSharpPrimeBound.eliminant_column_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:01.4267401Z info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:244:0: 'ICFallDegrees.GrowthSharpPrimeBound.eliminant_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:01.4272657Z info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:245:0: 'ICFallDegrees.GrowthSharpPrimeBound.unit_of_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:01.4277581Z info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:246:0: 'ICFallDegrees.GrowthSharpPrimeBound.proper_prime_le_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:01.4279630Z info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:247:0: 'ICFallDegrees.GrowthSharpPrimeBound.prime_lfd_window_of_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:01.4284522Z info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:248:0: 'ICFallDegrees.GrowthSharpPrimeBound.prime_lfd_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:01.4288997Z info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:249:0: 'ICFallDegrees.GrowthSharpPrimeBound.strict_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:02.6155362Z ℹ [6874/6892] Built N13PaddedPowerEvaluation
+2026-12-03T10:31:02.6200806Z info: ././././N13PaddedPowerEvaluation.lean:60:0: 'HigherSummandPaddedProbe.newtonPrefix_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:02.6231712Z info: ././././N13PaddedPowerEvaluation.lean:61:0: 'HigherSummandPaddedProbe.scalar_linear_power_natDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:02.6237037Z info: ././././N13PaddedPowerEvaluation.lean:62:0: 'HigherSummandPaddedProbe.paddedResultant_even_linear_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:02.6241737Z info: ././././N13PaddedPowerEvaluation.lean:63:0: 'HigherSummandPaddedProbe.paddedResultant_quadratic_linear_power' depends on axioms: [propext,
+2026-12-03T10:31:02.6245736Z  Classical.choice,
+2026-12-03T10:31:02.6246163Z  Quot.sound]
+2026-12-03T10:31:02.6269724Z info: ././././N13PaddedPowerEvaluation.lean:64:0: 'HigherSummandPaddedProbe.paddedResultant_quartic_linear_power' depends on axioms: [propext,
+2026-12-03T10:31:02.6299668Z  Classical.choice,
+2026-12-03T10:31:02.6312314Z  Quot.sound]
+2026-12-03T10:31:14.9426041Z ℹ [6875/6892] Built N12SummationRecursion
+2026-12-03T10:31:14.9459872Z info: ././././N12SummationRecursion.lean:235:0: 'HigherSummandPaddedProbe.map_quadraticCoeffs' depends on axioms: [propext]
+2026-12-03T10:31:14.9466468Z info: ././././N12SummationRecursion.lean:236:0: 'HigherSummandPaddedProbe.paddedPolynomial_quadraticCoeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9519817Z info: ././././N12SummationRecursion.lean:237:0: 'HigherSummandPaddedProbe.coeff_paddedPolynomial_quadraticCoeffs' depends on axioms: [propext,
+2026-12-03T10:31:14.9521099Z  Classical.choice,
+2026-12-03T10:31:14.9525741Z  Quot.sound]
+2026-12-03T10:31:14.9550738Z info: ././././N12SummationRecursion.lean:238:0: 'HigherSummandRecursion.map_s3Coeffs' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:31:14.9604543Z info: ././././N12SummationRecursion.lean:239:0: 'HigherSummandRecursion.map_s3Polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9630815Z info: ././././N12SummationRecursion.lean:240:0: 'HigherSummandRecursion.s3Polynomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9661554Z info: ././././N12SummationRecursion.lean:241:0: 'HigherSummandRecursion.s3Polynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9688757Z info: ././././N12SummationRecursion.lean:242:0: 'HigherSummandRecursion.s3_swap_first' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:31:14.9712640Z info: ././././N12SummationRecursion.lean:243:0: 'HigherSummandRecursion.s3_swap_last' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:31:14.9717586Z info: ././././N12SummationRecursion.lean:244:0: 'HigherSummandRecursion.map_s3Tensor' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:31:14.9722018Z info: ././././N12SummationRecursion.lean:245:0: 'HigherSummandRecursion.s3Tensor_symm' depends on axioms: [propext]
+2026-12-03T10:31:14.9723756Z info: ././././N12SummationRecursion.lean:246:0: 'HigherSummandRecursion.interchangeQw_s3Tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9728843Z info: ././././N12SummationRecursion.lean:247:0: 'HigherSummandRecursion.interchangeQz_s3Tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9733502Z info: ././././N12SummationRecursion.lean:248:0: 'HigherSummandRecursion.summationPolynomial_succ_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9749837Z info: ././././N12SummationRecursion.lean:249:0: 'HigherSummandRecursion.map_summationPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9754838Z info: ././././N12SummationRecursion.lean:250:0: 'HigherSummandRecursion.summationPolynomial_congr_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9757362Z info: ././././N12SummationRecursion.lean:251:0: 'HigherSummandRecursion.summationPolynomial_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9763036Z info: ././././N12SummationRecursion.lean:252:0: 'HigherSummandRecursion.summationPolynomial_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9767478Z info: ././././N12SummationRecursion.lean:253:0: 'HigherSummandRecursion.summationPolynomial_C_eval_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9772108Z info: ././././N12SummationRecursion.lean:254:0: 'HigherSummandRecursion.summationValue_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9776544Z info: ././././N12SummationRecursion.lean:255:0: 'HigherSummandRecursion.map_summationValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9778534Z info: ././././N12SummationRecursion.lean:256:0: 'HigherSummandRecursion.summationValue_congr_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9791101Z info: ././././N12SummationRecursion.lean:257:0: 'HigherSummandRecursion.summationValue_succ_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:14.9795852Z info: ././././N12SummationRecursion.lean:258:0: 'HigherSummandRecursion.summationValue_update_C_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:19.2515428Z ℹ [6876/6892] Built N18S3Nonvanishing
+2026-12-03T10:31:19.2550769Z info: ././././N18S3Nonvanishing.lean:92:0: 'HigherSummandRecursion.s3Polynomial_eq_zero_forces_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:19.2571142Z info: ././././N18S3Nonvanishing.lean:93:0: 'HigherSummandRecursion.s3Polynomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:19.2629937Z info: ././././N18S3Nonvanishing.lean:94:0: 'HigherSummandRecursion.characteristic_two_nonzero_disc_zero_s3' depends on axioms: [propext,
+2026-12-03T10:31:19.2634660Z  Classical.choice,
+2026-12-03T10:31:19.2660097Z  Quot.sound]
+2026-12-03T10:31:25.1649666Z ℹ [6877/6892] Built N14SummationGrouping
+2026-12-03T10:31:25.1651820Z info: ././././N14SummationGrouping.lean:94:0: 'HigherSummandRecursion.paddedResultant_s3_s3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:25.1680555Z info: ././././N14SummationGrouping.lean:95:0: 'HigherSummandRecursion.summationValue_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:25.1739688Z info: ././././N14SummationGrouping.lean:96:0: 'HigherSummandRecursion.canonical_s3_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:25.1741720Z info: ././././N14SummationGrouping.lean:97:0: 'HigherSummandRecursion.summationValue_grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:25.1770791Z info: ././././N14SummationGrouping.lean:98:0: 'HigherSummandRecursion.s4_order_two_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:25.1800656Z info: ././././N14SummationGrouping.lean:99:0: 'HigherSummandRecursion.summationValue_order_two_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:26.5641055Z ℹ [6878/6892] Built ICFallDegrees.GrowthRationalPrimeCutoff
+2026-12-03T10:31:26.5667021Z info: ././././ICFallDegrees/GrowthRationalPrimeCutoff.lean:376:0: 'ICFallDegrees.GrowthRationalPrimeCutoff.matrix_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:26.5700763Z info: ././././ICFallDegrees/GrowthRationalPrimeCutoff.lean:377:0: 'ICFallDegrees.GrowthRationalPrimeCutoff.value_ne_zero_complex' depends on axioms: [propext,
+2026-12-03T10:31:26.5759848Z  Classical.choice,
+2026-12-03T10:31:26.5763885Z  Quot.sound]
+2026-12-03T10:31:26.5765144Z info: ././././ICFallDegrees/GrowthRationalPrimeCutoff.lean:378:0: 'ICFallDegrees.GrowthRationalPrimeCutoff.matrix_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:26.5790802Z info: ././././ICFallDegrees/GrowthRationalPrimeCutoff.lean:379:0: 'ICFallDegrees.GrowthRationalPrimeCutoff.matrix_det_mod_prime' depends on axioms: [propext,
+2026-12-03T10:31:26.5795988Z  Classical.choice,
+2026-12-03T10:31:26.5871988Z  Quot.sound]
+2026-12-03T10:31:26.5876414Z info: ././././ICFallDegrees/GrowthRationalPrimeCutoff.lean:380:0: 'ICFallDegrees.GrowthRationalPrimeCutoff.unit_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:26.5909695Z info: ././././ICFallDegrees/GrowthRationalPrimeCutoff.lean:381:0: 'ICFallDegrees.GrowthRationalPrimeCutoff.denominator_and_parameter_guards' depends on axioms: [propext,
+2026-12-03T10:31:26.5923766Z  Classical.choice,
+2026-12-03T10:31:26.5940071Z  Quot.sound]
+2026-12-03T10:31:26.6031813Z info: ././././ICFallDegrees/GrowthRationalPrimeCutoff.lean:382:0: 'ICFallDegrees.GrowthRationalPrimeCutoff.prime_lfd_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:26.6070383Z info: ././././ICFallDegrees/GrowthRationalPrimeCutoff.lean:383:0: 'ICFallDegrees.GrowthRationalPrimeCutoff.rational_prime_growth' depends on axioms: [propext,
+2026-12-03T10:31:26.6093230Z  Classical.choice,
+2026-12-03T10:31:26.6093726Z  Quot.sound]
+2026-12-03T10:31:30.9710162Z ℹ [6879/6892] Built N20SummationNonvanishing
+2026-12-03T10:31:30.9717724Z info: ././././N20SummationNonvanishing.lean:139:0: 'HigherSummandPaddedProbe.map_newtonPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:30.9722685Z info: ././././N20SummationNonvanishing.lean:140:0: 'HigherSummandRecursion.s3Tensor_root_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:30.9727303Z info: ././././N20SummationNonvanishing.lean:141:0: 'HigherSummandRecursion.interchangeLeftInner_s3_ne_zero_of_splits' depends on axioms: [propext,
+2026-12-03T10:31:30.9728650Z  Classical.choice,
+2026-12-03T10:31:30.9732157Z  Quot.sound]
+2026-12-03T10:31:30.9736199Z info: ././././N20SummationNonvanishing.lean:142:0: 'HigherSummandRecursion.summationPolynomial_ne_zero_of_isAlgClosed' depends on axioms: [propext,
+2026-12-03T10:31:30.9740846Z  Classical.choice,
+2026-12-03T10:31:30.9743886Z  Quot.sound]
+2026-12-03T10:31:30.9745689Z info: ././././N20SummationNonvanishing.lean:143:0: 'HigherSummandRecursion.summationPolynomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:32.2726069Z ✔ [6880/6892] Built ICFallDegrees.N5CertKernelP11
+2026-12-03T10:31:36.0849910Z ✔ [6881/6892] Built ICFallDegrees.N5CertInstanceP11
+2026-12-03T10:31:36.0851150Z ℹ [6882/6892] Built N16SummationSymmetry
+2026-12-03T10:31:36.0909999Z info: ././././N16SummationSymmetry.lean:181:0: 'HigherSummandRecursion.summationValue_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:36.0940673Z info: ././././N16SummationSymmetry.lean:182:0: 'HigherSummandRecursion.sequenceOfFin_apply' depends on axioms: [propext]
+2026-12-03T10:31:36.0945765Z info: ././././N16SummationSymmetry.lean:183:0: 'HigherSummandRecursion.summationTuple_of_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:36.0950362Z info: ././././N16SummationSymmetry.lean:184:0: 'HigherSummandRecursion.summationTuple_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:36.0952137Z info: ././././N16SummationSymmetry.lean:185:0: 'HigherSummandRecursion.summationTuple_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:36.0956473Z info: ././././N16SummationSymmetry.lean:186:0: 'HigherSummandRecursion.summationValue_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:41.2976891Z ℹ [6883/6892] Built N19NativeRecursionBridge
+2026-12-03T10:31:41.2983419Z info: ././././N19NativeRecursionBridge.lean:54:0: 'HigherSummandRecursion.sequenceOfFin_rotate_block' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:31:41.2990755Z info: ././././N19NativeRecursionBridge.lean:55:0: 'HigherSummandRecursion.summationValue_first_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:43.5019101Z ℹ [6884/6892] Built N22FiniteFieldTarget
+2026-12-03T10:31:43.5026689Z info: ././././N22FiniteFieldTarget.lean:185:0: 'HigherSummandFiniteTarget.cube_surjective_of_coprime_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:43.5028456Z info: ././././N22FiniteFieldTarget.lean:186:0: 'HigherSummandFiniteTarget.exists_curve_point_avoiding_polynomial' depends on axioms: [propext,
+2026-12-03T10:31:43.5035143Z  Classical.choice,
+2026-12-03T10:31:43.5035556Z  Quot.sound]
+2026-12-03T10:31:43.5036462Z info: ././././N22FiniteFieldTarget.lean:187:0: 'HigherSummandFiniteTarget.exists_curve_point_avoiding_family' depends on axioms: [propext,
+2026-12-03T10:31:43.5040403Z  Classical.choice,
+2026-12-03T10:31:43.5043700Z  Quot.sound]
+2026-12-03T10:31:43.5047975Z info: ././././N22FiniteFieldTarget.lean:188:0: 'HigherSummandFiniteTarget.exists_summation_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:43.5052776Z info: ././././N22FiniteFieldTarget.lean:189:0: 'HigherSummandFiniteTarget.characteristic_five_no_exceptional_target' depends on axioms: [propext,
+2026-12-03T10:31:43.5058350Z  Classical.choice,
+2026-12-03T10:31:43.5064660Z  Quot.sound]
+2026-12-03T10:31:49.2102747Z ℹ [6885/6892] Built N21SummationPairSpecialization
+2026-12-03T10:31:49.2108203Z info: ././././N21SummationPairSpecialization.lean:178:0: 'HigherSummandRecursion.two_pow_pair_stage' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:31:49.2115251Z info: ././././N21SummationPairSpecialization.lean:179:0: 'HigherSummandRecursion.summationValue_order_two_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:49.2120080Z info: ././././N21SummationPairSpecialization.lean:180:0: 'HigherSummandRecursion.summationValue_order_two_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:49.2125319Z info: ././././N21SummationPairSpecialization.lean:181:0: 'HigherSummandRecursion.sequenceOfFin_swap_val' depends on axioms: [propext, Quot.sound]
+2026-12-03T10:31:49.2133466Z info: ././././N21SummationPairSpecialization.lean:182:0: 'HigherSummandRecursion.pairSourceSequence_swap_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:49.2138028Z info: ././././N21SummationPairSpecialization.lean:183:0: 'HigherSummandRecursion.pairSourceSequence_move_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:49.2144911Z info: ././././N21SummationPairSpecialization.lean:184:0: 'HigherSummandRecursion.pairSourceSequence_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:49.2149149Z info: ././././N21SummationPairSpecialization.lean:185:0: 'HigherSummandRecursion.pairSource_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:49.2153399Z info: ././././N21SummationPairSpecialization.lean:186:0: 'HigherSummandRecursion.pairSource_odd_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:49.2157665Z info: ././././N21SummationPairSpecialization.lean:187:0: 'HigherSummandRecursion.s3_one_linear_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:49.2162410Z info: ././././N21SummationPairSpecialization.lean:188:0: 'HigherSummandRecursion.s4_order_two_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:31:49.2166538Z info: ././././N21SummationPairSpecialization.lean:189:0: 'HigherSummandRecursion.pairSource_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T10:32:07.1310244Z ✔ [6887/6892] Built ICFallDegrees.N5CertWitnessInstanceP11
+2026-12-03T10:32:18.8411800Z ✔ [6888/6892] Built ICFallDegrees.N5CertKernelP40961
+2026-12-03T10:32:22.2448981Z ✔ [6889/6892] Built ICFallDegrees.N5CertInstanceP40961
+2026-12-03T10:32:47.4686975Z ✔ [6890/6892] Built ICFallDegrees.N5CertWitnessInstanceP40961
+2026-12-03T10:32:50.4714920Z ✔ [6891/6892] Built ICFallDegrees
+2026-12-03T10:32:50.4802360Z Build completed successfully.
+2026-12-03T10:32:50.6247658Z ##[group]Run python3 scripts/verify_lean_fall_degrees.py
+2026-12-03T10:32:50.6254251Z [36;1mpython3 scripts/verify_lean_fall_degrees.py[0m
+2026-12-03T10:32:50.6369175Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:32:50.6373306Z ##[endgroup]
+2026-12-03T10:35:43.0735208Z {
+2026-12-03T10:35:43.0739766Z   "build": "passed",
+2026-12-03T10:35:43.0743361Z   "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+2026-12-03T10:35:43.0746262Z   "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+2026-12-03T10:35:43.0749168Z   "audited_declarations": 679,
+2026-12-03T10:35:43.0749659Z   "project_axioms": [],
+2026-12-03T10:35:43.0755046Z   "placeholders": []
+2026-12-03T10:35:43.0755360Z }
+2026-12-03T10:35:43.0953504Z ##[group]Run python3 scripts/lean_check_all.py --out "$RUNNER_TEMP/lean-check"
+2026-12-03T10:35:43.0956627Z [36;1mpython3 scripts/lean_check_all.py --out "$RUNNER_TEMP/lean-check"[0m
+2026-12-03T10:35:43.1013715Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:35:43.1014084Z ##[endgroup]
+2026-12-03T10:53:28.7591631Z {
+2026-12-03T10:53:28.7592502Z   "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+2026-12-03T10:53:28.7593351Z   "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+2026-12-03T10:53:28.7597218Z   "build": "passed",
+2026-12-03T10:53:28.7601005Z   "modules_built": 257,
+2026-12-03T10:53:28.7604265Z   "audited_declarations": 1334,
+2026-12-03T10:53:28.7604608Z   "other_axioms": [],
+2026-12-03T10:53:28.7607510Z   "headline": {
+2026-12-03T10:53:28.7612009Z     "ICFallDegrees.GrowthFixedE6PrimeSequence.exists_actual_growing_prime_theta_sequence": [
+2026-12-03T10:53:28.7615941Z       "Classical.choice",
+2026-12-03T10:53:28.7618668Z       "Quot.sound",
+2026-12-03T10:53:28.7621297Z       "propext"
+2026-12-03T10:53:28.7623762Z     ]
+2026-12-03T10:53:28.7624017Z   }
+2026-12-03T10:53:28.7626669Z }
+2026-12-03T10:53:28.8162892Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-03T10:53:28.8165394Z with:
+2026-12-03T10:53:28.8170156Z   name: lean-audit
+2026-12-03T10:53:28.8179220Z   path: experiments/ic-lean/verification.json
+experiments/ic-lean/build.log
+experiments/ic-lean/axioms.log
+/home/runner/work/_temp/lean-check
+
+2026-12-03T10:53:28.8182333Z   if-no-files-found: warn
+2026-12-03T10:53:28.8188877Z   compression-level: 6
+2026-12-03T10:53:28.8191416Z   overwrite: false
+2026-12-03T10:53:28.8191760Z   include-hidden-files: false
+2026-12-03T10:53:28.8194480Z   archive: true
+2026-12-03T10:53:28.8197112Z ##[endgroup]
+2026-12-03T10:53:28.9872269Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T10:53:28.9884804Z The least common ancestor is /home/runner/work. This will be the root directory of the artifact
+2026-12-03T10:53:28.9888576Z With the provided path, there will be 6 files uploaded
+2026-12-03T10:53:28.9895006Z Artifact name is valid!
+2026-12-03T10:53:28.9898016Z Root directory input is valid!
+2026-12-03T10:53:29.2349015Z Uploading artifact: lean-audit.zip
+2026-12-03T10:53:29.2380108Z Beginning upload of artifact content to blob storage
+2026-12-03T10:53:29.3582471Z Uploaded bytes 107579
+2026-12-03T10:53:29.3689267Z Finished uploading artifact content to blob storage!
+2026-12-03T10:53:29.3693010Z SHA256 digest of uploaded artifact is edab9c2754a683ac2a8ee0bf6ef9b19571505313d7efc394584fd1ed5793421a
+2026-12-03T10:53:29.3696235Z Finalizing artifact upload
+2026-12-03T10:53:29.7526704Z Artifact lean-audit successfully finalized. Artifact ID 15709099313
+2026-12-03T10:53:29.7530727Z Artifact lean-audit has been successfully uploaded! Final size is 107579 bytes. Artifact ID is 15709099313
+2026-12-03T10:53:29.7534018Z Artifact download URL: https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/47082211687/artifacts/15709099313
+2026-12-03T10:53:29.8096428Z Post job cleanup.
+2026-12-03T10:53:29.9079016Z [command]/usr/bin/git version
+2026-12-03T10:53:29.9116608Z git version 2.56.1
+2026-12-03T10:53:29.9150660Z Temporarily overriding HOME='/home/runner/work/_temp/6ed04caa-8bf6-4318-9aaa-60b97713381b' before making global git config changes
+2026-12-03T10:53:29.9152064Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T10:53:29.9156052Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lfd-summation-systems/lfd-summation-systems
+2026-12-03T10:53:29.9196504Z Removing SSH command configuration
+2026-12-03T10:53:29.9213966Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T10:53:29.9236142Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T10:53:29.9605102Z Removing HTTP extra header
+2026-12-03T10:53:29.9611747Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T10:53:29.9647775Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T10:53:29.9886046Z Removing includeIf entries pointing to credentials config files
+2026-12-03T10:53:29.9896072Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T10:53:29.9932917Z includeif.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git.path
+2026-12-03T10:53:29.9937446Z includeif.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git/worktrees/*.path
+2026-12-03T10:53:29.9941758Z includeif.gitdir:/github/workspace/.git.path
+2026-12-03T10:53:29.9943591Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T10:53:29.9952777Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git.path
+2026-12-03T10:53:29.9970570Z /home/runner/work/_temp/git-credentials-4930a027-0c7e-4e8f-a1af-f8680964c2a4.config
+2026-12-03T10:53:29.9976635Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-4930a027\-0c7e\-4e8f\-a1af\-f8680964c2a4\.config
+2026-12-03T10:53:30.0029288Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git/worktrees/*.path
+2026-12-03T10:53:30.0057656Z /home/runner/work/_temp/git-credentials-4930a027-0c7e-4e8f-a1af-f8680964c2a4.config
+2026-12-03T10:53:30.0067444Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-4930a027\-0c7e\-4e8f\-a1af\-f8680964c2a4\.config
+2026-12-03T10:53:30.0105103Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-03T10:53:30.0129019Z /github/runner_temp/git-credentials-4930a027-0c7e-4e8f-a1af-f8680964c2a4.config
+2026-12-03T10:53:30.0139876Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-4930a027\-0c7e\-4e8f\-a1af\-f8680964c2a4\.config
+2026-12-03T10:53:30.0208807Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T10:53:30.0226080Z /github/runner_temp/git-credentials-4930a027-0c7e-4e8f-a1af-f8680964c2a4.config
+2026-12-03T10:53:30.0235016Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-4930a027\-0c7e\-4e8f\-a1af\-f8680964c2a4\.config
+2026-12-03T10:53:30.0269913Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T10:53:30.0475043Z Removing credentials config '/home/runner/work/_temp/git-credentials-4930a027-0c7e-4e8f-a1af-f8680964c2a4.config'
+2026-12-03T10:53:30.0688633Z Cleaning up orphan processes

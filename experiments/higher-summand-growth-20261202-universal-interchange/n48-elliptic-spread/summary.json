@@ -1,0 +1,109 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticSpread.olean",
+    "ICFallDegrees/GrowthEllipticSpread.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 21.091,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticSpread.lean",
+  "source_sha256": "c52fff451da118ed9919c064421b74e5511c26620cf4a23c8acf91e7367adcb6",
+  "source_git_blob_sha1": "d99872b406649888224fc519395b4b342a29d4ea",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/GrowthEllipticBaseChange.lean": "5f8e186bc6f4c98f552afdd8d5979f36a6cee2c552b31ee4e6acc0fb80e4025e",
+    "ICFallDegrees/GrowthEllipticCofactorHeight.lean": "82b46d3c01b869ec16241f11888ddd1460fa695773f24960259abb53fd2b5ac8",
+    "ICFallDegrees/GrowthCircuitReplacementFin.lean": "fdc3cc92db783b5aa44ed09dabd5fb37f6da87d320787e80fb8feb48dad81c48",
+    "ICFallDegrees/GrowthCircuitErasedBasis.lean": "4caf84d5c6a6352613bfa73eeccb6e9f050e3d11fa394bdd57de3619e540d6d6",
+    "ICFallDegrees/GrowthPoleArithmetic.lean": "2e266bcc965ab1a76dfd83ba75ea61f4bab2e412991e314de0d5c2196f3835b7",
+    "ICFallDegrees/GrowthBoxSpread.lean": "2231bb01c5e34aaa523bf6d76fb7b8119bd4358c59b0b275f4eb91c16342dd35"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "3da6f4db79b21e5490d599a7120c7396d4ffab05630eca38f2e0ddb0ed981a04",
+  "declaration_count": 14,
+  "declaration_axioms": {
+    "ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.map_point_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.fieldMap_monomial_relation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.mapped_frobenius_exists_pow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.fieldDerivation_map_frobenius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.mapped_frobenius_exponent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.infinity_monomial_ratio_exponent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.target_monomial_ratio_exponent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.replacement_modular_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.distinct_circuit_pair_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.actual_spread_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.actual_fei": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.actual_fei_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

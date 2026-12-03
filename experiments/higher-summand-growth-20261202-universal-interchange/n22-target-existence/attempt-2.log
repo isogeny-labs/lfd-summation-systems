@@ -1,0 +1,28 @@
+N22FiniteFieldTarget.lean:58:22: error: unsolved goals
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : Fintype K
+A : K[X]
+hA : A ≠ 0
+hA1 : eval 1 A = 0
+hcube : Function.Surjective fun x => x ^ 3
+hsize : 2 * A.natDegree - 1 < Fintype.card K
+Z : Finset K := A.roots.toFinset.erase 1
+hone : 1 ∈ A.roots.toFinset
+hzcard : Z.card + 1 ≤ A.natDegree
+B : K[X] := X * ∏ s ∈ Z, (X ^ 2 + C (1 - s ^ 3))
+hB : B ≠ 0
+⊢ 2 * ↑Z.card = 2 * Z.card
+'HigherSummandFiniteTarget.cube_surjective_of_coprime_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandFiniteTarget.exists_curve_point_avoiding_polynomial' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandFiniteTarget.exists_curve_point_avoiding_family' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandFiniteTarget.exists_summation_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'HigherSummandFiniteTarget.characteristic_five_no_exceptional_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

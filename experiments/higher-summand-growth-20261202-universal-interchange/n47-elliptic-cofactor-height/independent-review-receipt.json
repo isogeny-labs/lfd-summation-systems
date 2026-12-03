@@ -1,0 +1,95 @@
+{
+  "schema": "isogeny-labs.independent-proof-review/v1",
+  "status": "passed",
+  "reviewer": "/root/interchange_review",
+  "inspected_utc": "2026-12-03T10:18:12.899909+00:00",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticCofactorHeight.lean",
+  "source_sha256": "82b46d3c01b869ec16241f11888ddd1460fa695773f24960259abb53fd2b5ac8",
+  "source_git_blob_sha1": "77d661da7360b49c316b1006a57733e0aeef826f",
+  "declaration_count": 11,
+  "declaration_axioms": {
+    "ICFallDegrees.GrowthEllipticCofactorHeight.rowBudget_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCofactorHeight.rowBudget_twice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCofactorHeight.finitePointValuation_regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCofactorHeight.point_normalized_det_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCofactorHeight.point_normalized_det_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCofactorHeight.monomial_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCofactorHeight.point_monomial_value_eq_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCofactorHeight.normalized_replacement_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCofactorHeight.normalized_det_le_on_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCofactorHeight.replacement_two_point_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCofactorHeight.replacement_two_point_bound_quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "exact_direct_import_set_verified": true,
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/FiniteCofactorHeight.lean": "f5ab12e77897ab11ca8acf4fc889c45a129c88f47feacf1575d6aba74233e2f9",
+    "ICFallDegrees/GrowthEllipticPlaces.lean": "c754474102d9e6449a88443b2f398f072dfa0b070adb7523e5e8019d4335b893",
+    "ICFallDegrees/GrowthEllipticCoordinateSupport.lean": "dacd643bb14be89daee3313293bd5b010f4ddfde098e489dd0edd2a8c19d1d87",
+    "ICFallDegrees/GrowthEllipticProductFormula.lean": "19a08decab99391255c7f6fb963f5dcfa1e4c8e2e8bca3d50605ff5796066240",
+    "ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticCofactorHeight.olean",
+    "ICFallDegrees/GrowthEllipticCofactorHeight.lean"
+  ],
+  "compiler_exit_code": 0,
+  "new_lean_execution": false,
+  "scientific_controls_rerun": false,
+  "semantic_review": "Passed actual local regularity/uniformizers, exact monomial and updated determinant nonvanishing, coefficient retention in A/B, common coordinate support budget, actual fraction zero sums, distinct selected points and exact 12B=6n(n\u22121) constant.",
+  "evidence_sha256": {
+    "PROOF_MAP.md": "66ea846a3d969b725ecf5ad3369283897f83ae1105477a3d9f785192144df9e8",
+    "summary.json": "90fa321d2f5cc6d2d09b4a2e8db4aeb84aba0693cc2eb7acd565afc45a78dbdc",
+    "compile.log": "19c03e2890e40f0ebf2e60130f65f7a6c40d2bae8cbb304157dba8774e59c446",
+    "INDEPENDENT_REVIEW.md": "42d9eb1d730bda623736969143a66b32d03a7ed52e6e18fb6542291a1fc6fe96"
+  }
+}

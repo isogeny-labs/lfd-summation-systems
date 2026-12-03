@@ -1,0 +1,42 @@
+{
+  "kind": "author_staged_source_integrity_verification",
+  "source_snapshot": "experiments/higher-summand-growth-20261202-universal-interchange/n45-coordinate-support/attempt-2-source.lean",
+  "source_sha256": "80de2055da9a519ff5bfad3863a733492e5a46f518da28143c723034a9445ffc",
+  "source_git_blob": "d021a2c5db015d6ba4c8e66bbcb58897ddf931a5",
+  "kernel_execution_owner": "interchange_proof",
+  "exit_code": 0,
+  "exact_audits": [
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.secantNumerator_mul_opposite",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.secantX_mul_opposite",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.map_coordinateCompanionConstant",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.map_coordinateParameter",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointEval_coordinateNumerator",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.companion_mul_oppositeNumerator",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_X_le_one",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_X_sub_of_ne",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_companion_of_abscissa_ne",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_companion_eq_one_of_residue_ne_zero",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_companion_opposite_le_one",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_companion_of_point_ne",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_X_of_ne_zero",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_companion_of_ne_target",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_X_at_infinity",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_companion_at_target",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_companion_at_infinity",
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_X_at_target"
+  ],
+  "permitted_axioms_only": true,
+  "no_diagnostics": true,
+  "scope": "Qualified archived local-pole stage; evolving support source and final olean qualification excluded.",
+  "artifact_sha256": {
+    "experiments/higher-summand-growth-20261202-universal-interchange/n45-coordinate-support/attempt-2-source.lean": "80de2055da9a519ff5bfad3863a733492e5a46f518da28143c723034a9445ffc",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n45-coordinate-support/attempt-2.log": "123372091451ef0c94125d82c8d9f7cd870bbdc2c0d2323a871cd2f6c32ce8bf",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n45-coordinate-support/attempt-2-source-receipt.json": "3404c536217525cfc91160a9031d4f4fe8268f781b20e389714decca39816cc4",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n45-coordinate-support/STAGED_POLES_CHECKPOINT.md": "7a017a4123a9633598b1106df8b558d6a829121c92be886b38925fd3f8c80051",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n45-coordinate-support/PROOF_MAP.md": "6cbb8b1c009422bdcb7798930bb4709d67f3e4d3a7f0a7c6f8684d81a0c68bbb",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n45-coordinate-support/gate-receipt.json": "c71c063419cd0637dc542235a351b47d1be6f9aa0b25bcd9d0fd9cfa34a03d79",
+    "formal/lake-manifest.json": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+    "formal/ICFallDegrees/GrowthEllipticPlaces.lean": "c754474102d9e6449a88443b2f398f072dfa0b070adb7523e5e8019d4335b893",
+    "formal/ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5"
+  }
+}

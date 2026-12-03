@@ -1,0 +1,36 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T07:41:01.583060+00:00",
+  "reviewer": "/root/interchange_review",
+  "parent_pr": 365,
+  "verdict": "pass for exact normalized raw-source unit bridge with explicit whole-grid nonvanishing",
+  "source_path": "formal/ICFallDegrees/GrowthSliceGridUnit.lean",
+  "source_sha256": "0e8764ab1695900e581f5b1f9b379545684ea0cb99532cc3bacbe6b9f128ddb4",
+  "source_git_blob_sha1": "0edb89146ac536e67eb155a3bc32abdfe0bb2e8c",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 5,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "actual_normalForm_rawEmbed_source": true,
+    "explicit_whole_grid_nonvanishing": true,
+    "normal_form_only_evaluation_congruence": true,
+    "raw_embedding_exact_polynomial_identity": true,
+    "Fermat_exponent_justified_by_primality": true,
+    "unit_ideal_membership_only": true,
+    "k_zero_and_p_two_first_laws_preserved": true,
+    "positive_k_raw_embedding_boundary": true,
+    "m_zero_permitted": true,
+    "no_degree_or_no_wrap_assumption": true,
+    "no_Semaev_nonvanishing_or_FEI_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "cc3967274c1c77eebb7b60c8b88a32b853b1e40b70d68dde20752136ab1937f2",
+    "summary.json": "94b45d51f51df764b784a53200c15d4a9244a17e0a728b1126716f556abc5d09",
+    "compile.log": "e2808dc2de18b083903f72ec0f1b02a9eea2d5867816b4909c05133f34cdb92e"
+  },
+  "scope": "Explicit nonvanishing remains a hypothesis; target existence, actual native/DFT source, normalized slice and growth premises are not discharged."
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T09:19:16.346827+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root/interchange_proof",
+  "parent_pr": 365,
+  "verdict": "pass for the actual branch-point DVR, normalized ramification values, and guarded all-point adapter",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticBranchLocal.lean",
+  "source_sha256": "9cb58c2bf5968cfd83382e03a9f5407ac345fe3cd83c00e7ffa0f1a7ae0d607e",
+  "source_git_blob_sha1": "67283494a7089557a87344c18744c69a2a02b005",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 13,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true,
+    "exact_direct_project_import_set_verified": true
+  },
+  "semantic_checks": {
+    "actual_PointLocalRing_carrier": true,
+    "root_and_derivative_guards_exact": true,
+    "coordinate_factor_identity": true,
+    "factor_local_unit_by_point_evaluation": true,
+    "maximal_ideal_generated_by_y": true,
+    "nonzero_parameter_and_nonfield": true,
+    "existing_noetherian_DVR_criterion": true,
+    "same_fraction_field_and_adic_normalization": true,
+    "ramification_factor_two_retained": true,
+    "characteristic_two_branch_scope": true,
+    "all_point_adapter_guarded_by_two_ne_zero": true,
+    "no_product_formula_or_derivation_regularity_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "42577ddad4b5bac9ff84e68587184d88e0ed6869c587c80f056d29d81ed88044",
+    "summary.json": "2ba1d096429ddd570eba02bbc36119d8676a791168120db23065d9942dd9bd96",
+    "compile.log": "bfa828998fb2c62b78dbc3d7e275a6d4b45fe75e78861c03d68d136eeac27bd7",
+    "PROOF_MAP.md": "f101c9f928d91e09302830fd679b61161f0be03c031d9753395256cdeeb4efd8"
+  },
+  "scope": "pass for the actual branch-point DVR, normalized ramification values, and guarded all-point adapter; no new execution or global product-formula qualification."
+}

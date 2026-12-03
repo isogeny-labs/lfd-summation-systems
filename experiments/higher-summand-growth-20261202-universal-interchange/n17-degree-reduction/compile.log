@@ -1,0 +1,10 @@
+$ lake env lean -o .lake/build/lib/lean/N17PaddedDegreeReduction.olean N17PaddedDegreeReduction.lean
+'HigherSummandPaddedProbe.paddedMatrix_succ_two_firstColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.paddedMatrix_succ_two_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.paddedResultant_succ_left_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.paddedResultant_coeff_add_padding_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.paddedResultant_coeff_padding_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[exit 0, 4.027 s]

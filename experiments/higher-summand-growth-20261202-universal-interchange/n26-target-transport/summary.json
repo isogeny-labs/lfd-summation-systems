@@ -1,0 +1,54 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/N26OrderTwoTargetTransport.olean",
+    "N26OrderTwoTargetTransport.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 3.387,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/N26OrderTwoTargetTransport.lean",
+  "source_sha256": "7cbb47d109f2b7d5e74431dc5c76bc96b34638450f4117956e1bd31df032b47e",
+  "source_git_blob_sha1": "ab47891faa2c78391812f6e8038de11b806a986d",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/GrowthRationalMobius.lean": "7964828b8c680a9ed570bdb1b19bdbd73316291d35f149c038f15a2ae15bcc47"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "c1eb1a591b43ee02d21160755be6c3f12d52c8e465ff81066aa4689883474009",
+  "declaration_count": 4,
+  "declaration_axioms": {
+    "HigherSummandTargetTransport.source_target_eq_rationalZ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandTargetTransport.order_two_curve_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandTargetTransport.order_two_target_guards": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandTargetTransport.e0_target_transport_zmod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

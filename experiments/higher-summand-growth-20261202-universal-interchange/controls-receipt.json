@@ -1,0 +1,99 @@
+{
+  "schema": "isogeny-labs.exact-algebra-control-receipt/v1",
+  "started_utc": "2026-12-03T07:19:16.774453+00:00",
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/experiments/higher-summand-growth-20261202-universal-interchange",
+  "frozen_inputs_verified_before_compilation": true,
+  "frozen_manifest_sha256": "842967caebddb87457eb24fd478c1b2a2cec94ab33575514854c4ff8c51096b8",
+  "inputs": {
+    "experiment.yaml": "5fcab82fa44e2f4c922dd7955fc5da595de2d7e415d1183aadfb63a7c269b7b3",
+    "controls.rs": "5aaeb79c268ba9d3505b0f6bd415a0cb4e031a5e2c3885b56289ab09384c6af5"
+  },
+  "compiler": {
+    "path": "/workspace/scratch/0fa0dde44471/runtime/rust-1.90.0/bin/rustc",
+    "verbose_version": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+    "sha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa"
+  },
+  "compilation": {
+    "argv": [
+      "/workspace/scratch/0fa0dde44471/runtime/rust-1.90.0/bin/rustc",
+      "--edition=2021",
+      "-O",
+      "-C",
+      "overflow-checks=on",
+      "-D",
+      "warnings",
+      "controls.rs",
+      "-o",
+      "/tmp/lfd-interchange-controls"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.849931566000123,
+    "log": "controls-compile.log",
+    "log_sha256": "d26c48931eb676edaa3b55291ee333a39dddfe7c6b4df7423e470f79f0ab3096"
+  },
+  "scope": "Independent exact finite controls; does not establish universal proof, recursive grouping, source specialization, target existence, growth or cryptanalytic performance.",
+  "execution": {
+    "argv": [
+      "/usr/bin/timeout",
+      "60s",
+      "/tmp/lfd-interchange-controls"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.1373293910000939,
+    "wall_limit_seconds": 60,
+    "address_space_limit_bytes": 268435456,
+    "binary_sha256": "01485193e76614862b515be529bc2803b45f63ae3c7fa71191ee26e74e7a4c12",
+    "log": "controls-run.log",
+    "log_sha256": "5f4a9551439c970b76580c0a505df611e8a344c877e8885639d26a4648fed8ff"
+  },
+  "status": "passed",
+  "summary": {
+    "status": "passed",
+    "positive_cases": 4300,
+    "ring_count": 10,
+    "prescribed_degrees": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tail_checks": 100,
+    "repeated_product_checks": 2700,
+    "independent_determinant_checks": 108,
+    "negative_controls_detected": 5,
+    "assumption_controls": 2,
+    "seed": 20261202,
+    "negative_witnesses": {
+      "fixed": 2160,
+      "stripped": 180,
+      "wrong_outer_degree": 720,
+      "asymmetric": 8640,
+      "transposed_right": 5040,
+      "odd": -2,
+      "odd_swap": 2,
+      "constant_padded": 0,
+      "constant_stripped": 1
+    },
+    "scope": "Finite exact controls only; no universal proof or source/grouping/growth claim"
+  },
+  "outputs": {
+    "controls.csv": {
+      "sha256": "04c9baf3ce196727ac9340c4cdb552ba5f105b39868bb07c802698133e89a3f0",
+      "bytes": 127702
+    },
+    "controls-summary.json": {
+      "sha256": "fe96e185d8817e5786e7b471b6fc6c829a1fb85ba72e6458eeb335e1c7221f51",
+      "bytes": 568
+    },
+    "controls-run.log": {
+      "sha256": "5f4a9551439c970b76580c0a505df611e8a344c877e8885639d26a4648fed8ff",
+      "bytes": 255
+    },
+    "controls-compile.log": {
+      "sha256": "d26c48931eb676edaa3b55291ee333a39dddfe7c6b4df7423e470f79f0ab3096",
+      "bytes": 183
+    }
+  },
+  "finished_utc": "2026-12-03T07:19:17.773871+00:00"
+}

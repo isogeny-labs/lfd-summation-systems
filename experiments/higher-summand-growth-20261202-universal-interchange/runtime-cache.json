@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/workspace/scratch/0fa0dde44471/toolchains/lean-4.19.0-linux/bin/lake",
+    "exe",
+    "cache",
+    "get"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 55.505,
+  "peak_child_rss_kib": 469600,
+  "manifest_sha256_before": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "manifest_sha256_after": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "log_sha256": "f20525d70aa3f6e84e698505988a30fef7fe0f35e6bb9b0be359c3ec186a7aa6",
+  "recovery": "Fetched exact manifest input tag v0.0.57 at unchanged proofwidgets commit; cloud release succeeded without source edits."
+}

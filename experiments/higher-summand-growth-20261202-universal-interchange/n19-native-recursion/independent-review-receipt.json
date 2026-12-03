@@ -1,0 +1,34 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T07:54:00.271940+00:00",
+  "reviewer": "/root/interchange_review",
+  "parent_pr": 365,
+  "verdict": "pass for exact first-pair recurrence of the actual canonical family",
+  "source_path": "formal/N19NativeRecursionBridge.lean",
+  "source_sha256": "c7e0e4cb974e55c9642d9e7d824875eb2bb312989d7957cde3a43e4e3fde88fe",
+  "source_git_blob_sha1": "850718690bf4744bb3638b8467d9f97e0e75d109",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 2,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "rotation_by_two_maps_tail_then_first_pair": true,
+    "prefix_locality_binds_actual_P_j": true,
+    "stage_j_plus_one_arity_j_plus_four": true,
+    "native_first_input_is_first_pair_S3": true,
+    "dimensions_two_two_pow_j_plus_one": true,
+    "even_prescribed_sign_positive": true,
+    "no_assumed_symmetry_or_partition_equality": true,
+    "arbitrary_CommRing_including_degenerations": true,
+    "native_implementation_refinement_remains_separate": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "d3e87eba0fe47eef09d7a5e50651d072ca9686065b97a190ec23fb84de39fbb9",
+    "summary.json": "2458b0c71df26f95d423e000d399946713ef1a88797b188cfa01a6708d2dfed0",
+    "compile.log": "b73b6738cde399e98c5fee74309bd32f9d5aee3a5c791400dc8f39aa064cfd6d"
+  },
+  "scope": "Universal polynomial recurrence only; distinct-node interpolation, native arithmetic/DFT correctness, nonvanishing/target existence and growth are separate."
+}

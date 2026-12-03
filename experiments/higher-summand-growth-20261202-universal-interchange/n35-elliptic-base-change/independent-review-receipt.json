@@ -1,0 +1,37 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T09:28:45.742046+00:00",
+  "reviewer": "/root",
+  "source_author": "/root/interchange_review",
+  "parent_pr": 370,
+  "original_gate_pr": 365,
+  "verdict": "pass for actual standard function-field base change and differential/Wronskian transport",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticBaseChange.lean",
+  "source_sha256": "5f8e186bc6f4c98f552afdd8d5979f36a6cee2c552b31ee4e6acc0fb80e4025e",
+  "source_git_blob_sha1": "c62c3c05f57f0a34ade5b56b7ed937e8177056d3",
+  "kernel_evidence": {
+    "execution_by": "sole proof worker",
+    "exit_code": 0,
+    "audited_declarations": 18,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "actual_quotient_and_fraction_fields": true,
+    "exact_coordinate_constant_secant_monomial_images": true,
+    "unscaled_derivation_compatibility_proved": true,
+    "original_Frobenius_independence_only": true,
+    "prime_p_gt_two_explicit": true,
+    "candidate_repairs_reviewed": true,
+    "no_global_height_or_spread_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "33a84e96e4dbe0bafc8617f98d55bad2a6002752d0a6fbd41e9fcc708efcddcd",
+    "summary.json": "2ee7f3e1a1740cde11acfb78067606da8f51740bc66ff3056e60b3c81ba2af5f",
+    "compile.log": "614b8be70673024111d149a4b6deba6e0cfa1d457f4aab0b762ba4a59ad92be1",
+    "candidate-repairs.diff": "b292102c14f54fb152883d333f5334786f26aabc38403f3e89b3ceca7f38f1a0",
+    "CANDIDATE_REPAIRS.md": "b72a3f261cc0aa939598794bc6940120041d458683edca1a09465d3d328de158",
+    "candidate-repairs-receipt.json": "a737e452e6b857acca91de75c4e23eb7c2a44cbed2d5bf42551711eca50148a7"
+  },
+  "scope": "Injective base change of actual standard fields and transport of previously proved nonzero Wronskians; global analytic obligations remain separate."
+}
