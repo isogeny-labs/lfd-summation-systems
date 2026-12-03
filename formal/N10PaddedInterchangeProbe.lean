@@ -311,7 +311,11 @@ theorem padded_odd_swap_negative :
       (!![1, -3; 1, -1] : Matrix (Fin 2) (Fin 2) ℤ) := by
     ext i j
     fin_cases i <;> fin_cases j <;> rfl
-  simp only [paddedResultant, h₁, h₂, Matrix.det_fin_two]
+  unfold paddedResultant
+  rw [h₁, h₂]
+  change (Matrix.det (!![1, -1; 1, -3] : Matrix (Fin 2) (Fin 2) ℤ)) ≠
+    Matrix.det (!![1, -3; 1, -1] : Matrix (Fin 2) (Fin 2) ℤ)
+  rw [Matrix.det_fin_two_of, Matrix.det_fin_two_of]
   norm_num
 
 end
