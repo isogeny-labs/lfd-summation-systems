@@ -1,0 +1,42 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "status": "proposal_uncompiled_unexecuted",
+  "pr": 355,
+  "branch": "research/ecc2k130-core-excursion-oracle-evidence-20261202",
+  "base": "3ea6ee27f437a5c758158a6d9a94dfbbdf82249d",
+  "tracking_pr": 354,
+  "predecessors": [
+    84,
+    159,
+    176,
+    340,
+    347,
+    348
+  ],
+  "ownership": "bounded writer released after publication",
+  "seeds": [],
+  "planned_cases": 3658,
+  "planned_trace_comparisons": 29264,
+  "tests_executed": 0,
+  "toolchain": "Rust 1.90.0 edition 2021",
+  "limits": {
+    "states": 200000,
+    "slots": 2000000,
+    "graph_visits": 20000000,
+    "polynomial_pairs": 20000000,
+    "timeout_seconds": 90
+  },
+  "evidence": [
+    "oracle.rs",
+    "REPORT.md"
+  ],
+  "next": "Compile and independently review, then qualify weighted path counts on 256 rows without admitting high-degree traces",
+  "runtime": {
+    "model": "GPT-6.2 family",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1,
+    "paid_compute": false
+  },
+  "workspace_index_pr": 260
+}
