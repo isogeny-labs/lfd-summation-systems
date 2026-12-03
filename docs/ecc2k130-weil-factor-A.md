@@ -612,3 +612,7 @@ The [execution receipt](session-logs/2026-12-02-jacobian-explicit-map-execution-
 ## Noncircular explicit-map archive zero bound (2026-12-02)
 
 The [connected common-cover proof](session-logs/2026-12-02-jacobian-explicit-map-zero-bound.md) proves the degree-nine etale pullback of the explicit genus-three curve is geometrically integral of genus 19. The actual section substitution has pole degree at most 270 without assuming archive matching; 271 distinct regular zeros force global vanishing. F4096 has at least 1395 regular points by Hasse-Weil and the pole bound. The sharper 91-point gate assumes the earlier unordered matching and is not used for noncircular verification. Written proof only: Rust implementation, exact label evaluation, and independent review pending. General genus-130 realization unchanged.
+
+## Regular-lift replay preparation (2026-12-02)
+
+The [pinned Rust regular-lift verifier and report](session-logs/2026-12-02-jacobian-regular-lift-replay.md) add the deterministic F4096 archive test to the existing pinned runner. Exact trace recurrence gives #E(F4096)=4144, coprime to 3, so [3] is bijective on rational points and every rational curve point has a unique rational lift. The verifier indexes lifts and evaluates the first 271 distinct regular points per conjugate, independent of section values; three predicted labels and six wrong-column checks are frozen. New source is not yet compiled or executed. Next recover actual CI receipts and independently review the geometric bridge. General genus-130 realization remains open.
