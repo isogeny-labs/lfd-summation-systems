@@ -1,0 +1,20 @@
+{
+  "schema": "isogeny-labs.proof-gate/v1",
+  "created_utc": "2026-12-03T09:35:54.742877+00:00",
+  "source_owner": "/root/interchange_review",
+  "independent_reviewer": "/root",
+  "tracking_context": "Continuation after the frozen N12\u2013N40 snapshot prepared under PR #370; root owns publication",
+  "gate_sha256": "96dd9e886a2dda21b0719953f60855b0197c4ba9e83850637ed84920b4c986e3",
+  "source_existed_at_gate": false,
+  "pending_dependency": "formal/ICFallDegrees/GrowthEllipticNormFiber.lean",
+  "pinned_sources": {
+    "formal/ICFallDegrees/GrowthEllipticConjugationValuation.lean": "1ddcd430d9163f9798937998df9b4bd64e147a8e9e542244356929b0bccf0290",
+    "formal/ICFallDegrees/PolynomialValuationMultiplicity.lean": "b3d7d03e8ad6fa34a328117f579ab929f58bf28cfde4125d862a2a0952a4ba86",
+    "formal/ICFallDegrees/GrowthNonTorsionInfinity.lean": "e636204e179b096002c89e0fd4fe4d9f1a9faa36d99713b64293d392b302d988",
+    "formal/.lake/packages/mathlib/Mathlib/AlgebraicGeometry/EllipticCurve/Affine.lean": "3d218b00121f0e4c246c2227a154bc6d6b1b52e02448508938f9a665e5ab0928",
+    "formal/.lake/packages/mathlib/Mathlib/Algebra/Polynomial/Roots.lean": "75c68c28c309b2b6b688634c8365824d465df862686c849b18bb27dca28e1dbf",
+    "formal/.lake/packages/mathlib/Mathlib/Algebra/Polynomial/Splits.lean": "b5e100da58b7c573294bb7d1bd5ed765c9f0a72e1ca7f73b34c38948a882447b",
+    "formal/.lake/packages/mathlib/Mathlib/FieldTheory/IsAlgClosed/Basic.lean": "3c043e98bcdb951da58ea78566be6247518c88b3b529aaef8a1b41a85d2b9498",
+    "formal/.lake/packages/mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean": "1198ac2ede3197461026eb778b2aed3208948cda05105c3bd43f306b9a0ada0b"
+  }
+}

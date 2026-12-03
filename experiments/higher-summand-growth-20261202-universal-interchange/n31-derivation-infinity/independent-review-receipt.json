@@ -1,0 +1,38 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T09:12:13.254130+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root/runtime_restore",
+  "parent_pr": 365,
+  "verdict": "pass for the actual unscaled elliptic derivation and existing infinity valuation",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticDerivationInfinity.lean",
+  "source_sha256": "9e8cd7c7c960c1ed32929f57431c91b3274811b25c592079448b41860e560e63",
+  "source_git_blob_sha1": "9fb20f7334f130a45b496a2de4a22efda3c24e52",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 10,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true,
+    "exact_direct_project_import_set_verified": true
+  },
+  "semantic_checks": {
+    "actual_standard_coordinate_quotient_and_fraction_field": true,
+    "unscaled_delta_retained": true,
+    "exact_basis_formula_and_coefficient_positions": true,
+    "zero_and_characteristic_degree_drops": true,
+    "norm_degree_plus_one": true,
+    "infinity_value_sign": true,
+    "division_factor_and_nonzero_cancellation": true,
+    "zero_denominator_total_division": true,
+    "all_fractions_and_iterates": true,
+    "no_finite_place_or_global_height_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "a89febc8615dafba01614fef1d6e62130de66a5134097ee63eac7db16f8b91d4",
+    "summary.json": "1f93bd41861c36b2c33711da4c1dbbf60df5ca400bf6110acf3a2485db357e30",
+    "compile.log": "2f3a8fa02a5b28cbaca08849ee68367f73673a4071ef24baebfd8f66e6a3b375",
+    "PROOF_MAP.md": "4ba2ea21b32b6bcb6173765cd7b210ad71c51cf89e900db12130a2c999e056b9"
+  },
+  "scope": "pass for the actual unscaled elliptic derivation and existing infinity valuation; no new execution or global height qualification."
+}

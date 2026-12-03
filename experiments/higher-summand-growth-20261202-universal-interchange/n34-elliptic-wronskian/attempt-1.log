@@ -1,0 +1,26 @@
+ICFallDegrees/GrowthEllipticWronskian.lean:39:52: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticWronskian.lean:43:46: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticWronskian.lean:49:37: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticWronskian.lean:50:48: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticWronskian.lean:56:37: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticWronskian.lean:57:53: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticWronskian.lean:65:32: error: unknown identifier 'hp'
+'ICFallDegrees.GrowthEllipticWronskian.fieldDerivation_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticWronskian.det_ne_zero_of_linearIndependent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticWronskian.fieldDerivation_det_ne_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticWronskian.normalizedDerivation_det_ne_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticWronskian.monomial_det_ne_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

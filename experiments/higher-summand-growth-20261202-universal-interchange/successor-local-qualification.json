@@ -1,0 +1,245 @@
+{
+  "status": "passed",
+  "scope": "Aggregate exact-source custody check for locally qualified N12 through N21; no new Lean execution or hosted qualification is claimed.",
+  "parent_pr": 365,
+  "published_n11_head": "6611f00423d9f8b495c504b8d876aafe930f01fd",
+  "modules": 10,
+  "audited_declarations": 73,
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checks": [
+    "source hashes and Git blobs",
+    "compiler-log hashes and successful exits",
+    "exact printed axiom maps and declaration counts",
+    "pinned Lean and Mathlib manifest",
+    "direct project dependency hashes",
+    "source scans without placeholders, native escapes or limit overrides",
+    "independent review source bindings and all referenced evidence hashes"
+  ],
+  "validation_notes": [
+    "The initial aggregation check incorrectly required the full source hash in each Markdown review; N16/N18 explicitly bind it through their referenced root-review-receipt.json. The check now accepts either documented binding, and validates the exact receipt hashes. No proof source or frozen evidence changed."
+  ],
+  "components": [
+    {
+      "component": "n12-recursion",
+      "source": "formal/N12SummationRecursion.lean",
+      "source_sha256": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267",
+      "source_git_blob_sha1": "c4c56b6116cb429d63bc70ed12d0f35d3a7cac1c",
+      "declarations": 24,
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/summary.json",
+      "summary_sha256": "74b81243afc3bacca2dac88e558593a23e4dae01f01547a3b1c5f8e76322e108",
+      "compile_log_sha256": "f915289fafd373e6608101609e542b30ce199c7ea6d8181e32d0f22c0e429b6b",
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "f68bda546ada3c5c1953ffc4aa0018a5a3bf1f0dd2f8b7744c6739a86c7079d5",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/independent-review-receipt.json",
+          "sha256": "55e712e41139170074d6af19fbde73fc5f28eaf38b0b1ab2d50c06ddc03fa91f"
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N11PaddedInterchangeDescent.lean": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da"
+      }
+    },
+    {
+      "component": "n13-power-evaluation",
+      "source": "formal/N13PaddedPowerEvaluation.lean",
+      "source_sha256": "fb2a4687c4ecac00b846584f3a79437bea4a5489d9c0920f9fd3a1c043b49dfb",
+      "source_git_blob_sha1": "1044cd41787d494ef303158a5b0b37a29c8d3f0d",
+      "declarations": 5,
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/summary.json",
+      "summary_sha256": "292cf003059b25b6c405675b02032ededc63c22e0b4f6fdbac271bb9ec34e749",
+      "compile_log_sha256": "0ee18a117b47bf43a9c6fe600242bab82615fc55b6710c337f0b84ad44d93a86",
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "2d05a84ff4c09f8c2fd85a7fad278d8d17c5b2ec80deb28d4c8fee1bcec3cbc5",
+      "review_receipts": [],
+      "direct_project_dependency_sha256": {
+        "N11PaddedInterchangeDescent.lean": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da"
+      }
+    },
+    {
+      "component": "n14-grouping",
+      "source": "formal/N14SummationGrouping.lean",
+      "source_sha256": "d921742378a127706ad0c9a6ecdfa00c842cbe12216932f6f0f7b0a49878cf69",
+      "source_git_blob_sha1": "a17465a69248136f04b5aebfdf17c9edf564e4de",
+      "declarations": 6,
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/summary.json",
+      "summary_sha256": "cc3b6d2afa18b37ca9fe8735635b6f72bd7ed7e037206186df7ce13aabc17d38",
+      "compile_log_sha256": "0bb73890828263b86b5b888f964d549c3409e8db63e3d0bad6643ddbf92af83e",
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "d5260655fee09563d8b56e3c5cfccfb570a38fe5af0d16e9a90a5203db78b9fe",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/independent-review-receipt.json",
+          "sha256": "63a7f77285bf5bc30c16b3b7c2908a2f8ad421b8bc2f0e544afc62f4d629928e"
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N12SummationRecursion.lean": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267",
+        "N13PaddedPowerEvaluation.lean": "fb2a4687c4ecac00b846584f3a79437bea4a5489d9c0920f9fd3a1c043b49dfb",
+        "N8S4SymmetryProbe.lean": "b097ad5ba37565d6aad2c62dad6a022643e8409260a4b48b8fd0fa3933a08a4e"
+      }
+    },
+    {
+      "component": "n15-grid-unit",
+      "source": "formal/ICFallDegrees/GrowthSliceGridUnit.lean",
+      "source_sha256": "0e8764ab1695900e581f5b1f9b379545684ea0cb99532cc3bacbe6b9f128ddb4",
+      "source_git_blob_sha1": "0edb89146ac536e67eb155a3bc32abdfe0bb2e8c",
+      "declarations": 5,
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/summary.json",
+      "summary_sha256": "94b45d51f51df764b784a53200c15d4a9244a17e0a728b1126716f556abc5d09",
+      "compile_log_sha256": "e2808dc2de18b083903f72ec0f1b02a9eea2d5867816b4909c05133f34cdb92e",
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "cc3967274c1c77eebb7b60c8b88a32b853b1e40b70d68dde20752136ab1937f2",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/independent-review-receipt.json",
+          "sha256": "63869dcb64cdc3dc2fbee3e337c6efb5e61ee028b7c71a8651bac2fecf6d8a10"
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/SummandGrowthTransfer.lean": "5fcbe02db2f9388009b3713a5d31b964547fae36a717b6ccf77f3353606d5635",
+        "ICFallDegrees/SelectorGrid.lean": "3104bbc2455b0bfc4c61397b61a4652e9dd4974f2ab5dd2e6b888332b52847ff",
+        "ICFallDegrees/UnitInstance.lean": "7f3f799aa01a3fd1fe3c1f9cbdd1b873403692efc2f9eaeeed470d8f04bd067b"
+      }
+    },
+    {
+      "component": "n16-symmetry",
+      "source": "formal/N16SummationSymmetry.lean",
+      "source_sha256": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b",
+      "source_git_blob_sha1": "e70316e4772d93e75f23a413366b241f0b27fa85",
+      "declarations": 6,
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/summary.json",
+      "summary_sha256": "f2920d8b831e2e90495f0fb0b4a17fcfd75dcdc8499e6f5f98f118cebfc3a26f",
+      "compile_log_sha256": "f1efd89d16059cf870953ab3c21e3dd2778baeea3d10f8e4920b2e3f68bcc2af",
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "432d53fa62ff5074cea6fbd873c2b316a3ceb0cb29214309d237cfbf5a0cf980",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/root-review-receipt.json",
+          "sha256": "067bb1796633d74121fd9a4ec54479243bc95bca168c6672eff4dc88023ba156"
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N14SummationGrouping.lean": "d921742378a127706ad0c9a6ecdfa00c842cbe12216932f6f0f7b0a49878cf69"
+      }
+    },
+    {
+      "component": "n17-degree-reduction",
+      "source": "formal/N17PaddedDegreeReduction.lean",
+      "source_sha256": "33177eb52181f68f2244e53e2c9f835e33e138a5f1f5ca892fc76552d6276864",
+      "source_git_blob_sha1": "34738fdae4c438a2fbe0d8a8241b39e56b9dffde",
+      "declarations": 5,
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/summary.json",
+      "summary_sha256": "aa1b48a1c3971803f56808650686ab09ea1f911e962c137fd8206a8cd97ba330",
+      "compile_log_sha256": "cb8e4ec6eb8f51ef440eda2cd0aeaca58c35047a2aa9843351522731a5a797e7",
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "8eb86daa4f1e8bd34a2b504fce012a9dff122a6fc0eed9a609ee235a0c9b3e13",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/independent-review-receipt.json",
+          "sha256": "6eab75025d0b634c57c8b57b9042d5ecf63e2fd2ae85e894fe2e5ac98394cff1"
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N8PaddedResultantProbe.lean": "d0cd53abf07db5b6fd1e5cb8fd44e6f9a20c626bf822272fab0ec1f6dc983e08"
+      }
+    },
+    {
+      "component": "n18-s3-nonvanishing",
+      "source": "formal/N18S3Nonvanishing.lean",
+      "source_sha256": "76f9fa63a69e874ff06f5943440a8009e4454e9a830a63fdf7d9f4f9ad792ef3",
+      "source_git_blob_sha1": "8c5ad8b794862ccf8675bf50e4691eef84f01041",
+      "declarations": 3,
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/summary.json",
+      "summary_sha256": "4c936708de329f2b61d0d8695d77f4a50da06cdbf2f4fe42c7b0c7a3f5c63480",
+      "compile_log_sha256": "984fed6163b0696078c6501652b81fdbf20f6e4a8c5cfab8e6b750559d8da63a",
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "8aabc7c2adb4f229449ab847e710e4178263712c14db7866a046acb461964af1",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/root-review-receipt.json",
+          "sha256": "b0f298ced2f28cb39e51c13025e91fb76b847cd9ca1f49e3cc1266fca70dc0bf"
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N12SummationRecursion.lean": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267"
+      }
+    },
+    {
+      "component": "n19-native-recursion",
+      "source": "formal/N19NativeRecursionBridge.lean",
+      "source_sha256": "c7e0e4cb974e55c9642d9e7d824875eb2bb312989d7957cde3a43e4e3fde88fe",
+      "source_git_blob_sha1": "850718690bf4744bb3638b8467d9f97e0e75d109",
+      "declarations": 2,
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/summary.json",
+      "summary_sha256": "2458b0c71df26f95d423e000d399946713ef1a88797b188cfa01a6708d2dfed0",
+      "compile_log_sha256": "b73b6738cde399e98c5fee74309bd32f9d5aee3a5c791400dc8f39aa064cfd6d",
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "d3e87eba0fe47eef09d7a5e50651d072ca9686065b97a190ec23fb84de39fbb9",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/independent-review-receipt.json",
+          "sha256": "2b403e6c173ecf960548ce58eeb0456c7383b198479238ef71deae7d5e1c263d"
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N16SummationSymmetry.lean": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b"
+      }
+    },
+    {
+      "component": "n20-summation-nonvanishing",
+      "source": "formal/N20SummationNonvanishing.lean",
+      "source_sha256": "62ad0a566c897d57ec757ca0b4f147747b0795bfa79e7f8fc7ba510a54c96a91",
+      "source_git_blob_sha1": "62fe76abad837c7ba7b9e482dd4a648afc905194",
+      "declarations": 5,
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/summary.json",
+      "summary_sha256": "b49d46e895ec5049351a0e74534eb87f54491263d3d6a5fd38228fb5db90a341",
+      "compile_log_sha256": "d158bfd505ef33b6f65c118546d843d6dcc07e10082ab69e4d7fdc49e5e6dbf3",
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "bfaa032bf89999114fd3c8e25381b1a73fa547ba783392bff71318aa74b79143",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/independent-review-receipt.json",
+          "sha256": "5c1867c0f586083faa4e22edfedcd607a54e1765cbe2038705bb82356869c1d2"
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N17PaddedDegreeReduction.lean": "33177eb52181f68f2244e53e2c9f835e33e138a5f1f5ca892fc76552d6276864",
+        "N18S3Nonvanishing.lean": "76f9fa63a69e874ff06f5943440a8009e4454e9a830a63fdf7d9f4f9ad792ef3"
+      }
+    },
+    {
+      "component": "n21-pair-specialization",
+      "source": "formal/N21SummationPairSpecialization.lean",
+      "source_sha256": "24354c7cedfaafe8e3b6f8a52ece42dac073b3835ee9e3de28d1ffd677a6fcf7",
+      "source_git_blob_sha1": "47c27c0881f89d88b421e94deea621c2ae7cb5ea",
+      "declarations": 12,
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/summary.json",
+      "summary_sha256": "2d45a7c63f7c8b7e49f11fab0ef76fe0f8d240a79a42436b43f45d82e5838fb5",
+      "compile_log_sha256": "4fbe25747f8b6108b5d8bba1b1b36b0ef438911320386ba8d1a2088d1098f323",
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "fe709ac0931d9a17fc805034e570e0b966f4c33002f626681313a0f2d64a593d",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/independent-review-receipt.json",
+          "sha256": "d25ddfb5b7914628e206887aae5f4dc4e93f85dccc45f629a5efa7e2eb88b890"
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N16SummationSymmetry.lean": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b"
+      }
+    }
+  ],
+  "not_attested": [
+    "clean grouped build registration",
+    "hosted whole-project audit of new modules",
+    "finite-field target existence",
+    "actual normalized source slice",
+    "analytic spread for selected non-two-torsion target",
+    "full higher-summand growth theorem"
+  ]
+}

@@ -1,0 +1,84 @@
+ICFallDegrees/GrowthEllipticFrobenius.lean:77:6: error: tactic 'apply' failed, failed to unify
+  ?m.29579 * fieldX W ^ ↑n ∈ E
+with
+  (algebraMap K[X] W.FunctionField) (C c) * fieldX W ^ n ∈ E
+case monomial
+K : Type u_1
+inst✝ : Field K
+a b : K
+W : WeierstrassCurve.Affine K := shortCurve a b
+E : IntermediateField K W.FunctionField := K⟮fieldX W, fieldY W⟯
+hx : fieldX W ∈ E
+hy : fieldY W ∈ E
+hxmap : (algebraMap K[X] W.FunctionField) X = fieldX W
+n : ℕ
+c : K
+⊢ (algebraMap K[X] W.FunctionField) (C c) * fieldX W ^ n ∈ E
+ICFallDegrees/GrowthEllipticFrobenius.lean:112:31: error: application type mismatch
+  IntermediateField.add_mem E (IntermediateField.pow_mem E hx 3)
+argument
+  IntermediateField.pow_mem E hx 3
+has type
+  fieldX W ^ (3 : ℤ) ∈ E : Prop
+but is expected to have type
+  fieldX (shortCurve a b) ^ (3 : ℕ) ∈ E : Prop
+ICFallDegrees/GrowthEllipticFrobenius.lean:121:10: error: tactic 'rewrite' failed, motive is not type correct:
+  fun _a => fieldY W ^ _a = fieldY W * (fieldY W ^ 2) ^ n
+Error: application type mismatch
+  @ZMod.instField _a ⋯
+argument
+  inst✝
+has type
+  Fact (Nat.Prime p) : Prop
+but is expected to have type
+  Fact (Nat.Prime _a) : Prop
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+hp : 2 < p
+a b : ZMod p
+W : WeierstrassCurve.Affine (ZMod p) := shortCurve a b
+Fp : IntermediateField (ZMod p) W.FunctionField := frobeniusField p W.FunctionField
+E : IntermediateField (↥Fp) W.FunctionField := (↥Fp)⟮fieldX W⟯
+hx : fieldX W ∈ E
+hbase : ∀ z ∈ Fp, z ∈ E
+hconstant : ∀ (c : ZMod p), (constants W) c ∈ E
+hy2 : fieldY W ^ 2 ∈ E
+hy0 : ¬fieldY W = 0
+n : ℕ
+hn : p = 2 * n + 1
+hpn : p = 2 * n + 1
+⊢ fieldY W ^ p = fieldY W * (fieldY W ^ 2) ^ n
+ICFallDegrees/GrowthEllipticFrobenius.lean:124:75: error: application type mismatch
+  IntermediateField.div_mem E (hbase (fieldY W ^ p) (pow_mem_frobeniusField p W.FunctionField (fieldY W)))
+    (IntermediateField.pow_mem E hy2 ↑n)
+argument
+  IntermediateField.pow_mem E hy2 ↑n
+has type
+  (fieldY W ^ 2) ^ ↑n ∈ E : Prop
+but is expected to have type
+  (fieldY W ^ 2) ^ n ∈ E : Prop
+'ICFallDegrees.GrowthEllipticFrobenius.mem_frobeniusField_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.pow_mem_frobeniusField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.derivation_pow_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.derivation_eq_zero_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.not_mem_of_derivation_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.adjoin_standard_coordinates_eq_top' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticFrobenius.adjoin_frobenius_X_eq_top' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

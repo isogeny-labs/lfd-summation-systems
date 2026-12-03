@@ -1,0 +1,40 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T09:22:33.917219+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root/runtime_restore",
+  "parent_pr": 365,
+  "verdict": "pass for actual finite-point regularity and concrete N33 local differential estimates",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticDerivationLocal.lean",
+  "source_sha256": "869acbefc1edb1305baa184221a6ef3a792a2fcc80c598a9b6920fd7ba8408a4",
+  "source_git_blob_sha1": "220706e930a980b117fa5a85895f93c751aceb92",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 14,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true,
+    "exact_direct_project_import_set_verified": true
+  },
+  "semantic_checks": {
+    "same_actual_derivation_and_localization_towers": true,
+    "explicit_quotient_witness_sign_and_squared_denominator": true,
+    "no_maximal_ideal_stability_assumed": true,
+    "point_image_preservation_without_smoothness": true,
+    "actual_adic_valuation_integers_proved": true,
+    "unique_local_maximal_ideal_argument": true,
+    "full_N33_regularity_premise_discharged": true,
+    "nonbranch_uniformizer_x_minus_t": true,
+    "branch_uniformizer_y_and_guards": true,
+    "unscaled_delta_retained": true,
+    "zero_and_unit_iterate_cases_inherited": true,
+    "no_global_height_or_product_formula_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "6212bb53f6f2d1b90478e740d56626c7dd3c014ad9ac9328ce63c3763dbae417",
+    "summary.json": "f7d324d09c6a726cdfd4618ba015eb676aa5bebe22cc0a1647422ecee7334076",
+    "compile.log": "3cbfcaeab2015b290b23fb5d34712f0677959b7bdabc33a713175424dc202e22",
+    "PROOF_MAP.md": "3e2507b749d7c55efe60a7f4cba6fd0265b401f288b035fb2536bccf4d63a964"
+  },
+  "scope": "Actual finite-point local-ring and valuation regularity, with the existing branch and nonbranch guards; no global height qualification or new execution."
+}

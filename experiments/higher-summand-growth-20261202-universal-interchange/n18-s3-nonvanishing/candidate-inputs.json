@@ -1,0 +1,18 @@
+{
+  "status": "candidate frozen before first compilation",
+  "frozen_utc": "2026-12-03T07:46:02.400660+00:00",
+  "source_path": "formal/N18S3Nonvanishing.lean",
+  "source_sha256": "cd86075c826ec629032f22b9c93e9ec916c1e5ae789be5b8d822a0168961e073",
+  "gate_sha256": "1f70787eae079d43d4f2f53cbc8676dc155d58b31d48b3264b10e09e8cffaae2",
+  "direct_project_dependency_sha256": {
+    "N12SummationRecursion.lean": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267"
+  },
+  "expected_audit_names": [
+    "HigherSummandRecursion.s3Polynomial_eq_zero_forces_singular",
+    "HigherSummandRecursion.s3Polynomial_ne_zero",
+    "HigherSummandRecursion.characteristic_two_nonzero_disc_zero_s3"
+  ],
+  "execution_owner": "/root/interchange_proof",
+  "independent_reviewer": "/root",
+  "no_compilation_performed_by_author": true
+}

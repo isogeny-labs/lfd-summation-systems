@@ -1,0 +1,84 @@
+--- attempt-1-source.lean
++++ qualified-candidate-GrowthEllipticBaseChange.lean
+@@ -20,6 +20,20 @@
+ open HigherSummandFunctionField GrowthEllipticFrobenius
+ 
+ variable {K L : Type*} [Field K] [Field L]
++
++private theorem map_secantX (f : K →+* L) (a b x t y Y : K) :
++    f (GrowthSecant.secantX a b x t y Y) =
++      GrowthSecant.secantX (f a) (f b) (f x) (f t) (f y) (f Y) := by
++  simp only [GrowthSecant.secantX, GrowthSecant.secantNumerator,
++    GrowthSecant.companion, map_div₀, map_add, map_sub, map_mul, map_pow,
++    _root_.map_ofNat]
++
++private theorem derivation_map_div {R S : Type*} [CommRing R] [CommRing S]
++    [Algebra R K] [Algebra S L] (D : Derivation R K K) (E : Derivation S L L)
++    (f : K →+* L) (x y : K) (hx : E (f x) = f (D x)) (hy : E (f y) = f (D y)) :
++    E (f (x / y)) = f (D (x / y)) := by
++  simp only [map_div₀, Derivation.leibniz_div, smul_eq_mul, map_mul, map_sub,
++    map_pow, map_inv₀, hx, hy]
+ 
+ private def coordinateMapOfEq (f : K →+* L) (W : WeierstrassCurve.Affine K)
+     (W' : WeierstrassCurve.Affine L) (h : (W.map f).toAffine = W') :
+@@ -132,16 +146,13 @@
+ theorem fieldMap_companionX (f : K →+* L) (a b t Y : K) :
+     fieldMap f a b (companionX (shortCurve a b) a b t Y) =
+       companionX (shortCurve (f a) (f b)) (f a) (f b) (f t) (f Y) := by
+-  simp only [companionX, GrowthSecant.secantX, GrowthSecant.secantNumerator,
+-    GrowthSecant.companion, map_div₀, map_add, map_sub, map_mul, map_pow,
+-    _root_.map_ofNat, fieldMap_constants, fieldMap_X, fieldMap_Y]
++  simp only [companionX, map_secantX, fieldMap_constants, fieldMap_X, fieldMap_Y]
+ 
+ theorem fieldMap_coordinates (f : K →+* L) (a b t Y : K) (i : Fin 2) :
+     fieldMap f a b (coordinates a b t Y i) =
+       coordinates (f a) (f b) (f t) (f Y) i := by
+-  by_cases hi : i = 0
+-  · simp only [coordinates, hi, if_pos, fieldMap_X]
+-  · simp only [coordinates, hi, if_neg, fieldMap_companionX]
++  by_cases hi : i = 0 <;>
++    simp [coordinates, hi, fieldMap_X, fieldMap_companionX]
+ 
+ theorem fieldMap_mono (f : K →+* L) (a b t Y : K) (e : Fin 2 →₀ ℕ) :
+     fieldMap f a b (GrowthSpread.mono (coordinates a b t Y) e) =
+@@ -154,9 +165,16 @@
+     coordinateDerivation (f a) (f b) (coordinateMap f a b u) =
+       coordinateMap f a b (coordinateDerivation a b u) := by
+   obtain ⟨P, Q, rfl⟩ := CoordinateRing.exists_smul_basis_eq u
+-  simp only [map_add, coordinateMap_smul, map_one, coordinateMap_mk,
+-    Polynomial.map_X, coordinateDerivation_smul_basis]
+-  simp [constantCoefficient, linearCoefficient, cubicPoly, Polynomial.derivative_map]
++  have hb (P Q : K[X]) :
++      coordinateMap f a b (P • (1 : (shortCurve a b).CoordinateRing) +
++        Q • CoordinateRing.mk (shortCurve a b) X) =
++      P.map f • (1 : (shortCurve (f a) (f b)).CoordinateRing) +
++        Q.map f • CoordinateRing.mk (shortCurve (f a) (f b)) X := by
++    rw [map_add, coordinateMap_smul, coordinateMap_smul, map_one,
++      coordinateMap_mk, Polynomial.map_X]
++  simp only [hb, coordinateDerivation_smul_basis]
++  simp [constantCoefficient, linearCoefficient, cubicPoly, Polynomial.derivative_map,
++    _root_.map_ofNat]
+ 
+ theorem fieldDerivation_map_algebraMap (f : K →+* L) (a b : K)
+     (u : (shortCurve a b).CoordinateRing) :
+@@ -176,8 +194,9 @@
+       fieldMap f a b (fieldDerivation a b z) := by
+   obtain ⟨u, v, -, rfl⟩ :=
+     IsFractionRing.div_surjective (A := (shortCurve a b).CoordinateRing) z
+-  simp only [map_div₀, Derivation.leibniz_div, smul_eq_mul, map_mul, map_sub,
+-    map_pow, map_inv₀, fieldDerivation_map_algebraMap]
++  exact derivation_map_div (fieldDerivation a b) (fieldDerivation (f a) (f b))
++    (fieldMap f a b) _ _ (fieldDerivation_map_algebraMap f a b u)
++      (fieldDerivation_map_algebraMap f a b v)
+ 
+ theorem iterate_fieldDerivation_map (f : K →+* L) (a b : K) (n : ℕ)
+     (z : (shortCurve a b).FunctionField) :
+@@ -216,6 +235,8 @@
+ section PrimeField
+ 
+ variable (p : ℕ) [Fact p.Prime] (hp : 2 < p) (f : ZMod p →+* L) (a b : ZMod p)
++
++include hp
+ 
+ /-- Independence is used in the original field before determinant transport. -/
+ theorem primeField_det_ne_zero {n : ℕ} (u : Fin n → (shortCurve a b).FunctionField)

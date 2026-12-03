@@ -1,0 +1,59 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/N17PaddedDegreeReduction.olean",
+    "N17PaddedDegreeReduction.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 4.027,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/N17PaddedDegreeReduction.lean",
+  "source_sha256": "33177eb52181f68f2244e53e2c9f835e33e138a5f1f5ca892fc76552d6276864",
+  "source_git_blob_sha1": "34738fdae4c438a2fbe0d8a8241b39e56b9dffde",
+  "direct_project_dependency_sha256": {
+    "N8PaddedResultantProbe.lean": "d0cd53abf07db5b6fd1e5cb8fd44e6f9a20c626bf822272fab0ec1f6dc983e08"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "cb8e4ec6eb8f51ef440eda2cd0aeaca58c35047a2aa9843351522731a5a797e7",
+  "declaration_count": 5,
+  "declaration_axioms": {
+    "HigherSummandPaddedProbe.paddedMatrix_succ_two_firstColumn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.paddedMatrix_succ_two_minor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.paddedResultant_succ_left_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.paddedResultant_coeff_add_padding_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.paddedResultant_coeff_padding_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

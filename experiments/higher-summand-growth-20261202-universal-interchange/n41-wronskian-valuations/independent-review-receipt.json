@@ -1,0 +1,112 @@
+{
+  "schema": "isogeny-labs.independent-proof-review/v1",
+  "status": "passed",
+  "reviewer": "/root/interchange_review",
+  "inspected_utc": "2026-12-03T10:03:28.858378+00:00",
+  "source_path": "formal/ICFallDegrees/DifferentialWronskianValuation.lean",
+  "source_sha256": "0432bd9d3b68ccaa79cf9a7367b3edc9afe82e23cccd1b56adf625b56491019b",
+  "source_git_blob_sha1": "b519ee9a04eed099a1ba8f3800f9b6c403fe1c94",
+  "declaration_count": 15,
+  "declaration_axioms": {
+    "DifferentialWronskianValuation.valuation_int_unit_smul": [
+      "Classical.choice",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.valuation_det_le_row_prod": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.prod_exp_eq_exp_sum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.normalizedMatrix_const_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.normalized_det_le_of_row_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.normalized_det_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.normalized_const_mul_det_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.normalized_det_le_exp_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.normalized_det_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.infinity_normalized_iterate_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.infinity_normalized_det_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.target_normalized_det_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.target_normalized_det_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.branch_normalized_det_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DifferentialWronskianValuation.branch_normalized_det_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "exact_direct_import_set_verified": true,
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/DifferentialWronskianCofactors.lean": "7fcadac80fdc800595f3e1225ceb25209755b09dfd8aa21d4f663d04857ee613",
+    "ICFallDegrees/DifferentialValuation.lean": "cc8a36e4dc8669dbf972790df7a7d9814ed39dcec522d431223dd4e358ccfdfb",
+    "ICFallDegrees/GrowthEllipticDerivationInfinity.lean": "9e8cd7c7c960c1ed32929f57431c91b3274811b25c592079448b41860e560e63",
+    "ICFallDegrees/GrowthEllipticDerivationLocal.lean": "869acbefc1edb1305baa184221a6ef3a792a2fcc80c598a9b6920fd7ba8408a4"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/DifferentialWronskianValuation.olean",
+    "ICFallDegrees/DifferentialWronskianValuation.lean"
+  ],
+  "compiler_exit_code": 0,
+  "new_lean_execution": false,
+  "scientific_controls_rerun": false,
+  "semantic_review": "Passed exact determinant indexing, sign invariance, empty/zero cases, differential-constant cancellation without coefficient support assumptions, and actual unscaled infinity/finite derivation scope.",
+  "evidence_sha256": {
+    "PROOF_MAP.md": "82667a583b647486dececfd124d53a95ce0e4dc4bef8644f33f0322764f81f71",
+    "summary.json": "ac8e7d82533fe40d43d883d20b3861dd912a6304c5946ba0a140e4251d425512",
+    "compile.log": "ca47a75bdf416ffa2496014dc10c56540569f2ae1783e3f9b54c2f171b0951cf",
+    "INDEPENDENT_REVIEW.md": "4326d833b4a22a3adf531997040d2b9df5444af6de6179a46e5bd62d609e6fc1"
+  }
+}

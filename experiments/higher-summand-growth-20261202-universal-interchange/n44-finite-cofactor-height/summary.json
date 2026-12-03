@@ -1,0 +1,94 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/FiniteCofactorHeight.olean",
+    "ICFallDegrees/FiniteCofactorHeight.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 4.464,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/FiniteCofactorHeight.lean",
+  "source_sha256": "f5ab12e77897ab11ca8acf4fc889c45a129c88f47feacf1575d6aba74233e2f9",
+  "source_git_blob_sha1": "0ad27b45ece07555fc239453cf68e08568cebd75",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/DifferentialWronskianValuation.lean": "0432bd9d3b68ccaa79cf9a7367b3edc9afe82e23cccd1b56adf625b56491019b"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "7916d5bb387252adc1c05d73ba84a0529c8421b23da34867ae7cc0790ca928cc",
+  "declaration_count": 12,
+  "declaration_axioms": {
+    "ICFallDegrees.FiniteCofactorHeight.sum_abs_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.FiniteCofactorHeight.two_abs_sub_le_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.FiniteCofactorHeight.two_abs_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.FiniteCofactorHeight.sum_abs_sub_le_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.FiniteCofactorHeight.two_abs_sub_le_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.FiniteCofactorHeight.sum_eq_zero_of_prod_exp_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.FiniteCofactorHeight.sum_eq_zero_of_valuation_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.FiniteCofactorHeight.sum_abs_sub_le_of_valuation_products": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.FiniteCofactorHeight.two_abs_sub_le_of_valuation_products": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.FiniteCofactorHeight.cofactor_ratio_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.FiniteCofactorHeight.cofactor_ratio_exponent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.FiniteCofactorHeight.normalized_cofactor_ratio_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T08:39:25.798180+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root/interchange_proof",
+  "parent_pr": 365,
+  "verdict": "pass for concrete standard-field coordinates, actual prime kernels and existing valuation adapters",
+  "source_path": "formal/ICFallDegrees/HigherSummandFunctionField.lean",
+  "source_sha256": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5",
+  "source_git_blob_sha1": "19c3814796d6aa32ad3199e6924209896a691c57",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 11,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "standard_function_field_only": true,
+    "constants_match_standard_algebra_map": true,
+    "literal_coordinate_vector_and_aeval_kernel": true,
+    "nonzero_and_on_curve_hypotheses_separate": true,
+    "kernel_prime_X_exclusion_S3_membership_exact": true,
+    "monomial_argument_order_and_integer_differences_exact": true,
+    "multiplicative_valuation_to_ordinary_order_sign_recorded": true,
+    "target_local_hypotheses_preserved": true,
+    "even_and_odd_source_targets_exact": true,
+    "no_assumed_spread_or_completed_CurveModel": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "215b94bc8b118a30bcde5e1732226804c9b4e9ad29b3308b30755ffef68c7b87",
+    "summary.json": "a9d8c9bc054453ee0ccc8d49324cb9b493768774960afd1801b0cddf61196692",
+    "compile.log": "cf8581d0da8978080483a2c6416bd7f59a8d3cd2a0c84aef8ce3fe0be2716252"
+  },
+  "scope": "Concrete algebraic and local valuation adapters only; constant-field, Wronskian, global height, circuit-spread and FEI obligations remain separate."
+}

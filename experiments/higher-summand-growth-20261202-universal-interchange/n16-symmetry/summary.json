@@ -1,0 +1,62 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/N16SummationSymmetry.olean",
+    "N16SummationSymmetry.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 7.653,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/N16SummationSymmetry.lean",
+  "source_sha256": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b",
+  "source_git_blob_sha1": "e70316e4772d93e75f23a413366b241f0b27fa85",
+  "direct_project_dependency_sha256": {
+    "N14SummationGrouping.lean": "d921742378a127706ad0c9a6ecdfa00c842cbe12216932f6f0f7b0a49878cf69"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "f1efd89d16059cf870953ab3c21e3dd2778baeea3d10f8e4920b2e3f68bcc2af",
+  "declaration_count": 6,
+  "declaration_axioms": {
+    "HigherSummandRecursion.summationValue_adjacent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.sequenceOfFin_apply": [
+      "propext"
+    ],
+    "HigherSummandRecursion.summationTuple_of_sequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationTuple_adjacent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationTuple_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationValue_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

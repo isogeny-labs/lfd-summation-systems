@@ -1,0 +1,34 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T08:39:25.797825+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root/interchange_proof",
+  "parent_pr": 365,
+  "verdict": "pass for exact odd target transport, curve equation and nonzero guards",
+  "source_path": "formal/N26OrderTwoTargetTransport.lean",
+  "source_sha256": "7cbb47d109f2b7d5e74431dc5c76bc96b34638450f4117956e1bd31df032b47e",
+  "source_git_blob_sha1": "ab47891faa2c78391812f6e8038de11b806a986d",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 4,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "exact_N21_numerator_order": true,
+    "ordinate_negative_sign_preserved": true,
+    "denominator_square_before_ordinate_square": true,
+    "generic_identity_needs_only_target_equation_and_t_ne_one": true,
+    "degenerate_a_and_small_characteristic_scope_preserved": true,
+    "guards_reuse_existing_Mobius_laws": true,
+    "E0_prime_scalar_and_exceptional_guards_match_N25": true,
+    "no_group_law_or_global_geometry_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "722bb25fb8cc07b8529900f55bd48f95cfd8fe447a84441f3ab6963b1c642304",
+    "summary.json": "5c414d8770172def752138080385a71a8ee47264f7069d9ec50add507b46dd6a",
+    "compile.log": "c1eb1a591b43ee02d21160755be6c3f12d52c8e465ff81066aa4689883474009"
+  },
+  "scope": "Concrete algebraic and local valuation adapters only; constant-field, Wronskian, global height, circuit-spread and FEI obligations remain separate."
+}

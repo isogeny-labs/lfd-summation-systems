@@ -1,0 +1,22 @@
+{
+  "status": "passed_except_exact_frozen_unified_diff_context",
+  "checked_utc": "2026-12-03T10:50:21.024285+00:00",
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".",
+    ":(exclude)experiments/higher-summand-growth-20261202-universal-interchange/n43-elliptic-places/candidate-repairs.diff",
+    ":(exclude)experiments/higher-summand-growth-20261202-universal-interchange/n46-elliptic-product-formula/candidate-repairs.diff"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "excluded_evidence": {
+    "experiments/higher-summand-growth-20261202-universal-interchange/n43-elliptic-places/candidate-repairs.diff": "3a0ce997598c322fc03e51de6ca2d3e56af8fa284a06aebe7e6e5d8090c87fed",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n46-elliptic-product-formula/candidate-repairs.diff": "f15e437e91b67c7da5658f827d1a217055100b2fd740b9dc44d601487fd12269"
+  },
+  "reason": "Unified diff evidence represents blank context lines by one literal space; exact reviewed bytes are preserved. No formal source or manuscript file is excluded."
+}

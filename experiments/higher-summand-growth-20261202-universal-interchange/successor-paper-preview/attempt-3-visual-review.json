@@ -1,0 +1,96 @@
+{
+  "scope": "PRELIMINARY targeted layout preview only; not canonical PDF qualification, all-page publication review, hosted Lean success or artifact adoption",
+  "status": "PASS for the requested preview scope",
+  "attempt": 3,
+  "source_files_sha256": {
+    "paper/curve-lfd-bounds.tex": "7d7ae4632a4ca575289391d8963db7caabc9caa529fc8f952351ef40d0f58f3e",
+    "paper/proof-status.json": "6e79c6b55dc66db3abb4641438e3394c6749917615d28e9f20b2903b3e22a214",
+    "paper/README.md": "d734f0cf90657516aa8b13c630558fecddd43f2ac638405c32d37271e14fef86",
+    "paper/eprint-curve-lfd-bounds/EPRINT.md": "2aad2e651fba0290a77b70ad5e577de2065545122bba743ec672a75b69bd0340",
+    "paper/eprint-curve-lfd-bounds/eprint-abstract.txt": "ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124",
+    "docs/proofs/N8-higher-summand-growth.md": "ec5096997f1c13e128136cf9c06d6f6af9bdc8a1ba9da45a61f492e7f5872908"
+  },
+  "initial_source_sha256": "cbde47db6a20c986fa1534116a57f4d3288eb940a1420ee3e600c70c165ee2b2",
+  "layout_only_patch": "attempt-3-layout-only.patch",
+  "layout_only_patch_sha256": "c1c2dd893985fb91401c88a78e1fed1f81e0e02cf1ad5ad09642142b3eddac69",
+  "exact_initial_tex_reconstructed_by_reversing_only_layout_edits": true,
+  "eprint_only_current_tex_digest_changed": true,
+  "build_receipt": "attempt-3-build.json",
+  "build_receipt_sha256": "3ef9777060f1a009c36a035148210d4f15ca0547fb84cb38ade31ec44cc8239f",
+  "render_receipt": "attempt-3-renders.json",
+  "render_receipt_sha256": "4b7ac998d0df5dd8b824479723298a28e66d5869b94ea407ed05d75135534698",
+  "preview_pdf": "/tmp/lfd-n49-paper-preview/attempt-3/curve-lfd-bounds.pdf",
+  "preview_pdf_sha256": "6720f21b4fd739dda904457d8bc7aebf843f46ae48d04e5ceca99f58cfddc3ad",
+  "page_count": 70,
+  "all_three_passes_exit_zero": true,
+  "final_latex_package_warnings": 0,
+  "final_overfull_boxes": 0,
+  "final_reference_diagnostics": 0,
+  "underfull_boxes": {
+    "initial": 107,
+    "final": 107,
+    "same_ordered_diagnostic_messages_ignoring_line_numbers": true,
+    "new_underfull_diagnostics": 0,
+    "note": "Existing table/paragraph underfull-box diagnostics were neither hidden nor altered; these are distinct from LaTeX/package warnings and overfull boxes."
+  },
+  "visual_inspection": [
+    {
+      "page": 1,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-3/rendered/page-01.png",
+      "png_sha256": "2a15200cd7e6ce9a9e27632c720ade5a8fc9335a56ba960421aee64dde920024",
+      "verification": "PNG is byte-identical to the corresponding directly inspected attempt-1 page; previous readability and margin checks carry over exactly."
+    },
+    {
+      "page": 43,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-3/rendered/page-43.png",
+      "png_sha256": "51dfce1a9c4bc0ff05be90b6751a53ca861b05f985b01ed609a8ea6c5329c1e7",
+      "verification": "PNG is byte-identical to the corresponding directly inspected attempt-1 page; previous readability and margin checks carry over exactly."
+    },
+    {
+      "page": 44,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-3/rendered/page-44.png",
+      "png_sha256": "d293bc782fee6cf2c6d2df588624b2c7990a8233f025901c6ef6cd7cddb7c413",
+      "verification": "PNG is byte-identical to the corresponding directly inspected attempt-1 page; previous readability and margin checks carry over exactly."
+    },
+    {
+      "page": 45,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-3/rendered/page-45.png",
+      "png_sha256": "043f54a0dd06c7dfce16f070d76be70a3cb04edca78a07f5f6d37e821e5105d4",
+      "verification": "PNG is byte-identical to the corresponding directly inspected attempt-1 page; previous readability and margin checks carry over exactly."
+    },
+    {
+      "page": 46,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-3/rendered/page-46.png",
+      "png_sha256": "94b1402155317e41a717122320c8bd81db1962efe987db9a32a52f6c9aea1774",
+      "verification": "PNG is byte-identical to the corresponding directly inspected attempt-1 page; previous readability and margin checks carry over exactly."
+    },
+    {
+      "page": 56,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-3/rendered/page-56.png",
+      "png_sha256": "1eb0e0cf00bf12b9fdb33c8679627c28c7ac8dfff5e675ab1da44eacb9edba02",
+      "verification": "PNG is byte-identical to the corresponding directly inspected attempt-1 page; previous readability and margin checks carry over exactly."
+    },
+    {
+      "page": 57,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-3/rendered/page-57.png",
+      "png_sha256": "0ee71195c254cdeb93c77b99d8dea3ad9b70a3b81f8baa7564e5fc0408089e7a",
+      "verification": "Directly inspected: directory now wraps at an existing hyphen; all paragraph content fits the right margin without collision or awkward extra spacing."
+    },
+    {
+      "page": 68,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-3/rendered/page-68.png",
+      "png_sha256": "0888b6251bbe8345de7ff5fd1bdd086e9c563c2b1b5ce97ed0be4ee739bc51a3",
+      "verification": "PNG is byte-identical to the directly inspected attempt-2 page: table and caption fit, type and row spacing unchanged, no collision or clipping."
+    },
+    {
+      "page": 69,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-3/rendered/page-69.png",
+      "png_sha256": "91cb1499a166483d7e7fee494625a96aa2585ce6f9bdde3375fa5e025390f152",
+      "verification": "PNG is byte-identical to the corresponding directly inspected attempt-1 page; previous readability and margin checks carry over exactly."
+    }
+  ],
+  "canonical_outputs_unchanged_across_preview_attempts": true,
+  "historical_LEANDECLS": 679,
+  "all_preceding_attempt_sources_pdfs_logs_and_receipts_preserved": true,
+  "git_diff_check_exit_code": 0
+}

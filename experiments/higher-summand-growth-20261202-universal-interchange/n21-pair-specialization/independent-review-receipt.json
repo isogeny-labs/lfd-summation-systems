@@ -1,0 +1,36 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T08:02:01.993047+00:00",
+  "reviewer": "/root/interchange_review",
+  "parent_pr": 365,
+  "verdict": "pass for repeated-pair and actual source-order specialization with exact scalar factors",
+  "source_path": "formal/N21SummationPairSpecialization.lean",
+  "source_sha256": "24354c7cedfaafe8e3b6f8a52ece42dac073b3835ee9e3de28d1ffd677a6fcf7",
+  "source_git_blob_sha1": "47c27c0881f89d88b421e94deea621c2ae7cb5ea",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 12,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "iterate_scalar_two_pow_j_plus_one": true,
+    "closed_exponent_r_times_four_pow_r": true,
+    "exact_x_y_ones_target_order": true,
+    "target_swap_preserves_first_two_positions": true,
+    "r_zero_included": true,
+    "even_and_odd_input_counts_correct": true,
+    "odd_translation_t_plus_a_plus_two_over_t_minus_one": true,
+    "odd_denominator_four_pow_r_plus_one": true,
+    "odd_S3_power_two_times_four_pow_r": true,
+    "t_ne_one_only_rational_step": true,
+    "no_nonzero_scalar_or_discriminant_assumption": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "fe709ac0931d9a17fc805034e570e0b966f4c33002f626681313a0f2d64a593d",
+    "summary.json": "2d45a7c63f7c8b7e49f11fab0ef76fe0f8d240a79a42436b43f45d82e5838fb5",
+    "compile.log": "4fbe25747f8b6108b5d8bba1b1b36b0ef438911320386ba8d1a2088d1098f323"
+  },
+  "scope": "Scalar identities and exact source ordering only; raw/normalized producer, nonvanishing/target existence and analytic growth remain separate."
+}

@@ -1,0 +1,40 @@
+ICFallDegrees/GrowthEllipticDerivationInfinity.lean:70:8: error: tactic 'rfl' failed, equality lhs
+  1 + (2 + (derivative Q).degree)
+is not definitionally equal to rhs
+  (derivative Q).degree + (1 + 2)
+K : Type u_1
+inst✝ : CommRing K
+a b : K
+Q : K[X]
+hc : (C 2 * cubicPoly a b).degree ≤ 3
+hq : (C 3 * X ^ 2 + C a).degree ≤ 2
+⊢ 1 + (2 + (derivative Q).degree) = (derivative Q).degree + (1 + 2)
+ICFallDegrees/GrowthEllipticDerivationInfinity.lean:144:32: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+a b : K
+P Q : K[X]
+⊢ 2 * Q.degree + 2 * 2 = 2 * Q.degree + (3 + 1)
+ICFallDegrees/GrowthEllipticDerivationInfinity.lean:149:52: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+a b : K
+P Q : K[X]
+⊢ 2 * (linearCoefficient P).degree + 3 = 2 * (linearCoefficient P).degree + (2 + 1)
+'ICFallDegrees.GrowthEllipticDerivationInfinity.degree_derivative_add_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationInfinity.degree_constantCoefficient_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationInfinity.degree_linearCoefficient_add_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationInfinity.coordinateDerivation_smul_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationInfinity.norm_degree_coordinateDerivation_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

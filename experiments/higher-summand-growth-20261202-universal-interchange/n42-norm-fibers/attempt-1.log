@@ -1,0 +1,58 @@
+ICFallDegrees/GrowthEllipticNormFiber.lean:77:49: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+a b t Y : K
+hns : (shortCurve a b).Nonsingular t Y
+h2 : 2 ≠ 0
+u : (shortCurve a b).CoordinateRing
+W : WeierstrassCurve.Affine K := shortCurve a b
+ι : W.CoordinateRing →+* W.FunctionField := algebraMap W.CoordinateRing W.FunctionField
+v : Valuation (shortCurve a b).FunctionField ℤₘ₀ := finitePointValuation a b t Y hns h2
+⊢ v (ι u) * v ((algebraMap W.CoordinateRing W.FunctionField) ((coordinateConjugation W) u)) =
+    v (ι (u * (coordinateConjugation W) u))
+ICFallDegrees/GrowthEllipticNormFiber.lean:90:5: error: unknown identifier 'norm_ne_zero'
+ICFallDegrees/GrowthEllipticNormFiber.lean:100:5: error: unknown identifier 'norm_ne_zero'
+ICFallDegrees/GrowthEllipticNormFiber.lean:96:68: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+a b t : K
+hns : (shortCurve a b).Nonsingular t 0
+h2 : 2 ≠ 0
+u : (shortCurve a b).CoordinateRing
+hu : u ≠ 0
+h :
+  (finitePointValuation a b t 0 hns h2)
+        ((algebraMap (shortCurve a b).CoordinateRing (shortCurve a b).FunctionField) u) ^
+      2 =
+    (finitePointValuation a b t 0 hns h2)
+      ((algebraMap (shortCurve a b).CoordinateRing (shortCurve a b).FunctionField)
+        ((algebraMap K[X] (shortCurve a b).CoordinateRing) ((Algebra.norm K[X]) u)))
+⊢ (finitePointValuation a b t 0 hns h2)
+      ((algebraMap (shortCurve a b).CoordinateRing (shortCurve a b).FunctionField) u) =
+    ↑(ofAdd (-↑(rootMultiplicity t ((Algebra.norm K[X]) u))))
+'ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_coordinate_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_polynomial_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_polynomial_of_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticNormFiber.norm_product' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticNormFiber.norm_fiber_nonbranch' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticNormFiber.norm_fiber_branch' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_norm_eval_ne_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_ne_one_implies_norm_root' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

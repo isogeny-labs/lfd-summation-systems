@@ -1,0 +1,71 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/HigherSummandGrowth.olean",
+    "ICFallDegrees/HigherSummandGrowth.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 15.248,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/HigherSummandGrowth.lean",
+  "source_sha256": "e90cd4246c787127b419f4ba7420a1de7f2ab7843908743a0410d2a2cda0a840",
+  "source_git_blob_sha1": "4c38d2b36a88ff17a7e123e425b2906cd55d9201",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/HigherSummandUnit.lean": "1518b1a8ff5e5e2b97b8da67dd2e247f05c242031c51c24266b82d85621b1e51",
+    "ICFallDegrees/GrowthEllipticSpread.lean": "c52fff451da118ed9919c064421b74e5511c26620cf4a23c8acf91e7367adcb6",
+    "ICFallDegrees/ChainQuotient.lean": "846e01c4829278804bc14b07b92b2d5d5edd3af5f20554ade89b90ce4bf03a20"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "ca2fc2b1e42b2a88bc246237bba598848a7d2e0e010a4cb296fa168af10554ce",
+  "declaration_count": 7,
+  "declaration_axioms": {
+    "ICFallDegrees.HigherSummandGrowth.e0_discriminant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandGrowth.e0_good_characteristic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandGrowth.inputs_lfd_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandGrowth.e0_inputs_lfd_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandGrowth.exists_prime_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandGrowth.exists_lastFallDegree_of_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandGrowth.exists_prime_lfd_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

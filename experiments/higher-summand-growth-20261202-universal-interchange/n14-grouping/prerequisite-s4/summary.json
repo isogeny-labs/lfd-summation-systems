@@ -1,0 +1,61 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/N8S4SymmetryProbe.olean",
+    "N8S4SymmetryProbe.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 19.996,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/N8S4SymmetryProbe.lean",
+  "source_sha256": "b097ad5ba37565d6aad2c62dad6a022643e8409260a4b48b8fd0fa3933a08a4e",
+  "source_git_blob_sha1": "357cbbbe6ad6f8bd2e0f3f4a2548f02812f78e33",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/SummandGrowthTransfer.lean": "5fcbe02db2f9388009b3713a5d31b964547fae36a717b6ccf77f3353606d5635"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "8ee766543bdf2e84a8d2fd095a622c962d4ff4ab8da714eb980beee47c1e84e8",
+  "declaration_count": 6,
+  "declaration_axioms": {
+    "HigherSummandS4Probe.det_quadratic_padded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandS4Probe.swap_first": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HigherSummandS4Probe.swap_last": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HigherSummandS4Probe.swap_middle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HigherSummandS4Probe.matrix_eq_s4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandS4Probe.matrix_swap_middle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

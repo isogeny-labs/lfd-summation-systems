@@ -1,0 +1,166 @@
+{
+  "schema": "isogeny-labs.independent-aggregate-review/v2",
+  "status": "passed",
+  "reviewer": "/root/interchange_review",
+  "inspected_utc": "2026-12-03T10:49:04.375177+00:00",
+  "scope": "Frozen N12\u2013N49 exact-source local qualification inventory; independent custody/replay only",
+  "command": [
+    "python",
+    "experiments/higher-summand-growth-20261202-universal-interchange/verify_successor_local_qualification_n49.py",
+    "--output",
+    "/workspace/scratch/0fa0dde44471/n49-independent-replay.json"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "exit_code": 0,
+  "stdout": "Verified 38 modules and 391 exact local axiom answers; wrote /workspace/scratch/0fa0dde44471/n49-independent-replay.json\n",
+  "new_lean_execution": false,
+  "scientific_controls_rerun": false,
+  "frozen_inputs_unchanged": true,
+  "new_inventory_comparison_ignored_fields": [
+    "inspected_utc"
+  ],
+  "all_other_fields_identical": true,
+  "prefix_components_exactly_unchanged": 29,
+  "prefix_replay_ignored_runtime_metadata": [
+    "inspected_utc",
+    "read_only_verifier.python"
+  ],
+  "historical_python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "current_replay_python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "python_fields_identical_in_this_run": true,
+  "compared_canonical_json_sha256": "785bc324ff7ee3b4965c1c330df482f3f5c3ff74ee39c7fd14655591319b36a2",
+  "fresh_replay_sha256": "6ec3ff69117c189b973ddeefdec88c8784e84d3294643c586083fbc9e60c9cd7",
+  "modules": 38,
+  "distinct_source_paths": 38,
+  "audited_declarations": 391,
+  "unique_audited_declarations": 391,
+  "verified_file_bindings": 265,
+  "receipt_referenced_evidence_hashes_rechecked": 161,
+  "exact_compiler_command_shapes_and_cwds_verified": true,
+  "independent_source_audit_enumeration_verified": true,
+  "new_component_author_reviewer_bindings": [
+    {
+      "component": "n41-wronskian-valuations",
+      "source_author": "/root/runtime_restore",
+      "independent_reviewers": [
+        "/root/interchange_review"
+      ],
+      "audits": 15
+    },
+    {
+      "component": "n42-norm-fibers",
+      "source_author": "/root/interchange_proof",
+      "independent_reviewers": [
+        "/root/interchange_review"
+      ],
+      "audits": 8
+    },
+    {
+      "component": "n43-elliptic-places",
+      "source_author": "/root/interchange_review",
+      "independent_reviewers": [
+        "/root"
+      ],
+      "audits": 21
+    },
+    {
+      "component": "n44-finite-cofactor-height",
+      "source_author": "/root/interchange_proof",
+      "independent_reviewers": [
+        "/root"
+      ],
+      "audits": 12
+    },
+    {
+      "component": "n45-coordinate-support",
+      "source_author": "/root/runtime_restore",
+      "independent_reviewers": [
+        "/root/interchange_review"
+      ],
+      "audits": 26
+    },
+    {
+      "component": "n46-elliptic-product-formula",
+      "source_author": "/root/interchange_review",
+      "independent_reviewers": [
+        "/root"
+      ],
+      "audits": 28
+    },
+    {
+      "component": "n47-elliptic-cofactor-height",
+      "source_author": "/root/interchange_proof",
+      "independent_reviewers": [
+        "/root/interchange_review"
+      ],
+      "audits": 11
+    },
+    {
+      "component": "n48-elliptic-spread",
+      "source_author": "/root",
+      "independent_reviewers": [
+        "/root/interchange_review"
+      ],
+      "audits": 14
+    },
+    {
+      "component": "n49-higher-summand-growth",
+      "source_author": "/root/runtime_restore",
+      "independent_reviewers": [
+        "/root"
+      ],
+      "audits": 7
+    }
+  ],
+  "no_overwrite_negative_check": {
+    "exit_code": 1,
+    "required_error": "Refusing to overwrite evidence",
+    "existing_output_digest_unchanged": true,
+    "output_sha256": "6ec3ff69117c189b973ddeefdec88c8784e84d3294643c586083fbc9e60c9cd7",
+    "log_path": "experiments/higher-summand-growth-20261202-universal-interchange/successor-n49-independent-replay-no-overwrite.log",
+    "exclusive_creation_source_checked": true,
+    "concurrent_writer_not_simulated": true
+  },
+  "evidence_sha256": {
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-local-qualification-n49.json": "7e074e1fc05513d819be72bd8b695796a10d943cca7046e664f7244019d3caac",
+    "experiments/higher-summand-growth-20261202-universal-interchange/verify_successor_local_qualification_n49.py": "9f2c6abe151b2e13140cb09bf7e3e32d35d1be3073d4e3bfacf46d3df766003a",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-local-qualification-n40.json": "d98a28b5edbb51dc591f19e9644d9759885d4d45aaebaa5520c8c55d61feb145",
+    "experiments/higher-summand-growth-20261202-universal-interchange/verify_successor_local_qualification.py": "33c277107d798e73512e05433bf41fac11d35fcbda737aadb6c850fd7767efce",
+    "experiments/higher-summand-growth-20261202-universal-interchange/SUCCESSOR_LOCAL_QUALIFICATION_N40_INDEPENDENT_REVIEW.md": "fdb894cf7bf260e8697d03d778095ce85892d8c7efd1de0c7bdc2f09e75b58d6",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-local-qualification-n40-review-receipt.json": "93145f419d26ec8615c15d395d5c523a9485668ca548e644831ef215931f4e97",
+    "scripts/lean_check_all.py": "58aff36263ab99bd40e9a89512f96daa748240609708f878dffa5d2610ef073c",
+    "scripts/verify_lean_fall_degrees.py": "30e73945f10dfbdaabe076874579f272a06a545d8312b8165576839682a5b1f3",
+    "experiments/higher-summand-growth-20261202-universal-interchange/SUCCESSOR_LOCAL_QUALIFICATION_N49_INDEPENDENT_REVIEW.md": "7b494cc547a8de6d277bd6e132f920d8209154461fd2e7905a2905c1ea9aedfc",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-n49-independent-replay-no-overwrite.log": "6a9ebd5cba5288632dbd4f5214a15581ad17f15e3ab502f023100af2c85d1790",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-aggregate-review-history/n49-before-evidence-log-rename/successor-local-qualification-n49-review-receipt.json": "87e4a8d6d22a5800e37f63f602ad6eb8214f04c8e3e576ba40a4dc8cad45ce47",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-aggregate-review-history/n49-before-evidence-log-rename/SUCCESSOR_LOCAL_QUALIFICATION_N49_INDEPENDENT_REVIEW.md": "9efc3b2d265348c4583996c5853843039e6f44850ed82afcd05471c2074c3b74"
+  },
+  "previous_inspected_utc": "2026-12-03T10:40:12.370119+00:00",
+  "final_layout_replay": {
+    "reason": "Original refusal-log basename collided with strict n49-* component lookup; exact bytes renamed without changing frozen inventory or verifier.",
+    "renamed_from": "experiments/higher-summand-growth-20261202-universal-interchange/n49-independent-replay-no-overwrite.log",
+    "renamed_to": "experiments/higher-summand-growth-20261202-universal-interchange/successor-n49-independent-replay-no-overwrite.log",
+    "log_bytes_unchanged": true,
+    "component_glob_matches": [
+      "experiments/higher-summand-growth-20261202-universal-interchange/n49-higher-summand-growth"
+    ],
+    "command": [
+      "python",
+      "experiments/higher-summand-growth-20261202-universal-interchange/verify_successor_local_qualification_n49.py",
+      "--output",
+      "/workspace/scratch/0fa0dde44471/n49-independent-final-layout-replay.json"
+    ],
+    "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems",
+    "exit_code": 0,
+    "stdout": "Verified 38 modules and 391 exact local axiom answers; wrote /workspace/scratch/0fa0dde44471/n49-independent-final-layout-replay.json\n",
+    "fresh_replay_sha256": "bf7d14e20a32314de5964187a201af2b63bf5311f378904e96f5807fd8666085",
+    "comparison_ignored_fields": [
+      "inspected_utc"
+    ],
+    "all_other_fields_identical": true,
+    "compared_canonical_json_sha256": "785bc324ff7ee3b4965c1c330df482f3f5c3ff74ee39c7fd14655591319b36a2",
+    "preserved_review_snapshot": "experiments/higher-summand-growth-20261202-universal-interchange/successor-aggregate-review-history/n49-before-evidence-log-rename/SUCCESSOR_LOCAL_QUALIFICATION_N49_INDEPENDENT_REVIEW.md",
+    "preserved_receipt_snapshot": "experiments/higher-summand-growth-20261202-universal-interchange/successor-aggregate-review-history/n49-before-evidence-log-rename/successor-local-qualification-n49-review-receipt.json"
+  }
+}

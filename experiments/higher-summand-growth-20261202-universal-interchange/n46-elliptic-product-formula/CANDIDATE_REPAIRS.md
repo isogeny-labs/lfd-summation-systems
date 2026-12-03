@@ -1,0 +1,7 @@
+# N46 candidate repairs
+
+The first complete candidate SHA256 `a2b5d7ced4e5def22f30310c9bb8df5545ccb6d69357b6089ab69e982d8ef904` failed with three root diagnostics. Its exact bytes, log, and source receipt are preserved. The successor SHA256 `19a08decab99391255c7f6fb963f5dcfa1e4c8e2e8bca3d50605ff5796066240` passed the second focused elaboration with all 28 permitted-axiom audits; final artifact qualification is recorded separately.
+
+The complete diff has three proof-only repairs. In `valueExponent_zero`, restricted `simp only` left a dependent if whose predicate had become True; ordinary `simp` closes that same zero case. The identical restricted-simplifier issue occurred in `functionSupport_zero` and received the same repair. In `fractionEnclosure_product`, the subset-union theorem was elaborated at the literal union while the product still displayed the reducible enclosure definition; explicitly unfolding `fractionEnclosure` exposes the identical finite union before the existing product rewrites.
+
+No definition, theorem statement, argument order, nonzero premise, characteristic or discriminant guard, algebraic-closedness scope, direct import, or selected audit name changed. The generic Units-based exponent homomorphism, finite fraction enclosure, exact support membership, and outside-support value laws were already clean in the first attempt. The failed attempt's placeholder axioms in Lean's diagnostic output are not a qualified result; they disappear in the clean successor and final receipt.

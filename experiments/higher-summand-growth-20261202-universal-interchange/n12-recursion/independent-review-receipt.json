@@ -1,0 +1,92 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T07:33:31.463606+00:00",
+  "reviewer": "/root/interchange_review",
+  "parent_pr": 365,
+  "verdict": "pass for canonical all-ring recursion, naturality, locality, final-coordinate bound and source-form laws; full grouping/native correctness remains open",
+  "source_path": "formal/N12SummationRecursion.lean",
+  "source_sha256": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267",
+  "source_git_blob_sha1": "c4c56b6116cb429d63bc70ed12d0f35d3a7cac1c",
+  "kernel_evidence": {
+    "status": "source and logs independently verified; execution performed by proof worker",
+    "exit_code": 0,
+    "audited_declarations": 24,
+    "all_axioms_permitted": true
+  },
+  "semantic_checks": {
+    "tensor_bound_to_literal_S3": true,
+    "prescribed_degree_retained": true,
+    "polynomial_prefix_less_than_j_plus_two": true,
+    "scalar_prefix_less_than_j_plus_three": true,
+    "raw_index_j_equals_m_minus_two_requires_m_ge_two": true,
+    "arbitrary_ring_hom_naturality": true,
+    "degree_is_final_coordinate_upper_bound_only": true,
+    "no_finite_field_pointwise_identity_inference": true
+  },
+  "finite_controls": {
+    "status": "passed",
+    "positive_cases": 648,
+    "tensor_literal_checks": 270,
+    "basechange_checks": 360,
+    "tail_checks": 360,
+    "native_correspondence_checks": 288,
+    "degree_checks": 648,
+    "s4_formula_checks": 192,
+    "negative_mutations_detected": 4,
+    "invalid_interpolation_guard_detected": true,
+    "native_primes": [
+      17,
+      257,
+      65537
+    ],
+    "native_n": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "seed": 20261203,
+    "negative_witnesses": {
+      "tensor": [
+        -16,
+        -14
+      ],
+      "prefix": [
+        29584,
+        6561
+      ],
+      "raw_index": [
+        29584,
+        7573504
+      ],
+      "padding": [
+        1600,
+        400
+      ]
+    },
+    "scope": "Finite source-fidelity controls with d<p only; no universal grouping, native verification, DFT, target existence or growth claim"
+  },
+  "native_source": {
+    "path": "experiments/msum-growth/rust/src/main.rs",
+    "sha256": "2713725ba1b23880409775aa6ed90f6f113551b142df01c764cb3661174f3fc8",
+    "exact_byte_fragments_verified": true,
+    "interpolation_domain": "d=2^(n-3)<p",
+    "invalid_node_case": "m=5,k=1,p=7 native panic caught; source unchanged"
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "f68bda546ada3c5c1953ffc4aa0018a5a3bf1f0dd2f8b7744c6739a86c7079d5",
+    "summary.json": "74b81243afc3bacca2dac88e558593a23e4dae01f01547a3b1c5f8e76322e108",
+    "compile.log": "f915289fafd373e6608101609e542b30ce199c7ea6d8181e32d0f22c0e429b6b",
+    "controls-experiment.yaml": "76eb08147f5b916e34990095151eaa2c0edfb88dbc5a3ffbbd194949fe38e538",
+    "controls.rs": "e2baa98ff9a161b258a8a96ceb67a22b814d50bbed322dbbd82bca9a66ff3537",
+    "native-fragment.rs": "717f0d6914e94ae021f7027331019bdd8d79a4104a29b7664c684dfab3fcfb6f",
+    "native-fragment-provenance.json": "b60cd5159025a6693240ccff1f478fd922aedd22ea32f65cd99a9744d171b003",
+    "controls-frozen-inputs.json": "d88538a62d42a9c5ba60365c8ab61863b86226b60b25a1db1db3c8c8c8e5c8cc",
+    "controls-receipt.json": "39b235f1756a36333284a528186914b11d23584a932d851804927ff5967b659f",
+    "controls.csv": "f3ace47e47ad074a83cec787bb8b7b4e855855395b4f40f5799dbfabb70b347a",
+    "controls-summary.json": "aa28cecdc2451aec38159a75eb39cfe6619e7b52d800ad00bf78f150be712acc",
+    "controls-compile.log": "cdde9d773f5f7ebee17e419eab0fafedd46b51d3a402eccfbfc910ffda20e15a",
+    "controls-run.log": "e5974f69ce221c3473d822c0894bb5b601f21efdcee07e5e56c3be69908bc4a4"
+  },
+  "scope": "Universal symmetry/grouping, all-coordinate support, Rust algorithm refinement, DFT/normalized source, nonvanishing/target existence and analytic growth are not established by this component."
+}

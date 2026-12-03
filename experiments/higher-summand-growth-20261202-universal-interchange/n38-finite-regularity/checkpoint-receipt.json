@@ -1,0 +1,35 @@
+{
+  "kind": "author_checkpoint_integrity_verification",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticDerivationLocal.lean",
+  "source_sha256": "869acbefc1edb1305baa184221a6ef3a792a2fcc80c598a9b6920fd7ba8408a4",
+  "source_git_blob_sha1": "220706e930a980b117fa5a85895f93c751aceb92",
+  "kernel_execution_owner": "interchange_proof",
+  "checks": {
+    "final_exit_zero": true,
+    "exact_source_blob_and_sha256": true,
+    "exact_log_and_manifest": true,
+    "exact_direct_project_dependencies": true,
+    "exact_ordered_selected_audits": true,
+    "selected_audits_count": 14,
+    "permitted_axioms_only": true,
+    "no_final_warnings_or_errors": true,
+    "no_source_placeholder_or_resource_override": true,
+    "no_lean_execution_by_author": true
+  },
+  "artifact_sha256": {
+    "formal/ICFallDegrees/GrowthEllipticDerivationLocal.lean": "869acbefc1edb1305baa184221a6ef3a792a2fcc80c598a9b6920fd7ba8408a4",
+    "formal/lake-manifest.json": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+    "formal/ICFallDegrees/GrowthEllipticDerivation.lean": "6a76bddf9c0423f62b7a8249cb1d6dd5b7c90fbef913625c483ada37702fb479",
+    "formal/ICFallDegrees/GrowthNonTorsionTargetValuation.lean": "8043b46e873f385022d444bef5694899d7c1a1b979e4e735dbd8254f2ec33e11",
+    "formal/ICFallDegrees/DifferentialValuation.lean": "cc8a36e4dc8669dbf972790df7a7d9814ed39dcec522d431223dd4e358ccfdfb",
+    "formal/ICFallDegrees/GrowthEllipticBranchLocal.lean": "9cb58c2bf5968cfd83382e03a9f5407ac345fe3cd83c00e7ffa0f1a7ae0d607e",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/PROOF_MAP.md": "3e2507b749d7c55efe60a7f4cba6fd0265b401f288b035fb2536bccf4d63a964",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/CHECKPOINT.md": "7dcc15075fde21a921648eae41be53f91e6525470d3f57389f7b7593dd02b9df",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/summary.json": "f7d324d09c6a726cdfd4618ba015eb676aa5bebe22cc0a1647422ecee7334076",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/compile.log": "3cbfcaeab2015b290b23fb5d34712f0677959b7bdabc33a713175424dc202e22",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/attempt-1.log": "065d8d5c46d3651a71507d465597bf3456cd55d0dea0a2d172c2b6179bf88df4",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/attempt-1-source-receipt.json": "ae7082264e6aaf3ac6cf71d45b9cf10ea98208b7d4c5766a03eb22c0e784a2cb",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/attempt-2.log": "ed25d289ae4e1c88bab0b1e7f63542291a1e3fe2dcc2f059b5ca50012959c9be"
+  },
+  "scope": "Integrity check of the supplied source-bound local qualification, not a new Lean execution or the separate independent semantic review."
+}

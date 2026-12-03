@@ -1,0 +1,14 @@
+$ lake env lean -o .lake/build/lib/lean/N22FiniteFieldTarget.olean N22FiniteFieldTarget.lean
+'HigherSummandFiniteTarget.cube_surjective_of_coprime_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandFiniteTarget.exists_curve_point_avoiding_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandFiniteTarget.exists_curve_point_avoiding_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandFiniteTarget.exists_summation_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandFiniteTarget.characteristic_five_no_exceptional_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[exit 0, 4.847 s]

@@ -1,0 +1,109 @@
+{
+  "scope": "Exact archival copy of an already recorded preliminary preview; no new build, PDF adoption or current-source change",
+  "attempt": 1,
+  "original_build_receipt": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-build.json",
+  "original_build_receipt_sha256": "d571956dad9ee606976d5e3746179998fa6008d13afa21df1f4df438da4e1d30",
+  "all_copied_files_match_original_bytes": true,
+  "candidate_tex_sha256": "cbde47db6a20c986fa1534116a57f4d3288eb940a1420ee3e600c70c165ee2b2",
+  "preview_pdf_sha256": "14f13791d62167e2387429045fa2c6840d2cfef436cfe3c716370d6f8f809a6b",
+  "entries": [
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/source-snapshot/EPRINT.md",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/source/EPRINT.md",
+      "bytes": 26895,
+      "sha256": "452fe2a1394d46e5d1cb992f5e46e48bc8ea3c21942619e22056f3dc9da1320b"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/source-snapshot/curve-lfd-bounds.tex",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/source/curve-lfd-bounds.tex",
+      "bytes": 296725,
+      "sha256": "cbde47db6a20c986fa1534116a57f4d3288eb940a1420ee3e600c70c165ee2b2"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/pass-1-stdout.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/logs/pass-1-stdout.log",
+      "bytes": 79173,
+      "sha256": "bf524a7f4ae7c7cd396d1aaef662e52a324679dc600e4be7abf3be6448478ad1"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/pass-1-stderr.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/logs/pass-1-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/pass-1-tex.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/logs/pass-1-tex.log",
+      "bytes": 99705,
+      "sha256": "a4bee882bedc31b3da19161391b7e278bf547a83b97507a262f8194ee5dec4b8"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/pass-2-stdout.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/logs/pass-2-stdout.log",
+      "bytes": 32920,
+      "sha256": "481919ed163a2ce0d16a0448ffd2d24eb88d4fcc7f47529c3ac53b85b7abb604"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/pass-2-stderr.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/logs/pass-2-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/pass-2-tex.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/logs/pass-2-tex.log",
+      "bytes": 53490,
+      "sha256": "5aa70604a1341f6fedc231b2869619d23e7219ebfbac67a552ecd3c04de4df72"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/pass-3-stdout.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/logs/pass-3-stdout.log",
+      "bytes": 32725,
+      "sha256": "8cc340d43cb3a4af05836973fffbf94186cf2badadb61fa1c3d6cc01c0066363"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/pass-3-stderr.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/logs/pass-3-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/pass-3-tex.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/logs/pass-3-tex.log",
+      "bytes": 53229,
+      "sha256": "ccc36a076b73e9fe608485fd8efbb4f84af2fcb05c854fd7f8a31a4f13426a65"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/curve-lfd-bounds.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/metadata/curve-lfd-bounds.log",
+      "bytes": 53229,
+      "sha256": "ccc36a076b73e9fe608485fd8efbb4f84af2fcb05c854fd7f8a31a4f13426a65"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/curve-lfd-bounds.aux",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/metadata/curve-lfd-bounds.aux",
+      "bytes": 50930,
+      "sha256": "d75be68c062716b279e3ea9164b01cfc1409b113fe51ee229d4a7ef59856a3dc"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/curve-lfd-bounds.fls",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/metadata/curve-lfd-bounds.fls",
+      "bytes": 29107,
+      "sha256": "472e4f11be5927d7b345a8508132285d67f2f2b447eb52e111ecbb30ea1da4dd"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/pdfinfo.txt",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/metadata/pdfinfo.txt",
+      "bytes": 561,
+      "sha256": "c726d1632ce0d1922004caede900f1d0bc067a9140e5c146618d5f0da9ce426c"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-1/curve-lfd-bounds.pdf",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive/curve-lfd-bounds.pdf",
+      "bytes": 1239111,
+      "sha256": "14f13791d62167e2387429045fa2c6840d2cfef436cfe3c716370d6f8f809a6b"
+    }
+  ],
+  "pngs_copied": false,
+  "pdf_custody_reason": "The existing build and visual receipts bind this exact PDF hash; retaining the small original PDF preserves that artifact independently of transient output paths and future runtime changes."
+}

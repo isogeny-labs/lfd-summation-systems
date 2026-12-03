@@ -1,0 +1,50 @@
+ICFallDegrees/PolynomialValuationMultiplicity.lean:59:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  (pointEval ?W ?t ?Y ?hR) ((algebraMap ?m.19419[X] (CoordinateRing ?W)) ?p)
+case hu
+K : Type u_1
+inst✝ : Field K
+W : WeierstrassCurve.Affine K
+t Y : K
+hR : W.Equation t Y
+hns : W.Nonsingular t Y
+hY : Y ≠ W.negY t Y
+p : K[X]
+hp : p ≠ 0
+φ : K[X] →+* W.FunctionField := (algebraMap W.CoordinateRing W.FunctionField).comp (algebraMap K[X] W.CoordinateRing)
+hlinear : φ (X - C t) = fieldX W - (constants W) t
+q : K[X]
+hq : eval t q ≠ 0
+⊢ (pointEval W t Y hR) ((⇑(Ideal.Quotient.mk (Ideal.span {W.polynomial})) ∘ ⇑(algebraMap K[X] K[X][X])) q) ≠ 0
+ICFallDegrees/PolynomialValuationMultiplicity.lean:81:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  (pointEval ?W ?t ?Y ?hR) ((algebraMap ?m.22151[X] (CoordinateRing ?W)) ?p)
+case hu
+K : Type u_1
+inst✝ : Field K
+a b t : K
+hroot : cubic a b t = 0
+hder : 3 * t ^ 2 + a ≠ 0
+p : K[X]
+hp : p ≠ 0
+W : WeierstrassCurve.Affine K := shortCurve a b
+φ : K[X] →+* W.FunctionField := (algebraMap W.CoordinateRing W.FunctionField).comp (algebraMap K[X] W.CoordinateRing)
+hlinear : φ (X - C t) = fieldX W - (constants W) t
+q : K[X]
+hq : eval t q ≠ 0
+⊢ (pointEval (shortCurve a b) t 0 ⋯)
+      ((⇑(Ideal.Quotient.mk (Ideal.span {W.polynomial})) ∘ ⇑(algebraMap K[X] K[X][X])) q) ≠
+    0
+Try this: ring_nf
+'ICFallDegrees.PolynomialValuationMultiplicity.valuation_polynomial_of_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.PolynomialValuationMultiplicity.pointEval_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.PolynomialValuationMultiplicity.targetValuation_polynomial' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.PolynomialValuationMultiplicity.branchValuation_polynomial' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

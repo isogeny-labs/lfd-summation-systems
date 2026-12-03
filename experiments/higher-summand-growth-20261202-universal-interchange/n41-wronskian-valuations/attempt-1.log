@@ -1,0 +1,42 @@
+ICFallDegrees/DifferentialWronskianValuation.lean:60:20: error: unknown constant 'Multiplicative.ofAdd_sum'
+ICFallDegrees/DifferentialWronskianValuation.lean:55:44: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+w : ι → ℤ
+⊢ WithZero.coeMonoidHom (∏ x, Multiplicative.ofAdd (w x)) = WithZero.coeMonoidHom (Multiplicative.ofAdd (∑ i, w i))
+ICFallDegrees/DifferentialWronskianValuation.lean:94:33: error: invalid field notation, type is not of the form (C ...) where C is a constant
+  i
+has type
+  ?m.8981
+ICFallDegrees/DifferentialWronskianValuation.lean:95:31: error: invalid field notation, type is not of the form (C ...) where C is a constant
+  i
+has type
+  ?m.8981
+ICFallDegrees/DifferentialWronskianValuation.lean:110:2: error: unknown identifier 'normalized_det_le_exp_sum'
+ICFallDegrees/DifferentialWronskianValuation.lean:139:2: error: unknown identifier 'normalized_det_le_exp_sum'
+'DifferentialWronskianValuation.valuation_int_unit_smul' depends on axioms: [propext, Classical.choice]
+'DifferentialWronskianValuation.valuation_det_le_row_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskianValuation.prod_exp_eq_exp_sum' depends on axioms: [propext, sorryAx, Quot.sound]
+'DifferentialWronskianValuation.normalized_det_le_of_row_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DifferentialWronskianValuation.normalized_det_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ICFallDegrees/DifferentialWronskianValuation.lean:187:14: error: unknown constant 'DifferentialWronskianValuation.normalized_det_le_exp_sum'
+'DifferentialWronskianValuation.normalized_det_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DifferentialWronskianValuation.infinity_normalized_iterate_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DifferentialWronskianValuation.infinity_normalized_det_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'DifferentialWronskianValuation.target_normalized_det_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'DifferentialWronskianValuation.target_normalized_det_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskianValuation.branch_normalized_det_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'DifferentialWronskianValuation.branch_normalized_det_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]

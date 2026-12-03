@@ -1,0 +1,81 @@
+ICFallDegrees/HigherSummandFunctionField.lean:29:50: error: unsolved goals
+case a
+K : Type u_1
+inst✝ : Field K
+W : WeierstrassCurve.Affine K
+c : K
+⊢ (algebraMap (Polynomial K) W.FunctionField) (Polynomial.C c) = (algebraMap K W.FunctionField) c
+ICFallDegrees/HigherSummandFunctionField.lean:49:2: error: type mismatch, term
+  shortCurve_s3 a b t Y hR
+after simplification has type
+  (fieldX (shortCurve a b) - companionX (shortCurve a b) a b t Y) ^ 2 *
+            (algebraMap K (shortCurve a b).FunctionField) t ^ 2 -
+          2 *
+              ((fieldX (shortCurve a b) + companionX (shortCurve a b) a b t Y) *
+                  (fieldX (shortCurve a b) * companionX (shortCurve a b) a b t Y +
+                    (algebraMap K (shortCurve a b).FunctionField) a) +
+                2 * (algebraMap K (shortCurve a b).FunctionField) b) *
+            (algebraMap K (shortCurve a b).FunctionField) t +
+        (fieldX (shortCurve a b) * companionX (shortCurve a b) a b t Y -
+            (algebraMap K (shortCurve a b).FunctionField) a) ^
+          2 -
+      4 * (algebraMap K (shortCurve a b).FunctionField) b *
+        (fieldX (shortCurve a b) + companionX (shortCurve a b) a b t Y) =
+    0 : Prop
+but is expected to have type
+  (fieldX (shortCurve a b) - companionX (shortCurve a b) a b t Y) ^ 2 *
+            (algebraMap K (shortCurve a b).FunctionField) t ^ 2 -
+          2 *
+              ((fieldX (shortCurve a b) + companionX (shortCurve a b) a b t Y) *
+                  (fieldX (shortCurve a b) * companionX (shortCurve a b) a b t Y +
+                    (algebraMap K (shortCurve a b).FunctionField) a) +
+                (algebraMap K (shortCurve a b).FunctionField) 2 * (algebraMap K (shortCurve a b).FunctionField) b) *
+            (algebraMap K (shortCurve a b).FunctionField) t +
+        (fieldX (shortCurve a b) * companionX (shortCurve a b) a b t Y -
+            (algebraMap K (shortCurve a b).FunctionField) a) ^
+          2 -
+      (algebraMap K (shortCurve a b).FunctionField) 4 * (algebraMap K (shortCurve a b).FunctionField) b *
+        (fieldX (shortCurve a b) + companionX (shortCurve a b) a b t Y) =
+    0 : Prop
+ICFallDegrees/HigherSummandFunctionField.lean:100:2: error: type mismatch, term
+  hR
+after simplification has type
+  Y ^ 2 = t ^ 3 - 1 : Prop
+but is expected to have type
+  Y ^ 2 = t ^ 3 + -1 : Prop
+'ICFallDegrees.HigherSummandFunctionField.constants_eq_algebraMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandFunctionField.coordinates_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandFunctionField.coordinates_on_curve' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandFunctionField.sourceKernel_isPrime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandFunctionField.X_not_mem_sourceKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandFunctionField.S3poly_mem_sourceKernel' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandFunctionField.mono_eq_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandFunctionField.infinityValue_mono_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandFunctionField.targetValue_mono_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandFunctionField.e0_even_kernel_data' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandFunctionField.e0_odd_kernel_data' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

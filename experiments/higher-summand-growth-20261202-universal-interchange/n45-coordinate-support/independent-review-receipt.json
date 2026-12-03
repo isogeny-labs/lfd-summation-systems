@@ -1,0 +1,169 @@
+{
+  "schema": "isogeny-labs.independent-proof-review/v1",
+  "status": "passed",
+  "reviewer": "/root/interchange_review",
+  "inspected_utc": "2026-12-03T10:15:46.615974+00:00",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticCoordinateSupport.lean",
+  "source_sha256": "dacd643bb14be89daee3313293bd5b010f4ddfde098e489dd0edd2a8c19d1d87",
+  "source_git_blob_sha1": "62c980de68900c939d08655f8f1a69e2571acce5",
+  "declaration_count": 26,
+  "declaration_axioms": {
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.card_le_pole_order_add_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.secantNumerator_mul_opposite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.secantX_mul_opposite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.map_coordinateCompanionConstant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.map_coordinateParameter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointEval_coordinateNumerator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.companion_mul_oppositeNumerator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_X_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_X_sub_of_ne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_companion_of_abscissa_ne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_companion_eq_one_of_residue_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_companion_opposite_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_companion_of_point_ne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_X_of_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_companion_of_ne_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_X_at_infinity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_companion_at_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_companion_at_infinity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_X_at_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.zero_mem_pairSupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.target_mem_pairSupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.coordinates_value_eq_one_of_not_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.functionSupport_card_le_of_unique_double_pole": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.fieldX_support_card_le_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.companion_support_card_le_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticCoordinateSupport.pairSupport_card_le_six": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "exact_direct_import_set_verified": true,
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/GrowthEllipticPlaces.lean": "c754474102d9e6449a88443b2f398f072dfa0b070adb7523e5e8019d4335b893",
+    "ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5",
+    "ICFallDegrees/GrowthEllipticProductFormula.lean": "19a08decab99391255c7f6fb963f5dcfa1e4c8e2e8bca3d50605ff5796066240"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticCoordinateSupport.olean",
+    "ICFallDegrees/GrowthEllipticCoordinateSupport.lean"
+  ],
+  "compiler_exit_code": 0,
+  "new_lean_execution": false,
+  "scientific_controls_rerun": false,
+  "semantic_review": "Passed literal secant/source binding, opposite-point unit cancellation, actual all-point regularity, exact double-pole values, exact nonunit support, and zero-sum integer count yielding support union at most six.",
+  "evidence_sha256": {
+    "PROOF_MAP.md": "6cbb8b1c009422bdcb7798930bb4709d67f3e4d3a7f0a7c6f8684d81a0c68bbb",
+    "SUPPORT_COUNT_PLAN.md": "9dafebdeca1f9e20f5ac6f6c25c4a4bcbd5509b01c46974a9d9b3e286fee92ab",
+    "summary.json": "a9a7aa221e03efb62ace159a11ac2d5d59da6715e0f788864b338c82df00dba1",
+    "compile.log": "f77ba6f442d2acc5f1ae893907f989dc6dc0eb9e1acd63b1bc8d2305c28edaaf",
+    "INDEPENDENT_REVIEW.md": "d174be0a3893f1d8dbb0caa5a66e422a7a73c0e674ca0611a0b583f047e7329c"
+  }
+}
