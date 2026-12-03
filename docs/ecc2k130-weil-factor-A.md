@@ -616,3 +616,7 @@ The [connected common-cover proof](session-logs/2026-12-02-jacobian-explicit-map
 ## Regular-lift replay preparation (2026-12-02)
 
 The [pinned Rust regular-lift verifier and report](session-logs/2026-12-02-jacobian-regular-lift-replay.md) add the deterministic F4096 archive test to the existing pinned runner. Exact trace recurrence gives #E(F4096)=4144, coprime to 3, so [3] is bijective on rational points and every rational curve point has a unique rational lift. The verifier indexes lifts and evaluates the first 271 distinct regular points per conjugate, independent of section values; three predicted labels and six wrong-column checks are frozen. New source is not yet compiled or executed. Next recover actual CI receipts and independently review the geometric bridge. General genus-130 realization remains open.
+
+## Exact regular-lift execution (2026-12-03)
+
+The [execution receipt](session-logs/2026-12-03-jacobian-regular-lift-execution-receipt.md) and [complete stdout](session-logs/2026-12-03-jacobian-regular-lift-stdout.txt) establish that the pinned Rust 1.85.1 gate executed successfully: 271 distinct regular lifts for each conjugate, every predicted column zero, all 1626 wrong-column values nonzero. Source and stdout SHA256 independently match CI. Given the connected-cover and section-trivialization premises, the pole bound 270 forces the predicted global identities. Archive fidelity and independent geometric review remain open; this is not a genus-130 realization or obstruction.
