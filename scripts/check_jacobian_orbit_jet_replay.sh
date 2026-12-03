@@ -162,3 +162,33 @@ cat "$replayOut/regular-lift-run.log"
 test "$(tail -n 1 "$replayOut/regular-lift-run.log")" = 'PASS: 813 regular lifts, three predicted archive columns and six wrong-column controls; dimension-two only'
 sha256sum "$replayOut"/regular-lift-*.log "$replayOut"/regular-lift-*.txt > "$replayOut/regular-lift-outputs.sha256"
 cat "$replayOut/regular-lift-input.sha256" "$replayOut/regular-lift-outputs.sha256"
+
+# Separate high-dimensional ppav replay; all existing controls are unchanged.
+ppavSource=docs/session-logs/2026-12-03-jacobian-unit-generator-replay.rs
+ppavInput=experiments/ecc2k130-weil-factor/explicit_ppav.json
+printf '%s\n' "$(git hash-object "$ppavSource")" > "$replayOut/ppav-source-git-blob.txt"
+printf '%s\n' "$(git hash-object "$ppavInput")" > "$replayOut/ppav-input-git-blob.txt"
+test "$(cat "$replayOut/ppav-source-git-blob.txt")" = 6639d8d6215a8267e7241ad371863ef6a51afc66
+test "$(cat "$replayOut/ppav-input-git-blob.txt")" = 8b81c7415eafe7dc98d05ba4b84bd616a13b5333
+sha256sum "$ppavSource" "$ppavInput" > "$replayOut/ppav-input.sha256"
+if rustc +1.85.1 --edition=2021 -D warnings -C overflow-checks=yes -C opt-level=2 \
+    "$ppavSource" -o "$replayOut/ppav-replay" > "$replayOut/ppav-compile.log" 2>&1; then
+  printf '0\n' > "$replayOut/ppav-compile-status.txt"
+else
+  status=$?
+  printf '%s\n' "$status" > "$replayOut/ppav-compile-status.txt"
+  cat "$replayOut/ppav-compile.log"
+  exit "$status"
+fi
+if timeout 120s "$replayOut/ppav-replay" "$ppavInput" > "$replayOut/ppav-run.log" 2>&1; then
+  printf '0\n' > "$replayOut/ppav-run-status.txt"
+else
+  status=$?
+  printf '%s\n' "$status" > "$replayOut/ppav-run-status.txt"
+  cat "$replayOut/ppav-run.log"
+  exit "$status"
+fi
+cat "$replayOut/ppav-run.log"
+test "$(tail -n 1 "$replayOut/ppav-run.log")" = 'PASS: exact unit and local generator replay; no Jacobian verdict'
+sha256sum "$replayOut"/ppav-*.log "$replayOut"/ppav-*.txt > "$replayOut/ppav-outputs.sha256"
+cat "$replayOut/ppav-input.sha256" "$replayOut/ppav-outputs.sha256"
