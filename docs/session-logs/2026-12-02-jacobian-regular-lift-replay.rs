@@ -102,7 +102,10 @@ fn main() {
     // Indexed [3] fibers, O encoded separately; no nested point search.
     let mut lifts=std::collections::BTreeMap::<usize,Vec<Pt>>::new();
     for &p in &points {lifts.entry(idx(triple(p))).or_default().push(p);}
-    assert_eq!(lifts.get(&0).unwrap().len(),1);
+    assert_eq!(points.len()%3,1);
+    assert_eq!(lifts.len(),points.len());
+    assert!(lifts.values().all(|v|v.len()==1));
+    assert_eq!(lifts.get(&0).unwrap(),&vec![None]);
     // Parse all four displayed columns and use the second orientation.
     let receipt=include_str!("2026-12-02-jacobian-f8-execution-receipt.md");
     let raw:Vec<Vec<F>>=receipt.lines().filter(|l|l.starts_with("ambient_column_0=")||l.starts_with("ambient_column_1="))
@@ -143,7 +146,7 @@ fn main() {
                     assert!(selected.insert((u,v,idx(yp))));
                     let vals:[F;3]=std::array::from_fn(|j|eval(&cols[j],xp,yp));
                     assert_eq!(vals[0]^vals[1],vals[2]);
-                    for j in 0..3 {zeros[j]+=usize::from(vals[j]==0);}
+                    for j in 0..3 {if vals[j]==0 {zeros[j]+=1;}}
                     println!("r={code} sample={} u={u} v={v} X={xp:?} Y={yp:?} values={vals:?}",selected.len());
                     if selected.len()==N {break 'scan;}
                 }
@@ -151,6 +154,7 @@ fn main() {
         }
         println!("r={code} accepted={} zeros={zeros:?} pole={poles} no_lift={no_lift} no_as={no_as} finite_branch_skips={branch}",selected.len());
         assert_eq!(selected.len(),N);
+        assert_eq!(no_lift,0);
         assert_eq!(zeros[label],N);
         for (j,&n) in zeros.iter().enumerate(){if j!=label{assert!(n<N,"wrong column survived");}}
     }
