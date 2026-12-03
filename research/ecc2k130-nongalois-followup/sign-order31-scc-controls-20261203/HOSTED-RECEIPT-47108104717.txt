@@ -1,0 +1,32 @@
+Workflow 47108104717; PR #371; queried source head 7f2d574467abf04ade21df88aefccc96e21f5250; job 144259372144 step 29; success. All four jobs succeeded. Log excerpt (ANSI escapes removed; timestamps preserved):
+2026-12-03T12:44:11.1504375Z src=research/ecc2k130-nongalois-followup/sign-order31-scc-controls-20261203/active_projection_controls.rs
+2026-12-03T12:44:11.1505021Z test "$(git hash-object "$src")" = ade84d1a413f700074a1e04ab2d5f7e0061e9aaa
+2026-12-03T12:44:11.1505434Z sha256sum "$src"
+2026-12-03T12:44:11.1505739Z rustc +1.90.0 --version --verbose
+2026-12-03T12:44:11.1506322Z rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-active-projection-controls"
+2026-12-03T12:44:11.1507046Z timeout 90s "$RUNNER_TEMP/ecc2k130-active-projection-controls" --nocapture --test-threads=1
+2026-12-03T12:44:11.1533582Z shell: /usr/bin/bash -e {0}
+2026-12-03T12:44:11.1533943Z env:
+2026-12-03T12:44:11.1534234Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T12:44:11.1534710Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T12:44:11.1535137Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T12:44:11.1535508Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T12:44:11.1535871Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T12:44:11.1536242Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T12:44:11.1536559Z ##[endgroup]
+2026-12-03T12:44:11.2144755Z 699ad020436f02fe1cc2838e9f4b8adc06bc867c34f9742b691170cf7337fcd4  research/ecc2k130-nongalois-followup/sign-order31-scc-controls-20261203/active_projection_controls.rs
+2026-12-03T12:44:11.2251123Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T12:44:11.2251929Z binary: rustc
+2026-12-03T12:44:11.2252877Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T12:44:11.2253311Z commit-date: 2025-09-14
+2026-12-03T12:44:11.2253603Z host: x86_64-unknown-linux-gnu
+2026-12-03T12:44:11.2254357Z release: 1.90.0
+2026-12-03T12:44:11.2254713Z LLVM version: 20.1.8
+2026-12-03T12:44:11.4727444Z 
+2026-12-03T12:44:11.4727608Z running 2 tests
+2026-12-03T12:44:11.4817433Z test exhaustive_three_vertex_projection ... ok
+2026-12-03T12:44:11.4818386Z test guard_and_self_loop_maximum ... ok
+2026-12-03T12:44:11.4818739Z 
+2026-12-03T12:44:11.4819085Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+2026-12-03T12:44:11.4819535Z 
+2026-12-03T12:44:11.5301911Z ##[group]Run set -euo pipefail

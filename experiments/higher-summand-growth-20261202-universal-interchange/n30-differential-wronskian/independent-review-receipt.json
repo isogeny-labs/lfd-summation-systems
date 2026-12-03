@@ -1,0 +1,39 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T08:57:46.964839+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root",
+  "parent_pr": 365,
+  "verdict": "pass for generic ordinary differential Wronskian nonvanishing in arbitrary characteristic",
+  "source_path": "formal/ICFallDegrees/DifferentialWronskian.lean",
+  "source_sha256": "9e70c0789a276946f8fba5a08b463c5ab1324a5890cf4a20ac71b570f54866a1",
+  "source_git_blob_sha1": "f7985b71f870109d8eca2dac73270a941d556069",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 1,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "constant_image_containment_direction_exact": true,
+    "no_reverse_constant_inclusion_assumed": true,
+    "no_K_C_scalar_tower_needed": true,
+    "derivative_rows_function_columns_correct": true,
+    "leading_minor_and_next_row_indices_correct": true,
+    "right_kernel_last_coefficient_nonzero_proved": true,
+    "normalization_denominator_guarded": true,
+    "row_differentiation_and_subtraction_correct": true,
+    "constant_preimages_yield_nontrivial_C_relation": true,
+    "empty_and_singleton_cases_preserved": true,
+    "zero_derivation_permitted_with_appropriate_constant_premise": true,
+    "no_factorial_or_char_zero_premise": true,
+    "no_basechange_independence_or_height_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "992ac0459f1855cad69dbc69519d22e8cf19b589131677eeded69f5acea49feb",
+    "summary.json": "e26e8afc8076d91c571bc74ac5d0eae37439dec6c6ab5a9841ea4d675a0ce729",
+    "compile.log": "3e41e0bc981e837a516644ce4c5c66e255aa1df35e49ac7a73682f3c22e89e3e"
+  },
+  "scope": "Exact differential-algebra component only; actual Wronskian application, global regularity, common pole divisor, height, spread and FEI remain separate."
+}

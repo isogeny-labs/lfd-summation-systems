@@ -1,0 +1,101 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/HigherSummandRaw.olean",
+    "ICFallDegrees/HigherSummandRaw.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 14.385,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/HigherSummandRaw.lean",
+  "source_sha256": "275a2174bb3458b4b84effb0fa804a2ef1001235902f133f4dd1e31bc9787ae4",
+  "source_git_blob_sha1": "7683756fcdb41112241c9b5241d37cb0ea779488",
+  "direct_project_dependency_sha256": {
+    "N21SummationPairSpecialization.lean": "24354c7cedfaafe8e3b6f8a52ece42dac073b3835ee9e3de28d1ffd677a6fcf7",
+    "ICFallDegrees/GrowthSlice.lean": "4aa2d99ef9cf5e4d0cc651b87bba8ff8648e976ec3ddb59c8cc86516efe280d0",
+    "ICFallDegrees/PresentationTransport.lean": "bab249ea4a348f6ac824996f08eb71a8eda7ac58039f93f90014cd01e65fe9e5"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "ac27fc48b2e49da3612212b72dcd32ebb141d3d8dc16d36b0943d53db809e4f6",
+  "declaration_count": 13,
+  "declaration_axioms": {
+    "ICFallDegrees.HigherSummandRaw.eval_raw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandRaw.slice_raw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandRaw.slice_raw_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandRaw.slice_raw_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandRaw.slice_raw_even_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandRaw.slice_raw_odd_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandRaw.chainSlice_chainPolynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandRaw.chainSlice_rawEmbed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandRaw.normalForm_chainSlice_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandRaw.expand_normalForm_chainSlice_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandRaw.inputs_slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandRaw.inputs_even_lfd_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandRaw.inputs_odd_lfd_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

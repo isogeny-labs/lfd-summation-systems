@@ -1,0 +1,102 @@
+N22FiniteFieldTarget.lean:80:26: error: unexpected identifier; expected '⟩'
+N22FiniteFieldTarget.lean:58:22: error: unsolved goals
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : Fintype K
+A : K[X]
+hA : A ≠ 0
+hA1 : eval 1 A = 0
+hcube : Function.Surjective fun x => x ^ 3
+hsize : 2 * A.natDegree - 1 < Fintype.card K
+Z : Finset K := A.roots.toFinset.erase 1
+hone : 1 ∈ A.roots.toFinset
+hzcard : Z.card + 1 ≤ A.natDegree
+B : K[X] := X * ∏ s ∈ Z, (X ^ 2 + C (1 - s ^ 3))
+hB : B ≠ 0
+⊢ ∑ x ∈ Z, (X ^ 2 + (1 - C x ^ 3)).natDegree = 2 * Z.card
+N22FiniteFieldTarget.lean:79:42: error: type mismatch, term
+  (mem_roots hA).mpr
+after simplification has type
+  A.IsRoot ?m.58205 → ?m.58205 ∈ A.roots : Prop
+but is expected to have type
+  t ∈ A.roots : Prop
+N22FiniteFieldTarget.lean:76:29: error: unsolved goals
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : Fintype K
+A : K[X]
+hA : A ≠ 0
+hA1 : eval 1 A = 0
+hcube : Function.Surjective fun x => x ^ 3
+hsize : 2 * A.natDegree - 1 < Fintype.card K
+Z : Finset K := A.roots.toFinset.erase 1
+hone : 1 ∈ A.roots.toFinset
+hzcard : Z.card + 1 ≤ A.natDegree
+B : K[X] := X * ∏ s ∈ Z, (X ^ 2 + C (1 - s ^ 3))
+hB : B ≠ 0
+hproddeg : (∏ s ∈ Z, (X ^ 2 + C (1 - s ^ 3))).natDegree ≤ 2 * Z.card
+hBdeg : B.natDegree ≤ 2 * A.natDegree - 1
+y : K
+hy : eval y B ≠ 0
+hy0 : y ≠ 0
+t : K
+ht : (fun x => x ^ 3) t = y ^ 2 + 1
+ht1 : t ≠ 1
+hz : eval t A = 0
+htZ : t ∈ Z
+⊢ False
+N22FiniteFieldTarget.lean:40:55: error: unsolved goals
+case intro.intro
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : Fintype K
+A : K[X]
+hA : A ≠ 0
+hA1 : eval 1 A = 0
+hcube : Function.Surjective fun x => x ^ 3
+hsize : 2 * A.natDegree - 1 < Fintype.card K
+Z : Finset K := A.roots.toFinset.erase 1
+hone : 1 ∈ A.roots.toFinset
+hzcard : Z.card + 1 ≤ A.natDegree
+B : K[X] := X * ∏ s ∈ Z, (X ^ 2 + C (1 - s ^ 3))
+hB : B ≠ 0
+hproddeg : (∏ s ∈ Z, (X ^ 2 + C (1 - s ^ 3))).natDegree ≤ 2 * Z.card
+hBdeg : B.natDegree ≤ 2 * A.natDegree - 1
+y : K
+hy : eval y B ≠ 0
+hy0 : y ≠ 0
+t : K
+ht : (fun x => x ^ 3) t = y ^ 2 + 1
+ht1 : t ≠ 1
+hAt : eval t A ≠ 0
+⊢ ∃ t y, y ^ 2 = t ^ 3 - 1 ∧ y ≠ 0 ∧ eval t A ≠ 0
+N22FiniteFieldTarget.lean:111:15: error: unsolved goals
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : Fintype K
+ι : Type u_2
+s : Finset ι
+P : ι → K[X]
+D : ℕ
+hne : ∀ i ∈ s, P i ≠ 0
+hdeg : ∀ i ∈ s, (P i).natDegree ≤ D
+hcube : Function.Surjective fun x => x ^ 3
+hsize : 5 + 2 * (s.card * D) < Fintype.card K
+E : K[X] := X * (X - C 1) * (X + C 2)
+A : K[X] := E * ∏ i ∈ s, P i
+hE : E ≠ 0
+hA : A ≠ 0
+⊢ 1 + (X - 1).natDegree = 2
+'HigherSummandFiniteTarget.cube_surjective_of_coprime_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandFiniteTarget.exists_curve_point_avoiding_polynomial' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandFiniteTarget.exists_curve_point_avoiding_family' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandFiniteTarget.exists_summation_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'HigherSummandFiniteTarget.characteristic_five_no_exceptional_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

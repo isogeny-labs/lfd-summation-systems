@@ -1,0 +1,33 @@
+$ lake env lean -o .lake/build/lib/lean/ICFallDegrees/GrowthEllipticDerivation.olean ICFallDegrees/GrowthEllipticDerivation.lean
+'ICFallDegrees.GrowthEllipticDerivation.fractionJet_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.extendToFractionField_algebraMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.polynomialDerivation_relation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.coordinateDerivation_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.coordinateDerivation_Y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.fieldDerivation_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.fieldDerivation_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_Y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_constants' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.exists_normalizedDerivation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[exit 0, 19.121 s]

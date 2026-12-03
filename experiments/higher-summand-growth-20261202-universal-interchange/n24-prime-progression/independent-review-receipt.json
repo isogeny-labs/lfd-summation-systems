@@ -1,0 +1,38 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T08:17:59.702033+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root",
+  "parent_pr": 365,
+  "verdict": "pass for arbitrary-lower-bound prime supply with both exact congruences at every natural depth",
+  "source_path": "formal/N24PrimeProgression.lean",
+  "source_sha256": "c8ed8d5bc4d826d36326232a66ec652b7176b105aaac22238712cb1b7ce70a9e",
+  "source_git_blob_sha1": "2b527a8abc1a04c13b27ca3656f2fb767ef2cbaa",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 3,
+    "all_axioms_permitted": true,
+    "source_log_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "same_residue_as_archived_progression": true,
+    "unit_modulus_three_times_two_pow": true,
+    "direct_pinned_Dirichlet_instance": true,
+    "both_modulus_restrictions_correct": true,
+    "natural_subtraction_orientation_and_lower_bound": true,
+    "k_zero_and_arbitrary_L_included": true,
+    "forall_k_L_exists_p_quantifier_order_preserved": true,
+    "no_effective_prime_generation_or_source_unit_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "b9434cb0c44d8e4f01386b618b728f44115e352d09b1fbb62d0c62b8ce4758d2",
+    "summary.json": "04a39ed6100cd7c7c0051ba79f46eefa39ba4c5f7747272477c270c934da7e74",
+    "compile.log": "e59d46e1a05fed97d64bcca1832ccd1a1628e9444563eb2ae61d47c4822dab44"
+  },
+  "inspected_mathlib_source_sha256": {
+    "formal/.lake/packages/mathlib/Mathlib/NumberTheory/LSeries/PrimesInAP.lean": "980b98104139701878d41d8ae45a3efb1bf10831e686ad7ffd71f416b84b4ba7",
+    "formal/.lake/packages/mathlib/Mathlib/Data/Nat/ModEq.lean": "6d35b92820588b88797bfcc4e252bf3e074bee3f797ab578e5aeedfebc6c0cc0"
+  },
+  "scope": "Prime existence only; target selection, root-grid/raw-source/normalization/unit and FEI/growth are separate."
+}

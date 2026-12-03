@@ -1,0 +1,75 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 366,
+  "branch": "research/ecc2k130-packed-projection-execution-20261202",
+  "standing": "exact-checked for finite count-only census and small controls",
+  "predecessor_main": "9b313d677011c002027ab7dc9acff8a330581976",
+  "source_sha256": "be3f4319a044d7c2fe3c43aaf59c59e641b401f110f47a6fd3c556da4fa216b4",
+  "census_sha256": "74cf7d37fd2104570748150ecb96f0d058950702ec6a2d9020f8a51f4593dbcd",
+  "rows": 256,
+  "statuses": {
+    "ok": 212,
+    "zero": 44
+  },
+  "max_work": 19580832,
+  "max_row_headroom": 419168,
+  "literal_continuation": {
+    "meaning": "After the executed count pipeline, charge one additional visit per W1 or W2 candidate; excludes further setup, arithmetic, accumulation, allocation and determinant work. This is an optimistic lower bound for that literal continuation only, not a lower bound for alternative algorithms or a new executed treatment.",
+    "rows_exceeding_cap": 1,
+    "rows": [
+      {
+        "k": 3,
+        "zero_mask": 0,
+        "subset": 7,
+        "work_units": 19580832,
+        "w1": 158960,
+        "w2": 5846938,
+        "candidate_products": 6005898,
+        "optimistic_cumulative_visits": 25586730,
+        "excess_over_cap": 5586730
+      }
+    ]
+  },
+  "limits": {
+    "actual_states": 200000,
+    "edges_per_array": 2000000,
+    "cumulative_graph_visits_per_row": 20000000,
+    "polynomial_pairs_per_multiplication": 20000000,
+    "seconds_per_executable": 90
+  },
+  "completed": [
+    "independent source-bound mathematical review",
+    "independent integrated actual-carry controls",
+    "frozen256rowcount-onlycensus",
+    "exact legacy and new CSV replay",
+    "small weighted-vs-binary BNC identity controls"
+  ],
+  "next": "Qualify sparse or bit-packed F2 composition for E2=4*(B0*N0*C0 mod2), explicitly charging support preparation, buffer lifecycle, word operations and output fill; independently check small controls before any frozen product execution. Keep BC and nonconstant determinant correction in the budget.",
+  "next_admission": [
+    "Preserve original inputs and cumulative caps",
+    "Frozen product/matrix run requires separately qualified implementation and meter",
+    "No high-degree trace admission from count-only success"
+  ],
+  "remaining": [
+    "independent signed numerator",
+    "precision4-6",
+    "full symmetric lift",
+    "frozen Weil match",
+    "target action",
+    "evaluatable map",
+    "relation yield",
+    "total transfer cost"
+  ],
+  "prior_scoped_results_preserved": [
+    84,
+    159,
+    176
+  ],
+  "ownership": "bounded writer released after substantive evidence publication",
+  "randomization": {
+    "randomized": false,
+    "seeds": []
+  },
+  "paid_compute": false,
+  "high_degree_frozen_traces": false
+}

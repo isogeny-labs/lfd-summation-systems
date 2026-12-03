@@ -1,0 +1,10 @@
+{
+  "source_sha256": "1a41e8b1ee50bb20361e85cfe5dcb0d14cc130a8c13228c01c1be02b0c755682",
+  "log_sha256": "4bc091c4d054f1a56d50e0e7a8c54ecfb05bafee6fb1d4c3950ebd759a6d209d",
+  "stage": "Frobenius helpers and actual standard generation only",
+  "status": "failed",
+  "issues": [
+    "IntermediateField.pow_mem is integer power; use natural pow_mem",
+    "dependent p rewrite must change only the exponent"
+  ]
+}

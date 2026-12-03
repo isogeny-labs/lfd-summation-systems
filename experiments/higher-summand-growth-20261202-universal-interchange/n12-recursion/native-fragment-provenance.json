@@ -1,0 +1,31 @@
+{
+  "schema": "isogeny-labs.exact-source-fragment/v1",
+  "source_path": "experiments/msum-growth/rust/src/main.rs",
+  "source_sha256": "2713725ba1b23880409775aa6ed90f6f113551b142df01c764cb3661174f3fc8",
+  "source_bytes": 25340,
+  "spans": [
+    {
+      "start_inclusive_byte": 1587,
+      "end_exclusive_byte": 2232,
+      "start_line_1based": 31,
+      "end_line_1based": 65,
+      "start_marker_utf8": "fn mulm(",
+      "end_marker_utf8": "fn is_prime(",
+      "sha256": "c9c188657d067a656571ff647616a6c0e284dfefbdfda8c3a0b5412e40f2aa33"
+    },
+    {
+      "start_inclusive_byte": 4205,
+      "end_exclusive_byte": 7862,
+      "start_line_1based": 143,
+      "end_line_1based": 271,
+      "start_marker_utf8": "#[derive(Clone, Copy)]\nstruct Curve",
+      "end_marker_utf8": "// \u2500\u2500 curve points",
+      "sha256": "048dc662cb79f0c5c30d596eb58ecdb3f439bccb11ea8bed451fcdb7f735caf8"
+    }
+  ],
+  "separator_hex": "0a",
+  "fragment_path": "native-fragment.rs",
+  "fragment_sha256": "717f0d6914e94ae021f7027331019bdd8d79a4104a29b7664c684dfab3fcfb6f",
+  "transformation": "Exact byte spans concatenated with one newline; no edits within either span",
+  "purpose": "Finite native source-fidelity controls, not a formal verification of Rust execution"
+}

@@ -1,0 +1,2511 @@
+﻿2026-12-03T10:03:29.4530857Z Current runner version: '2.338.2'
+2026-12-03T10:03:29.4552258Z ##[group]Runner Image Provisioner
+2026-12-03T10:03:29.4552964Z Hosted Compute Agent
+2026-12-03T10:03:29.4553356Z Version: 20261111.635
+2026-12-03T10:03:29.4553860Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T10:03:29.4554350Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T10:03:29.4554842Z Worker ID: {2be0e5a0-4067-4e8c-9025-ada26c6c83a6}
+2026-12-03T10:03:29.4555389Z Region: northcentralus
+2026-12-03T10:03:29.4555781Z Cloud: Azure
+2026-12-03T10:03:29.4556164Z ##[endgroup]
+2026-12-03T10:03:29.4557424Z ##[group]Operating System
+2026-12-03T10:03:29.4557884Z Ubuntu
+2026-12-03T10:03:29.4558281Z 24.04.5
+2026-12-03T10:03:29.4558619Z LTS
+2026-12-03T10:03:29.4559002Z ##[endgroup]
+2026-12-03T10:03:29.4559573Z ##[group]Runner Image
+2026-12-03T10:03:29.4559967Z Image: ubuntu-24.04
+2026-12-03T10:03:29.4560412Z Version: 20261122.23.1
+2026-12-03T10:03:29.4561222Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T10:03:29.4562225Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-03T10:03:29.4562812Z ##[endgroup]
+2026-12-03T10:03:29.4563636Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T10:03:29.4565024Z Contents: read
+2026-12-03T10:03:29.4565463Z Metadata: read
+2026-12-03T10:03:29.4565832Z ##[endgroup]
+2026-12-03T10:03:29.4567941Z Secret source: Actions
+2026-12-03T10:03:29.4568615Z Cache mode: write
+2026-12-03T10:03:29.4569466Z Prepare workflow directory
+2026-12-03T10:03:29.4817710Z Prepare all required actions
+2026-12-03T10:03:29.4869480Z Getting action download info
+2026-12-03T10:03:29.8041655Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-03T10:03:29.8971716Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-03T10:03:30.0684132Z Complete job name: Python self-tests
+2026-12-03T10:03:30.1495029Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-03T10:03:30.1495631Z with:
+2026-12-03T10:03:30.1495945Z   repository: isogeny-labs/lfd-summation-systems
+2026-12-03T10:03:30.1498381Z   token: ***
+2026-12-03T10:03:30.1498639Z   ssh-strict: true
+2026-12-03T10:03:30.1498907Z   ssh-user: git
+2026-12-03T10:03:30.1499306Z   persist-credentials: true
+2026-12-03T10:03:30.1499603Z   clean: true
+2026-12-03T10:03:30.1499877Z   sparse-checkout-cone-mode: true
+2026-12-03T10:03:30.1500195Z   fetch-depth: 1
+2026-12-03T10:03:30.1500464Z   fetch-tags: false
+2026-12-03T10:03:30.1500742Z   show-progress: true
+2026-12-03T10:03:30.1501043Z   lfs: false
+2026-12-03T10:03:30.1501298Z   submodules: false
+2026-12-03T10:03:30.1501574Z   set-safe-directory: true
+2026-12-03T10:03:30.1501885Z   allow-unsafe-pr-checkout: false
+2026-12-03T10:03:30.1502279Z ##[endgroup]
+2026-12-03T10:03:30.3610902Z Syncing repository: isogeny-labs/lfd-summation-systems
+2026-12-03T10:03:30.3612597Z ##[group]Getting Git version info
+2026-12-03T10:03:30.3613123Z Working directory is '/home/runner/work/lfd-summation-systems/lfd-summation-systems'
+2026-12-03T10:03:30.3613948Z [command]/usr/bin/git version
+2026-12-03T10:03:30.3697761Z git version 2.56.1
+2026-12-03T10:03:30.3712447Z ##[endgroup]
+2026-12-03T10:03:30.3723620Z Temporarily overriding HOME='/home/runner/work/_temp/822b9994-5202-4cbe-9f24-be74fca6da7a' before making global git config changes
+2026-12-03T10:03:30.3725092Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T10:03:30.3728433Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lfd-summation-systems/lfd-summation-systems
+2026-12-03T10:03:30.3788680Z Deleting the contents of '/home/runner/work/lfd-summation-systems/lfd-summation-systems'
+2026-12-03T10:03:30.3791996Z ##[group]Determining repository object format
+2026-12-03T10:03:30.3796831Z ##[endgroup]
+2026-12-03T10:03:30.3821656Z ##[group]Initializing the repository
+2026-12-03T10:03:30.3890127Z [command]/usr/bin/git init /home/runner/work/lfd-summation-systems/lfd-summation-systems
+2026-12-03T10:03:30.3981198Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T10:03:30.3982686Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T10:03:30.3984012Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T10:03:30.3984938Z hint: call:
+2026-12-03T10:03:30.3985984Z hint:
+2026-12-03T10:03:30.3986629Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T10:03:30.3987278Z hint:
+2026-12-03T10:03:30.3987827Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T10:03:30.3988714Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T10:03:30.3989602Z hint:
+2026-12-03T10:03:30.3989998Z hint: 	git branch -m <name>
+2026-12-03T10:03:30.3990474Z hint:
+2026-12-03T10:03:30.3991165Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T10:03:30.3992414Z Initialized empty Git repository in /home/runner/work/lfd-summation-systems/lfd-summation-systems/.git/
+2026-12-03T10:03:30.3994592Z [command]/usr/bin/git remote add origin https://github.com/isogeny-labs/lfd-summation-systems
+2026-12-03T10:03:30.4046033Z ##[endgroup]
+2026-12-03T10:03:30.4046842Z ##[group]Disabling automatic garbage collection
+2026-12-03T10:03:30.4048519Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T10:03:30.4089847Z ##[endgroup]
+2026-12-03T10:03:30.4090940Z ##[group]Setting up auth
+2026-12-03T10:03:30.4091579Z Removing SSH command configuration
+2026-12-03T10:03:30.4094470Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T10:03:30.4144675Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T10:03:30.4491315Z Removing HTTP extra header
+2026-12-03T10:03:30.4496025Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T10:03:30.4540372Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T10:03:30.4772185Z Removing includeIf entries pointing to credentials config files
+2026-12-03T10:03:30.4775921Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T10:03:30.4828166Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T10:03:30.5072881Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-98d05a0d-a0dd-4548-aafb-a874714adc87.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T10:03:30.5122684Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git.path /home/runner/work/_temp/git-credentials-98d05a0d-a0dd-4548-aafb-a874714adc87.config
+2026-12-03T10:03:30.5166458Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-98d05a0d-a0dd-4548-aafb-a874714adc87.config
+2026-12-03T10:03:30.5211529Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-98d05a0d-a0dd-4548-aafb-a874714adc87.config
+2026-12-03T10:03:30.5261643Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-98d05a0d-a0dd-4548-aafb-a874714adc87.config
+2026-12-03T10:03:30.5306360Z ##[endgroup]
+2026-12-03T10:03:30.5307043Z ##[group]Fetching the repository
+2026-12-03T10:03:30.5314192Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9a91ddea29e0b8c7d61a8e98463d37492b7a084c:refs/remotes/pull/370/merge
+2026-12-03T10:03:32.1689895Z From https://github.com/isogeny-labs/lfd-summation-systems
+2026-12-03T10:03:32.1690429Z  * [new ref]         9a91ddea29e0b8c7d61a8e98463d37492b7a084c -> pull/370/merge
+2026-12-03T10:03:32.1698769Z ##[endgroup]
+2026-12-03T10:03:32.1699466Z ##[group]Determining the checkout info
+2026-12-03T10:03:32.1699924Z ##[endgroup]
+2026-12-03T10:03:32.1700306Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T10:03:32.1772576Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T10:03:32.1818511Z ##[group]Checking out the ref
+2026-12-03T10:03:32.1819080Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/370/merge
+2026-12-03T10:03:32.8753265Z Note: switching to 'refs/remotes/pull/370/merge'.
+2026-12-03T10:03:32.8753631Z 
+2026-12-03T10:03:32.8753957Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T10:03:32.8754444Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T10:03:32.8754881Z state without impacting any branches by switching back to a branch.
+2026-12-03T10:03:32.8755165Z 
+2026-12-03T10:03:32.8755324Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T10:03:32.8755594Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T10:03:32.8755745Z 
+2026-12-03T10:03:32.8755822Z   git switch -c <new-branch-name>
+2026-12-03T10:03:32.8755930Z 
+2026-12-03T10:03:32.8756019Z Or undo this operation with:
+2026-12-03T10:03:32.8756123Z 
+2026-12-03T10:03:32.8756196Z   git switch -
+2026-12-03T10:03:32.8756299Z 
+2026-12-03T10:03:32.8756435Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T10:03:32.8756616Z 
+2026-12-03T10:03:32.8756828Z HEAD is now at 9a91dde Merge d171620cfb1b30aecc3145cf54f1a17b67cde313 into dc4f2feaa050c0180cddd3b52269fb8466cf6ac8
+2026-12-03T10:03:32.8867417Z ##[endgroup]
+2026-12-03T10:03:32.8924417Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T10:03:32.8963630Z 9a91ddea29e0b8c7d61a8e98463d37492b7a084c
+2026-12-03T10:03:32.9206910Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-12-03T10:03:32.9207188Z with:
+2026-12-03T10:03:32.9207334Z   python-version: 3.11
+2026-12-03T10:03:32.9207478Z   check-latest: false
+2026-12-03T10:03:32.9208959Z   token: ***
+2026-12-03T10:03:32.9209381Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-03T10:03:32.9209672Z   update-environment: true
+2026-12-03T10:03:32.9209870Z   allow-prereleases: false
+2026-12-03T10:03:32.9210021Z   freethreaded: false
+2026-12-03T10:03:32.9210163Z ##[endgroup]
+2026-12-03T10:03:33.0083803Z ##[group]Installed versions
+2026-12-03T10:03:33.0138052Z Successfully set up CPython (3.11.18)
+2026-12-03T10:03:33.0138460Z ##[endgroup]
+2026-12-03T10:03:33.0292090Z ##[group]Run python -m pip install -r requirements.txt pytest
+2026-12-03T10:03:33.0292514Z [36;1mpython -m pip install -r requirements.txt pytest[0m
+2026-12-03T10:03:33.0361897Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:03:33.0362254Z env:
+2026-12-03T10:03:33.0362533Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:03:33.0362979Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:03:33.0363386Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:03:33.0363744Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:03:33.0364097Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:03:33.0364465Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:03:33.0364795Z ##[endgroup]
+2026-12-03T10:03:33.6637845Z Collecting pytest
+2026-12-03T10:03:33.7150624Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-03T10:03:33.8443928Z Collecting numpy>=1.26 (from -r requirements.txt (line 1))
+2026-12-03T10:03:33.8478815Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-03T10:03:33.9203272Z Collecting matplotlib>=3.8 (from -r requirements.txt (line 2))
+2026-12-03T10:03:33.9239050Z   Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+2026-12-03T10:03:33.9516714Z Collecting sympy>=1.12 (from -r requirements.txt (line 3))
+2026-12-03T10:03:33.9548237Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-03T10:03:33.9720548Z Collecting python-flint>=0.9 (from -r requirements.txt (line 4))
+2026-12-03T10:03:33.9760145Z   Downloading python_flint-0.9.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (23 kB)
+2026-12-03T10:03:33.9853075Z Collecting iniconfig>=2 (from pytest)
+2026-12-03T10:03:33.9886384Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-03T10:03:33.9992603Z Collecting packaging>=24 (from pytest)
+2026-12-03T10:03:34.0026439Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-03T10:03:34.0119017Z Collecting pluggy<2,>=1.6 (from pytest)
+2026-12-03T10:03:34.0151703Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-03T10:03:34.0313461Z Collecting pygments>=2.15 (from pytest)
+2026-12-03T10:03:34.0352194Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-03T10:03:34.0776167Z Collecting contourpy>=1.0.1 (from matplotlib>=3.8->-r requirements.txt (line 2))
+2026-12-03T10:03:34.0809030Z   Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+2026-12-03T10:03:34.0904417Z Collecting cycler>=0.10 (from matplotlib>=3.8->-r requirements.txt (line 2))
+2026-12-03T10:03:34.0933571Z   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+2026-12-03T10:03:34.2122788Z Collecting fonttools>=4.28.2 (from matplotlib>=3.8->-r requirements.txt (line 2))
+2026-12-03T10:03:34.2175612Z   Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+2026-12-03T10:03:34.2686986Z Collecting kiwisolver>=1.3.1 (from matplotlib>=3.8->-r requirements.txt (line 2))
+2026-12-03T10:03:34.2719444Z   Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+2026-12-03T10:03:34.3746356Z Collecting pillow>=9 (from matplotlib>=3.8->-r requirements.txt (line 2))
+2026-12-03T10:03:34.3781722Z   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2026-12-03T10:03:34.3935170Z Collecting pyparsing>=3 (from matplotlib>=3.8->-r requirements.txt (line 2))
+2026-12-03T10:03:34.3965616Z   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+2026-12-03T10:03:34.4087799Z Collecting python-dateutil>=2.7 (from matplotlib>=3.8->-r requirements.txt (line 2))
+2026-12-03T10:03:34.4122566Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-03T10:03:34.4219380Z Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.12->-r requirements.txt (line 3))
+2026-12-03T10:03:34.4247926Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-03T10:03:34.4371880Z Collecting tzdata (from python-dateutil>=2.7->matplotlib>=3.8->-r requirements.txt (line 2))
+2026-12-03T10:03:34.4401346Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-03T10:03:34.4456843Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-03T10:03:34.4519977Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-03T10:03:34.4561321Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-03T10:03:34.5735359Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 147.1 MB/s  0:00:00
+2026-12-03T10:03:34.5769040Z Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+2026-12-03T10:03:34.6343903Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 176.6 MB/s  0:00:00
+2026-12-03T10:03:34.6375477Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-03T10:03:34.7020291Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 96.6 MB/s  0:00:00
+2026-12-03T10:03:34.7055415Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-03T10:03:34.7094070Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 122.9 MB/s  0:00:00
+2026-12-03T10:03:34.7152583Z Downloading python_flint-0.9.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.1 MB)
+2026-12-03T10:03:34.7838446Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.1/10.1 MB 148.2 MB/s  0:00:00
+2026-12-03T10:03:34.7869975Z Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+2026-12-03T10:03:34.7921238Z Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+2026-12-03T10:03:34.7963239Z Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+2026-12-03T10:03:34.8397073Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 158.1 MB/s  0:00:00
+2026-12-03T10:03:34.8428883Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-03T10:03:34.8472566Z Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+2026-12-03T10:03:34.8523452Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 323.5 MB/s  0:00:00
+2026-12-03T10:03:34.8553837Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-03T10:03:34.8604528Z Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2026-12-03T10:03:34.9227033Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 114.6 MB/s  0:00:00
+2026-12-03T10:03:34.9262959Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-03T10:03:34.9317943Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 281.3 MB/s  0:00:00
+2026-12-03T10:03:34.9350265Z Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+2026-12-03T10:03:34.9403430Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-03T10:03:34.9448569Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-03T10:03:35.1236055Z Installing collected packages: mpmath, tzdata, sympy, python-flint, pyparsing, pygments, pluggy, pillow, packaging, numpy, kiwisolver, iniconfig, fonttools, cycler, python-dateutil, pytest, contourpy, matplotlib
+2026-12-03T10:03:43.3052725Z 
+2026-12-03T10:03:43.3062883Z Successfully installed contourpy-1.3.3 cycler-0.12.1 fonttools-4.69.1 iniconfig-2.3.1 kiwisolver-1.5.1 matplotlib-3.11.2 mpmath-1.3.0 numpy-2.4.6 packaging-26.4 pillow-13.0.0 pluggy-1.7.0 pygments-2.21.0 pyparsing-3.3.3 pytest-9.2.0 python-dateutil-4.0.0 python-flint-0.9.0 sympy-1.14.0 tzdata-2026.6
+2026-12-03T10:03:43.3992028Z ##[group]Run python -m compileall -q csd scripts experiments tests
+2026-12-03T10:03:43.3992340Z [36;1mpython -m compileall -q csd scripts experiments tests[0m
+2026-12-03T10:03:43.4029351Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:03:43.4029513Z env:
+2026-12-03T10:03:43.4029679Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:03:43.4029935Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:03:43.4030192Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:03:43.4030416Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:03:43.4030640Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:03:43.4030866Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:03:43.4031062Z ##[endgroup]
+2026-12-03T10:03:44.1380733Z ##[group]Run python -m pytest -q tests
+2026-12-03T10:03:44.1380953Z [36;1mpython -m pytest -q tests[0m
+2026-12-03T10:03:44.1416744Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:03:44.1416894Z env:
+2026-12-03T10:03:44.1417053Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:03:44.1417308Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:03:44.1417556Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:03:44.1417784Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:03:44.1418154Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:03:44.1418380Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:03:44.1418574Z ##[endgroup]
+2026-12-03T10:04:12.1555233Z ......................................................................   [100%]
+2026-12-03T10:04:12.1557267Z 70 passed in 27.34s
+2026-12-03T10:04:12.2339931Z ##[group]Run python experiments/ecc2k130-weil-factor/integral_symmetry.py
+2026-12-03T10:04:12.2340286Z [36;1mpython experiments/ecc2k130-weil-factor/integral_symmetry.py[0m
+2026-12-03T10:04:12.2340590Z [36;1mpython experiments/ecc2k130-weil-factor/verify_integral_symmetry.py[0m
+2026-12-03T10:04:12.2340931Z [36;1mgit diff --exit-code -- experiments/ecc2k130-weil-factor/integral_symmetry.json[0m
+2026-12-03T10:04:12.2376836Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:12.2376987Z env:
+2026-12-03T10:04:12.2377149Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:12.2377422Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:12.2377677Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:12.2377901Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:12.2378125Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:12.2378371Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:12.2378565Z ##[endgroup]
+2026-12-03T10:04:12.2660926Z {
+2026-12-03T10:04:12.2661173Z   "schema": "ecc2k130.integral-symmetry.v1",
+2026-12-03T10:04:12.2661454Z   "order_131_of_2": 130,
+2026-12-03T10:04:12.2661707Z   "riemann_hurwitz_quotient_genus_and_branch_count": [
+2026-12-03T10:04:12.2661888Z     [
+2026-12-03T10:04:12.2661999Z       0,
+2026-12-03T10:04:12.2662107Z       4
+2026-12-03T10:04:12.2662211Z     ]
+2026-12-03T10:04:12.2662314Z   ],
+2026-12-03T10:04:12.2662495Z   "rational_order_131_action_at_genus_130": "excluded by branch orbit lengths",
+2026-12-03T10:04:12.2662735Z   "alpha_power_131": {
+2026-12-03T10:04:12.2662884Z     "alpha_coefficient": 38531015900842053623,
+2026-12-03T10:04:12.2663050Z     "constant": 8123678690673902378,
+2026-12-03T10:04:12.2663207Z     "alpha_coefficient_prime_factors": [
+2026-12-03T10:04:12.2663358Z       263,
+2026-12-03T10:04:12.2663471Z       146505763881528721
+2026-12-03T10:04:12.2663596Z     ]
+2026-12-03T10:04:12.2663709Z   },
+2026-12-03T10:04:12.2663824Z   "howe_theorem_1_1_witness": {
+2026-12-03T10:04:12.2663968Z     "ell": 146505763881528721,
+2026-12-03T10:04:12.2664104Z     "ell_mod_131": 130,
+2026-12-03T10:04:12.2664238Z     "minus_7_is_nonsquare": true,
+2026-12-03T10:04:12.2664389Z     "zeta_coordinates": [
+2026-12-03T10:04:12.2664522Z       139017811438029095,
+2026-12-03T10:04:12.2664648Z       139017811438029095
+2026-12-03T10:04:12.2664790Z     ],
+2026-12-03T10:04:12.2664908Z     "pi_equals_V_coordinates": [
+2026-12-03T10:04:12.2665049Z       14975904886999252,
+2026-12-03T10:04:12.2665170Z       0
+2026-12-03T10:04:12.2665278Z     ],
+2026-12-03T10:04:12.2665437Z     "interpretation": "inert prime of K+ dividing F-V",
+2026-12-03T10:04:12.2665687Z     "conclusion": "the F2-isogeny class contains a principally polarized variety"
+2026-12-03T10:04:12.2665902Z   },
+2026-12-03T10:04:12.2666014Z   "zeta_not_in_Z_F_V_witness": {
+2026-12-03T10:04:12.2666155Z     "modulus": 263,
+2026-12-03T10:04:12.2666309Z     "alpha_images": [
+2026-12-03T10:04:12.2666431Z       139,
+2026-12-03T10:04:12.2666540Z       123
+2026-12-03T10:04:12.2666643Z     ],
+2026-12-03T10:04:12.2666750Z     "zeta_images": [
+2026-12-03T10:04:12.2666868Z       2,
+2026-12-03T10:04:12.2666970Z       122
+2026-12-03T10:04:12.2667073Z     ],
+2026-12-03T10:04:12.2667184Z     "common_F_V_images": [
+2026-12-03T10:04:12.2667312Z       15,
+2026-12-03T10:04:12.2667413Z       193
+2026-12-03T10:04:12.2667515Z     ]
+2026-12-03T10:04:12.2667618Z   },
+2026-12-03T10:04:12.2667733Z   "all_degree_zeta_consistency": {
+2026-12-03T10:04:12.2667891Z     "exact_point_and_place_degrees": [
+2026-12-03T10:04:12.2668214Z       1,
+2026-12-03T10:04:12.2668316Z       31
+2026-12-03T10:04:12.2668495Z     ],
+2026-12-03T10:04:12.2668624Z     "tail_start": 32,
+2026-12-03T10:04:12.2668802Z     "normalized_negative_tail_upper_bound_at_32": "664577/134217728",
+2026-12-03T10:04:12.2669012Z     "effective_divisor_exact_degrees": [
+2026-12-03T10:04:12.2669339Z       0,
+2026-12-03T10:04:12.2669603Z       258
+2026-12-03T10:04:12.2669706Z     ],
+2026-12-03T10:04:12.2669867Z     "effective_divisor_tail": "B_m = P_A(1)*(2^(m-129)-1), m>=259",
+2026-12-03T10:04:12.2670155Z     "conclusion": "all point, place, and effective-divisor counts are nonnegative integers"
+2026-12-03T10:04:12.2670392Z   },
+2026-12-03T10:04:12.2670516Z   "jacobian_in_isogeny_class": "unresolved"
+2026-12-03T10:04:12.2670673Z }
+2026-12-03T10:04:12.4630892Z Independent SymPy checks passed: factorization, field witness, polynomial gcd,
+2026-12-03T10:04:12.4632901Z Newton/Mobius point and place counts, and effective-divisor recurrence.
+2026-12-03T10:04:13.0255418Z ##[group]Run python experiments/ecc2k130-weil-factor/local_orders.py
+2026-12-03T10:04:13.0255740Z [36;1mpython experiments/ecc2k130-weil-factor/local_orders.py[0m
+2026-12-03T10:04:13.0255986Z [36;1mpython experiments/ecc2k130-weil-factor/construct_ppav.py[0m
+2026-12-03T10:04:13.0256363Z [36;1mgit diff --exit-code -- experiments/ecc2k130-weil-factor/local_orders.json experiments/ecc2k130-weil-factor/explicit_ppav.json[0m
+2026-12-03T10:04:13.0291272Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:13.0291420Z env:
+2026-12-03T10:04:13.0291580Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:13.0291829Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:13.0292068Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:13.0292285Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:13.0292506Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:13.0292758Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:13.0292956Z ##[endgroup]
+2026-12-03T10:04:13.3741967Z {
+2026-12-03T10:04:13.3742283Z   "schema": "ecc2k130.local-orders.v1",
+2026-12-03T10:04:13.3742596Z   "field_discriminant_factorization": {
+2026-12-03T10:04:13.3742841Z     "7": 130,
+2026-12-03T10:04:13.3743018Z     "131": 258
+2026-12-03T10:04:13.3743189Z   },
+2026-12-03T10:04:13.3743391Z   "power_order_index_factorization": {
+2026-12-03T10:04:13.3743628Z     "2": 8385,
+2026-12-03T10:04:13.3743799Z     "263": 129,
+2026-12-03T10:04:13.3743972Z     "146505763881528721": 129
+2026-12-03T10:04:13.3744173Z   },
+2026-12-03T10:04:13.3744393Z   "frobenius_verschiebung_order_index_factorization": {
+2026-12-03T10:04:13.3744677Z     "263": 129,
+2026-12-03T10:04:13.3744862Z     "146505763881528721": 129
+2026-12-03T10:04:13.3745064Z   },
+2026-12-03T10:04:13.3745292Z   "zeta_reconstruction_t_coefficients_constant_alpha": [
+2026-12-03T10:04:13.3745606Z     -15203668605084075622,
+2026-12-03T10:04:13.3745900Z     -19265507950421026811
+2026-12-03T10:04:13.3746087Z   ],
+2026-12-03T10:04:13.3746266Z   "modular_factor_patterns": {
+2026-12-03T10:04:13.3746473Z     "263": {
+2026-12-03T10:04:13.3746668Z       "linear_factors_multiplicity_1": 2,
+2026-12-03T10:04:13.3746931Z       "linear_factors_multiplicity_2": 129,
+2026-12-03T10:04:13.3747196Z       "quadratic_factors_multiplicity_1": 0,
+2026-12-03T10:04:13.3747467Z       "quadratic_factors_multiplicity_2": 0
+2026-12-03T10:04:13.3747712Z     },
+2026-12-03T10:04:13.3747884Z     "146505763881528721": {
+2026-12-03T10:04:13.3748104Z       "linear_factors_multiplicity_1": 0,
+2026-12-03T10:04:13.3748362Z       "linear_factors_multiplicity_2": 1,
+2026-12-03T10:04:13.3748620Z       "quadratic_factors_multiplicity_1": 1,
+2026-12-03T10:04:13.3748890Z       "quadratic_factors_multiplicity_2": 64
+2026-12-03T10:04:13.3749262Z     }
+2026-12-03T10:04:13.3749444Z   },
+2026-12-03T10:04:13.3749679Z   "K_over_Kplus_at_131": "unramified inert, residue degree 2/1",
+2026-12-03T10:04:13.3750260Z   "K_over_Kplus_at_263": "split at every prime",
+2026-12-03T10:04:13.3750634Z   "K_over_Kplus_at_ell": "inert at all 130 primes of Kplus, residue degree 2/1",
+2026-12-03T10:04:13.3751098Z   "natural_polarization_kernel": "E[131], one simple O_K module of length 1",
+2026-12-03T10:04:13.3751465Z   "written_proof_consequence": {
+2026-12-03T10:04:13.3751791Z     "for": "every F2-isogeny f:A->B with B principally polarized over F2",
+2026-12-03T10:04:13.3752159Z     "condition": "v_146505763881528721(deg(f)) is odd",
+2026-12-03T10:04:13.3752516Z     "maximal_order_representative_principally_polarizable": false,
+2026-12-03T10:04:13.3752864Z     "jacobian_in_isogeny_class": "unresolved"
+2026-12-03T10:04:13.3753108Z   }
+2026-12-03T10:04:13.3753344Z }
+2026-12-03T10:04:14.6245589Z Constructed explicit positive, integral, unimodular Deligne module.
+2026-12-03T10:04:14.6246030Z Isogeny degree: 38531015900842053623
+2026-12-03T10:04:14.6246875Z Principal matrix SHA-256: 4ab7dd31504657e5ad4f180a96dbd9e5838d4cfaeb9c7fe7fccde26b988b94a4
+2026-12-03T10:04:14.6885661Z Jacobian status: NOT DETERMINED
+2026-12-03T10:04:14.6914512Z ##[group]Run rustc --version
+2026-12-03T10:04:14.6914718Z [36;1mrustc --version[0m
+2026-12-03T10:04:14.6914971Z [36;1mpython -m pytest -q experiments/lfd-completion-20261118/test_replay.py[0m
+2026-12-03T10:04:14.6951079Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:14.6951230Z env:
+2026-12-03T10:04:14.6951394Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:14.6951650Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:14.6951902Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:14.6952128Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:14.6952352Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:14.6952580Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:14.6952774Z ##[endgroup]
+2026-12-03T10:04:14.7101251Z rustc 1.100.0 (0ef1bc386 2026-11-09)
+2026-12-03T10:04:32.1069654Z ........................................................................ [ 77%]
+2026-12-03T10:04:37.2328520Z .....................                                                    [100%]
+2026-12-03T10:04:37.2328902Z 93 passed in 22.41s
+2026-12-03T10:04:37.2617877Z ##[group]Run rustup toolchain install 1.90.0 --profile minimal --no-self-update
+2026-12-03T10:04:37.2618435Z [36;1mrustup toolchain install 1.90.0 --profile minimal --no-self-update[0m
+2026-12-03T10:04:37.2619377Z [36;1mRUSTUP_TOOLCHAIN=1.90.0 bash research/ecc2k130-nongalois-followup/sign-ramification-20261201/verify.sh "$RUNNER_TEMP/ecc2k130-sign-residue"[0m
+2026-12-03T10:04:37.2658289Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:37.2658463Z env:
+2026-12-03T10:04:37.2658632Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:37.2658891Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:37.2659248Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:37.2659475Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:37.2659691Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:37.2659933Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:37.2660123Z ##[endgroup]
+2026-12-03T10:04:37.2784162Z info: syncing channel updates for 1.90.0-x86_64-unknown-linux-gnu
+2026-12-03T10:04:37.3671777Z info: latest update on 2025-09-18 for version 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T10:04:37.3672116Z info: downloading 3 components
+2026-12-03T10:04:43.7157389Z 
+2026-12-03T10:04:43.7228467Z   1.90.0-x86_64-unknown-linux-gnu installed - rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T10:04:43.7228803Z 
+2026-12-03T10:04:44.2160658Z 
+2026-12-03T10:04:44.2161335Z running 11 tests
+2026-12-03T10:04:44.2162412Z test tests::all_genera_family_through_full_different_budget ... all-genera family: 129 cases, genera 3..=131, odd jumps 3..=259, different 4..=260, zero reduced residues
+2026-12-03T10:04:44.2163408Z ok
+2026-12-03T10:04:44.2163981Z test tests::cartier_invariance_and_as_residue_invariance_through_budget ... ok
+2026-12-03T10:04:44.2164514Z test tests::degree_two_and_mixed_residue_controls ... ok
+2026-12-03T10:04:44.2164897Z test tests::elliptic_counts_match_frobenius_recurrence ... ok
+2026-12-03T10:04:44.2165237Z test tests::exact_local_parity_counts ... ok
+2026-12-03T10:04:44.2165611Z test tests::fields_and_as_trace_match_exhaustive_root_enumeration ... ok
+2026-12-03T10:04:44.2166205Z test tests::global_principal_part_counts_match_product_formula ... closed-place counts B_1..B_8=[4, 2, 0, 2, 8, 8, 16, 34]
+2026-12-03T10:04:44.2166953Z abstract principal-part profile [(1, 1)]: coefficient-compatible=0, coefficient-incompatible=1, places-available=true
+2026-12-03T10:04:44.2167625Z abstract principal-part profile [(1, 1), (1, 1)]: coefficient-compatible=1, coefficient-incompatible=0, places-available=true
+2026-12-03T10:04:44.2168088Z abstract principal-part profile [(1, 1), (1, 1), (1, 1)]: coefficient-compatible=0, coefficient-incompatible=1, places-available=true
+2026-12-03T10:04:44.2168567Z abstract principal-part profile [(1, 1), (1, 1), (1, 1), (1, 1)]: coefficient-compatible=1, coefficient-incompatible=0, places-available=true
+2026-12-03T10:04:44.2169035Z abstract principal-part profile [(2, 1)]: coefficient-compatible=1, coefficient-incompatible=2, places-available=true
+2026-12-03T10:04:44.2169852Z abstract principal-part profile [(1, 1), (2, 1)]: coefficient-compatible=2, coefficient-incompatible=1, places-available=true
+2026-12-03T10:04:44.2170400Z abstract principal-part profile [(1, 3)]: coefficient-compatible=1, coefficient-incompatible=1, places-available=true
+2026-12-03T10:04:44.2170840Z abstract principal-part profile [(1, 5)]: coefficient-compatible=2, coefficient-incompatible=2, places-available=true
+2026-12-03T10:04:44.2171283Z abstract principal-part profile [(1, 1), (1, 3)]: coefficient-compatible=1, coefficient-incompatible=1, places-available=true
+2026-12-03T10:04:44.2171732Z abstract principal-part profile [(2, 3)]: coefficient-compatible=6, coefficient-incompatible=6, places-available=true
+2026-12-03T10:04:44.2172354Z abstract principal-part profile [(3, 1)]: coefficient-compatible=3, coefficient-incompatible=4, places-available=false
+2026-12-03T10:04:44.2172831Z abstract principal-part profile [(2, 1), (3, 1)]: coefficient-compatible=11, coefficient-incompatible=10, places-available=false
+2026-12-03T10:04:44.2173297Z abstract principal-part profile [(1, 1), (2, 1), (1, 5)]: coefficient-compatible=6, coefficient-incompatible=6, places-available=true
+2026-12-03T10:04:44.2173793Z profile availability: 13 abstract coefficient checks, 11 profiles have available closed places, 2 degree-three negative availability controls
+2026-12-03T10:04:44.2174128Z ok
+2026-12-03T10:04:44.2174274Z test tests::local_reductions_and_residues ... ok
+2026-12-03T10:04:44.2174483Z test tests::rational_point_controls_and_twists ... ok
+2026-12-03T10:04:44.2174740Z test tests::twist_identity_hasse_bounds_and_unramified_isogeny_control ... ok
+2026-12-03T10:04:44.2175123Z test tests::zeta_function_equation_and_elliptic_factor ... zeta y_over_x L_D=[1, 1, 5, 3, 10, 4, 8] quotient_by_L_E=[1, 0, 3, 0, 4]
+2026-12-03T10:04:44.2175495Z zeta y L_D=[1, 0, 3, -2, 6, 0, 8] quotient_by_L_E=[1, -1, 2, -2, 4]
+2026-12-03T10:04:44.2175725Z zeta y_over_h L_D=[1, 1, 3, 1, 6, 4, 8] quotient_by_L_E=[1, 0, 1, 0, 4]
+2026-12-03T10:04:44.2175974Z zeta xy_over_h L_D=[1, 2, 4, 4, 5, 8, 16, 16, 16] quotient_by_L_E=[1, 1, 1, 1, 2, 4, 8]
+2026-12-03T10:04:44.2176194Z zeta x L_D=[1, 1, 2] quotient_by_L_E=[1]
+2026-12-03T10:04:44.2176346Z ok
+2026-12-03T10:04:44.2176410Z 
+2026-12-03T10:04:44.2176557Z test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+2026-12-03T10:04:44.2176751Z 
+2026-12-03T10:04:44.4497993Z 0 22283658519494248867 4539959131542898236
+2026-12-03T10:04:44.4498260Z 1 22283658519494248867 4539959131542898236
+2026-12-03T10:04:44.4498540Z 2 -17167772591781319199 13777985963460660637
+2026-12-03T10:04:44.4499041Z Exact point-count table reproduced; PR159 arithmetic replay passed.
+2026-12-03T10:04:44.4533942Z ##[group]Run set -euo pipefail
+2026-12-03T10:04:44.4534162Z [36;1mset -euo pipefail[0m
+2026-12-03T10:04:44.4534418Z [36;1mold=research/ecc2k130-nongalois-followup/sign-quintic-control-20261202/controls.rs[0m
+2026-12-03T10:04:44.4534798Z [36;1mnew=research/ecc2k130-nongalois-followup/sign-quintic-replay-20261202/controls.rs[0m
+2026-12-03T10:04:44.4535125Z [36;1mtest "$(git hash-object "$old")" = 3cd13faa0ec2270863981a1b6df5b8b764fa6e31[0m
+2026-12-03T10:04:44.4535361Z [36;1msha256sum "$old" "$new"[0m
+2026-12-03T10:04:44.4535526Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-03T10:04:44.4535696Z [36;1mfor src in "$old" "$new"; do[0m
+2026-12-03T10:04:44.4536024Z [36;1m  rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/sign-quintic-test"[0m
+2026-12-03T10:04:44.4536401Z [36;1m  timeout 90s "$RUNNER_TEMP/sign-quintic-test" --nocapture --test-threads=1[0m
+2026-12-03T10:04:44.4536646Z [36;1mdone[0m
+2026-12-03T10:04:44.4536867Z [36;1mecho 'PASS: bounded S5 sign-lift controls (not a target cover verdict)'[0m
+2026-12-03T10:04:44.4573397Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:44.4573556Z env:
+2026-12-03T10:04:44.4573720Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:44.4573972Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:44.4574219Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:44.4574461Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:44.4574685Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:44.4574909Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:44.4575102Z ##[endgroup]
+2026-12-03T10:04:44.4659846Z 15626bcef3d9665c3cb5663f5217f5f2cab1d8cbcb71c901c51c8384eb39abcd  research/ecc2k130-nongalois-followup/sign-quintic-control-20261202/controls.rs
+2026-12-03T10:04:44.4762040Z 05e7ccd3c58aebdf309e86b8bcf619d4a446aa439c5f514bf6f9b97aa7ed6556  research/ecc2k130-nongalois-followup/sign-quintic-replay-20261202/controls.rs
+2026-12-03T10:04:44.4762710Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T10:04:44.4762948Z binary: rustc
+2026-12-03T10:04:44.4763190Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T10:04:44.4763482Z commit-date: 2025-09-14
+2026-12-03T10:04:44.4763702Z host: x86_64-unknown-linux-gnu
+2026-12-03T10:04:44.4763925Z release: 1.90.0
+2026-12-03T10:04:44.4764113Z LLVM version: 20.1.8
+2026-12-03T10:04:44.6784672Z 
+2026-12-03T10:04:44.6785034Z running 2 tests
+2026-12-03T10:04:44.6785579Z test tests::actual_branch_module_and_matched_negative ... ok
+2026-12-03T10:04:44.6786162Z test tests::frozen_counts_and_prank ... m=1 E=4 C=3 branches=1 Lcoef=0
+2026-12-03T10:04:44.6786590Z m=2 E=8 C=5 branches=1 Lcoef=0
+2026-12-03T10:04:44.6786872Z m=3 E=4 C=3 branches=1 Lcoef=-2
+2026-12-03T10:04:44.6787209Z m=4 E=16 C=29 branches=5 Lcoef=3
+2026-12-03T10:04:44.6787497Z m=5 E=44 C=43 branches=1 Lcoef=2
+2026-12-03T10:04:44.6787793Z m=6 E=56 C=65 branches=1 Lcoef=2
+2026-12-03T10:04:44.6788588Z m=7 E=116 C=115 branches=1 Lcoef=-8
+2026-12-03T10:04:44.6795795Z m=8 E=288 C=333 branches=5 Lcoef=10
+2026-12-03T10:04:44.6822590Z m=9 E=508 C=507 branches=1 Lcoef=4
+2026-12-03T10:04:44.6938033Z m=10 E=968 C=1025 branches=1 Lcoef=12
+2026-12-03T10:04:44.7452654Z m=11 E=2116 C=1851 branches=1 Lcoef=-48
+2026-12-03T10:04:44.7453000Z p_rank_C=4 p_rank_D=6 p_rank_Y=22 dim_W=16 rank_N=3
+2026-12-03T10:04:44.7453277Z ok
+2026-12-03T10:04:44.7453375Z 
+2026-12-03T10:04:44.7453628Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+2026-12-03T10:04:44.7453941Z 
+2026-12-03T10:04:45.0469739Z 
+2026-12-03T10:04:45.0470222Z running 2 tests
+2026-12-03T10:04:45.0492091Z test tests::independent_factorization_parity ... sign parity controls=502
+2026-12-03T10:04:45.0492469Z ok
+2026-12-03T10:04:45.0493002Z test tests::normalized_fibers_and_relative_zeta ... m=1 E=4 C=3 D=5 Y=1
+2026-12-03T10:04:45.0493429Z m=2 E=8 C=5 D=15 Y=7
+2026-12-03T10:04:45.0493564Z m=3 E=4 C=3 D=5 Y=1
+2026-12-03T10:04:45.0493696Z m=4 E=16 C=29 D=19 Y=35
+2026-12-03T10:04:45.0493824Z m=5 E=44 C=43 D=35 Y=51
+2026-12-03T10:04:45.0493955Z m=6 E=56 C=65 D=87 Y=115
+2026-12-03T10:04:45.0495367Z m=7 E=116 C=115 D=159 Y=169
+2026-12-03T10:04:45.0502482Z m=8 E=288 C=333 D=331 Y=395
+2026-12-03T10:04:45.0530392Z m=9 E=508 C=507 D=473 Y=397
+2026-12-03T10:04:45.0651942Z m=10 E=968 C=1025 D=1135 Y=1367
+2026-12-03T10:04:45.1183225Z m=11 E=2116 C=1851 D=1985 Y=1739
+2026-12-03T10:04:45.1183672Z L_C mod 2=[1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0] L_D mod 2=[1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0] L_Y mod 2 (truncated)=[1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+2026-12-03T10:04:45.1184181Z p_rank_C=4 p_rank_D=6 predicted_p_rank_Y=22 predicted_dim_W=16 rank_N=3
+2026-12-03T10:04:45.1184507Z ok
+2026-12-03T10:04:45.1184575Z 
+2026-12-03T10:04:45.1184726Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+2026-12-03T10:04:45.1184944Z 
+2026-12-03T10:04:45.1188724Z PASS: bounded S5 sign-lift controls (not a target cover verdict)
+2026-12-03T10:04:45.1216178Z ##[group]Run set -euo pipefail
+2026-12-03T10:04:45.1216401Z [36;1mset -euo pipefail[0m
+2026-12-03T10:04:45.1216690Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-quintic-primitive-screen-20261202/controls.rs[0m
+2026-12-03T10:04:45.1216986Z [36;1msha256sum "$src"[0m
+2026-12-03T10:04:45.1217299Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/quintic-primitive-screen"[0m
+2026-12-03T10:04:45.1217724Z [36;1mtimeout 90s "$RUNNER_TEMP/quintic-primitive-screen" --nocapture --test-threads=1[0m
+2026-12-03T10:04:45.1254072Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:45.1254226Z env:
+2026-12-03T10:04:45.1254391Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:45.1254651Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:45.1254917Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:45.1255176Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:45.1255404Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:45.1255636Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:45.1255835Z ##[endgroup]
+2026-12-03T10:04:45.1317427Z e8ff486f92b296488c39c60f790583c18554852a76a3bafc046d70be3e2e7fba  research/ecc2k130-nongalois-followup/sign-quintic-primitive-screen-20261202/controls.rs
+2026-12-03T10:04:45.3474503Z 
+2026-12-03T10:04:45.3475035Z running 4 tests
+2026-12-03T10:04:45.3475535Z test tests::actual_branch_module_and_matched_negative ... ok
+2026-12-03T10:04:45.3475982Z test tests::frozen_counts_and_prank ... m=1 E=4 C=3 branches=1 Lcoef=0
+2026-12-03T10:04:45.3476365Z m=2 E=8 C=5 branches=1 Lcoef=0
+2026-12-03T10:04:45.3476617Z m=3 E=4 C=3 branches=1 Lcoef=-2
+2026-12-03T10:04:45.3476913Z m=4 E=16 C=29 branches=5 Lcoef=3
+2026-12-03T10:04:45.3477167Z m=5 E=44 C=43 branches=1 Lcoef=2
+2026-12-03T10:04:45.3477415Z m=6 E=56 C=65 branches=1 Lcoef=2
+2026-12-03T10:04:45.3478568Z m=7 E=116 C=115 branches=1 Lcoef=-8
+2026-12-03T10:04:45.3485084Z m=8 E=288 C=333 branches=5 Lcoef=10
+2026-12-03T10:04:45.3512639Z m=9 E=508 C=507 branches=1 Lcoef=4
+2026-12-03T10:04:45.3632811Z m=10 E=968 C=1025 branches=1 Lcoef=12
+2026-12-03T10:04:45.4160401Z m=11 E=2116 C=1851 branches=1 Lcoef=-48
+2026-12-03T10:04:45.4160708Z p_rank_C=4 p_rank_D=6 p_rank_Y=22 dim_W=16 rank_N=3
+2026-12-03T10:04:45.4161156Z ok
+2026-12-03T10:04:45.4161822Z test tests::matched_primitive_screen ... variant=false m=1 E=4 C=3 Lcoef=0
+2026-12-03T10:04:45.4162140Z variant=false m=2 E=8 C=5 Lcoef=0
+2026-12-03T10:04:45.4162355Z variant=false m=3 E=4 C=3 Lcoef=-2
+2026-12-03T10:04:45.4162521Z variant=false m=4 E=16 C=29 Lcoef=3
+2026-12-03T10:04:45.4162682Z variant=false m=5 E=44 C=43 Lcoef=2
+2026-12-03T10:04:45.4162837Z variant=false m=6 E=56 C=65 Lcoef=2
+2026-12-03T10:04:45.4169782Z variant=false m=7 E=116 C=115 Lcoef=-8
+2026-12-03T10:04:45.4170533Z variant=false m=8 E=288 C=333 Lcoef=10
+2026-12-03T10:04:45.4197548Z variant=false m=9 E=508 C=507 Lcoef=4
+2026-12-03T10:04:45.4317581Z variant=false m=10 E=968 C=1025 Lcoef=12
+2026-12-03T10:04:45.4853591Z variant=false m=11 E=2116 C=1851 Lcoef=-48
+2026-12-03T10:04:45.4853973Z variant=false p_rank_C=4 L_C_mod2=0x11 relative_mod2=0xf phi5_multiplicity=0
+2026-12-03T10:04:45.4854362Z variant=true m=1 E=4 C=4 Lcoef=1
+2026-12-03T10:04:45.4854594Z variant=true m=2 E=8 C=8 Lcoef=2
+2026-12-03T10:04:45.4854746Z variant=true m=3 E=4 C=7 Lcoef=1
+2026-12-03T10:04:45.4854897Z variant=true m=4 E=16 C=32 Lcoef=5
+2026-12-03T10:04:45.4855057Z variant=true m=5 E=44 C=54 Lcoef=8
+2026-12-03T10:04:45.4855261Z variant=true m=6 E=56 C=77 Lcoef=14
+2026-12-03T10:04:45.4855515Z variant=true m=7 E=116 C=116 Lcoef=12
+2026-12-03T10:04:45.4861693Z variant=true m=8 E=288 C=368 Lcoef=32
+2026-12-03T10:04:45.4888750Z variant=true m=9 E=508 C=547 Lcoef=44
+2026-12-03T10:04:45.5009764Z variant=true m=10 E=968 C=868 Lcoef=64
+2026-12-03T10:04:45.5571903Z variant=true m=11 E=2116 C=2182 Lcoef=72
+2026-12-03T10:04:45.5572900Z variant=true p_rank_C=4 L_C_mod2=0x1b relative_mod2=0x9 phi5_multiplicity=0
+2026-12-03T10:04:45.5573253Z ok
+2026-12-03T10:04:45.5575659Z test tests::new_branch_module_is_primitive_clean ... ok
+2026-12-03T10:04:45.5575873Z 
+2026-12-03T10:04:45.5576096Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+2026-12-03T10:04:45.5576408Z 
+2026-12-03T10:04:45.5604775Z ##[group]Run bash experiments/ecc2k130-weil-factor/short-transfer-search/verifier-candidate/qualify.sh
+2026-12-03T10:04:45.5605238Z [36;1mbash experiments/ecc2k130-weil-factor/short-transfer-search/verifier-candidate/qualify.sh[0m
+2026-12-03T10:04:45.5641406Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:45.5641560Z env:
+2026-12-03T10:04:45.5641727Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:45.5641998Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:45.5642256Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:45.5642485Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:45.5642715Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:45.5642946Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:45.5643143Z ##[endgroup]
+2026-12-03T10:04:45.5818102Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T10:04:45.5818692Z binary: rustc
+2026-12-03T10:04:45.5819103Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T10:04:45.5819441Z commit-date: 2025-09-14
+2026-12-03T10:04:45.5819599Z host: x86_64-unknown-linux-gnu
+2026-12-03T10:04:45.5819748Z release: 1.90.0
+2026-12-03T10:04:45.5819879Z LLVM version: 20.1.8
+2026-12-03T10:04:45.5899646Z cargo 1.90.0 (840b83a10 2025-07-30)
+2026-12-03T10:04:45.6025401Z 25c3ea3eaf08666215b431beafa5132f08c5bd1cdee1455953784b865cc2783a  ../UNIT_RESULT.json
+2026-12-03T10:04:45.6026040Z 11c8507a137781beb8f683d1aea172f0c3ec6b1b0e964c12e42cf375bc5a4263  ../UNIT_RESULT_FLAG1.json
+2026-12-03T10:04:45.6026484Z e16e3a8c3f1e61b080ff4f0ec81356531ae4e0d1da704416210154a14ba5f14e  ../FULL_RESULT.json
+2026-12-03T10:04:45.6026837Z 8c54653142e540dcc1c5d4fac7a1adb98c4403050562bad86beb510591501554  ../FULL_RESULT_FLAG1.json
+2026-12-03T10:04:45.6027186Z 6bb26dbd3b4ebda97ca70586e0c8cdf107153312e8620fecaa4f4583ed311780  ../CONTROLS.json
+2026-12-03T10:04:45.6039810Z 6b91b86d53c2d197027cbd35a88a2c9911b2d44917707680298e83dcbc47b483  ../../explicit_ppav.json
+2026-12-03T10:04:45.6040388Z 55b88e2aced066d69ba9408cb101051dbb903ed490a791449baa2fcff7a00fa2  ../../P_A.json
+2026-12-03T10:04:45.6040927Z 3a7e2003827c81591032ae1ee8b320291960fb23fc7b8e4d7f5bdcf998d6fd80  tests/model_input.rs
+2026-12-03T10:04:45.6053179Z 93db7c488f085ae2f1737b8d415740756fe35ae759666d66aea591d6b1248652  Cargo.toml
+2026-12-03T10:04:45.6053684Z fa8d943b5c8ed6c48400aff466c5390f6a94146f34f5dad8c06f86eeb68cb9ca  Cargo.lock
+2026-12-03T10:04:45.6054567Z 502d102ffb45e9004c762146dd82f2b5d4b8b45cd2d632b7272ff5c157a378a6  src/lib.rs
+2026-12-03T10:04:45.6055098Z a2743091b31e2c518e7184eb9a6b6d2ebb7c4c685f0a80cdf12e64e282b17a77  src/degree_pairing.rs
+2026-12-03T10:04:45.6055556Z f10472c29af17d484f8b94e006a12a75ca765b25afeecd9eadb35788117fb2cb  src/valuation.rs
+2026-12-03T10:04:45.6335017Z     Updating crates.io index
+2026-12-03T10:04:45.6814782Z  Downloading crates ...
+2026-12-03T10:04:45.7597448Z   Downloaded num-traits v0.2.19
+2026-12-03T10:04:45.7622307Z   Downloaded num-integer v0.1.46
+2026-12-03T10:04:45.7634345Z   Downloaded autocfg v1.4.0
+2026-12-03T10:04:45.7649070Z   Downloaded num-bigint v0.4.6
+2026-12-03T10:04:45.7783682Z    Compiling autocfg v1.4.0
+2026-12-03T10:04:45.8989654Z    Compiling num-traits v0.2.19
+2026-12-03T10:04:46.2670456Z    Compiling num-integer v0.1.46
+2026-12-03T10:04:46.3701929Z    Compiling num-bigint v0.4.6
+2026-12-03T10:04:46.9396171Z    Compiling short-transfer-quadratic-kernel-controls v0.1.0 (/home/runner/work/lfd-summation-systems/lfd-summation-systems/experiments/ecc2k130-weil-factor/short-transfer-search/verifier-candidate)
+2026-12-03T10:04:47.0093462Z warning: function `eval_target` is never used
+2026-12-03T10:04:47.0094189Z   --> src/lib.rs:78:4
+2026-12-03T10:04:47.0094560Z    |
+2026-12-03T10:04:47.0094953Z 78 | fn eval_target(n:&[Q], a:&Z,z:&Z,r:&Z)->Z {
+2026-12-03T10:04:47.0095362Z    |    ^^^^^^^^^^^
+2026-12-03T10:04:47.0095657Z    |
+2026-12-03T10:04:47.0096657Z    = note: `#[warn(dead_code)]` on by default
+2026-12-03T10:04:47.0097039Z 
+2026-12-03T10:04:47.1047041Z warning: `short-transfer-quadratic-kernel-controls` (lib) generated 1 warning
+2026-12-03T10:04:47.4388013Z     Finished `test` profile [unoptimized + debuginfo] target(s) in 1.82s
+2026-12-03T10:04:47.4414512Z      Running unittests src/lib.rs (target/debug/deps/short_transfer_quadratic_kernel_controls-74ab7eb68d527d8f)
+2026-12-03T10:04:47.4426393Z degree_pairing::tests::toy_cross_term_and_scaling: test
+2026-12-03T10:04:47.4426846Z degree_pairing::tests::toy_nonconstant_w_and_cyclic_last_slot: test
+2026-12-03T10:04:47.4427248Z degree_pairing::tests::toy_rotation_and_alpha_scaling: test
+2026-12-03T10:04:47.4427542Z tests::genuine_fractional_positive_and_negative: test
+2026-12-03T10:04:47.4427743Z tests::norm_only_is_unsound: test
+2026-12-03T10:04:47.4427909Z tests::toy_nontrivial_and_wrap: test
+2026-12-03T10:04:47.4428121Z valuation::tests::integral_and_fractional_valuation_families: test
+2026-12-03T10:04:47.4428367Z valuation::tests::zero_and_corrupted_input: test
+2026-12-03T10:04:47.4428497Z 
+2026-12-03T10:04:47.4428559Z 8 tests, 0 benchmarks
+2026-12-03T10:04:47.4429105Z      Running tests/model_input.rs (target/debug/deps/model_input-7887564604c78dba)
+2026-12-03T10:04:47.4437536Z archive_decimal_strings_and_scalar_negative_controls: test
+2026-12-03T10:04:47.4437900Z degree58_gate_rejects_archived_and_unqualified_inputs: test
+2026-12-03T10:04:47.4438123Z frozen_acceptance_composes_fractional_controls: test
+2026-12-03T10:04:47.4438336Z frozen_acceptance_rejects_model_substitution: test
+2026-12-03T10:04:47.4438532Z frozen_archived_degree_and_action_replay: test
+2026-12-03T10:04:47.4438723Z frozen_fractional_positive_degree_and_scaling: test
+2026-12-03T10:04:47.4438913Z frozen_model_and_polynomial_transport: test
+2026-12-03T10:04:47.4439089Z rejects_invalid_token_and_shape: test
+2026-12-03T10:04:47.4439465Z rounded_input_and_row_swap_are_detected: test
+2026-12-03T10:04:47.4439632Z 
+2026-12-03T10:04:47.4439711Z 9 tests, 0 benchmarks
+2026-12-03T10:04:47.4440029Z    Doc-tests short_transfer_quadratic_kernel_controls
+2026-12-03T10:04:47.4594705Z 0 tests, 0 benchmarks
+2026-12-03T10:04:47.4780419Z warning: function `eval_target` is never used
+2026-12-03T10:04:47.4780662Z   --> src/lib.rs:78:4
+2026-12-03T10:04:47.4780798Z    |
+2026-12-03T10:04:47.4780941Z 78 | fn eval_target(n:&[Q], a:&Z,z:&Z,r:&Z)->Z {
+2026-12-03T10:04:47.4781122Z    |    ^^^^^^^^^^^
+2026-12-03T10:04:47.4781245Z    |
+2026-12-03T10:04:47.4781691Z    = note: `#[warn(dead_code)]` on by default
+2026-12-03T10:04:47.4781815Z 
+2026-12-03T10:04:47.4781960Z warning: `short-transfer-quadratic-kernel-controls` (lib) generated 1 warning
+2026-12-03T10:04:47.4782270Z     Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+2026-12-03T10:04:47.4784836Z      Running unittests src/lib.rs (target/debug/deps/short_transfer_quadratic_kernel_controls-74ab7eb68d527d8f)
+2026-12-03T10:04:47.4794489Z 
+2026-12-03T10:04:47.4794960Z running 8 tests
+2026-12-03T10:04:47.4798434Z test degree_pairing::tests::toy_nonconstant_w_and_cyclic_last_slot ... ok
+2026-12-03T10:04:47.4799242Z test degree_pairing::tests::toy_cross_term_and_scaling ... ok
+2026-12-03T10:04:47.4799880Z test degree_pairing::tests::toy_rotation_and_alpha_scaling ... ok
+2026-12-03T10:04:47.4800242Z test tests::toy_nontrivial_and_wrap ... ok
+2026-12-03T10:04:47.4805969Z test valuation::tests::zero_and_corrupted_input ... ok
+2026-12-03T10:04:47.4829775Z test tests::norm_only_is_unsound ... ok
+2026-12-03T10:04:47.4845984Z test tests::genuine_fractional_positive_and_negative ... ok
+2026-12-03T10:04:47.5205506Z test valuation::tests::integral_and_fractional_valuation_families ... ok
+2026-12-03T10:04:47.5205810Z 
+2026-12-03T10:04:47.5206048Z test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+2026-12-03T10:04:47.5206368Z 
+2026-12-03T10:04:47.5209030Z      Running tests/model_input.rs (target/debug/deps/model_input-7887564604c78dba)
+2026-12-03T10:04:47.5220581Z 
+2026-12-03T10:04:47.5220667Z running 9 tests
+2026-12-03T10:04:47.5250375Z test archive_decimal_strings_and_scalar_negative_controls ... ok
+2026-12-03T10:04:47.8000130Z test degree58_gate_rejects_archived_and_unqualified_inputs ... ok
+2026-12-03T10:04:47.8420164Z test frozen_acceptance_rejects_model_substitution ... ok
+2026-12-03T10:04:47.8440679Z test frozen_model_and_polynomial_transport ... ok
+2026-12-03T10:04:47.8441195Z test rejects_invalid_token_and_shape ... ok
+2026-12-03T10:04:47.8509767Z test rounded_input_and_row_swap_are_detected ... ok
+2026-12-03T10:04:47.9178758Z test frozen_acceptance_composes_fractional_controls ... ok
+2026-12-03T10:04:47.9780728Z test frozen_archived_degree_and_action_replay ... ok
+2026-12-03T10:04:48.2172725Z test frozen_fractional_positive_degree_and_scaling ... ok
+2026-12-03T10:04:48.2173021Z 
+2026-12-03T10:04:48.2173254Z test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+2026-12-03T10:04:48.2173570Z 
+2026-12-03T10:04:48.2177151Z    Doc-tests short_transfer_quadratic_kernel_controls
+2026-12-03T10:04:48.2344330Z 
+2026-12-03T10:04:48.2344675Z running 0 tests
+2026-12-03T10:04:48.2344836Z 
+2026-12-03T10:04:48.2345118Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T10:04:48.2345438Z 
+2026-12-03T10:04:48.2403619Z ##[group]Run set -euo pipefail
+2026-12-03T10:04:48.2404001Z [36;1mset -euo pipefail[0m
+2026-12-03T10:04:48.2404325Z [36;1msrc=docs/session-logs/2026-12-01-jacobian-theta-projector-replay.rs[0m
+2026-12-03T10:04:48.2421757Z [36;1mtest "$(git hash-object "$src")" = 38c2d06e047de14904818d33f51ac3171ffcc218[0m
+2026-12-03T10:04:48.2422118Z [36;1msha256sum "$src"[0m
+2026-12-03T10:04:48.2422439Z [36;1mrustup toolchain install 1.85.1 --profile minimal --no-self-update[0m
+2026-12-03T10:04:48.2422717Z [36;1mrustc +1.85.1 --version --verbose[0m
+2026-12-03T10:04:48.2422984Z [36;1mrustc +1.85.1 --edition=2021 -C opt-level=2 "$src" -o "$RUNNER_TEMP/jacobian-theta-replay"[0m
+2026-12-03T10:04:48.2423237Z [36;1mset +e[0m
+2026-12-03T10:04:48.2423489Z [36;1mtimeout 120s "$RUNNER_TEMP/jacobian-theta-replay" > "$RUNNER_TEMP/jacobian-theta-replay.log" 2>&1[0m
+2026-12-03T10:04:48.2423770Z [36;1mstatus=$?[0m
+2026-12-03T10:04:48.2423897Z [36;1mset -e[0m
+2026-12-03T10:04:48.2424078Z [36;1mcat "$RUNNER_TEMP/jacobian-theta-replay.log"[0m
+2026-12-03T10:04:48.2424303Z [36;1msha256sum "$RUNNER_TEMP/jacobian-theta-replay.log"[0m
+2026-12-03T10:04:48.2424504Z [36;1mecho "replay_exit=$status"[0m
+2026-12-03T10:04:48.2424858Z [36;1mtest "$status" = 0[0m
+2026-12-03T10:04:48.2425166Z [36;1mgrep -Fx 'PASS: frozen split projector replay (not a twist or Jacobian verdict)' "$RUNNER_TEMP/jacobian-theta-replay.log"[0m
+2026-12-03T10:04:48.2462952Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:48.2463105Z env:
+2026-12-03T10:04:48.2463277Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:48.2463531Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:48.2463780Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:48.2464007Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:48.2464231Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:48.2464471Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:48.2464666Z ##[endgroup]
+2026-12-03T10:04:48.2552764Z 49aaf46182055ffc7f62570080b7aa2cbf65b2ee96bc229f2f52454e801c02d6  docs/session-logs/2026-12-01-jacobian-theta-projector-replay.rs
+2026-12-03T10:04:48.2599626Z info: syncing channel updates for 1.85.1-x86_64-unknown-linux-gnu
+2026-12-03T10:04:48.3390842Z info: latest update on 2025-03-18 for version 1.85.1 (4eb161250 2025-03-15)
+2026-12-03T10:04:48.3391306Z info: downloading 3 components
+2026-12-03T10:04:54.2648583Z 
+2026-12-03T10:04:54.2717945Z   1.85.1-x86_64-unknown-linux-gnu installed - rustc 1.85.1 (4eb161250 2025-03-15)
+2026-12-03T10:04:54.2718332Z 
+2026-12-03T10:04:54.3010291Z rustc 1.85.1 (4eb161250 2025-03-15)
+2026-12-03T10:04:54.3010558Z binary: rustc
+2026-12-03T10:04:54.3010729Z commit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181
+2026-12-03T10:04:54.3010935Z commit-date: 2025-03-15
+2026-12-03T10:04:54.3011087Z host: x86_64-unknown-linux-gnu
+2026-12-03T10:04:54.3011274Z release: 1.85.1
+2026-12-03T10:04:54.3011505Z LLVM version: 19.1.7
+2026-12-03T10:04:54.8968219Z torsion=[None, Some((2, 36)), Some((2, 38)), Some((4, 65)), Some((4, 69)), Some((9, 147)), Some((9, 154)), Some((14, 224)), Some((14, 238))]
+2026-12-03T10:04:54.8968828Z training3=[Some((1, 0)), Some((1, 1)), Some((3, 8)), Some((3, 11))]
+2026-12-03T10:04:54.8969337Z held3=[Some((5, 10)), Some((5, 15)), Some((8, 3)), Some((8, 11))]
+2026-12-03T10:04:54.8970057Z training15=[Some((1, 0)), Some((1, 1)), Some((3, 8)), Some((3, 11)), Some((5, 10)), Some((5, 15)), Some((8, 3)), Some((8, 11)), Some((10, 0)), Some((10, 10)), Some((11, 0)), Some((11, 11)), Some((15, 5)), Some((15, 10)), Some((16, 201)), Some((16, 217))]
+2026-12-03T10:04:54.8971209Z held15=[Some((17, 197)), Some((17, 212)), Some((18, 98)), Some((18, 112)), Some((19, 100)), Some((19, 119)), Some((22, 193)), Some((22, 215)), Some((23, 205)), Some((23, 218)), Some((30, 107)), Some((30, 117)), Some((31, 109)), Some((31, 114)), Some((36, 220)), Some((36, 248))]
+2026-12-03T10:04:54.8972676Z excluded=[None, Some((0, 1)), Some((2, 36)), Some((2, 38)), Some((4, 65)), Some((4, 69)), Some((6, 97)), Some((6, 103)), Some((7, 122)), Some((7, 125)), Some((9, 147)), Some((9, 154)), Some((12, 198)), Some((12, 202)), Some((13, 210)), Some((13, 223)), Some((14, 224)), Some((14, 238))]
+2026-12-03T10:04:54.8973129Z A0 3 3
+2026-12-03T10:04:54.8973243Z 010000
+2026-12-03T10:04:54.8973351Z 000100
+2026-12-03T10:04:54.8973456Z 000001
+2026-12-03T10:04:54.8973564Z B0 15 15
+2026-12-03T10:04:54.8973686Z 010000000000000000000000000000
+2026-12-03T10:04:54.8973833Z 000100000000000000000000000000
+2026-12-03T10:04:54.8973973Z 000001000000000000000000000000
+2026-12-03T10:04:54.8974109Z 000000010000000000000000000000
+2026-12-03T10:04:54.8974245Z 000000000100000000000000000000
+2026-12-03T10:04:54.8974378Z 000000000001000000000000000000
+2026-12-03T10:04:54.8974512Z 000000000000010000000000000000
+2026-12-03T10:04:54.8974646Z 000000000000000100000000000000
+2026-12-03T10:04:54.8974779Z 000000000000000001000000000000
+2026-12-03T10:04:54.8974918Z 000000000000000000010000000000
+2026-12-03T10:04:54.8975054Z 000000000000000000000100000000
+2026-12-03T10:04:54.8975239Z 000000000000000000000001000000
+2026-12-03T10:04:54.8975495Z 000000000000000000000000010000
+2026-12-03T10:04:54.8975630Z 000000000000000000000000000100
+2026-12-03T10:04:54.8975762Z 000000000000000000000000000001
+2026-12-03T10:04:54.8975892Z A1 3 3
+2026-12-03T10:04:54.8976000Z 16d85a
+2026-12-03T10:04:54.8976107Z 06046a
+2026-12-03T10:04:54.8976212Z 010d12
+2026-12-03T10:04:54.8976320Z B1 15 15
+2026-12-03T10:04:54.8976441Z 442010cc6630d0aa10ccaa56d0aaec
+2026-12-03T10:04:54.8976589Z 080010c10a03dda758e50968824c80
+2026-12-03T10:04:54.8976737Z d0aa743d10cc5b471a1beed131af9a
+2026-12-03T10:04:54.8976893Z d0ad6d2111cd5f347ff72cdb4aff9b
+2026-12-03T10:04:54.8977040Z 86e716ce65fdd5a96e65858cc63e2d
+2026-12-03T10:04:54.8977185Z 573d010d6a2f0c0b8525a52693ecbf
+2026-12-03T10:04:54.8977326Z d5a9663016ce4420503327b26022c3
+2026-12-03T10:04:54.8977467Z 08090b0f070e050a9bbff77ee55a8d
+2026-12-03T10:04:54.8977619Z 0000010c00000d0a051fcd0c0bd400
+2026-12-03T10:04:54.8977763Z 0d0a0703010c0504a172301cc354d4
+2026-12-03T10:04:54.8977904Z 0d0a0602010c0503a064211dc555d4
+2026-12-03T10:04:54.8978052Z 080e010c060f0d0aef11ca6bfedb8c
+2026-12-03T10:04:54.8978193Z 05030000060200003603076e240259
+2026-12-03T10:04:54.8978332Z 0d0a0603010c0402a663311cc442d4
+2026-12-03T10:04:54.8978473Z 0402010c06030d0a231dca653ed74e
+2026-12-03T10:04:54.8978606Z A2 3 3
+2026-12-03T10:04:54.8978718Z 17d55f
+2026-12-03T10:04:54.8978831Z 06046c
+2026-12-03T10:04:54.8978942Z 010d13
+2026-12-03T10:04:54.8979058Z B2 15 15
+2026-12-03T10:04:54.8979367Z 402211c06033dda011c0a053dda0e2
+2026-12-03T10:04:54.8979595Z 080011cd0a03d0ad5deb096e8a4888
+2026-12-03T10:04:54.8979820Z dda0733e11c05e431b1ae0dc32a593
+2026-12-03T10:04:54.8980048Z dda76b2310c15a3778f82ed64ef092
+2026-12-03T10:04:54.8980314Z 8ee917c263f2d8a368638d84ca3d2f
+2026-12-03T10:04:54.8980551Z 523e010d6c2d0c0b8d27af249ae2b4
+2026-12-03T10:04:54.8980849Z d8a3603317c24022553025b96620cf
+2026-12-03T10:04:54.8981131Z 08090b0f070e050a92b4f879eb5f85
+2026-12-03T10:04:54.8981449Z 0000010c00000d0a051ec10c0bd900
+2026-12-03T10:04:54.8981774Z 0d0a0703010c0504ab75331dcf51d9
+2026-12-03T10:04:54.8982002Z 0d0a0602010c0503aa62231cc950d9
+2026-12-03T10:04:54.8982163Z 080e010c060f0d0ae110c66df1d684
+2026-12-03T10:04:54.8982320Z 05030000060200003503076826025c
+2026-12-03T10:04:54.8982500Z 0d0a0603010c0402ac65321dc846d9
+2026-12-03T10:04:54.8982782Z 0402010c06030d0a211cc6633dda4a
+2026-12-03T10:04:54.8982970Z A3 3 3
+2026-12-03T10:04:54.8983112Z 1f7182
+2026-12-03T10:04:54.8983223Z 0d09d8
+2026-12-03T10:04:54.8983337Z 010716
+2026-12-03T10:04:54.8983446Z B3 15 15
+2026-12-03T10:04:54.8983565Z 9248126ade5a7eb4126ab4847eb422
+2026-12-03T10:04:54.8983715Z 0f00126d0b0579b3862c0edcf39df7
+2026-12-03T10:04:54.8983863Z 7eb4c85d126a83971918267f5bbcee
+2026-12-03T10:04:54.8984166Z 7eb8d449136b8a53c23a4e749035ef
+2026-12-03T10:04:54.8984494Z fa281f6edb3176b1d1dbfff161584f
+2026-12-03T10:04:54.8984700Z 855d0107d84b060aff40b745e022ae
+2026-12-03T10:04:54.8985009Z 76b1de5a1f6e9248895f44a9d34c69
+2026-12-03T10:04:54.8985157Z 0f0e0a030c02080befae3ac32c82f0
+2026-12-03T10:04:54.8985298Z 000001060000070b08116b060a7700
+2026-12-03T10:04:54.8985441Z 070b0c0501060809bec55a14698077
+2026-12-03T10:04:54.8985889Z 070b0d0401060805bfda4915648177
+2026-12-03T10:04:54.8986087Z 0f0201060d03070b271367d93474f1
+2026-12-03T10:04:54.8986269Z 080500000d04000057050cd1410487
+2026-12-03T10:04:54.8986419Z 070b0d0501060904b2d65b14659f77
+2026-12-03T10:04:54.8986570Z 090401060d05070b4d1567db587299
+2026-12-03T10:04:54.8986714Z A4 3 3
+2026-12-03T10:04:54.8986829Z 1e768a
+2026-12-03T10:04:54.8987126Z 0d09d5
+2026-12-03T10:04:54.8987311Z 010717
+2026-12-03T10:04:54.8987455Z B4 15 15
+2026-12-03T10:04:54.8987619Z 9b4c136cd35f79bf136cbf8c79bf20
+2026-12-03T10:04:54.8987794Z 0f00136b0b057eb88e2e0ed1fc94f8
+2026-12-03T10:04:54.8987947Z 79bfc458136c8b9e181924785eb7e0
+2026-12-03T10:04:54.8988095Z 79b3d94d126d8256ce394a739936e1
+2026-12-03T10:04:54.8988248Z f52a1e68d63271badcd6f0fe675d4b
+2026-12-03T10:04:54.8988570Z 8d580107d54f060af044bc41ee20a4
+2026-12-03T10:04:54.8988873Z 71bad35f1e689b4c815a40a3de486f
+2026-12-03T10:04:54.8989080Z 0f0e0a030c02080be1a439cf2e8aff
+2026-12-03T10:04:54.8989719Z 000001060000070b08106d060a7000
+2026-12-03T10:04:54.8989909Z 070b0c0501060809b5c95f156f8870
+2026-12-03T10:04:54.8990508Z 070b0d0401060805b4d74d14628970
+2026-12-03T10:04:54.8990707Z 0f0201060d03070b251261d43773fe
+2026-12-03T10:04:54.8990887Z 080500000d04000052050cdc45048f
+2026-12-03T10:04:54.8991037Z 070b0d0501060904b9db5e15639670
+2026-12-03T10:04:54.8991179Z 090401060d05070b491461d65d7590
+2026-12-03T10:04:54.8991312Z A5 3 3
+2026-12-03T10:04:54.8991423Z 10ccfc
+2026-12-03T10:04:54.8991896Z 070e76
+2026-12-03T10:04:54.8992058Z 010c1e
+2026-12-03T10:04:54.8992208Z B5 15 15
+2026-12-03T10:04:54.8992360Z ef9d17d57b8acfae17d5aef1cfae48
+2026-12-03T10:04:54.8992522Z 030017d90a08c3a2f54a027f30ec39
+2026-12-03T10:04:54.8992679Z cfae658617d5fde71d1c41ce8ba124
+2026-12-03T10:04:54.8992830Z cfa8709c16d4f3846e5490c4eb5725
+2026-12-03T10:04:54.8992984Z 3e4310dc735ec0a678733634df8e91
+2026-12-03T10:04:54.8993128Z f086010c76980d0b3692ab9a2648b6
+2026-12-03T10:04:54.8993661Z c0a67b8a10dcef9df6829bba7c94d0
+2026-12-03T10:04:54.8993865Z 03020b0506040f0a25b6546f4afc35
+2026-12-03T10:04:54.8994035Z 0000010d00000c0a0f12d40d0bc100
+2026-12-03T10:04:54.8994182Z 0c0a0608010d0f0ea5628a1ad0f8c1
+2026-12-03T10:04:54.8994323Z 0c0a0709010d0f08a4729c1bd7f9c1
+2026-12-03T10:04:54.8994466Z 0304010d07050c0a4016d27756c434
+2026-12-03T10:04:54.8994608Z 0f080000070900008d0806789309f4
+2026-12-03T10:04:54.8994746Z 0c0a0708010d0e09a3748b1ad6e8c1
+2026-12-03T10:04:54.8994888Z 0e09010d07080c0a951bd2738ec9e5
+2026-12-03T10:04:54.8995022Z A6 3 3
+2026-12-03T10:04:54.8995134Z 11c0f3
+2026-12-03T10:04:54.8995250Z 070e71
+2026-12-03T10:04:54.8995430Z 010c1f
+2026-12-03T10:04:54.8995641Z B6 15 15
+2026-12-03T10:04:54.8995844Z e19416d87c82c3a416d8a4fec3a44c
+2026-12-03T10:04:54.8996073Z 030016d40a08cfa8fa4e027833e23a
+2026-12-03T10:04:54.8996300Z c3a4638e16d8f2e91c1d45c283ab26
+2026-12-03T10:04:54.8996553Z c3a2779517d9fc8c685199c8e55227
+2026-12-03T10:04:54.8996779Z 3d4711d1745bccac7f743537d28698
+2026-12-03T10:04:54.8997033Z ff8e010c71910d0b359ba193244cbd
+2026-12-03T10:04:54.8997289Z ccac7c8211d1e194f98a92b17b9ddd
+2026-12-03T10:04:54.8997741Z 03020b0506040f0a27bd51694ef336
+2026-12-03T10:04:54.8997956Z 0000010d00000c0a0f13d90d0bcd00
+2026-12-03T10:04:54.8998178Z 0c0a0608010d0f0eaf64821bddf7cd
+2026-12-03T10:04:54.8998405Z 0c0a0709010d0f08ae75951adaf6cd
+2026-12-03T10:04:54.8998715Z 0304010d07050c0a4417df7053c837
+2026-12-03T10:04:54.8998928Z 0f080000070900008508067f9a09fb
+2026-12-03T10:04:54.8999274Z 0c0a0708010d0e09a973831bdbe6cd
+2026-12-03T10:04:54.8999507Z 0e09010d07080c0a9c1adf7486c5eb
+2026-12-03T10:04:54.8999743Z A7 3 3
+2026-12-03T10:04:54.8999909Z 126a30
+2026-12-03T10:04:54.9000070Z 0c02cc
+2026-12-03T10:04:54.9000231Z 010610
+2026-12-03T10:04:54.9000393Z B7 15 15
+2026-12-03T10:04:54.9000575Z 27e21e76cbfc6fbd1e76bd376fbd94
+2026-12-03T10:04:54.9000852Z 05001e700b0f69bb3e9004c25a2254
+2026-12-03T10:04:54.9001360Z 6fbddbfa1e76312815149a6efdbe41
+2026-12-03T10:04:54.9001628Z 6fb0c1e31f7733fed180e5652e8540
+2026-12-03T10:04:54.9001865Z 589e1278c48b6cb2cec457537df5e4
+2026-12-03T10:04:54.9002020Z 36fa0106ccea070a57e1b5ee4594a0
+2026-12-03T10:04:54.9002172Z 6cb2cbfc127827e23bf3efa6c7ec7e
+2026-12-03T10:04:54.9002324Z 05040a080d09030b40a080d0903052
+2026-12-03T10:04:54.9002465Z 000001070000060b031677070a6d00
+2026-12-03T10:04:54.9002606Z 060b0d0f01070302b7d7fc197e396d
+2026-12-03T10:04:54.9002751Z 060b0c0e0107030fb6c5e31872386d
+2026-12-03T10:04:54.9002894Z 050901070c08060b9b1f7acd846553
+2026-12-03T10:04:54.9003039Z 030f00000c0e0000f00f0dcee00e3f
+2026-12-03T10:04:54.9003184Z 060b0c0f0107020ebac8fd19732b6d
+2026-12-03T10:04:54.9003341Z 020e01070c0f060bed187ac4f5622c
+2026-12-03T10:04:54.9003482Z A8 3 3
+2026-12-03T10:04:54.9003593Z 136c33
+2026-12-03T10:04:54.9003705Z 0c02c0
+2026-12-03T10:04:54.9004234Z 010611
+2026-12-03T10:04:54.9004380Z B8 15 15
+2026-12-03T10:04:54.9004545Z 25ec1f71c7f369b61f71b63469b69d
+2026-12-03T10:04:54.9004700Z 05001f770b0f6fb03d9904ce5f2051
+2026-12-03T10:04:54.9004851Z 69b6d6f51f71322a14159368f2b545
+2026-12-03T10:04:54.9004998Z 69bbcded1e7030f1dc88eb632c8d44
+2026-12-03T10:04:54.9005145Z 5d97137fc8836ab9c2c852567afaea
+2026-12-03T10:04:54.9005801Z 35f50106c0e4070a52efbee0419daa
+2026-12-03T10:04:54.9006029Z 6ab9c7f3137f25ec38fce1accbe279
+2026-12-03T10:04:54.9006200Z 05040a080d09030b44aa88dd993357
+2026-12-03T10:04:54.9006342Z 000001070000060b031770070a6b00
+2026-12-03T10:04:54.9006488Z 060b0d0f01070302bcdaf318793a6b
+2026-12-03T10:04:54.9006636Z 060b0c0e0107030fbdc9ed19753b6b
+2026-12-03T10:04:54.9006779Z 050901070c08060b921e7dc18c6356
+2026-12-03T10:04:54.9006954Z 030f00000c0e0000ff0f0dc2ee0e3c
+2026-12-03T10:04:54.9007287Z 060b0c0f0107020eb1c4f21874296b
+2026-12-03T10:04:54.9007485Z 020e01070c0f060be3197dc8fa642e
+2026-12-03T10:04:54.9007677Z Pi 45 45
+2026-12-03T10:04:54.9007886Z 010100010001010100010101010100000001010101000001010000000001010001010101010001010000010001
+2026-12-03T10:04:54.9008221Z 010100010001010100010101010100000001010101000001010000000001010001010101010001010000010001
+2026-12-03T10:04:54.9008692Z 010100010001010100000101010000000001010101000100000000010001010000010101000000010100000101
+2026-12-03T10:04:54.9009339Z 010100000001000001000101010100000100000101000100010001010101010101010000000100000101000100
+2026-12-03T10:04:54.9009797Z 000000000000000001010100010001000000000000000101000101000000010101010001000100000000000000
+2026-12-03T10:04:54.9010469Z 010100000001000001000001010000000100000101000101000101010101010101000000010000010000010100
+2026-12-03T10:04:54.9010878Z 000000010000010101000100000000000101010000000001000101000100000101010101010000000100010001
+2026-12-03T10:04:54.9011193Z 010100010001010100000001010100000001010101000101010100010001010000000101010100000001010101
+2026-12-03T10:04:54.9011507Z 000000000000000000010100000000000000000000000100000100010000000001010000000101010001000100
+2026-12-03T10:04:54.9011824Z 000000010000010101000100000000000101010000000001000101000100000101010101010000000100010001
+2026-12-03T10:04:54.9012460Z 000000010000010101010000000000000101010000000101000001010100000100000101010101010101010101
+2026-12-03T10:04:54.9012997Z 010100000001000001000101010100000100000101000100010001010101010101010000000100000101000100
+2026-12-03T10:04:54.9013512Z 010100000001000001010001010100000100000101000000010101000101010100000000000001010100000000
+2026-12-03T10:04:54.9014080Z 000000010000010101010100000100000101010000000100010101010100000100010101000001000000000101
+2026-12-03T10:04:54.9014397Z 010100000001000000000101000101000100000101000101010000000101000001010001000101010100000000
+2026-12-03T10:04:54.9014725Z 000000010000010100010100010101000101010000000101010100000100010000010100000000010001000001
+2026-12-03T10:04:54.9015039Z 000000010000010100010000010001000101010000000100000000000100010000000100010100000100010001
+2026-12-03T10:04:54.9015357Z 010100000001000000000101000101000100000101000101010000000101000001010001000101010100000000
+2026-12-03T10:04:54.9015979Z 010100000001000000010001000101000100000101000001010100010101000000000001000000000101000100
+2026-12-03T10:04:54.9016378Z 010100010001010100000101010000000001010101000100000000010001010000010101000000010100000101
+2026-12-03T10:04:54.9016697Z 000000000000000001000100010101000000000000000000010101010000010100010001010101000100010100
+2026-12-03T10:04:54.9017011Z 010100000001000000000001000001000100000101000100000100000101000001000001010001000001010000
+2026-12-03T10:04:54.9017351Z 000000000000000001010100010001000000000000000101000101000000010101010001000100000000000000
+2026-12-03T10:04:54.9017693Z 000000000000000000000100000100000000000000000001010100000000000000010000010100010101010000
+2026-12-03T10:04:54.9018278Z 000000000000000001000000010001000000000000000001000001010000010100000001000001010001000100
+2026-12-03T10:04:54.9018842Z 000000000000000001000000010001000000000000000001000001010000010100000001000001010001000100
+2026-12-03T10:04:54.9019694Z 000000000000000001000100010101000000000000000000010101010000010100010001010101000100010100
+2026-12-03T10:04:54.9020803Z 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+2026-12-03T10:04:54.9021333Z 000000000000000001000000010001000000000000000001000001010000010100000001000001010001000100
+2026-12-03T10:04:54.9021879Z 000000000000000000000100000100000000000000000001010100000000000000010000010100010101010000
+2026-12-03T10:04:54.9022194Z 010100000001000000000001000001000100000101000100000100000101000001000001010001000001010000
+2026-12-03T10:04:54.9022516Z 000000000000000001010000010101000000000000000100010001000000010101000001010000010101010000
+2026-12-03T10:04:54.9022830Z 000000010000010100000100010001000101010000000000000100010100010001010100010001010101010101
+2026-12-03T10:04:54.9023142Z 000000010000010100010100010101000101010000000101010100000100010000010100000000010001000001
+2026-12-03T10:04:54.9023462Z 010100000001000000000101000101000100000101000101010000000101000001010001000101010100000000
+2026-12-03T10:04:54.9023778Z 010100000001000001010001010100000100000101000000010101000101010100000000000001010100000000
+2026-12-03T10:04:54.9024090Z 000000010000010101010100000100000101010000000100010101010100000100010101000001000000000101
+2026-12-03T10:04:54.9024406Z 000000000000000001000100010101000000000000000000010101010000010100010001010101000100010100
+2026-12-03T10:04:54.9024722Z 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+2026-12-03T10:04:54.9025032Z 000000000000000000000100000100000000000000000001010100000000000000010000010100010101010000
+2026-12-03T10:04:54.9025343Z 000000000000000000000100000100000000000000000001010100000000000000010000010100010101010000
+2026-12-03T10:04:54.9025657Z 000000000000000001000000010001000000000000000001000001010000010100000001000001010001000100
+2026-12-03T10:04:54.9025971Z 000000000000000001000000010001000000000000000001000001010000010100000001000001010001000100
+2026-12-03T10:04:54.9026285Z 000000000000000000000100000100000000000000000001010100000000000000010000010100010101010000
+2026-12-03T10:04:54.9026602Z 000000000000000001000000010001000000000000000001000001010000010100000001000001010001000100
+2026-12-03T10:04:54.9026840Z L_ambient 45 15
+2026-12-03T10:04:54.9026977Z 010109080908010109080101010109
+2026-12-03T10:04:54.9027123Z 010109080908010109080101010109
+2026-12-03T10:04:54.9027262Z 010109080908010800000101080009
+2026-12-03T10:04:54.9027400Z 010800000908000901090108080809
+2026-12-03T10:04:54.9027539Z 000000000000000908010809010001
+2026-12-03T10:04:54.9027676Z 010800000908000908000908080909
+2026-12-03T10:04:54.9027813Z 000909080000010108000809000900
+2026-12-03T10:04:54.9027952Z 010109080908010809090901080109
+2026-12-03T10:04:54.9028087Z 000000000000000900010800090000
+2026-12-03T10:04:54.9028223Z 000909080000010108000809000900
+2026-12-03T10:04:54.9028364Z 000909080000010808010009090900
+2026-12-03T10:04:54.9028502Z 010800000908000901090108080809
+2026-12-03T10:04:54.9028639Z 010800000908000001080908010809
+2026-12-03T10:04:54.9028774Z 000909080000010801080809090800
+2026-12-03T10:04:54.9029039Z 010800000908000909090101000808
+2026-12-03T10:04:54.9029324Z 000909080000010809080800010801
+2026-12-03T10:04:54.9029466Z 000909080000010800010000010901
+2026-12-03T10:04:54.9029603Z 010800000908000909090101000808
+2026-12-03T10:04:54.9029744Z 010800000908000009080901090808
+2026-12-03T10:04:54.9029883Z 010109080908010800000101080009
+2026-12-03T10:04:54.9030019Z 000000000000000001090809080101
+2026-12-03T10:04:54.9030158Z 010800000908000900000901000908
+2026-12-03T10:04:54.9030296Z 000000000000000908010809010001
+2026-12-03T10:04:54.9030432Z 000000000000000009090800000100
+2026-12-03T10:04:54.9030572Z 000000000000000008000009080001
+2026-12-03T10:04:54.9030711Z 000000000000000008000009080001
+2026-12-03T10:04:54.9030848Z 000000000000000001090809080101
+2026-12-03T10:04:54.9030986Z 000000000000000000000000000000
+2026-12-03T10:04:54.9031127Z 000000000000000008000009080001
+2026-12-03T10:04:54.9031265Z 000000000000000009090800000100
+2026-12-03T10:04:54.9031404Z 010800000908000900000901000908
+2026-12-03T10:04:54.9031550Z 000000000000000901080009010101
+2026-12-03T10:04:54.9031687Z 000909080000010100000800080901
+2026-12-03T10:04:54.9031824Z 000909080000010809080800010801
+2026-12-03T10:04:54.9031962Z 010800000908000909090101000808
+2026-12-03T10:04:54.9032260Z 010800000908000001080908010809
+2026-12-03T10:04:54.9032397Z 000909080000010801080809090800
+2026-12-03T10:04:54.9032536Z 000000000000000001090809080101
+2026-12-03T10:04:54.9032674Z 000000000000000000000000000000
+2026-12-03T10:04:54.9032813Z 000000000000000009090800000100
+2026-12-03T10:04:54.9032949Z 000000000000000009090800000100
+2026-12-03T10:04:54.9033088Z 000000000000000008000009080001
+2026-12-03T10:04:54.9033223Z 000000000000000008000009080001
+2026-12-03T10:04:54.9033362Z 000000000000000009090800000100
+2026-12-03T10:04:54.9033515Z 000000000000000008000009080001
+2026-12-03T10:04:54.9033654Z R_ambient 15 45
+2026-12-03T10:04:54.9033880Z 0505000d00050d0d000d0d050d0d0800080d0d050500080d0d08000008050d00050d0d050500050d000805000d
+2026-12-03T10:04:54.9034231Z 0000000d00000d0d05080000080508000d0d0d0000000800050005000d00080505000d05080d0005080508000d
+2026-12-03T10:04:54.9034589Z 0d0d0005000d05050000080d050d08000805050d0d000d0d0d050005080d05000808050d050d08080805050505
+2026-12-03T10:04:54.9034933Z 0d0d0005000d05050008050d050808000805050d0d0005080808000d080d05000005050d000000050d08000d05
+2026-12-03T10:04:54.9035279Z 0808000d00080d0d000008080d050500050d0d08080008050500000d05080d0005080d08000505080800000d0d
+2026-12-03T10:04:54.9035609Z 050500000005000008050d0508080d0005000005050000000808080d05050808000d000d0d0d080508000d0d00
+2026-12-03T10:04:54.9035939Z 0d0d0005000d05050505050d00050d000805050d0d00080005080505080d00050d0505080d000800000d0d0505
+2026-12-03T10:04:54.9036267Z 0000000000000000080d0800080508000000000000000d0d05080805000008080d080008050805000500050500
+2026-12-03T10:04:54.9036604Z 000000000000000000000d00000d0000000000000000000d0d0d000000000000000d00000d0d000d0d0d0d0000
+2026-12-03T10:04:54.9036935Z 00000000000000000d0005000d050d00000000000000000805050d0d00000d0d0005000d05050d080508050d00
+2026-12-03T10:04:54.9037266Z 00000000000000000d0005000d050d00000000000000000805050d0d00000d0d0005000d05050d080508050d00
+2026-12-03T10:04:54.9037606Z 000000000000000008000d00080d080000000000000000050d0d080800000808000d00080d0d08050d050d0800
+2026-12-03T10:04:54.9037938Z 000000000000000005000000050005000000000000000005000005050000050500000005000005050005000500
+2026-12-03T10:04:54.9038263Z 00000000000000000d0005000d050d00000000000000000805050d0d00000d0d0005000d05050d080508050d00
+2026-12-03T10:04:54.9038595Z 000000000000000005000d00050d050000000000000000080d0d050500000505000d00050d0d05080d080d0500
+2026-12-03T10:04:54.9038907Z PASS: frozen split projector replay (not a twist or Jacobian verdict)
+2026-12-03T10:04:54.9039503Z 85b3827706ff8c95d68c61dcc6f8d3742558b531702842bea75480f1d0027ac5  /home/runner/work/_temp/jacobian-theta-replay.log
+2026-12-03T10:04:54.9039850Z replay_exit=0
+2026-12-03T10:04:54.9040040Z PASS: frozen split projector replay (not a twist or Jacobian verdict)
+2026-12-03T10:04:54.9083403Z ##[group]Run set -euo pipefail
+2026-12-03T10:04:54.9083623Z [36;1mset -euo pipefail[0m
+2026-12-03T10:04:54.9083846Z [36;1msrc=docs/session-logs/2026-12-02-jacobian-twist-frame-replay.rs[0m
+2026-12-03T10:04:54.9084178Z [36;1mreceipt=docs/session-logs/2026-12-02-jacobian-projector-execution-receipt.md[0m
+2026-12-03T10:04:54.9084522Z [36;1mtest "$(git hash-object "$receipt")" = cd2dc1fcbc1cf306d83358087ac3b043a40461f0[0m
+2026-12-03T10:04:54.9084778Z [36;1msha256sum "$src" "$receipt"[0m
+2026-12-03T10:04:54.9084953Z [36;1mrustc +1.85.1 --version --verbose[0m
+2026-12-03T10:04:54.9085272Z [36;1mrustc +1.85.1 --edition=2021 -C opt-level=2 -C overflow-checks=yes "$src" -o "$RUNNER_TEMP/jacobian-twist-replay"[0m
+2026-12-03T10:04:54.9085575Z [36;1mset +e[0m
+2026-12-03T10:04:54.9085833Z [36;1mtimeout 120s "$RUNNER_TEMP/jacobian-twist-replay" > "$RUNNER_TEMP/jacobian-twist-replay.log" 2>&1[0m
+2026-12-03T10:04:54.9086117Z [36;1mstatus=$?[0m
+2026-12-03T10:04:54.9086269Z [36;1mset -e[0m
+2026-12-03T10:04:54.9086426Z [36;1mcat "$RUNNER_TEMP/jacobian-twist-replay.log"[0m
+2026-12-03T10:04:54.9086654Z [36;1msha256sum "$RUNNER_TEMP/jacobian-twist-replay.log"[0m
+2026-12-03T10:04:54.9086860Z [36;1mecho "twist_exit=$status"[0m
+2026-12-03T10:04:54.9087217Z [36;1mtest "$status" = 0[0m
+2026-12-03T10:04:54.9087511Z [36;1mgrep -Fx 'PASS: bounded twist-frame replay (not a Jacobian verdict)' "$RUNNER_TEMP/jacobian-twist-replay.log"[0m
+2026-12-03T10:04:54.9127451Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:54.9127953Z env:
+2026-12-03T10:04:54.9128173Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:54.9128474Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:54.9128729Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:54.9128957Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:54.9129359Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:54.9129618Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:54.9129818Z ##[endgroup]
+2026-12-03T10:04:54.9213722Z 0812ce269910a98f7780ea9baccb95b6fff698ad7201894bc36e3345c2e7d3ef  docs/session-logs/2026-12-02-jacobian-twist-frame-replay.rs
+2026-12-03T10:04:54.9214419Z 65f1889eef8070a56a20d7aa1a378f2c95abcc23b679b00a1fde13c37e2d8305  docs/session-logs/2026-12-02-jacobian-projector-execution-receipt.md
+2026-12-03T10:04:54.9328258Z rustc 1.85.1 (4eb161250 2025-03-15)
+2026-12-03T10:04:54.9328570Z binary: rustc
+2026-12-03T10:04:54.9328828Z commit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181
+2026-12-03T10:04:54.9329257Z commit-date: 2025-03-15
+2026-12-03T10:04:54.9329481Z host: x86_64-unknown-linux-gnu
+2026-12-03T10:04:54.9329693Z release: 1.85.1
+2026-12-03T10:04:54.9329830Z LLVM version: 19.1.7
+2026-12-03T10:04:55.7573239Z basis_columns=[0, 3, 8, 9, 10] basis_rows=[[1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1], [1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0]]
+2026-12-03T10:04:55.7574805Z frame 1 Y=4 X=2 p=[69, 53, 87, 116, 107] q=[43, 47, 123, 33, 20]
+2026-12-03T10:04:55.7575088Z frame 2 Y=4 X=3 p=[66, 15, 113, 102, 22] q=[17, 93, 114, 59, 107]
+2026-12-03T10:04:55.7575303Z frame 3 Y=4 X=4 p=[5, 36, 74, 122, 42] q=[55, 58, 91, 20, 114]
+2026-12-03T10:04:55.7575513Z frame 4 Y=5 X=2 p=[66, 15, 51, 102, 25] q=[17, 93, 99, 59, 54]
+2026-12-03T10:04:55.7575996Z frame 5 Y=5 X=3 p=[69, 53, 18, 116, 94] q=[43, 47, 80, 33, 59]
+2026-12-03T10:04:55.7579482Z frame_ledger=YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYPPAAADDDDDDDDPDDDDDDDDDDDDPDDDDDDDDDDDDDDDDDPDDDPDDDDDDDDPDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPDDDDDDDDDDDDDDDDDDDDDDDDDDPPAA
+2026-12-03T10:04:55.7582458Z frame 6 Y=5 X=4 p=[2, 30, 110, 104, 73] q=[6, 90, 8, 117, 24]
+2026-12-03T10:04:55.7586039Z sixth_ledger=YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYPPDDDDDDDDDDDPDDDDDDDDDDDDPDDDDDDDDDDDDDDDDDPDDDPDDDDDDDDPDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPDDDDDDDDDDDDDDDDDDDDDDDDDDPPDDA
+2026-12-03T10:04:55.7590347Z C=[[1, 1, 0, 0, 0], [1, 0, 0, 0, 0], [0, 1, 1, 1, 1], [0, 1, 0, 1, 0], [0, 1, 1, 0, 0]] M=[[1, 1, 0, 0, 0], [1, 0, 1, 1, 1], [0, 0, 1, 0, 1], [0, 0, 1, 1, 0], [0, 0, 1, 0, 0]]
+2026-12-03T10:04:55.7590677Z fixed_dim=1 centralizer_dim=9 charpoly=(t+1)(t^2+t+1)^2
+2026-12-03T10:04:55.7590877Z grid Y=2 accepted=55 rejected=4
+2026-12-03T10:04:55.7591035Z grid Y=3 accepted=55 rejected=4
+2026-12-03T10:04:55.7591186Z grid Y=4 accepted=55 rejected=5
+2026-12-03T10:04:55.7591353Z grid Y=5 accepted=55 rejected=5
+2026-12-03T10:04:55.7591496Z grid Y=6 accepted=55 rejected=3
+2026-12-03T10:04:55.7591641Z grid Y=7 accepted=55 rejected=3
+2026-12-03T10:04:55.7591792Z grid Y=8 accepted=55 rejected=3
+2026-12-03T10:04:55.7591938Z grid Y=9 accepted=55 rejected=3
+2026-12-03T10:04:55.7592089Z grid Y=10 accepted=55 rejected=2
+2026-12-03T10:04:55.7592241Z grid Y=11 accepted=55 rejected=2
+2026-12-03T10:04:55.7592394Z grid Y=12 accepted=55 rejected=2
+2026-12-03T10:04:55.7592543Z grid Y=13 accepted=55 rejected=2
+2026-12-03T10:04:55.7592689Z grid Y=14 accepted=55 rejected=2
+2026-12-03T10:04:55.7592834Z grid Y=15 accepted=55 rejected=2
+2026-12-03T10:04:55.7592980Z grid Y=16 accepted=55 rejected=3
+2026-12-03T10:04:55.7593124Z grid Y=17 accepted=55 rejected=3
+2026-12-03T10:04:55.7593269Z grid Y=18 accepted=55 rejected=2
+2026-12-03T10:04:55.7593418Z grid Y=19 accepted=55 rejected=2
+2026-12-03T10:04:55.7593567Z grid Y=20 accepted=55 rejected=4
+2026-12-03T10:04:55.7593714Z grid Y=21 accepted=55 rejected=4
+2026-12-03T10:04:55.7593858Z grid Y=22 accepted=55 rejected=2
+2026-12-03T10:04:55.7594003Z grid Y=23 accepted=55 rejected=2
+2026-12-03T10:04:55.7594148Z grid Y=24 accepted=55 rejected=3
+2026-12-03T10:04:55.7594295Z grid Y=25 accepted=55 rejected=3
+2026-12-03T10:04:55.7594442Z grid Y=26 accepted=55 rejected=2
+2026-12-03T10:04:55.7594586Z grid Y=27 accepted=55 rejected=2
+2026-12-03T10:04:55.7594730Z grid Y=28 accepted=55 rejected=2
+2026-12-03T10:04:55.7594878Z grid Y=29 accepted=55 rejected=2
+2026-12-03T10:04:55.7595026Z grid Y=30 accepted=55 rejected=3
+2026-12-03T10:04:55.7595174Z grid Y=31 accepted=55 rejected=3
+2026-12-03T10:04:55.7595320Z grid Y=32 accepted=55 rejected=2
+2026-12-03T10:04:55.7595465Z grid Y=33 accepted=55 rejected=2
+2026-12-03T10:04:55.7595611Z grid Y=34 accepted=55 rejected=3
+2026-12-03T10:04:55.7595756Z grid Y=35 accepted=55 rejected=3
+2026-12-03T10:04:55.7595901Z grid Y=36 accepted=55 rejected=2
+2026-12-03T10:04:55.7596046Z grid Y=37 accepted=55 rejected=2
+2026-12-03T10:04:55.7596225Z grid Y=38 accepted=55 rejected=2
+2026-12-03T10:04:55.7596453Z grid Y=39 accepted=55 rejected=2
+2026-12-03T10:04:55.7596680Z grid Y=40 accepted=55 rejected=2
+2026-12-03T10:04:55.7597063Z grid Y=41 accepted=55 rejected=2
+2026-12-03T10:04:55.7597231Z grid Y=42 accepted=55 rejected=2
+2026-12-03T10:04:55.7597477Z grid Y=43 accepted=55 rejected=2
+2026-12-03T10:04:55.7597701Z grid Y=44 accepted=55 rejected=2
+2026-12-03T10:04:55.7597931Z grid Y=45 accepted=55 rejected=2
+2026-12-03T10:04:55.7598159Z grid Y=46 accepted=55 rejected=2
+2026-12-03T10:04:55.7598390Z grid Y=47 accepted=55 rejected=2
+2026-12-03T10:04:55.7598623Z grid Y=48 accepted=55 rejected=3
+2026-12-03T10:04:55.7598856Z grid Y=49 accepted=55 rejected=3
+2026-12-03T10:04:55.7599089Z grid Y=50 accepted=55 rejected=2
+2026-12-03T10:04:55.7599455Z grid Y=51 accepted=55 rejected=2
+2026-12-03T10:04:55.7599695Z grid Y=52 accepted=55 rejected=3
+2026-12-03T10:04:55.7599923Z grid Y=53 accepted=55 rejected=3
+2026-12-03T10:04:55.7600191Z grid Y=54 accepted=55 rejected=2
+2026-12-03T10:04:55.7600424Z grid Y=55 accepted=55 rejected=2
+2026-12-03T10:04:55.7600638Z grid Y=56 accepted=55 rejected=3
+2026-12-03T10:04:55.7600860Z grid Y=57 accepted=55 rejected=3
+2026-12-03T10:04:55.7601089Z grid Y=58 accepted=55 rejected=2
+2026-12-03T10:04:55.7601298Z grid Y=59 accepted=55 rejected=2
+2026-12-03T10:04:55.7601446Z grid Y=60 accepted=55 rejected=2
+2026-12-03T10:04:55.7601593Z grid Y=61 accepted=55 rejected=2
+2026-12-03T10:04:55.7601860Z grid Y=62 accepted=55 rejected=3
+2026-12-03T10:04:55.7602006Z grid Y=63 accepted=55 rejected=3
+2026-12-03T10:04:55.7602153Z grid Y=64 accepted=55 rejected=2
+2026-12-03T10:04:55.7602297Z grid Y=65 accepted=55 rejected=2
+2026-12-03T10:04:55.7602442Z grid Y=66 accepted=55 rejected=2
+2026-12-03T10:04:55.7602587Z grid Y=67 accepted=55 rejected=2
+2026-12-03T10:04:55.7602733Z grid Y=68 accepted=55 rejected=2
+2026-12-03T10:04:55.7602878Z grid Y=69 accepted=55 rejected=2
+2026-12-03T10:04:55.7603022Z grid Y=70 accepted=55 rejected=2
+2026-12-03T10:04:55.7603167Z grid Y=71 accepted=55 rejected=2
+2026-12-03T10:04:55.7603315Z grid Y=72 accepted=55 rejected=2
+2026-12-03T10:04:55.7603462Z grid Y=73 accepted=55 rejected=2
+2026-12-03T10:04:55.7603608Z grid Y=74 accepted=55 rejected=2
+2026-12-03T10:04:55.7603752Z grid Y=75 accepted=55 rejected=2
+2026-12-03T10:04:55.7603896Z grid Y=76 accepted=55 rejected=2
+2026-12-03T10:04:55.7604041Z grid Y=77 accepted=55 rejected=2
+2026-12-03T10:04:55.7604193Z grid Y=78 accepted=55 rejected=2
+2026-12-03T10:04:55.7604337Z grid Y=79 accepted=55 rejected=2
+2026-12-03T10:04:55.7604481Z grid Y=80 accepted=55 rejected=2
+2026-12-03T10:04:55.7604625Z grid Y=81 accepted=55 rejected=3
+2026-12-03T10:04:55.7604769Z grid Y=82 accepted=55 rejected=2
+2026-12-03T10:04:55.7604918Z grid Y=83 accepted=55 rejected=2
+2026-12-03T10:04:55.7605063Z grid Y=84 accepted=55 rejected=2
+2026-12-03T10:04:55.7605207Z grid Y=85 accepted=55 rejected=2
+2026-12-03T10:04:55.7605352Z grid Y=86 accepted=55 rejected=2
+2026-12-03T10:04:55.7605497Z grid Y=87 accepted=55 rejected=2
+2026-12-03T10:04:55.7605641Z grid Y=88 accepted=55 rejected=4
+2026-12-03T10:04:55.7605785Z grid Y=89 accepted=55 rejected=4
+2026-12-03T10:04:55.7605930Z grid Y=90 accepted=55 rejected=2
+2026-12-03T10:04:55.7606079Z grid Y=91 accepted=55 rejected=2
+2026-12-03T10:04:55.7606224Z grid Y=92 accepted=55 rejected=2
+2026-12-03T10:04:55.7606372Z grid Y=93 accepted=55 rejected=2
+2026-12-03T10:04:55.7606517Z grid Y=94 accepted=55 rejected=2
+2026-12-03T10:04:55.7606668Z grid Y=95 accepted=55 rejected=2
+2026-12-03T10:04:55.7606812Z grid Y=96 accepted=55 rejected=2
+2026-12-03T10:04:55.7606957Z grid Y=97 accepted=55 rejected=2
+2026-12-03T10:04:55.7607102Z grid Y=98 accepted=55 rejected=2
+2026-12-03T10:04:55.7607247Z grid Y=99 accepted=55 rejected=2
+2026-12-03T10:04:55.7607398Z grid Y=100 accepted=55 rejected=3
+2026-12-03T10:04:55.7607552Z grid Y=101 accepted=55 rejected=3
+2026-12-03T10:04:55.7607703Z grid Y=102 accepted=55 rejected=2
+2026-12-03T10:04:55.7607853Z grid Y=103 accepted=55 rejected=2
+2026-12-03T10:04:55.7608004Z grid Y=104 accepted=55 rejected=2
+2026-12-03T10:04:55.7608153Z grid Y=105 accepted=55 rejected=2
+2026-12-03T10:04:55.7608300Z grid Y=106 accepted=55 rejected=2
+2026-12-03T10:04:55.7608549Z grid Y=107 accepted=55 rejected=2
+2026-12-03T10:04:55.7608698Z grid Y=108 accepted=55 rejected=2
+2026-12-03T10:04:55.7608844Z grid Y=109 accepted=55 rejected=2
+2026-12-03T10:04:55.7608991Z grid Y=110 accepted=55 rejected=3
+2026-12-03T10:04:55.7609339Z grid Y=111 accepted=55 rejected=3
+2026-12-03T10:04:55.7609503Z grid Y=112 accepted=55 rejected=2
+2026-12-03T10:04:55.7609653Z grid Y=113 accepted=55 rejected=2
+2026-12-03T10:04:55.7609800Z grid Y=114 accepted=55 rejected=2
+2026-12-03T10:04:55.7609952Z grid Y=115 accepted=55 rejected=2
+2026-12-03T10:04:55.7610102Z grid Y=116 accepted=55 rejected=2
+2026-12-03T10:04:55.7610250Z grid Y=117 accepted=55 rejected=2
+2026-12-03T10:04:55.7610399Z grid Y=118 accepted=55 rejected=2
+2026-12-03T10:04:55.7610549Z grid Y=119 accepted=55 rejected=2
+2026-12-03T10:04:55.7610696Z grid Y=120 accepted=55 rejected=2
+2026-12-03T10:04:55.7610842Z grid Y=121 accepted=55 rejected=2
+2026-12-03T10:04:55.7610989Z grid Y=122 accepted=55 rejected=3
+2026-12-03T10:04:55.7611143Z grid Y=123 accepted=55 rejected=3
+2026-12-03T10:04:55.7611290Z grid Y=124 accepted=55 rejected=3
+2026-12-03T10:04:55.7611439Z grid Y=125 accepted=55 rejected=3
+2026-12-03T10:04:55.7611587Z grid Y=126 accepted=55 rejected=4
+2026-12-03T10:04:55.7611834Z grid Y=127 accepted=55 rejected=4
+2026-12-03T10:04:55.7611982Z grid Y=128 accepted=55 rejected=2
+2026-12-03T10:04:55.7612131Z grid Y=129 accepted=55 rejected=2
+2026-12-03T10:04:55.7612279Z grid Y=130 accepted=55 rejected=2
+2026-12-03T10:04:55.7612427Z grid Y=131 accepted=55 rejected=2
+2026-12-03T10:04:55.7612574Z grid Y=132 accepted=55 rejected=2
+2026-12-03T10:04:55.7612723Z grid Y=133 accepted=55 rejected=2
+2026-12-03T10:04:55.7612870Z grid Y=134 accepted=55 rejected=2
+2026-12-03T10:04:55.7613155Z grid Y=135 accepted=55 rejected=2
+2026-12-03T10:04:55.7613393Z grid Y=136 accepted=55 rejected=3
+2026-12-03T10:04:55.7613798Z grid Y=137 accepted=55 rejected=3
+2026-12-03T10:04:55.7614038Z grid Y=138 accepted=55 rejected=2
+2026-12-03T10:04:55.7626767Z grid Y=139 accepted=55 rejected=3
+2026-12-03T10:04:55.7626966Z grid Y=140 accepted=55 rejected=3
+2026-12-03T10:04:55.7627119Z grid Y=141 accepted=55 rejected=3
+2026-12-03T10:04:55.7627270Z grid Y=142 accepted=55 rejected=3
+2026-12-03T10:04:55.7627422Z grid Y=143 accepted=55 rejected=3
+2026-12-03T10:04:55.7627580Z grid Y=144 accepted=55 rejected=2
+2026-12-03T10:04:55.7627732Z grid Y=145 accepted=55 rejected=2
+2026-12-03T10:04:55.7627884Z grid Y=146 accepted=55 rejected=2
+2026-12-03T10:04:55.7628040Z grid Y=147 accepted=55 rejected=2
+2026-12-03T10:04:55.7628192Z grid Y=148 accepted=55 rejected=2
+2026-12-03T10:04:55.7628343Z grid Y=149 accepted=55 rejected=2
+2026-12-03T10:04:55.7628493Z grid Y=150 accepted=55 rejected=2
+2026-12-03T10:04:55.7628643Z grid Y=151 accepted=55 rejected=2
+2026-12-03T10:04:55.7628791Z grid Y=152 accepted=55 rejected=2
+2026-12-03T10:04:55.7628940Z grid Y=153 accepted=55 rejected=2
+2026-12-03T10:04:55.7629090Z grid Y=154 accepted=55 rejected=2
+2026-12-03T10:04:55.7629391Z grid Y=155 accepted=55 rejected=2
+2026-12-03T10:04:55.7629543Z grid Y=156 accepted=55 rejected=2
+2026-12-03T10:04:55.7629691Z grid Y=157 accepted=55 rejected=2
+2026-12-03T10:04:55.7629843Z grid Y=158 accepted=55 rejected=3
+2026-12-03T10:04:55.7629992Z grid Y=159 accepted=55 rejected=2
+2026-12-03T10:04:55.7630144Z grid Y=160 accepted=55 rejected=3
+2026-12-03T10:04:55.7630291Z grid Y=161 accepted=55 rejected=3
+2026-12-03T10:04:55.7630440Z grid Y=162 accepted=55 rejected=2
+2026-12-03T10:04:55.7630588Z grid Y=163 accepted=55 rejected=2
+2026-12-03T10:04:55.7630735Z grid Y=164 accepted=55 rejected=2
+2026-12-03T10:04:55.7630883Z grid Y=165 accepted=55 rejected=2
+2026-12-03T10:04:55.7631031Z grid Y=166 accepted=55 rejected=3
+2026-12-03T10:04:55.7631180Z grid Y=167 accepted=55 rejected=3
+2026-12-03T10:04:55.7631330Z grid Y=168 accepted=55 rejected=3
+2026-12-03T10:04:55.7631477Z grid Y=169 accepted=55 rejected=3
+2026-12-03T10:04:55.7631624Z grid Y=170 accepted=55 rejected=2
+2026-12-03T10:04:55.7631772Z grid Y=171 accepted=55 rejected=2
+2026-12-03T10:04:55.7632107Z grid Y=172 accepted=55 rejected=2
+2026-12-03T10:04:55.7632259Z grid Y=173 accepted=55 rejected=2
+2026-12-03T10:04:55.7632407Z grid Y=174 accepted=55 rejected=3
+2026-12-03T10:04:55.7632554Z grid Y=175 accepted=55 rejected=3
+2026-12-03T10:04:55.7632708Z grid Y=176 accepted=55 rejected=5
+2026-12-03T10:04:55.7632857Z grid Y=177 accepted=55 rejected=5
+2026-12-03T10:04:55.7633008Z grid Y=178 accepted=55 rejected=3
+2026-12-03T10:04:55.7633156Z grid Y=179 accepted=55 rejected=3
+2026-12-03T10:04:55.7633303Z grid Y=180 accepted=55 rejected=2
+2026-12-03T10:04:55.7633451Z grid Y=181 accepted=55 rejected=2
+2026-12-03T10:04:55.7633598Z grid Y=182 accepted=55 rejected=2
+2026-12-03T10:04:55.7633745Z grid Y=183 accepted=55 rejected=2
+2026-12-03T10:04:55.7633893Z grid Y=184 accepted=55 rejected=2
+2026-12-03T10:04:55.7634042Z grid Y=185 accepted=55 rejected=2
+2026-12-03T10:04:55.7634190Z grid Y=186 accepted=55 rejected=2
+2026-12-03T10:04:55.7634337Z grid Y=187 accepted=55 rejected=2
+2026-12-03T10:04:55.7634492Z grid Y=188 accepted=55 rejected=2
+2026-12-03T10:04:55.7634641Z grid Y=189 accepted=55 rejected=2
+2026-12-03T10:04:55.7634790Z grid Y=190 accepted=55 rejected=2
+2026-12-03T10:04:55.7634938Z grid Y=191 accepted=55 rejected=2
+2026-12-03T10:04:55.7635176Z grid Y=192 accepted=55 rejected=3
+2026-12-03T10:04:55.7635326Z grid Y=193 accepted=55 rejected=3
+2026-12-03T10:04:55.7635474Z grid Y=194 accepted=55 rejected=4
+2026-12-03T10:04:55.7635624Z grid Y=195 accepted=55 rejected=4
+2026-12-03T10:04:55.7635773Z grid Y=196 accepted=55 rejected=2
+2026-12-03T10:04:55.7635921Z grid Y=197 accepted=55 rejected=2
+2026-12-03T10:04:55.7636069Z grid Y=198 accepted=55 rejected=2
+2026-12-03T10:04:55.7636221Z grid Y=199 accepted=55 rejected=2
+2026-12-03T10:04:55.7636370Z grid Y=200 accepted=55 rejected=3
+2026-12-03T10:04:55.7636518Z grid Y=201 accepted=55 rejected=3
+2026-12-03T10:04:55.7636665Z grid Y=202 accepted=55 rejected=2
+2026-12-03T10:04:55.7636812Z grid Y=203 accepted=55 rejected=2
+2026-12-03T10:04:55.7636959Z grid Y=204 accepted=55 rejected=2
+2026-12-03T10:04:55.7637110Z grid Y=205 accepted=55 rejected=2
+2026-12-03T10:04:55.7637257Z grid Y=206 accepted=55 rejected=2
+2026-12-03T10:04:55.7637404Z grid Y=207 accepted=55 rejected=2
+2026-12-03T10:04:55.7637551Z grid Y=208 accepted=55 rejected=3
+2026-12-03T10:04:55.7637706Z grid Y=209 accepted=55 rejected=3
+2026-12-03T10:04:55.7637853Z grid Y=210 accepted=55 rejected=2
+2026-12-03T10:04:55.7638000Z grid Y=211 accepted=55 rejected=2
+2026-12-03T10:04:55.7638147Z grid Y=212 accepted=55 rejected=2
+2026-12-03T10:04:55.7638294Z grid Y=213 accepted=55 rejected=2
+2026-12-03T10:04:55.7638439Z grid Y=214 accepted=55 rejected=2
+2026-12-03T10:04:55.7638586Z grid Y=215 accepted=55 rejected=2
+2026-12-03T10:04:55.7638734Z grid Y=216 accepted=55 rejected=2
+2026-12-03T10:04:55.7638880Z grid Y=217 accepted=55 rejected=2
+2026-12-03T10:04:55.7639028Z grid Y=218 accepted=55 rejected=2
+2026-12-03T10:04:55.7639301Z grid Y=219 accepted=55 rejected=2
+2026-12-03T10:04:55.7639450Z grid Y=220 accepted=55 rejected=2
+2026-12-03T10:04:55.7639601Z grid Y=221 accepted=55 rejected=2
+2026-12-03T10:04:55.7639749Z grid Y=222 accepted=55 rejected=2
+2026-12-03T10:04:55.7639899Z grid Y=223 accepted=55 rejected=2
+2026-12-03T10:04:55.7640049Z grid Y=224 accepted=55 rejected=2
+2026-12-03T10:04:55.7640201Z grid Y=225 accepted=55 rejected=2
+2026-12-03T10:04:55.7640350Z grid Y=226 accepted=55 rejected=2
+2026-12-03T10:04:55.7640497Z grid Y=227 accepted=55 rejected=2
+2026-12-03T10:04:55.7640645Z grid Y=228 accepted=55 rejected=2
+2026-12-03T10:04:55.7640796Z grid Y=229 accepted=55 rejected=2
+2026-12-03T10:04:55.7640946Z grid Y=230 accepted=55 rejected=4
+2026-12-03T10:04:55.7641094Z grid Y=231 accepted=55 rejected=4
+2026-12-03T10:04:55.7641242Z grid Y=232 accepted=55 rejected=4
+2026-12-03T10:04:55.7641389Z grid Y=233 accepted=55 rejected=4
+2026-12-03T10:04:55.7641537Z grid Y=234 accepted=55 rejected=4
+2026-12-03T10:04:55.7641682Z grid Y=235 accepted=55 rejected=4
+2026-12-03T10:04:55.7641832Z grid Y=236 accepted=55 rejected=3
+2026-12-03T10:04:55.7642082Z grid Y=237 accepted=55 rejected=3
+2026-12-03T10:04:55.7642231Z grid Y=238 accepted=55 rejected=2
+2026-12-03T10:04:55.7642378Z grid Y=239 accepted=55 rejected=2
+2026-12-03T10:04:55.7642528Z grid Y=240 accepted=55 rejected=2
+2026-12-03T10:04:55.7642680Z grid Y=241 accepted=55 rejected=2
+2026-12-03T10:04:55.7642828Z grid Y=242 accepted=55 rejected=2
+2026-12-03T10:04:55.7642976Z grid Y=243 accepted=55 rejected=2
+2026-12-03T10:04:55.7643122Z grid Y=244 accepted=55 rejected=2
+2026-12-03T10:04:55.7643271Z grid Y=245 accepted=55 rejected=2
+2026-12-03T10:04:55.7643420Z grid Y=246 accepted=55 rejected=2
+2026-12-03T10:04:55.7643567Z grid Y=247 accepted=55 rejected=2
+2026-12-03T10:04:55.7643735Z grid Y=248 accepted=55 rejected=3
+2026-12-03T10:04:55.7643887Z grid Y=249 accepted=55 rejected=3
+2026-12-03T10:04:55.7644034Z grid Y=250 accepted=55 rejected=2
+2026-12-03T10:04:55.7644182Z grid Y=251 accepted=55 rejected=2
+2026-12-03T10:04:55.7644331Z grid Y=252 accepted=55 rejected=2
+2026-12-03T10:04:55.7644484Z grid Y=253 accepted=55 rejected=2
+2026-12-03T10:04:55.7644632Z grid Y=254 accepted=55 rejected=2
+2026-12-03T10:04:55.7644780Z grid Y=255 accepted=55 rejected=2
+2026-12-03T10:04:55.7644929Z grid Y=256 accepted=55 rejected=3
+2026-12-03T10:04:55.7645166Z grid Y=257 accepted=55 rejected=3
+2026-12-03T10:04:55.7645315Z grid Y=258 accepted=55 rejected=2
+2026-12-03T10:04:55.7645464Z grid Y=259 accepted=55 rejected=2
+2026-12-03T10:04:55.7645615Z grid Y=260 accepted=55 rejected=3
+2026-12-03T10:04:55.7645763Z grid Y=261 accepted=55 rejected=3
+2026-12-03T10:04:55.7645914Z grid Y=262 accepted=55 rejected=2
+2026-12-03T10:04:55.7646061Z grid Y=263 accepted=55 rejected=2
+2026-12-03T10:04:55.7646210Z grid Y=264 accepted=55 rejected=2
+2026-12-03T10:04:55.7646359Z grid Y=265 accepted=55 rejected=2
+2026-12-03T10:04:55.7646508Z grid Y=266 accepted=55 rejected=3
+2026-12-03T10:04:55.7646657Z grid Y=267 accepted=55 rejected=3
+2026-12-03T10:04:55.7646805Z grid Y=268 accepted=55 rejected=2
+2026-12-03T10:04:55.7646954Z grid Y=269 accepted=55 rejected=2
+2026-12-03T10:04:55.7647114Z grid Y=270 accepted=55 rejected=2
+2026-12-03T10:04:55.7647261Z grid Y=271 accepted=55 rejected=2
+2026-12-03T10:04:55.7647415Z grid Y=272 accepted=55 rejected=2
+2026-12-03T10:04:55.7647657Z grid_y=271 pairs=14905 scalar_identities=149050 failures=0 altered_matrix_failures=59215
+2026-12-03T10:04:55.7647957Z PASS: bounded twist-frame replay (not a Jacobian verdict)
+2026-12-03T10:04:55.7648312Z 7491e67458758728655b5f59d690c347c1c18841028711ded6bf6fd5d2a2b71f  /home/runner/work/_temp/jacobian-twist-replay.log
+2026-12-03T10:04:55.7648620Z twist_exit=0
+2026-12-03T10:04:55.7648783Z PASS: bounded twist-frame replay (not a Jacobian verdict)
+2026-12-03T10:04:55.7673566Z ##[group]Run set -euo pipefail
+2026-12-03T10:04:55.7673771Z [36;1mset -euo pipefail[0m
+2026-12-03T10:04:55.7673981Z [36;1msrc=docs/session-logs/2026-12-02-jacobian-f8-exhaustive.rs[0m
+2026-12-03T10:04:55.7674296Z [36;1mreceipt=docs/session-logs/2026-12-02-jacobian-twist-execution-receipt.md[0m
+2026-12-03T10:04:55.7674592Z [36;1mproof=docs/session-logs/2026-12-02-jacobian-f8-descent.md[0m
+2026-12-03T10:04:55.7674886Z [36;1mtest "$(git hash-object "$receipt")" = b1dc1bf6d38f9636f3965b907a1a87302d5fd88d[0m
+2026-12-03T10:04:55.7675204Z [36;1mtest "$(git hash-object "$proof")" = dc82aeb527b215537fe27accd6f820076250531d[0m
+2026-12-03T10:04:55.7675472Z [36;1msha256sum "$src" "$receipt" "$proof"[0m
+2026-12-03T10:04:55.7675665Z [36;1mrustc +1.85.1 --version --verbose[0m
+2026-12-03T10:04:55.7675986Z [36;1mrustc +1.85.1 --edition=2021 -C opt-level=2 -C overflow-checks=yes -D warnings "$src" -o "$RUNNER_TEMP/jacobian-f8"[0m
+2026-12-03T10:04:55.7676287Z [36;1mset +e[0m
+2026-12-03T10:04:55.7676515Z [36;1mtimeout 120s "$RUNNER_TEMP/jacobian-f8" > "$RUNNER_TEMP/jacobian-f8.log" 2>&1[0m
+2026-12-03T10:04:55.7676758Z [36;1mstatus=$?[0m
+2026-12-03T10:04:55.7676887Z [36;1mset -e[0m
+2026-12-03T10:04:55.7677029Z [36;1mcat "$RUNNER_TEMP/jacobian-f8.log"[0m
+2026-12-03T10:04:55.7677219Z [36;1msha256sum "$RUNNER_TEMP/jacobian-f8.log"[0m
+2026-12-03T10:04:55.7677419Z [36;1mecho "f8_exit=$status"[0m
+2026-12-03T10:04:55.7677575Z [36;1mtest "$status" = 0[0m
+2026-12-03T10:04:55.7677878Z [36;1mgrep -Fx 'PASS: frozen F8 coefficient descent (not a geometric or Jacobian verdict)' "$RUNNER_TEMP/jacobian-f8.log"[0m
+2026-12-03T10:04:55.7713425Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:55.7713579Z env:
+2026-12-03T10:04:55.7713743Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:55.7714002Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:55.7714251Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:55.7714486Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:55.7714714Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:55.7714940Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:55.7715145Z ##[endgroup]
+2026-12-03T10:04:55.7806594Z 02a309733821975cec9e7ec8ad4bfb36a1b8011d215f0a8e55ed38916ada3ac4  docs/session-logs/2026-12-02-jacobian-f8-exhaustive.rs
+2026-12-03T10:04:55.7807554Z 648285ce230308daf9312b98ab67eca195611826f37cfeee60dd4c5546e621d1  docs/session-logs/2026-12-02-jacobian-twist-execution-receipt.md
+2026-12-03T10:04:55.7808592Z 76c7b8e3a95a3ff40f4cd718f9b59960fa4f554e46e874f9ae4710b4f72d5186  docs/session-logs/2026-12-02-jacobian-f8-descent.md
+2026-12-03T10:04:55.7907436Z rustc 1.85.1 (4eb161250 2025-03-15)
+2026-12-03T10:04:55.7908026Z binary: rustc
+2026-12-03T10:04:55.7908295Z commit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181
+2026-12-03T10:04:55.7908668Z commit-date: 2025-03-15
+2026-12-03T10:04:55.7908968Z host: x86_64-unknown-linux-gnu
+2026-12-03T10:04:55.7909388Z release: 1.85.1
+2026-12-03T10:04:55.7909580Z LLVM version: 19.1.7
+2026-12-03T10:04:56.1225416Z ambient_pivots=[0, 2, 3, 4, 5]
+2026-12-03T10:04:56.1225918Z matrix=[[6, 3, 7, 7, 7], [3, 5, 3, 3, 3], [0, 0, 6, 0, 3], [0, 0, 4, 1, 7], [0, 0, 3, 0, 5]] determinant=1 fixed_count=32 ambient_rank=5
+2026-12-03T10:04:56.1226325Z ambient_column_0=[5, 5, 5, 6, 0, 6, 3, 5, 0, 3, 3, 6, 6, 3, 6, 3, 3, 6, 6, 5, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 3, 3, 6, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+2026-12-03T10:04:56.1226680Z ambient_column_1=[6, 6, 6, 3, 0, 3, 5, 6, 0, 5, 5, 3, 3, 5, 3, 5, 5, 3, 3, 6, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 5, 5, 3, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0]
+2026-12-03T10:04:56.1227067Z ambient_column_2=[3, 3, 7, 2, 1, 1, 6, 4, 7, 6, 1, 2, 5, 2, 4, 4, 7, 4, 3, 7, 5, 7, 1, 3, 6, 6, 5, 0, 6, 3, 7, 2, 0, 4, 4, 5, 2, 5, 0, 3, 3, 6, 6, 3, 6]
+2026-12-03T10:04:56.1227707Z ambient_column_3=[5, 5, 4, 7, 1, 7, 3, 4, 1, 3, 2, 7, 6, 2, 7, 2, 2, 7, 6, 4, 0, 7, 1, 0, 0, 0, 0, 0, 0, 0, 7, 1, 3, 2, 7, 6, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+2026-12-03T10:04:56.1228057Z ambient_column_4=[6, 6, 1, 1, 1, 4, 5, 4, 2, 5, 7, 1, 3, 2, 2, 1, 4, 2, 0, 1, 6, 7, 1, 5, 3, 3, 6, 0, 3, 5, 7, 4, 6, 1, 2, 3, 2, 6, 0, 5, 5, 3, 3, 5, 3]
+2026-12-03T10:04:56.1228395Z matrix=[[5, 3, 4, 4, 4], [3, 6, 3, 3, 3], [0, 0, 5, 0, 3], [0, 0, 7, 1, 4], [0, 0, 3, 0, 6]] determinant=1 fixed_count=32 ambient_rank=5
+2026-12-03T10:04:56.1228735Z ambient_column_0=[6, 6, 6, 5, 0, 5, 3, 6, 0, 3, 3, 5, 5, 3, 5, 3, 3, 5, 5, 6, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 3, 3, 5, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+2026-12-03T10:04:56.1229084Z ambient_column_1=[5, 5, 5, 3, 0, 3, 6, 5, 0, 6, 6, 3, 3, 6, 3, 6, 6, 3, 3, 5, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 6, 6, 3, 3, 6, 0, 0, 0, 0, 0, 0, 0, 0]
+2026-12-03T10:04:56.1229563Z ambient_column_2=[3, 3, 4, 2, 1, 1, 5, 7, 4, 5, 1, 2, 6, 2, 7, 7, 4, 7, 3, 4, 6, 4, 1, 3, 5, 5, 6, 0, 5, 3, 4, 2, 0, 7, 7, 6, 2, 6, 0, 3, 3, 5, 5, 3, 5]
+2026-12-03T10:04:56.1229912Z ambient_column_3=[6, 6, 7, 4, 1, 4, 3, 7, 1, 3, 2, 4, 5, 2, 4, 2, 2, 4, 5, 7, 0, 4, 1, 0, 0, 0, 0, 0, 0, 0, 4, 1, 3, 2, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+2026-12-03T10:04:56.1230258Z ambient_column_4=[5, 5, 1, 1, 1, 7, 6, 7, 2, 6, 4, 1, 3, 2, 2, 1, 7, 2, 0, 1, 5, 4, 1, 6, 3, 3, 5, 0, 3, 6, 4, 7, 5, 1, 2, 3, 2, 5, 0, 6, 6, 3, 3, 6, 3]
+2026-12-03T10:04:56.1230580Z enumerated_per_orientation=32768 common=[0, 513] inverse_controls=2
+2026-12-03T10:04:56.1230872Z PASS: frozen F8 coefficient descent (not a geometric or Jacobian verdict)
+2026-12-03T10:04:56.1243571Z a21a8069fbbb1a03f85fa621c43fb0004fca41371508ea822956832b07bd6471  /home/runner/work/_temp/jacobian-f8.log
+2026-12-03T10:04:56.1245491Z f8_exit=0
+2026-12-03T10:04:56.1255980Z PASS: frozen F8 coefficient descent (not a geometric or Jacobian verdict)
+2026-12-03T10:04:56.1285750Z ##[group]Run set -euo pipefail
+2026-12-03T10:04:56.1285972Z [36;1mset -euo pipefail[0m
+2026-12-03T10:04:56.1286185Z [36;1msrc=docs/session-logs/2026-12-02-jacobian-origin-jet-replay.rs[0m
+2026-12-03T10:04:56.1286488Z [36;1mreceipt=docs/session-logs/2026-12-02-jacobian-f8-execution-receipt.md[0m
+2026-12-03T10:04:56.1286782Z [36;1mproof=docs/session-logs/2026-12-02-jacobian-origin-jet-audit.md[0m
+2026-12-03T10:04:56.1287083Z [36;1mtest "$(git hash-object "$receipt")" = 9cced54a84e533205039e9e6152ec07978c7196d[0m
+2026-12-03T10:04:56.1287392Z [36;1mtest "$(git hash-object "$proof")" = b83693cd3b178942268569dcd63e7fa22af863c9[0m
+2026-12-03T10:04:56.1287644Z [36;1msha256sum "$src" "$receipt" "$proof"[0m
+2026-12-03T10:04:56.1287831Z [36;1mrustc +1.85.1 --version --verbose[0m
+2026-12-03T10:04:56.1288295Z [36;1mrustc +1.85.1 --edition=2021 -C opt-level=2 -C overflow-checks=yes -D warnings "$src" -o "$RUNNER_TEMP/jacobian-origin-jet"[0m
+2026-12-03T10:04:56.1288630Z [36;1mset +e[0m
+2026-12-03T10:04:56.1288873Z [36;1mtimeout 120s "$RUNNER_TEMP/jacobian-origin-jet" > "$RUNNER_TEMP/jacobian-origin-jet.log" 2>&1[0m
+2026-12-03T10:04:56.1289473Z [36;1mstatus=$?[0m
+2026-12-03T10:04:56.1289605Z [36;1mset -e[0m
+2026-12-03T10:04:56.1289760Z [36;1mcat "$RUNNER_TEMP/jacobian-origin-jet.log"[0m
+2026-12-03T10:04:56.1289979Z [36;1msha256sum "$RUNNER_TEMP/jacobian-origin-jet.log"[0m
+2026-12-03T10:04:56.1290181Z [36;1mecho "origin_jet_exit=$status"[0m
+2026-12-03T10:04:56.1290349Z [36;1mtest "$status" = 0[0m
+2026-12-03T10:04:56.1290647Z [36;1mgrep -Fx 'PASS: frozen origin-jet replay (not a genus-130 Jacobian verdict)' "$RUNNER_TEMP/jacobian-origin-jet.log"[0m
+2026-12-03T10:04:56.1327348Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:56.1327499Z env:
+2026-12-03T10:04:56.1327666Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:56.1327932Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:56.1328194Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:56.1328425Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:56.1328654Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:56.1328883Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:56.1329077Z ##[endgroup]
+2026-12-03T10:04:56.1422638Z 01eb8a0733547c6e5ecef9793d9e2f37830dbb549929f1601cfe282fa13f0b20  docs/session-logs/2026-12-02-jacobian-origin-jet-replay.rs
+2026-12-03T10:04:56.1423497Z e04569a54dddd61bf18ea81f3d4365e27660319590d04a2ea84193e6b60052c6  docs/session-logs/2026-12-02-jacobian-f8-execution-receipt.md
+2026-12-03T10:04:56.1424319Z 7110359d615bf82f2a5957ae9898fa6a3626454837119182557f20c8ffecf9cd  docs/session-logs/2026-12-02-jacobian-origin-jet-audit.md
+2026-12-03T10:04:56.1523819Z rustc 1.85.1 (4eb161250 2025-03-15)
+2026-12-03T10:04:56.1524175Z binary: rustc
+2026-12-03T10:04:56.1524421Z commit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181
+2026-12-03T10:04:56.1524759Z commit-date: 2025-03-15
+2026-12-03T10:04:56.1524985Z host: x86_64-unknown-linux-gnu
+2026-12-03T10:04:56.1525210Z release: 1.85.1
+2026-12-03T10:04:56.1525363Z LLVM version: 19.1.7
+2026-12-03T10:04:56.4272175Z A=101000011 A_inverse=110111111 axis_x=[4, 323, 498] axis_y=[0, 0, 0, 256, 64, 304, 340, 191, 0, 0, 384, 32, 408, 170, 0]
+2026-12-03T10:04:56.4272597Z orientation=0 id=1 jet=[0, 0, 0, 5, 0, 6] order=2
+2026-12-03T10:04:56.4272796Z orientation=0 id=1 slope=3 invariant=false
+2026-12-03T10:04:56.4272995Z orientation=0 id=2 jet=[0, 0, 0, 6, 0, 3] order=2
+2026-12-03T10:04:56.4273196Z orientation=0 id=2 slope=5 invariant=false
+2026-12-03T10:04:56.4273397Z orientation=0 id=3 jet=[0, 0, 0, 3, 0, 5] order=2
+2026-12-03T10:04:56.4273580Z orientation=0 id=3 slope=6 invariant=false
+2026-12-03T10:04:56.4273760Z orientation=0 id=4 jet=[1, 4, 7, 4, 1, 6] order=0
+2026-12-03T10:04:56.4273971Z orientation=0 id=5 jet=[1, 4, 7, 1, 1, 0] order=0
+2026-12-03T10:04:56.4274393Z orientation=0 id=6 jet=[1, 4, 7, 2, 1, 5] order=0
+2026-12-03T10:04:56.4274582Z orientation=0 id=7 jet=[1, 4, 7, 7, 1, 3] order=0
+2026-12-03T10:04:56.4274758Z orientation=0 id=8 jet=[1, 1, 1, 4, 1, 6] order=0
+2026-12-03T10:04:56.4274933Z orientation=0 id=9 jet=[1, 1, 1, 1, 1, 0] order=0
+2026-12-03T10:04:56.4275115Z orientation=0 id=10 jet=[1, 1, 1, 2, 1, 5] order=0
+2026-12-03T10:04:56.4275299Z orientation=0 id=11 jet=[1, 1, 1, 7, 1, 3] order=0
+2026-12-03T10:04:56.4275486Z orientation=0 id=12 jet=[0, 5, 6, 0, 0, 0] order=1
+2026-12-03T10:04:56.4275673Z orientation=0 id=13 jet=[0, 5, 6, 5, 0, 6] order=1
+2026-12-03T10:04:56.4275853Z orientation=0 id=14 jet=[0, 5, 6, 6, 0, 3] order=1
+2026-12-03T10:04:56.4276029Z orientation=0 id=15 jet=[0, 5, 6, 3, 0, 5] order=1
+2026-12-03T10:04:56.4276208Z orientation=0 id=16 jet=[1, 7, 2, 4, 1, 6] order=0
+2026-12-03T10:04:56.4276508Z orientation=0 id=17 jet=[1, 7, 2, 1, 1, 0] order=0
+2026-12-03T10:04:56.4276691Z orientation=0 id=18 jet=[1, 7, 2, 2, 1, 5] order=0
+2026-12-03T10:04:56.4276882Z orientation=0 id=19 jet=[1, 7, 2, 7, 1, 3] order=0
+2026-12-03T10:04:56.4277062Z orientation=0 id=20 jet=[0, 3, 5, 0, 0, 0] order=1
+2026-12-03T10:04:56.4277239Z orientation=0 id=21 jet=[0, 3, 5, 5, 0, 6] order=1
+2026-12-03T10:04:56.4277416Z orientation=0 id=22 jet=[0, 3, 5, 6, 0, 3] order=1
+2026-12-03T10:04:56.4277596Z orientation=0 id=23 jet=[0, 3, 5, 3, 0, 5] order=1
+2026-12-03T10:04:56.4277774Z orientation=0 id=24 jet=[0, 6, 3, 0, 0, 0] order=1
+2026-12-03T10:04:56.4277950Z orientation=0 id=25 jet=[0, 6, 3, 5, 0, 6] order=1
+2026-12-03T10:04:56.4278134Z orientation=0 id=26 jet=[0, 6, 3, 6, 0, 3] order=1
+2026-12-03T10:04:56.4278320Z orientation=0 id=27 jet=[0, 6, 3, 3, 0, 5] order=1
+2026-12-03T10:04:56.4278502Z orientation=0 id=28 jet=[1, 2, 4, 4, 1, 6] order=0
+2026-12-03T10:04:56.4278678Z orientation=0 id=29 jet=[1, 2, 4, 1, 1, 0] order=0
+2026-12-03T10:04:56.4278859Z orientation=0 id=30 jet=[1, 2, 4, 2, 1, 5] order=0
+2026-12-03T10:04:56.4279036Z orientation=0 id=31 jet=[1, 2, 4, 7, 1, 3] order=0
+2026-12-03T10:04:56.4279385Z orientation=1 id=1 jet=[0, 0, 0, 6, 0, 5] order=2
+2026-12-03T10:04:56.4279567Z orientation=1 id=1 slope=4 invariant=true
+2026-12-03T10:04:56.4279748Z orientation=1 id=2 jet=[0, 0, 0, 5, 0, 3] order=2
+2026-12-03T10:04:56.4279924Z orientation=1 id=2 slope=2 invariant=true
+2026-12-03T10:04:56.4280096Z orientation=1 id=3 jet=[0, 0, 0, 3, 0, 6] order=2
+2026-12-03T10:04:56.4280272Z orientation=1 id=3 slope=7 invariant=true
+2026-12-03T10:04:56.4280444Z orientation=1 id=4 jet=[1, 7, 4, 7, 1, 5] order=0
+2026-12-03T10:04:56.4280628Z orientation=1 id=5 jet=[1, 7, 4, 1, 1, 0] order=0
+2026-12-03T10:04:56.4280813Z orientation=1 id=6 jet=[1, 7, 4, 2, 1, 6] order=0
+2026-12-03T10:04:56.4280994Z orientation=1 id=7 jet=[1, 7, 4, 4, 1, 3] order=0
+2026-12-03T10:04:56.4281169Z orientation=1 id=8 jet=[1, 1, 1, 7, 1, 5] order=0
+2026-12-03T10:04:56.4281348Z orientation=1 id=9 jet=[1, 1, 1, 1, 1, 0] order=0
+2026-12-03T10:04:56.4281527Z orientation=1 id=10 jet=[1, 1, 1, 2, 1, 6] order=0
+2026-12-03T10:04:56.4281712Z orientation=1 id=11 jet=[1, 1, 1, 4, 1, 3] order=0
+2026-12-03T10:04:56.4281908Z orientation=1 id=12 jet=[0, 6, 5, 0, 0, 0] order=1
+2026-12-03T10:04:56.4282100Z orientation=1 id=13 jet=[0, 6, 5, 6, 0, 5] order=1
+2026-12-03T10:04:56.4282280Z orientation=1 id=14 jet=[0, 6, 5, 5, 0, 3] order=1
+2026-12-03T10:04:56.4282457Z orientation=1 id=15 jet=[0, 6, 5, 3, 0, 6] order=1
+2026-12-03T10:04:56.4282635Z orientation=1 id=16 jet=[1, 4, 2, 7, 1, 5] order=0
+2026-12-03T10:04:56.4282812Z orientation=1 id=17 jet=[1, 4, 2, 1, 1, 0] order=0
+2026-12-03T10:04:56.4282991Z orientation=1 id=18 jet=[1, 4, 2, 2, 1, 6] order=0
+2026-12-03T10:04:56.4283167Z orientation=1 id=19 jet=[1, 4, 2, 4, 1, 3] order=0
+2026-12-03T10:04:56.4283350Z orientation=1 id=20 jet=[0, 3, 6, 0, 0, 0] order=1
+2026-12-03T10:04:56.4283555Z orientation=1 id=21 jet=[0, 3, 6, 6, 0, 5] order=1
+2026-12-03T10:04:56.4283736Z orientation=1 id=22 jet=[0, 3, 6, 5, 0, 3] order=1
+2026-12-03T10:04:56.4283912Z orientation=1 id=23 jet=[0, 3, 6, 3, 0, 6] order=1
+2026-12-03T10:04:56.4284216Z orientation=1 id=24 jet=[0, 5, 3, 0, 0, 0] order=1
+2026-12-03T10:04:56.4284395Z orientation=1 id=25 jet=[0, 5, 3, 6, 0, 5] order=1
+2026-12-03T10:04:56.4284571Z orientation=1 id=26 jet=[0, 5, 3, 5, 0, 3] order=1
+2026-12-03T10:04:56.4284748Z orientation=1 id=27 jet=[0, 5, 3, 3, 0, 6] order=1
+2026-12-03T10:04:56.4284926Z orientation=1 id=28 jet=[1, 2, 7, 7, 1, 5] order=0
+2026-12-03T10:04:56.4285212Z orientation=1 id=29 jet=[1, 2, 7, 1, 1, 0] order=0
+2026-12-03T10:04:56.4285493Z orientation=1 id=30 jet=[1, 2, 7, 2, 1, 6] order=0
+2026-12-03T10:04:56.4285770Z orientation=1 id=31 jet=[1, 2, 7, 4, 1, 3] order=0
+2026-12-03T10:04:56.4286095Z counts=[[16, 12, 3, 0], [16, 12, 3, 0]] slopes=[[3, 5, 6], [4, 2, 7]] tangent_pass=[0, 3] pole_drop_rejected=62
+2026-12-03T10:04:56.4286394Z PASS: frozen origin-jet replay (not a genus-130 Jacobian verdict)
+2026-12-03T10:04:56.4286970Z 3ab3ae82805e76183e299fefa0554b3534c197b9184164baee14fbae5ce0cfcc  /home/runner/work/_temp/jacobian-origin-jet.log
+2026-12-03T10:04:56.4287567Z origin_jet_exit=0
+2026-12-03T10:04:56.4298303Z PASS: frozen origin-jet replay (not a genus-130 Jacobian verdict)
+2026-12-03T10:04:56.4330660Z ##[group]Run src=docs/session-logs/2026-12-02-jacobian-cubic-cusp-replay.rs
+2026-12-03T10:04:56.4331014Z [36;1msrc=docs/session-logs/2026-12-02-jacobian-cubic-cusp-replay.rs[0m
+2026-12-03T10:04:56.4331307Z [36;1mreceipt=docs/session-logs/2026-12-02-jacobian-f8-execution-receipt.md[0m
+2026-12-03T10:04:56.4331605Z [36;1mproof=docs/session-logs/2026-12-02-jacobian-double-tangent-cusps.md[0m
+2026-12-03T10:04:56.4331896Z [36;1mbaseline=docs/session-logs/2026-12-02-jacobian-origin-jet-replay.rs[0m
+2026-12-03T10:04:56.4332201Z [36;1mtest "$(git hash-object "$receipt")" = 9cced54a84e533205039e9e6152ec07978c7196d[0m
+2026-12-03T10:04:56.4332507Z [36;1mtest "$(git hash-object "$proof")" = b53f0f9e9b57cde5315e47fcc75e52160e39ac5c[0m
+2026-12-03T10:04:56.4332830Z [36;1mtest "$(git hash-object "$baseline")" = ac6a62e75dbbfc6c1124fcc563cb607f548d6b45[0m
+2026-12-03T10:04:56.4333109Z [36;1msha256sum "$src" "$receipt" "$proof" "$baseline"[0m
+2026-12-03T10:04:56.4333330Z [36;1mrustc +1.85.1 --version --verbose[0m
+2026-12-03T10:04:56.4333662Z [36;1mrustc +1.85.1 --edition=2021 -C opt-level=2 -C overflow-checks=yes -D warnings "$src" -o "$RUNNER_TEMP/jacobian-cubic-cusp"[0m
+2026-12-03T10:04:56.4333970Z [36;1mset +e[0m
+2026-12-03T10:04:56.4334209Z [36;1mtimeout 120s "$RUNNER_TEMP/jacobian-cubic-cusp" > "$RUNNER_TEMP/jacobian-cubic-cusp.log" 2>&1[0m
+2026-12-03T10:04:56.4334472Z [36;1mstatus=$?[0m
+2026-12-03T10:04:56.4334597Z [36;1mset -e[0m
+2026-12-03T10:04:56.4334749Z [36;1mcat "$RUNNER_TEMP/jacobian-cubic-cusp.log"[0m
+2026-12-03T10:04:56.4334960Z [36;1msha256sum "$RUNNER_TEMP/jacobian-cubic-cusp.log"[0m
+2026-12-03T10:04:56.4335156Z [36;1mecho "cubic_cusp_exit=$status"[0m
+2026-12-03T10:04:56.4335328Z [36;1mtest "$status" = 0[0m
+2026-12-03T10:04:56.4335621Z [36;1mgrep -Fx 'PASS: frozen cubic cusp replay (not a genus-130 Jacobian verdict)' "$RUNNER_TEMP/jacobian-cubic-cusp.log"[0m
+2026-12-03T10:04:56.4376061Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:56.4376230Z env:
+2026-12-03T10:04:56.4376418Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:56.4376681Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:56.4376932Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:56.4377158Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:56.4377382Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:56.4377606Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:56.4377802Z ##[endgroup]
+2026-12-03T10:04:56.4491145Z d8289c4dac5c8010a28faa4104f35f9afd0fdf0ff2306c5da77dbcc095fc3e0d  docs/session-logs/2026-12-02-jacobian-cubic-cusp-replay.rs
+2026-12-03T10:04:56.4492030Z e04569a54dddd61bf18ea81f3d4365e27660319590d04a2ea84193e6b60052c6  docs/session-logs/2026-12-02-jacobian-f8-execution-receipt.md
+2026-12-03T10:04:56.4492880Z 24f10790b894b6e947bff02d11728d409c33227c1f3e7d910dd764ff322d2fea  docs/session-logs/2026-12-02-jacobian-double-tangent-cusps.md
+2026-12-03T10:04:56.4493385Z 01eb8a0733547c6e5ecef9793d9e2f37830dbb549929f1601cfe282fa13f0b20  docs/session-logs/2026-12-02-jacobian-origin-jet-replay.rs
+2026-12-03T10:04:56.4592841Z rustc 1.85.1 (4eb161250 2025-03-15)
+2026-12-03T10:04:56.4593155Z binary: rustc
+2026-12-03T10:04:56.4593400Z commit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181
+2026-12-03T10:04:56.4593703Z commit-date: 2025-03-15
+2026-12-03T10:04:56.4593928Z host: x86_64-unknown-linux-gnu
+2026-12-03T10:04:56.4594152Z release: 1.85.1
+2026-12-03T10:04:56.4594346Z LLVM version: 19.1.7
+2026-12-03T10:04:56.7673850Z A=101000011 A_inverse=110111111 axis_x=[4, 323, 498] axis_y=[0, 0, 0, 256, 64, 304, 340, 191, 0, 0, 384, 32, 408, 170, 0]
+2026-12-03T10:04:56.7674520Z orientation=0 id=1 jet=[0, 0, 0, 5, 0, 6] order=2
+2026-12-03T10:04:56.7674774Z orientation=0 id=1 cubic=[0, 6, 5, 0] tangent_restriction=6 zero_cubic_control=0
+2026-12-03T10:04:56.7675015Z orientation=0 id=1 slope=3 invariant=false
+2026-12-03T10:04:56.7675340Z orientation=0 id=2 jet=[0, 0, 0, 6, 0, 3] order=2
+2026-12-03T10:04:56.7675572Z orientation=0 id=2 cubic=[0, 3, 6, 0] tangent_restriction=3 zero_cubic_control=0
+2026-12-03T10:04:56.7675803Z orientation=0 id=2 slope=5 invariant=false
+2026-12-03T10:04:56.7675982Z orientation=0 id=3 jet=[0, 0, 0, 3, 0, 5] order=2
+2026-12-03T10:04:56.7676210Z orientation=0 id=3 cubic=[0, 5, 3, 0] tangent_restriction=5 zero_cubic_control=0
+2026-12-03T10:04:56.7676438Z orientation=0 id=3 slope=6 invariant=false
+2026-12-03T10:04:56.7676613Z orientation=0 id=4 jet=[1, 4, 7, 4, 1, 6] order=0
+2026-12-03T10:04:56.7676793Z orientation=0 id=5 jet=[1, 4, 7, 1, 1, 0] order=0
+2026-12-03T10:04:56.7676971Z orientation=0 id=6 jet=[1, 4, 7, 2, 1, 5] order=0
+2026-12-03T10:04:56.7677157Z orientation=0 id=7 jet=[1, 4, 7, 7, 1, 3] order=0
+2026-12-03T10:04:56.7677335Z orientation=0 id=8 jet=[1, 1, 1, 4, 1, 6] order=0
+2026-12-03T10:04:56.7677514Z orientation=0 id=9 jet=[1, 1, 1, 1, 1, 0] order=0
+2026-12-03T10:04:56.7677701Z orientation=0 id=10 jet=[1, 1, 1, 2, 1, 5] order=0
+2026-12-03T10:04:56.7677890Z orientation=0 id=11 jet=[1, 1, 1, 7, 1, 3] order=0
+2026-12-03T10:04:56.7678074Z orientation=0 id=12 jet=[0, 5, 6, 0, 0, 0] order=1
+2026-12-03T10:04:56.7678252Z orientation=0 id=13 jet=[0, 5, 6, 5, 0, 6] order=1
+2026-12-03T10:04:56.7678432Z orientation=0 id=14 jet=[0, 5, 6, 6, 0, 3] order=1
+2026-12-03T10:04:56.7678612Z orientation=0 id=15 jet=[0, 5, 6, 3, 0, 5] order=1
+2026-12-03T10:04:56.7678820Z orientation=0 id=16 jet=[1, 7, 2, 4, 1, 6] order=0
+2026-12-03T10:04:56.7678999Z orientation=0 id=17 jet=[1, 7, 2, 1, 1, 0] order=0
+2026-12-03T10:04:56.7679333Z orientation=0 id=18 jet=[1, 7, 2, 2, 1, 5] order=0
+2026-12-03T10:04:56.7679513Z orientation=0 id=19 jet=[1, 7, 2, 7, 1, 3] order=0
+2026-12-03T10:04:56.7679697Z orientation=0 id=20 jet=[0, 3, 5, 0, 0, 0] order=1
+2026-12-03T10:04:56.7679880Z orientation=0 id=21 jet=[0, 3, 5, 5, 0, 6] order=1
+2026-12-03T10:04:56.7680060Z orientation=0 id=22 jet=[0, 3, 5, 6, 0, 3] order=1
+2026-12-03T10:04:56.7680247Z orientation=0 id=23 jet=[0, 3, 5, 3, 0, 5] order=1
+2026-12-03T10:04:56.7680425Z orientation=0 id=24 jet=[0, 6, 3, 0, 0, 0] order=1
+2026-12-03T10:04:56.7680627Z orientation=0 id=25 jet=[0, 6, 3, 5, 0, 6] order=1
+2026-12-03T10:04:56.7680810Z orientation=0 id=26 jet=[0, 6, 3, 6, 0, 3] order=1
+2026-12-03T10:04:56.7680989Z orientation=0 id=27 jet=[0, 6, 3, 3, 0, 5] order=1
+2026-12-03T10:04:56.7681168Z orientation=0 id=28 jet=[1, 2, 4, 4, 1, 6] order=0
+2026-12-03T10:04:56.7681349Z orientation=0 id=29 jet=[1, 2, 4, 1, 1, 0] order=0
+2026-12-03T10:04:56.7681530Z orientation=0 id=30 jet=[1, 2, 4, 2, 1, 5] order=0
+2026-12-03T10:04:56.7681707Z orientation=0 id=31 jet=[1, 2, 4, 7, 1, 3] order=0
+2026-12-03T10:04:56.7681885Z orientation=1 id=1 jet=[0, 0, 0, 6, 0, 5] order=2
+2026-12-03T10:04:56.7682115Z orientation=1 id=1 cubic=[0, 5, 6, 0] tangent_restriction=3 zero_cubic_control=0
+2026-12-03T10:04:56.7682344Z orientation=1 id=1 slope=4 invariant=true
+2026-12-03T10:04:56.7682524Z orientation=1 id=2 jet=[0, 0, 0, 5, 0, 3] order=2
+2026-12-03T10:04:56.7682747Z orientation=1 id=2 cubic=[0, 3, 5, 0] tangent_restriction=6 zero_cubic_control=0
+2026-12-03T10:04:56.7682972Z orientation=1 id=2 slope=2 invariant=true
+2026-12-03T10:04:56.7683147Z orientation=1 id=3 jet=[0, 0, 0, 3, 0, 6] order=2
+2026-12-03T10:04:56.7683369Z orientation=1 id=3 cubic=[0, 6, 3, 0] tangent_restriction=5 zero_cubic_control=0
+2026-12-03T10:04:56.7683592Z orientation=1 id=3 slope=7 invariant=true
+2026-12-03T10:04:56.7683765Z orientation=1 id=4 jet=[1, 7, 4, 7, 1, 5] order=0
+2026-12-03T10:04:56.7683944Z orientation=1 id=5 jet=[1, 7, 4, 1, 1, 0] order=0
+2026-12-03T10:04:56.7684123Z orientation=1 id=6 jet=[1, 7, 4, 2, 1, 6] order=0
+2026-12-03T10:04:56.7684304Z orientation=1 id=7 jet=[1, 7, 4, 4, 1, 3] order=0
+2026-12-03T10:04:56.7684597Z orientation=1 id=8 jet=[1, 1, 1, 7, 1, 5] order=0
+2026-12-03T10:04:56.7684774Z orientation=1 id=9 jet=[1, 1, 1, 1, 1, 0] order=0
+2026-12-03T10:04:56.7684952Z orientation=1 id=10 jet=[1, 1, 1, 2, 1, 6] order=0
+2026-12-03T10:04:56.7685283Z orientation=1 id=11 jet=[1, 1, 1, 4, 1, 3] order=0
+2026-12-03T10:04:56.7685466Z orientation=1 id=12 jet=[0, 6, 5, 0, 0, 0] order=1
+2026-12-03T10:04:56.7685646Z orientation=1 id=13 jet=[0, 6, 5, 6, 0, 5] order=1
+2026-12-03T10:04:56.7685828Z orientation=1 id=14 jet=[0, 6, 5, 5, 0, 3] order=1
+2026-12-03T10:04:56.7686010Z orientation=1 id=15 jet=[0, 6, 5, 3, 0, 6] order=1
+2026-12-03T10:04:56.7686380Z orientation=1 id=16 jet=[1, 4, 2, 7, 1, 5] order=0
+2026-12-03T10:04:56.7686689Z orientation=1 id=17 jet=[1, 4, 2, 1, 1, 0] order=0
+2026-12-03T10:04:56.7686943Z orientation=1 id=18 jet=[1, 4, 2, 2, 1, 6] order=0
+2026-12-03T10:04:56.7687248Z orientation=1 id=19 jet=[1, 4, 2, 4, 1, 3] order=0
+2026-12-03T10:04:56.7703184Z orientation=1 id=20 jet=[0, 3, 6, 0, 0, 0] order=1
+2026-12-03T10:04:56.7703520Z orientation=1 id=21 jet=[0, 3, 6, 6, 0, 5] order=1
+2026-12-03T10:04:56.7703815Z orientation=1 id=22 jet=[0, 3, 6, 5, 0, 3] order=1
+2026-12-03T10:04:56.7704107Z orientation=1 id=23 jet=[0, 3, 6, 3, 0, 6] order=1
+2026-12-03T10:04:56.7704403Z orientation=1 id=24 jet=[0, 5, 3, 0, 0, 0] order=1
+2026-12-03T10:04:56.7704706Z orientation=1 id=25 jet=[0, 5, 3, 6, 0, 5] order=1
+2026-12-03T10:04:56.7705041Z orientation=1 id=26 jet=[0, 5, 3, 5, 0, 3] order=1
+2026-12-03T10:04:56.7705437Z orientation=1 id=27 jet=[0, 5, 3, 3, 0, 6] order=1
+2026-12-03T10:04:56.7705881Z orientation=1 id=28 jet=[1, 2, 7, 7, 1, 5] order=0
+2026-12-03T10:04:56.7706203Z orientation=1 id=29 jet=[1, 2, 7, 1, 1, 0] order=0
+2026-12-03T10:04:56.7706492Z orientation=1 id=30 jet=[1, 2, 7, 2, 1, 6] order=0
+2026-12-03T10:04:56.7706784Z orientation=1 id=31 jet=[1, 2, 7, 4, 1, 3] order=0
+2026-12-03T10:04:56.7707198Z counts=[[16, 12, 3, 0], [16, 12, 3, 0]] slopes=[[3, 5, 6], [4, 2, 7]] tangent_pass=[0, 3] pole_drop_rejected=62
+2026-12-03T10:04:56.7707646Z cubic_restrictions=[[6, 3, 5], [3, 6, 5]] cubic_compares=24
+2026-12-03T10:04:56.7708043Z PASS: frozen cubic cusp replay (not a genus-130 Jacobian verdict)
+2026-12-03T10:04:56.7708654Z 734fc1da45b068e394cd5f036bf40089e78bd17ebf35fbdeba4fe049cbf10af5  /home/runner/work/_temp/jacobian-cubic-cusp.log
+2026-12-03T10:04:56.7709407Z cubic_cusp_exit=0
+2026-12-03T10:04:56.7718363Z PASS: frozen cubic cusp replay (not a genus-130 Jacobian verdict)
+2026-12-03T10:04:56.7757148Z ##[group]Run rustup toolchain install 1.90.0 --profile minimal --no-self-update
+2026-12-03T10:04:56.7757722Z [36;1mrustup toolchain install 1.90.0 --profile minimal --no-self-update[0m
+2026-12-03T10:04:56.7758266Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-quintic-hasse-witt-20261202/controls.rs[0m
+2026-12-03T10:04:56.7758721Z [36;1msha256sum "$src"[0m
+2026-12-03T10:04:56.7759463Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/quintic-hasse-witt"[0m
+2026-12-03T10:04:56.7760102Z [36;1mtimeout 90s "$RUNNER_TEMP/quintic-hasse-witt" --nocapture --test-threads=1[0m
+2026-12-03T10:04:56.7801135Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:56.7801383Z env:
+2026-12-03T10:04:56.7801641Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:56.7802060Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:56.7802501Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:56.7802860Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:56.7803215Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:56.7803451Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:56.7803651Z ##[endgroup]
+2026-12-03T10:04:56.8259742Z info: syncing channel updates for 1.90.0-x86_64-unknown-linux-gnu
+2026-12-03T10:04:56.8650956Z 
+2026-12-03T10:04:56.8723644Z   1.90.0-x86_64-unknown-linux-gnu unchanged - rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T10:04:56.8724479Z 
+2026-12-03T10:04:56.8766258Z 1540a343481bbc02b3927f8079385b31b04002c677c0d0705bc2bcd6d8f10aa8  research/ecc2k130-nongalois-followup/sign-quintic-hasse-witt-20261202/controls.rs
+2026-12-03T10:04:57.1636329Z 
+2026-12-03T10:04:57.1636868Z running 2 tests
+2026-12-03T10:04:57.1638172Z test tests::integral_equations_and_series ... ok
+2026-12-03T10:04:57.1645062Z test tests::rational_primary_fixed_dimensions ... E genus=1 p_rank=1 rational_fixed=1 F_columns=[1]
+2026-12-03T10:04:57.1645636Z Cprime genus=11 p_rank=4 rational_fixed=2 F_columns=[1, 4, 80, 200, 94, 240, 3, 90, 200, 3e, 28]
+2026-12-03T10:04:57.1646161Z Dprime genus=11 p_rank=6 rational_fixed=2 F_columns=[1, 2a3, 8, 2a0, 23, aa, 21, 89, 220, 81, 201]
+2026-12-03T10:04:57.1647589Z Yprime genus=51 p_rank=22 rational_fixed=3 F_columns=[1, 4, 80, 200, 94, 240, 3, 90, 200, 3e, 28, 15151a00896, 404f9c400, 10102619b2, 4040945524, 10000514404, 410000, 15050008082, 1fcfc01e200, 1313009802, 4a4a005082, 12828014282, a0a0010000, 8080000200, 8884, 2240, 8033, 88a4, aa84, 8003, 2200, 8003, 51000015, 4000600, 5000019b, 11000535, 55000415, 1000003f, 44000028, 1000003f, 40000028, 2a20000000002, 80000000000, 2a0000000002d, 22000000000a, aa0000000043, 200000000031, 880000000061, 2200000000030, 800000000021, 2000000000001]
+2026-12-03T10:04:57.1648551Z relative_rational_fixed=1 rational_primary=nonsplit
+2026-12-03T10:04:57.1648734Z ok
+2026-12-03T10:04:57.1648799Z 
+2026-12-03T10:04:57.1648949Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T10:04:57.1649315Z 
+2026-12-03T10:04:57.1673828Z ##[group]Run src=research/ecc2k130-nongalois-followup/sign-quintic-naturality-20261202/controls.rs
+2026-12-03T10:04:57.1674250Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-quintic-naturality-20261202/controls.rs[0m
+2026-12-03T10:04:57.1674517Z [36;1msha256sum "$src"[0m
+2026-12-03T10:04:57.1674807Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/quintic-naturality"[0m
+2026-12-03T10:04:57.1675201Z [36;1mtimeout 90s "$RUNNER_TEMP/quintic-naturality" --nocapture --test-threads=1[0m
+2026-12-03T10:04:57.1710889Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:57.1711038Z env:
+2026-12-03T10:04:57.1711202Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:57.1711458Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:57.1711703Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:57.1711945Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:57.1712164Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:57.1712387Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:57.1712578Z ##[endgroup]
+2026-12-03T10:04:57.1771765Z 7066eaf56b5018a78c959254f0dbfa0f6123c9c63eb7131bb4b93d0b88de0c1c  research/ecc2k130-nongalois-followup/sign-quintic-naturality-20261202/controls.rs
+2026-12-03T10:04:57.4022908Z 
+2026-12-03T10:04:57.4023432Z running 2 tests
+2026-12-03T10:04:57.4024744Z test tests::full_frozen_naturality ... P_columns=[1, 20000000081, 40000000100, 80000000200, 100000000413, 200000000033, 400000000040, 800000000020, 1000000000040, 2000000000000, 4000000000000] rank=11 naturality=11/11
+2026-12-03T10:04:57.4025367Z ok
+2026-12-03T10:04:57.4025892Z test tests::matched_rejection_controls ... single_column_corruptions_rejected=11/11 rank_deficient_rejected=1/1
+2026-12-03T10:04:57.4027746Z ok
+2026-12-03T10:04:57.4027846Z 
+2026-12-03T10:04:57.4028147Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T10:04:57.4028349Z 
+2026-12-03T10:04:57.4058187Z ##[group]Run src=research/ecc2k130-nongalois-followup/sign-quintic-degree5-branch-20261202/controls.rs
+2026-12-03T10:04:57.4058649Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-quintic-degree5-branch-20261202/controls.rs[0m
+2026-12-03T10:04:57.4058933Z [36;1msha256sum "$src"[0m
+2026-12-03T10:04:57.4059554Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/quintic-degree5"[0m
+2026-12-03T10:04:57.4059941Z [36;1mtimeout 90s "$RUNNER_TEMP/quintic-degree5" --nocapture --test-threads=1[0m
+2026-12-03T10:04:57.4097734Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:57.4097899Z env:
+2026-12-03T10:04:57.4098074Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:57.4098340Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:57.4098596Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:57.4098851Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:57.4099104Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:57.4099509Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:57.4099704Z ##[endgroup]
+2026-12-03T10:04:57.4164553Z 20b1cabfa10d5877b1cc18c041a009bc66a0e6350b7067070af4f4abeb9419a8  research/ecc2k130-nongalois-followup/sign-quintic-degree5-branch-20261202/controls.rs
+2026-12-03T10:04:57.6136202Z 
+2026-12-03T10:04:57.6136779Z running 2 tests
+2026-12-03T10:04:57.6137167Z test tests::exact_spectrum ... m=1 E=4 C=4 branches=0 Lcoef=1
+2026-12-03T10:04:57.6137388Z m=2 E=8 C=8 branches=0 Lcoef=2
+2026-12-03T10:04:57.6137545Z m=3 E=4 C=4 branches=0 Lcoef=0
+2026-12-03T10:04:57.6137703Z m=4 E=16 C=36 branches=0 Lcoef=5
+2026-12-03T10:04:57.6137859Z m=5 E=44 C=39 branches=5 Lcoef=4
+2026-12-03T10:04:57.6138009Z m=6 E=56 C=26 branches=0 Lcoef=4
+2026-12-03T10:04:57.6138864Z m=7 E=116 C=116 branches=0 Lcoef=-7
+2026-12-03T10:04:57.6149554Z m=8 E=288 C=412 branches=0 Lcoef=18
+2026-12-03T10:04:57.6172330Z m=9 E=508 C=553 branches=0 Lcoef=28
+2026-12-03T10:04:57.6289583Z m=10 E=968 C=1173 branches=5 Lcoef=52
+2026-12-03T10:04:57.6803728Z m=11 E=2116 C=2061 branches=0 Lcoef=-4
+2026-12-03T10:04:57.6804076Z p_rank_C=7 L_C_mod2=0x93 relative_mod2=0x71 phi5_multiplicity=0
+2026-12-03T10:04:57.6804703Z ok
+2026-12-03T10:04:57.6807046Z test tests::matched_polynomial_controls ... ok
+2026-12-03T10:04:57.6807210Z 
+2026-12-03T10:04:57.6807367Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+2026-12-03T10:04:57.6807571Z 
+2026-12-03T10:04:57.6835477Z ##[group]Run src=research/ecc2k130-nongalois-followup/sign-quintic-order31-matrix-20261202/controls.rs
+2026-12-03T10:04:57.6836197Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-quintic-order31-matrix-20261202/controls.rs[0m
+2026-12-03T10:04:57.6836474Z [36;1msha256sum "$src"[0m
+2026-12-03T10:04:57.6836769Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/quintic-order31"[0m
+2026-12-03T10:04:57.6837145Z [36;1mtimeout 90s "$RUNNER_TEMP/quintic-order31" --nocapture --test-threads=1[0m
+2026-12-03T10:04:57.6872881Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:57.6873031Z env:
+2026-12-03T10:04:57.6873197Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:57.6873462Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:57.6873713Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:57.6873952Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:57.6874178Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:57.6874406Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:57.6874599Z ##[endgroup]
+2026-12-03T10:04:57.6938651Z 2f2c79fedaf7b74639e2fc62635f5774f45290d842f72b1407e78ea40185d4cd  research/ecc2k130-nongalois-followup/sign-quintic-order31-matrix-20261202/controls.rs
+2026-12-03T10:04:58.0570526Z 
+2026-12-03T10:04:58.0571008Z running 3 tests
+2026-12-03T10:04:58.0578764Z test tests::geometric_primary_and_naturality ... E genus=1 p_rank=1 rational_fixed=1 h_nullities=(0, 0) F_columns=[1]
+2026-12-03T10:04:58.0579593Z Cdouble genus=11 p_rank=7 rational_fixed=2 h_nullities=(5, 5) F_columns=[1, 4, 80, 200, 97, 243, 3, ee, 27e, 16, 28]
+2026-12-03T10:04:58.0580551Z Ddouble genus=11 p_rank=6 rational_fixed=2 h_nullities=(0, 0) F_columns=[1, 2a1, 2a2, 2a, 82, 222, 201, 8, 20, 81, 201]
+2026-12-03T10:04:58.0582011Z Ydouble genus=51 p_rank=28 rational_fixed=4 h_nullities=(5, 10) F_columns=[1, 4, 80, 200, 97, 243, 3, ee, 27e, 16, 28, 15151ff7760, 40436fff6, 101012cc96, 4040451124, 10000104404, 410000, 17f7f01f802, 1b1b00d880, 18989004a80, 2222011082, 8888004082, 2020010000, 8080000200, 8073, 88b7, aa94, 8a4, 8887, 0, 2203, 8003, 500007b3, 510005e6, 150004b9, 41000175, 11000442, 0, 400007f, 10000017, 40000028, 2a0000000004c, 2a2000000004e, 2a0000000076, 82000000004b, 2220000000053, 2000000000001, 80000000030, 200000000010, 800000000021, 2000000000001]
+2026-12-03T10:04:58.0583633Z P_columns=[1, 200000000d2, 40000000133, 80000000273, 100000000453, 200000000013, 400000000000, 800000000020, 1000000000040, 2000000000000, 4000000000000] rank=11 naturality=11/11
+2026-12-03T10:04:58.0584294Z relative_h_nullity=5 order31_primary=nonsplit
+2026-12-03T10:04:58.0584563Z ok
+2026-12-03T10:04:58.0584819Z test tests::integral_equations_and_series ... ok
+2026-12-03T10:04:58.0585249Z test tests::matched_primary_controls ... matched split=(10,10) nonsplit=(5,10) absent=(0,0)
+2026-12-03T10:04:58.0585542Z ok
+2026-12-03T10:04:58.0585606Z 
+2026-12-03T10:04:58.0585752Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T10:04:58.0585948Z 
+2026-12-03T10:04:58.0614705Z ##[group]Run src=research/ecc2k130-nongalois-followup/sign-quintic-order31-twist-20261202/controls.rs
+2026-12-03T10:04:58.0615140Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-quintic-order31-twist-20261202/controls.rs[0m
+2026-12-03T10:04:58.0615415Z [36;1msha256sum "$src"[0m
+2026-12-03T10:04:58.0615705Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/order31-twist"[0m
+2026-12-03T10:04:58.0616076Z [36;1mtimeout 90s "$RUNNER_TEMP/order31-twist" --nocapture --test-threads=1[0m
+2026-12-03T10:04:58.0652911Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:58.0653064Z env:
+2026-12-03T10:04:58.0653225Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:58.0653477Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:58.0653723Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:58.0653965Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:58.0654186Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:58.0654407Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:58.0654598Z ##[endgroup]
+2026-12-03T10:04:58.0725598Z d1464f64e9320e33e0459b6e6682aee312b1d0fe446a0c3fcc269fd88baab647  research/ecc2k130-nongalois-followup/sign-quintic-order31-twist-20261202/controls.rs
+2026-12-03T10:04:58.6960094Z 
+2026-12-03T10:04:58.6960660Z running 5 tests
+2026-12-03T10:04:58.6976214Z test tests::geometric_constant_twist_and_scalar ... deck D=[1, 3, 4, 9, 10, 21, 41, 81, 101, 201, 401] deck Y=[1, 2, 4, 8, 10, 20, 40, 80, 100, 200, 400, 815, 102b, 2043, 4003, 8003, 10000, 20092, 40126, 8024e, 100406, 200006, 400000, 800008, 1000040, 2000015, 400003d, 8000055, 10000015, 20000000, 40000028, 80000040, 100000640, 200000092, 4000005b2, 8000002d2, 1000000492, 2000000000, 4000000120, 8000000240, 10000000400, 20000000001, 40000000000, 80000000001, 100000000000, 200000000001, 400000000001, 800000000001, 1000000000001, 2000000000001, 4000000000001]
+2026-12-03T10:04:58.6977879Z twist D=[1, 2a0, 2a2, 2b, 82, 223, 200, 9, 21, 80, 200] twist Y=[1, 4, 80, 200, 97, 243, 3, ee, 27e, 16, 28, 15151ff7776, 40436ffb0, 101012cc90, 4040451121, 10000104401, 410000, 17f7f01f87f, 1b1b00d839, 18989004811, 222201102e, 8888004006, 2020010000, 8080000000, 8070, 88a1, aac1, 8b1, 8891, 0, 2240, 8000, 5000078e, 5100059b, 150004d1, 4100011d, 11000417, 0, 4000042, 10000002, 40000000, 2a0000000004d, 2a2000000004e, 2a0000000077, 82000000004b, 2220000000052, 2000000000000, 80000000031, 200000000011, 800000000020, 2000000000000]
+2026-12-03T10:04:58.6979072Z matched geometric scalar=0x19 twisted=0x18 delta=0x5 twisted_delta=0x10 nullities=(5, 10)
+2026-12-03T10:04:58.6979485Z ok
+2026-12-03T10:04:58.6983339Z test tests::geometric_primary_and_naturality ... E genus=1 p_rank=1 rational_fixed=1 h_nullities=(0, 0) F_columns=[1]
+2026-12-03T10:04:58.6983912Z Cdouble genus=11 p_rank=7 rational_fixed=2 h_nullities=(5, 5) F_columns=[1, 4, 80, 200, 97, 243, 3, ee, 27e, 16, 28]
+2026-12-03T10:04:58.6984598Z Ddouble genus=11 p_rank=6 rational_fixed=2 h_nullities=(0, 0) F_columns=[1, 2a1, 2a2, 2a, 82, 222, 201, 8, 20, 81, 201]
+2026-12-03T10:04:58.6986313Z Ydouble genus=51 p_rank=28 rational_fixed=4 h_nullities=(5, 10) F_columns=[1, 4, 80, 200, 97, 243, 3, ee, 27e, 16, 28, 15151ff7760, 40436fff6, 101012cc96, 4040451124, 10000104404, 410000, 17f7f01f802, 1b1b00d880, 18989004a80, 2222011082, 8888004082, 2020010000, 8080000200, 8073, 88b7, aa94, 8a4, 8887, 0, 2203, 8003, 500007b3, 510005e6, 150004b9, 41000175, 11000442, 0, 400007f, 10000017, 40000028, 2a0000000004c, 2a2000000004e, 2a0000000076, 82000000004b, 2220000000053, 2000000000001, 80000000030, 200000000010, 800000000021, 2000000000001]
+2026-12-03T10:04:58.6988338Z P_columns=[1, 200000000d2, 40000000133, 80000000273, 100000000453, 200000000013, 400000000000, 800000000020, 1000000000040, 2000000000000, 4000000000000] rank=11 naturality=11/11
+2026-12-03T10:04:58.6989039Z relative_h_nullity=5 order31_primary=nonsplit
+2026-12-03T10:04:58.6989397Z ok
+2026-12-03T10:04:58.6989540Z test tests::integral_equations_and_series ... ok
+2026-12-03T10:04:58.6989812Z test tests::matched_primary_controls ... matched split=(10,10) nonsplit=(5,10) absent=(0,0)
+2026-12-03T10:04:58.6990056Z ok
+2026-12-03T10:04:58.6990242Z test tests::matched_scalar_controls ... matched scalar=0x0 twisted=0x1 delta=0x0
+2026-12-03T10:04:58.6990508Z matched scalar=0x1 twisted=0x0 delta=0x15
+2026-12-03T10:04:58.6990782Z matched scalar=0x2 twisted=0x3 delta=0x17
+2026-12-03T10:04:58.6991025Z ok
+2026-12-03T10:04:58.6991120Z 
+2026-12-03T10:04:58.6991347Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T10:04:58.6991652Z 
+2026-12-03T10:04:58.7021536Z ##[group]Run set -euo pipefail
+2026-12-03T10:04:58.7021852Z [36;1mset -euo pipefail[0m
+2026-12-03T10:04:58.7022292Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-order31-carry-preflight-20261202/preflight.rs[0m
+2026-12-03T10:04:58.7022739Z [36;1mrustc +1.90.0 --version[0m
+2026-12-03T10:04:58.7022971Z [36;1msha256sum "$src"[0m
+2026-12-03T10:04:58.7023444Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/order31-carry-tests"[0m
+2026-12-03T10:04:58.7024086Z [36;1mtimeout 90s "$RUNNER_TEMP/order31-carry-tests" --nocapture --test-threads=1[0m
+2026-12-03T10:04:58.7024702Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings "$src" -o "$RUNNER_TEMP/order31-carry"[0m
+2026-12-03T10:04:58.7025306Z [36;1mtimeout 90s "$RUNNER_TEMP/order31-carry" | tee "$RUNNER_TEMP/order31-carry.csv"[0m
+2026-12-03T10:04:58.7025771Z [36;1mtest "$(wc -l < "$RUNNER_TEMP/order31-carry.csv")" -eq 257[0m
+2026-12-03T10:04:58.7026137Z [36;1msha256sum "$RUNNER_TEMP/order31-carry.csv"[0m
+2026-12-03T10:04:58.7063751Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:58.7063913Z env:
+2026-12-03T10:04:58.7064081Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:58.7064337Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:58.7064586Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:58.7064807Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:58.7065026Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:58.7065251Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:58.7065442Z ##[endgroup]
+2026-12-03T10:04:58.7236957Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T10:04:58.7257896Z 86691a3c0eeb1c7858a01e95ed81d19fc5a68a28d4dc344dec18d61afb2366fd  research/ecc2k130-nongalois-followup/sign-order31-carry-preflight-20261202/preflight.rs
+2026-12-03T10:04:59.2648667Z 
+2026-12-03T10:04:59.2649327Z running 5 tests
+2026-12-03T10:04:59.2650393Z test tests::brute_parity_controls ... ok
+2026-12-03T10:04:59.2650835Z test tests::cancellation_and_shift ... ok
+2026-12-03T10:04:59.2651825Z test tests::frozen_equation_support ... ok
+2026-12-03T10:04:59.2652242Z test tests::scc_two_cycle_and_dead_edge ... ok
+2026-12-03T10:04:59.2652835Z test tests::square_and_graph ... ok
+2026-12-03T10:04:59.2652982Z 
+2026-12-03T10:04:59.2653153Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T10:04:59.2653360Z 
+2026-12-03T10:04:59.8155970Z k,zero_mask,subset,support,states,edges,csr_bytes,cyclic_vertices,cyclic_edges,status
+2026-12-03T10:04:59.8156283Z 2,0,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8156428Z 2,0,1,10,35,98,1360,17,26,ok
+2026-12-03T10:04:59.8156613Z 2,0,2,21,99,323,4184,26,41,ok
+2026-12-03T10:04:59.8158079Z 2,0,3,102,693,9724,88896,325,2449,ok
+2026-12-03T10:04:59.8158419Z 2,0,4,36,125,1185,11496,62,433,ok
+2026-12-03T10:04:59.8177860Z 2,0,5,210,4375,78330,696656,571,4116,ok
+2026-12-03T10:04:59.8187251Z 2,0,6,271,1575,40219,346968,456,3072,ok
+2026-12-03T10:04:59.8418339Z 2,0,7,1100,11025,940528,7700640,3056,103370,ok
+2026-12-03T10:04:59.8424205Z 2,1,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8424417Z 2,1,1,3,5,9,168,3,3,ok
+2026-12-03T10:04:59.8424626Z 2,1,2,10,33,97,1320,12,22,ok
+2026-12-03T10:04:59.8424851Z 2,1,3,24,77,518,5392,52,233,ok
+2026-12-03T10:04:59.8425078Z 2,1,4,36,125,1185,11496,62,433,ok
+2026-12-03T10:04:59.8427040Z 2,1,5,83,625,8397,77192,141,909,ok
+2026-12-03T10:04:59.8428879Z 2,1,6,120,525,10029,88648,200,1568,ok
+2026-12-03T10:04:59.8436187Z 2,1,7,258,1225,47070,396176,542,9834,ok
+2026-12-03T10:04:59.8436489Z 2,2,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8436681Z 2,2,1,3,7,11,216,7,9,ok
+2026-12-03T10:04:59.8436875Z 2,2,2,10,33,97,1320,12,22,ok
+2026-12-03T10:04:59.8438079Z 2,2,3,24,99,632,6656,78,351,ok
+2026-12-03T10:04:59.8438297Z 2,2,4,36,125,1185,11496,62,433,ok
+2026-12-03T10:04:59.8438927Z 2,2,5,83,875,10767,100152,305,2291,ok
+2026-12-03T10:04:59.8441321Z 2,2,6,120,525,10029,88648,200,1568,ok
+2026-12-03T10:04:59.8451069Z 2,2,7,270,1575,61224,515008,737,14960,ok
+2026-12-03T10:04:59.8451236Z 2,3,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8451410Z 2,3,1,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8451584Z 2,3,2,6,7,22,304,7,16,ok
+2026-12-03T10:04:59.8451793Z 2,3,3,6,7,22,304,7,16,ok
+2026-12-03T10:04:59.8451938Z 2,3,4,36,125,1185,11496,62,433,ok
+2026-12-03T10:04:59.8452077Z 2,3,5,36,125,1185,11496,62,433,ok
+2026-12-03T10:04:59.8452547Z 2,3,6,55,155,2299,20888,92,859,ok
+2026-12-03T10:04:59.8453098Z 2,3,7,55,155,2299,20888,92,859,ok
+2026-12-03T10:04:59.8453294Z 2,4,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8453491Z 2,4,1,10,35,98,1360,17,26,ok
+2026-12-03T10:04:59.8453684Z 2,4,2,6,9,17,296,6,6,ok
+2026-12-03T10:04:59.8453869Z 2,4,3,28,63,463,4728,42,192,ok
+2026-12-03T10:04:59.8454010Z 2,4,4,3,3,5,104,3,3,ok
+2026-12-03T10:04:59.8454135Z 2,4,5,24,105,440,5216,40,58,ok
+2026-12-03T10:04:59.8454271Z 2,4,6,15,27,80,1088,15,15,ok
+2026-12-03T10:04:59.8454632Z 2,4,7,66,189,2052,19456,97,405,ok
+2026-12-03T10:04:59.8454855Z 2,5,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8455043Z 2,5,1,3,5,9,168,3,3,ok
+2026-12-03T10:04:59.8455235Z 2,5,2,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8455409Z 2,5,3,3,5,9,168,3,3,ok
+2026-12-03T10:04:59.8455599Z 2,5,4,3,3,5,104,3,3,ok
+2026-12-03T10:04:59.8455730Z 2,5,5,8,15,42,592,8,8,ok
+2026-12-03T10:04:59.8455853Z 2,5,6,3,3,5,104,3,3,ok
+2026-12-03T10:04:59.8455973Z 2,5,7,8,15,42,592,8,8,ok
+2026-12-03T10:04:59.8456097Z 2,6,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8456224Z 2,6,1,3,7,11,216,7,9,ok
+2026-12-03T10:04:59.8456345Z 2,6,2,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8456464Z 2,6,3,3,7,11,216,7,9,ok
+2026-12-03T10:04:59.8456585Z 2,6,4,3,3,5,104,3,3,ok
+2026-12-03T10:04:59.8456710Z 2,6,5,8,21,52,768,18,22,ok
+2026-12-03T10:04:59.8456837Z 2,6,6,3,3,5,104,3,3,ok
+2026-12-03T10:04:59.8457098Z 2,6,7,8,21,52,768,18,22,ok
+2026-12-03T10:04:59.8457224Z 2,7,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8457344Z 2,7,1,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8457469Z 2,7,2,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8457683Z 2,7,3,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8457882Z 2,7,4,3,3,5,104,3,3,ok
+2026-12-03T10:04:59.8458062Z 2,7,5,3,3,5,104,3,3,ok
+2026-12-03T10:04:59.8458241Z 2,7,6,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8458423Z 2,7,7,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8458596Z 2,8,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8458721Z 2,8,1,10,35,98,1360,17,26,ok
+2026-12-03T10:04:59.8458858Z 2,8,2,21,99,323,4184,26,41,ok
+2026-12-03T10:04:59.8459010Z 2,8,3,102,693,9724,88896,325,2449,ok
+2026-12-03T10:04:59.8459335Z 2,8,4,15,23,174,1776,23,158,ok
+2026-12-03T10:04:59.8460168Z 2,8,5,102,805,12552,113312,270,2004,ok
+2026-12-03T10:04:59.8461416Z 2,8,6,124,297,5955,52408,202,1373,ok
+2026-12-03T10:04:59.8485381Z 2,8,7,515,2079,144218,1187024,1326,54707,ok
+2026-12-03T10:04:59.8485614Z 2,9,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8485799Z 2,9,1,3,5,9,168,3,3,ok
+2026-12-03T10:04:59.8485985Z 2,9,2,10,33,97,1320,12,22,ok
+2026-12-03T10:04:59.8486190Z 2,9,3,24,77,518,5392,52,233,ok
+2026-12-03T10:04:59.8486395Z 2,9,4,15,23,174,1776,23,158,ok
+2026-12-03T10:04:59.8486599Z 2,9,5,37,115,1296,12224,58,353,ok
+2026-12-03T10:04:59.8486817Z 2,9,6,49,99,1346,12368,78,593,ok
+2026-12-03T10:04:59.8487509Z 2,9,7,106,231,6492,55648,206,4057,ok
+2026-12-03T10:04:59.8487723Z 2,10,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8487875Z 2,10,1,3,7,11,216,7,9,ok
+2026-12-03T10:04:59.8488090Z 2,10,2,10,33,97,1320,12,22,ok
+2026-12-03T10:04:59.8488265Z 2,10,3,24,99,632,6656,78,351,ok
+2026-12-03T10:04:59.8488423Z 2,10,4,15,23,174,1776,23,158,ok
+2026-12-03T10:04:59.8488635Z 2,10,5,37,161,1644,15744,128,975,ok
+2026-12-03T10:04:59.8489036Z 2,10,6,49,99,1346,12368,78,593,ok
+2026-12-03T10:04:59.8490907Z 2,10,7,114,297,8664,74080,276,6249,ok
+2026-12-03T10:04:59.8491208Z 2,11,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8491417Z 2,11,1,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8491632Z 2,11,2,6,7,22,304,7,16,ok
+2026-12-03T10:04:59.8491841Z 2,11,3,6,7,22,304,7,16,ok
+2026-12-03T10:04:59.8492048Z 2,11,4,15,23,174,1776,23,158,ok
+2026-12-03T10:04:59.8492490Z 2,11,5,15,23,174,1776,23,158,ok
+2026-12-03T10:04:59.8492708Z 2,11,6,17,29,249,2472,29,229,ok
+2026-12-03T10:04:59.8492921Z 2,11,7,17,29,249,2472,29,229,ok
+2026-12-03T10:04:59.8493135Z 2,12,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8493333Z 2,12,1,10,35,98,1360,17,26,ok
+2026-12-03T10:04:59.8493549Z 2,12,2,6,9,17,296,6,6,ok
+2026-12-03T10:04:59.8493751Z 2,12,3,28,63,463,4728,42,192,ok
+2026-12-03T10:04:59.8493967Z 2,12,4,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8494166Z 2,12,5,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8509571Z 2,12,6,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8509782Z 2,12,7,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8509980Z 2,13,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8510176Z 2,13,1,3,5,9,168,3,3,ok
+2026-12-03T10:04:59.8510368Z 2,13,2,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8510561Z 2,13,3,3,5,9,168,3,3,ok
+2026-12-03T10:04:59.8510755Z 2,13,4,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8510950Z 2,13,5,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8511143Z 2,13,6,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8511333Z 2,13,7,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8511533Z 2,14,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8511727Z 2,14,1,3,7,11,216,7,9,ok
+2026-12-03T10:04:59.8511928Z 2,14,2,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8512120Z 2,14,3,3,7,11,216,7,9,ok
+2026-12-03T10:04:59.8512320Z 2,14,4,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8512512Z 2,14,5,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8512705Z 2,14,6,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8512896Z 2,14,7,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8513086Z 2,15,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8513275Z 2,15,1,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8513464Z 2,15,2,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8513656Z 2,15,3,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8513848Z 2,15,4,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8514038Z 2,15,5,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8514228Z 2,15,6,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8514418Z 2,15,7,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.8514788Z 3,0,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8514992Z 3,0,1,34,117,1034,10160,57,342,ok
+2026-12-03T10:04:59.8515225Z 3,0,2,93,525,6711,62104,135,900,ok
+2026-12-03T10:04:59.8550532Z 3,0,3,532,4641,326724,2688064,2207,104000,ok
+2026-12-03T10:04:59.8552676Z 3,0,4,124,441,13973,118856,215,5348,ok
+2026-12-03T10:04:59.8555531Z 3,0,5,976,51597,3841720,31559328,NA,NA,graph_cap
+2026-12-03T10:04:59.8563012Z 3,0,6,1422,15525,1800818,14654960,NA,NA,graph_cap
+2026-12-03T10:04:59.8606915Z 3,0,7,6479,137241,64306861,516650760,NA,NA,graph_cap
+2026-12-03T10:04:59.8609078Z 3,1,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8609385Z 3,1,1,5,9,25,360,5,9,ok
+2026-12-03T10:04:59.8609573Z 3,1,2,28,105,788,8000,35,168,ok
+2026-12-03T10:04:59.8610300Z 3,1,3,71,273,5115,45304,195,2942,ok
+2026-12-03T10:04:59.8612382Z 3,1,4,124,441,13973,118856,215,5348,ok
+2026-12-03T10:04:59.8637668Z 3,1,5,306,3969,175980,1471360,769,16392,ok
+2026-12-03T10:04:59.8669685Z 3,1,6,486,3105,223868,1840640,1105,38465,ok
+2026-12-03T10:04:59.8875581Z 3,1,7,1050,8073,1181734,9583056,3505,311946,ok
+2026-12-03T10:04:59.8884603Z 3,2,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.8884808Z 3,2,1,5,13,33,488,13,29,ok
+2026-12-03T10:04:59.8884972Z 3,2,2,28,105,788,8000,35,168,ok
+2026-12-03T10:04:59.8886366Z 3,2,3,74,357,6846,60496,287,4492,ok
+2026-12-03T10:04:59.8888511Z 3,2,4,124,441,13973,118856,215,5348,ok
+2026-12-03T10:04:59.8923241Z 3,2,5,306,5733,243622,2040720,1877,50058,ok
+2026-12-03T10:04:59.8955823Z 3,2,6,486,3105,223868,1840640,1105,38465,ok
+2026-12-03T10:04:59.9244273Z 3,2,7,1134,10557,1653208,13394592,4789,473273,ok
+2026-12-03T10:04:59.9255774Z 3,3,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9255985Z 3,3,1,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9256185Z 3,3,2,11,13,73,808,13,61,ok
+2026-12-03T10:04:59.9256398Z 3,3,3,11,13,73,808,13,61,ok
+2026-12-03T10:04:59.9258180Z 3,3,4,124,441,13973,118856,215,5348,ok
+2026-12-03T10:04:59.9260450Z 3,3,5,124,441,13973,118856,215,5348,ok
+2026-12-03T10:04:59.9264619Z 3,3,6,197,549,27936,232288,323,12422,ok
+2026-12-03T10:04:59.9268666Z 3,3,7,197,549,27936,232288,323,12422,ok
+2026-12-03T10:04:59.9268940Z 3,4,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9269274Z 3,4,1,34,117,1034,10160,57,342,ok
+2026-12-03T10:04:59.9269849Z 3,4,2,15,25,102,1232,15,33,ok
+2026-12-03T10:04:59.9270764Z 3,4,3,95,221,5337,46248,151,2850,ok
+2026-12-03T10:04:59.9270997Z 3,4,4,5,5,13,200,5,9,ok
+2026-12-03T10:04:59.9272854Z 3,4,5,86,585,7814,71888,202,1039,ok
+2026-12-03T10:04:59.9273088Z 3,4,6,42,125,882,9072,54,114,ok
+2026-12-03T10:04:59.9280013Z 3,4,7,238,1105,39834,336368,537,8582,ok
+2026-12-03T10:04:59.9280265Z 3,5,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9280465Z 3,5,1,5,9,25,360,5,9,ok
+2026-12-03T10:04:59.9280664Z 3,5,2,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9280859Z 3,5,3,5,9,25,360,5,9,ok
+2026-12-03T10:04:59.9281057Z 3,5,4,5,5,13,200,5,9,ok
+2026-12-03T10:04:59.9281259Z 3,5,5,17,45,235,2616,21,41,ok
+2026-12-03T10:04:59.9281476Z 3,5,6,5,5,13,200,5,9,ok
+2026-12-03T10:04:59.9281682Z 3,5,7,17,45,235,2616,21,41,ok
+2026-12-03T10:04:59.9281903Z 3,6,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9282110Z 3,6,1,5,13,33,488,13,29,ok
+2026-12-03T10:04:59.9282315Z 3,6,2,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9282511Z 3,6,3,5,13,33,488,13,29,ok
+2026-12-03T10:04:59.9282717Z 3,6,4,5,5,13,200,5,9,ok
+2026-12-03T10:04:59.9282930Z 3,6,5,17,65,317,3592,53,137,ok
+2026-12-03T10:04:59.9283146Z 3,6,6,5,5,13,200,5,9,ok
+2026-12-03T10:04:59.9283343Z 3,6,7,17,65,317,3592,53,137,ok
+2026-12-03T10:04:59.9283555Z 3,7,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9283749Z 3,7,1,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9283945Z 3,7,2,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9284143Z 3,7,3,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9284338Z 3,7,4,5,5,13,200,5,9,ok
+2026-12-03T10:04:59.9284533Z 3,7,5,5,5,13,200,5,9,ok
+2026-12-03T10:04:59.9284728Z 3,7,6,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9284919Z 3,7,7,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9285112Z 3,8,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9285314Z 3,8,1,34,117,1034,10160,57,342,ok
+2026-12-03T10:04:59.9285542Z 3,8,2,93,525,6711,62104,135,900,ok
+2026-12-03T10:04:59.9329451Z 3,8,3,532,4641,326724,2688064,2207,104000,ok
+2026-12-03T10:04:59.9329938Z 3,8,4,30,45,680,6176,45,642,ok
+2026-12-03T10:04:59.9370938Z 3,8,5,378,5265,277774,2306448,1652,50215,ok
+2026-12-03T10:04:59.9391152Z 3,8,6,586,1625,133324,1092608,1147,44062,ok
+2026-12-03T10:04:59.9403990Z 3,8,7,2786,14365,5204798,41868240,NA,NA,graph_cap
+2026-12-03T10:04:59.9404271Z 3,9,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9404478Z 3,9,1,5,9,25,360,5,9,ok
+2026-12-03T10:04:59.9404688Z 3,9,2,28,105,788,8000,35,168,ok
+2026-12-03T10:04:59.9405866Z 3,9,3,71,273,5115,45304,195,2942,ok
+2026-12-03T10:04:59.9406108Z 3,9,4,30,45,680,6176,45,642,ok
+2026-12-03T10:04:59.9407809Z 3,9,5,89,405,10135,87576,181,2687,ok
+2026-12-03T10:04:59.9410327Z 3,9,6,154,325,13368,112160,255,6732,ok
+2026-12-03T10:04:59.9419015Z 3,9,7,332,845,72440,593056,767,54022,ok
+2026-12-03T10:04:59.9419374Z 3,10,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9419583Z 3,10,1,5,13,33,488,13,29,ok
+2026-12-03T10:04:59.9419805Z 3,10,2,28,105,788,8000,35,168,ok
+2026-12-03T10:04:59.9421376Z 3,10,3,74,357,6846,60496,287,4492,ok
+2026-12-03T10:04:59.9421657Z 3,10,4,30,45,680,6176,45,642,ok
+2026-12-03T10:04:59.9423148Z 3,10,5,89,585,13867,120312,453,8377,ok
+2026-12-03T10:04:59.9425110Z 3,10,6,154,325,13368,112160,255,6732,ok
+2026-12-03T10:04:59.9437192Z 3,10,7,375,1105,106281,867944,1035,84374,ok
+2026-12-03T10:04:59.9437437Z 3,11,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9437628Z 3,11,1,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9437818Z 3,11,2,11,13,73,808,13,61,ok
+2026-12-03T10:04:59.9438023Z 3,11,3,11,13,73,808,13,61,ok
+2026-12-03T10:04:59.9438233Z 3,11,4,30,45,680,6176,45,642,ok
+2026-12-03T10:04:59.9438441Z 3,11,5,30,45,680,6176,45,642,ok
+2026-12-03T10:04:59.9438649Z 3,11,6,38,57,1088,9632,57,1042,ok
+2026-12-03T10:04:59.9438866Z 3,11,7,38,57,1088,9632,57,1042,ok
+2026-12-03T10:04:59.9439073Z 3,12,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9439369Z 3,12,1,34,117,1034,10160,57,342,ok
+2026-12-03T10:04:59.9439587Z 3,12,2,15,25,102,1232,15,33,ok
+2026-12-03T10:04:59.9440281Z 3,12,3,95,221,5337,46248,151,2850,ok
+2026-12-03T10:04:59.9440497Z 3,12,4,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9440700Z 3,12,5,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9440890Z 3,12,6,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9441090Z 3,12,7,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9441409Z 3,13,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9441536Z 3,13,1,5,9,25,360,5,9,ok
+2026-12-03T10:04:59.9441663Z 3,13,2,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9441785Z 3,13,3,5,9,25,360,5,9,ok
+2026-12-03T10:04:59.9441910Z 3,13,4,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9442032Z 3,13,5,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9442154Z 3,13,6,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9442278Z 3,13,7,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9442397Z 3,14,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9442523Z 3,14,1,5,13,33,488,13,29,ok
+2026-12-03T10:04:59.9442655Z 3,14,2,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9442803Z 3,14,3,5,13,33,488,13,29,ok
+2026-12-03T10:04:59.9442936Z 3,14,4,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9443059Z 3,14,5,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9443181Z 3,14,6,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9443300Z 3,14,7,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9443425Z 3,15,0,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9443547Z 3,15,1,1,1,1,40,1,1,ok
+2026-12-03T10:04:59.9443670Z 3,15,2,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9443796Z 3,15,3,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9443917Z 3,15,4,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9444037Z 3,15,5,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9444158Z 3,15,6,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9444279Z 3,15,7,0,0,0,0,0,0,zero
+2026-12-03T10:04:59.9483727Z 78345f4894950cc9b345511395991a490b07cf3e3cbab4e22ad3718246e217a8  /home/runner/work/_temp/order31-carry.csv
+2026-12-03T10:04:59.9511078Z ##[group]Run set -euo pipefail
+2026-12-03T10:04:59.9511275Z [36;1mset -euo pipefail[0m
+2026-12-03T10:04:59.9511505Z [36;1mcd experiments/higher-summand-growth-20261202-newton-factorization[0m
+2026-12-03T10:04:59.9511905Z [36;1mrustc +1.90.0 --edition=2021 -C overflow-checks=on -D warnings check.rs -o "$RUNNER_TEMP/newton-factorization-controls"[0m
+2026-12-03T10:04:59.9512275Z [36;1mtimeout 60s "$RUNNER_TEMP/newton-factorization-controls"[0m
+2026-12-03T10:04:59.9512654Z [36;1mgit diff --exit-code -- controls.csv controls-summary.json[0m
+2026-12-03T10:04:59.9547533Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:04:59.9547688Z env:
+2026-12-03T10:04:59.9547854Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:59.9548105Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:04:59.9548349Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:59.9548597Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:59.9548818Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:04:59.9549043Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:04:59.9549366Z ##[endgroup]
+2026-12-03T10:05:00.2177906Z {
+2026-12-03T10:05:00.2178209Z   "integer_cases": 1500,
+2026-12-03T10:05:00.2178520Z   "residue_ring_cases": 6000,
+2026-12-03T10:05:00.2178770Z   "moduli": [1,2,6,7],
+2026-12-03T10:05:00.2178982Z   "negative_controls_rejected": 3,
+2026-12-03T10:05:00.2179383Z   "failures": 0,
+2026-12-03T10:05:00.2179565Z   "rng": "none",
+2026-12-03T10:05:00.2179754Z   "universal_proof_claimed_from_controls": false
+2026-12-03T10:05:00.2179931Z }
+2026-12-03T10:05:00.2782875Z ##[group]Run set -euo pipefail
+2026-12-03T10:05:00.2783086Z [36;1mset -euo pipefail[0m
+2026-12-03T10:05:00.2783324Z [36;1mcd experiments/higher-summand-growth-20261202-universal-interchange[0m
+2026-12-03T10:05:00.2783587Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-03T10:05:00.2783777Z [36;1msha256sum experiment.yaml controls.rs[0m
+2026-12-03T10:05:00.2784126Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=on -D warnings controls.rs -o "$RUNNER_TEMP/universal-interchange-controls"[0m
+2026-12-03T10:05:00.2784502Z [36;1mtimeout 60s "$RUNNER_TEMP/universal-interchange-controls"[0m
+2026-12-03T10:05:00.2784763Z [36;1mgit diff --exit-code -- controls.csv controls-summary.json[0m
+2026-12-03T10:05:00.2821103Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:05:00.2821286Z env:
+2026-12-03T10:05:00.2821449Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:00.2821704Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:05:00.2821984Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:00.2822215Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:00.2822439Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:00.2822667Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:05:00.2822859Z ##[endgroup]
+2026-12-03T10:05:00.2978871Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T10:05:00.2979342Z binary: rustc
+2026-12-03T10:05:00.2979589Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T10:05:00.2979890Z commit-date: 2025-09-14
+2026-12-03T10:05:00.2980108Z host: x86_64-unknown-linux-gnu
+2026-12-03T10:05:00.2980332Z release: 1.90.0
+2026-12-03T10:05:00.2980521Z LLVM version: 20.1.8
+2026-12-03T10:05:00.3001693Z 5fcab82fa44e2f4c922dd7955fc5da595de2d7e415d1183aadfb63a7c269b7b3  experiment.yaml
+2026-12-03T10:05:00.3002239Z 5aaeb79c268ba9d3505b0f6bd415a0cb4e031a5e2c3885b56289ab09384c6af5  controls.rs
+2026-12-03T10:05:00.9465918Z PASS: 4300 canonical interchange cases, 2700 repeated-product checks, 100 tail checks, 108 determinant checks, 5 negative controls, 2 assumption controls
+2026-12-03T10:05:00.9615330Z ##[group]Run bash research/ecc2k130-nongalois-followup/sign-order31-valuation-preflight-20261202/verify.sh "$RUNNER_TEMP/order31-valuation"
+2026-12-03T10:05:00.9615915Z [36;1mbash research/ecc2k130-nongalois-followup/sign-order31-valuation-preflight-20261202/verify.sh "$RUNNER_TEMP/order31-valuation"[0m
+2026-12-03T10:05:00.9651815Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:05:00.9651979Z env:
+2026-12-03T10:05:00.9652150Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:00.9652406Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:05:00.9652816Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:00.9653043Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:00.9653268Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:00.9653500Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:05:00.9653693Z ##[endgroup]
+2026-12-03T10:05:00.9848555Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T10:05:00.9848867Z binary: rustc
+2026-12-03T10:05:00.9849038Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T10:05:00.9849452Z commit-date: 2025-09-14
+2026-12-03T10:05:00.9849691Z host: x86_64-unknown-linux-gnu
+2026-12-03T10:05:00.9849915Z release: 1.90.0
+2026-12-03T10:05:00.9850107Z LLVM version: 20.1.8
+2026-12-03T10:05:00.9997499Z CHECKPOINT.json: OK
+2026-12-03T10:05:00.9997821Z MANIFEST.json: OK
+2026-12-03T10:05:00.9998013Z REPORT.md: OK
+2026-12-03T10:05:00.9998228Z baseline-census.csv: OK
+2026-12-03T10:05:00.9998489Z reviews/dense-oracle-results.txt: OK
+2026-12-03T10:05:00.9998790Z reviews/dense-oracle.rs: OK
+2026-12-03T10:05:00.9999020Z reviews/implementation-review.md: OK
+2026-12-03T10:05:00.9999310Z reviews/math-review.md: OK
+2026-12-03T10:05:00.9999473Z reviews/proof-redteam.md: OK
+2026-12-03T10:05:00.9999630Z validation/attempts.json: OK
+2026-12-03T10:05:00.9999788Z validation/baseline-tests.txt: OK
+2026-12-03T10:05:00.9999958Z validation/census-replay.txt: OK
+2026-12-03T10:05:01.0000181Z validation/toolchain.txt: OK
+2026-12-03T10:05:01.0000420Z validation/valuation-tests.txt: OK
+2026-12-03T10:05:01.0000688Z validation/verification-receipt.json: OK
+2026-12-03T10:05:01.0000955Z valuation-census.csv: OK
+2026-12-03T10:05:01.0001182Z valuation_preflight.rs: OK
+2026-12-03T10:05:01.0001401Z verify.sh: OK
+2026-12-03T10:05:01.5148799Z 
+2026-12-03T10:05:01.5149519Z running 5 tests
+2026-12-03T10:05:01.5150029Z test tests::brute_parity_controls ... ok
+2026-12-03T10:05:01.5150490Z test tests::cancellation_and_shift ... ok
+2026-12-03T10:05:01.5151197Z test tests::frozen_equation_support ... ok
+2026-12-03T10:05:01.5151528Z test tests::scc_two_cycle_and_dead_edge ... ok
+2026-12-03T10:05:01.5152318Z test tests::square_and_graph ... ok
+2026-12-03T10:05:01.5152487Z 
+2026-12-03T10:05:01.5152726Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T10:05:01.5153037Z 
+2026-12-03T10:05:03.0447421Z 
+2026-12-03T10:05:03.0447945Z running 7 tests
+2026-12-03T10:05:03.0448451Z test tests::budget_and_allocation_guards_fail_closed ... ok
+2026-12-03T10:05:03.0448909Z test tests::capped_odd_core_output_remains_unknown_not_zero ... ok
+2026-12-03T10:05:03.0450066Z test tests::frozen_equations_and_coefficient_lattice ... ok
+2026-12-03T10:05:03.0451151Z test tests::odd_core_matches_full_odd_support_cycles ... ok
+2026-12-03T10:05:03.0460006Z test tests::positive_cost_offcore_loop_and_excursion_are_retained ... ok
+2026-12-03T10:05:03.0468285Z test tests::quotient_filter_matches_brute_entries_and_small_traces ... ok
+2026-12-03T10:05:03.0478098Z test tests::translated_and_two_dimensional_parity_classes ... ok
+2026-12-03T10:05:03.0478372Z 
+2026-12-03T10:05:03.0478623Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T10:05:03.0478979Z 
+2026-12-03T10:05:03.9412812Z 
+2026-12-03T10:05:03.9413357Z running 3 tests
+2026-12-03T10:05:03.9534909Z test independent_dense_review::exhaustive_lattice_coefficients_and_shifted_boxes ... independent_exhaustive_cases=2560,original_edges=22448,retained_edges=15096
+2026-12-03T10:05:03.9535823Z ok
+2026-12-03T10:05:03.9665174Z test independent_dense_review::four_axes_and_nonzero_fixed_residues ... independent_four_axes_cases=4,original_edges=190,retained_edges=89
+2026-12-03T10:05:03.9666016Z ok
+2026-12-03T10:05:03.9781064Z test independent_dense_review::two_dimensional_powered_input_panel ... independent_2d_cases=62,original_edges=3557,retained_edges=1523
+2026-12-03T10:05:03.9781583Z ok
+2026-12-03T10:05:03.9781684Z 
+2026-12-03T10:05:03.9782163Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.04s
+2026-12-03T10:05:03.9782506Z 
+2026-12-03T10:05:05.2465955Z baseline metadata matched: 256 rows, 208 uncensored nonzero, 44 zero, 4 originally graph-censored
+2026-12-03T10:05:05.2515154Z 78345f4894950cc9b345511395991a490b07cf3e3cbab4e22ad3718246e217a8  /home/runner/work/_temp/order31-valuation/baseline-census.csv
+2026-12-03T10:05:05.2516032Z 61b8aea2c96e757a5a7492702714e128f2f9b3ee13a82d1333e1a866dc519ae8  /home/runner/work/_temp/order31-valuation/valuation-census.csv
+2026-12-03T10:05:05.2517121Z PASS: frozen baseline and valuation-aware preflight reproduced; no high-degree traces evaluated.
+2026-12-03T10:05:05.2545665Z ##[group]Run set -euo pipefail
+2026-12-03T10:05:05.2545865Z [36;1mset -euo pipefail[0m
+2026-12-03T10:05:05.2546141Z [36;1mcd experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion[0m
+2026-12-03T10:05:05.2546435Z [36;1mpython3 verify_native_fragment.py[0m
+2026-12-03T10:05:05.2546632Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-03T10:05:05.2546870Z [36;1msha256sum controls-experiment.yaml controls.rs native-fragment.rs[0m
+2026-12-03T10:05:05.2547274Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=on -D warnings controls.rs -o "$RUNNER_TEMP/summation-recursion-controls"[0m
+2026-12-03T10:05:05.2547665Z [36;1mtimeout 60s "$RUNNER_TEMP/summation-recursion-controls"[0m
+2026-12-03T10:05:05.2547929Z [36;1mgit diff --exit-code -- controls.csv controls-summary.json[0m
+2026-12-03T10:05:05.2583255Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:05:05.2583413Z env:
+2026-12-03T10:05:05.2583604Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:05.2583866Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:05:05.2584120Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:05.2584350Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:05.2584581Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:05.2584821Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:05:05.2585020Z ##[endgroup]
+2026-12-03T10:05:05.2845487Z {
+2026-12-03T10:05:05.2845868Z   "schema": "isogeny-labs.exact-source-fragment-custody/v1",
+2026-12-03T10:05:05.2846236Z   "status": "passed",
+2026-12-03T10:05:05.2846492Z   "verified_utc": "2026-12-03T10:05:05.284334+00:00",
+2026-12-03T10:05:05.2846870Z   "python_version": "3.11.18 (main, Oct 26 2026, 02:48:34) [GCC 13.3.0]",
+2026-12-03T10:05:05.2847399Z   "verifier_sha256": "205c5235c23af2445f55cc8d1a3a9cde123e3ba3fb47247ff74d4abff2fe40a6",
+2026-12-03T10:05:05.2848024Z   "frozen_manifest_sha256": "d88538a62d42a9c5ba60365c8ab61863b86226b60b25a1db1db3c8c8c8e5c8cc",
+2026-12-03T10:05:05.2848663Z   "provenance_sha256": "b60cd5159025a6693240ccff1f478fd922aedd22ea32f65cd99a9744d171b003",
+2026-12-03T10:05:05.2849340Z   "source_path": "experiments/msum-growth/rust/src/main.rs",
+2026-12-03T10:05:05.2849809Z   "source_sha256": "2713725ba1b23880409775aa6ed90f6f113551b142df01c764cb3661174f3fc8",
+2026-12-03T10:05:05.2850277Z   "spans": [
+2026-12-03T10:05:05.2850462Z     {
+2026-12-03T10:05:05.2850661Z       "start_inclusive_byte": 1587,
+2026-12-03T10:05:05.2850924Z       "end_exclusive_byte": 2232,
+2026-12-03T10:05:05.2851292Z       "sha256": "c9c188657d067a656571ff647616a6c0e284dfefbdfda8c3a0b5412e40f2aa33"
+2026-12-03T10:05:05.2851690Z     },
+2026-12-03T10:05:05.2851869Z     {
+2026-12-03T10:05:05.2852061Z       "start_inclusive_byte": 4205,
+2026-12-03T10:05:05.2852315Z       "end_exclusive_byte": 7862,
+2026-12-03T10:05:05.2852668Z       "sha256": "048dc662cb79f0c5c30d596eb58ecdb3f439bccb11ea8bed451fcdb7f735caf8"
+2026-12-03T10:05:05.2853055Z     }
+2026-12-03T10:05:05.2853223Z   ],
+2026-12-03T10:05:05.2853408Z   "separator_hex": "0a",
+2026-12-03T10:05:05.2853804Z   "fragment_sha256": "717f0d6914e94ae021f7027331019bdd8d79a4104a29b7664c684dfab3fcfb6f",
+2026-12-03T10:05:05.2854212Z   "checks": {
+2026-12-03T10:05:05.2854721Z     "frozen_source_identity": true,
+2026-12-03T10:05:05.2855027Z     "full_original_source_hash_and_length": true,
+2026-12-03T10:05:05.2855338Z     "exact_byte_and_line_boundaries": true,
+2026-12-03T10:05:05.2855621Z     "start_and_end_markers": true,
+2026-12-03T10:05:05.2855879Z     "each_span_digest": true,
+2026-12-03T10:05:05.2856118Z     "separator": true,
+2026-12-03T10:05:05.2856353Z     "saved_fragment_bytes_and_digest": true
+2026-12-03T10:05:05.2856612Z   },
+2026-12-03T10:05:05.2856985Z   "scope": "Provenance verification only; no scientific controls or Lean process executed"
+2026-12-03T10:05:05.2857405Z }
+2026-12-03T10:05:05.2983666Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T10:05:05.2984367Z binary: rustc
+2026-12-03T10:05:05.2984628Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T10:05:05.2984928Z commit-date: 2025-09-14
+2026-12-03T10:05:05.2985158Z host: x86_64-unknown-linux-gnu
+2026-12-03T10:05:05.2985391Z release: 1.90.0
+2026-12-03T10:05:05.2985592Z LLVM version: 20.1.8
+2026-12-03T10:05:05.3009697Z 76eb08147f5b916e34990095151eaa2c0edfb88dbc5a3ffbbd194949fe38e538  controls-experiment.yaml
+2026-12-03T10:05:05.3010298Z e2baa98ff9a161b258a8a96ceb67a22b814d50bbed322dbbd82bca9a66ff3537  controls.rs
+2026-12-03T10:05:05.3010838Z 717f0d6914e94ae021f7027331019bdd8d79a4104a29b7664c684dfab3fcfb6f  native-fragment.rs
+2026-12-03T10:05:05.9048227Z PASS: 360 base-change cases, 288 native comparisons, 270 tensor checks, 360 tail checks, 648 degree checks, 192 S4 checks, 4 mutations, 1 invalid-node guard
+2026-12-03T10:05:05.9192127Z ##[group]Run set -euo pipefail
+2026-12-03T10:05:05.9192328Z [36;1mset -euo pipefail[0m
+2026-12-03T10:05:05.9192636Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/fused_compaction.rs[0m
+2026-12-03T10:05:05.9193026Z [36;1mtest "$(git hash-object "$src")" = fe88b53b142e6ef4bd74ca10fb02618f33993625[0m
+2026-12-03T10:05:05.9193269Z [36;1msha256sum "$src"[0m
+2026-12-03T10:05:05.9193425Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-03T10:05:05.9193768Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-fused-compaction"[0m
+2026-12-03T10:05:05.9194207Z [36;1mtimeout 90s "$RUNNER_TEMP/ecc2k130-fused-compaction" --nocapture --test-threads=1[0m
+2026-12-03T10:05:05.9229265Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:05:05.9229415Z env:
+2026-12-03T10:05:05.9229573Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:05.9229842Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:05:05.9230090Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:05.9230312Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:05.9230533Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:05.9230757Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:05:05.9230950Z ##[endgroup]
+2026-12-03T10:05:05.9307124Z b35a82c1b2460a85ca37d2b557df818af626627befa00d763ddc6b3078ef08fb  research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/fused_compaction.rs
+2026-12-03T10:05:05.9408023Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T10:05:05.9408304Z binary: rustc
+2026-12-03T10:05:05.9408544Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T10:05:05.9408835Z commit-date: 2025-09-14
+2026-12-03T10:05:05.9409057Z host: x86_64-unknown-linux-gnu
+2026-12-03T10:05:05.9409419Z release: 1.90.0
+2026-12-03T10:05:05.9409631Z LLVM version: 20.1.8
+2026-12-03T10:05:06.2004289Z 
+2026-12-03T10:05:06.2004848Z running 2 tests
+2026-12-03T10:05:06.2278656Z test exhaustive_three_vertices ... PASS: 35840 deterministic small-graph invocations (not distinct inputs)
+2026-12-03T10:05:06.2279256Z ok
+2026-12-03T10:05:06.2279793Z test hand_and_censorship ... ok
+2026-12-03T10:05:06.2279982Z 
+2026-12-03T10:05:06.2280225Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+2026-12-03T10:05:06.2280692Z 
+2026-12-03T10:05:06.2318149Z ##[group]Run set -euo pipefail
+2026-12-03T10:05:06.2318560Z [36;1mset -euo pipefail[0m
+2026-12-03T10:05:06.2319080Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-order31-packed-count-20261202/packed.rs[0m
+2026-12-03T10:05:06.2320205Z [36;1mold=research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/fused_compaction.rs[0m
+2026-12-03T10:05:06.2320950Z [36;1mtest "$(git hash-object "$src")" = afd28219efd171c816dd3cd64ec02ea6c177e0a0[0m
+2026-12-03T10:05:06.2321606Z [36;1mtest "$(git hash-object "$old")" = fe88b53b142e6ef4bd74ca10fb02618f33993625[0m
+2026-12-03T10:05:06.2322100Z [36;1msha256sum "$src" "$old"[0m
+2026-12-03T10:05:06.2322451Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-03T10:05:06.2323170Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-packed-count"[0m
+2026-12-03T10:05:06.2324010Z [36;1mtimeout 90s "$RUNNER_TEMP/ecc2k130-packed-count" --nocapture --test-threads=1[0m
+2026-12-03T10:05:06.2373556Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:05:06.2373957Z env:
+2026-12-03T10:05:06.2374391Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:06.2374920Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:05:06.2375420Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:06.2375964Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:06.2376477Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:06.2376980Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:05:06.2377455Z ##[endgroup]
+2026-12-03T10:05:06.2479805Z 553b256b3c60e290550502fe76283ef41eba56405c5f540014adf24a9836fc30  research/ecc2k130-nongalois-followup/sign-order31-packed-count-20261202/packed.rs
+2026-12-03T10:05:06.2480962Z b35a82c1b2460a85ca37d2b557df818af626627befa00d763ddc6b3078ef08fb  research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/fused_compaction.rs
+2026-12-03T10:05:06.2580565Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T10:05:06.2580877Z binary: rustc
+2026-12-03T10:05:06.2581196Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T10:05:06.2581600Z commit-date: 2025-09-14
+2026-12-03T10:05:06.2581831Z host: x86_64-unknown-linux-gnu
+2026-12-03T10:05:06.2582119Z release: 1.90.0
+2026-12-03T10:05:06.2582372Z LLVM version: 20.1.8
+2026-12-03T10:05:06.5996334Z 
+2026-12-03T10:05:06.5996977Z running 4 tests
+2026-12-03T10:05:06.5997520Z test packed_hand_and_guards ... ok
+2026-12-03T10:05:06.6367841Z test packed_matched_panel ... PASS: 35840 matched deterministic packed graph invocations (not distinct inputs)
+2026-12-03T10:05:06.6368365Z ok
+2026-12-03T10:05:06.6645588Z test predecessor::exhaustive_three_vertices ... PASS: 35840 deterministic small-graph invocations (not distinct inputs)
+2026-12-03T10:05:06.6646191Z ok
+2026-12-03T10:05:06.6646672Z test predecessor::hand_and_censorship ... ok
+2026-12-03T10:05:06.6646982Z 
+2026-12-03T10:05:06.6647297Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+2026-12-03T10:05:06.6647691Z 
+2026-12-03T10:05:06.6681317Z ##[group]Run set -euo pipefail
+2026-12-03T10:05:06.6681525Z [36;1mset -euo pipefail[0m
+2026-12-03T10:05:06.6681812Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/oracle.rs[0m
+2026-12-03T10:05:06.6682184Z [36;1mtest "$(git hash-object "$src")" = 0e6c10355109fe9874e9cacefab1286e7523abca[0m
+2026-12-03T10:05:06.6682417Z [36;1msha256sum "$src"[0m
+2026-12-03T10:05:06.6682576Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-03T10:05:06.6682904Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-excursion-oracle"[0m
+2026-12-03T10:05:06.6683317Z [36;1mtimeout 90s "$RUNNER_TEMP/ecc2k130-excursion-oracle" --nocapture --test-threads=1[0m
+2026-12-03T10:05:06.6683672Z [36;1mecho 'PASS: bounded core-excursion determinant oracle (not a target cover verdict)'[0m
+2026-12-03T10:05:06.6720210Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:05:06.6720374Z env:
+2026-12-03T10:05:06.6720566Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:06.6720822Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:05:06.6721075Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:06.6721306Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:06.6721532Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:06.6721761Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:05:06.6721958Z ##[endgroup]
+2026-12-03T10:05:06.6803720Z 64ba722bb425af563c4f47a4275c1e6682429834560919a5830bccdeae6007b5  research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/oracle.rs
+2026-12-03T10:05:06.6906640Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T10:05:06.6906928Z binary: rustc
+2026-12-03T10:05:06.6907170Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T10:05:06.6907461Z commit-date: 2025-09-14
+2026-12-03T10:05:06.6907698Z host: x86_64-unknown-linux-gnu
+2026-12-03T10:05:06.6907918Z release: 1.90.0
+2026-12-03T10:05:06.6908867Z LLVM version: 20.1.8
+2026-12-03T10:05:07.0935663Z 
+2026-12-03T10:05:07.0936168Z running 3 tests
+2026-12-03T10:05:07.1211280Z test fixed_carry ... ok
+2026-12-03T10:05:07.1212165Z test hand_controls ... ok
+2026-12-03T10:05:07.1233294Z test two_state ... ok
+2026-12-03T10:05:07.1233433Z 
+2026-12-03T10:05:07.1233602Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+2026-12-03T10:05:07.1233811Z 
+2026-12-03T10:05:07.1237199Z PASS: bounded core-excursion determinant oracle (not a target cover verdict)
+2026-12-03T10:05:07.1297030Z ##[group]Run sudo apt-get install -y -qq poppler-utils
+2026-12-03T10:05:07.1297286Z [36;1msudo apt-get install -y -qq poppler-utils[0m
+2026-12-03T10:05:07.1297514Z [36;1mpython scripts/check_publication_artifacts.py[0m
+2026-12-03T10:05:07.1332742Z shell: /usr/bin/bash -e {0}
+2026-12-03T10:05:07.1332893Z env:
+2026-12-03T10:05:07.1333056Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:07.1333311Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T10:05:07.1333565Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:07.1333793Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:07.1334019Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T10:05:07.1334249Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T10:05:07.1334447Z ##[endgroup]
+2026-12-03T10:05:08.8069575Z Selecting previously unselected package poppler-data.
+2026-12-03T10:05:08.8269019Z (Reading database ... 
+2026-12-03T10:05:08.8269362Z (Reading database ... 5%
+2026-12-03T10:05:08.8269587Z (Reading database ... 10%
+2026-12-03T10:05:08.8269801Z (Reading database ... 15%
+2026-12-03T10:05:08.8270026Z (Reading database ... 20%
+2026-12-03T10:05:08.8270239Z (Reading database ... 25%
+2026-12-03T10:05:08.8270444Z (Reading database ... 30%
+2026-12-03T10:05:08.8270671Z (Reading database ... 35%
+2026-12-03T10:05:08.8270805Z (Reading database ... 40%
+2026-12-03T10:05:08.8271005Z (Reading database ... 45%
+2026-12-03T10:05:08.8271189Z (Reading database ... 50%
+2026-12-03T10:05:08.8296171Z (Reading database ... 55%
+2026-12-03T10:05:08.9534394Z (Reading database ... 60%
+2026-12-03T10:05:09.0664699Z (Reading database ... 65%
+2026-12-03T10:05:09.2508566Z (Reading database ... 70%
+2026-12-03T10:05:09.4095979Z (Reading database ... 75%
+2026-12-03T10:05:09.6117101Z (Reading database ... 80%
+2026-12-03T10:05:09.7544413Z (Reading database ... 85%
+2026-12-03T10:05:09.8792528Z (Reading database ... 90%
+2026-12-03T10:05:10.0310814Z (Reading database ... 95%
+2026-12-03T10:05:10.0311029Z (Reading database ... 100%
+2026-12-03T10:05:10.0311277Z (Reading database ... 217196 files and directories currently installed.)
+2026-12-03T10:05:10.0351347Z Preparing to unpack .../poppler-data_0.4.12-1_all.deb ...
+2026-12-03T10:05:10.0416856Z Unpacking poppler-data (0.4.12-1) ...
+2026-12-03T10:05:10.1505968Z Selecting previously unselected package libpoppler134:amd64.
+2026-12-03T10:05:10.1621846Z Preparing to unpack .../libpoppler134_24.02.0-1ubuntu9.11_amd64.deb ...
+2026-12-03T10:05:10.1637414Z Unpacking libpoppler134:amd64 (24.02.0-1ubuntu9.11) ...
+2026-12-03T10:05:10.1978061Z Selecting previously unselected package poppler-utils.
+2026-12-03T10:05:10.2093774Z Preparing to unpack .../poppler-utils_24.02.0-1ubuntu9.11_amd64.deb ...
+2026-12-03T10:05:10.2101069Z Unpacking poppler-utils (24.02.0-1ubuntu9.11) ...
+2026-12-03T10:05:10.2741780Z Setting up libpoppler134:amd64 (24.02.0-1ubuntu9.11) ...
+2026-12-03T10:05:10.2762635Z Setting up poppler-data (0.4.12-1) ...
+2026-12-03T10:05:10.2821676Z Setting up poppler-utils (24.02.0-1ubuntu9.11) ...
+2026-12-03T10:05:10.2839783Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-03T10:05:10.4728277Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-03T10:05:10.4749334Z Not building database; man-db/auto-update is not 'true'.
+2026-12-03T10:05:10.4762296Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+2026-12-03T10:05:11.0460366Z 
+2026-12-03T10:05:11.0460930Z Running kernel seems to be up-to-date.
+2026-12-03T10:05:11.0461181Z 
+2026-12-03T10:05:11.0461289Z No services need to be restarted.
+2026-12-03T10:05:11.0461455Z 
+2026-12-03T10:05:11.0461559Z No containers need to be restarted.
+2026-12-03T10:05:11.0461725Z 
+2026-12-03T10:05:11.0461841Z No user sessions are running outdated binaries.
+2026-12-03T10:05:11.0462044Z 
+2026-12-03T10:05:11.0462225Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T10:05:12.1315920Z {
+2026-12-03T10:05:12.1316698Z   "status": "failed",
+2026-12-03T10:05:12.1317101Z   "scope": "artifact consistency only; not a fresh Lean build or closure replay",
+2026-12-03T10:05:12.1317485Z   "checks": 459,
+2026-12-03T10:05:12.1317693Z   "audited_declarations": 679,
+2026-12-03T10:05:12.1317923Z   "sweep_systems": 3005,
+2026-12-03T10:05:12.1318124Z   "failures": [
+2026-12-03T10:05:12.1318342Z     "ic-lean:source_sha256:formal/lakefile.toml"
+2026-12-03T10:05:12.1318607Z   ]
+2026-12-03T10:05:12.1318765Z }
+2026-12-03T10:05:12.1448929Z ##[error]Process completed with exit code 1.
+2026-12-03T10:05:12.1881702Z Post job cleanup.
+2026-12-03T10:05:12.2465243Z [command]/usr/bin/git version
+2026-12-03T10:05:12.2502535Z git version 2.56.1
+2026-12-03T10:05:12.2528005Z Temporarily overriding HOME='/home/runner/work/_temp/7acbebdc-60a6-443a-a450-0c51b248b349' before making global git config changes
+2026-12-03T10:05:12.2528707Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T10:05:12.2532311Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lfd-summation-systems/lfd-summation-systems
+2026-12-03T10:05:12.3690408Z Removing SSH command configuration
+2026-12-03T10:05:12.3697176Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T10:05:12.3746102Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T10:05:12.3975503Z Removing HTTP extra header
+2026-12-03T10:05:12.3980240Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T10:05:12.4023521Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T10:05:12.4239887Z Removing includeIf entries pointing to credentials config files
+2026-12-03T10:05:12.4244590Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T10:05:12.4280445Z includeif.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git.path
+2026-12-03T10:05:12.4281393Z includeif.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git/worktrees/*.path
+2026-12-03T10:05:12.4281905Z includeif.gitdir:/github/workspace/.git.path
+2026-12-03T10:05:12.4282262Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T10:05:12.4287631Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git.path
+2026-12-03T10:05:12.4320633Z /home/runner/work/_temp/git-credentials-98d05a0d-a0dd-4548-aafb-a874714adc87.config
+2026-12-03T10:05:12.4328330Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-98d05a0d\-a0dd\-4548\-aafb\-a874714adc87\.config
+2026-12-03T10:05:12.4883990Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git/worktrees/*.path
+2026-12-03T10:05:12.4916420Z /home/runner/work/_temp/git-credentials-98d05a0d-a0dd-4548-aafb-a874714adc87.config
+2026-12-03T10:05:12.4924075Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/lfd-summation-systems/lfd-summation-systems/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-98d05a0d\-a0dd\-4548\-aafb\-a874714adc87\.config
+2026-12-03T10:05:12.5488168Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-03T10:05:12.5521164Z /github/runner_temp/git-credentials-98d05a0d-a0dd-4548-aafb-a874714adc87.config
+2026-12-03T10:05:12.5558505Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-98d05a0d\-a0dd\-4548\-aafb\-a874714adc87\.config
+2026-12-03T10:05:12.6686371Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T10:05:12.6719876Z /github/runner_temp/git-credentials-98d05a0d-a0dd-4548-aafb-a874714adc87.config
+2026-12-03T10:05:12.6726062Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-98d05a0d\-a0dd\-4548\-aafb\-a874714adc87\.config
+2026-12-03T10:05:12.7897337Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T10:05:12.8113074Z Removing credentials config '/home/runner/work/_temp/git-credentials-98d05a0d-a0dd-4548-aafb-a874714adc87.config'
+2026-12-03T10:05:12.8236353Z Cleaning up orphan processes

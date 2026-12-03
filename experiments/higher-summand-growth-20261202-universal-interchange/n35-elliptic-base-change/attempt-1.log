@@ -1,0 +1,93 @@
+ICFallDegrees/GrowthEllipticBaseChange.lean:135:2: error: failed to synthesize
+  AddHomClass ((shortCurve a b).FunctionField →+* (shortCurve (f a) (f b)).FunctionField) ?m.26136 ?m.26137
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ICFallDegrees/GrowthEllipticBaseChange.lean:144:2: error: unsolved goals
+case neg
+K : Type u_1
+L : Type u_2
+inst✝¹ : Field K
+inst✝ : Field L
+f : K →+* L
+a b t Y : K
+i : Fin 2
+hi : ¬i = 0
+⊢ (fieldMap f a b) (if False then fieldX (shortCurve a b) else companionX (shortCurve a b) a b t Y) =
+    if False then fieldX (shortCurve (f a) (f b)) else companionX (shortCurve (f a) (f b)) (f a) (f b) (f t) (f Y)
+ICFallDegrees/GrowthEllipticBaseChange.lean:155:58: error: unsolved goals
+case intro.intro
+K : Type u_1
+L : Type u_2
+inst✝¹ : Field K
+inst✝ : Field L
+f : K →+* L
+a b : K
+P Q : K[X]
+⊢ (coordinateDerivation (f a) (f b)) (map f P • 1) +
+      (coordinateDerivation (f a) (f b)) (map f Q • AdjoinRoot.root (shortCurve (f a) (f b)).polynomial) =
+    (coordinateMap f a b) ((coordinateDerivation a b) (P • 1)) +
+      (coordinateMap f a b) ((coordinateDerivation a b) (Q • AdjoinRoot.root (shortCurve a b).polynomial))
+ICFallDegrees/GrowthEllipticBaseChange.lean:179:2: error: failed to synthesize
+  AddMonoidHomClass ((shortCurve a b).FunctionField →+* (shortCurve (f a) (f b)).FunctionField) ?m.37986 ?m.37987
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ICFallDegrees/GrowthEllipticBaseChange.lean:226:59: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticBaseChange.lean:234:37: error: unknown identifier 'hp'
+'ICFallDegrees.GrowthEllipticBaseChange.coordinateMap_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.coordinateMap_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.coordinateMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_companionX' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_mono' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.coordinateDerivation_map' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.fieldDerivation_map' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.iterate_fieldDerivation_map' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.matrix_fieldMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.det_fieldMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.det_fieldMap_ne_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.primeField_det_ne_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticBaseChange.monomial_det_ne_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

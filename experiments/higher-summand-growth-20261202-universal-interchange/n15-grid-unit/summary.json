@@ -1,0 +1,61 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/GrowthSliceGridUnit.olean",
+    "ICFallDegrees/GrowthSliceGridUnit.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 7.005,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/GrowthSliceGridUnit.lean",
+  "source_sha256": "0e8764ab1695900e581f5b1f9b379545684ea0cb99532cc3bacbe6b9f128ddb4",
+  "source_git_blob_sha1": "0edb89146ac536e67eb155a3bc32abdfe0bb2e8c",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/SummandGrowthTransfer.lean": "5fcbe02db2f9388009b3713a5d31b964547fae36a717b6ccf77f3353606d5635",
+    "ICFallDegrees/SelectorGrid.lean": "3104bbc2455b0bfc4c61397b61a4652e9dd4974f2ab5dd2e6b888332b52847ff",
+    "ICFallDegrees/UnitInstance.lean": "7f3f799aa01a3fd1fe3c1f9cbdd1b873403692efc2f9eaeeed470d8f04bd067b"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "e2808dc2de18b083903f72ec0f1b02a9eea2d5867816b4909c05133f34cdb92e",
+  "declaration_count": 5,
+  "declaration_axioms": {
+    "ICFallDegrees.GrowthSliceGridUnit.eval_expand_normalForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthSliceGridUnit.fermat_power_mem_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthSliceGridUnit.unit_of_grid_nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthSliceGridUnit.expand_rawEmbed_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthSliceGridUnit.unit_of_raw_grid_nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

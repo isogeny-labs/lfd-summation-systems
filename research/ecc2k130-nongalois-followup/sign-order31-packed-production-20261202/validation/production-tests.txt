@@ -1,0 +1,16 @@
+
+running 11 tests
+test projection_tests::deficit_core_is_full_box_not_cyclic_odd_core ... ok
+test projection_tests::exact_projection_charge_and_one_below ... ok
+test projection_tests::late_capacity_refusal_preserves_extra_counter ... ok
+test projection_tests::packed_lanes_and_checked_arithmetic ... ok
+test tests::budget_and_allocation_guards_fail_closed ... ok
+test tests::capped_odd_core_output_remains_unknown_not_zero ... ok
+test tests::frozen_equations_and_coefficient_lattice ... ok
+test tests::odd_core_matches_full_odd_support_cycles ... ok
+test tests::positive_cost_offcore_loop_and_excursion_are_retained ... ok
+test tests::quotient_filter_matches_brute_entries_and_small_traces ... ok
+test tests::translated_and_two_dimensional_parity_classes ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

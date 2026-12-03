@@ -1,0 +1,45 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/N24PrimeProgression.olean",
+    "N24PrimeProgression.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 5.488,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/N24PrimeProgression.lean",
+  "source_sha256": "c8ed8d5bc4d826d36326232a66ec652b7176b105aaac22238712cb1b7ce70a9e",
+  "source_git_blob_sha1": "2b527a8abc1a04c13b27ca3656f2fb767ef2cbaa",
+  "direct_project_dependency_sha256": {},
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "e59d46e1a05fed97d64bcca1832ccd1a1628e9444563eb2ae61d47c4822dab44",
+  "declaration_count": 3,
+  "declaration_axioms": {
+    "HigherSummandPrimeSupply.progression_residue_mod_three": [
+      "propext"
+    ],
+    "HigherSummandPrimeSupply.progression_residue_isUnit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPrimeSupply.exists_prime_gt_two_pow_dvd_sub_one_mod_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

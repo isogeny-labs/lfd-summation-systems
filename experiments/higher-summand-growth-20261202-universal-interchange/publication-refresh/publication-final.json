@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "scripts/check_publication_artifacts.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.224,
+  "result": {
+    "status": "passed",
+    "scope": "artifact consistency only; not a fresh Lean build or closure replay",
+    "checks": 459,
+    "audited_declarations": 679,
+    "sweep_systems": 3005,
+    "failures": []
+  },
+  "checker_sha256": "55b9491602e25fcb3f3c600db0f0ed7fabf70a2a41ab5971667d1fcdbdb8dc3d",
+  "lean_receipt_sha256": "57d7dbe78eee239a87e8f943332b9f157112c10b5ccf920ff8819bb1c99a9789",
+  "paper_receipt_sha256": "2e6039344d747f70db55f7b073afb0839059e2c4cd8d21d1a6762a08c8f6b909",
+  "submission_sheet_sha256": "dd538f7b20d502ed3503cd0ea1c7d5fd23754f3ecf1e4a9de807874bdab0a0e2",
+  "pdf_sha256": "bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3",
+  "log_sha256": "2398ee3a356fd0f5a41bb7a0c516f87453f45cb2b26df4ab38cd0a1f1730fea4"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "isogeny-labs.author-qualified-checkpoint/v1",
+  "recorded_utc": "2026-12-03T09:48:33.708141+00:00",
+  "source_author": "/root/interchange_review",
+  "execution_owner": "/root/interchange_proof",
+  "independent_reviewer": "/root",
+  "parent_pr": 370,
+  "source_path": "formal/ICFallDegrees/GrowthEllipticPlaces.lean",
+  "source_sha256": "c754474102d9e6449a88443b2f398f072dfa0b070adb7523e5e8019d4335b893",
+  "source_git_blob_sha1": "debc321113061fe40a5bcbe3930adcd50d7aebf4",
+  "exit_code": 0,
+  "declaration_count": 21,
+  "checks": {
+    "source_hash": true,
+    "git_blob": true,
+    "compile_log": true,
+    "manifest": true,
+    "exact_direct_imports_and_hashes": true,
+    "exact_printed_declarations": true,
+    "permitted_axioms": true,
+    "no_warnings_or_errors": true,
+    "gate_predated_source": true,
+    "gate_pinned_sources_unchanged": true,
+    "pending_N42_dependency_now_qualified": true,
+    "failed_source_and_log_hashes": true,
+    "no_limit_override_or_placeholder": true
+  },
+  "evidence_sha256": {
+    "CHECKPOINT.md": "3c5cbd37373e704db114ab7c04f0689e37229e1617e220b9b51ddc056b612a01",
+    "summary.json": "d15c299b1c1f6552bece8a0359a4513314c7a26207de06215dee6648ea4c1669",
+    "compile.log": "22b2061588ee55ab62744d766ff8d51d227c946c66f57a5c48c7aaae71f1422b",
+    "PROOF_MAP.md": "96dd9e886a2dda21b0719953f60855b0197c4ba9e83850637ed84920b4c986e3",
+    "gate-receipt.json": "0a1a814d087f9f1a92d1dc9b7bee9233d2e4010abc44bae4da9cefb5880aad2f",
+    "candidate-repairs.diff": "3a0ce997598c322fc03e51de6ca2d3e56af8fa284a06aebe7e6e5d8090c87fed",
+    "attempt-1-source.lean": "408ff5936fc90f4e40626cc5b5485d03f7c53a5adf07e28705103ec77f926470",
+    "attempt-1-source-receipt.json": "07abc161e283685ac6d215f12b93ddedfbb6c1eba7260e173dd1d9737e6c6e51",
+    "attempt-1.log": "1d99bbc97dd5d460da6634768ce6bd3d025997dc91302b779b06dab135c8ea10"
+  },
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/GrowthEllipticNormFiber.lean": "a9ce4107d42f06de61b7c1c55c50b7b42a98350f4ea4ae6cde45f707c9e92904"
+  },
+  "importable_artifact": {
+    "path": "formal/.lake/build/lib/lean/ICFallDegrees/GrowthEllipticPlaces.olean",
+    "sha256": "6e95d4ef045c33a8a04f399a52a3a418852bfa70f9ed9c1bdde61b6361765f82"
+  },
+  "scope": "Author integrity verification and source handoff; root independently reviews the actual coordinate product formula."
+}

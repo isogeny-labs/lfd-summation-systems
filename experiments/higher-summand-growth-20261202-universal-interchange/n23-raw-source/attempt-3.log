@@ -1,0 +1,106 @@
+ICFallDegrees/HigherSummandRaw.lean:67:2: error: simp made no progress
+ICFallDegrees/HigherSummandRaw.lean:189:2: error: unsolved goals
+case pos
+K : Type u_1
+inst✝ : Field K
+j k : ℕ
+v : Fin ((j + 2) * k)
+h0 : ↑(row v) = 0
+hn : ↑(depth v) + 1 < k
+⊢ ((if row v = 0 then X (var 2 k 0 (depth v)) ^ 2 else 1) -
+      if row v = 0 then X (var 2 k 0 ⟨↑(depth v) + 1, ⋯⟩) else 1) =
+    X (var 2 k 0 (depth v)) ^ 2 - X (var 2 k 0 ⟨↑(depth v) + 1, ⋯⟩)
+
+case neg
+K : Type u_1
+inst✝ : Field K
+j k : ℕ
+v : Fin ((j + 2) * k)
+h0 : ↑(row v) = 0
+hn : ¬↑(depth v) + 1 < k
+⊢ ¬row v = 0 → 1 = X (var 2 k 0 (depth v)) ^ 2
+ICFallDegrees/HigherSummandRaw.lean:192:4: error: unsolved goals
+case pos
+K : Type u_1
+inst✝ : Field K
+j k : ℕ
+v : Fin ((j + 2) * k)
+h0 : ¬↑(row v) = 0
+h1 : ↑(row v) = 1
+hn : ↑(depth v) + 1 < k
+⊢ ((if row v = 0 then X (var 2 k 0 (depth v)) ^ 2 else X (var 2 k 1 (depth v)) ^ 2) -
+      if row v = 0 then X (var 2 k 0 ⟨↑(depth v) + 1, ⋯⟩) else X (var 2 k 1 ⟨↑(depth v) + 1, ⋯⟩)) =
+    X (var 2 k 1 (depth v)) ^ 2 - X (var 2 k 1 ⟨↑(depth v) + 1, ⋯⟩)
+
+case neg
+K : Type u_1
+inst✝ : Field K
+j k : ℕ
+v : Fin ((j + 2) * k)
+h0 : ¬↑(row v) = 0
+h1 : ↑(row v) = 1
+hn : ¬↑(depth v) + 1 < k
+⊢ row v = 0 → X (var 2 k 0 (depth v)) ^ 2 = X (var 2 k 1 (depth v)) ^ 2
+ICFallDegrees/HigherSummandRaw.lean:194:4: error: unsolved goals
+case pos
+K : Type u_1
+inst✝ : Field K
+j k : ℕ
+v : Fin ((j + 2) * k)
+h0 : ¬↑(row v) = 0
+h1 : ¬↑(row v) = 1
+hn : ↑(depth v) + 1 < k
+⊢ ((if row v = 0 then X (var 2 k 0 (depth v)) ^ 2 else 1) -
+      if row v = 0 then X (var 2 k 0 ⟨↑(depth v) + 1, ⋯⟩) else 1) =
+    0
+
+case neg
+K : Type u_1
+inst✝ : Field K
+j k : ℕ
+v : Fin ((j + 2) * k)
+h0 : ¬↑(row v) = 0
+h1 : ¬↑(row v) = 1
+hn : ¬↑(depth v) + 1 < k
+⊢ (if row v = 0 then X (var 2 k 0 (depth v)) ^ 2 else 1) - 1 = 0
+ICFallDegrees/HigherSummandRaw.lean:218:40: error: unsolved goals
+case hf.a
+K : Type u_1
+inst✝ : Field K
+j k : ℕ
+hk : 0 < k
+p : MvPolynomial (Fin (j + 2)) K
+i : Fin (j + 2)
+m✝ : Fin (2 * k) →₀ ℕ
+⊢ coeff m✝ (if i = 0 then X (var 2 k 0 ⟨0, hk⟩) else if ↑i = 1 then X (var 2 k 1 ⟨0, hk⟩) else 1) =
+    coeff m✝ ((bind₁ fun i => X (var 2 k i ⟨0, hk⟩)) (if i = 0 then X 0 else if ↑i = 1 then X 1 else 1))
+ICFallDegrees/HigherSummandRaw.lean:248:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ICFallDegrees.HigherSummandRaw.eval_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw_even' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw_odd' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw_even_degree' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw_odd_degree' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandRaw.chainSlice_chainPolynomial' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandRaw.chainSlice_rawEmbed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.normalForm_chainSlice_normalized' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandRaw.expand_normalForm_chainSlice_normalized' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandRaw.inputs_slice' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.inputs_even_lfd_gt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.inputs_odd_lfd_gt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

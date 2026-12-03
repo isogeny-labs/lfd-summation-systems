@@ -1,0 +1,39 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T08:25:54.193494+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root/interchange_proof",
+  "parent_pr": 365,
+  "verdict": "pass for complete-grid target and exact normalized source-unit existence at arbitrarily large admissible primes",
+  "source_path": "formal/ICFallDegrees/HigherSummandUnit.lean",
+  "source_sha256": "1518b1a8ff5e5e2b97b8da67dd2e247f05c242031c51c24266b82d85621b1e51",
+  "source_git_blob_sha1": "3482d48626fa2504409040b5b26028122ed75500",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 6,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "full_cartesian_root_grid_membership": true,
+    "primitive_root_exact_grid_cardinality": true,
+    "strict_plus_five_power_bound_conversion": true,
+    "same_target_avoids_every_grid_prefix": true,
+    "nonzero_ordinate_and_exceptional_guards_retained": true,
+    "N23_eval_raw_binds_exact_N15_source": true,
+    "normalized_inputs_definitionally_identical": true,
+    "positive_depth_only_for_raw_embedding_unit": true,
+    "unit_needs_no_degree_or_no_wrap_premise": true,
+    "arbitrary_prime_bound_and_p_gt_two_N_retained": true,
+    "dependent_primality_witness_supplies_ZMod_field": true,
+    "unit_certificate_not_claimed_low_degree": true,
+    "FEI_growth_and_native_producer_scopes_separate": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "d4b32639f70383966c27aa8fc6aa63a82487bcc01434f565b1bdf661aaf31966",
+    "summary.json": "05595383ed4ec413ed258970e10f162a6fcbf16c3d29a8397594783cb1fcebb8",
+    "compile.log": "58a3616e5f0332b416c87ecc1e643715f757d48a1fdb6003f0a71f7d8cdb302f"
+  },
+  "scope": "Exact source-unit existence; unconditional FEI/model and lower-growth composition are not asserted."
+}

@@ -1,0 +1,35 @@
+Workflow 47140438703, Python self-tests job 144374201953 step 30; queried by PR371 head 155809bb13e99a2c142db4dd2fb12f99b39940ee. All four jobs completed successfully. Exact log excerpt follows (ANSI escape codes retained).
+##[group]Run set -euo pipefail
+2026-12-03T15:38:37.0457445Z [36;1mset -euo pipefail[0m
+2026-12-03T15:38:37.0457750Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-order31-scc-controls-20261203/replacement_fold_controls.rs[0m
+2026-12-03T15:38:37.0458137Z [36;1mtest "$(git hash-object "$src")" = a8c89da456a1b3552606e8fd3622099e1068f007[0m
+2026-12-03T15:38:37.0458373Z [36;1msha256sum "$src"[0m
+2026-12-03T15:38:37.0458531Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-03T15:38:37.0458872Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-replacement-fold-controls"[0m
+2026-12-03T15:38:37.0459330Z [36;1mtimeout 90s "$RUNNER_TEMP/ecc2k130-replacement-fold-controls" --nocapture --test-threads=1[0m
+2026-12-03T15:38:37.0496233Z shell: /usr/bin/bash -e {0}
+2026-12-03T15:38:37.0496412Z env:
+2026-12-03T15:38:37.0496583Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T15:38:37.0496875Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T15:38:37.0497143Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T15:38:37.0497375Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T15:38:37.0497601Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T15:38:37.0497830Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T15:38:37.0498027Z ##[endgroup]
+2026-12-03T15:38:37.0587504Z 114530f7aae52fd4ff89bf6f5b1eae1edbdda33d3cec860a3657f2f2dabb0737  research/ecc2k130-nongalois-followup/sign-order31-scc-controls-20261203/replacement_fold_controls.rs
+2026-12-03T15:38:37.0693769Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T15:38:37.0694655Z binary: rustc
+2026-12-03T15:38:37.0694928Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T15:38:37.0695236Z commit-date: 2025-09-14
+2026-12-03T15:38:37.0695465Z host: x86_64-unknown-linux-gnu
+2026-12-03T15:38:37.0695698Z release: 1.90.0
+2026-12-03T15:38:37.0695934Z LLVM version: 20.1.8
+2026-12-03T15:38:37.2740918Z 
+2026-12-03T15:38:37.2741398Z running 3 tests
+2026-12-03T15:38:37.2742132Z test checked_arithmetic_and_prefix_refusal ... ok
+2026-12-03T15:38:37.2949930Z test exhaustive_two_vertex_ternary_lanes ... ok
+2026-12-03T15:38:37.2950587Z test maximum_lane_self_loop_and_prior_marks ... ok
+2026-12-03T15:38:37.2950817Z 
+2026-12-03T15:38:37.2951079Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+2026-12-03T15:38:37.2951427Z 
+2026-12-03T15:38:37.2983087Z 

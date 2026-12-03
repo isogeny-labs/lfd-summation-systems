@@ -1,0 +1,8 @@
+$ lake env lean -o .lake/build/lib/lean/N24PrimeProgression.olean N24PrimeProgression.lean
+'HigherSummandPrimeSupply.progression_residue_mod_three' depends on axioms: [propext]
+'HigherSummandPrimeSupply.progression_residue_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPrimeSupply.exists_prime_gt_two_pow_dvd_sub_one_mod_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[exit 0, 5.488 s]

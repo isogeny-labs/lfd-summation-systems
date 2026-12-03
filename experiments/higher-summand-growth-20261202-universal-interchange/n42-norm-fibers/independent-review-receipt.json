@@ -1,0 +1,40 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T09:45:42.988912+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root/interchange_proof",
+  "parent_pr": 370,
+  "verdict": "pass for actual local norm-fiber products with single branch multiplicity",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticNormFiber.lean",
+  "source_sha256": "a9ce4107d42f06de61b7c1c55c50b7b42a98350f4ea4ae6cde45f707c9e92904",
+  "source_git_blob_sha1": "9d4cd5cef12b0d25826a4c9c1b65fd3b92d9757e",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 8,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true,
+    "exact_direct_project_import_set_verified": true
+  },
+  "semantic_checks": {
+    "actual_coordinate_norm_and_embedding": true,
+    "coordinate_integrality_from_actual_local_ring": true,
+    "opposite_point_conjugation_direction": true,
+    "existing_norm_product_reused": true,
+    "public_actual_basis_norm_nonvanishing": true,
+    "nonbranch_multiplicity_exponent": true,
+    "branch_square_cancellation_in_ordered_value_group": true,
+    "branch_count_once_and_ramification_retained": true,
+    "nonzero_u_required_for_multiplicity_endpoints": true,
+    "norm_residue_unit_support_implication": true,
+    "arbitrary_field_local_scope": true,
+    "no_global_product_or_height_assumption": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "0307b7c7b0b4ab403b7284741762d5ba0e337b60c4c64a456ec2c2f6ab4b310b",
+    "summary.json": "43c82d50390a7f3d94b19589cad7e6379e5e7c4d2deb5cf0242e8cc3def7bb13",
+    "compile.log": "bf6025bbc559c31a89c917a29248b667b395549219781adeb0002458e71fd4bb",
+    "PROOF_MAP.md": "bf9cc0456b9dad0e044677931616070d2183a2a17596ff6b3578ceda899cf901"
+  },
+  "scope": "Exact local norm-fiber and support laws; N43 point enumeration and global coordinate product formula are separate."
+}

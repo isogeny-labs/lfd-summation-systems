@@ -1,0 +1,21 @@
+ICFallDegrees/HigherSummandRaw.lean:65:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  (slice j).toRingHom (raw j ?a ?b ?t)
+K : Type u_1
+inst✝ : CommRing K
+j : ℕ
+a b t : K
+⊢ (slice j) (raw j a b t) = summationValue (C a) (C b) (pairSourceSequence (X 0) (X 1) (C t) j) j
+ICFallDegrees/HigherSummandRaw.lean:150:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ICFallDegrees.HigherSummandRaw.eval_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw_even' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw_odd' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw_even_degree' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw_odd_degree' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,77 @@
+schema: isogeny-labs.bounded-experiment/v1
+lead: LFD-ECC2K130-NONGALOIS-COVER
+title: Exact packed core-excursion candidate-count census
+classification: deterministic-finite-computation
+date_local: "2026-12-02"
+timezone: America/Los_Angeles
+tracking_pr: 366
+question: >
+  Can the reviewed packed projection count individually surviving one- and
+  two-noncore excursion products on every frozen carry graph within the
+  unchanged cumulative limits, including production deficiency preparation?
+prediction:
+  type: conditional-resource-bound
+  statement: >
+    The predecessor conditional bound plus one separately charged state pass
+    is at most 19988882 graph visits on the largest archived case.
+    This is an admission estimate, not an executed result.
+inputs:
+  predecessor_commit: 9b313d677011c002027ab7dc9acff8a330581976
+  valuation_source_sha256: 2ffb2314d437d36d5edbc7d8b8bc1c6d2264865240006dbaa8a74b8f755b80eb
+  baseline_csv_sha256: 78345f4894950cc9b345511395991a490b07cf3e3cbab4e22ad3718246e217a8
+  valuation_csv_sha256: 61b8aea2c96e757a5a7492702714e128f2f9b3ee13a82d1333e1a866dc519ae8
+  packed_control_sha256: 553b256b3c60e290550502fe76283ef41eba56405c5f540014adf24a9836fc30
+  precisions: [2, 3]
+  zero_masks: {first: 0, last: 15, inclusive: true}
+  equation_subsets: {first: 0, last: 7, inclusive: true}
+  rows: 256
+  convention: integer coefficient one; restrict before powering; reduce after each multiplication
+randomization:
+  randomized: false
+  seeds: []
+controls:
+  - unchanged pinned predecessor packed controls and determinant oracle
+  - unchanged 256-row valuation and raw census replay
+  - independent direct small-matrix construction and path-product counts
+  - exact cap and one-below-cap refusals
+  - lane and arithmetic overflow, empty and no-arm graphs
+  - full deficiency-zero core distinct from odd cyclic core
+admission:
+  - independently review mathematics and integrated accounting
+  - compile production and independent small controls with pinned Rust
+  - preserve all frozen input hashes and baseline metadata
+  - run the production census only after the preceding gates pass
+observables:
+  - original baseline status, valuation status and work
+  - actual full core count and retained SCC counts
+  - W1 and W2 individually surviving product counts before cancellation
+  - eligible arms, projected edges and nonzero packed words
+  - predecessor, additional and cumulative work visits
+  - actual vector capacities and allocated payload bytes
+  - typed refusal stage with unknown rather than zero output
+limits:
+  states: 200000
+  edges_per_original_edge_array: 2000000
+  cumulative_graph_visits_per_row: 20000000
+  polynomial_input_pairs_per_multiplication: 20000000
+  timeout_seconds_per_executable: 90
+  paid_compute: false
+acceptance:
+  - independent small controls agree exactly
+  - baseline columns and all 256 keys match frozen predecessors
+  - cumulative counter includes newly materialized deficiencies and packed work
+  - successful rows have complete counts and actual capacities within guards
+  - capped, invalid or overflowed rows retain typed refusals and unknown counts
+interpretation:
+  - counts are individual nonzero path products, before output cancellation
+  - all rows must be retained regardless of outcome
+  - passing counts do not admit excursion matrix products or high-degree traces
+  - no benchmark speedup or whole-method cost claim
+artifacts:
+  source: production.rs
+  census: production-census.csv
+  report: REPORT.md
+  checkpoint: CHECKPOINT.json
+  command: verify.sh
+  reviews: reviews/
+  raw_evidence: validation/

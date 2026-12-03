@@ -1,0 +1,14 @@
+{
+  "attempt": 2,
+  "status": "failed_elaboration",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticDerivation.lean",
+  "source_sha256": "164d1df3e4d7d44a3089c453e7050812f8b3cdd8ff57646fc2c32a0978aa2000",
+  "source_git_blob": "b50e5e18b69c74b0008dc402351e093cea4eec0a",
+  "log_path": "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/attempt-2.log",
+  "log_sha256": "f8edd94677afe883229bfe32136d26c3c2246ea8ba96f6ff6deadaf8a531fb76",
+  "root_diagnostic": "polynomialDerivation scalar and coefficientPartial coefficient type were not fixed by elaboration",
+  "downstream_diagnostics": "CX/Y computations contain the failed definition; dependent axiom audits contain sorryAx and do not qualify",
+  "planned_repair": "Explicit K[X][X] scalar and coefficientPartial K arguments; simplify two contradiction proofs to remove unnecessarySimpa lints",
+  "statements_changed": false,
+  "execution_owner": "interchange_proof"
+}

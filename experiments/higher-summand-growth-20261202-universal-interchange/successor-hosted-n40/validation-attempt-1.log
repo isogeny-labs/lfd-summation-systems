@@ -1,0 +1,13 @@
+{
+  "status": "validated_read_only",
+  "run_id": 47082211687,
+  "last_component": 40,
+  "components": 29,
+  "default_audited_declarations": 679,
+  "bound_component_declarations": 249,
+  "python_job_conclusion": "failure",
+  "publication_guard_failures": [
+    "ic-lean:source_sha256:formal/lakefile.toml"
+  ],
+  "overall_ci_success_claimed": false
+}

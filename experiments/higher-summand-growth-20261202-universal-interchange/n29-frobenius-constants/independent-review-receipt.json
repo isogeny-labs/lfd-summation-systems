@@ -1,0 +1,39 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T08:57:46.964556+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root/interchange_proof",
+  "parent_pr": 365,
+  "verdict": "pass for degree p and exact pth-power kernel of every nonzero base derivation on the actual standard field",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticFrobenius.lean",
+  "source_sha256": "7a3a4e8e77d1744f34f3743ee57fd0086d1150cfd899d1ba1158e72d3ec2e19a",
+  "source_git_blob_sha1": "a77ea6245236e8a56d11b7d5f7381647129cbfbc",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 13,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "base_is_ZMod_p_so_Frobenius_exponent_exactly_p": true,
+    "no_Frobenius_surjectivity_assumed": true,
+    "prime_binomial_no_root_premise_proved": true,
+    "standard_coordinate_ring_and_fraction_generation_proved": true,
+    "odd_y_reconstruction_denominator_and_zero_branch_correct": true,
+    "N28_actual_DX_one_discharges_non_Frobenius_generator": true,
+    "concrete_finrank_p_not_a_premise": true,
+    "actual_kernel_intermediate_field_constructed": true,
+    "prime_degree_tower_argument_correct": true,
+    "nonzero_D_retained_for_kernel_equality": true,
+    "arbitrary_nonzero_derivation_endpoint": true,
+    "char_three_and_singular_members_allowed": true,
+    "Wronskian_height_FEI_scopes_separate": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "7959873b819dfcb7085c829e3b3fde5e46584233335ccbe481a12da3442cfae3",
+    "summary.json": "1ea3d35437b4efe69404cb1fd2cdc3e7b112712a29bf6af9da532b99eea214a8",
+    "compile.log": "45e84c63a66c8d47a0799c44a229a39a71605d68dc9caee91b23488943b65504"
+  },
+  "scope": "Exact differential-algebra component only; actual Wronskian application, global regularity, common pole divisor, height, spread and FEI remain separate."
+}

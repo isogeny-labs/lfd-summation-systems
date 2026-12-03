@@ -1,0 +1,133 @@
+{
+  "scope": "Exact archival copy of an already recorded preliminary preview; no new build, PDF adoption or current-source change",
+  "attempt": 3,
+  "original_build_receipt": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-build.json",
+  "original_build_receipt_sha256": "3ef9777060f1a009c36a035148210d4f15ca0547fb84cb38ade31ec44cc8239f",
+  "all_copied_files_match_original_bytes": true,
+  "candidate_tex_sha256": "7d7ae4632a4ca575289391d8963db7caabc9caa529fc8f952351ef40d0f58f3e",
+  "preview_pdf_sha256": "6720f21b4fd739dda904457d8bc7aebf843f46ae48d04e5ceca99f58cfddc3ad",
+  "entries": [
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/source-snapshot/docs/proofs/N8-higher-summand-growth.md",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/source/docs/proofs/N8-higher-summand-growth.md",
+      "bytes": 27496,
+      "sha256": "ec5096997f1c13e128136cf9c06d6f6af9bdc8a1ba9da45a61f492e7f5872908"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/source-snapshot/paper/README.md",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/source/paper/README.md",
+      "bytes": 22624,
+      "sha256": "d734f0cf90657516aa8b13c630558fecddd43f2ac638405c32d37271e14fef86"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/source-snapshot/paper/curve-lfd-bounds.tex",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/source/paper/curve-lfd-bounds.tex",
+      "bytes": 296825,
+      "sha256": "7d7ae4632a4ca575289391d8963db7caabc9caa529fc8f952351ef40d0f58f3e"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/source-snapshot/paper/eprint-curve-lfd-bounds/EPRINT.md",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/source/paper/eprint-curve-lfd-bounds/EPRINT.md",
+      "bytes": 26895,
+      "sha256": "2aad2e651fba0290a77b70ad5e577de2065545122bba743ec672a75b69bd0340"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/source-snapshot/paper/eprint-curve-lfd-bounds/eprint-abstract.txt",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/source/paper/eprint-curve-lfd-bounds/eprint-abstract.txt",
+      "bytes": 2103,
+      "sha256": "ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/source-snapshot/paper/proof-status.json",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/source/paper/proof-status.json",
+      "bytes": 16515,
+      "sha256": "6e79c6b55dc66db3abb4641438e3394c6749917615d28e9f20b2903b3e22a214"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/pass-1-stdout.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/logs/pass-1-stdout.log",
+      "bytes": 78875,
+      "sha256": "4fa55537cb3491cb273d2fdd99d6de46ed77f045e99c52cb6719e9f7df0c964a"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/pass-1-stderr.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/logs/pass-1-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/pass-1-tex.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/logs/pass-1-tex.log",
+      "bytes": 99402,
+      "sha256": "95da9c921f5bcec7500e2e67c47999eaff3411ab600c2dce1d6fa8e1fee89a0f"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/pass-2-stdout.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/logs/pass-2-stdout.log",
+      "bytes": 32622,
+      "sha256": "715416ced1190b14e42089ea389d52dd5e3de2e8ec7b709c661dd2d7cd9d8936"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/pass-2-stderr.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/logs/pass-2-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/pass-2-tex.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/logs/pass-2-tex.log",
+      "bytes": 53187,
+      "sha256": "c8e27de01a57f97dc5a55909f1f59fe33cc58fb29a70de0f60e343e749204b95"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/pass-3-stdout.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/logs/pass-3-stdout.log",
+      "bytes": 32427,
+      "sha256": "5901754f3c2d5469c80e5c28cfe095d23f21db7fb072963b08a54c52c8d31043"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/pass-3-stderr.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/logs/pass-3-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/pass-3-tex.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/logs/pass-3-tex.log",
+      "bytes": 52926,
+      "sha256": "cb03c5f0799264e2435c0a0fd83777c4ab315b4893745d92a9555d8dc5c96315"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/curve-lfd-bounds.log",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/metadata/curve-lfd-bounds.log",
+      "bytes": 52926,
+      "sha256": "cb03c5f0799264e2435c0a0fd83777c4ab315b4893745d92a9555d8dc5c96315"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/curve-lfd-bounds.aux",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/metadata/curve-lfd-bounds.aux",
+      "bytes": 50930,
+      "sha256": "d75be68c062716b279e3ea9164b01cfc1409b113fe51ee229d4a7ef59856a3dc"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/curve-lfd-bounds.fls",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/metadata/curve-lfd-bounds.fls",
+      "bytes": 29107,
+      "sha256": "e710ae04c26ec84e286ccd2f26bcd9459ed82972fdcd5ef10268343eb240b088"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/pdfinfo.txt",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/metadata/pdfinfo.txt",
+      "bytes": 561,
+      "sha256": "7eeade27c513814fb17d6c646c73f656cb7cf4cea9d6c1edafa552c78f3af6b4"
+    },
+    {
+      "original_locator": "/tmp/lfd-n49-paper-preview/attempt-3/curve-lfd-bounds.pdf",
+      "archive_locator": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive/curve-lfd-bounds.pdf",
+      "bytes": 1239103,
+      "sha256": "6720f21b4fd739dda904457d8bc7aebf843f46ae48d04e5ceca99f58cfddc3ad"
+    }
+  ],
+  "pngs_copied": false,
+  "pdf_custody_reason": "The existing build and visual receipts bind this exact PDF hash; retaining the small original PDF preserves that artifact independently of transient output paths and future runtime changes."
+}

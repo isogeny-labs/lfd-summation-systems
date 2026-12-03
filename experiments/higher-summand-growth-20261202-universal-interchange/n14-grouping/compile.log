@@ -1,0 +1,9 @@
+$ lake env lean -o .lake/build/lib/lean/N14SummationGrouping.olean N14SummationGrouping.lean
+'HigherSummandRecursion.paddedResultant_s3_s3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationValue_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.canonical_s3_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationValue_grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.s4_order_two_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationValue_order_two_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[exit 0, 5.129 s]

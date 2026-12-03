@@ -1,0 +1,33 @@
+--- attempt-1-source.lean
++++ qualified-GrowthEllipticPlaces.lean
+@@ -180,7 +180,9 @@
+       pointOfSquare a b hΔ t (-Y) (by simpa only [neg_sq] using hR) := by
+   intro hp
+   have hy : Y = -Y := ((some_eq_some_iff (shortCurve a b) _ _).mp hp).2
+-  have hz : Y + Y = 0 := by rw [hy, neg_add_cancel]
++  have hz : Y + Y = 0 := calc
++    Y + Y = (-Y) + Y := congrArg (fun z : K => z + Y) hy
++    _ = 0 := neg_add_cancel Y
+   exact (mul_ne_zero h2 hY) (by simpa only [two_mul] using hz)
+ 
+ /-- The finite support enclosure uses the actual norm's distinct roots as abscissas. -/
+@@ -285,7 +287,7 @@
+ private theorem exp_neg_nat_pow (m : ℕ) :
+     (↑(Multiplicative.ofAdd (-1 : ℤ)) : ℤₘ₀)^m =
+       ↑(Multiplicative.ofAdd (-(m : ℤ))) := by
+-  rw [← WithZero.coe_pow, ← Multiplicative.ofAdd_nsmul]
++  rw [← WithZero.coe_pow, ← ofAdd_nsmul]
+   congr 1
+   simp only [nsmul_eq_mul, mul_neg, mul_one]
+ 
+@@ -334,8 +336,8 @@
+     Finset.prod_insert (zero_not_mem_finiteCoordinateSupport a b hΔ u),
+     pointValuation_zero, infinityValuation_map, coordinateValue, if_neg hu,
+     finiteCoordinateSupport_product a b hΔ h2 u hu]
+-  simp only [← WithZero.coe_mul, ← Multiplicative.ofAdd_add, add_neg_cancel,
+-    Multiplicative.ofAdd_zero, WithZero.coe_one]
++  simp only [← WithZero.coe_mul, ← ofAdd_add, add_neg_cancel,
++    ofAdd_zero, WithZero.coe_one]
+ 
+ end AlgebraicallyClosed
+ 

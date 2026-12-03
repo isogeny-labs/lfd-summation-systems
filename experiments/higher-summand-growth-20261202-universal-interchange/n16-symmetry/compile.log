@@ -1,0 +1,9 @@
+$ lake env lean -o .lake/build/lib/lean/N16SummationSymmetry.olean N16SummationSymmetry.lean
+'HigherSummandRecursion.summationValue_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.sequenceOfFin_apply' depends on axioms: [propext]
+'HigherSummandRecursion.summationTuple_of_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationTuple_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationTuple_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationValue_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[exit 0, 7.653 s]

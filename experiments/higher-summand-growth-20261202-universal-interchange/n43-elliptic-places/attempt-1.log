@@ -1,0 +1,68 @@
+ICFallDegrees/GrowthEllipticPlaces.lean:183:36: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  -?a + ?a
+K : Type u_1
+inst✝ : Field K
+a b : K
+hΔ : WeierstrassCurve.Δ (shortCurve a b) ≠ 0
+h2 : 2 ≠ 0
+t Y : K
+hR : Y ^ 2 = cubic a b t
+hY : Y ≠ 0
+hp : pointOfSquare a b hΔ t Y hR = pointOfSquare a b hΔ t (-Y) ⋯
+hy : Y = -Y
+⊢ -Y + -Y = 0
+ICFallDegrees/GrowthEllipticPlaces.lean:288:28: error: unknown constant 'Multiplicative.ofAdd_nsmul'
+ICFallDegrees/GrowthEllipticPlaces.lean:287:44: error: unsolved goals
+m : ℕ
+⊢ ↑(Multiplicative.ofAdd (-1) ^ m) = ↑(Multiplicative.ofAdd (-↑m))
+ICFallDegrees/GrowthEllipticPlaces.lean:337:35: error: unknown constant 'Multiplicative.ofAdd_add'
+ICFallDegrees/GrowthEllipticPlaces.lean:338:4: error: unknown constant 'Multiplicative.ofAdd_zero'
+ICFallDegrees/GrowthEllipticPlaces.lean:332:92: error: unsolved goals
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : IsAlgClosed K
+a b : K
+hΔ : WeierstrassCurve.Δ (shortCurve a b) ≠ 0
+h2 : 2 ≠ 0
+u : (shortCurve a b).CoordinateRing
+hu : u ≠ 0
+⊢ ↑(Multiplicative.ofAdd ↑((Algebra.norm K[X]) u).natDegree *
+        Multiplicative.ofAdd (-↑((Algebra.norm K[X]) u).natDegree)) =
+    1
+'ICFallDegrees.GrowthEllipticPlaces.pointValuation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.pointValuation_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.nonsingularOfSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.pointOfSquare_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.mem_ordinateRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.zero_not_mem_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.mem_fiber_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.exists_mem_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.fiber_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.fiber_eq_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.fiber_eq_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.point_pair_ne' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.zero_not_mem_finiteCoordinateSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.mem_finiteCoordinateSupport_some' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.pointValuation_coordinate_eq_one_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.coordinate_nonunit_mem_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.fiber_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.fiber_product' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.sum_rootMultiplicity_eq_natDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.finiteCoordinateSupport_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticPlaces.coordinate_product_formula' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,38 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T08:16:51.770810+00:00",
+  "reviewer": "/root/interchange_review",
+  "parent_pr": 365,
+  "verdict": "pass for simultaneous finite-field avoidance by the exact canonical summation family with strict +5 guard",
+  "source_path": "formal/N22FiniteFieldTarget.lean",
+  "source_sha256": "87baafa59585409eb58abcd46c5eb8fc7e78e6d79c836ed839462d156ffbce10",
+  "source_git_blob_sha1": "ed49ab3f5217d5f40d63d84c999bca76cd3249c9",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 5,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "cube_surjectivity_units_and_zero_cases": true,
+    "nonzero_A_retained_before_mem_roots": true,
+    "known_root_one_removed_with_cardinality_guard": true,
+    "natural_subtraction_justified_by_positive_degree": true,
+    "empty_root_product_and_empty_family_included": true,
+    "strict_plus_five_size_bound": true,
+    "nonzero_ordinate_retained_in_both_endpoints": true,
+    "all_three_exceptional_abscissas_excluded": true,
+    "canonical_stage_j_prefix_arity_j_plus_two": true,
+    "N20_nonvanishing_and_N12_degree_are_exact_instances": true,
+    "prime_characteristic_two_and_three_excluded_by_size": true,
+    "F5_negative_control_kernel_decide_only": true,
+    "full_grid_raw_source_and_FEI_scopes_kept_separate": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "791fb6418c716fc00cfe64c80302515f755ff14af93118419b063f3f06350538",
+    "summary.json": "87f3a3f41d1bc1ebfb5f78f0f9fee221d61e00473d35f2a64a910b6309613eb0",
+    "compile.log": "2f0e832417c8614aee732f086a7b49b8e9d4278d3dacff80e96e38345ee0854d"
+  },
+  "scope": "Existence for a supplied finite prefix family; prime supply, full-grid/raw-source/normalization/unit and growth composition remain separate."
+}

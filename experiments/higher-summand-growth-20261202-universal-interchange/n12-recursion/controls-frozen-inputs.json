@@ -1,0 +1,18 @@
+{
+  "status": "frozen before compilation/execution",
+  "frozen_utc": "2026-12-03T07:29:24.690543+00:00",
+  "files": {
+    "controls-experiment.yaml": "76eb08147f5b916e34990095151eaa2c0edfb88dbc5a3ffbbd194949fe38e538",
+    "controls.rs": "e2baa98ff9a161b258a8a96ceb67a22b814d50bbed322dbbd82bca9a66ff3537",
+    "native-fragment.rs": "717f0d6914e94ae021f7027331019bdd8d79a4104a29b7664c684dfab3fcfb6f",
+    "native-fragment-provenance.json": "b60cd5159025a6693240ccff1f478fd922aedd22ea32f65cd99a9744d171b003"
+  },
+  "original_native_source_path": "experiments/msum-growth/rust/src/main.rs",
+  "original_native_source_sha256": "2713725ba1b23880409775aa6ed90f6f113551b142df01c764cb3661174f3fc8",
+  "n11_utility_source_sha256": "5aaeb79c268ba9d3505b0f6bd415a0cb4e031a5e2c3885b56289ab09384c6af5",
+  "expected_positive_cases": 648,
+  "expected_native_comparisons": 288,
+  "expected_negative_mutations": 4,
+  "expected_invalid_interpolation_guards": 1,
+  "scope": "Finite exact source-fidelity controls only; native comparison domain d<p"
+}

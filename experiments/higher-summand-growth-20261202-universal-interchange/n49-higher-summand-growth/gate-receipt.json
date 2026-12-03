@@ -1,0 +1,22 @@
+{
+  "kind": "six_field_gate_source_inspection",
+  "source_author": "runtime_restore",
+  "kernel_execution_owner": "interchange_proof",
+  "independent_reviewer": "root",
+  "new_source_exists_at_gate": false,
+  "lean_version": "4.19.0",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "pending_dependency": "N48 GrowthEllipticSpread final qualification; source signature inspection is not its qualification receipt.",
+  "artifact_sha256": {
+    "formal/ICFallDegrees/HigherSummandRaw.lean": "275a2174bb3458b4b84effb0fa804a2ef1001235902f133f4dd1e31bc9787ae4",
+    "formal/ICFallDegrees/HigherSummandUnit.lean": "1518b1a8ff5e5e2b97b8da67dd2e247f05c242031c51c24266b82d85621b1e51",
+    "formal/N26OrderTwoTargetTransport.lean": "7cbb47d109f2b7d5e74431dc5c76bc96b34638450f4117956e1bd31df032b47e",
+    "formal/ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5",
+    "formal/ICFallDegrees/GrowthEllipticSpread.lean": "c52fff451da118ed9919c064421b74e5511c26620cf4a23c8acf91e7367adcb6",
+    "formal/ICFallDegrees/ChainQuotient.lean": "846e01c4829278804bc14b07b92b2d5d5edd3af5f20554ade89b90ce4bf03a20",
+    "formal/ICFallDegrees/GrowthSlice.lean": "4aa2d99ef9cf5e4d0cc651b87bba8ff8648e976ec3ddb59c8cc86516efe280d0",
+    "formal/ICFallDegrees/SummandGrowthTransfer.lean": "5fcbe02db2f9388009b3713a5d31b964547fae36a717b6ccf77f3353606d5635",
+    "formal/lake-manifest.json": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n49-higher-summand-growth/PROOF_MAP.md": "6a02dcefa69370d862a9c289793503bec7e66c5f6137dd4acd4eded08d211b0e"
+  }
+}

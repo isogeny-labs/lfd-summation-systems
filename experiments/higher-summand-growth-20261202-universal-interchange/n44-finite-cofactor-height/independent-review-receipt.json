@@ -1,0 +1,40 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T10:06:01.753809+00:00",
+  "reviewer": "/root",
+  "source_author": "/root/interchange_proof",
+  "parent_pr": 370,
+  "verdict": "pass for finite common-budget arithmetic and exact valuation/cofactor adapters",
+  "source_path": "formal/ICFallDegrees/FiniteCofactorHeight.lean",
+  "source_sha256": "f5ab12e77897ab11ca8acf4fc889c45a129c88f47feacf1575d6aba74233e2f9",
+  "source_git_blob_sha1": "0ad27b45ece07555fc239453cf68e08568cebd75",
+  "kernel_evidence": {
+    "execution_by": "sole proof worker",
+    "exit_code": 0,
+    "audited_declarations": 12,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true,
+    "exact_direct_project_import_set_verified": true
+  },
+  "semantic_checks": {
+    "pointwise_absolute_difference_inequality": true,
+    "both_zero_sum_hypotheses_retained": true,
+    "same_common_budget_and_factor_two": true,
+    "distinct_selected_points_guard": true,
+    "support_subset_and_outside_zero_budget": true,
+    "empty_set_and_zero_budget_included": true,
+    "actual_product_to_zero_sum_not_assumed_geometry": true,
+    "multiplicative_exponent_sign_and_order": true,
+    "nonzero_ratio_denominator_guard": true,
+    "coefficient_exponent_retained": true,
+    "actual_N32_normalized_matrix_binding": true,
+    "no_geometric_height_or_spread_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "b00c85d9058903cfde63ddd7a41063e7c319b6ae01ba957db70bb250ae3a5112",
+    "summary.json": "1214621b649a230c0a3b7ffeda618cbf3e6118c4d7439ea3723893b30a91c05c",
+    "compile.log": "7916d5bb387252adc1c05d73ba84a0529c8421b23da34867ae7cc0790ca928cc",
+    "PROOF_MAP.md": "b55ca54c2a9e51c129b5e05f5b9d7dde4e54ee327dff15baded6906b1664eb59"
+  },
+  "scope": "Generic finite arithmetic, explicit valuation-product adapters and normalized cofactor ratio only."
+}

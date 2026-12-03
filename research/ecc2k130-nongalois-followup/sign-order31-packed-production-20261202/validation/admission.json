@@ -1,0 +1,14 @@
+{
+  "stage": "frozen count-only production census admitted",
+  "timestamp_utc": "2026-12-03T07:13:14.810997+00:00",
+  "production_sha256": "be3f4319a044d7c2fe3c43aaf59c59e641b401f110f47a6fd3c556da4fa216b4",
+  "independent_oracle_sha256": "3dc5004c18f1ce61ecb5d10b12fe7ad22289f5199dc21aef4fab36a0ffe83156",
+  "experiment_sha256": "0eca8372994f7e4e608d8e413a2a3c232829d4a255d12fb0dd6ba880b33c4997",
+  "mathematical_review": "PASS source-bound separate worker",
+  "independent_review": "PASS source-bound separate worker and coordinator replay",
+  "production_tests": 11,
+  "independent_tests": 2,
+  "limits_unchanged": true,
+  "high_degree_traces_admitted": false,
+  "paid_compute": false
+}

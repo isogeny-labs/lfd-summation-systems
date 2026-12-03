@@ -1,0 +1,30 @@
+{
+  "schema": "isogeny-labs.runtime-setup/v1",
+  "status": "passed",
+  "observed_utc": "2026-12-03T07:17:27.533892+00:00",
+  "compiler": "/workspace/scratch/0fa0dde44471/runtime/rust-1.90.0/bin/rustc",
+  "version_verbose": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "install_prefix": "/workspace/scratch/0fa0dde44471/runtime/rust-1.90.0",
+  "components": [
+    {
+      "component": "rustc",
+      "url": "https://static.rust-lang.org/dist/rustc-1.90.0-x86_64-unknown-linux-gnu.tar.xz",
+      "bytes": 82519204,
+      "sha256": "48c2a42de9e92fcae8c24568f5fe40d5734696a6f80e83cc6d46eef1a78f13c9",
+      "official_sha256_url": "https://static.rust-lang.org/dist/rustc-1.90.0-x86_64-unknown-linux-gnu.tar.xz.sha256",
+      "checksum_verified": true
+    },
+    {
+      "component": "rust-std",
+      "url": "https://static.rust-lang.org/dist/rust-std-1.90.0-x86_64-unknown-linux-gnu.tar.xz",
+      "bytes": 29115852,
+      "sha256": "663f4ab7945b392d5e5294dec1b050a66820a20e86f084ec37eeb0f2f7ff5569",
+      "official_sha256_url": "https://static.rust-lang.org/dist/rust-std-1.90.0-x86_64-unknown-linux-gnu.tar.xz.sha256",
+      "checksum_verified": true
+    }
+  ],
+  "install_options": [
+    "--disable-ldconfig"
+  ],
+  "scope": "Task-local official rustc and standard-library distribution only; no dependency or repository source change; no control execution claimed here."
+}

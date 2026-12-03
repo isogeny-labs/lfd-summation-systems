@@ -1,0 +1,25 @@
+{
+  "canonical_outputs_written_by_author": false,
+  "canonical_verifier_sha256": {
+    "scripts/lean_check_all.py": "58aff36263ab99bd40e9a89512f96daa748240609708f878dffa5d2610ef073c",
+    "scripts/verify_lean_fall_degrees.py": "30e73945f10dfbdaabe076874579f272a06a545d8312b8165576839682a5b1f3"
+  },
+  "evidence_sha256": {
+    "CHECKPOINT.md": "f3357f93cb7c725b300bab905267431a8dc462bbe5c0016879a50ecd5193b045",
+    "VERIFIER_DESIGN.md": "89fb0187745e9f8c23f5eb0e11c045d291d8062c55d40983a9b3d1389f61d22f",
+    "attempt-1-test-receipt.json": "e3abe7edad8df2f6ae093efc4b29654e3953f0288b456f9952c3d8b72ced2a6c",
+    "attempt-1-tests.log": "25c66e1aecdb7c74c7a61ec0dd273513eb2a0e56daaf258df63dc3c7e0ba00ed",
+    "attempt-2-test-receipt.json": "c659885502eac47fee3d42d8bcf1085940aa2cfb593fb0b6e6cf0043b4440156",
+    "attempt-2-tests.log": "eecc8f3a317733f220a0203ad1fcfaa8781c2587408b346e51ba2daf3ed45fff",
+    "design-receipt.json": "c6aa8a76262645fbba63e03c2d21a208a022708e9bdaa34d873c10a8d0792143",
+    "reference-parser-receipt.json": "43b61291b095a5ceedfec9bac5c65d24af47a131f0516b4249521fb33298f48e"
+  },
+  "frozen_reference_sha256": "1e8f560500c1452f2b0225d4c5778d97dfd285dc66629f3dd5779c2ffb435adc",
+  "scope": "Standalone provenance utility and23 synthetic refusal/adoption tests; no Lean or new hosted-snapshot execution.",
+  "status": "passed",
+  "test_count": 23,
+  "test_elapsed_seconds": 2.399,
+  "test_exit_code": 0,
+  "test_source_sha256": "124d953602b5df4a275e6ee11980312ad27311120f1e693495ce314fe9576754",
+  "validator_sha256": "6df8a6d08f1ab991aa9f05b2560c1aa9504ee97b349725de16216545b3fc517a"
+}

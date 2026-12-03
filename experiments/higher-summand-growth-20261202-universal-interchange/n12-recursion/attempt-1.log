@@ -1,0 +1,95 @@
+N12SummationRecursion.lean:22:2: error: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+N12SummationRecursion.lean:62:67: error: unsolved goals
+R : Type u_1
+S : Type u_2
+inst✝¹ : CommRing R
+inst✝ : CommRing S
+f : R →+* S
+a b x y : R
+i : ℕ
+⊢ quadraticCoeffs ((f x - f y) ^ 2) (-(f 2 * ((f x + f y) * (f x * f y + f a) + f 2 * f b)))
+      ((f x * f y - f a) ^ 2 - f 4 * f b * (f x + f y)) i =
+    quadraticCoeffs ((f x - f y) ^ 2) (-(2 * ((f x + f y) * (f x * f y + f a) + 2 * f b)))
+      ((f x * f y - f a) ^ 2 - 4 * f b * (f x + f y)) i
+N12SummationRecursion.lean:97:63: error: unsolved goals
+R : Type u_1
+S : Type u_2
+inst✝¹ : CommRing R
+inst✝ : CommRing S
+f : R →+* S
+a b x : R
+i j : ℕ
+⊢ quadraticCoeffs (quadraticCoeffs 1 (-(f 2 * f x)) (f x ^ 2) j)
+      (quadraticCoeffs (-(f 2 * f x)) (-(f 2 * (f x ^ 2 + f a))) (-(f 2 * f a * f x) - f 4 * f b) j)
+      (quadraticCoeffs (f x ^ 2) (-(f 2 * f a * f x) - f 4 * f b) (f a ^ 2 - f 4 * f b * f x) j) i =
+    quadraticCoeffs (quadraticCoeffs 1 (-(2 * f x)) (f x ^ 2) j)
+      (quadraticCoeffs (-(2 * f x)) (-(2 * (f x ^ 2 + f a))) (-(2 * f a * f x) - 4 * f b) j)
+      (quadraticCoeffs (f x ^ 2) (-(2 * f a * f x) - 4 * f b) (f a ^ 2 - 4 * f b * f x) j) i
+Try this: ring_nf
+Try this: ring_nf
+Try this: ring_nf
+N12SummationRecursion.lean:109:84: error: unsolved goals
+case neg
+R : Type u_1
+inst✝ : CommRing R
+a b x : R
+i : ℕ
+hi0 : i = 0
+⊢ -(C a * C x * C 2 * X) + C a ^ 2 + (-(C 4 * C b * C x) - C 4 * C b * X) + C x ^ 2 * X ^ 2 =
+    -(C a * C x * X * 2) + C a ^ 2 + (-(C b * C x * 4) - C b * X * 4) + C x ^ 2 * X ^ 2
+
+case neg
+R : Type u_1
+inst✝ : CommRing R
+a b x : R
+i : ℕ
+hi1 : i = 1
+⊢ -(C 2 * C a * C x) + (-(C 2 * C a * X) - C 2 * C x * X ^ 2) + (-(C 2 * C x ^ 2 * X) - C 4 * C b) =
+    -(C a * C x * 2) + (-(C a * X * 2) - C x * X ^ 2 * 2) + (-(C x ^ 2 * X * 2) - C b * 4)
+
+case pos
+R : Type u_1
+inst✝ : CommRing R
+a b x : R
+i : ℕ
+hi2 : i = 2
+⊢ -(C x * C 2 * X) + C x ^ 2 + X ^ 2 = -(C x * X * 2) + C x ^ 2 + X ^ 2
+N12SummationRecursion.lean:135:52: error: unsolved goals
+R : Type u_1
+inst✝ : CommRing R
+a b : R
+u : ℕ → R
+j : ℕ
+⊢ paddedResultant (2 ^ (j + 1)) 2 (fun i => C ((summationPolynomial a b u j).coeff i))
+      (interchangeQw (s3Tensor a b (u (j + 2)))) =
+    paddedResultant (2 ^ (j + 1)) 2 (fun i => C ((summationPolynomial a b u j).coeff i))
+      (s3Coeffs (C a) (C b) (C (u (j + 2))) X)
+'HigherSummandPaddedProbe.map_quadraticCoeffs' depends on axioms: [sorryAx]
+'HigherSummandPaddedProbe.paddedPolynomial_quadraticCoeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.coeff_paddedPolynomial_quadraticCoeffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandRecursion.map_s3Coeffs' depends on axioms: [propext, sorryAx]
+'HigherSummandRecursion.map_s3Polynomial' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'HigherSummandRecursion.s3Polynomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.s3Polynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.s3_swap_first' depends on axioms: [propext, Quot.sound]
+'HigherSummandRecursion.s3_swap_last' depends on axioms: [propext, Quot.sound]
+'HigherSummandRecursion.map_s3Tensor' depends on axioms: [propext, sorryAx]
+'HigherSummandRecursion.s3Tensor_symm' depends on axioms: [propext]
+'HigherSummandRecursion.interchangeQw_s3Tensor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'HigherSummandRecursion.interchangeQz_s3Tensor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationPolynomial_succ_source' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandRecursion.map_summationPolynomial' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationPolynomial_congr_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationPolynomial_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationValue_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.map_summationValue' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationValue_congr_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationValue_succ_source' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

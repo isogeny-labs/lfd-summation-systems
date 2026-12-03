@@ -1,0 +1,45 @@
+{
+  "scope": "Targeted preliminary layout preview",
+  "attempt": 2,
+  "renders": [
+    {
+      "page": 57,
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "57",
+        "-l",
+        "57",
+        "-r",
+        "120",
+        "-png",
+        "-singlefile",
+        "/tmp/lfd-n49-paper-preview/attempt-2/curve-lfd-bounds.pdf",
+        "/tmp/lfd-n49-paper-preview/attempt-2/rendered/page-57"
+      ],
+      "exit_code": 0,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-2/rendered/page-57.png",
+      "png_sha256": "975894ce5afb2c6dd8f34e671ca0134346241c3932f852e3fa47f68c4b81aa01"
+    },
+    {
+      "page": 68,
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "68",
+        "-l",
+        "68",
+        "-r",
+        "120",
+        "-png",
+        "-singlefile",
+        "/tmp/lfd-n49-paper-preview/attempt-2/curve-lfd-bounds.pdf",
+        "/tmp/lfd-n49-paper-preview/attempt-2/rendered/page-68"
+      ],
+      "exit_code": 0,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-2/rendered/page-68.png",
+      "png_sha256": "0888b6251bbe8345de7ff5fd1bdd086e9c563c2b1b5ce97ed0be4ee739bc51a3"
+    }
+  ],
+  "visual_review": "pending direct inspection"
+}

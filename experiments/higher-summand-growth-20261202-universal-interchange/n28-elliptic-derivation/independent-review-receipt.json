@@ -1,0 +1,40 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T08:53:58.268712+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root/runtime_restore",
+  "parent_pr": 365,
+  "verdict": "pass for characteristic-free fraction extension and actual standard-field tangent/normalized derivations",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticDerivation.lean",
+  "source_sha256": "6a76bddf9c0423f62b7a8249cb1d6dd5b7c90fbef913625c483ada37702fb479",
+  "source_git_blob_sha1": "0a70fd5f2cb7ce1d0401ac087cd24ca044d92a33",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 12,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "actual_dual_number_algebra_map": true,
+    "all_localization_denominators_are_units": true,
+    "jet_first_projection_identity_on_entire_field": true,
+    "second_projection_actual_K_derivation": true,
+    "inner_X_outer_Y_partials_correct": true,
+    "literal_curve_relation_annihilated": true,
+    "exact_principal_quotient_kernel_stable": true,
+    "same_standard_coordinate_ring_and_fraction_field": true,
+    "existing_scalar_map_preserved": true,
+    "Y_nonzero_from_existing_valuation": true,
+    "two_ne_zero_only_where_DX_one_or_nonzero_is_claimed": true,
+    "characteristic_three_and_singular_members_preserved": true,
+    "unscaled_derivation_retained_for_later_height": true,
+    "no_constant_field_regularities_height_or_FEI_assumed": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "5f0e49e0c059b3bc6fbb9c6c92a465a05775745ca60f9a065dd4dc0e0fa94eb4",
+    "summary.json": "78e5d83c53081ed802a7fcf88ffdfec8c8166e51859e473a790795e4fb7a4705",
+    "compile.log": "2d6449b7aa335504be376f4dcf646bc355e044c38a1759f95ebb2b1a33bbafc2"
+  },
+  "scope": "Concrete derivation construction only; exact F^p constants, Wronskian application, local regularity, global height and growth remain separate."
+}

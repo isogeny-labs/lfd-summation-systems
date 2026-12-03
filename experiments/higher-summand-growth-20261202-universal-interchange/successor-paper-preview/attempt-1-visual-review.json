@@ -1,0 +1,74 @@
+{
+  "scope": "PRELIMINARY targeted visual inspection only; not final full-paper or hosted/publication qualification",
+  "attempt": 1,
+  "build_receipt_sha256": "d571956dad9ee606976d5e3746179998fa6008d13afa21df1f4df438da4e1d30",
+  "render_receipt_sha256": "283b4a310fe1c76a7ae09bf6cc0a4855e53b350ac4e1246a1bd7d209e1ad66bc",
+  "preview_pdf_sha256": "14f13791d62167e2387429045fa2c6840d2cfef436cfe3c716370d6f8f809a6b",
+  "source_snapshots": {
+    "/tmp/lfd-n49-paper-preview/attempt-1/source-snapshot/EPRINT.md": "452fe2a1394d46e5d1cb992f5e46e48bc8ea3c21942619e22056f3dc9da1320b",
+    "/tmp/lfd-n49-paper-preview/attempt-1/source-snapshot/curve-lfd-bounds.tex": "cbde47db6a20c986fa1534116a57f4d3288eb940a1420ee3e600c70c165ee2b2"
+  },
+  "inspection_method": "Direct visual inspection of each complete 120 dpi Poppler-rendered page separately",
+  "pages": [
+    {
+      "page": 1,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-1/rendered/page-01.png",
+      "png_sha256": "2a15200cd7e6ce9a9e27632c720ade5a8fc9335a56ba960421aee64dde920024",
+      "observation": "Title, abstract and the new exact E0 window sentence fit within the margins and remain readable."
+    },
+    {
+      "page": 43,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-1/rendered/page-43.png",
+      "png_sha256": "51dfce1a9c4bc0ff05be90b6751a53ca861b05f985b01ed609a8ea6c5329c1e7",
+      "observation": "Actual prime-field spread statement and preserved broader corollary are readable; displayed formulas do not clip."
+    },
+    {
+      "page": 44,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-1/rendered/page-44.png",
+      "png_sha256": "d293bc782fee6cf2c6d2df588624b2c7990a8233f025901c6ef6cd7cddb7c413",
+      "observation": "Preserved broader proof and explicit status paragraph are readable and remain within margins."
+    },
+    {
+      "page": 45,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-1/rendered/page-45.png",
+      "png_sha256": "043f54a0dd06c7dfce16f070d76be70a3cb04edca78a07f5f6d37e821e5105d4",
+      "observation": "New Proposition 28 and first proof page are readable; the floor window, literal input set, source names and odd-target transport display fit."
+    },
+    {
+      "page": 46,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-1/rendered/page-46.png",
+      "png_sha256": "94b1402155317e41a717122320c8bd81db1962efe987db9a32a52f6c9aea1774",
+      "observation": "Proof continuation, scope clarification and historical order-two route fit without collision or clipping."
+    },
+    {
+      "page": 56,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-1/rendered/page-56.png",
+      "png_sha256": "1eb0e0cf00bf12b9fdb33c8679627c28c7ac8dfff5e675ab1da44eacb9edba02",
+      "observation": "Conclusion and formal-verification opening remain readable and distinguish current proof scope from historical receipt count."
+    },
+    {
+      "page": 57,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-1/rendered/page-57.png",
+      "png_sha256": "a2c3fcaebf1be9c8ba3e63bd8255510ba01c63cec8c9012f138e747085024472",
+      "observation": "The evidence-directory path visibly exceeds the right text margin; matches the 50.9696 pt overfull hbox diagnostic. Other status/declaration paragraphs remain legible."
+    },
+    {
+      "page": 68,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-1/rendered/page-68.png",
+      "png_sha256": "9dc811afc47add0888ab2898741b665d0f16975b8d7ef79ab736f088ef5d228b",
+      "observation": "Declaration Table 13 retains readable scriptsize type and distinct rows. Its total float height exceeds the available height by 5.77953 pt; reduce only the caption gap by 6 pt."
+    },
+    {
+      "page": 69,
+      "png": "/tmp/lfd-n49-paper-preview/attempt-1/rendered/page-69.png",
+      "png_sha256": "91cb1499a166483d7e7fee494625a96aa2585ce6f9bdde3375fa5e025390f152",
+      "observation": "Evidence-location Table 14 remains readable, including the new exact source/evidence row; no collision or clipping."
+    }
+  ],
+  "result": "Two layout defects confirmed; limited source repairs authorized by root and acknowledged by independent text reviewer",
+  "planned_repairs": [
+    "Insert a discretionary break within the long evidence directory in the appendix paragraph.",
+    "Change only Table 13 abovecaptionskip from the 10 pt default to 4 pt; keep all table type and row spacing unchanged."
+  ],
+  "canonical_outputs_modified": false
+}

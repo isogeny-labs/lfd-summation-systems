@@ -1,0 +1,20 @@
+$ lake env lean -o .lake/build/lib/lean/ICFallDegrees/HigherSummandRaw.olean ICFallDegrees/HigherSummandRaw.lean
+'ICFallDegrees.HigherSummandRaw.eval_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw_even_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.slice_raw_odd_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.chainSlice_chainPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.chainSlice_rawEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.normalForm_chainSlice_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandRaw.expand_normalForm_chainSlice_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandRaw.inputs_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.inputs_even_lfd_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandRaw.inputs_odd_lfd_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[exit 0, 14.385 s]

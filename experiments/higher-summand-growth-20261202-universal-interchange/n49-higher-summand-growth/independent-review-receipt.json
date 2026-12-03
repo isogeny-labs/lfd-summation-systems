@@ -1,0 +1,50 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T10:36:49.350959+00:00",
+  "reviewer": "/root",
+  "source_author": "/root/runtime_restore",
+  "parent_pr": 370,
+  "verdict": "pass for actual E0 prime-field higher-summand growth and least-LFD window",
+  "source_path": "formal/ICFallDegrees/HigherSummandGrowth.lean",
+  "source_sha256": "e90cd4246c787127b419f4ba7420a1de7f2ab7843908743a0410d2a2cda0a840",
+  "source_git_blob_sha1": "4c38d2b36a88ff17a7e123e425b2906cd55d9201",
+  "kernel_evidence": {
+    "execution_by": "/root/interchange_proof (sole compiler)",
+    "exit_code": 0,
+    "audited_declarations": 7,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true,
+    "exact_direct_project_import_set_verified": true,
+    "exact_command_log_and_audit_map_verified": true,
+    "no_diagnostics": true
+  },
+  "semantic_checks": {
+    "literal_canonical_source_and_normal_form": true,
+    "source_target_preserved_in_both_parities": true,
+    "actual_prime_target_and_unit_witnesses": true,
+    "E0_discriminant_and_characteristic_discharge": true,
+    "even_actual_kernel_and_fei": true,
+    "odd_actual_target_translation_kernel_and_fei": true,
+    "strict_source_box_depth_retained": true,
+    "zero_preprocessing_slice_membership": true,
+    "no_analytic_or_unit_premise_in_final_existence": true,
+    "unconditional_reduced_source_upper_bound": true,
+    "minimum_existence_from_proved_upper_bound": true,
+    "lower_bound_monotonicity": true,
+    "natural_floor_and_depth_threshold": true,
+    "arbitrarily_large_primes_at_each_admissible_depth": true,
+    "no_fixed_prime_or_all_curve_claim": true,
+    "core_unchanged_in_floor_extension": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "9bc701e003a76699bd6ba3b491c540d18a069ffbea97945478abf493ce8e5990",
+    "summary.json": "6778f6bc96215a289f605cca3d30b6fea99cf80c66c7083bf036563d32d7efc9",
+    "compile.log": "ca2fc2b1e42b2a88bc246237bba598848a7d2e0e010a4cb296fa168af10554ce",
+    "PROOF_MAP.md": "6a02dcefa69370d862a9c289793503bec7e66c5f6137dd4acd4eded08d211b0e",
+    "MINIMUM_WINDOW_GATE.md": "adfcd92f6cd1dbfb4cc34e36601fa125916ec75062aa7ec9957cf1e124f2eb74",
+    "CHECKPOINT.md": "0c66c8a5fcea01e657f0ed54e9f51628f0d31954a5122fac373a63c382e55d1f",
+    "gate-receipt.json": "9200053316938a3a99d259d4abd6319a593dbef3e636c57f1dcaaec2bc1ae172",
+    "checkpoint-receipt.json": "7a2c04190b7c94523ad6f89713dfd6f301b7ce9bdef0354b8867b61994fc234f"
+  },
+  "scope": "For m=j+2, k>=max(24,m), and every prime cutoff L: actual E0 prime-field source unit instances and an actual least LFD in [floor((k-10)/14)+1,m*k+1]. Full hosted/default/publication gates remain separate."
+}

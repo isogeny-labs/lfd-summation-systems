@@ -1,0 +1,22 @@
+{
+  "reviewer": "root, independent of proof author",
+  "scope": "Exact-source semantic and qualification receipt review; no additional Lean execution",
+  "source_sha256": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b",
+  "source_git_blob_sha1": "e70316e4772d93e75f23a413366b241f0b27fa85",
+  "summary_sha256": "f2920d8b831e2e90495f0fb0b4a17fcfd75dcdc8499e6f5f98f118cebfc3a26f",
+  "compile_log_sha256": "f1efd89d16059cf870953ab3c21e3dd2778baeea3d10f8e4920b2e3f68bcc2af",
+  "axiom_comparison": "Exact declaration-to-axiom sets; canonical parser sorts dependency names, so list order is normalized.",
+  "checks": {
+    "source_hash": true,
+    "compile_log_hash": true,
+    "exit_zero": true,
+    "exact_six_declarations": true,
+    "receipt_axiom_sets_match": true,
+    "allowed_axioms": true,
+    "prohibited_constructs_absent": true,
+    "no_limit_override": true,
+    "manifest_match": true,
+    "dependency_hashes_match": true
+  },
+  "status": "passed"
+}

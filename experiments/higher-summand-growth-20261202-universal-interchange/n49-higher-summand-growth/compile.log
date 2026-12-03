@@ -1,0 +1,12 @@
+$ lake env lean -o .lake/build/lib/lean/ICFallDegrees/HigherSummandGrowth.olean ICFallDegrees/HigherSummandGrowth.lean
+'ICFallDegrees.HigherSummandGrowth.e0_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandGrowth.e0_good_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandGrowth.inputs_lfd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandGrowth.e0_inputs_lfd_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandGrowth.exists_prime_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandGrowth.exists_lastFallDegree_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandGrowth.exists_prime_lfd_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[exit 0, 15.248 s]
