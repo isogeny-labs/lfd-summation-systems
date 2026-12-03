@@ -106,3 +106,31 @@ qualification = {
 print("PASS: pinned Rust/Python agreement for all 24 first-jet triples and finite-orbit invariants")
 PY
 sha256sum "$replayOut/qualification.json"
+
+# Additional distinct frozen map check; preceding orbit/jet contract is unchanged.
+mapSource=docs/session-logs/2026-12-02-jacobian-explicit-map-replay.rs
+mapBlob=$(git hash-object "$mapSource")
+printf '%s\n' "$mapBlob" > "$replayOut/explicit-map-git-blob.txt"
+test "$mapBlob" = b2c928dd021f6f16da33397c39bec55160054306
+sha256sum "$mapSource" > "$replayOut/explicit-map-input.sha256"
+if rustc +1.85.1 --edition=2021 -D warnings -C overflow-checks=yes -C opt-level=2 \
+    "$mapSource" -o "$replayOut/explicit-map" > "$replayOut/explicit-map-compile.log" 2>&1; then
+  printf '0\n' > "$replayOut/explicit-map-compile-status.txt"
+else
+  status=$?
+  printf '%s\n' "$status" > "$replayOut/explicit-map-compile-status.txt"
+  cat "$replayOut/explicit-map-compile.log"
+  exit "$status"
+fi
+if timeout 120s "$replayOut/explicit-map" > "$replayOut/explicit-map-run.log" 2>&1; then
+  printf '0\n' > "$replayOut/explicit-map-run-status.txt"
+else
+  status=$?
+  printf '%s\n' "$status" > "$replayOut/explicit-map-run-status.txt"
+  cat "$replayOut/explicit-map-run.log"
+  exit "$status"
+fi
+cat "$replayOut/explicit-map-run.log"
+test "$(tail -n 1 "$replayOut/explicit-map-run.log")" = 'PASS exact rational identities 3; wrong identity mutations 6; double-double orientations 6+6; degree-two residue gates 3; exceptional charts 12; slopes 3+3'
+sha256sum "$replayOut"/explicit-map-*.log "$replayOut"/explicit-map-*.txt > "$replayOut/explicit-map-outputs.sha256"
+cat "$replayOut/explicit-map-input.sha256" "$replayOut/explicit-map-outputs.sha256"

@@ -596,3 +596,15 @@ The [written map note](session-logs/2026-12-02-jacobian-explicit-degree-three-ma
 ## Explicit map exceptional charts and archive labels (2026-12-02)
 
 The [written chart and label certificate](session-logs/2026-12-02-jacobian-explicit-map-chart-labels.md) gives all exceptional projection values and exact ramification (different 2 at the double-zero point and infinity, none elsewhere), and matches the three conjugate maps to A, B, A+B via their common-cover origin slopes, conditional on #346 and #337. The wrong embedding order produces the disjoint opposite-orientation slopes. Rust replay and independent review are still required; no genus-130 conclusion.
+
+## Explicit map replay preparation (2026-12-02)
+
+The [pinned Rust verifier and replay contract](session-logs/2026-12-02-jacobian-explicit-map-replay.md) implement exact cross-multiplication, valuation and differential checks, residue orientation gates and matched mutations for the dimension-two control. Source is uncompiled and unexecuted; independent review and single-double completeness review remain pending. No new genus-130 conclusion.
+
+## Explicit-map runner and completeness audit (2026-12-02)
+
+The [runner and single-double audit](session-logs/2026-12-02-jacobian-explicit-map-ci-audit.md) establishes that earlier green CI did not execute the explicit-map verifier. The pinned existing Jacobian CI job now invokes the exact frozen source as an additional check with separate compile and execution receipts. The written classification handles the unordered simple pole pair explicitly over the algebraic closure: selecting the pole b=a^2 forces the forbidden collision d=a. The other one-double case would force three roots of a monic quadratic. Conditional on the prior identities, the six based degree-three maps have minimal field F8. Execution of the new check and independent geometric review remain pending; the genus-130 realization question is unchanged.
+
+## Exact explicit-map arithmetic receipt (2026-12-02)
+
+The [execution receipt](session-logs/2026-12-02-jacobian-explicit-map-execution-receipt.md) recovers the actual pinned Rust 1.85.1 CI run 47029196263, job 143989644098, artifact 15682107757. Both compile and run exited 0. The downloaded ZIP digest, five output hashes and full reconstructed stdout agree with the runner. Three rational identities, six negative mutations, twelve double-double orientation checks, three degree-two residue gates, twelve exceptional charts, three differential identities and both sets of three slopes executed successfully. This closes the arithmetic execution gap only. The one-double geometric proof and common-cover archive-label correspondence remain subject to independent review; the general genus-130 realization remains open.
