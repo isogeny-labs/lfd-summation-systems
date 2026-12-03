@@ -1,0 +1,28 @@
+--- attempt-1-source.lean
++++ qualified-candidate.lean
+@@ -130,7 +130,7 @@
+ 
+ theorem valueExponent_zero (a b : K) (h2 : (2 : K) ≠ 0) (P : (shortCurve a b).Point) :
+     valueExponent a b h2 P 0 = 0 := by
+-  simp only [valueExponent, valuationExponent, dif_pos rfl]
++  simp [valueExponent, valuationExponent]
+ 
+ theorem valueExponent_one (a b : K) (h2 : (2 : K) ≠ 0) (P : (shortCurve a b).Point) :
+     valueExponent a b h2 P 1 = 0 :=
+@@ -214,7 +214,7 @@
+ 
+ theorem functionSupport_zero (a b : K) (hΔ : (shortCurve a b).Δ ≠ 0)
+     (h2 : (2 : K) ≠ 0) : functionSupport a b hΔ h2 0 = ∅ := by
+-  simp only [functionSupport, dif_pos rfl]
++  simp [functionSupport]
+ 
+ theorem functionSupport_one (a b : K) (hΔ : (shortCurve a b).Δ ≠ 0)
+     (h2 : (2 : K) ≠ 0) : functionSupport a b hΔ h2 1 = ∅ := by
+@@ -246,6 +246,7 @@
+     (∏ P ∈ fractionEnclosure a b hΔ u v, pointValuation a b h2 P
+       (algebraMap (shortCurve a b).CoordinateRing (shortCurve a b).FunctionField u /
+         algebraMap (shortCurve a b).CoordinateRing (shortCurve a b).FunctionField v)) = 1 := by
++  unfold fractionEnclosure
+   simp_rw [Valuation.map_div]
+   rw [Finset.prod_div_distrib,
+     coordinate_product_of_support_subset a b hΔ h2 u hu _ Finset.subset_union_left,

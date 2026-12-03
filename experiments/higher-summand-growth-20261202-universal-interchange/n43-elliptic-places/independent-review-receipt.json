@@ -1,0 +1,43 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T09:48:36.064581+00:00",
+  "reviewer": "/root",
+  "source_author": "/root/interchange_review",
+  "parent_pr": 370,
+  "verdict": "pass for actual Point fibers, coordinate support enclosure and coordinate product formula",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticPlaces.lean",
+  "source_sha256": "c754474102d9e6449a88443b2f398f072dfa0b070adb7523e5e8019d4335b893",
+  "source_git_blob_sha1": "debc321113061fe40a5bcbe3930adcd50d7aebf4",
+  "kernel_evidence": {
+    "execution_by": "sole proof worker",
+    "exit_code": 0,
+    "audited_declarations": 21,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true,
+    "exact_direct_project_import_set_verified": true
+  },
+  "semantic_checks": {
+    "actual_Point_carrier_and_existing_valuations": true,
+    "nonzero_discriminant_supplies_nonsingularity": true,
+    "quadratic_root_equation_and_fiber_coverage": true,
+    "distinct_abscissas_give_disjoint_fibers": true,
+    "branch_singleton_not_double_counted": true,
+    "nonbranch_distinctness_guards_retained": true,
+    "norm_nonvanishing_and_nonunit_support_proved": true,
+    "root_multiplicities_preserved_after_toFinset": true,
+    "algebraic_closure_restricted_to_splitting_and_root_existence": true,
+    "finite_product_sign_and_infinity_cancellation": true,
+    "zero_excluded_and_nonzero_constants_included": true,
+    "no_fraction_height_spread_or_FEI_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "85fc552c8a7d3f0bb0b22846eee06e303320c604fbd062f742d693f15cf217da",
+    "summary.json": "d15c299b1c1f6552bece8a0359a4513314c7a26207de06215dee6648ea4c1669",
+    "compile.log": "22b2061588ee55ab62744d766ff8d51d227c946c66f57a5c48c7aaae71f1422b",
+    "PROOF_MAP.md": "96dd9e886a2dda21b0719953f60855b0197c4ba9e83850637ed84920b4c986e3",
+    "attempt-1-source.lean": "408ff5936fc90f4e40626cc5b5485d03f7c53a5adf07e28705103ec77f926470",
+    "attempt-1-source-receipt.json": "07abc161e283685ac6d215f12b93ddedfbb6c1eba7260e173dd1d9737e6c6e51",
+    "attempt-1.log": "1d99bbc97dd5d460da6634768ce6bd3d025997dc91302b779b06dab135c8ea10"
+  },
+  "scope": "Actual coordinate product formula and finite support only; no new execution by reviewer."
+}

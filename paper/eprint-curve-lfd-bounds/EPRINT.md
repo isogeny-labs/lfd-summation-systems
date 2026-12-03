@@ -10,16 +10,45 @@ https://eprint.iacr.org/submit. **Only an author submits**: the license is
 irrevocable, an accepted paper can never be fully removed, and every named
 author must agree.
 
+## Current source revision: exact E0 higher-summand family
+
+The manuscript now states the kernel-checked Proposition
+`prop:e0highergrowth`. For every `m >= 2`, `k >= max(24,m)` and threshold
+`L`, it constructs an actual unit-ideal canonical E0 input over a prime
+`p > L`, with `p % 3 = 2`, `2^k` dividing `p-1` and
+`(2*2^k)^m+5 < p`, and a genuine least last fall degree in
+`[floor((k-10)/14)+1, m*k+1]`. The actual target has `Y != 0` and
+`t != 0,1,-2`; both parities retain the original source target `t`.
+The abstract now includes this precise family alongside the broader
+written claims already present.
+
+N48 proves actual prime-field spread/FEI for nonsingular short curves
+with rational `t*Y != 0`. N49 uses the canonical raw/normal-form parity
+adapters, actual prime/unit witnesses and that FEI theorem. Direct
+prime-ideal membership gives `C_m=0`; the old `4*(m-2)` preprocessing
+route remains historical. The arbitrary-field/all-curve/Hasse corollary
+retains its written-proof status. No native interpolation/DFT correctness
+or characteristic-zero genus-one extension is asserted by the new result.
+
+**Pending publication steps:** N48 and N49 have source-bound local
+qualification with 14 and seven selected audits. The root/default
+registration now selects 689 names, but a source-matched hosted receipt
+has not yet been adopted for this extension. The revised PDF, visual
+inspection and canonical paper receipt are also pending. The existing
+66-page PDF is the preceding reviewed artifact and does not yet contain
+the new proposition. The historical entries below retain their original
+scope; none is reused as hosted evidence for N12-N49.
+
 | field | value |
 |---|---|
 | Title | Last fall degrees of elliptic curve summation systems: machine-checked bounds and exact values |
 | Authors (in order, UTF-8) | Adam Buran <adam@isogenylabs.io> |
 | Affiliation / contact (on page 1) | adam@isogenylabs.io (a contact address; page 1 has no affiliation line, which the archive does not require when a contact address is given) |
-| Abstract | paste `eprint-abstract.txt` (1908 chars; `$…$` math renders with MathJax) |
+| Abstract | paste `eprint-abstract.txt` (2101 chars; `$…$` math renders with MathJax) |
 | Category | Attacks and cryptanalysis |
 | Keywords | last fall degree, index calculus, summation polynomials, elliptic curve discrete logarithm, Koblitz curves, Groebner bases, Lean formalization |
 | Publication information | Published nowhere else (the author confirms; this sheet does not attest it) |
-| Content | `../curve-lfd-bounds.pdf` (66 pages) |
+| Content | `../curve-lfd-bounds.pdf` (66 pages in the preceding reviewed artifact; revised PDF pending) |
 | Additional notes (public) | empty for a first version; on a revision, what changed |
 | Message to editors (private) | empty unless something needs explaining |
 | License | CC BY (form option `CC BY: Creative Commons Attribution`), the licence of `paper/` in this repository (CC BY 4.0, `../../LICENSE-CC-BY-4.0.txt`); the author confirms, and checks it against any later venue's copyright agreement |
@@ -28,7 +57,7 @@ author must agree.
 Enter each author with an email where known (at least one is required);
 ORCID and ROR identifiers are optional.
 
-## Source snapshot
+## Historical source snapshots and artifact receipts
 
 Regenerated on 19 November 2026 (revision below) on top of the combined
 evidence snapshot of the manuscript merged in PR #32, which includes the merged manuscript and proof
@@ -37,8 +66,10 @@ both second-implementation depth-14 lift records in PR #24, the full proof of
 the growth theorem (Appendix C), and the validation follow-ups of PR #31.
 The limits of the input-space certificate remain in the manuscript.
 The data appendix cites the frozen snapshot `2cb270c` for the records added
-before 16 November; later additions cite their own commits. The files below
-are those of the commit carrying this sheet.
+before 16 November; later additions cite their own commits. The dated
+records below describe their respective source snapshots. The working-file
+digest table also identifies the current edited source and abstract; its
+PDF remains the preceding artifact until the pending rebuild.
 
 Revision of 18 November 2026: shortened abstract (180 words, 1291
 characters; previously 432 words), a significance paragraph in the
@@ -207,11 +238,15 @@ the previous figures. Exact configuration, hashes, failed preflight records
 and page/text comparisons are under
 `../../experiments/higher-summand-growth-20261202-newton-factorization/publication-repair/`.
 
+The following working-file digests include the new source and abstract;
+the PDF row still identifies the preceding reviewed build. They are not a
+claim that the pending source revision has already been rebuilt or reviewed.
+
 | file | SHA-256 |
 |---|---|
 | `paper/curve-lfd-bounds.pdf` | `bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3` |
-| `paper/curve-lfd-bounds.tex` | `2e5096c14d63368559eb467a5fc037744b1da3ddafb92d9f26d9eadeedf60d69` |
-| `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `9264a95a970d8cbc4ae87c46dadc09876db04c9affac6a52706bab7677c6d3da` |
+| `paper/curve-lfd-bounds.tex` | `7d7ae4632a4ca575289391d8963db7caabc9caa529fc8f952351ef40d0f58f3e` |
+| `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 
 The PDF was regenerated on 20 November 2026 with Tectonic 0.17.0
 (conda-forge; bundle `tlextras-2022.0r0`) by
@@ -225,7 +260,7 @@ After the citation check of 20 November (three citation locators corrected; see
 from crates.io (`cargo install tectonic --version 0.17.0 --locked`), again with
 only Tectonic on the `PATH`; the producer is xdvipdfmx and the figures are
 byte-identical to the previous build.
-The artifact hashes above identify the submitted files; no byte-for-byte
+The historical artifact hashes identify their corresponding reviewed files; no byte-for-byte
 reproducibility claim is made for other TeX engines.
 
 Historical Lean receipt of 20 November 2026: that saved default audit reports 679 declarations (taken from the CI artifact `lean-audit` of run 44815755702 on commit 13415c6, artifact digest sha256:269350ad…4c58; it adds the eight `CarryAllM` declarations). Final PR CI builds
@@ -256,7 +291,7 @@ and does not complete the higher-summand growth theorem. See the recorded
 hosted-adoption and final paper-replay evidence for the exact custody and
 validation chain.
 
-**Current Lean receipt and artifact replay, verified 3 December 2026.**
+**Historical N11 Lean receipt and artifact replay, verified 3 December 2026.**
 The successful Lean job `144084336763` of hosted run `47057418333` produced
 artifact `15699057608`. Its archive SHA-256 is
 `52d69f816fef3a5e529ca33eb16f6c6eece92f823fbbf96cd275e1b6fdfcde2d`.
@@ -281,12 +316,13 @@ unchanged. The unchanged publication guard passes all 459 consistency checks.
 
 The originating workflow's Python job encountered the expected stale saved
 Lake-configuration hash before this repair; the Lean job passed. The fresh
-audit does not cover later local continuation modules or complete the full
-higher-summand growth theorem. Exact archive, job log, source verification,
+audit does not cover N12-N49. At that snapshot the full higher-summand
+theorem had not yet qualified; the current local N49 theorem is recorded
+separately above and awaits its own hosted adoption. Exact archive, job log, source verification,
 adoption and paper-replay evidence are under
 `../../experiments/higher-summand-growth-20261202-universal-interchange/publication-refresh/`.
 
-## Checks
+## Checks of the preceding publication snapshot
 
 - PDF builds without LaTeX warnings, unresolved references or overfull boxes.
 - A4, author email on page 1, PDF metadata title matches the manuscript.

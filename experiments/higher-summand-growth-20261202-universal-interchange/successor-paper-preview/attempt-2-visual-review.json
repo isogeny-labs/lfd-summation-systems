@@ -1,0 +1,25 @@
+{
+  "scope": "Preliminary targeted visual inspection; diagnostic attempt preserved",
+  "attempt": 2,
+  "build_receipt_sha256": "13084edd197722fe75842ae5dc8a52146887c2c6af717c60d22480eff04d20da",
+  "preview_pdf_sha256": "1013b3df451182bf22cbeb47370b9eaddffb06aa6aa7bf5d012fc7de5096e0c8",
+  "source_snapshots": {
+    "/tmp/lfd-n49-paper-preview/attempt-2/source-snapshot/EPRINT.md": "8d9fc42f8c4022e14e243a4f14f432bd1b3d6efa2a0611390849a8655b24bae3",
+    "/tmp/lfd-n49-paper-preview/attempt-2/source-snapshot/curve-lfd-bounds.tex": "e05a0e7a16ba79ad58348be586e4a5cd5f243245ae00e92ef3d18f82c2dfe345"
+  },
+  "pages": [
+    {
+      "page": 57,
+      "png_sha256": "975894ce5afb2c6dd8f34e671ca0134346241c3932f852e3fa47f68c4b81aa01",
+      "observation": "One discretionary break moved the path overflow to the paragraph final line; 39.52419 pt remains. Add breaks at the existing hyphen separators inside the same long directory token."
+    },
+    {
+      "page": 68,
+      "png_sha256": "0888b6251bbe8345de7ff5fd1bdd086e9c563c2b1b5ce97ed0be4ee739bc51a3",
+      "observation": "The local 4 pt caption gap eliminates the oversized-float warning. Table text, row spacing and all declaration contents remain readable; no clipping or overlap."
+    }
+  ],
+  "table_fix_passed": true,
+  "path_fix_passed": false,
+  "mathematical_text_changed": false
+}

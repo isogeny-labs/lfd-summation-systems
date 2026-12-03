@@ -1,6 +1,57 @@
 # Main manuscript: ePrint preparation
 
-**Status, 20 November 2026:** ready for submission. The revision of 20
+## Current source revision: canonical higher-summand growth
+
+The manuscript now includes Proposition `prop:e0highergrowth`, the exact
+kernel-checked E0 family. For every `m >= 2`, `k >= max(24,m)` and prime
+threshold `L`, it constructs a prime `p > L`, with `p % 3 = 2`,
+`2^k` dividing `p-1` and `(2*2^k)^m+5 < p`, and an actual target
+`(t,Y)` on `y^2=x^3-1`, with `Y != 0` and `t != 0,1,-2`. The literal
+canonical normalized input generates the unit ideal and has a genuine
+least last fall degree `d` with
+
+```text
+floor((k-10)/14)+1 <= d <= m*k+1.
+```
+
+The theorem is `HigherSummandGrowth.exists_prime_lfd_window`, with
+`m=j+2`; the more general positive-D lower exclusion is
+`exists_prime_growth`. It has no remaining FEI, unit, grid nonvanishing,
+height or abstract curve-model premise. Its source-bound local
+qualification and author checkpoint are in
+[`n49-higher-summand-growth/`](../experiments/higher-summand-growth-20261202-universal-interchange/n49-higher-summand-growth/).
+
+The prime-field nonzero-ordinate case now has actual spread and FEI in
+`GrowthEllipticSpread`, using the standard short-curve function field,
+Frobenius coefficients, derivation, Wronskians, product formula and actual
+coordinate support. The canonical parity slices and normal-form binding
+are proved in `HigherSummandRaw`; the source target stays at the original
+`t` in the odd case. Direct prime-ideal membership gives preprocessing
+cost `C_m=0`. The older proved `4*(m-2)` derivation route is retained as
+historical context, not a depth condition of the new theorem.
+
+The broader arbitrary-field/all-curve corollary and its Hasse-based target
+count are retained with their written-proof label. The new closed
+existence theorem is specifically the E0 prime family; it does not assert
+native interpolation/DFT correctness or formalize the characteristic-zero
+genus-one specialization.
+
+**Publication status:** the N48 and N49 modules are locally qualified
+with 14 and seven selected axiom audits respectively. The standard root
+import and default audit now register 689 names (the previous 679 plus
+three N48 endpoints and all seven N49 declarations). Hosted qualification
+and adoption for this expanded source are pending. The revised manuscript
+and abstract are source edits; a new canonical PDF build, visual check and
+publication receipt are also pending. The existing 66-page PDF and earlier
+reports describe the preceding publication snapshot.
+
+The dated revision and audit entries below are historical records. Their
+counts and statements about remaining formalization refer to the versions
+they identify, not to the current N49 source.
+
+## Historical preparation and revisions
+
+**Status, 20 November 2026:** ready for submission at that snapshot. The revision of 20
 November is a readability pass: the abstract now explains what the last
 fall degree is and states the contrast with the first fall degree (both
 already proved in the paper; no new claim), and the manuscript gained three
@@ -100,11 +151,15 @@ no new claim about this manuscript's presentations or asymptotic costs.
 The manuscript gives bounds on specified polynomial presentations, exact
 finite-instance closure results, and a conjectural depth profile. Its chain,
 selector and carry bounds have a saved source-bound Lean audit. The growth
-theorem has a written proof; its Lean reduction retains the curve-model
-hypothesis, except for curves with a target of order two, where the
-bound is kernel-checked without it (over the complex numbers for a
+theorem retains its written proof in the full arbitrary-field scope. Its
+general Lean reduction has an explicit curve-model hypothesis; the earlier
+order-two family discharges it (over the complex numbers for a
 one-parameter family of curves, and for every allowed rational parameter over admissible prime fields above
-an explicit denominator-sensitive cutoff; E6 retains the sharper cutoff B_k=9^(4^k)). For prime factors of Fermat numbers,
+an explicit denominator-sensitive cutoff; E6 retains the sharper cutoff B_k=9^(4^k)). The new prime-field
+construction discharges actual spread and FEI for nonsingular short curves
+with rational targets `t*Y != 0`, and the canonical E0 family now has the
+closed unit-and-least-LFD existence theorem above. This does not enlarge
+the formal endpoint to the broader all-curve/Hasse corollary. For prime factors of Fermat numbers,
 the ideal is proper (also kernel-checked), so the unit-ideal argument does not
 establish the LFD lower bound; for k >= 38 item (5) of that theorem supplies
 it from a degree-two witness, and below k = 38 it remains undecided. At depth 14 the lower bound is certified, and the upper bound
@@ -170,7 +225,8 @@ retain its logs rather than overwriting the archived audit.
 ## Before submission
 
 - CI on the submitted commit must pass both the default Lean audit and the
-  all-module check (`scripts/lean_check_all.py`). The reconciliation commit
+  all-module check (`scripts/lean_check_all.py`). The current registration
+  selects 689 default names; its hosted adoption is pending. The historical reconciliation commit
   `1f3f55a` (PR #32) passed: 235 modules built, 1,038 declarations across 93
   files audited, and no axioms beyond `propext`, `Classical.choice` and
   `Quot.sound`. The older saved default audit covers 671 declarations and is
@@ -179,7 +235,7 @@ retain its logs rather than overwriting the archived audit.
   reachable only if this branch is merged with a merge commit; after a squash
   or a rebase, update the citation and rebuild.
 - Read the review's remaining limits, particularly the depth-14 lift and the
-  written growth proof. An independent depth-14 certificate would strengthen
+  broader arbitrary-field written growth proof. An independent depth-14 certificate would strengthen
   the result; the qualified preprint does not claim to have one.
 - The author confirms authorship, publication information and the ePrint
   distribution license. The earlier sheet's CC BY entry is a proposal.

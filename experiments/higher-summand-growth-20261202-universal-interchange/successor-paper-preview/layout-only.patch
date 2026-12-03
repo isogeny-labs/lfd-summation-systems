@@ -1,0 +1,30 @@
+--- before/paper/curve-lfd-bounds.tex
++++ after/paper/curve-lfd-bounds.tex
+@@ -3915,7 +3915,7 @@
+ The current root import reaches the needed standard-field and slice dependencies through
+ \code{HigherSummandGrowth}. The exact new sources, gates, preserved
+ attempts, final audit logs and independent source reviews are recorded in
+-\code{experiments/\allowbreak{}higher-summand-growth-20261202-universal-interchange/},
++\code{experiments/\allowbreak{}higher-summand-growth-20261202-\allowbreak{}universal-interchange/},
+ with final endpoints in \code{n48-elliptic-spread/} and
+ \code{n49-higher-summand-growth/}.
+ 
+@@ -3962,6 +3962,7 @@
+ Proposition~\ref{prop:e0highergrowth} & \code{HigherSummandGrowth.exists\_prime\_growth}, \code{exists\_prime\_lfd\_window}, \code{inputs\_lfd\_bound}; source \code{HigherSummandRaw.inputs}, unit \code{HigherSummandUnit.exists\_prime\_root\_grid\_unit}\\
+ \bottomrule
+ \end{tabular}
++\setlength{\abovecaptionskip}{4pt}
+ \caption{Statements and Lean declarations.}
+ \label{tab:lean}
+ \end{table}
+--- before/paper/eprint-curve-lfd-bounds/EPRINT.md
++++ after/paper/eprint-curve-lfd-bounds/EPRINT.md
+@@ -245,7 +245,7 @@
+ | file | SHA-256 |
+ |---|---|
+ | `paper/curve-lfd-bounds.pdf` | `bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3` |
+-| `paper/curve-lfd-bounds.tex` | `cbde47db6a20c986fa1534116a57f4d3288eb940a1420ee3e600c70c165ee2b2` |
++| `paper/curve-lfd-bounds.tex` | `e05a0e7a16ba79ad58348be586e4a5cd5f243245ae00e92ef3d18f82c2dfe345` |
+ | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
+ 
+ The PDF was regenerated on 20 November 2026 with Tectonic 0.17.0

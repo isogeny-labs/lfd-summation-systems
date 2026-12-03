@@ -1,0 +1,3013 @@
+{
+  "schema": "isogeny-labs.successor-local-qualification/v3",
+  "status": "passed",
+  "inspected_utc": "2026-12-03T09:46:42.232284+00:00",
+  "inspector": "/root",
+  "parent_pr": 370,
+  "scope": "Exact-source custody recheck for independently reviewed N12--N40 local qualifications; no new Lean execution or hosted qualification.",
+  "new_lean_execution": false,
+  "scientific_controls_rerun": false,
+  "read_only_verifier": {
+    "path": "experiments/higher-summand-growth-20261202-universal-interchange/verify_successor_local_qualification.py",
+    "sha256": "33c277107d798e73512e05433bf41fac11d35fcbda737aadb6c850fd7767efce",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "prior_inventory": {
+    "path": "experiments/higher-summand-growth-20261202-universal-interchange/successor-local-qualification-n27.json",
+    "sha256": "6a85b405b833da383b40f16258d8e61b5bde45bb15b42179ec7740a617c18a36",
+    "frozen_components_revalidated": 16,
+    "unchanged": true
+  },
+  "modules": 29,
+  "audited_declarations": 249,
+  "unique_audited_declarations": 249,
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lean_version": "4.19.0",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "receipt_referenced_evidence_hashes_rechecked": 103,
+  "components": [
+    {
+      "component": "n12-recursion",
+      "source": "formal/N12SummationRecursion.lean",
+      "source_sha256": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267",
+      "source_git_blob_sha1": "c4c56b6116cb429d63bc70ed12d0f35d3a7cac1c",
+      "declarations": 24,
+      "audited_declaration_names": [
+        "HigherSummandPaddedProbe.map_quadraticCoeffs",
+        "HigherSummandPaddedProbe.paddedPolynomial_quadraticCoeffs",
+        "HigherSummandPaddedProbe.coeff_paddedPolynomial_quadraticCoeffs",
+        "HigherSummandRecursion.map_s3Coeffs",
+        "HigherSummandRecursion.map_s3Polynomial",
+        "HigherSummandRecursion.s3Polynomial_coeff",
+        "HigherSummandRecursion.s3Polynomial_eval",
+        "HigherSummandRecursion.s3_swap_first",
+        "HigherSummandRecursion.s3_swap_last",
+        "HigherSummandRecursion.map_s3Tensor",
+        "HigherSummandRecursion.s3Tensor_symm",
+        "HigherSummandRecursion.interchangeQw_s3Tensor",
+        "HigherSummandRecursion.interchangeQz_s3Tensor",
+        "HigherSummandRecursion.summationPolynomial_succ_source",
+        "HigherSummandRecursion.map_summationPolynomial",
+        "HigherSummandRecursion.summationPolynomial_congr_prefix",
+        "HigherSummandRecursion.summationPolynomial_degree",
+        "HigherSummandRecursion.summationPolynomial_reconstruct",
+        "HigherSummandRecursion.summationPolynomial_C_eval_X",
+        "HigherSummandRecursion.summationValue_zero",
+        "HigherSummandRecursion.map_summationValue",
+        "HigherSummandRecursion.summationValue_congr_prefix",
+        "HigherSummandRecursion.summationValue_succ_source",
+        "HigherSummandRecursion.summationValue_update_C_X"
+      ],
+      "declaration_axioms": {
+        "HigherSummandPaddedProbe.map_quadraticCoeffs": [
+          "propext"
+        ],
+        "HigherSummandPaddedProbe.paddedPolynomial_quadraticCoeffs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.coeff_paddedPolynomial_quadraticCoeffs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.map_s3Coeffs": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.map_s3Polynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3Polynomial_coeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3Polynomial_eval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3_swap_first": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3_swap_last": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.map_s3Tensor": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3Tensor_symm": [
+          "propext"
+        ],
+        "HigherSummandRecursion.interchangeQw_s3Tensor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.interchangeQz_s3Tensor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_succ_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.map_summationPolynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_congr_prefix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_reconstruct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_C_eval_X": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.map_summationValue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_congr_prefix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_succ_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_update_C_X": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/summary.json",
+      "summary_sha256": "74b81243afc3bacca2dac88e558593a23e4dae01f01547a3b1c5f8e76322e108",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/compile.log",
+      "compile_log_sha256": "f915289fafd373e6608101609e542b30ce199c7ea6d8181e32d0f22c0e429b6b",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N12SummationRecursion.olean",
+        "N12SummationRecursion.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 6.866,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "f68bda546ada3c5c1953ffc4aa0018a5a3bf1f0dd2f8b7744c6739a86c7079d5",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/independent-review-receipt.json",
+          "sha256": "55e712e41139170074d6af19fbde73fc5f28eaf38b0b1ab2d50c06ddc03fa91f",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N11PaddedInterchangeDescent.lean": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n13-power-evaluation",
+      "source": "formal/N13PaddedPowerEvaluation.lean",
+      "source_sha256": "fb2a4687c4ecac00b846584f3a79437bea4a5489d9c0920f9fd3a1c043b49dfb",
+      "source_git_blob_sha1": "1044cd41787d494ef303158a5b0b37a29c8d3f0d",
+      "declarations": 5,
+      "audited_declaration_names": [
+        "HigherSummandPaddedProbe.newtonPrefix_const",
+        "HigherSummandPaddedProbe.scalar_linear_power_natDegree_le",
+        "HigherSummandPaddedProbe.paddedResultant_even_linear_power",
+        "HigherSummandPaddedProbe.paddedResultant_quadratic_linear_power",
+        "HigherSummandPaddedProbe.paddedResultant_quartic_linear_power"
+      ],
+      "declaration_axioms": {
+        "HigherSummandPaddedProbe.newtonPrefix_const": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.scalar_linear_power_natDegree_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedResultant_even_linear_power": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedResultant_quadratic_linear_power": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedResultant_quartic_linear_power": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/summary.json",
+      "summary_sha256": "292cf003059b25b6c405675b02032ededc63c22e0b4f6fdbac271bb9ec34e749",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/compile.log",
+      "compile_log_sha256": "0ee18a117b47bf43a9c6fe600242bab82615fc55b6710c337f0b84ad44d93a86",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N13PaddedPowerEvaluation.olean",
+        "N13PaddedPowerEvaluation.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 3.799,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "2d05a84ff4c09f8c2fd85a7fad278d8d17c5b2ec80deb28d4c8fee1bcec3cbc5",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [],
+      "direct_project_dependency_sha256": {
+        "N11PaddedInterchangeDescent.lean": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n14-grouping",
+      "source": "formal/N14SummationGrouping.lean",
+      "source_sha256": "d921742378a127706ad0c9a6ecdfa00c842cbe12216932f6f0f7b0a49878cf69",
+      "source_git_blob_sha1": "a17465a69248136f04b5aebfdf17c9edf564e4de",
+      "declarations": 6,
+      "audited_declaration_names": [
+        "HigherSummandRecursion.paddedResultant_s3_s3",
+        "HigherSummandRecursion.summationValue_one",
+        "HigherSummandRecursion.canonical_s3_inner",
+        "HigherSummandRecursion.summationValue_grouping",
+        "HigherSummandRecursion.s4_order_two_polynomial",
+        "HigherSummandRecursion.summationValue_order_two_pair"
+      ],
+      "declaration_axioms": {
+        "HigherSummandRecursion.paddedResultant_s3_s3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.canonical_s3_inner": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_grouping": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s4_order_two_polynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_order_two_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/summary.json",
+      "summary_sha256": "cc3b6d2afa18b37ca9fe8735635b6f72bd7ed7e037206186df7ce13aabc17d38",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/compile.log",
+      "compile_log_sha256": "0bb73890828263b86b5b888f964d549c3409e8db63e3d0bad6643ddbf92af83e",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N14SummationGrouping.olean",
+        "N14SummationGrouping.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 5.129,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "d5260655fee09563d8b56e3c5cfccfb570a38fe5af0d16e9a90a5203db78b9fe",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/independent-review-receipt.json",
+          "sha256": "63a7f77285bf5bc30c16b3b7c2908a2f8ad421b8bc2f0e544afc62f4d629928e",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N12SummationRecursion.lean": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267",
+        "N13PaddedPowerEvaluation.lean": "fb2a4687c4ecac00b846584f3a79437bea4a5489d9c0920f9fd3a1c043b49dfb",
+        "N8S4SymmetryProbe.lean": "b097ad5ba37565d6aad2c62dad6a022643e8409260a4b48b8fd0fa3933a08a4e"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n15-grid-unit",
+      "source": "formal/ICFallDegrees/GrowthSliceGridUnit.lean",
+      "source_sha256": "0e8764ab1695900e581f5b1f9b379545684ea0cb99532cc3bacbe6b9f128ddb4",
+      "source_git_blob_sha1": "0edb89146ac536e67eb155a3bc32abdfe0bb2e8c",
+      "declarations": 5,
+      "audited_declaration_names": [
+        "ICFallDegrees.GrowthSliceGridUnit.eval_expand_normalForm",
+        "ICFallDegrees.GrowthSliceGridUnit.fermat_power_mem_chain",
+        "ICFallDegrees.GrowthSliceGridUnit.unit_of_grid_nonzero",
+        "ICFallDegrees.GrowthSliceGridUnit.expand_rawEmbed_eq",
+        "ICFallDegrees.GrowthSliceGridUnit.unit_of_raw_grid_nonzero"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.GrowthSliceGridUnit.eval_expand_normalForm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.GrowthSliceGridUnit.fermat_power_mem_chain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.GrowthSliceGridUnit.unit_of_grid_nonzero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.GrowthSliceGridUnit.expand_rawEmbed_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.GrowthSliceGridUnit.unit_of_raw_grid_nonzero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/summary.json",
+      "summary_sha256": "94b45d51f51df764b784a53200c15d4a9244a17e0a728b1126716f556abc5d09",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/compile.log",
+      "compile_log_sha256": "e2808dc2de18b083903f72ec0f1b02a9eea2d5867816b4909c05133f34cdb92e",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/GrowthSliceGridUnit.olean",
+        "ICFallDegrees/GrowthSliceGridUnit.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 7.005,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "cc3967274c1c77eebb7b60c8b88a32b853b1e40b70d68dde20752136ab1937f2",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/independent-review-receipt.json",
+          "sha256": "63869dcb64cdc3dc2fbee3e337c6efb5e61ee028b7c71a8651bac2fecf6d8a10",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/SummandGrowthTransfer.lean": "5fcbe02db2f9388009b3713a5d31b964547fae36a717b6ccf77f3353606d5635",
+        "ICFallDegrees/SelectorGrid.lean": "3104bbc2455b0bfc4c61397b61a4652e9dd4974f2ab5dd2e6b888332b52847ff",
+        "ICFallDegrees/UnitInstance.lean": "7f3f799aa01a3fd1fe3c1f9cbdd1b873403692efc2f9eaeeed470d8f04bd067b"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n16-symmetry",
+      "source": "formal/N16SummationSymmetry.lean",
+      "source_sha256": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b",
+      "source_git_blob_sha1": "e70316e4772d93e75f23a413366b241f0b27fa85",
+      "declarations": 6,
+      "audited_declaration_names": [
+        "HigherSummandRecursion.summationValue_adjacent",
+        "HigherSummandRecursion.sequenceOfFin_apply",
+        "HigherSummandRecursion.summationTuple_of_sequence",
+        "HigherSummandRecursion.summationTuple_adjacent",
+        "HigherSummandRecursion.summationTuple_perm",
+        "HigherSummandRecursion.summationValue_perm"
+      ],
+      "declaration_axioms": {
+        "HigherSummandRecursion.summationValue_adjacent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.sequenceOfFin_apply": [
+          "propext"
+        ],
+        "HigherSummandRecursion.summationTuple_of_sequence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationTuple_adjacent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationTuple_perm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_perm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/summary.json",
+      "summary_sha256": "f2920d8b831e2e90495f0fb0b4a17fcfd75dcdc8499e6f5f98f118cebfc3a26f",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/compile.log",
+      "compile_log_sha256": "f1efd89d16059cf870953ab3c21e3dd2778baeea3d10f8e4920b2e3f68bcc2af",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N16SummationSymmetry.olean",
+        "N16SummationSymmetry.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 7.653,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "432d53fa62ff5074cea6fbd873c2b316a3ceb0cb29214309d237cfbf5a0cf980",
+      "review_source_binding": "exact source hash in explicitly referenced root review receipt",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/root-review-receipt.json",
+          "sha256": "067bb1796633d74121fd9a4ec54479243bc95bca168c6672eff4dc88023ba156",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N14SummationGrouping.lean": "d921742378a127706ad0c9a6ecdfa00c842cbe12216932f6f0f7b0a49878cf69"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n17-degree-reduction",
+      "source": "formal/N17PaddedDegreeReduction.lean",
+      "source_sha256": "33177eb52181f68f2244e53e2c9f835e33e138a5f1f5ca892fc76552d6276864",
+      "source_git_blob_sha1": "34738fdae4c438a2fbe0d8a8241b39e56b9dffde",
+      "declarations": 5,
+      "audited_declaration_names": [
+        "HigherSummandPaddedProbe.paddedMatrix_succ_two_firstColumn",
+        "HigherSummandPaddedProbe.paddedMatrix_succ_two_minor",
+        "HigherSummandPaddedProbe.paddedResultant_succ_left_two",
+        "HigherSummandPaddedProbe.paddedResultant_coeff_add_padding_two",
+        "HigherSummandPaddedProbe.paddedResultant_coeff_padding_two"
+      ],
+      "declaration_axioms": {
+        "HigherSummandPaddedProbe.paddedMatrix_succ_two_firstColumn": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedMatrix_succ_two_minor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedResultant_succ_left_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedResultant_coeff_add_padding_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedResultant_coeff_padding_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/summary.json",
+      "summary_sha256": "aa1b48a1c3971803f56808650686ab09ea1f911e962c137fd8206a8cd97ba330",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/compile.log",
+      "compile_log_sha256": "cb8e4ec6eb8f51ef440eda2cd0aeaca58c35047a2aa9843351522731a5a797e7",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N17PaddedDegreeReduction.olean",
+        "N17PaddedDegreeReduction.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 4.027,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "8eb86daa4f1e8bd34a2b504fce012a9dff122a6fc0eed9a609ee235a0c9b3e13",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/independent-review-receipt.json",
+          "sha256": "6eab75025d0b634c57c8b57b9042d5ecf63e2fd2ae85e894fe2e5ac98394cff1",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N8PaddedResultantProbe.lean": "d0cd53abf07db5b6fd1e5cb8fd44e6f9a20c626bf822272fab0ec1f6dc983e08"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n18-s3-nonvanishing",
+      "source": "formal/N18S3Nonvanishing.lean",
+      "source_sha256": "76f9fa63a69e874ff06f5943440a8009e4454e9a830a63fdf7d9f4f9ad792ef3",
+      "source_git_blob_sha1": "8c5ad8b794862ccf8675bf50e4691eef84f01041",
+      "declarations": 3,
+      "audited_declaration_names": [
+        "HigherSummandRecursion.s3Polynomial_eq_zero_forces_singular",
+        "HigherSummandRecursion.s3Polynomial_ne_zero",
+        "HigherSummandRecursion.characteristic_two_nonzero_disc_zero_s3"
+      ],
+      "declaration_axioms": {
+        "HigherSummandRecursion.s3Polynomial_eq_zero_forces_singular": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3Polynomial_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.characteristic_two_nonzero_disc_zero_s3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/summary.json",
+      "summary_sha256": "4c936708de329f2b61d0d8695d77f4a50da06cdbf2f4fe42c7b0c7a3f5c63480",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/compile.log",
+      "compile_log_sha256": "984fed6163b0696078c6501652b81fdbf20f6e4a8c5cfab8e6b750559d8da63a",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N18S3Nonvanishing.olean",
+        "N18S3Nonvanishing.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 3.849,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "8aabc7c2adb4f229449ab847e710e4178263712c14db7866a046acb461964af1",
+      "review_source_binding": "exact source hash in explicitly referenced root review receipt",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/root-review-receipt.json",
+          "sha256": "b0f298ced2f28cb39e51c13025e91fb76b847cd9ca1f49e3cc1266fca70dc0bf",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N12SummationRecursion.lean": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n19-native-recursion",
+      "source": "formal/N19NativeRecursionBridge.lean",
+      "source_sha256": "c7e0e4cb974e55c9642d9e7d824875eb2bb312989d7957cde3a43e4e3fde88fe",
+      "source_git_blob_sha1": "850718690bf4744bb3638b8467d9f97e0e75d109",
+      "declarations": 2,
+      "audited_declaration_names": [
+        "HigherSummandRecursion.sequenceOfFin_rotate_block",
+        "HigherSummandRecursion.summationValue_first_pair"
+      ],
+      "declaration_axioms": {
+        "HigherSummandRecursion.sequenceOfFin_rotate_block": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_first_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/summary.json",
+      "summary_sha256": "2458b0c71df26f95d423e000d399946713ef1a88797b188cfa01a6708d2dfed0",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/compile.log",
+      "compile_log_sha256": "b73b6738cde399e98c5fee74309bd32f9d5aee3a5c791400dc8f39aa064cfd6d",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N19NativeRecursionBridge.olean",
+        "N19NativeRecursionBridge.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 5.122,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "d3e87eba0fe47eef09d7a5e50651d072ca9686065b97a190ec23fb84de39fbb9",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/independent-review-receipt.json",
+          "sha256": "2b403e6c173ecf960548ce58eeb0456c7383b198479238ef71deae7d5e1c263d",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N16SummationSymmetry.lean": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n20-summation-nonvanishing",
+      "source": "formal/N20SummationNonvanishing.lean",
+      "source_sha256": "62ad0a566c897d57ec757ca0b4f147747b0795bfa79e7f8fc7ba510a54c96a91",
+      "source_git_blob_sha1": "62fe76abad837c7ba7b9e482dd4a648afc905194",
+      "declarations": 5,
+      "audited_declaration_names": [
+        "HigherSummandPaddedProbe.map_newtonPrefix",
+        "HigherSummandRecursion.s3Tensor_root_factor",
+        "HigherSummandRecursion.interchangeLeftInner_s3_ne_zero_of_splits",
+        "HigherSummandRecursion.summationPolynomial_ne_zero_of_isAlgClosed",
+        "HigherSummandRecursion.summationPolynomial_ne_zero"
+      ],
+      "declaration_axioms": {
+        "HigherSummandPaddedProbe.map_newtonPrefix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3Tensor_root_factor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.interchangeLeftInner_s3_ne_zero_of_splits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_ne_zero_of_isAlgClosed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/summary.json",
+      "summary_sha256": "b49d46e895ec5049351a0e74534eb87f54491263d3d6a5fd38228fb5db90a341",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/compile.log",
+      "compile_log_sha256": "d158bfd505ef33b6f65c118546d843d6dcc07e10082ab69e4d7fdc49e5e6dbf3",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N20SummationNonvanishing.olean",
+        "N20SummationNonvanishing.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 4.44,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "bfaa032bf89999114fd3c8e25381b1a73fa547ba783392bff71318aa74b79143",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/independent-review-receipt.json",
+          "sha256": "5c1867c0f586083faa4e22edfedcd607a54e1765cbe2038705bb82356869c1d2",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N17PaddedDegreeReduction.lean": "33177eb52181f68f2244e53e2c9f835e33e138a5f1f5ca892fc76552d6276864",
+        "N18S3Nonvanishing.lean": "76f9fa63a69e874ff06f5943440a8009e4454e9a830a63fdf7d9f4f9ad792ef3"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n21-pair-specialization",
+      "source": "formal/N21SummationPairSpecialization.lean",
+      "source_sha256": "24354c7cedfaafe8e3b6f8a52ece42dac073b3835ee9e3de28d1ffd677a6fcf7",
+      "source_git_blob_sha1": "47c27c0881f89d88b421e94deea621c2ae7cb5ea",
+      "declarations": 12,
+      "audited_declaration_names": [
+        "HigherSummandRecursion.two_pow_pair_stage",
+        "HigherSummandRecursion.summationValue_order_two_iterate",
+        "HigherSummandRecursion.summationValue_order_two_closed",
+        "HigherSummandRecursion.sequenceOfFin_swap_val",
+        "HigherSummandRecursion.pairSourceSequence_swap_target",
+        "HigherSummandRecursion.pairSourceSequence_move_target",
+        "HigherSummandRecursion.pairSourceSequence_closed",
+        "HigherSummandRecursion.pairSource_even",
+        "HigherSummandRecursion.pairSource_odd_base",
+        "HigherSummandRecursion.s3_one_linear_square",
+        "HigherSummandRecursion.s4_order_two_translate",
+        "HigherSummandRecursion.pairSource_odd"
+      ],
+      "declaration_axioms": {
+        "HigherSummandRecursion.two_pow_pair_stage": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_order_two_iterate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_order_two_closed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.sequenceOfFin_swap_val": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.pairSourceSequence_swap_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.pairSourceSequence_move_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.pairSourceSequence_closed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.pairSource_even": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.pairSource_odd_base": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3_one_linear_square": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s4_order_two_translate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.pairSource_odd": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/summary.json",
+      "summary_sha256": "2d45a7c63f7c8b7e49f11fab0ef76fe0f8d240a79a42436b43f45d82e5838fb5",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/compile.log",
+      "compile_log_sha256": "4fbe25747f8b6108b5d8bba1b1b36b0ef438911320386ba8d1a2088d1098f323",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N21SummationPairSpecialization.olean",
+        "N21SummationPairSpecialization.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 11.083,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "fe709ac0931d9a17fc805034e570e0b966f4c33002f626681313a0f2d64a593d",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/independent-review-receipt.json",
+          "sha256": "d25ddfb5b7914628e206887aae5f4dc4e93f85dccc45f629a5efa7e2eb88b890",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N16SummationSymmetry.lean": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n22-target-existence",
+      "source": "formal/N22FiniteFieldTarget.lean",
+      "source_sha256": "87baafa59585409eb58abcd46c5eb8fc7e78e6d79c836ed839462d156ffbce10",
+      "source_git_blob_sha1": "ed49ab3f5217d5f40d63d84c999bca76cd3249c9",
+      "declarations": 5,
+      "audited_declaration_names": [
+        "HigherSummandFiniteTarget.cube_surjective_of_coprime_card",
+        "HigherSummandFiniteTarget.exists_curve_point_avoiding_polynomial",
+        "HigherSummandFiniteTarget.exists_curve_point_avoiding_family",
+        "HigherSummandFiniteTarget.exists_summation_target",
+        "HigherSummandFiniteTarget.characteristic_five_no_exceptional_target"
+      ],
+      "declaration_axioms": {
+        "HigherSummandFiniteTarget.cube_surjective_of_coprime_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandFiniteTarget.exists_curve_point_avoiding_polynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandFiniteTarget.exists_curve_point_avoiding_family": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandFiniteTarget.exists_summation_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandFiniteTarget.characteristic_five_no_exceptional_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/summary.json",
+      "summary_sha256": "87f3a3f41d1bc1ebfb5f78f0f9fee221d61e00473d35f2a64a910b6309613eb0",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/compile.log",
+      "compile_log_sha256": "2f0e832417c8614aee732f086a7b49b8e9d4278d3dacff80e96e38345ee0854d",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N22FiniteFieldTarget.olean",
+        "N22FiniteFieldTarget.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 4.847,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "791fb6418c716fc00cfe64c80302515f755ff14af93118419b063f3f06350538",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/independent-review-receipt.json",
+          "sha256": "02eb3c9eb16e160e1ba023f6b6bf6e491c1250781c2de6132b38949adc2a7fa2",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N20SummationNonvanishing.lean": "62ad0a566c897d57ec757ca0b4f147747b0795bfa79e7f8fc7ba510a54c96a91",
+        "N16SummationSymmetry.lean": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n23-raw-source",
+      "source": "formal/ICFallDegrees/HigherSummandRaw.lean",
+      "source_sha256": "275a2174bb3458b4b84effb0fa804a2ef1001235902f133f4dd1e31bc9787ae4",
+      "source_git_blob_sha1": "7683756fcdb41112241c9b5241d37cb0ea779488",
+      "declarations": 13,
+      "audited_declaration_names": [
+        "ICFallDegrees.HigherSummandRaw.eval_raw",
+        "ICFallDegrees.HigherSummandRaw.slice_raw",
+        "ICFallDegrees.HigherSummandRaw.slice_raw_even",
+        "ICFallDegrees.HigherSummandRaw.slice_raw_odd",
+        "ICFallDegrees.HigherSummandRaw.slice_raw_even_degree",
+        "ICFallDegrees.HigherSummandRaw.slice_raw_odd_degree",
+        "ICFallDegrees.HigherSummandRaw.chainSlice_chainPolynomial",
+        "ICFallDegrees.HigherSummandRaw.chainSlice_rawEmbed",
+        "ICFallDegrees.HigherSummandRaw.normalForm_chainSlice_normalized",
+        "ICFallDegrees.HigherSummandRaw.expand_normalForm_chainSlice_normalized",
+        "ICFallDegrees.HigherSummandRaw.inputs_slice",
+        "ICFallDegrees.HigherSummandRaw.inputs_even_lfd_gt",
+        "ICFallDegrees.HigherSummandRaw.inputs_odd_lfd_gt"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.HigherSummandRaw.eval_raw": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.slice_raw": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.slice_raw_even": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.slice_raw_odd": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.slice_raw_even_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.slice_raw_odd_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.chainSlice_chainPolynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.chainSlice_rawEmbed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.normalForm_chainSlice_normalized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.expand_normalForm_chainSlice_normalized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.inputs_slice": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.inputs_even_lfd_gt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.inputs_odd_lfd_gt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/summary.json",
+      "summary_sha256": "6a6a0dd16cbff48ddfd992dad915774a85f59c3ae63bc362c46852a245d706e7",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/compile.log",
+      "compile_log_sha256": "ac27fc48b2e49da3612212b72dcd32ebb141d3d8dc16d36b0943d53db809e4f6",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/HigherSummandRaw.olean",
+        "ICFallDegrees/HigherSummandRaw.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 14.385,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "e7d3c729cc812e004dd9bc438d7d72b446d7cc5ceb8168979f5c8c3aa5108e40",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/independent-review-receipt.json",
+          "sha256": "5f71a21e9ee59859ee35a73b47886b6434002888d144de8d6278e0712de6336f",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N21SummationPairSpecialization.lean": "24354c7cedfaafe8e3b6f8a52ece42dac073b3835ee9e3de28d1ffd677a6fcf7",
+        "ICFallDegrees/GrowthSlice.lean": "4aa2d99ef9cf5e4d0cc651b87bba8ff8648e976ec3ddb59c8cc86516efe280d0",
+        "ICFallDegrees/PresentationTransport.lean": "bab249ea4a348f6ac824996f08eb71a8eda7ac58039f93f90014cd01e65fe9e5"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n24-prime-progression",
+      "source": "formal/N24PrimeProgression.lean",
+      "source_sha256": "c8ed8d5bc4d826d36326232a66ec652b7176b105aaac22238712cb1b7ce70a9e",
+      "source_git_blob_sha1": "2b527a8abc1a04c13b27ca3656f2fb767ef2cbaa",
+      "declarations": 3,
+      "audited_declaration_names": [
+        "HigherSummandPrimeSupply.progression_residue_mod_three",
+        "HigherSummandPrimeSupply.progression_residue_isUnit",
+        "HigherSummandPrimeSupply.exists_prime_gt_two_pow_dvd_sub_one_mod_three"
+      ],
+      "declaration_axioms": {
+        "HigherSummandPrimeSupply.progression_residue_mod_three": [
+          "propext"
+        ],
+        "HigherSummandPrimeSupply.progression_residue_isUnit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPrimeSupply.exists_prime_gt_two_pow_dvd_sub_one_mod_three": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/summary.json",
+      "summary_sha256": "04a39ed6100cd7c7c0051ba79f46eefa39ba4c5f7747272477c270c934da7e74",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/compile.log",
+      "compile_log_sha256": "e59d46e1a05fed97d64bcca1832ccd1a1628e9444563eb2ae61d47c4822dab44",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N24PrimeProgression.olean",
+        "N24PrimeProgression.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 5.488,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "b9434cb0c44d8e4f01386b618b728f44115e352d09b1fbb62d0c62b8ce4758d2",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/independent-review-receipt.json",
+          "sha256": "a773fe607a4b814d8808e0b38f7524f333880edaeaa1e082b80fabf34593f31c",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {},
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n25-root-grid-unit",
+      "source": "formal/ICFallDegrees/HigherSummandUnit.lean",
+      "source_sha256": "1518b1a8ff5e5e2b97b8da67dd2e247f05c242031c51c24266b82d85621b1e51",
+      "source_git_blob_sha1": "3482d48626fa2504409040b5b26028122ed75500",
+      "declarations": 6,
+      "audited_declaration_names": [
+        "ICFallDegrees.HigherSummandUnit.mem_rootGrid",
+        "ICFallDegrees.HigherSummandUnit.card_rootGrid",
+        "ICFallDegrees.HigherSummandUnit.exists_root_grid_target",
+        "ICFallDegrees.HigherSummandUnit.unit_of_summation_grid_nonzero",
+        "ICFallDegrees.HigherSummandUnit.exists_root_grid_unit",
+        "ICFallDegrees.HigherSummandUnit.exists_prime_root_grid_unit"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.HigherSummandUnit.mem_rootGrid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandUnit.card_rootGrid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandUnit.exists_root_grid_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandUnit.unit_of_summation_grid_nonzero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandUnit.exists_root_grid_unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandUnit.exists_prime_root_grid_unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/summary.json",
+      "summary_sha256": "05595383ed4ec413ed258970e10f162a6fcbf16c3d29a8397594783cb1fcebb8",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/compile.log",
+      "compile_log_sha256": "58a3616e5f0332b416c87ecc1e643715f757d48a1fdb6003f0a71f7d8cdb302f",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/HigherSummandUnit.olean",
+        "ICFallDegrees/HigherSummandUnit.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 8.456,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "d4b32639f70383966c27aa8fc6aa63a82487bcc01434f565b1bdf661aaf31966",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/independent-review-receipt.json",
+          "sha256": "537f1b03132d7485bde3ba2eaca8974d0e85ce3f4cf76b1e5c4488ac5129c8fb",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N22FiniteFieldTarget.lean": "87baafa59585409eb58abcd46c5eb8fc7e78e6d79c836ed839462d156ffbce10",
+        "N24PrimeProgression.lean": "c8ed8d5bc4d826d36326232a66ec652b7176b105aaac22238712cb1b7ce70a9e",
+        "ICFallDegrees/HigherSummandRaw.lean": "275a2174bb3458b4b84effb0fa804a2ef1001235902f133f4dd1e31bc9787ae4",
+        "ICFallDegrees/GrowthSliceGridUnit.lean": "0e8764ab1695900e581f5b1f9b379545684ea0cb99532cc3bacbe6b9f128ddb4"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n26-target-transport",
+      "source": "formal/N26OrderTwoTargetTransport.lean",
+      "source_sha256": "7cbb47d109f2b7d5e74431dc5c76bc96b34638450f4117956e1bd31df032b47e",
+      "source_git_blob_sha1": "ab47891faa2c78391812f6e8038de11b806a986d",
+      "declarations": 4,
+      "audited_declaration_names": [
+        "HigherSummandTargetTransport.source_target_eq_rationalZ",
+        "HigherSummandTargetTransport.order_two_curve_transport",
+        "HigherSummandTargetTransport.order_two_target_guards",
+        "HigherSummandTargetTransport.e0_target_transport_zmod"
+      ],
+      "declaration_axioms": {
+        "HigherSummandTargetTransport.source_target_eq_rationalZ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandTargetTransport.order_two_curve_transport": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandTargetTransport.order_two_target_guards": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandTargetTransport.e0_target_transport_zmod": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/summary.json",
+      "summary_sha256": "5c414d8770172def752138080385a71a8ee47264f7069d9ec50add507b46dd6a",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/compile.log",
+      "compile_log_sha256": "c1eb1a591b43ee02d21160755be6c3f12d52c8e465ff81066aa4689883474009",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N26OrderTwoTargetTransport.olean",
+        "N26OrderTwoTargetTransport.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 3.387,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "722bb25fb8cc07b8529900f55bd48f95cfd8fe447a84441f3ab6963b1c642304",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/independent-review-receipt.json",
+          "sha256": "ad3943bff76b594bce9c75118807d40019ee5ceaddb91c0481914ed1f2280e7d",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/GrowthRationalMobius.lean": "7964828b8c680a9ed570bdb1b19bdbd73316291d35f149c038f15a2ae15bcc47"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n27-function-field",
+      "source": "formal/ICFallDegrees/HigherSummandFunctionField.lean",
+      "source_sha256": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5",
+      "source_git_blob_sha1": "19c3814796d6aa32ad3199e6924209896a691c57",
+      "declarations": 11,
+      "audited_declaration_names": [
+        "ICFallDegrees.HigherSummandFunctionField.constants_eq_algebraMap",
+        "ICFallDegrees.HigherSummandFunctionField.coordinates_ne_zero",
+        "ICFallDegrees.HigherSummandFunctionField.coordinates_on_curve",
+        "ICFallDegrees.HigherSummandFunctionField.sourceKernel_isPrime",
+        "ICFallDegrees.HigherSummandFunctionField.X_not_mem_sourceKernel",
+        "ICFallDegrees.HigherSummandFunctionField.S3poly_mem_sourceKernel",
+        "ICFallDegrees.HigherSummandFunctionField.mono_eq_monomial",
+        "ICFallDegrees.HigherSummandFunctionField.infinityValue_mono_ratio",
+        "ICFallDegrees.HigherSummandFunctionField.targetValue_mono_ratio",
+        "ICFallDegrees.HigherSummandFunctionField.e0_even_kernel_data",
+        "ICFallDegrees.HigherSummandFunctionField.e0_odd_kernel_data"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.HigherSummandFunctionField.constants_eq_algebraMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.coordinates_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.coordinates_on_curve": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.sourceKernel_isPrime": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.X_not_mem_sourceKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.S3poly_mem_sourceKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.mono_eq_monomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.infinityValue_mono_ratio": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.targetValue_mono_ratio": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.e0_even_kernel_data": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.e0_odd_kernel_data": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/summary.json",
+      "summary_sha256": "a9d8c9bc054453ee0ccc8d49324cb9b493768774960afd1801b0cddf61196692",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/compile.log",
+      "compile_log_sha256": "cf8581d0da8978080483a2c6416bd7f59a8d3cd2a0c84aef8ce3fe0be2716252",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/HigherSummandFunctionField.olean",
+        "ICFallDegrees/HigherSummandFunctionField.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 8.919,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "215b94bc8b118a30bcde5e1732226804c9b4e9ad29b3308b30755ffef68c7b87",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/independent-review-receipt.json",
+          "sha256": "0876cd2cc390cd50e29750b0155e49e356b4dfbe1b285485c89012c17f907356",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N26OrderTwoTargetTransport.lean": "7cbb47d109f2b7d5e74431dc5c76bc96b34638450f4117956e1bd31df032b47e",
+        "ICFallDegrees/GrowthNonTorsionTargetSecant.lean": "593abd6ae1f4a1bcbc7ccc14c9582b60d3d3b34e6a2394e3bc50f71e2eb63a80",
+        "ICFallDegrees/GrowthMain.lean": "60f076a7c00b8d1424a8293d3893aa8cdd393984181a6f50b16959ed4241f46f"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n28-elliptic-derivation",
+      "source": "formal/ICFallDegrees/GrowthEllipticDerivation.lean",
+      "source_sha256": "6a76bddf9c0423f62b7a8249cb1d6dd5b7c90fbef913625c483ada37702fb479",
+      "source_git_blob_sha1": "0a70fd5f2cb7ce1d0401ac087cd24ca044d92a33",
+      "declarations": 12,
+      "audited_declaration_names": [
+        "ICFallDegrees.GrowthEllipticDerivation.fractionJet_fst",
+        "ICFallDegrees.GrowthEllipticDerivation.extendToFractionField_algebraMap",
+        "ICFallDegrees.GrowthEllipticDerivation.polynomialDerivation_relation",
+        "ICFallDegrees.GrowthEllipticDerivation.coordinateDerivation_X",
+        "ICFallDegrees.GrowthEllipticDerivation.coordinateDerivation_Y",
+        "ICFallDegrees.GrowthEllipticDerivation.fieldDerivation_X",
+        "ICFallDegrees.GrowthEllipticDerivation.fieldDerivation_Y",
+        "ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_X",
+        "ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_Y",
+        "ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_constants",
+        "ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_ne_zero",
+        "ICFallDegrees.GrowthEllipticDerivation.exists_normalizedDerivation"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.GrowthEllipticDerivation.fractionJet_fst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivation.extendToFractionField_algebraMap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivation.polynomialDerivation_relation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivation.coordinateDerivation_X": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivation.coordinateDerivation_Y": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivation.fieldDerivation_X": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivation.fieldDerivation_Y": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_X": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_Y": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_constants": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_ne_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivation.exists_normalizedDerivation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/summary.json",
+      "summary_sha256": "78e5d83c53081ed802a7fcf88ffdfec8c8166e51859e473a790795e4fb7a4705",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/compile.log",
+      "compile_log_sha256": "2d6449b7aa335504be376f4dcf646bc355e044c38a1759f95ebb2b1a33bbafc2",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticDerivation.olean",
+        "ICFallDegrees/GrowthEllipticDerivation.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 19.121,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "5f0e49e0c059b3bc6fbb9c6c92a465a05775745ca60f9a065dd4dc0e0fa94eb4",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/independent-review-receipt.json",
+          "sha256": "880c737ce50d949376587388421e560b6e6a8696f7e3db87b2605932aac0aa65",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5"
+      }
+    },
+    {
+      "component": "n29-frobenius-constants",
+      "source": "formal/ICFallDegrees/GrowthEllipticFrobenius.lean",
+      "source_sha256": "7a3a4e8e77d1744f34f3743ee57fd0086d1150cfd899d1ba1158e72d3ec2e19a",
+      "source_git_blob_sha1": "a77ea6245236e8a56d11b7d5f7381647129cbfbc",
+      "declarations": 13,
+      "audited_declaration_names": [
+        "ICFallDegrees.GrowthEllipticFrobenius.mem_frobeniusField_iff",
+        "ICFallDegrees.GrowthEllipticFrobenius.pow_mem_frobeniusField",
+        "ICFallDegrees.GrowthEllipticFrobenius.derivation_pow_char",
+        "ICFallDegrees.GrowthEllipticFrobenius.derivation_eq_zero_of_mem",
+        "ICFallDegrees.GrowthEllipticFrobenius.not_mem_of_derivation_ne_zero",
+        "ICFallDegrees.GrowthEllipticFrobenius.finrank_frobenius_of_adjoin",
+        "ICFallDegrees.GrowthEllipticFrobenius.derivationConstants_eq_bot_of_finrank",
+        "ICFallDegrees.GrowthEllipticFrobenius.derivation_eq_zero_iff_mem_of_finrank",
+        "ICFallDegrees.GrowthEllipticFrobenius.adjoin_standard_coordinates_eq_top",
+        "ICFallDegrees.GrowthEllipticFrobenius.adjoin_frobenius_X_eq_top",
+        "ICFallDegrees.GrowthEllipticFrobenius.standard_frobenius_finrank",
+        "ICFallDegrees.GrowthEllipticFrobenius.standard_derivation_eq_zero_iff_mem",
+        "ICFallDegrees.GrowthEllipticFrobenius.standard_derivation_eq_zero_iff_pow"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.GrowthEllipticFrobenius.mem_frobeniusField_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticFrobenius.pow_mem_frobeniusField": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticFrobenius.derivation_pow_char": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticFrobenius.derivation_eq_zero_of_mem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticFrobenius.not_mem_of_derivation_ne_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticFrobenius.finrank_frobenius_of_adjoin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticFrobenius.derivationConstants_eq_bot_of_finrank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticFrobenius.derivation_eq_zero_iff_mem_of_finrank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticFrobenius.adjoin_standard_coordinates_eq_top": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticFrobenius.adjoin_frobenius_X_eq_top": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticFrobenius.standard_frobenius_finrank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticFrobenius.standard_derivation_eq_zero_iff_mem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticFrobenius.standard_derivation_eq_zero_iff_pow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n29-frobenius-constants/summary.json",
+      "summary_sha256": "1ea3d35437b4efe69404cb1fd2cdc3e7b112712a29bf6af9da532b99eea214a8",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n29-frobenius-constants/compile.log",
+      "compile_log_sha256": "45e84c63a66c8d47a0799c44a229a39a71605d68dc9caee91b23488943b65504",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticFrobenius.olean",
+        "ICFallDegrees/GrowthEllipticFrobenius.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 14.483,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n29-frobenius-constants/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "7959873b819dfcb7085c829e3b3fde5e46584233335ccbe481a12da3442cfae3",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n29-frobenius-constants/independent-review-receipt.json",
+          "sha256": "96b10a79bffe8d02be912d1d6c13e5ddb6f555b221a31a1746803fbde36a83d6",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5",
+        "ICFallDegrees/GrowthEllipticDerivation.lean": "6a76bddf9c0423f62b7a8249cb1d6dd5b7c90fbef913625c483ada37702fb479"
+      }
+    },
+    {
+      "component": "n30-differential-wronskian",
+      "source": "formal/ICFallDegrees/DifferentialWronskian.lean",
+      "source_sha256": "9e70c0789a276946f8fba5a08b463c5ab1324a5890cf4a20ac71b570f54866a1",
+      "source_git_blob_sha1": "f7985b71f870109d8eca2dac73270a941d556069",
+      "declarations": 1,
+      "audited_declaration_names": [
+        "DifferentialWronskian.det_ne_zero_of_linearIndependent"
+      ],
+      "declaration_axioms": {
+        "DifferentialWronskian.det_ne_zero_of_linearIndependent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n30-differential-wronskian/summary.json",
+      "summary_sha256": "e26e8afc8076d91c571bc74ac5d0eae37439dec6c6ab5a9841ea4d675a0ce729",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n30-differential-wronskian/compile.log",
+      "compile_log_sha256": "3e41e0bc981e837a516644ce4c5c66e255aa1df35e49ac7a73682f3c22e89e3e",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/DifferentialWronskian.olean",
+        "ICFallDegrees/DifferentialWronskian.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 2.867,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n30-differential-wronskian/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "992ac0459f1855cad69dbc69519d22e8cf19b589131677eeded69f5acea49feb",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n30-differential-wronskian/independent-review-receipt.json",
+          "sha256": "dc8691f6d2e6f8dc0a540ddd60d780eb3c0efa2ebbfe549151d0cf35403dfa79",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {}
+    },
+    {
+      "component": "n31-derivation-infinity",
+      "source": "formal/ICFallDegrees/GrowthEllipticDerivationInfinity.lean",
+      "source_sha256": "9e8cd7c7c960c1ed32929f57431c91b3274811b25c592079448b41860e560e63",
+      "source_git_blob_sha1": "9fb20f7334f130a45b496a2de4a22efda3c24e52",
+      "declarations": 10,
+      "audited_declaration_names": [
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.degree_derivative_add_one_le",
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.degree_constantCoefficient_le",
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.degree_linearCoefficient_add_one_le",
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.coordinateDerivation_smul_basis",
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.norm_degree_coordinateDerivation_le",
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.coordinateValue_coordinateDerivation_le",
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_fieldDerivation_map_le",
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.valuation_derivation_div_le",
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_fieldDerivation_le",
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_iterate_fieldDerivation_le"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.degree_derivative_add_one_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.degree_constantCoefficient_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.degree_linearCoefficient_add_one_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.coordinateDerivation_smul_basis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.norm_degree_coordinateDerivation_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.coordinateValue_coordinateDerivation_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_fieldDerivation_map_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.valuation_derivation_div_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_fieldDerivation_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_iterate_fieldDerivation_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n31-derivation-infinity/summary.json",
+      "summary_sha256": "1f93bd41861c36b2c33711da4c1dbbf60df5ca400bf6110acf3a2485db357e30",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n31-derivation-infinity/compile.log",
+      "compile_log_sha256": "2f3a8fa02a5b28cbaca08849ee68367f73673a4071ef24baebfd8f66e6a3b375",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticDerivationInfinity.olean",
+        "ICFallDegrees/GrowthEllipticDerivationInfinity.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 9.779,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n31-derivation-infinity/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "a89febc8615dafba01614fef1d6e62130de66a5134097ee63eac7db16f8b91d4",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n31-derivation-infinity/independent-review-receipt.json",
+          "sha256": "714ed0563e1a8f36138fba4b9806b633d87f7f6ab280c565124e546b609fae68",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/GrowthEllipticDerivation.lean": "6a76bddf9c0423f62b7a8249cb1d6dd5b7c90fbef913625c483ada37702fb479"
+      }
+    },
+    {
+      "component": "n32-normalized-cofactors",
+      "source": "formal/ICFallDegrees/DifferentialWronskianCofactors.lean",
+      "source_sha256": "7fcadac80fdc800595f3e1225ceb25209755b09dfd8aa21d4f663d04857ee613",
+      "source_git_blob_sha1": "684689d984a167390dc1bace7b4d949c3328d5f5",
+      "declarations": 7,
+      "audited_declaration_names": [
+        "DifferentialWronskian.iterate_const_mul",
+        "DifferentialWronskian.iterate_const_sum",
+        "DifferentialWronskian.normalizedMatrix_eq_mul_diagonal",
+        "DifferentialWronskian.det_normalizedMatrix",
+        "DifferentialWronskian.det_normalizedMatrix_ne_zero",
+        "DifferentialWronskian.det_normalizedMatrix_update",
+        "DifferentialWronskian.det_normalizedMatrix_update_cross"
+      ],
+      "declaration_axioms": {
+        "DifferentialWronskian.iterate_const_mul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DifferentialWronskian.iterate_const_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DifferentialWronskian.normalizedMatrix_eq_mul_diagonal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DifferentialWronskian.det_normalizedMatrix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DifferentialWronskian.det_normalizedMatrix_ne_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DifferentialWronskian.det_normalizedMatrix_update": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DifferentialWronskian.det_normalizedMatrix_update_cross": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n32-normalized-cofactors/summary.json",
+      "summary_sha256": "d3d5ad895acbab01386a8738e01f203947a9e55e0968a1ee144493e43c618b7b",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n32-normalized-cofactors/compile.log",
+      "compile_log_sha256": "b734c6ba0654ff0ef506e5d5890b814cd7c0fef17baeca3e68ff5b8888af032f",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/DifferentialWronskianCofactors.olean",
+        "ICFallDegrees/DifferentialWronskianCofactors.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 3.055,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n32-normalized-cofactors/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "352ca42ac01cf6f2eb95fc61934e3a90cd3b0a729e1a067a0b26fcb9e479230e",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n32-normalized-cofactors/independent-review-receipt.json",
+          "sha256": "87eebf2ddd42035508bc6eae0e6fa7fd77be9cc1ffa8cec1db06e006048c81d9",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/DifferentialWronskian.lean": "9e70c0789a276946f8fba5a08b463c5ab1324a5890cf4a20ac71b570f54866a1"
+      }
+    },
+    {
+      "component": "n33-differential-valuation",
+      "source": "formal/ICFallDegrees/DifferentialValuation.lean",
+      "source_sha256": "cc8a36e4dc8669dbf972790df7a7d9814ed39dcec522d431223dd4e358ccfdfb",
+      "source_git_blob_sha1": "a417e01a06c21964d084298a7cbaa3030ad91405",
+      "declarations": 7,
+      "audited_declaration_names": [
+        "DifferentialValuation.derivation_zpow_le",
+        "DifferentialValuation.iterate_le_one",
+        "DifferentialValuation.normalized_iterate_le_one",
+        "DifferentialValuation.exists_unit_mul_zpow",
+        "DifferentialValuation.derivation_le",
+        "DifferentialValuation.iterate_le",
+        "DifferentialValuation.normalized_iterate_le"
+      ],
+      "declaration_axioms": {
+        "DifferentialValuation.derivation_zpow_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DifferentialValuation.iterate_le_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DifferentialValuation.normalized_iterate_le_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DifferentialValuation.exists_unit_mul_zpow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DifferentialValuation.derivation_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DifferentialValuation.iterate_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "DifferentialValuation.normalized_iterate_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n33-differential-valuation/summary.json",
+      "summary_sha256": "6155341f5f86e6a69867cea636dfc4d5fa9ff53a0473f1fef1cf5476f7959f81",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n33-differential-valuation/compile.log",
+      "compile_log_sha256": "310dab19ef5f27bae1221946034ab9bfa1d9948f4a2be8a6b3c0c94c3ebc2284",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/DifferentialValuation.olean",
+        "ICFallDegrees/DifferentialValuation.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 2.74,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n33-differential-valuation/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "8dba83e767ce6f2cc02dc797b415578d91384014699f92c1d412b341d73740ab",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n33-differential-valuation/independent-review-receipt.json",
+          "sha256": "94d55d90221b477e2ae67a3539e40ae13fe6abc73a44597af7de2efe9df63dc2",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {}
+    },
+    {
+      "component": "n34-elliptic-wronskian",
+      "source": "formal/ICFallDegrees/GrowthEllipticWronskian.lean",
+      "source_sha256": "337e143cfbc1508671426cec5fb639cf9870e5583aad2e1cccbb78ff002a8ced",
+      "source_git_blob_sha1": "8074f307980403f706004af8aea516d426e7dda1",
+      "declarations": 5,
+      "audited_declaration_names": [
+        "ICFallDegrees.GrowthEllipticWronskian.fieldDerivation_ne_zero",
+        "ICFallDegrees.GrowthEllipticWronskian.det_ne_zero_of_linearIndependent",
+        "ICFallDegrees.GrowthEllipticWronskian.fieldDerivation_det_ne_zero",
+        "ICFallDegrees.GrowthEllipticWronskian.normalizedDerivation_det_ne_zero",
+        "ICFallDegrees.GrowthEllipticWronskian.monomial_det_ne_zero"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.GrowthEllipticWronskian.fieldDerivation_ne_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticWronskian.det_ne_zero_of_linearIndependent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticWronskian.fieldDerivation_det_ne_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticWronskian.normalizedDerivation_det_ne_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticWronskian.monomial_det_ne_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n34-elliptic-wronskian/summary.json",
+      "summary_sha256": "56c02ab66fcc89bafd177d1eddba707aebb0d23a99bc0163fd6948a5d9582407",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n34-elliptic-wronskian/compile.log",
+      "compile_log_sha256": "61cd977d9d9feb7809123cd874133285c7e8ec87b27116c0231345c8e20a71f7",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticWronskian.olean",
+        "ICFallDegrees/GrowthEllipticWronskian.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 8.397,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n34-elliptic-wronskian/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "7572a22ec085b49397f4ef45756f53469a6aced445dc95493eaf8587bcbc36bc",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n34-elliptic-wronskian/independent-review-receipt.json",
+          "sha256": "e8cdf40d77eecfeea5084dc24bda51c1ca21c6b3691ba1ea2c366281fe75e5b0",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/GrowthEllipticFrobenius.lean": "7a3a4e8e77d1744f34f3743ee57fd0086d1150cfd899d1ba1158e72d3ec2e19a",
+        "ICFallDegrees/DifferentialWronskian.lean": "9e70c0789a276946f8fba5a08b463c5ab1324a5890cf4a20ac71b570f54866a1"
+      }
+    },
+    {
+      "component": "n35-elliptic-base-change",
+      "source": "formal/ICFallDegrees/GrowthEllipticBaseChange.lean",
+      "source_sha256": "5f8e186bc6f4c98f552afdd8d5979f36a6cee2c552b31ee4e6acc0fb80e4025e",
+      "source_git_blob_sha1": "c62c3c05f57f0a34ade5b56b7ed937e8177056d3",
+      "declarations": 18,
+      "audited_declaration_names": [
+        "ICFallDegrees.GrowthEllipticBaseChange.coordinateMap_mk",
+        "ICFallDegrees.GrowthEllipticBaseChange.coordinateMap_smul",
+        "ICFallDegrees.GrowthEllipticBaseChange.coordinateMap_injective",
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_map",
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_injective",
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_X",
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_Y",
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_constants",
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_companionX",
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_mono",
+        "ICFallDegrees.GrowthEllipticBaseChange.coordinateDerivation_map",
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldDerivation_map",
+        "ICFallDegrees.GrowthEllipticBaseChange.iterate_fieldDerivation_map",
+        "ICFallDegrees.GrowthEllipticBaseChange.matrix_fieldMap",
+        "ICFallDegrees.GrowthEllipticBaseChange.det_fieldMap",
+        "ICFallDegrees.GrowthEllipticBaseChange.det_fieldMap_ne_zero",
+        "ICFallDegrees.GrowthEllipticBaseChange.primeField_det_ne_zero",
+        "ICFallDegrees.GrowthEllipticBaseChange.monomial_det_ne_zero"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.GrowthEllipticBaseChange.coordinateMap_mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.coordinateMap_smul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.coordinateMap_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_map": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_X": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_Y": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_constants": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_companionX": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldMap_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.coordinateDerivation_map": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.fieldDerivation_map": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.iterate_fieldDerivation_map": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.matrix_fieldMap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.det_fieldMap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.det_fieldMap_ne_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.primeField_det_ne_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBaseChange.monomial_det_ne_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n35-elliptic-base-change/summary.json",
+      "summary_sha256": "2ee7f3e1a1740cde11acfb78067606da8f51740bc66ff3056e60b3c81ba2af5f",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n35-elliptic-base-change/compile.log",
+      "compile_log_sha256": "614b8be70673024111d149a4b6deba6e0cfa1d457f4aab0b762ba4a59ad92be1",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticBaseChange.olean",
+        "ICFallDegrees/GrowthEllipticBaseChange.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 13.402,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n35-elliptic-base-change/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "33a84e96e4dbe0bafc8617f98d55bad2a6002752d0a6fbd41e9fcc708efcddcd",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n35-elliptic-base-change/independent-review-receipt.json",
+          "sha256": "3c98f60a47b3eed138d5407e18e90c563839461d45713ee33915bd3cef1395a7",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/GrowthEllipticDerivationInfinity.lean": "9e8cd7c7c960c1ed32929f57431c91b3274811b25c592079448b41860e560e63",
+        "ICFallDegrees/GrowthEllipticWronskian.lean": "337e143cfbc1508671426cec5fb639cf9870e5583aad2e1cccbb78ff002a8ced"
+      }
+    },
+    {
+      "component": "n36-weierstrass-conjugation",
+      "source": "formal/ICFallDegrees/WeierstrassConjugation.lean",
+      "source_sha256": "935864f0f0b494fa0d05b68ce861025633aeb16530d365a82bbbb463eafa2ecb",
+      "source_git_blob_sha1": "fbdf500ad75e81f20e2c7a2bb074b9f57395eb15",
+      "declarations": 16,
+      "audited_declaration_names": [
+        "ICFallDegrees.WeierstrassConjugation.aeval_mk_eq_mk_comp",
+        "ICFallDegrees.WeierstrassConjugation.polynomial_comp_negPolynomial",
+        "ICFallDegrees.WeierstrassConjugation.negPolynomial_comp_negPolynomial",
+        "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_mk",
+        "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_Y",
+        "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_involutive",
+        "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_injective",
+        "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_basis",
+        "ICFallDegrees.WeierstrassConjugation.mul_coordinateConjugation",
+        "ICFallDegrees.WeierstrassConjugation.pointEval_coordinateConjugation",
+        "ICFallDegrees.WeierstrassConjugation.fieldConjugation_map",
+        "ICFallDegrees.WeierstrassConjugation.fieldConjugation_involutive",
+        "ICFallDegrees.WeierstrassConjugation.fieldConjugation_polynomial",
+        "ICFallDegrees.WeierstrassConjugation.fieldConjugation_X",
+        "ICFallDegrees.WeierstrassConjugation.fieldConjugation_Y",
+        "ICFallDegrees.WeierstrassConjugation.fraction_mul_fieldConjugation"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.WeierstrassConjugation.aeval_mk_eq_mk_comp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.polynomial_comp_negPolynomial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.negPolynomial_comp_negPolynomial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_Y": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_involutive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.coordinateConjugation_basis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.mul_coordinateConjugation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.pointEval_coordinateConjugation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.fieldConjugation_map": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.fieldConjugation_involutive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.fieldConjugation_polynomial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.fieldConjugation_X": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.fieldConjugation_Y": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.WeierstrassConjugation.fraction_mul_fieldConjugation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n36-weierstrass-conjugation/summary.json",
+      "summary_sha256": "875e732679d647a511094a3e55e8b0fd8cc8f39b4d0b53f03dcadbc0a5026794",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n36-weierstrass-conjugation/compile.log",
+      "compile_log_sha256": "4d5044fa5ea7e60e11b4b8c33d525e02d6aef91e704a599809890393b825eeb8",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/WeierstrassConjugation.olean",
+        "ICFallDegrees/WeierstrassConjugation.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 7.797,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n36-weierstrass-conjugation/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "03f8102be12195fa8368686e4ff1429c143c7084300eb8903e1acc92b15df9ec",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n36-weierstrass-conjugation/independent-review-receipt.json",
+          "sha256": "914c679eb866b85e834ca67a1d77d39d49f85f569cc5c44c43547efec2f965db",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/GrowthNonTorsionTargetLocal.lean": "1fb1bd5b64ecefb0c7329abbed6c6bb28806ae9eb80d296f3796cdeb92f5c0ee"
+      }
+    },
+    {
+      "component": "n37-branch-local",
+      "source": "formal/ICFallDegrees/GrowthEllipticBranchLocal.lean",
+      "source_sha256": "9cb58c2bf5968cfd83382e03a9f5407ac345fe3cd83c00e7ffa0f1a7ae0d607e",
+      "source_git_blob_sha1": "67283494a7089557a87344c18744c69a2a02b005",
+      "declarations": 13,
+      "audited_declaration_names": [
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchEquation",
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchFactor_eval",
+        "ICFallDegrees.GrowthEllipticBranchLocal.branch_factor",
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchFactor_isUnit",
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_maximal_principal",
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchParameter_ne_zero",
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_not_field",
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_dvr",
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_Y",
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_unit",
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_X_sub",
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_constant",
+        "ICFallDegrees.GrowthEllipticBranchLocal.allPointLocal_dvr"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchEquation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchFactor_eval": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBranchLocal.branch_factor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchFactor_isUnit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_maximal_principal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchParameter_ne_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_not_field": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_dvr": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_Y": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_unit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_X_sub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_constant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticBranchLocal.allPointLocal_dvr": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n37-branch-local/summary.json",
+      "summary_sha256": "2ba1d096429ddd570eba02bbc36119d8676a791168120db23065d9942dd9bd96",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n37-branch-local/compile.log",
+      "compile_log_sha256": "bfa828998fb2c62b78dbc3d7e275a6d4b45fe75e78861c03d68d136eeac27bd7",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticBranchLocal.olean",
+        "ICFallDegrees/GrowthEllipticBranchLocal.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 14.314,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n37-branch-local/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "42577ddad4b5bac9ff84e68587184d88e0ed6869c587c80f056d29d81ed88044",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n37-branch-local/independent-review-receipt.json",
+          "sha256": "ef63c36ad6f564a0af573719dd9ab5abcf72ac2a488a15c919768731c84b4922",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5"
+      }
+    },
+    {
+      "component": "n38-finite-regularity",
+      "source": "formal/ICFallDegrees/GrowthEllipticDerivationLocal.lean",
+      "source_sha256": "869acbefc1edb1305baa184221a6ef3a792a2fcc80c598a9b6920fd7ba8408a4",
+      "source_git_blob_sha1": "220706e930a980b117fa5a85895f93c751aceb92",
+      "declarations": 14,
+      "audited_declaration_names": [
+        "ICFallDegrees.GrowthEllipticDerivationLocal.extendToFractionField_localization_image",
+        "ICFallDegrees.GrowthEllipticDerivationLocal.local_adicValuation_integers",
+        "ICFallDegrees.GrowthEllipticDerivationLocal.valuation_regular_of_image",
+        "ICFallDegrees.GrowthEllipticDerivationLocal.pointLocal_derivation_image",
+        "ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_integers",
+        "ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_regular",
+        "ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_derivation_le",
+        "ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_normalized_iterate_le",
+        "ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_normalized_iterate_le_one",
+        "ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_integers",
+        "ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_regular",
+        "ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_derivation_le",
+        "ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_normalized_iterate_le",
+        "ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_normalized_iterate_le_one"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.GrowthEllipticDerivationLocal.extendToFractionField_localization_image": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationLocal.local_adicValuation_integers": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationLocal.valuation_regular_of_image": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationLocal.pointLocal_derivation_image": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_integers": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_regular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_derivation_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_normalized_iterate_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_normalized_iterate_le_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_integers": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_regular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_derivation_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_normalized_iterate_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_normalized_iterate_le_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/summary.json",
+      "summary_sha256": "f7d324d09c6a726cdfd4618ba015eb676aa5bebe22cc0a1647422ecee7334076",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/compile.log",
+      "compile_log_sha256": "3cbfcaeab2015b290b23fb5d34712f0677959b7bdabc33a713175424dc202e22",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticDerivationLocal.olean",
+        "ICFallDegrees/GrowthEllipticDerivationLocal.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 16.476,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "6212bb53f6f2d1b90478e740d56626c7dd3c014ad9ac9328ce63c3763dbae417",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/independent-review-receipt.json",
+          "sha256": "0ad086ad5f8c31721715ef017f2931af67a75cbffb6a6ff2861f334398f53fd0",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/GrowthEllipticDerivation.lean": "6a76bddf9c0423f62b7a8249cb1d6dd5b7c90fbef913625c483ada37702fb479",
+        "ICFallDegrees/GrowthNonTorsionTargetValuation.lean": "8043b46e873f385022d444bef5694899d7c1a1b979e4e735dbd8254f2ec33e11",
+        "ICFallDegrees/DifferentialValuation.lean": "cc8a36e4dc8669dbf972790df7a7d9814ed39dcec522d431223dd4e358ccfdfb",
+        "ICFallDegrees/GrowthEllipticBranchLocal.lean": "9cb58c2bf5968cfd83382e03a9f5407ac345fe3cd83c00e7ffa0f1a7ae0d607e"
+      }
+    },
+    {
+      "component": "n39-conjugation-valuations",
+      "source": "formal/ICFallDegrees/GrowthEllipticConjugationValuation.lean",
+      "source_sha256": "1ddcd430d9163f9798937998df9b4bd64e147a8e9e542244356929b0bccf0290",
+      "source_git_blob_sha1": "c006a9774f5f9a5467d9ab2729a67e6ead7907a5",
+      "declarations": 14,
+      "audited_declaration_names": [
+        "ICFallDegrees.GrowthEllipticConjugationValuation.valuation_eq_of_isEquiv_of_uniformizer",
+        "ICFallDegrees.GrowthEllipticConjugationValuation.pointLocal_conjugation_image",
+        "ICFallDegrees.GrowthEllipticConjugationValuation.short_nonsingular_neg",
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_eq_target",
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_eq_branch",
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_integers",
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_unit",
+        "ICFallDegrees.GrowthEllipticConjugationValuation.fieldConjugation_constant",
+        "ICFallDegrees.GrowthEllipticConjugationValuation.short_fieldConjugation_Y",
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_Y",
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_X_sub",
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation_le_one",
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation_isEquiv",
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.GrowthEllipticConjugationValuation.valuation_eq_of_isEquiv_of_uniformizer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticConjugationValuation.pointLocal_conjugation_image": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticConjugationValuation.short_nonsingular_neg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_eq_target": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_eq_branch": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_integers": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_unit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticConjugationValuation.fieldConjugation_constant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticConjugationValuation.short_fieldConjugation_Y": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_Y": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_X_sub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation_le_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation_isEquiv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n39-conjugation-valuations/summary.json",
+      "summary_sha256": "2f44070564f5afebf76e281fa31c54fa3c445fbf23ab37039c8d59201c962ac6",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n39-conjugation-valuations/compile.log",
+      "compile_log_sha256": "4e2397dd02e0f718b8207b22174d218d7595aab7fff23204962b8cda249e3a81",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticConjugationValuation.olean",
+        "ICFallDegrees/GrowthEllipticConjugationValuation.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 19.861,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n39-conjugation-valuations/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "a640cba1440e06b62abdb09224bc04b95ecc8739ec1938f7de14e94580c8bad0",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n39-conjugation-valuations/independent-review-receipt.json",
+          "sha256": "c5582f005888cbadae86f540062d5f9cf52be89b374caef03fdb7b787bfbcbfa",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/GrowthEllipticDerivationLocal.lean": "869acbefc1edb1305baa184221a6ef3a792a2fcc80c598a9b6920fd7ba8408a4",
+        "ICFallDegrees/WeierstrassConjugation.lean": "935864f0f0b494fa0d05b68ce861025633aeb16530d365a82bbbb463eafa2ecb"
+      }
+    },
+    {
+      "component": "n40-polynomial-valuations",
+      "source": "formal/ICFallDegrees/PolynomialValuationMultiplicity.lean",
+      "source_sha256": "b3d7d03e8ad6fa34a328117f579ab929f58bf28cfde4125d862a2a0952a4ba86",
+      "source_git_blob_sha1": "3539ccb80e89e733020be2e068fbb181573e1238",
+      "declarations": 4,
+      "audited_declaration_names": [
+        "ICFallDegrees.PolynomialValuationMultiplicity.valuation_polynomial_of_residue",
+        "ICFallDegrees.PolynomialValuationMultiplicity.pointEval_polynomial",
+        "ICFallDegrees.PolynomialValuationMultiplicity.targetValuation_polynomial",
+        "ICFallDegrees.PolynomialValuationMultiplicity.branchValuation_polynomial"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.PolynomialValuationMultiplicity.valuation_polynomial_of_residue": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.PolynomialValuationMultiplicity.pointEval_polynomial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.PolynomialValuationMultiplicity.targetValuation_polynomial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ICFallDegrees.PolynomialValuationMultiplicity.branchValuation_polynomial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n40-polynomial-valuations/summary.json",
+      "summary_sha256": "913a0950ee4d7ddb38cec23b582e1c479c2e4fdc5653da612959c7f937168a1b",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n40-polynomial-valuations/compile.log",
+      "compile_log_sha256": "87f88346dfc8c0041d557d44415aa780d77a0e8ab6e23ddd5c1da4718bfb706d",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/PolynomialValuationMultiplicity.olean",
+        "ICFallDegrees/PolynomialValuationMultiplicity.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 5.852,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n40-polynomial-valuations/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "769436d624de8e34036526c65d7bb9c1d77259116a7a4ec17332688f607ade6e",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n40-polynomial-valuations/independent-review-receipt.json",
+          "sha256": "553501dd7432ce94792a1468c24e49f3d10fd12664aa335c23f11da495c11249",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/GrowthEllipticBranchLocal.lean": "9cb58c2bf5968cfd83382e03a9f5407ac345fe3cd83c00e7ffa0f1a7ae0d607e",
+        "ICFallDegrees/GrowthNonTorsionTargetValuation.lean": "8043b46e873f385022d444bef5694899d7c1a1b979e4e735dbd8254f2ec33e11"
+      }
+    }
+  ],
+  "all_verified_file_sha256": {
+    "experiments/higher-summand-growth-20261202-universal-interchange/SUCCESSOR_LOCAL_QUALIFICATION_N40.md": "bc957c816e3a3b7ab62c3b80a7f4c3dd7efb4f407f18cbf622c3dd1a7d509728",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/INDEPENDENT_REVIEW.md": "f68bda546ada3c5c1953ffc4aa0018a5a3bf1f0dd2f8b7744c6739a86c7079d5",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/compile.log": "f915289fafd373e6608101609e542b30ce199c7ea6d8181e32d0f22c0e429b6b",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls-compile.log": "cdde9d773f5f7ebee17e419eab0fafedd46b51d3a402eccfbfc910ffda20e15a",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls-experiment.yaml": "76eb08147f5b916e34990095151eaa2c0edfb88dbc5a3ffbbd194949fe38e538",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls-frozen-inputs.json": "d88538a62d42a9c5ba60365c8ab61863b86226b60b25a1db1db3c8c8c8e5c8cc",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls-receipt.json": "39b235f1756a36333284a528186914b11d23584a932d851804927ff5967b659f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls-run.log": "e5974f69ce221c3473d822c0894bb5b601f21efdcee07e5e56c3be69908bc4a4",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls-summary.json": "aa28cecdc2451aec38159a75eb39cfe6619e7b52d800ad00bf78f150be712acc",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls.csv": "f3ace47e47ad074a83cec787bb8b7b4e855855395b4f40f5799dbfabb70b347a",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls.rs": "e2baa98ff9a161b258a8a96ceb67a22b814d50bbed322dbbd82bca9a66ff3537",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/independent-review-receipt.json": "55e712e41139170074d6af19fbde73fc5f28eaf38b0b1ab2d50c06ddc03fa91f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/native-fragment-provenance.json": "b60cd5159025a6693240ccff1f478fd922aedd22ea32f65cd99a9744d171b003",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/native-fragment.rs": "717f0d6914e94ae021f7027331019bdd8d79a4104a29b7664c684dfab3fcfb6f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/summary.json": "74b81243afc3bacca2dac88e558593a23e4dae01f01547a3b1c5f8e76322e108",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/INDEPENDENT_REVIEW.md": "2d05a84ff4c09f8c2fd85a7fad278d8d17c5b2ec80deb28d4c8fee1bcec3cbc5",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/compile.log": "0ee18a117b47bf43a9c6fe600242bab82615fc55b6710c337f0b84ad44d93a86",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/summary.json": "292cf003059b25b6c405675b02032ededc63c22e0b4f6fdbac271bb9ec34e749",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/INDEPENDENT_REVIEW.md": "d5260655fee09563d8b56e3c5cfccfb570a38fe5af0d16e9a90a5203db78b9fe",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/compile.log": "0bb73890828263b86b5b888f964d549c3409e8db63e3d0bad6643ddbf92af83e",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/independent-review-receipt.json": "63a7f77285bf5bc30c16b3b7c2908a2f8ad421b8bc2f0e544afc62f4d629928e",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/summary.json": "cc3b6d2afa18b37ca9fe8735635b6f72bd7ed7e037206186df7ce13aabc17d38",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/INDEPENDENT_REVIEW.md": "cc3967274c1c77eebb7b60c8b88a32b853b1e40b70d68dde20752136ab1937f2",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/compile.log": "e2808dc2de18b083903f72ec0f1b02a9eea2d5867816b4909c05133f34cdb92e",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/independent-review-receipt.json": "63869dcb64cdc3dc2fbee3e337c6efb5e61ee028b7c71a8651bac2fecf6d8a10",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/summary.json": "94b45d51f51df764b784a53200c15d4a9244a17e0a728b1126716f556abc5d09",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/INDEPENDENT_REVIEW.md": "432d53fa62ff5074cea6fbd873c2b316a3ceb0cb29214309d237cfbf5a0cf980",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/compile.log": "f1efd89d16059cf870953ab3c21e3dd2778baeea3d10f8e4920b2e3f68bcc2af",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/root-review-receipt.json": "067bb1796633d74121fd9a4ec54479243bc95bca168c6672eff4dc88023ba156",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/summary.json": "f2920d8b831e2e90495f0fb0b4a17fcfd75dcdc8499e6f5f98f118cebfc3a26f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/INDEPENDENT_REVIEW.md": "8eb86daa4f1e8bd34a2b504fce012a9dff122a6fc0eed9a609ee235a0c9b3e13",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/compile.log": "cb8e4ec6eb8f51ef440eda2cd0aeaca58c35047a2aa9843351522731a5a797e7",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/independent-review-receipt.json": "6eab75025d0b634c57c8b57b9042d5ecf63e2fd2ae85e894fe2e5ac98394cff1",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/summary.json": "aa1b48a1c3971803f56808650686ab09ea1f911e962c137fd8206a8cd97ba330",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/INDEPENDENT_REVIEW.md": "8aabc7c2adb4f229449ab847e710e4178263712c14db7866a046acb461964af1",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/compile.log": "984fed6163b0696078c6501652b81fdbf20f6e4a8c5cfab8e6b750559d8da63a",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/root-review-receipt.json": "b0f298ced2f28cb39e51c13025e91fb76b847cd9ca1f49e3cc1266fca70dc0bf",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/summary.json": "4c936708de329f2b61d0d8695d77f4a50da06cdbf2f4fe42c7b0c7a3f5c63480",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/INDEPENDENT_REVIEW.md": "d3e87eba0fe47eef09d7a5e50651d072ca9686065b97a190ec23fb84de39fbb9",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/compile.log": "b73b6738cde399e98c5fee74309bd32f9d5aee3a5c791400dc8f39aa064cfd6d",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/independent-review-receipt.json": "2b403e6c173ecf960548ce58eeb0456c7383b198479238ef71deae7d5e1c263d",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/summary.json": "2458b0c71df26f95d423e000d399946713ef1a88797b188cfa01a6708d2dfed0",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/INDEPENDENT_REVIEW.md": "bfaa032bf89999114fd3c8e25381b1a73fa547ba783392bff71318aa74b79143",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/compile.log": "d158bfd505ef33b6f65c118546d843d6dcc07e10082ab69e4d7fdc49e5e6dbf3",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/independent-review-receipt.json": "5c1867c0f586083faa4e22edfedcd607a54e1765cbe2038705bb82356869c1d2",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/summary.json": "b49d46e895ec5049351a0e74534eb87f54491263d3d6a5fd38228fb5db90a341",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/INDEPENDENT_REVIEW.md": "fe709ac0931d9a17fc805034e570e0b966f4c33002f626681313a0f2d64a593d",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/compile.log": "4fbe25747f8b6108b5d8bba1b1b36b0ef438911320386ba8d1a2088d1098f323",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/independent-review-receipt.json": "d25ddfb5b7914628e206887aae5f4dc4e93f85dccc45f629a5efa7e2eb88b890",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/summary.json": "2d45a7c63f7c8b7e49f11fab0ef76fe0f8d240a79a42436b43f45d82e5838fb5",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/INDEPENDENT_REVIEW.md": "791fb6418c716fc00cfe64c80302515f755ff14af93118419b063f3f06350538",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/compile.log": "2f0e832417c8614aee732f086a7b49b8e9d4278d3dacff80e96e38345ee0854d",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/independent-review-receipt.json": "02eb3c9eb16e160e1ba023f6b6bf6e491c1250781c2de6132b38949adc2a7fa2",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/summary.json": "87f3a3f41d1bc1ebfb5f78f0f9fee221d61e00473d35f2a64a910b6309613eb0",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/INDEPENDENT_REVIEW.md": "e7d3c729cc812e004dd9bc438d7d72b446d7cc5ceb8168979f5c8c3aa5108e40",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/compile.log": "ac27fc48b2e49da3612212b72dcd32ebb141d3d8dc16d36b0943d53db809e4f6",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/independent-review-receipt.json": "5f71a21e9ee59859ee35a73b47886b6434002888d144de8d6278e0712de6336f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/summary.json": "6a6a0dd16cbff48ddfd992dad915774a85f59c3ae63bc362c46852a245d706e7",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/INDEPENDENT_REVIEW.md": "b9434cb0c44d8e4f01386b618b728f44115e352d09b1fbb62d0c62b8ce4758d2",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/compile.log": "e59d46e1a05fed97d64bcca1832ccd1a1628e9444563eb2ae61d47c4822dab44",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/independent-review-receipt.json": "a773fe607a4b814d8808e0b38f7524f333880edaeaa1e082b80fabf34593f31c",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/summary.json": "04a39ed6100cd7c7c0051ba79f46eefa39ba4c5f7747272477c270c934da7e74",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/INDEPENDENT_REVIEW.md": "d4b32639f70383966c27aa8fc6aa63a82487bcc01434f565b1bdf661aaf31966",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/compile.log": "58a3616e5f0332b416c87ecc1e643715f757d48a1fdb6003f0a71f7d8cdb302f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/independent-review-receipt.json": "537f1b03132d7485bde3ba2eaca8974d0e85ce3f4cf76b1e5c4488ac5129c8fb",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/summary.json": "05595383ed4ec413ed258970e10f162a6fcbf16c3d29a8397594783cb1fcebb8",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/INDEPENDENT_REVIEW.md": "722bb25fb8cc07b8529900f55bd48f95cfd8fe447a84441f3ab6963b1c642304",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/compile.log": "c1eb1a591b43ee02d21160755be6c3f12d52c8e465ff81066aa4689883474009",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/independent-review-receipt.json": "ad3943bff76b594bce9c75118807d40019ee5ceaddb91c0481914ed1f2280e7d",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/summary.json": "5c414d8770172def752138080385a71a8ee47264f7069d9ec50add507b46dd6a",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/INDEPENDENT_REVIEW.md": "215b94bc8b118a30bcde5e1732226804c9b4e9ad29b3308b30755ffef68c7b87",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/compile.log": "cf8581d0da8978080483a2c6416bd7f59a8d3cd2a0c84aef8ce3fe0be2716252",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/independent-review-receipt.json": "0876cd2cc390cd50e29750b0155e49e356b4dfbe1b285485c89012c17f907356",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/summary.json": "a9d8c9bc054453ee0ccc8d49324cb9b493768774960afd1801b0cddf61196692",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/INDEPENDENT_REVIEW.md": "5f0e49e0c059b3bc6fbb9c6c92a465a05775745ca60f9a065dd4dc0e0fa94eb4",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/compile.log": "2d6449b7aa335504be376f4dcf646bc355e044c38a1759f95ebb2b1a33bbafc2",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/independent-review-receipt.json": "880c737ce50d949376587388421e560b6e6a8696f7e3db87b2605932aac0aa65",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/summary.json": "78e5d83c53081ed802a7fcf88ffdfec8c8166e51859e473a790795e4fb7a4705",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n29-frobenius-constants/INDEPENDENT_REVIEW.md": "7959873b819dfcb7085c829e3b3fde5e46584233335ccbe481a12da3442cfae3",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n29-frobenius-constants/compile.log": "45e84c63a66c8d47a0799c44a229a39a71605d68dc9caee91b23488943b65504",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n29-frobenius-constants/independent-review-receipt.json": "96b10a79bffe8d02be912d1d6c13e5ddb6f555b221a31a1746803fbde36a83d6",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n29-frobenius-constants/summary.json": "1ea3d35437b4efe69404cb1fd2cdc3e7b112712a29bf6af9da532b99eea214a8",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n30-differential-wronskian/INDEPENDENT_REVIEW.md": "992ac0459f1855cad69dbc69519d22e8cf19b589131677eeded69f5acea49feb",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n30-differential-wronskian/compile.log": "3e41e0bc981e837a516644ce4c5c66e255aa1df35e49ac7a73682f3c22e89e3e",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n30-differential-wronskian/independent-review-receipt.json": "dc8691f6d2e6f8dc0a540ddd60d780eb3c0efa2ebbfe549151d0cf35403dfa79",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n30-differential-wronskian/summary.json": "e26e8afc8076d91c571bc74ac5d0eae37439dec6c6ab5a9841ea4d675a0ce729",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n31-derivation-infinity/INDEPENDENT_REVIEW.md": "a89febc8615dafba01614fef1d6e62130de66a5134097ee63eac7db16f8b91d4",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n31-derivation-infinity/PROOF_MAP.md": "4ba2ea21b32b6bcb6173765cd7b210ad71c51cf89e900db12130a2c999e056b9",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n31-derivation-infinity/compile.log": "2f3a8fa02a5b28cbaca08849ee68367f73673a4071ef24baebfd8f66e6a3b375",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n31-derivation-infinity/independent-review-receipt.json": "714ed0563e1a8f36138fba4b9806b633d87f7f6ab280c565124e546b609fae68",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n31-derivation-infinity/summary.json": "1f93bd41861c36b2c33711da4c1dbbf60df5ca400bf6110acf3a2485db357e30",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n32-normalized-cofactors/INDEPENDENT_REVIEW.md": "352ca42ac01cf6f2eb95fc61934e3a90cd3b0a729e1a067a0b26fcb9e479230e",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n32-normalized-cofactors/PROOF_MAP.md": "9fc381f3d5c0c9ef7aefd649584f7211fc9174cda115c8736c2896b57a554e08",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n32-normalized-cofactors/compile.log": "b734c6ba0654ff0ef506e5d5890b814cd7c0fef17baeca3e68ff5b8888af032f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n32-normalized-cofactors/independent-review-receipt.json": "87eebf2ddd42035508bc6eae0e6fa7fd77be9cc1ffa8cec1db06e006048c81d9",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n32-normalized-cofactors/summary.json": "d3d5ad895acbab01386a8738e01f203947a9e55e0968a1ee144493e43c618b7b",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n33-differential-valuation/INDEPENDENT_REVIEW.md": "8dba83e767ce6f2cc02dc797b415578d91384014699f92c1d412b341d73740ab",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n33-differential-valuation/PROOF_MAP.md": "85f653c46e0889222e464efe4435798cb62192e30a04816e9ab2b3bc2d98ac54",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n33-differential-valuation/compile.log": "310dab19ef5f27bae1221946034ab9bfa1d9948f4a2be8a6b3c0c94c3ebc2284",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n33-differential-valuation/independent-review-receipt.json": "94d55d90221b477e2ae67a3539e40ae13fe6abc73a44597af7de2efe9df63dc2",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n33-differential-valuation/summary.json": "6155341f5f86e6a69867cea636dfc4d5fa9ff53a0473f1fef1cf5476f7959f81",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n34-elliptic-wronskian/INDEPENDENT_REVIEW.md": "7572a22ec085b49397f4ef45756f53469a6aced445dc95493eaf8587bcbc36bc",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n34-elliptic-wronskian/compile.log": "61cd977d9d9feb7809123cd874133285c7e8ec87b27116c0231345c8e20a71f7",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n34-elliptic-wronskian/independent-review-receipt.json": "e8cdf40d77eecfeea5084dc24bda51c1ca21c6b3691ba1ea2c366281fe75e5b0",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n34-elliptic-wronskian/summary.json": "56c02ab66fcc89bafd177d1eddba707aebb0d23a99bc0163fd6948a5d9582407",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n35-elliptic-base-change/CANDIDATE_REPAIRS.md": "b72a3f261cc0aa939598794bc6940120041d458683edca1a09465d3d328de158",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n35-elliptic-base-change/INDEPENDENT_REVIEW.md": "33a84e96e4dbe0bafc8617f98d55bad2a6002752d0a6fbd41e9fcc708efcddcd",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n35-elliptic-base-change/candidate-repairs-receipt.json": "a737e452e6b857acca91de75c4e23eb7c2a44cbed2d5bf42551711eca50148a7",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n35-elliptic-base-change/candidate-repairs.diff": "b292102c14f54fb152883d333f5334786f26aabc38403f3e89b3ceca7f38f1a0",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n35-elliptic-base-change/compile.log": "614b8be70673024111d149a4b6deba6e0cfa1d457f4aab0b762ba4a59ad92be1",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n35-elliptic-base-change/independent-review-receipt.json": "3c98f60a47b3eed138d5407e18e90c563839461d45713ee33915bd3cef1395a7",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n35-elliptic-base-change/summary.json": "2ee7f3e1a1740cde11acfb78067606da8f51740bc66ff3056e60b3c81ba2af5f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n36-weierstrass-conjugation/INDEPENDENT_REVIEW.md": "03f8102be12195fa8368686e4ff1429c143c7084300eb8903e1acc92b15df9ec",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n36-weierstrass-conjugation/PROOF_MAP.md": "d7cb65773141346e7d78ac3d5b8bf7a03dc748e6e6051e2b48721c1c7bcfad83",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n36-weierstrass-conjugation/compile.log": "4d5044fa5ea7e60e11b4b8c33d525e02d6aef91e704a599809890393b825eeb8",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n36-weierstrass-conjugation/independent-review-receipt.json": "914c679eb866b85e834ca67a1d77d39d49f85f569cc5c44c43547efec2f965db",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n36-weierstrass-conjugation/summary.json": "875e732679d647a511094a3e55e8b0fd8cc8f39b4d0b53f03dcadbc0a5026794",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n37-branch-local/INDEPENDENT_REVIEW.md": "42577ddad4b5bac9ff84e68587184d88e0ed6869c587c80f056d29d81ed88044",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n37-branch-local/PROOF_MAP.md": "f101c9f928d91e09302830fd679b61161f0be03c031d9753395256cdeeb4efd8",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n37-branch-local/compile.log": "bfa828998fb2c62b78dbc3d7e275a6d4b45fe75e78861c03d68d136eeac27bd7",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n37-branch-local/independent-review-receipt.json": "ef63c36ad6f564a0af573719dd9ab5abcf72ac2a488a15c919768731c84b4922",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n37-branch-local/summary.json": "2ba1d096429ddd570eba02bbc36119d8676a791168120db23065d9942dd9bd96",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/INDEPENDENT_REVIEW.md": "6212bb53f6f2d1b90478e740d56626c7dd3c014ad9ac9328ce63c3763dbae417",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/PROOF_MAP.md": "3e2507b749d7c55efe60a7f4cba6fd0265b401f288b035fb2536bccf4d63a964",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/compile.log": "3cbfcaeab2015b290b23fb5d34712f0677959b7bdabc33a713175424dc202e22",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/independent-review-receipt.json": "0ad086ad5f8c31721715ef017f2931af67a75cbffb6a6ff2861f334398f53fd0",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n38-finite-regularity/summary.json": "f7d324d09c6a726cdfd4618ba015eb676aa5bebe22cc0a1647422ecee7334076",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n39-conjugation-valuations/INDEPENDENT_REVIEW.md": "a640cba1440e06b62abdb09224bc04b95ecc8739ec1938f7de14e94580c8bad0",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n39-conjugation-valuations/PROOF_MAP.md": "57bcf71952e19f84022587cb548b6a380b64407b7d7b946c9ba81ce8a9d59690",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n39-conjugation-valuations/compile.log": "4e2397dd02e0f718b8207b22174d218d7595aab7fff23204962b8cda249e3a81",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n39-conjugation-valuations/independent-review-receipt.json": "c5582f005888cbadae86f540062d5f9cf52be89b374caef03fdb7b787bfbcbfa",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n39-conjugation-valuations/summary.json": "2f44070564f5afebf76e281fa31c54fa3c445fbf23ab37039c8d59201c962ac6",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n40-polynomial-valuations/INDEPENDENT_REVIEW.md": "769436d624de8e34036526c65d7bb9c1d77259116a7a4ec17332688f607ade6e",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n40-polynomial-valuations/PROOF_MAP.md": "802bbb6fb5d951d6787849aa77528a44a55af13db70da030b05e204bad6986a4",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n40-polynomial-valuations/compile.log": "87f88346dfc8c0041d557d44415aa780d77a0e8ab6e23ddd5c1da4718bfb706d",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n40-polynomial-valuations/independent-review-receipt.json": "553501dd7432ce94792a1468c24e49f3d10fd12664aa335c23f11da495c11249",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n40-polynomial-valuations/summary.json": "913a0950ee4d7ddb38cec23b582e1c479c2e4fdc5653da612959c7f937168a1b",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-local-qualification-n27.json": "6a85b405b833da383b40f16258d8e61b5bde45bb15b42179ec7740a617c18a36",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-local-qualification.json": "a3ea303e89d0ff24c0b4111daf85410aa984139124366afa1f14d25d3199a379",
+    "experiments/higher-summand-growth-20261202-universal-interchange/verify_successor_local_qualification.py": "33c277107d798e73512e05433bf41fac11d35fcbda737aadb6c850fd7767efce",
+    "experiments/msum-growth/rust/src/main.rs": "2713725ba1b23880409775aa6ed90f6f113551b142df01c764cb3661174f3fc8",
+    "formal/ICFallDegrees/DifferentialValuation.lean": "cc8a36e4dc8669dbf972790df7a7d9814ed39dcec522d431223dd4e358ccfdfb",
+    "formal/ICFallDegrees/DifferentialWronskian.lean": "9e70c0789a276946f8fba5a08b463c5ab1324a5890cf4a20ac71b570f54866a1",
+    "formal/ICFallDegrees/DifferentialWronskianCofactors.lean": "7fcadac80fdc800595f3e1225ceb25209755b09dfd8aa21d4f663d04857ee613",
+    "formal/ICFallDegrees/GrowthEllipticBaseChange.lean": "5f8e186bc6f4c98f552afdd8d5979f36a6cee2c552b31ee4e6acc0fb80e4025e",
+    "formal/ICFallDegrees/GrowthEllipticBranchLocal.lean": "9cb58c2bf5968cfd83382e03a9f5407ac345fe3cd83c00e7ffa0f1a7ae0d607e",
+    "formal/ICFallDegrees/GrowthEllipticConjugationValuation.lean": "1ddcd430d9163f9798937998df9b4bd64e147a8e9e542244356929b0bccf0290",
+    "formal/ICFallDegrees/GrowthEllipticDerivation.lean": "6a76bddf9c0423f62b7a8249cb1d6dd5b7c90fbef913625c483ada37702fb479",
+    "formal/ICFallDegrees/GrowthEllipticDerivationInfinity.lean": "9e8cd7c7c960c1ed32929f57431c91b3274811b25c592079448b41860e560e63",
+    "formal/ICFallDegrees/GrowthEllipticDerivationLocal.lean": "869acbefc1edb1305baa184221a6ef3a792a2fcc80c598a9b6920fd7ba8408a4",
+    "formal/ICFallDegrees/GrowthEllipticFrobenius.lean": "7a3a4e8e77d1744f34f3743ee57fd0086d1150cfd899d1ba1158e72d3ec2e19a",
+    "formal/ICFallDegrees/GrowthEllipticWronskian.lean": "337e143cfbc1508671426cec5fb639cf9870e5583aad2e1cccbb78ff002a8ced",
+    "formal/ICFallDegrees/GrowthMain.lean": "60f076a7c00b8d1424a8293d3893aa8cdd393984181a6f50b16959ed4241f46f",
+    "formal/ICFallDegrees/GrowthNonTorsionTargetLocal.lean": "1fb1bd5b64ecefb0c7329abbed6c6bb28806ae9eb80d296f3796cdeb92f5c0ee",
+    "formal/ICFallDegrees/GrowthNonTorsionTargetSecant.lean": "593abd6ae1f4a1bcbc7ccc14c9582b60d3d3b34e6a2394e3bc50f71e2eb63a80",
+    "formal/ICFallDegrees/GrowthNonTorsionTargetValuation.lean": "8043b46e873f385022d444bef5694899d7c1a1b979e4e735dbd8254f2ec33e11",
+    "formal/ICFallDegrees/GrowthRationalMobius.lean": "7964828b8c680a9ed570bdb1b19bdbd73316291d35f149c038f15a2ae15bcc47",
+    "formal/ICFallDegrees/GrowthSlice.lean": "4aa2d99ef9cf5e4d0cc651b87bba8ff8648e976ec3ddb59c8cc86516efe280d0",
+    "formal/ICFallDegrees/GrowthSliceGridUnit.lean": "0e8764ab1695900e581f5b1f9b379545684ea0cb99532cc3bacbe6b9f128ddb4",
+    "formal/ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5",
+    "formal/ICFallDegrees/HigherSummandRaw.lean": "275a2174bb3458b4b84effb0fa804a2ef1001235902f133f4dd1e31bc9787ae4",
+    "formal/ICFallDegrees/HigherSummandUnit.lean": "1518b1a8ff5e5e2b97b8da67dd2e247f05c242031c51c24266b82d85621b1e51",
+    "formal/ICFallDegrees/PolynomialValuationMultiplicity.lean": "b3d7d03e8ad6fa34a328117f579ab929f58bf28cfde4125d862a2a0952a4ba86",
+    "formal/ICFallDegrees/PresentationTransport.lean": "bab249ea4a348f6ac824996f08eb71a8eda7ac58039f93f90014cd01e65fe9e5",
+    "formal/ICFallDegrees/SelectorGrid.lean": "3104bbc2455b0bfc4c61397b61a4652e9dd4974f2ab5dd2e6b888332b52847ff",
+    "formal/ICFallDegrees/SummandGrowthTransfer.lean": "5fcbe02db2f9388009b3713a5d31b964547fae36a717b6ccf77f3353606d5635",
+    "formal/ICFallDegrees/UnitInstance.lean": "7f3f799aa01a3fd1fe3c1f9cbdd1b873403692efc2f9eaeeed470d8f04bd067b",
+    "formal/ICFallDegrees/WeierstrassConjugation.lean": "935864f0f0b494fa0d05b68ce861025633aeb16530d365a82bbbb463eafa2ecb",
+    "formal/N11PaddedInterchangeDescent.lean": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da",
+    "formal/N12SummationRecursion.lean": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267",
+    "formal/N13PaddedPowerEvaluation.lean": "fb2a4687c4ecac00b846584f3a79437bea4a5489d9c0920f9fd3a1c043b49dfb",
+    "formal/N14SummationGrouping.lean": "d921742378a127706ad0c9a6ecdfa00c842cbe12216932f6f0f7b0a49878cf69",
+    "formal/N16SummationSymmetry.lean": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b",
+    "formal/N17PaddedDegreeReduction.lean": "33177eb52181f68f2244e53e2c9f835e33e138a5f1f5ca892fc76552d6276864",
+    "formal/N18S3Nonvanishing.lean": "76f9fa63a69e874ff06f5943440a8009e4454e9a830a63fdf7d9f4f9ad792ef3",
+    "formal/N19NativeRecursionBridge.lean": "c7e0e4cb974e55c9642d9e7d824875eb2bb312989d7957cde3a43e4e3fde88fe",
+    "formal/N20SummationNonvanishing.lean": "62ad0a566c897d57ec757ca0b4f147747b0795bfa79e7f8fc7ba510a54c96a91",
+    "formal/N21SummationPairSpecialization.lean": "24354c7cedfaafe8e3b6f8a52ece42dac073b3835ee9e3de28d1ffd677a6fcf7",
+    "formal/N22FiniteFieldTarget.lean": "87baafa59585409eb58abcd46c5eb8fc7e78e6d79c836ed839462d156ffbce10",
+    "formal/N24PrimeProgression.lean": "c8ed8d5bc4d826d36326232a66ec652b7176b105aaac22238712cb1b7ce70a9e",
+    "formal/N26OrderTwoTargetTransport.lean": "7cbb47d109f2b7d5e74431dc5c76bc96b34638450f4117956e1bd31df032b47e",
+    "formal/N8PaddedResultantProbe.lean": "d0cd53abf07db5b6fd1e5cb8fd44e6f9a20c626bf822272fab0ec1f6dc983e08",
+    "formal/N8S4SymmetryProbe.lean": "b097ad5ba37565d6aad2c62dad6a022643e8409260a4b48b8fd0fa3933a08a4e",
+    "formal/lake-manifest.json": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+    "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+  },
+  "not_attested": [
+    "hosted qualification of this continuation",
+    "formal verification of Rust interpolation or DFT",
+    "global product formula",
+    "coordinate support bound",
+    "common-pole height bound",
+    "spread/FEI bridge",
+    "full higher-summand growth",
+    "cryptanalytic performance"
+  ]
+}

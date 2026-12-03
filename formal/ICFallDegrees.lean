@@ -131,3 +131,4 @@ import ICFallDegrees.GrowthRationalParameterClassification
 import ICFallDegrees.GrowthExplicitPrimeBound
 import ICFallDegrees.GrowthSharpPrimeBound
 import ICFallDegrees.GrowthRationalPrimeCutoff
+import ICFallDegrees.HigherSummandGrowth

@@ -1,0 +1,110 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/DifferentialWronskianValuation.olean",
+    "ICFallDegrees/DifferentialWronskianValuation.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 12.251,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/DifferentialWronskianValuation.lean",
+  "source_sha256": "0432bd9d3b68ccaa79cf9a7367b3edc9afe82e23cccd1b56adf625b56491019b",
+  "source_git_blob_sha1": "b519ee9a04eed099a1ba8f3800f9b6c403fe1c94",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/DifferentialWronskianCofactors.lean": "7fcadac80fdc800595f3e1225ceb25209755b09dfd8aa21d4f663d04857ee613",
+    "ICFallDegrees/DifferentialValuation.lean": "cc8a36e4dc8669dbf972790df7a7d9814ed39dcec522d431223dd4e358ccfdfb",
+    "ICFallDegrees/GrowthEllipticDerivationInfinity.lean": "9e8cd7c7c960c1ed32929f57431c91b3274811b25c592079448b41860e560e63",
+    "ICFallDegrees/GrowthEllipticDerivationLocal.lean": "869acbefc1edb1305baa184221a6ef3a792a2fcc80c598a9b6920fd7ba8408a4"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "ca47a75bdf416ffa2496014dc10c56540569f2ae1783e3f9b54c2f171b0951cf",
+  "declaration_count": 15,
+  "declaration_axioms": {
+    "DifferentialWronskianValuation.valuation_int_unit_smul": [
+      "propext",
+      "Classical.choice"
+    ],
+    "DifferentialWronskianValuation.valuation_det_le_row_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskianValuation.prod_exp_eq_exp_sum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DifferentialWronskianValuation.normalizedMatrix_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskianValuation.normalized_det_le_of_row_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskianValuation.normalized_det_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskianValuation.normalized_const_mul_det_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskianValuation.normalized_det_le_exp_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskianValuation.normalized_det_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskianValuation.infinity_normalized_iterate_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskianValuation.infinity_normalized_det_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskianValuation.target_normalized_det_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskianValuation.target_normalized_det_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskianValuation.branch_normalized_det_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskianValuation.branch_normalized_det_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

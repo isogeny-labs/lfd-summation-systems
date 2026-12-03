@@ -1,0 +1,75 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticNormFiber.olean",
+    "ICFallDegrees/GrowthEllipticNormFiber.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 9.638,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticNormFiber.lean",
+  "source_sha256": "a9ce4107d42f06de61b7c1c55c50b7b42a98350f4ea4ae6cde45f707c9e92904",
+  "source_git_blob_sha1": "9d4cd5cef12b0d25826a4c9c1b65fd3b92d9757e",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/GrowthEllipticConjugationValuation.lean": "1ddcd430d9163f9798937998df9b4bd64e147a8e9e542244356929b0bccf0290",
+    "ICFallDegrees/PolynomialValuationMultiplicity.lean": "b3d7d03e8ad6fa34a328117f579ab929f58bf28cfde4125d862a2a0952a4ba86"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "bf6025bbc559c31a89c917a29248b667b395549219781adeb0002458e71fd4bb",
+  "declaration_count": 8,
+  "declaration_axioms": {
+    "ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_coordinate_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_polynomial_of_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_polynomial_of_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticNormFiber.norm_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticNormFiber.norm_fiber_nonbranch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticNormFiber.norm_fiber_branch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_norm_eval_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_ne_one_implies_norm_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

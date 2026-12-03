@@ -1,0 +1,48 @@
+{
+  "scope": "Durable source/log/PDF custody for the three preliminary previews; no new publication qualification",
+  "archives": [
+    {
+      "attempt": 1,
+      "directory": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-1-archive",
+      "manifest_sha256": "6fb6e79440cfad0f1b22eba14bd3783e67b3a70e6b4e0f5e892bbdf0501356b0",
+      "files": 16,
+      "total_bytes": 2047800,
+      "pdf_sha256": "14f13791d62167e2387429045fa2c6840d2cfef436cfe3c716370d6f8f809a6b",
+      "candidate_tex_sha256": "cbde47db6a20c986fa1534116a57f4d3288eb940a1420ee3e600c70c165ee2b2"
+    },
+    {
+      "attempt": 2,
+      "directory": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-2-archive",
+      "manifest_sha256": "8d915a978d4dcc0df1dfc0998f346fef549dd62502875ea2422e670bafd8de06",
+      "files": 16,
+      "total_bytes": 2049009,
+      "pdf_sha256": "1013b3df451182bf22cbeb47370b9eaddffb06aa6aa7bf5d012fc7de5096e0c8",
+      "candidate_tex_sha256": "e05a0e7a16ba79ad58348be586e4a5cd5f243245ae00e92ef3d18f82c2dfe345"
+    },
+    {
+      "attempt": 3,
+      "directory": "experiments/higher-summand-growth-20261202-universal-interchange/successor-paper-preview/attempt-3-archive",
+      "manifest_sha256": "8d5b0d991b6d36ec45c03580548820660b109d8370ad3fbdf98b7e2491e87584",
+      "files": 20,
+      "total_bytes": 2114524,
+      "pdf_sha256": "6720f21b4fd739dda904457d8bc7aebf843f46ae48d04e5ceca99f58cfddc3ad",
+      "candidate_tex_sha256": "7d7ae4632a4ca575289391d8963db7caabc9caa529fc8f952351ef40d0f58f3e"
+    }
+  ],
+  "protected_current_and_canonical_files_sha256": {
+    "paper/curve-lfd-bounds.tex": "7d7ae4632a4ca575289391d8963db7caabc9caa529fc8f952351ef40d0f58f3e",
+    "paper/proof-status.json": "6e79c6b55dc66db3abb4641438e3394c6749917615d28e9f20b2903b3e22a214",
+    "paper/README.md": "d734f0cf90657516aa8b13c630558fecddd43f2ac638405c32d37271e14fef86",
+    "paper/eprint-curve-lfd-bounds/EPRINT.md": "2aad2e651fba0290a77b70ad5e577de2065545122bba743ec672a75b69bd0340",
+    "paper/eprint-curve-lfd-bounds/eprint-abstract.txt": "ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124",
+    "docs/proofs/N8-higher-summand-growth.md": "ec5096997f1c13e128136cf9c06d6f6af9bdc8a1ba9da45a61f492e7f5872908",
+    "paper/curve-lfd-bounds.pdf": "bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3",
+    "experiments/ic-curve-paper/verification.json": "2e6039344d747f70db55f7b073afb0839059e2c4cd8d21d1a6762a08c8f6b909",
+    "experiments/ic-lean/verification.json": "57d7dbe78eee239a87e8f943332b9f157112c10b5ccf920ff8819bb1c99a9789",
+    "paper/curve-sweep-data.tex": "a046a04ef10ec836d4b148fc8273f638c317a3326eb4f84bdf126868c6573a82",
+    "paper/solving-degree-data.tex": "9614282da20926044f5b611ba9696a45c0b64ee2665e774042c3d1dba591e37b"
+  },
+  "protected_files_unchanged": true,
+  "original_receipts_unchanged": true,
+  "no_pngs_copied": true
+}

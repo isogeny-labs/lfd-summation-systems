@@ -1,0 +1,711 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+entering extended mode
+(./curve-lfd-bounds.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo
+(/usr/share/texmf/tex/latex/lm/ot1lmr.fd)))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+(/usr/share/texmf/tex/latex/lm/t1lmr.fd))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/tmp/lfd-offline-texfmt/tex/latex/local/graphics.cfg
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.de
+f)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex)) (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarytopaths.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarypositioning.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryshapes.geometric.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshape
+s.geometric.code.tex))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(./curve-sweep-data.tex) (./solving-degree-data.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(/tmp/lfd-n49-paper-preview/attempt-1/curve-lfd-bounds.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/tmp/lfd-n49-paper-preview/attempt-1/curve-lfd-bounds.out)
+(/tmp/lfd-n49-paper-preview/attempt-1/curve-lfd-bounds.out)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texmf/tex/latex/lm/t1lmtt.fd)
+[1{/tmp/lfd-offline-texfmt/maps/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/lm
+/lm-ec.enc}]
+[2]
+[3]
+[4]
+[5]
+[6]
+[7]
+[8]
+[9]
+[10]
+[11]
+Underfull \hbox (badness 1303) in paragraph at lines 960--960
+[]|\T1/lmr/m/n/8 Family ($\OML/cmm/m/it/8 m \OT1/cmr/m/n/8 =
+
+Underfull \hbox (badness 10000) in paragraph at lines 962--962
+[]|\T1/lmr/m/n/8 Prime chain-s,
+
+Underfull \hbox (badness 1577) in paragraph at lines 962--962
+\T1/lmr/m/n/8 al-l $\OML/cmm/m/it/8 m$\T1/lmr/m/n/8 ; $\OML/cmm/m/it/8 k \OT1/c
+mr/m/n/8 + 2$ \T1/lmr/m/n/8 for
+
+Underfull \hbox (badness 1270) in paragraph at lines 962--963
+\OT1/cmr/m/n/8 10\OML/cmm/m/it/8 ; [] ; \OT1/cmr/m/n/8 13$\T1/lmr/m/n/8 , u-nit
+ in-stance
+
+Underfull \hbox (badness 1178) in paragraph at lines 963--963
+[]|\T1/lmr/m/n/8 Binary, s-paces
+
+Underfull \hbox (badness 10000) in paragraph at lines 963--963
+\T1/lmr/m/n/8 of di-men-sion
+
+Underfull \hbox (badness 10000) in paragraph at lines 965--965
+[]|\T1/lmr/m/n/8 Boolean ab-
+
+Underfull \hbox (badness 10000) in paragraph at lines 965--965
+\T1/lmr/m/n/8 strac-t, $\OML/cmm/m/it/8 r$
+
+[12]
+[13]
+[14]
+[15]
+[16]
+[17]
+[18]
+[19]
+[20 <./figures/curve-sweep.pdf>]
+[21]
+[22]
+[23]
+[24]
+[25]
+[26]
+[27]
+[28 <./figures/closure-dims.pdf> <./figures/lfd-depth.pdf>]
+[29]
+[30]
+[31] (/usr/share/texmf/tex/latex/lm/ts1lmr.fd)
+[32{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
+[33]
+[34 <./figures/lfd-variables.pdf>]
+[35]
+[36 <./figures/msummands.pdf>]
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueuf.fd)
+[37 <./figures/binary-deep.pdf>]
+[38]
+[39]
+[40]
+[41]
+[42]
+[43]
+[44]
+[45]
+[46]
+[47]
+[48]
+[49]
+[50]
+[51]
+[52]
+[53]
+[54]
+[55]
+[56]
+Overfull \hbox (50.9696pt too wide) in paragraph at lines 3915--3921
+\T1/lmr/m/n/10 den-t source re-views are record-ed in \T1/lmtt/m/n/10 experimen
+ts/higher-summand-growth-20261202-universal-interchange/\T1/lmr/m/n/10 ,
+
+Underfull \hbox (badness 1960) in paragraph at lines 3933--3934
+[]|\T1/lmtt/m/n/8 FiniteQuotient.finite_quotient_lfd_of_reduced_zero\T1/lmr/m/n
+/8 ; Boolean in-stance
+
+Underfull \hbox (badness 10000) in paragraph at lines 3934--3935
+[]|\T1/lmtt/m/n/8 ChainQuotient.leading_chainPolynomial\T1/lmr/m/n/8 , \T1/lmtt
+/m/n/8 standard_le_one\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 standard_
+
+Underfull \hbox (badness 10000) in paragraph at lines 3935--3936
+[]|\T1/lmtt/m/n/8 ChainQuotient.expand_chainPolynomial\T1/lmr/m/n/8 , \T1/lmtt/
+m/n/8 expand_monomial\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 bitExp_lt\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 2057) in paragraph at lines 3935--3936
+\T1/lmtt/m/n/8 binary_sum_injective\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 bitExp_inject
+ive\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 reduced_chain_ideal_trivial\T1/lmr/m/n/8 ;
+
+Underfull \hbox (badness 10000) in paragraph at lines 3937--3938
+[]|\T1/lmr/m/n/8 system \T1/lmtt/m/n/8 PrimeM2General\T1/lmr/m/n/8 ; \T1/lmtt/m
+/n/8 PrimeM2General.degree_and_top\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3937--3938
+\T1/lmtt/m/n/8 ChainQuotient.chainInputs_two_subset\T1/lmr/m/n/8 , \T1/lmtt/m/n
+/8 prime_m2_lfd_bound\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 prime_
+
+Underfull \hbox (badness 4531) in paragraph at lines 3939--3940
+[]|\T1/lmr/m/n/8 namespace \T1/lmtt/m/n/8 CurveBounds\T1/lmr/m/n/8 : \T1/lmtt/m
+/n/8 prime_chain_lfd_bound\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 prime_m2_lfd_bound\T1/
+lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3939--3940
+\T1/lmtt/m/n/8 binary_descent_lfd_bound\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 koblitz_d
+escent_lfd_bound \T1/lmr/m/n/8 (sys-tem-s of
+
+Underfull \hbox (badness 10000) in paragraph at lines 3940--3941
+[]|\T1/lmtt/m/n/8 PrimeFieldConclusions.sharp_lfd \T1/lmr/m/n/8 (fam-i-ly \T1/l
+mtt/m/n/8 PrimeM2Sharp\T1/lmr/m/n/8 ),
+
+Underfull \hbox (badness 10000) in paragraph at lines 3942--3943
+[]|\T1/lmtt/m/n/8 SelectorBound.lfd_le_depth_add_two\T1/lmr/m/n/8 , \T1/lmtt/m/
+n/8 SelectorExtension.lfd_le_depth_
+
+Underfull \hbox (badness 1226) in paragraph at lines 3942--3943
+\T1/lmtt/m/n/8 add_two_of_two_ne \T1/lmr/m/n/8 (six mod-ules \T1/lmtt/m/n/8 Sel
+ector*.lean\T1/lmr/m/n/8 ); val-ue $\OT1/cmr/m/n/8 4$ \T1/lmr/m/n/8 at $\OML/cm
+m/m/it/8 k \OT1/cmr/m/n/8 = 2$\T1/lmr/m/n/8 :
+
+Underfull \hbox (badness 10000) in paragraph at lines 3943--3944
+[]|\T1/lmtt/m/n/8 QuadraticNoLow.no_one_at_three\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 
+GeneralQuadraticClassification.
+
+Underfull \hbox (badness 10000) in paragraph at lines 3944--3945
+\T1/lmtt/m/n/8 CarryLower.not_hasLFDBound_of_carry\T1/lmr/m/n/8 , \T1/lmtt/m/n/
+8 chain_carry_lower\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3948--3949
+[]|\T1/lmtt/m/n/8 N5CertInstanceP40961.not_one_in_closure\T1/lmr/m/n/8 , \T1/lm
+tt/m/n/8 N5CertInstanceP11.not_one_
+
+Underfull \hbox (badness 10000) in paragraph at lines 3949--3950
+[]|\T1/lmtt/m/n/8 ExactK6InstanceP1153.exact_lfd_five\T1/lmr/m/n/8 ; deep-er ex
+-clu-sion
+
+Underfull \hbox (badness 7012) in paragraph at lines 3952--3952
+[]|\T1/lmr/m/n/8 Presentation de-pen-dence (Sec-
+
+Underfull \hbox (badness 10000) in paragraph at lines 3957--3958
+[]|\T1/lmtt/m/n/8 GrowthMain.CurveModel\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 growth_th
+eorem\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 growth_theorem_linear\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3957--3958
+\T1/lmtt/m/n/8 growth_lfd_window\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 GrowthExistence.
+growth_instance_window\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3958--3959
+[]|\T1/lmr/m/n/8 (1) \T1/lmtt/m/n/8 GrowthCharZeroSeparatedFamily.unit_complex_
+of_norm_
+
+Underfull \hbox (badness 10000) in paragraph at lines 3958--3959
+\T1/lmtt/m/n/8 gt\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 GrowthTwoTorsionFamily.exists_l
+fd_linear_window\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3958--3959
+\T1/lmtt/m/n/8 GrowthRationalParameterClassification.exists_lfd_linear_window\T
+1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3958--3959
+\T1/lmtt/m/n/8 grid_zero_iff\T1/lmr/m/n/8 ; (2) \T1/lmtt/m/n/8 GrowthPrimeE6Nat
+iveNonmembership.e6_not_one_of_
+
+Underfull \hbox (badness 2426) in paragraph at lines 3958--3959
+\T1/lmtt/m/n/8 large_prime\T1/lmr/m/n/8 ; (3) \T1/lmtt/m/n/8 GrowthSharpPrimeBo
+und.prime_lfd_window\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 eliminant_
+
+Underfull \hbox (badness 10000) in paragraph at lines 3958--3959
+\T1/lmtt/m/n/8 det_bound\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 GrowthExplicitPrimeBound
+.exists_prime_window_above\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3958--3959
+\T1/lmtt/m/n/8 GrowthFixedE6PrimeSequence.exists_actual_growing_prime_theta_
+
+Underfull \hbox (badness 1077) in paragraph at lines 3958--3959
+\T1/lmtt/m/n/8 sequence\T1/lmr/m/n/8 ; (4) \T1/lmtt/m/n/8 GrowthFermatDiagonalO
+bstruction.e6_not_unit_of_fermat_
+
+Underfull \hbox (badness 10000) in paragraph at lines 3959--3960
+[]|\T1/lmtt/m/n/8 GrowthRationalPrimeCutoff.rational_prime_growth\T1/lmr/m/n/8 
+, \T1/lmtt/m/n/8 denominator_and_
+
+Underfull \hbox (badness 10000) in paragraph at lines 3960--3961
+[]|\T1/lmtt/m/n/8 GrowthSlice.slice_not_one\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 not_o
+ne_of_fei_inputs\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 slice_lfd_gt\T1/lmr/m/n/8 ;
+
+Underfull \hbox (badness 10000) in paragraph at lines 3960--3961
+\T1/lmtt/m/n/8 SummandGrowthTransfer.map_closure_budget\T1/lmr/m/n/8 , \T1/lmtt
+/m/n/8 exists_target_outside_
+
+Underfull \hbox (badness 1264) in paragraph at lines 3961--3961
+[]|\T1/lmr/m/n/8 Actual prime-field spread (Sec-
+
+Underfull \hbox (badness 10000) in paragraph at lines 3961--3962
+[]|\T1/lmtt/m/n/8 GrowthEllipticSpread.actual_spread_bound\T1/lmr/m/n/8 , \T1/l
+mtt/m/n/8 actual_fei\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 actual_fei_
+
+Underfull \hbox (badness 10000) in paragraph at lines 3962--3963
+[]|\T1/lmtt/m/n/8 HigherSummandGrowth.exists_prime_growth\T1/lmr/m/n/8 , \T1/lm
+tt/m/n/8 exists_prime_lfd_
+
+Underfull \hbox (badness 10000) in paragraph at lines 3962--3963
+\T1/lmtt/m/n/8 window\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 inputs_lfd_bound\T1/lmr/m/n
+/8 ; source \T1/lmtt/m/n/8 HigherSummandRaw.inputs\T1/lmr/m/n/8 , u-nit
+
+LaTeX Warning: Float too large for page by 5.77953pt on input line 3967.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3970--3971
+ []\T1/lmr/bx/n/10.95 Declarations of Propo-si-tion []26[].[] \T1/lmr/m/n/10 Th
+ese lie out-side the de-fault au-dit (sep-a-
+
+Underfull \hbox (badness 10000) in paragraph at lines 3970--3971
+\T1/lmr/m/n/10 rate work-flow; see above), in the names-paces of the mod-ules \
+T1/lmtt/m/n/10 GrowthNonTorsion*\T1/lmr/m/n/10 :
+
+Underfull \hbox (badness 10000) in paragraph at lines 3970--3971
+\T1/lmr/m/n/10 (1) \T1/lmtt/m/n/10 GrowthNonTorsionBridge.recoverY_square\T1/lm
+r/m/n/10 , \T1/lmtt/m/n/10 recoverY_secantX\T1/lmr/m/n/10 , \T1/lmtt/m/n/10 sec
+antX_
+
+Underfull \hbox (badness 10000) in paragraph at lines 3970--3971
+\T1/lmtt/m/n/10 recoverY\T1/lmr/m/n/10 , \T1/lmtt/m/n/10 GrowthNonTorsionRation
+alObstruction.cubicPolynomial_nonsquare\T1/lmr/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3970--3971
+\T1/lmtt/m/n/10 generic_s3_ne_zero\T1/lmr/m/n/10 ; (2) \T1/lmtt/m/n/10 GrowthNo
+nTorsionFunctionField.equation_irreducible\T1/lmr/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3970--3971
+\T1/lmtt/m/n/10 finrank_two\T1/lmr/m/n/10 , \T1/lmtt/m/n/10 y_square\T1/lmr/m/n
+/10 , \T1/lmtt/m/n/10 x_ne_zero\T1/lmr/m/n/10 , \T1/lmtt/m/n/10 x_ne_constant\T
+1/lmr/m/n/10 , \T1/lmtt/m/n/10 s3_zero\T1/lmr/m/n/10 , \T1/lmtt/m/n/10 z_ne_zer
+o\T1/lmr/m/n/10 ; (3)
+
+Underfull \hbox (badness 10000) in paragraph at lines 3970--3971
+\T1/lmtt/m/n/10 uniformizer\T1/lmr/m/n/10 , \T1/lmtt/m/n/10 GrowthNonTorsionInf
+initySecant.infinityValuation_companion\T1/lmr/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3970--3971
+\T1/lmtt/m/n/10 infinityValuation_monomial_ratio\T1/lmr/m/n/10 , \T1/lmtt/m/n/1
+0 GrowthNonTorsionTargetLocal.pointLocal_dvr\T1/lmr/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3970--3971
+\T1/lmtt/m/n/10 GrowthNonTorsionTargetValuation.targetValuation_parameter\T1/lm
+r/m/n/10 , \T1/lmtt/m/n/10 targetValuation_X\T1/lmr/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3970--3971
+\T1/lmtt/m/n/10 GrowthNonTorsionTargetSecant.targetValuation_companion\T1/lmr/m
+/n/10 , \T1/lmtt/m/n/10 targetValuation_monomial_
+
+[57]
+[58]
+[59]
+[60]
+[61]
+[62]
+[63]
+[64]
+Underfull \hbox (badness 10000) in paragraph at lines 4658--4659
+[]|\T1/lmtt/m/n/8 experiments/explicit-prime-bound-20261115/\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4658--4659
+\T1/lmtt/m/n/8 experiments/sharp-prime-bound-20261115/\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4658--4659
+\T1/lmtt/m/n/8 experiments/rational-prime-growth-20261115/\T1/lmr/m/n/8 ; scrip
+t-s \T1/lmtt/m/n/8 check_
+
+Underfull \hbox (badness 10000) in paragraph at lines 4658--4659
+\T1/lmtt/m/n/8 n8_explicit_prime_bound.py\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 check_n
+8_sharp_prime_bound.py\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 3579) in paragraph at lines 4658--4659
+\T1/lmtt/m/n/8 check_n8_rational_prime_growth.py \T1/lmr/m/n/8 in \T1/lmtt/m/n/
+8 scripts/\T1/lmr/m/n/8 ; Re-mark []25[]:
+
+Underfull \hbox (badness 1509) in paragraph at lines 4658--4659
+\T1/lmtt/m/n/8 ic-bounds-growth/prime-grid-exceptions.json\T1/lmr/m/n/8 , \T1/l
+mtt/m/n/8 check_n8_prime_
+
+Underfull \hbox (badness 10000) in paragraph at lines 4659--4660
+[]|\T1/lmtt/m/n/8 formal/ICFallDegrees/GrowthNonTorsion*.lean\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4659--4660
+\T1/lmtt/m/n/8 formal/N8NonTwoTorsionPolesAudit.lean\T1/lmr/m/n/8 ; notes
+
+Underfull \hbox (badness 10000) in paragraph at lines 4659--4660
+\T1/lmtt/m/n/8 docs/proofs/N8-non-t*.md\T1/lmr/m/n/8 ; lo-cal k-er-nel re-ceipt
+-s
+
+Underfull \hbox (badness 4366) in paragraph at lines 4660--4660
+[]|\T1/lmr/m/n/8 Actual prime-field spread and higher-
+
+Underfull \hbox (badness 10000) in paragraph at lines 4660--4661
+[]|\T1/lmtt/m/n/8 formal/ICFallDegrees/GrowthEllipticSpread.lean\T1/lmr/m/n/8 ,
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 4660--4661
+\T1/lmtt/m/n/8 HigherSummandGrowth.lean\T1/lmr/m/n/8 ; source-bound
+
+Underfull \hbox (badness 10000) in paragraph at lines 4660--4661
+\T1/lmr/m/n/8 gates, logs and re-views in \T1/lmtt/m/n/8 experiments/
+
+Underfull \hbox (badness 10000) in paragraph at lines 4660--4661
+\T1/lmtt/m/n/8 higher-summand-growth-20261202-universal-interchange/\T1/lmr/m/n
+/8 ; s-
+
+Underfull \hbox (badness 10000) in paragraph at lines 4662--4663
+[]|\T1/lmtt/m/n/8 docs/proofs/U1-upper-bounds.md \T1/lmr/m/n/8 (s-e-lec-tor), \
+T1/lmtt/m/n/8 N5-reduction.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4662--4663
+\T1/lmtt/m/n/8 N6-genericity.md\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 N8-growth.md\T1/l
+mr/m/n/8 ; notes on The-o-rem []23[]:
+
+Underfull \hbox (badness 10000) in paragraph at lines 4662--4663
+\T1/lmtt/m/n/8 N8-prime-specialization-20261113.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4662--4663
+\T1/lmtt/m/n/8 N8-fermat-diagonal-obstruction-20261114.md \T1/lmr/m/n/8 and the
+ oth-er
+
+Underfull \hbox (badness 10000) in paragraph at lines 4664--4665
+[]|\T1/lmtt/m/n/8 experiments/ic-bounds-upper/\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 ex
+periments/
+
+Underfull \hbox (badness 10000) in paragraph at lines 4666--4667
+[]|\T1/lmtt/m/n/8 docs/reviews-papers-proofs-20261112.md \T1/lmr/m/n/8 and
+
+Underfull \hbox (badness 10000) in paragraph at lines 4666--4667
+\T1/lmtt/m/n/8 docs/reviews-20261112/ \T1/lmr/m/n/8 (in-ter-nal AI ref-er-ee re
+-
+
+Underfull \hbox (badness 10000) in paragraph at lines 4666--4667
+\T1/lmr/m/n/8 port-s), \T1/lmtt/m/n/8 docs/reviews-paper-audit-20261112.md\T1/l
+mr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4666--4667
+\T1/lmtt/m/n/8 docs/reviews-curve-lfd-redteam-20261105.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4666--4667
+\T1/lmtt/m/n/8 docs/reviews-curve-lfd-novelty-20261105.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4666--4667
+\T1/lmtt/m/n/8 docs/reviews-U1-upper-bound-redteam-20261110.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4666--4667
+\T1/lmtt/m/n/8 docs/reviews-N8-growth-redteam-20261112.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4682--4683
+[]|\T1/lmtt/m/n/8 experiments/ffd-lfd-grid-20261124/ \T1/lmr/m/n/8 (\T1/lmtt/m/
+n/8 grid-status.json\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4683--4684
+[]|\T1/lmtt/m/n/8 experiments/ic-chain-depth8/\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 ex
+periments/ic-chain-depth9/
+
+Underfull \hbox (badness 10000) in paragraph at lines 4686--4687
+[]|\T1/lmtt/m/n/8 experiments/ic-chain-depth10/ \T1/lmr/m/n/8 (\T1/lmtt/m/n/8 d
+egree6.json\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 rerun.json\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4687--4688
+[]|\T1/lmtt/m/n/8 experiments/ic-bounds-d5/ \T1/lmr/m/n/8 (\T1/lmtt/m/n/8 VERIF
+Y.md\T1/lmr/m/n/8 ;
+
+Underfull \hbox (badness 3471) in paragraph at lines 4688--4689
+[]|\T1/lmtt/m/n/8 experiments/ic-bounds-k14/ \T1/lmr/m/n/8 (\T1/lmtt/m/n/8 RESU
+LTS.md\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 README.md\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 LI
+FT.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4688--4689
+\T1/lmtt/m/n/8 CERTCHECK.md\T1/lmr/m/n/8 ; \T1/lmtt/m/n/8 runs/lift-unit-p65537
+-k14-D6to7.json\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4688--4689
+\T1/lmtt/m/n/8 runs/lift-unit-p163841-k14-D6to7.json\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4688--4689
+\T1/lmtt/m/n/8 runs/lift-proper-p114689-k14-D6to7.json\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4688--4689
+\T1/lmtt/m/n/8 runs/reference-engine-unit-p65537-k14-D5.json
+
+Underfull \hbox (badness 10000) in paragraph at lines 4688--4689
+\T1/lmr/m/n/8 with \T1/lmtt/m/n/8 -k10-D6.json \T1/lmr/m/n/8 and \T1/lmtt/m/n/8
+ -k11-D6.json\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4689--4690
+[]|\T1/lmtt/m/n/8 experiments/ic-bounds-k14-independent/ \T1/lmr/m/n/8 (\T1/lmt
+t/m/n/8 PLAN.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4689--4690
+\T1/lmtt/m/n/8 RESULT-unit-p65537.md\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 RESULT-unit-
+p163841.md\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 pod/\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 6157) in paragraph at lines 4690--4691
+[]|\T1/lmtt/m/n/8 second-engine/ \T1/lmr/m/n/8 (\T1/lmtt/m/n/8 README.md\T1/lmr
+/m/n/8 , \T1/lmtt/m/n/8 PROVENANCE.md\T1/lmr/m/n/8 ; \T1/lmtt/m/n/8 engine/\T1/
+lmr/m/n/8 , \T1/lmtt/m/n/8 lift/\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4692--4693
+[]|\T1/lmtt/m/n/8 experiments/ic-endtoend/ \T1/lmr/m/n/8 (\T1/lmtt/m/n/8 README
+.md\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 PREREGISTRATION.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4692--4693
+\T1/lmtt/m/n/8 results/summary.md\T1/lmr/m/n/8 ); \T1/lmtt/m/n/8 experiments/ic
+-costmodel/ \T1/lmr/m/n/8 (\T1/lmtt/m/n/8 README.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4693--4694
+[]|\T1/lmtt/m/n/8 second-engine/records/hky_pod_runs_20261117/ \T1/lmr/m/n/8 (\
+T1/lmtt/m/n/8 RESULTS.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4693--4694
+\T1/lmtt/m/n/8 LAUNCH.md\T1/lmr/m/n/8 ; \T1/lmtt/m/n/8 results/t13_hky2.jsonl\T
+1/lmr/m/n/8 , \T1/lmtt/m/n/8 t14_hky2.jsonl\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 t14_
+
+Underfull \hbox (badness 10000) in paragraph at lines 4693--4694
+\T1/lmtt/m/n/8 records/hky_engine_speed_20261117/README.md\T1/lmr/m/n/8 , \T1/l
+mtt/m/n/8 second-engine/
+
+Underfull \hbox (badness 10000) in paragraph at lines 4694--4695
+[]|\T1/lmtt/m/n/8 second-engine/records/hky_paper_runs_20261118/ \T1/lmr/m/n/8 
+(\T1/lmtt/m/n/8 README.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4694--4695
+\T1/lmtt/m/n/8 pod/LAUNCH.md\T1/lmr/m/n/8 ; \T1/lmtt/m/n/8 results/J1/record.js
+on\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 job.json\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4694--4695
+\T1/lmtt/m/n/8 basis.bin.json\T1/lmr/m/n/8 ); en-gine \T1/lmtt/m/n/8 second-eng
+ine/engine/ \T1/lmr/m/n/8 (\T1/lmtt/m/n/8 src/
+
+Underfull \hbox (badness 10000) in paragraph at lines 4694--4695
+\T1/lmtt/m/n/8 cryptanalysis/hky_fp_tower_fast2.rs\T1/lmr/m/n/8 , \T1/lmtt/m/n/
+8 examples/pkm_
+
+Underfull \hbox (badness 10000) in paragraph at lines 4694--4695
+\T1/lmtt/m/n/8 tower_pilot.rs\T1/lmr/m/n/8 ), \T1/lmtt/m/n/8 second-engine/reco
+rds/hky_engine_opt_
+
+Underfull \hbox (badness 10000) in paragraph at lines 4695--4696
+[]|\T1/lmtt/m/n/8 second-engine/records/hky_paper_runs_20261118/\T1/lmr/m/n/8 :
+
+
+Underfull \hbox (badness 2707) in paragraph at lines 4695--4696
+\T1/lmtt/m/n/8 results/J1/lift/ \T1/lmr/m/n/8 (\T1/lmtt/m/n/8 lift_ref.rust.jso
+n\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 lift_ref.verify.json\T1/lmr/m/n/8 );
+
+Underfull \hbox (badness 10000) in paragraph at lines 4695--4696
+\T1/lmtt/m/n/8 instances/unit-p786433-a1-s10-k16.json\T1/lmr/m/n/8 ; \T1/lmtt/m
+/n/8 PREDICTIONS.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4695--4696
+\T1/lmtt/m/n/8 pod/LAUNCH.md\T1/lmr/m/n/8 ; lift \T1/lmtt/m/n/8 second-engine/l
+ift/\T1/lmr/m/n/8 ; skip cri-te-ri-on
+
+Underfull \hbox (badness 10000) in paragraph at lines 4695--4696
+\T1/lmtt/m/n/8 second-engine/records/hky_engine_skip_20261118/ \T1/lmr/m/n/8 (\
+T1/lmtt/m/n/8 PROOF.md\T1/lmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4696--4697
+[]|\T1/lmtt/m/n/8 second-engine/records/hky_paper_runs_20261118/\T1/lmr/m/n/8 :
+
+
+Underfull \hbox (badness 6592) in paragraph at lines 4696--4697
+\T1/lmtt/m/n/8 results/J2/lift/ \T1/lmr/m/n/8 (\T1/lmtt/m/n/8 lift_ref.rust.jso
+n\T1/lmr/m/n/8 , \T1/lmtt/m/n/8 lift_ref.verify.json\T1/lmr/m/n/8 ,
+
+[65]
+[66]
+[67]
+[68]
+[69]
+[70] (/tmp/lfd-n49-paper-preview/attempt-1/curve-lfd-bounds.aux)
+
+Package rerunfilecheck Warning: File `curve-lfd-bounds.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)</usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cmextra/cmex8.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7
+.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></
+usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.p
+fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texliv
+e/texmf-dist/fonts/type1/public/amsfonts/euler/eufm10.pfb></usr/share/texmf/fon
+ts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pf
+b></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/typ
+e1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/
+share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/publi
+c/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/tex
+mf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri1
+0.pfb></usr/share/texmf/fonts/type1/public/lm/lmri8.pfb></usr/share/texmf/fonts
+/type1/public/lm/lmri9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb><
+/usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texmf/fonts/type1
+/public/lm/lmtt8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+symbols/msbm10.pfb>
+Output written on /tmp/lfd-n49-paper-preview/attempt-1/curve-lfd-bounds.pdf (70
+ pages, 1239114 bytes).
+Transcript written on /tmp/lfd-n49-paper-preview/attempt-1/curve-lfd-bounds.log
+.
