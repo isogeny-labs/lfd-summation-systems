@@ -592,3 +592,7 @@ Torelli and evaluatable-transfer questions above remain open.
 ## Explicit degree-three control maps (2026-12-02)
 
 The [written map note](session-logs/2026-12-02-jacobian-explicit-degree-three-maps.md) gives a degree-three map from C* to E over F8 and its two conjugates, excludes degree two and classifies degree-three projections modulo inversion. Conditional on #337, Weil adjunction identifies the archived divisors as an unordered set. Independent review, Rust replay, individual labels and exceptional charts remain open. No genus-130 conclusion.
+
+## Explicit map exceptional charts and archive labels (2026-12-02)
+
+The [written chart and label certificate](session-logs/2026-12-02-jacobian-explicit-map-chart-labels.md) gives all exceptional projection values and exact ramification (different 2 at the double-zero point and infinity, none elsewhere), and matches the three conjugate maps to A, B, A+B via their common-cover origin slopes, conditional on #346 and #337. The wrong embedding order produces the disjoint opposite-orientation slopes. Rust replay and independent review are still required; no genus-130 conclusion.
