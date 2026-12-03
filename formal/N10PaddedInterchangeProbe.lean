@@ -217,14 +217,10 @@ theorem padded_rotate_pow_val (n k : ℕ) (r : Fin (n+1)) :
     simp [Nat.mod_eq_of_lt r.isLt]
   | succ k ih =>
     rw [pow_succ', Equiv.Perm.mul_apply, finRotate_succ_apply]
-    change ((((finRotate (n+1))^k) r).val + 1) % (n+1) =
-      (r.val + (k+1)) % (n+1)
-    rw [ih]
+    rw [Fin.val_add, Fin.val_one' (n+1), ih]
     calc
-      ((r.val+k) % (n+1) + 1) % (n+1) =
-          (r.val+k+1) % (n+1) := by
-            rw [Nat.add_mod ((r.val+k) % (n+1)) 1 (n+1), Nat.mod_mod,
-              ← Nat.add_mod]
+      ((r.val+k) % (n+1) + 1 % (n+1)) % (n+1) =
+          (r.val+k+1) % (n+1) := (Nat.add_mod (r.val+k) 1 (n+1)).symm
       _ = _ := by rw [Nat.add_assoc]
 
 /-- Pullback row index for the block swap; empty index sets are vacuous. -/
@@ -256,8 +252,9 @@ theorem padded_swap_matrix (d e : ℕ) (F G : ℕ → R) :
   simp only [Matrix.submatrix_apply, paddedMatrix, hcr, hcc, id_eq,
     padded_rotate_block_val]
   by_cases h : r.val < d
-  · simp only [if_pos h, if_neg (by omega : ¬ e+r.val < e),
-      show e+r.val-e = r.val by omega, Nat.add_comm e r.val]
+  · simp only [if_pos h, Nat.add_comm e r.val]
+    simp only [if_neg (by omega : ¬ r.val+e < e),
+      show r.val+e-e = r.val by omega]
   · simp only [if_neg h, if_pos (by omega : r.val-d < e),
       show r.val-d+d = r.val by omega]
 
@@ -304,7 +301,18 @@ theorem padded_odd_swap_negative :
       (fun i => if i = 0 then (-3 : ℤ) else 1) ≠
     paddedResultant 1 1 (fun i => if i = 0 then (-3 : ℤ) else 1)
       (fun i => if i = 0 then (-1 : ℤ) else 1) := by
-  norm_num [paddedResultant, Matrix.det_fin_two, paddedMatrix]
+  have h₁ : paddedMatrix 1 1 (fun i => if i = 0 then (-1 : ℤ) else 1)
+      (fun i => if i = 0 then (-3 : ℤ) else 1) =
+      (!![1, -1; 1, -3] : Matrix (Fin 2) (Fin 2) ℤ) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have h₂ : paddedMatrix 1 1 (fun i => if i = 0 then (-3 : ℤ) else 1)
+      (fun i => if i = 0 then (-1 : ℤ) else 1) =
+      (!![1, -3; 1, -1] : Matrix (Fin 2) (Fin 2) ℤ) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  simp only [paddedResultant, h₁, h₂, Matrix.det_fin_two]
+  norm_num
 
 end
 end HigherSummandPaddedProbe
