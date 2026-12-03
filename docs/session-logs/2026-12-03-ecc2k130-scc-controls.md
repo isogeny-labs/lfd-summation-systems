@@ -9,3 +9,7 @@ Conditional exact Q* filter removes projected edges with zero entry/exit arm cou
 ## Hosted receipt and next guarded controls
 
 Source head 0aa9daad6e28e6440ad8fa4a9a4ee32403bc4fb7, workflow 47097930814 job 144223815487 step 28: six tests passed, all CI jobs succeeded. Exact excerpt archived in HOSTED-RECEIPT-47097930814.txt. New guarded CSR control source prepared (32768 deterministic configurations and maximum-lane self-loop guard), pinned hosted step pending; no independent review or production execution. Full meter and #366 dependency remain open. Keep draft; writer released at final tracking update.
+
+## Guarded projection receipt and replacement fold
+
+Workflow 47108104717 at 7f2d574467abf04ade21df88aefccc96e21f5250, job 144259372144 step 29, all CI jobs succeeded; 2/2 pinned Rust tests passed (32768 cases plus maximum lane). Archived HOSTED-RECEIPT-47108104717.txt. Written replacement fold partial delta n+1+5*q_active, allowing at most 56385 active edges on largest archived row before other costs. No execution of replacement fold or frozen graph, actual active count unknown. Next qualify matched counters, masked W1 and actual-carry fixtures, independently review and resolve #366. Writer released, draft retained.
