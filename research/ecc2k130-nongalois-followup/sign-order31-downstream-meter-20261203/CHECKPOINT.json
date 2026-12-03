@@ -60,7 +60,7 @@
     "peak": 1,
     "paid_compute": false
   },
-  "next": "Implement and qualify setup-inclusive sparse vs dense controls, shared BNC indexing and remaining meter; no frozen census before review and full accounting.",
+  "next": "Retrieve source-pinned sparse hosted qualification receipt, fix failures, then qualify shared BNC indexing and actual SCC support setup and complete meter with independent review before frozen admission.",
   "remaining": [
     "signed numerator",
     "precisions 4-6",
@@ -71,7 +71,7 @@
     "relation yield",
     "complete transfer cost"
   ],
-  "owner": "bounded writer released on final tracking update",
+  "owner": "bounded writer released on final tracking update; retain draft",
   "weighted_bc_alternative": {
     "standing": "three source-bound hosted small controls passed; no complete meter",
     "report_commit": "e3905775aa3f00c0b7f4930339922f4c4edf9364",
@@ -124,6 +124,33 @@
       "scope": "conditional subtotal only; no sparse code execution",
       "report_commit": "b6799d926b45a6b1852fb615eaa77b91e1b1c955",
       "report_blob": "df6111aeeca4452016a8c06e05770c45e570fdd9"
+    },
+    "implementation": {
+      "standing": "source-pinned standalone deterministic controls prepared; uncompiled/unexecuted in this run; proposal",
+      "source_blob": "084c7db4bea54dffce6ecd32aa278647a091cd27",
+      "source_commit": "6ec4cbadd618a949a67d44f8218c3ff3a4a6b64e",
+      "gate_commit": "b7c22c7cdc8afd43d3d0fc77e74b779e47cde2d7",
+      "report_commit": "3c8e4091faa57a6be0884fce3049eb1c3b192ad7",
+      "report_blob": "b728df40964f7ec5ea233e6271f5e2d51afbdbaf",
+      "planned_tests": 3,
+      "executed_tests": 0,
+      "exhaustive_panels": 65536,
+      "boundary_panels": 20,
+      "carry_cases": 64,
+      "seed_manifest": [],
+      "rust": "1.90.0",
+      "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test sparse_bc_controls.rs -o sparse_bc_controls && timeout 90s ./sparse_bc_controls --nocapture --test-threads=1",
+      "exclusions": [
+        "common packing",
+        "incoming arm discovery and routing",
+        "allocation/storage",
+        "output",
+        "BNC",
+        "determinant"
+      ],
+      "deduction": "single weight-two arm: dense=2w, sparse setup+consumer=2w+3ell; sparse never strictly wins under this subtotal",
+      "review": "coordinator only",
+      "local_blocker": "rustc and gh absent; git ls-remote DNS error exit 128"
     }
   }
 }
