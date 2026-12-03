@@ -1,0 +1,43 @@
+{
+  "reviewer": "/root/research_state",
+  "scope": "Independent artifact/provenance and paper-content review; no local Lean replay by this reviewer",
+  "canonical_publication_guard": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "scripts/check_publication_artifacts.py"
+    ],
+    "exit_code": 0,
+    "result": {
+      "status": "passed",
+      "scope": "artifact consistency only; not a fresh Lean build or closure replay",
+      "checks": 457,
+      "audited_declarations": 679,
+      "sweep_systems": 3005,
+      "failures": []
+    }
+  },
+  "artifact_sha256": {
+    "pdf_sha256": "bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3",
+    "paper_receipt_sha256": "39287b07f100b7dc007f73f9d6ad94cc011b9ee2bbb027ea4c53f9979e91c259",
+    "lean_receipt_sha256": "4223fae7c176d363f5c4fec1a80f1cd18f56f5abed439aebb60a40e229054622",
+    "eprint_sha256": "26c1e7a0395b9b3f315c1ad6958f020edcb18c6237898e246c74cea2605bf786",
+    "checker_sha256": "55b9491602e25fcb3f3c600db0f0ed7fabf70a2a41ab5971667d1fcdbdb8dc3d",
+    "log_sha256": "2e300474ca40a43d15cc9cb45f0ab8ffa58ffe3444dfc1a35fa14a3334b377cd"
+  },
+  "source_and_configuration_review": "passed; formal sources, canonical builder, validation gates, manuscript, data macros, abstract and proof-status unchanged",
+  "hosted_lean_review": "INDEPENDENT_HOSTED_REVIEW.json",
+  "figure_review": "INDEPENDENT_FIGURE_REVIEW.json",
+  "final_paper_review": "INDEPENDENT_FINAL_TEXT_REVIEW.json",
+  "visual_review": {
+    "render_dpi": 90,
+    "personally_inspected_pages": 66,
+    "method": "All eleven six-page contact sheets; final individual PNG hashes exactly match the inspected Latin Modern render set",
+    "visible_defects_found": []
+  },
+  "verdict": "passed for receipt repair and regenerated paper artifacts",
+  "remaining_external_gates": [
+    "Final repair PR repository CI after publication",
+    "Workspace index check/status owned by parent"
+  ],
+  "science_scope": "No new theorem or proof-status promotion from this repair; higher-summand growth remains open beyond the qualified padded-resultant component"
+}

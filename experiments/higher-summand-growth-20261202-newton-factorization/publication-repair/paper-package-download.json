@@ -1,0 +1,16 @@
+{
+  "purpose": "Approved public Debian TeX package acquisition through configured apt wrapper; no compilation-time network access",
+  "command": [
+    "/usr/local/bin/apt-get",
+    "download",
+    "texlive-latex-base",
+    "texlive-latex-recommended",
+    "texlive-pictures",
+    "texlive-latex-extra"
+  ],
+  "cwd": "/tmp/lfd-tex-debs",
+  "exit_code": 100,
+  "wall_seconds": 0.013,
+  "downloaded_files": [],
+  "remaining_disk_gb_before": 8.4
+}

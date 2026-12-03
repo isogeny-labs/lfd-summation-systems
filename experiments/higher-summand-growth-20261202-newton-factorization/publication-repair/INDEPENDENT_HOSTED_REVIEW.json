@@ -1,0 +1,28 @@
+{
+  "independent_review": "passed",
+  "archive_sha256": "52c0b67d6d45a1bc7670314b0cfcd9c984d1f3851c38577d50b2edd4651922fe",
+  "artifact_id": 15669859253,
+  "actual_tested_checkout": "caa45a6c23917b335508543ff4707d7c1e963b68",
+  "canonical_receipt_sha256": "4223fae7c176d363f5c4fec1a80f1cd18f56f5abed439aebb60a40e229054622",
+  "lean_sources": 290,
+  "canonical_inventory": 294,
+  "default_declarations": 679,
+  "all_module_targets": 240,
+  "all_module_audit_files": 99,
+  "all_module_printed_answers": 1142,
+  "all_module_unique_declarations": 1055,
+  "new_inventory_entries": [
+    "formal/ICFallDegrees/GrowthSlice.lean",
+    "formal/ICFallDegrees/SummandGrowthTransfer.lean",
+    "formal/N8PaddedResultantProbe.lean",
+    "formal/N8S4SymmetryProbe.lean",
+    "formal/N9PaddedRootProduct.lean"
+  ],
+  "changed_existing_digest": [
+    "formal/lakefile.toml"
+  ],
+  "historical_sparse_demo_preserved": true,
+  "all_non_source_receipt_fields_preserved": true,
+  "all_adopted_bytes_equal_archive": true,
+  "scope": "hosted Lean job successful; aggregate CI failure remains; no local Lean replay claimed"
+}

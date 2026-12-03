@@ -1,0 +1,51 @@
+{
+  "base_commit": "6887883e575157b44c892113e7e0f7303f64334f",
+  "files": [
+    {
+      "path": "paper/curve-lfd-bounds.tex",
+      "sha256": "2e5096c14d63368559eb467a5fc037744b1da3ddafb92d9f26d9eadeedf60d69",
+      "identical_to_committed_source": true
+    },
+    {
+      "path": "paper/curve-sweep-data.tex",
+      "sha256": "a046a04ef10ec836d4b148fc8273f638c317a3326eb4f84bdf126868c6573a82",
+      "identical_to_committed_source": true
+    },
+    {
+      "path": "paper/solving-degree-data.tex",
+      "sha256": "9614282da20926044f5b611ba9696a45c0b64ee2665e774042c3d1dba591e37b",
+      "identical_to_committed_source": true
+    },
+    {
+      "path": "paper/proof-status.json",
+      "sha256": "866f36495c3f3c57a4c9ceb63b815a8d31d93e0d5ecf0463f57caffe4118c90a",
+      "identical_to_committed_source": true
+    },
+    {
+      "path": "paper/eprint-curve-lfd-bounds/eprint-abstract.txt",
+      "sha256": "9264a95a970d8cbc4ae87c46dadc09876db04c9affac6a52706bab7677c6d3da",
+      "identical_to_committed_source": true
+    },
+    {
+      "path": "experiments/ic-curve-sweep/summary.json",
+      "sha256": "4722c5d0f3c407f9b97979d722b62541cf3c2fb6b215f9ac15c23d9ca600a404",
+      "identical_to_committed_source": true
+    },
+    {
+      "path": "scripts/build_ic_curve_paper.py",
+      "sha256": "787834c6878558c565224e766b066469ff6090adf4698785252ed0b51399c5a0",
+      "identical_to_committed_source": true
+    },
+    {
+      "path": "scripts/make_paper_figures.py",
+      "sha256": "06c2c487ebc061994960372e612820924d4cae3d19c4cd27302c23fd7cef6cf5",
+      "identical_to_committed_source": true
+    },
+    {
+      "path": "scripts/check_publication_artifacts.py",
+      "sha256": "55b9491602e25fcb3f3c600db0f0ed7fabf70a2a41ab5971667d1fcdbdb8dc3d",
+      "identical_to_committed_source": true
+    }
+  ],
+  "all_unchanged": true
+}

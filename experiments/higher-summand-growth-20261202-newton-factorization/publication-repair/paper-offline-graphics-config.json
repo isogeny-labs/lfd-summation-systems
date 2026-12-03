@@ -1,0 +1,18 @@
+{
+  "purpose": "Disable unused automatic EPS conversion via pdftex.def documented switch; preserve no-shell-escape and unchanged warning gate",
+  "config_path": "/tmp/lfd-offline-texfmt/tex/latex/local/graphics.cfg",
+  "config_content": "% Offline PDF-only build: use the graphics driver documented opt-out of automatic EPS conversion.\n\\providecommand{\\DoNotLoadEpstopdf}{}\n\\input{/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg}\n\\endinput\n",
+  "config_sha256": "dc2341295370aa9189e0954e6e7b1f83b20eb7df8e1ac7e927877ffb857af378",
+  "included_installed_config": "/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg",
+  "installed_config_sha256": "feb91e48789a21e4acced98e952c77a2e2cf4a77e01bf147b59fa56a1b3f2008",
+  "pdftex_driver_sha256": "dd2fe3917cb44106daffe644902b149a57b88553f80f0df358af809b75338220",
+  "explicit_pdf_image_inputs": [
+    "figures/curve-sweep.pdf",
+    "figures/closure-dims.pdf",
+    "figures/lfd-depth.pdf",
+    "figures/lfd-variables.pdf",
+    "figures/msummands.pdf",
+    "figures/binary-deep.pdf"
+  ],
+  "no_manuscript_or_builder_change": true
+}

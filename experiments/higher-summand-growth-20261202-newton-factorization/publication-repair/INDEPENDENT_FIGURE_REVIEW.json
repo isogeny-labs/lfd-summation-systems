@@ -1,0 +1,41 @@
+{
+  "method": "Poppler pdftoppm 144 dpi RGB for PDF figures; RGB pixel comparison for PNG",
+  "figures": [
+    {
+      "path": "paper/figures/binary-deep.pdf",
+      "dimensions_equal": true,
+      "raster_equal": true,
+      "difference_bounds": null
+    },
+    {
+      "path": "paper/figures/closure-dims.pdf",
+      "dimensions_equal": true,
+      "raster_equal": true,
+      "difference_bounds": null
+    },
+    {
+      "path": "paper/figures/curve-sweep.pdf",
+      "dimensions_equal": true,
+      "raster_equal": true,
+      "difference_bounds": null
+    },
+    {
+      "path": "paper/figures/lfd-depth.pdf",
+      "dimensions_equal": true,
+      "raster_equal": true,
+      "difference_bounds": null
+    },
+    {
+      "path": "paper/figures/msummands.pdf",
+      "dimensions_equal": true,
+      "raster_equal": true,
+      "difference_bounds": null
+    },
+    {
+      "path": "paper/figures/curve-sweep.png",
+      "dimensions_equal": true,
+      "raster_equal": true,
+      "difference_bounds": null
+    }
+  ]
+}

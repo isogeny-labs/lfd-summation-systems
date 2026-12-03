@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "scope": "artifact consistency only; not a fresh Lean build or closure replay",
+  "checks": 457,
+  "audited_declarations": 679,
+  "sweep_systems": 3005,
+  "failures": [
+    "ic-curve-paper:source_sha256:experiments/ic-lean/verification.json"
+  ]
+}

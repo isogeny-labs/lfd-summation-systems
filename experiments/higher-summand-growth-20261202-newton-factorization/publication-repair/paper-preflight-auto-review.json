@@ -1,0 +1,10 @@
+{
+  "phase": "preflight only; no fresh proof binding",
+  "status": "auto_review_rejected",
+  "rejected_action": "Tectonic external resource access during unchanged canonical paper build",
+  "host": "relay.fullyjustified.net",
+  "reason": "Automatic approval review rejected Tectonic resource access to relay.fullyjustified.net because the transcript did not establish what data the build sends there or authorize disclosure of potentially sensitive manuscript, repository, environment, or build metadata. The blocked network request was not retried or routed to another host.",
+  "process_exit_code": "not observed; execution session ended after rejection",
+  "local_cache_bytes": 0,
+  "prior_outputs_preserved_at": "/tmp/lfd-publication-original"
+}

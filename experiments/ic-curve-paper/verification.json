@@ -1,6 +1,6 @@
 {
   "status": "passed: PDF built; no unresolved citations or references; not a proof or novelty certificate",
-  "tex_engine": "tectonic",
+  "tex_engine": "pdflatex",
   "latex_warnings": [],
   "overfull_boxes": 0,
   "source_sha256": {
@@ -9,15 +9,15 @@
     "paper/curve-lfd-bounds.tex": "2e5096c14d63368559eb467a5fc037744b1da3ddafb92d9f26d9eadeedf60d69",
     "paper/curve-sweep-data.tex": "a046a04ef10ec836d4b148fc8273f638c317a3326eb4f84bdf126868c6573a82",
     "experiments/ic-curve-sweep/summary.json": "4722c5d0f3c407f9b97979d722b62541cf3c2fb6b215f9ac15c23d9ca600a404",
-    "experiments/ic-lean/verification.json": "27769a3c50b4b6210608805884751ffee18ae9c2874ceda8912d6dbff8cc170d"
+    "experiments/ic-lean/verification.json": "4223fae7c176d363f5c4fec1a80f1cd18f56f5abed439aebb60a40e229054622"
   },
   "data_sha256": {
-    "paper/curve-lfd-bounds.pdf": "59ffec43bbd0fd56038a18db2938955f2a5014e9fcdc255ac390fcaaaa67e048",
-    "paper/figures/curve-sweep.pdf": "b685b14333fe9552d6882c0098b051eec5a3f1ca12d09e5824a5371c7ecb94bb",
-    "paper/figures/curve-sweep.png": "1d5897b3d0854e69d945f7f6109e2b648a0e2fdd976d55d4e3946d793a0581a5",
-    "paper/figures/lfd-depth.pdf": "7660b11ddec519682ee62a0d29f2ba35365a891d27484e878124617c88236615",
-    "paper/figures/closure-dims.pdf": "86cb54cd3afa197acdf19695cbfc4dc4f441d4a236a37fe8fa506a38b2651c81",
-    "paper/figures/msummands.pdf": "454e4cdfb07ba125ec1ee5e2ebd3d68a4ab57f3f8daed784108d420bc254b771",
-    "paper/figures/binary-deep.pdf": "b7bffa5fcb4641425b2d3d9d14330ff10384b875c66e5a632f6b8d55129ede54"
+    "paper/curve-lfd-bounds.pdf": "bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3",
+    "paper/figures/curve-sweep.pdf": "bef1d3b0a8dfedfcda2a4f96ee37ec7ef36f51a9ae65e4acdae281c6dc1174c3",
+    "paper/figures/curve-sweep.png": "0b10e7c9786dd5f3d0c20525b546ca41cb696e94fdeda73ef12e12c5fc2dbbac",
+    "paper/figures/lfd-depth.pdf": "c8a8717d0fa7e312c5477d51fa1397be83248740f7caee2138e9026817c02184",
+    "paper/figures/closure-dims.pdf": "6c1af69e991f11947a1296bba3a23653d4c2eef50350e30ebab09d859a2bb3aa",
+    "paper/figures/msummands.pdf": "859ddb0ff6ee89cb3535b26824c83fff50b86ed47a6ac6d6875358a2a9277371",
+    "paper/figures/binary-deep.pdf": "5452224625e1f648c01aa942d3ce1deb38c528054420dacc4946b80a2a13b227"
   }
 }

@@ -182,9 +182,34 @@ other source change; 66 pages; rebuilt with Tectonic 0.15.0 by
 The abstract remains unchanged; the manuscript adds the finite FFD/LFD grid,
 the two exact split (5,3) values, and explicit depth-14/depth-18 evidence limits.
 
+**Artifact replay of 2 December 2026** (publication-receipt repair; no
+manuscript revision). The unchanged canonical builder regenerated the PDF
+and its receipt against the fresh, source-verified Lean receipt described
+below. The manuscript source, abstract, `proof-status.json`, generated TeX
+tables and numerical input data are byte-identical to the preceding source
+snapshot. The current PDF remains 66 A4 pages; the table below contains its
+current digest.
+
+This replay used pdfTeX 1.40.26 (TeX Live 2025/dev/Debian), with the builder's
+`-no-shell-escape` option and no compilation-time network access. Formats and
+font maps were generated in a temporary directory from installed resources.
+Documented local configuration restored the published version's Latin
+Modern text font families, retained Computer Modern math, preserved the
+original CMEX8 parentheses' Unicode labels, and disabled unused automatic
+EPS conversion for the six explicitly included PDF figures. No manuscript,
+builder, warning gate or publication checker was changed. All 66 pages were
+rendered and visually inspected; the final Unicode-label correction leaves
+every rendered pixel unchanged from that reviewed build. All fonts are
+embedded and scalable. The PDF differs from the earlier Tectonic PDF in
+encoding and some line/page breaks; the mathematical text and evidence labels
+are unchanged. The regenerated figures have the same rendered pixels as
+the previous figures. Exact configuration, hashes, failed preflight records
+and page/text comparisons are under
+`../../experiments/higher-summand-growth-20261202-newton-factorization/publication-repair/`.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `59ffec43bbd0fd56038a18db2938955f2a5014e9fcdc255ac390fcaaaa67e048` |
+| `paper/curve-lfd-bounds.pdf` | `bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3` |
 | `paper/curve-lfd-bounds.tex` | `2e5096c14d63368559eb467a5fc037744b1da3ddafb92d9f26d9eadeedf60d69` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `9264a95a970d8cbc4ae87c46dadc09876db04c9affac6a52706bab7677c6d3da` |
 
@@ -203,13 +228,33 @@ byte-identical to the previous build.
 The artifact hashes above identify the submitted files; no byte-for-byte
 reproducibility claim is made for other TeX engines.
 
-Lean: the saved default audit reports 679 declarations (taken on 20 November 2026 from the CI artifact `lean-audit` of run 44815755702 on commit 13415c6, artifact digest sha256:269350ad…4c58; it adds the eight `CarryAllM` declarations). Final PR CI builds
+Historical Lean receipt of 20 November 2026: that saved default audit reports 679 declarations (taken from the CI artifact `lean-audit` of run 44815755702 on commit 13415c6, artifact digest sha256:269350ad…4c58; it adds the eight `CarryAllM` declarations). Final PR CI builds
 all modules and checks every printed axiom list with
 `python3 scripts/lean_check_all.py`, including the non-two-torsion modules
 outside the older default audit, and the modules added by PR #31. The merge
 is gated on that final CI run; see PR #32 for the tested commit and run.
 This sheet does not treat the older saved audit as evidence for modules
 added later.
+
+**Current Lean receipt, verified 2 December 2026.** The successful Lean job
+of hosted run `46997638627`, artifact `15669859253`, regenerated the canonical
+receipt using the pinned Lean 4.19.0 and Mathlib revision
+`c44e0c8ee63ca166450922a373c7409c5d26b00b`. Its actual tested merge was
+`caa45a6c23917b335508543ff4707d7c1e963b68`; all 294 recorded source hashes
+match this repair's sources. The adopted, unmodified
+`experiments/ic-lean/verification.json` has SHA-256
+`4223fae7c176d363f5c4fec1a80f1cd18f56f5abed439aebb60a40e229054622`,
+which the current paper-build receipt records as an input. Its default audit
+still covers 679 declarations. The separate successful all-module audit
+covers 1,055 unique declarations, including the nine N9 padded-resultant
+declarations; that separate scope is not represented by the number 679.
+The generated `experiments/ic-curve-paper/verification.json` has SHA-256
+`39287b07f100b7dc007f73f9d6ad94cc011b9ee2bbb027ea4c53f9979e91c259`
+and binds that Lean input to the PDF digest in the table above.
+This receipt refresh changes no manuscript theorem or proof-status claim
+and does not complete the higher-summand growth theorem. See the recorded
+hosted-adoption and final paper-replay evidence for the exact custody and
+validation chain.
 
 ## Checks
 

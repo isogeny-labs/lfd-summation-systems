@@ -1,0 +1,14 @@
+{
+  "phase": "offline preflight against OLD Lean receipt; not a completed provenance repair",
+  "lean_receipt_sha256": "27769a3c50b4b6210608805884751ffee18ae9c2874ceda8912d6dbff8cc170d",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "scripts/build_ic_curve_paper.py"
+  ],
+  "PATH": "/usr/bin:/bin",
+  "expected_engine": "pdflatex",
+  "compiler_safety": "canonical builder passes -no-shell-escape",
+  "exit_code": 1,
+  "wall_seconds": 4.37,
+  "stdout_stderr_sha256": "878ef38ca7c914c18b9985b260fde63ebce3b14d8efc6883b7b8b33cb8920ae7"
+}

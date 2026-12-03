@@ -1,0 +1,63 @@
+{
+  "scope": "Offline temporary font-map and Metafont-format generation from installed readable resources",
+  "environment_overrides": {
+    "PATH": "/usr/bin:/bin",
+    "TEXMFCNF": "/usr/share/texlive/texmf-dist/web2c",
+    "TEXMF": "{/tmp/lfd-offline-texfmt,/usr/share/texlive/texmf-dist,/usr/share/texmf}",
+    "TEXMFDBS": "",
+    "TEXMFVAR": "/tmp/lfd-offline-texfmt",
+    "TEXMFCONFIG": "/tmp/lfd-offline-texfmt",
+    "TEXFORMATS": "/tmp/lfd-offline-texfmt//",
+    "MFBASES": "/tmp/lfd-offline-texfmt//",
+    "VARTEXFONTS": "/tmp/lfd-offline-texfmt/fonts",
+    "TEXFONTMAPS": "/tmp/lfd-offline-texfmt/maps//:"
+  },
+  "map_inputs": {
+    "/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/cm.map": "fe2bdcbf7d33fd3e63443c3ee19d84abaaf2d9cff88593799b0f354e53c06df8",
+    "/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/cmextra.map": "144a1ccfa5b819f9b81bcc40161626d1d1f10bb7f98e8b5d2e1f2cc32c48d2ad",
+    "/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/cyrillic.map": "69ef1dad5a61dd2eb6928557997b550cbaadeaa4d19aaca800bf28911b443956",
+    "/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/euler.map": "a02f57d10cdbca89199639ea6b3a07141f7383f79479a1bcebe5f3ef1362576e",
+    "/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/latxfont.map": "09163cfc750c6d642465fdd138f7bd419ef17a22e9a18bf9b0b6029566854b7e",
+    "/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/symbols.map": "203853b8cc06e4bcee749c5a4dda0fea91bfc35a701c7f3f477839ed234e6c66",
+    "/usr/share/texmf/fonts/map/dvips/lm/lm.map": "d40c55f3e00607c98ae0d99112dcb56e18e9b9ea8febac443cfd6533469ac90d"
+  },
+  "stages": [
+    {
+      "command": [
+        "/usr/bin/updmap",
+        "--cnffile",
+        "/tmp/lfd-offline-texfmt/updmap.cfg",
+        "--outputdir",
+        "/tmp/lfd-offline-texfmt/maps",
+        "--nohash"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 0.094
+    },
+    {
+      "command": [
+        "/usr/bin/updmap",
+        "--user",
+        "--cnffile",
+        "/tmp/lfd-offline-texfmt/updmap.cfg",
+        "--outputdir",
+        "/tmp/lfd-offline-texfmt/maps",
+        "--nohash"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.139
+    },
+    {
+      "command": [
+        "/usr/bin/mf",
+        "-ini",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-jobname=mf",
+        "mf.ini"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.008
+    }
+  ]
+}

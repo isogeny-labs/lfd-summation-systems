@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "scripts/check_publication_artifacts.py"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.276,
+  "pdf_sha256": "bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3",
+  "paper_receipt_sha256": "39287b07f100b7dc007f73f9d6ad94cc011b9ee2bbb027ea4c53f9979e91c259",
+  "lean_receipt_sha256": "4223fae7c176d363f5c4fec1a80f1cd18f56f5abed439aebb60a40e229054622",
+  "eprint_sha256": "214d7ce04342ff56612a650192a1cc198c447ffa21030e061ecd8e06a1751b57",
+  "checker_sha256": "55b9491602e25fcb3f3c600db0f0ed7fabf70a2a41ab5971667d1fcdbdb8dc3d",
+  "log_sha256": "2e300474ca40a43d15cc9cb45f0ab8ffa58ffe3444dfc1a35fa14a3334b377cd"
+}

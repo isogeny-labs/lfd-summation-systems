@@ -1,0 +1,30 @@
+{
+  "phase": "retain original published CMEX8 ToUnicode parenthesis labels only",
+  "command": [
+    "/usr/bin/pdftex",
+    "-ini",
+    "-etex",
+    "-no-shell-escape",
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-jobname=pdflatex",
+    "-progname=pdflatex",
+    "-output-directory=/tmp/lfd-offline-texfmt",
+    "pdflatex.ini"
+  ],
+  "exit_code": 1,
+  "wall_seconds": 0.115,
+  "pdftexconfig": {
+    "path": "/tmp/lfd-offline-texfmt/tex/latex/local/pdftexconfig.tex",
+    "content": "% Keep installed pdfTeX settings and the published CMEX8 parentheses Unicode labels.\n\\input{/usr/share/texlive/texmf-dist/tex/generic/tex-ini-files/pdftexconfig.tex}\n\\pdfglyphtounicode{tfm:cmex8/parenleftbig}{0028}\n\\pdfglyphtounicode{tfm:cmex8/parenrightbig}{0029}\n\\endinput\n",
+    "sha256": "7048b142c97b5924bf33ae044a2ccaebeb4d8bbd134656ebb8e47042f55e7ecb"
+  },
+  "installed_pdftexconfig_sha256": "87102cd6fa7307afb808406b50201758809fd0b0b98d4fcd01ccfd540812336f",
+  "format_sha256": "1195f26e9b25762fba10363784bed4211405a4184831fcf4d1f8004b275c53d7",
+  "fonttext_config_sha256": "069961285e23a8983863568dbf4ee6eb3cbb7742eade58da1c867f31eb8b225c",
+  "graphics_config_sha256": "dc2341295370aa9189e0954e6e7b1f83b20eb7df8e1ac7e927877ffb857af378",
+  "scope": "Font-specific Unicode labels for CMEX8 glyphs 0 and1; font outlines, metrics and manuscript unchanged",
+  "snapshot": "/tmp/lfd-paper-lm-before-cmap",
+  "old_mapping": "CMEX8 ToUnicode in original PDF maps 00 to0028 and01 to0029",
+  "official_primitive_documentation": "pdfTeX manual section4.3.15, tfm:font/glyph namespace"
+}
