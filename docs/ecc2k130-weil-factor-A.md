@@ -588,3 +588,7 @@ Explicit rational functions mapping C* to the archived divisors and their
 abelian surface are still required. This control has an extra elliptic
 factor and is not a genus-130 Jacobian realization. The high-dimensional
 Torelli and evaluatable-transfer questions above remain open.
+
+## Explicit degree-three control maps (2026-12-02)
+
+The [written map note](session-logs/2026-12-02-jacobian-explicit-degree-three-maps.md) gives a degree-three map from C* to E over F8 and its two conjugates, excludes degree two and classifies degree-three projections modulo inversion. Conditional on #337, Weil adjunction identifies the archived divisors as an unordered set. Independent review, Rust replay, individual labels and exceptional charts remain open. No genus-130 conclusion.
