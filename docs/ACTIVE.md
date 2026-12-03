@@ -36,7 +36,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [x] Audit short ECC2K-130 transfer target action (Codex, started 2026-11-28, branch research/ecc2k130-short-transfer-target-action-20261128, PR #136; separate full and zero-action bounds checked)
 - [x] Verify full ECC2K-130 transfer lattice (Codex, started 2026-11-28, branch research/ecc2k130-full-transfer-lattice-20261128, PR #134; exact index and determinant, two completed reductions)
 - [x] Remove misplaced APS–PKM note and verifier from LFD repository (Codex, started 2026-11-28, branch codex/revert-misplaced-aps-pkm-20261128, PR #132)
-- [ ] LFD-ECC2K130-SHORT-TRANSFER: review pinned polarization and degree interpretation (GPT-6.2, started 2026-12-02, branch research/ecc2k130-short-transfer-polarization-review-20261202; PR #358; symbolic positivity/determinant and degree identities published; independent review and degree-58 target-preserving witness pending; degree-58 cutoff qualification 17/17 hosted tests passed; no positive bounded witness; independent review pending; bounded writer released)
+- [ ] LFD-ECC2K130-SHORT-TRANSFER: bounded archived-span preflight (GPT-6.2, started 2026-12-02, branch research/ecc2k130-short-transfer-bounded-preflight-20261203; PR #367; exact rank-two target-preserving minimum lemma published; pinned archive calculation unexecuted, degree-58 witness and independent review open; restricted Rust candidate compiled; CI retry qualification 18/18 passed, one ignored archive calculation needs admission; receipt published; equal-degree closed-form minimum cross-check proved; both signed archive combinations nonzero action, restricted numerical cross-degree pending; bounded writer released)
 - [x] Prove degree of two-conjugate ECC2K-130 transfer (Codex, started 2026-11-28, branch research/ecc2k130-two-conjugate-degree-20261128, PR #129; conditional degree formula and exact arithmetic)
 - [x] Identify the ECC2K-130 trace-kernel Deligne lattice (Codex, 2026-11-28, branch research/ecc2k130-trace-kernel-lattice-20261128, PR #128; integral module proof and coefficient check)
 - [x] Prove target-subgroup transfer for the explicit ECC2K-130 Jacobian candidate (Codex, 2026-11-28, branch research/ecc2k130-target-transfer-20261128, PR #127; conditional proof and arithmetic check)
@@ -125,6 +125,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Blocked / questions for the owner
 
+- LFD-ECC2K130-SHORT-TRANSFER #367: restricted candidate qualified; CI retry 47067320972 job 144185498108 passed qualification; equal-degree proof cross-check published; applicable archive-check admission and independent review pending; degree-58 witness open.
 - LFD-ECC2K130-NONGALOIS-COVER #371: eleven source-bound hosted Rust tests passed; actual-carry integration before cyclic_project returns, complete meter and independent review pending; #366 ready-for-review dependency; no frozen execution or standing upgrade.
 
 - LFD-HIGHER-SUMMAND-GROWTH #234: pinned CI 46817103486 rejected two negative guards; exact rewrite repair published; new Lean qualification and independent review pending. No theorem promotion.

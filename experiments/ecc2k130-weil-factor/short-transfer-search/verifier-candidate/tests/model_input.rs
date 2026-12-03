@@ -509,3 +509,149 @@ fn degree58_gate_rejects_archived_and_unqualified_inputs() {
     assert!(!verifier.accepts_degree58(&zero,&BigInt::from(0)));
     assert!(!verifier.accepts_degree58(&zero,&BigInt::from(58)));
 }
+
+// Fixed archive-span candidate (#367). The actual archive calculation is
+// ignored by default: ordinary qualification must not launch it.
+type SpanColumn = [BigInt; 2];
+fn span_disc(a: &BigInt,b: &BigInt,c: &BigInt) -> BigInt {
+    BigInt::from(4)*a*c-b*b
+}
+fn reduce_span(mut a: BigInt,mut b: BigInt,mut c: BigInt)
+    -> (BigInt,BigInt,BigInt,SpanColumn,SpanColumn)
+{
+    let zero=BigInt::from(0);
+    let one=BigInt::from(1);
+    let disc=span_disc(&a,&b,&c);
+    assert!(a>zero && c>zero && disc>zero);
+    let mut e=[one.clone(),zero.clone()];
+    let mut f=[zero.clone(),one.clone()];
+    // Each exchange strictly decreases positive integral A. Fixed initial
+    // A=1163 allows at most 1162 exchanges and one terminal shear.
+    assert!(a<=BigInt::from(1163));
+    for _ in 0..1163 {
+        let den=BigInt::from(2)*&a;
+        let residue=rem(&b,&den);
+        let mut k=(&b-&residue)/&den;
+        if residue>a { k+=&one; } // nearest integer, ties toward smaller
+        c=&c-&k*&b+&k*&k*&a;
+        b-=&den*&k;
+        f=[&f[0]-&k*&e[0],&f[1]-&k*&e[1]];
+        assert_eq!(span_disc(&a,&b,&c),disc);
+        assert!(c>zero);
+        if c<a {
+            std::mem::swap(&mut a,&mut c);
+            std::mem::swap(&mut e,&mut f);
+        } else {
+            assert!(-&a<=b && b<=a);
+            let det=&e[0]*&f[1]-&e[1]*&f[0];
+            assert!(det==one || det== -&one);
+            return (a,b,c,e,f);
+        }
+    }
+    panic!("proved preflight bound exceeded");
+}
+fn span_min_index(e: &BigInt,f: &BigInt) -> Option<usize> {
+    if e != &BigInt::from(0) { Some(0) }
+    else if f != &BigInt::from(0) { Some(1) }
+    else { None }
+}
+#[test]
+fn restricted_span_synthetic_controls() {
+    let (a,b,c,e,f)=reduce_span(5.into(),12.into(),10.into());
+    assert_eq!((a,b,c),(BigInt::from(3),BigInt::from(2),BigInt::from(5)));
+    assert_eq!(e,[BigInt::from(-1),BigInt::from(1)]);
+    assert_eq!(f,[BigInt::from(1),BigInt::from(0)]);
+    let (a,b,c,e,f)=reduce_span(3.into(),(-3).into(),5.into());
+    assert_eq!((a,b,c),(BigInt::from(3),BigInt::from(3),BigInt::from(5)));
+    assert_eq!(e,[BigInt::from(1),BigInt::from(0)]);
+    assert_eq!(f,[BigInt::from(1),BigInt::from(1)]);
+    let z=BigInt::from(0);
+    let o=BigInt::from(1);
+    assert_eq!(span_min_index(&o,&o),Some(0));
+    assert_eq!(span_min_index(&o,&z),Some(0));
+    assert_eq!(span_min_index(&z,&o),Some(1));
+    assert_eq!(span_min_index(&z,&z),None);
+}
+fn span_combine(u: &[Q],v: &[Q],col: &SpanColumn) -> Vec<Q> {
+    assert_eq!(u.len(),130);
+    assert_eq!(v.len(),130);
+    let x=Q(col[0].clone(),BigInt::from(0));
+    let y=Q(col[1].clone(),BigInt::from(0));
+    u.iter().zip(v).map(|(s,t)| s.mul(&x).add(&t.mul(&y))).collect()
+}
+fn span_checked_degree(n: &[Q],verifier: &FrozenAcceptance,g: &[Q]) -> BigInt {
+    let d=BigInt::from(263);
+    assert!(member(n));
+    assert_eq!(g.len(),130);
+    assert_eq!(g[0].0,BigInt::from(1));
+    let k=rem(&n[0].0,&d);
+    assert!(n.iter().zip(g).all(|(x,y)|
+        rem(&(&x.0-&k*&y.0),&d)==BigInt::from(0)
+        && rem(&(&x.1-&k*&y.1),&d)==BigInt::from(0)));
+    if n.iter().all(|x| x==&Q::int(0)) { return BigInt::from(0); }
+    let q=cartan_degree_control(n,&verifier.w);
+    assert_eq!(pinned_degree(n,&verifier.w),Some(q.clone()));
+    q
+}
+#[test]
+#[ignore = "explicit scientific execution admission and pinned qualification required"]
+fn frozen_archived_span_minimum() {
+    let verifier=FrozenAcceptance::load(MODEL,C).unwrap();
+    let g=paired(&row_field(MODEL,"generator_numerator",260).unwrap());
+    let uk="best_good_coefficients_1_alpha_over_zeta";
+    let fk="best_good_numerator_over_263_1_alpha_over_zeta";
+    let ur=quoted_row(U0,uk,260).unwrap();
+    let vr=quoted_row(F0,fk,260).unwrap();
+    assert_eq!(ur,quoted_row(U1,uk,260).unwrap());
+    assert_eq!(vr,quoted_row(F1,fk,260).unwrap());
+    let u=scaled(&paired(&ur));
+    let v=paired(&vr);
+    let a=span_checked_degree(&u,&verifier,&g);
+    let c=span_checked_degree(&v,&verifier,&g);
+    assert_eq!(a,BigInt::from(1163));
+    assert_eq!(c,BigInt::from(1163));
+    let eval=|n: &[Q]| action(n,&verifier.a,&verifier.z,&verifier.r);
+    let au=eval(&u);
+    let av=eval(&v);
+    let d=BigInt::from(263);
+    assert_eq!(au,rem(&(&d*scalar(U0,"best_good_target_residue").unwrap()),&verifier.r));
+    assert_eq!(av,rem(&(&d*scalar(F0,"best_good_target_residue").unwrap()),&verifier.r));
+    assert!(verifier.accepts(&u,&a) && verifier.accepts(&v,&c));
+    let sum: Vec<Q>=u.iter().zip(&v).map(|(x,y)| x.add(y)).collect();
+    let b=span_checked_degree(&sum,&verifier,&g)-&a-&c;
+    let disc=span_disc(&a,&b,&c);
+    println!("original form: A={a} B={b} C={c} discriminant={disc}");
+    assert!(disc>=BigInt::from(0));
+    if disc==BigInt::from(0) {
+        assert!(u==v || sum.iter().all(|x| x==&Q::int(0)));
+        assert!(au!=BigInt::from(0));
+        assert!(!verifier.accepts_degree58(&u,&a));
+        println!("rank=1 generated-span target-preserving minimum={a}");
+        return;
+    }
+    let (a,b,c,e,f)=reduce_span(a,b,c);
+    let en=span_combine(&u,&v,&e);
+    let fn_=span_combine(&u,&v,&f);
+    assert_eq!(span_checked_degree(&en,&verifier,&g),a);
+    assert_eq!(span_checked_degree(&fn_,&verifier,&g),c);
+    let sum: Vec<Q>=en.iter().zip(&fn_).map(|(x,y)| x.add(y)).collect();
+    assert_eq!(span_checked_degree(&sum,&verifier,&g)-&a-&c,b);
+    assert_eq!(span_disc(&a,&b,&c),disc);
+    let ea=eval(&en);
+    let fa=eval(&fn_);
+    assert_eq!(ea,rem(&(&e[0]*&au+&e[1]*&av),&verifier.r));
+    assert_eq!(fa,rem(&(&f[0]*&au+&f[1]*&av),&verifier.r));
+    assert_eq!(ea==BigInt::from(0),divide_f_minus_one(&en).is_some());
+    assert_eq!(fa==BigInt::from(0),divide_f_minus_one(&fn_).is_some());
+    println!("reduced form: A={a} B={b} C={c}; columns={e:?},{f:?}; residues={ea},{fa}");
+    let i=span_min_index(&ea,&fa).expect("nonzero action survives unimodular basis change");
+    let (min,n)=if i==0 { (&a,&en) } else { (&c,&fn_) };
+    assert!(verifier.accepts(n,min));
+    println!("rank=2 generated-span target-preserving minimum={min}");
+    let accepted=verifier.accepts_degree58(n,min);
+    assert_eq!(accepted,degree58_cutoff(min));
+    if accepted {
+        println!("bounded numerator first row: {:?}",n.iter().map(|x| x.0.to_string()).collect::<Vec<_>>());
+        println!("bounded numerator second row: {:?}",n.iter().map(|x| x.1.to_string()).collect::<Vec<_>>());
+    }
+}
