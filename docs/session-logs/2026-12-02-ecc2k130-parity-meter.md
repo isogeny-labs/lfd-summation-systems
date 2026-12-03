@@ -1,0 +1,7 @@
+# SCC-local parity and determinant correction preparation
+
+Lead LFD-ECC2K130-NONGALOIS-COVER, PR #369. [Report](../../research/ecc2k130-nongalois-followup/sign-order31-parity-meter-20261202/REPORT.md) blob aa4e5416593e6d3f8519ecb9d03f32980cef79e8; [checkpoint](../../research/ecc2k130-nongalois-followup/sign-order31-parity-meter-20261202/CHECKPOINT.json). #366 immutable head 9585e1e967a71c9aa57a0c1a5c54770649803cff was ready for review and releases its bounded writer. Its 256-row census is not repeated.
+
+Written result: the largest row's global 17-word propagation across all projected edges costs 3,985,616 charged XORs alone vs 1,802,041 baseline residual; this exact schedule fails. Derived an SCC-local compressed parity kernel meter, including initialization, edge visits and word updates, and an exact three-accumulator modulo-eight noncore determinant correction with reciprocal coefficient lookup from the original carry polynomial. Conditional on the frozen pruning proof; no new frozen products, execution or standing upgrade. Setup/output/weighted BC and determinant costs remain open.
+
+Next: pinned Rust 1.90.0 independent small controls and meter qualification, then separately admitted SCC-local metadata census. Bounded writer released; keep draft. No new paid compute. GPT-6.2 family, effort/cap unknown, peak one coordinator, rh1-d45a57b7e2894da2; no local Rust or delegation controls exposed.

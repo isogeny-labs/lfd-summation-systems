@@ -20,7 +20,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [ ] LFD-ECC2K130-JACOBIAN: implement deterministic F4096 regular-lift archive check (GPT-6.2, 2026-12-02, branch research/jacobian-grid-zero-bound-20261202; PR #362; connected genus-19 cover, noncircular 271-zero bound and existence of >=1395 regular F4096 points proved in writing; Rust execution and independent review pending; bounded writer released; genus-130 open)
 - [x] Replay the Jacobian control in Rust and identify its genus-three normalization (Codex, started 2026-12-02, branch research/jacobian-genus3-model-evidence-20261202; PR #337; 24/24 first jets, 12/12 branch lines, full upstream hashes, two agent reviews, unique model among 14)
 - [x] LFD-ECC2K130-NONGALOIS-COVER: qualify valuation-aware order-31 carry preflight (Codex, 2026-12-02, branch research/ecc2k130-order31-valuation-evidence-20261202; PR #340; 256 rows, four censored cases recovered, 15 tests, independent reviews; bounded writer released)
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: packed count-only projection oracle (GPT-6.2, 2026-12-02, branch research/ecc2k130-packed-count-replay-20261202; #363 merged source; PR #364 qualification/replay; small controls unexecuted at publication, receipt and independent review pending; bounded writer released; no frozen traces)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: qualify SCC-local parity and streaming determinant-correction preparation (GPT-6.2, 2026-12-02, branch research/ecc2k130-parity-meter-20261202; PR #369; global dense schedule refused by written budget bound; SCC-local kernel and constant-state correction derived; Rust controls, setup meter and independent review pending; bounded writer released)
 - [x] Classify and verify quadratic sign-cover ramification profiles through different budget 260 (Codex, 2026-12-01, results PR #176 merged as 1198d7ab915c5248f9ebf48bc43af4df8a9fccfe; 11 Rust tests, 129 genus-family controls, two mathematical reviews; PR159 arithmetic replay compiled; remote CI tracked separately)
 - [ ] LFD-SPLIT-DEGREE8: exact split m=5,k=3 seed=0 D8 at both original primes; D7-seeded lift and frontier witness audit (ChatGPT, started 2026-11-30, branch research/lfd-split-d8-frontier-audit-20261130; PR #161 frontier proof and verified input hashes, local compiler and raw D7 archive needed; PR #160 externally merged uncompiled checker source; predecessor #35; local-only; scientific obligation remains open)
 - [ ] Depth-14 D6 input derivation certificates only (ChatGPT, 2026-12-02, branch research/depth14-offline-preflight-20261202; bounded writer active; offline qualification preflight, predecessor #240; local-only, no paid compute; 0/2 complete)
@@ -120,6 +120,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [ ] <task> (<runtime>, started YYYY-MM-DD, branch <branch>, PR #<n>) -->
 
 ## Blocked / questions for the owner
+
+- LFD-ECC2K130-NONGALOIS-COVER #369: written preparation only; #366 ready-for-review dependency, no local Rust, compressed preparation and lookup meter plus independent small controls required before frozen execution. No cap change or scientific standing upgrade.
 
 - LFD-HIGHER-SUMMAND-GROWTH #234: pinned CI 46817103486 rejected two negative guards; exact rewrite repair published; new Lean qualification and independent review pending. No theorem promotion.
 
