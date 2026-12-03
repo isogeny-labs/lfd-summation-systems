@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python3",
+    "scripts/check_publication_artifacts.py"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 0.333,
+  "scope": "Read-only saved-artifact consistency check after registering N10/N11; does not execute Lean or repair the receipts.",
+  "output": {
+    "status": "failed",
+    "scope": "artifact consistency only; not a fresh Lean build or closure replay",
+    "checks": 457,
+    "audited_declarations": 679,
+    "sweep_systems": 3005,
+    "failures": [
+      "ic-lean:source_sha256:formal/lakefile.toml"
+    ]
+  }
+}

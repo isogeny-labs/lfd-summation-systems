@@ -229,6 +229,16 @@ jobs:
           rustc +1.90.0 --edition=2021 -C overflow-checks=on -D warnings check.rs -o "$RUNNER_TEMP/newton-factorization-controls"
           timeout 60s "$RUNNER_TEMP/newton-factorization-controls"
           git diff --exit-code -- controls.csv controls-summary.json
+      - name: Universal padded interchange exact algebra controls
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          cd experiments/higher-summand-growth-20261202-universal-interchange
+          rustc +1.90.0 --version --verbose
+          sha256sum experiment.yaml controls.rs
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=on -D warnings controls.rs -o "$RUNNER_TEMP/universal-interchange-controls"
+          timeout 60s "$RUNNER_TEMP/universal-interchange-controls"
+          git diff --exit-code -- controls.csv controls-summary.json
       - name: ECC2K order-31 valuation-aware carry preflight (no high-degree traces)
         timeout-minutes: 6
         run: bash research/ecc2k130-nongalois-followup/sign-order31-valuation-preflight-20261202/verify.sh "$RUNNER_TEMP/order31-valuation"

@@ -1,0 +1,22 @@
+$ lake env lean -o .lake/build/lib/lean/N11PaddedInterchangeDescent.olean N11PaddedInterchangeDescent.lean
+'HigherSummandPaddedProbe.map_paddedPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.map_interchangeQw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.map_interchangeQz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.map_interchangeLeftInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.map_interchangeRightInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.map_interchangeCanonicalInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.map_interchangeLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.map_interchangeCanonicalRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.newtonPrefix_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.paddedPolynomial_natDegree_of_top_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.exists_newtonPrefix_factorization_of_splits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.interchange_canonical_of_top_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.interchange_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[exit 0, 6.027 s]

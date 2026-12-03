@@ -1,0 +1,67 @@
+{
+  "run_id": 47057418333,
+  "job_id": 144084337031,
+  "workflow_head_sha": "6611f00423d9f8b495c504b8d876aafe930f01fd",
+  "scope": "Selected unmodified lines from completed hosted Python job log; canonical controls pass and the only failed gate is the stale lakefile receipt hash.",
+  "selected": [
+    {
+      "first_line": 130,
+      "last_line": 131,
+      "lines": [
+        "2026-12-03T07:23:07.2409882Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T07:23:07.2437722Z 4b68d9986bf1fdd86bb9d6044aedd6afa8b3138b"
+      ]
+    },
+    {
+      "first_line": 2137,
+      "last_line": 2163,
+      "lines": [
+        "2026-12-03T07:25:23.7960410Z ##[group]Run set -euo pipefail",
+        "2026-12-03T07:25:23.7960856Z \u001b[36;1mset -euo pipefail\u001b[0m",
+        "2026-12-03T07:25:23.7961452Z \u001b[36;1mcd experiments/higher-summand-growth-20261202-universal-interchange\u001b[0m",
+        "2026-12-03T07:25:23.7962119Z \u001b[36;1mrustc +1.90.0 --version --verbose\u001b[0m",
+        "2026-12-03T07:25:23.7962579Z \u001b[36;1msha256sum experiment.yaml controls.rs\u001b[0m",
+        "2026-12-03T07:25:23.7963509Z \u001b[36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=on -D warnings controls.rs -o \"$RUNNER_TEMP/universal-interchange-controls\"\u001b[0m",
+        "2026-12-03T07:25:23.7964524Z \u001b[36;1mtimeout 60s \"$RUNNER_TEMP/universal-interchange-controls\"\u001b[0m",
+        "2026-12-03T07:25:23.7965229Z \u001b[36;1mgit diff --exit-code -- controls.csv controls-summary.json\u001b[0m",
+        "2026-12-03T07:25:23.8004653Z shell: /usr/bin/bash -e {0}",
+        "2026-12-03T07:25:23.8005102Z env:",
+        "2026-12-03T07:25:23.8005498Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64",
+        "2026-12-03T07:25:23.8006160Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig",
+        "2026-12-03T07:25:23.8006887Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64",
+        "2026-12-03T07:25:23.8007480Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64",
+        "2026-12-03T07:25:23.8008081Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64",
+        "2026-12-03T07:25:23.8008866Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib",
+        "2026-12-03T07:25:23.8009381Z ##[endgroup]",
+        "2026-12-03T07:25:23.8179156Z rustc 1.90.0 (1159e78c4 2025-09-14)",
+        "2026-12-03T07:25:23.8179634Z binary: rustc",
+        "2026-12-03T07:25:23.8180001Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588",
+        "2026-12-03T07:25:23.8180425Z commit-date: 2025-09-14",
+        "2026-12-03T07:25:23.8180744Z host: x86_64-unknown-linux-gnu",
+        "2026-12-03T07:25:23.8181070Z release: 1.90.0",
+        "2026-12-03T07:25:23.8181353Z LLVM version: 20.1.8",
+        "2026-12-03T07:25:23.8204393Z 5fcab82fa44e2f4c922dd7955fc5da595de2d7e415d1183aadfb63a7c269b7b3  experiment.yaml",
+        "2026-12-03T07:25:23.8205321Z 5aaeb79c268ba9d3505b0f6bd415a0cb4e031a5e2c3885b56289ab09384c6af5  controls.rs",
+        "2026-12-03T07:25:24.8277226Z PASS: 4300 canonical interchange cases, 2700 repeated-product checks, 100 tail checks, 108 determinant checks, 5 negative controls, 2 assumption controls"
+      ]
+    },
+    {
+      "first_line": 2404,
+      "last_line": 2414,
+      "lines": [
+        "2026-12-03T07:25:42.4732216Z {",
+        "2026-12-03T07:25:42.4733078Z   \"status\": \"failed\",",
+        "2026-12-03T07:25:42.4733520Z   \"scope\": \"artifact consistency only; not a fresh Lean build or closure replay\",",
+        "2026-12-03T07:25:42.4733928Z   \"checks\": 457,",
+        "2026-12-03T07:25:42.4734160Z   \"audited_declarations\": 679,",
+        "2026-12-03T07:25:42.4734419Z   \"sweep_systems\": 3005,",
+        "2026-12-03T07:25:42.4734660Z   \"failures\": [",
+        "2026-12-03T07:25:42.4734918Z     \"ic-lean:source_sha256:formal/lakefile.toml\"",
+        "2026-12-03T07:25:42.4735199Z   ]",
+        "2026-12-03T07:25:42.4735381Z }",
+        "2026-12-03T07:25:42.4854340Z ##[error]Process completed with exit code 1."
+      ]
+    }
+  ],
+  "excerpts_sha256": "b1cb80103408b5f67bc893b43d86c90932c4cda0e34a353038f5085b5ec16dbf"
+}

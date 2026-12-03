@@ -1,0 +1,104 @@
+Exploratory failed-draft diagnostics, transcribed from the actual tool outputs.
+These excerpts preserve every reported error from the first two executions.
+The failed source drafts were not frozen; these are not source qualification receipts.
+Both commands were: lake env lean N11PaddedInterchangeDescent.lean
+
+Attempt 1: exit 1
+
+N11PaddedInterchangeDescent.lean:76:2: error: simp made no progress
+N11PaddedInterchangeDescent.lean:86:2: error: simp made no progress
+N11PaddedInterchangeDescent.lean:98:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∏ i, ?f ↑i
+R : Type u_1
+inst✝ : CommRing R
+alpha : ℕ → R
+d : ℕ
+⊢ newtonPrefix alpha d = ∏ i, (X - C (alpha ↑i))
+N11PaddedInterchangeDescent.lean:134:4: error: invalid 'calc' step, left-hand side is
+  (Multiset.map (fun a => X - C a) p.roots).prod : @Polynomial K DivisionSemiring.toSemiring
+but is expected to be
+  C p.leadingCoeff : @Polynomial K DivisionSemiring.toSemiring
+N11PaddedInterchangeDescent.lean:139:4: error: invalid 'calc' step, right-hand side is
+  ∏ i, (X - C (alpha ↑i)) : @Polynomial K DivisionSemiring.toSemiring
+but is expected to be
+  C
+    (C p.leadingCoeff *
+        (Multiset.map (fun a => X - C a) p.roots).prod).leadingCoeff : @Polynomial K DivisionSemiring.toSemiring
+N11PaddedInterchangeDescent.lean:200:2: error: type mismatch, term
+  h
+after simplification has type
+  (paddedResultant (2 * d) 2
+      (interchangeLeftInner d
+          (fun i =>
+            (MvPolynomial.eval₂Hom (Int.castRingHom R) (Sum.elim F (Sum.elim L fun ij => Q ij.1 ij.2)))
+              (MvPolynomial.X (Sum.inl i)))
+          fun i j =>
+          (MvPolynomial.eval₂Hom (Int.castRingHom R) (Sum.elim F (Sum.elim L fun ij => Q ij.1 ij.2)))
+            (MvPolynomial.X (Sum.inr (Sum.inr (i, j))))).coeff
+      fun j =>
+      (MvPolynomial.eval₂Hom (Int.castRingHom R) (Sum.elim F (Sum.elim L fun ij => Q ij.1 ij.2)))
+        (MvPolynomial.X (Sum.inr (Sum.inl j)))) =
+    paddedResultant d 4
+      (fun i =>
+        (MvPolynomial.eval₂Hom (Int.castRingHom R) (Sum.elim F (Sum.elim L fun ij => Q ij.1 ij.2)))
+          (MvPolynomial.X (Sum.inl i)))
+      (paddedResultant 2 2
+          (interchangeQz fun i j =>
+            (MvPolynomial.eval₂Hom (Int.castRingHom R) (Sum.elim F (Sum.elim L fun ij => Q ij.1 ij.2)))
+              (MvPolynomial.X (Sum.inr (Sum.inr (i, j)))))
+          fun j =>
+          C
+            ((MvPolynomial.eval₂Hom (Int.castRingHom R) (Sum.elim F (Sum.elim L fun ij => Q ij.1 ij.2)))
+              (MvPolynomial.X (Sum.inr (Sum.inl j))))).coeff : Prop
+but is expected to have type
+  paddedResultant (2 * d) 2 (interchangeLeftInner d F Q).coeff L =
+    paddedResultant d 4 F (paddedResultant 2 2 (interchangeQz Q) fun j => C (L j)).coeff : Prop
+
+Attempt 2: exit 1
+
+N11PaddedInterchangeDescent.lean:137:10: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∏ i, ?f ↑i
+K : Type u_1
+inst✝ : Field K
+p : K[X]
+d : ℕ
+hd : p.natDegree = d
+hs : Splits (RingHom.id K) p
+hcard : p.roots.toEnumFinset.card = d
+e : Fin d ≃ { x // x ∈ p.roots.toEnumFinset } := (Finset.equivFinOfCardEq hcard).symm
+alpha : ℕ → K := fun i => if h : i < d then (↑(e ⟨i, h⟩)).1 else 0
+halpha : ∀ (i : Fin d), alpha ↑i = (↑(e i)).1
+⊢ (Multiset.map (fun a => X - C a) p.roots).prod = ∏ i, (X - C (↑i).1)
+N11PaddedInterchangeDescent.lean:201:2: error: type mismatch, term
+  h
+after simplification has type
+  (paddedResultant (2 * d) 2
+      (interchangeLeftInner d
+          (fun i =>
+            (MvPolynomial.eval₂Hom (Int.castRingHom R) (Sum.elim F (Sum.elim L fun ij => Q ij.1 ij.2)))
+              (MvPolynomial.X (Sum.inl i)))
+          fun i j =>
+          (MvPolynomial.eval₂Hom (Int.castRingHom R) (Sum.elim F (Sum.elim L fun ij => Q ij.1 ij.2)))
+            (MvPolynomial.X (Sum.inr (Sum.inr (i, j))))).coeff
+      fun j =>
+      (MvPolynomial.eval₂Hom (Int.castRingHom R) (Sum.elim F (Sum.elim L fun ij => Q ij.1 ij.2)))
+        (MvPolynomial.X (Sum.inr (Sum.inl j)))) =
+    paddedResultant d 4
+      (fun i =>
+        (MvPolynomial.eval₂Hom (Int.castRingHom R) (Sum.elim F (Sum.elim L fun ij => Q ij.1 ij.2)))
+          (MvPolynomial.X (Sum.inl i)))
+      (paddedResultant 2 2
+          (interchangeQz fun i j =>
+            (MvPolynomial.eval₂Hom (Int.castRingHom R) (Sum.elim F (Sum.elim L fun ij => Q ij.1 ij.2)))
+              (MvPolynomial.X (Sum.inr (Sum.inr (i, j)))))
+          fun j =>
+          C
+            ((MvPolynomial.eval₂Hom (Int.castRingHom R) (Sum.elim F (Sum.elim L fun ij => Q ij.1 ij.2)))
+              (MvPolynomial.X (Sum.inr (Sum.inl j))))).coeff : Prop
+but is expected to have type
+  paddedResultant (2 * d) 2 (interchangeLeftInner d F Q).coeff L =
+    paddedResultant d 4 F (paddedResultant 2 2 (interchangeQz Q) fun j => C (L j)).coeff : Prop
+
+Failed draft axiom audits included sorryAx introduced by elaboration error recovery.
+They are superseded by the complete exit-0 log in compile.log, where all 13
+declarations have only propext, Classical.choice, and Quot.sound.

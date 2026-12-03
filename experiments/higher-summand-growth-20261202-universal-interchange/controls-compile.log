@@ -1,0 +1,3 @@
+$ /workspace/scratch/0fa0dde44471/runtime/rust-1.90.0/bin/rustc --edition=2021 -O -C overflow-checks=on -D warnings controls.rs -o /tmp/lfd-interchange-controls
+
+[exit 0, 0.849932 s]

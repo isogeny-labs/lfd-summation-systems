@@ -1,0 +1,71 @@
+updmap will read the following updmap.cfg files (in precedence order):
+  /tmp/lfd-offline-texfmt/updmap.cfg
+updmap may write changes to the following updmap.cfg file:
+  /tmp/lfd-offline-texfmt/updmap.cfg
+dvips output dir: "/tmp/lfd-offline-texfmt/maps"
+pdftex output dir: "/tmp/lfd-offline-texfmt/maps"
+dvipdfmx output dir: "/tmp/lfd-offline-texfmt/maps"
+
+updmap is creating new map files
+using the following configuration:
+  LW35 font names                  : URWkb (default)
+  prefer outlines                  : true (/tmp/lfd-offline-texfmt/updmap.cfg)
+  texhash enabled                  : false
+  download standard fonts (dvips)  : true (/tmp/lfd-offline-texfmt/updmap.cfg)
+  download standard fonts (pdftex) : true (/tmp/lfd-offline-texfmt/updmap.cfg)
+  jaEmbed replacement string       : noEmbed (default)
+  jaVariant replacement string     : <empty> (default)
+  scEmbed replacement string       : noEmbed (default)
+  tcEmbed replacement string       : noEmbed (default)
+  koEmbed replacement string       : noEmbed (default)
+  create a mapfile for pxdvi       : false (default)
+
+Scanning for LW35 support files  [  3 files]
+Scanning for MixedMap entries    [  0 files]
+Scanning for KanjiMap entries    [  0 files]
+Scanning for Map entries         [  7 files]
+
+Generating output for dvipdfmx...
+Generating output for ps2pk...
+Generating output for dvips...
+Generating output for pdftex...
+
+Files generated:
+  /tmp/lfd-offline-texfmt/maps:
+       15758 2026-12-02 23:20:36 builtin35.map
+       21231 2026-12-02 23:20:36 download35.map
+       74040 2026-12-02 23:20:36 psfonts_pk.map
+       74040 2026-12-02 23:20:36 psfonts_t1.map
+       74035 2026-12-02 23:20:36 ps2pk.map
+       74040 2026-12-02 23:20:36 psfonts.map = psfonts_t1.map
+  /tmp/lfd-offline-texfmt/maps:
+       74041 2026-12-02 23:20:36 pdftex_dl14.map
+       72376 2026-12-02 23:20:36 pdftex_ndl14.map
+       74041 2026-12-02 23:20:36 pdftex.map = pdftex_dl14.map
+  /tmp/lfd-offline-texfmt/maps:
+         278 2026-12-02 23:20:36 kanjix.map
+
+*************************************************************
+*                                                           *
+* WARNING: you are switching to updmap's per-user mappings. *
+*         Please read the following warnings!               *
+*                                                           *
+*************************************************************
+
+You have run updmap-user (as opposed to updmap-sys) for the first time;
+this has created configuration files which are local to your personal account.
+
+From now on, any changes in system map files will *not* be automatically
+reflected in your files; furthermore, running updmap-sys (as is done
+automatically) will no longer have any effect for you.
+
+As a consequence, you yourself have to rerun updmap-user yourself after
+any change in the *system* directories! For example, if a new font
+package is added or existing mappings change, which happens frequently.
+See https://tug.org/texlive/scripts-sys-user.html for details.
+
+If you want to undo this, remove the files mentioned above.
+
+(Run updmap --help for full documentation of updmap.)
+
+Transcript written on: /tmp/lfd-offline-texfmt/web2c/updmap.log

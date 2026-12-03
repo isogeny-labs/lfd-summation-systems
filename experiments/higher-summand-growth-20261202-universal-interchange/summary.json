@@ -1,0 +1,113 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/N11PaddedInterchangeDescent.olean",
+    "N11PaddedInterchangeDescent.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 6.027,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/N11PaddedInterchangeDescent.lean",
+  "source_sha256": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da",
+  "source_git_blob_sha1": "b48a5cf9f60fdb837d7d29294538fb89ac8e6ef4",
+  "direct_project_dependency_sha256": {
+    "N8PaddedResultantProbe.lean": "d0cd53abf07db5b6fd1e5cb8fd44e6f9a20c626bf822272fab0ec1f6dc983e08",
+    "N9PaddedRootProduct.lean": "ee9dfd2a7457ed74ee90702c8fe8cf45e8c2cdd33c804757f458795bd89b5e4d",
+    "N10PaddedInterchangeProbe.lean": "da12321091ea184113b65339f8869a0761aeeb05d1934fd95baa00ef66fecead"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "d1830b014ebd88461455bdd19f639b5bce120bb4243c34abe62eca4e6cb3e08b",
+  "declaration_count": 13,
+  "declaration_axioms": {
+    "HigherSummandPaddedProbe.map_paddedPolynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.map_interchangeQw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.map_interchangeQz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.map_interchangeLeftInner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.map_interchangeRightInner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.map_interchangeCanonicalInner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.map_interchangeLeft": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.map_interchangeCanonicalRight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.newtonPrefix_eq_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.paddedPolynomial_natDegree_of_top_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.exists_newtonPrefix_factorization_of_splits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.interchange_canonical_of_top_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.interchange_canonical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  },
+  "registered_integration": {
+    "command": [
+      "lake",
+      "build",
+      "PaddedResultantProof"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 11.959,
+    "lakefile_sha256": "3154dd0b93c15834d46e4d0a649f1418d74324957b39dc325e850663df92a4ec",
+    "source_sha256": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da",
+    "integration_log_sha256": "0162b3a9c52e649a2dc260e53bf7279b7a9c2d7cf77f0cad5f39809d106d299d"
+  }
+}
