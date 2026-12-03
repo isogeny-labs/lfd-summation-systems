@@ -134,3 +134,31 @@ cat "$replayOut/explicit-map-run.log"
 test "$(tail -n 1 "$replayOut/explicit-map-run.log")" = 'PASS exact rational identities 3; wrong identity mutations 6; double-double orientations 6+6; degree-two residue gates 3; exceptional charts 12; slopes 3+3'
 sha256sum "$replayOut"/explicit-map-*.log "$replayOut"/explicit-map-*.txt > "$replayOut/explicit-map-outputs.sha256"
 cat "$replayOut/explicit-map-input.sha256" "$replayOut/explicit-map-outputs.sha256"
+
+# Separate regular-lift archive gate; all preceding checks are unchanged.
+liftSource=docs/session-logs/2026-12-02-jacobian-regular-lift-replay.rs
+liftBlob=$(git hash-object "$liftSource")
+printf '%s\n' "$liftBlob" > "$replayOut/regular-lift-git-blob.txt"
+test "$liftBlob" = 2aa88ccada6726484e755cc1bf02893feeb155e0
+sha256sum "$liftSource" "$replayReceipt" > "$replayOut/regular-lift-input.sha256"
+if rustc +1.85.1 --edition=2021 -D warnings -C overflow-checks=yes -C opt-level=2 \
+    "$liftSource" -o "$replayOut/regular-lift" > "$replayOut/regular-lift-compile.log" 2>&1; then
+  printf '0\n' > "$replayOut/regular-lift-compile-status.txt"
+else
+  status=$?
+  printf '%s\n' "$status" > "$replayOut/regular-lift-compile-status.txt"
+  cat "$replayOut/regular-lift-compile.log"
+  exit "$status"
+fi
+if timeout 120s "$replayOut/regular-lift" > "$replayOut/regular-lift-run.log" 2>&1; then
+  printf '0\n' > "$replayOut/regular-lift-run-status.txt"
+else
+  status=$?
+  printf '%s\n' "$status" > "$replayOut/regular-lift-run-status.txt"
+  cat "$replayOut/regular-lift-run.log"
+  exit "$status"
+fi
+cat "$replayOut/regular-lift-run.log"
+test "$(tail -n 1 "$replayOut/regular-lift-run.log")" = 'PASS: 813 regular lifts, three predicted archive columns and six wrong-column controls; dimension-two only'
+sha256sum "$replayOut"/regular-lift-*.log "$replayOut"/regular-lift-*.txt > "$replayOut/regular-lift-outputs.sha256"
+cat "$replayOut/regular-lift-input.sha256" "$replayOut/regular-lift-outputs.sha256"
