@@ -7,10 +7,10 @@
     369
   ],
   "source_head": "9585e1e967a71c9aa57a0c1a5c54770649803cff",
-  "standing": "six source-bound hosted small-control tests passed; guarded projection control source published, new tests pending; proposal standing",
+  "standing": "eight source-bound hosted small-control tests passed across two runs; replacement-fold meter written only; proposal standing",
   "control_blob": "ebe71bfd30537b3d1cbce0c839d621116339d0cf",
   "control_commit": "ea97edb91b7684c35c851713d246948ef5ff7399",
-  "report_blob": "4f37ce0e7502821910403fd5436f18f9927b6da9",
+  "report_blob": "8775c7112ec4ea49a28d240ed6cd032aabda389d",
   "randomization": {
     "randomized": false,
     "seeds": []
@@ -24,8 +24,8 @@
   },
   "new_execution": false,
   "independent_review": false,
-  "compiler": "Rust 1.90.0 hosted qualification passed for controls.rs only; local unavailable",
-  "next": "Obtain exact new source-bound hosted compaction receipt; independent review, real carry fixtures and complete meter, #366 dependency resolution; no frozen execution until admitted.",
+  "compiler": "Rust 1.90.0 hosted qualification passed for controls.rs and active_projection_controls.rs; no new local compilation",
+  "next": "Qualify replacement fold with matched old/new counters, masked W1, guard/overflow/refusal and actual-carry fixtures; independent review and #366 dependency resolution; no frozen execution until admitted.",
   "remaining": [
     "signed numerator",
     "precisions 4-6",
@@ -36,7 +36,7 @@
     "relation yield",
     "complete transfer cost"
   ],
-  "ownership": "bounded writer released after final tracking update; draft remains",
+  "ownership": "bounded writer active pending final tracking update",
   "runtime": {
     "model": "GPT-6.2 family",
     "effort": "unknown",
@@ -84,9 +84,27 @@
     "blob": "ade84d1a413f700074a1e04ab2d5f7e0061e9aaa",
     "source_commit": "79d0cbed22881372a466566085c488f21306f3a2",
     "cases_prepared": 32768,
-    "executed": false,
+    "executed": true,
     "seed_manifest": [],
     "guard": 32767,
-    "scope": "standalone small controls only"
+    "scope": "standalone small controls only",
+    "receipt": {
+      "head": "7f2d574467abf04ade21df88aefccc96e21f5250",
+      "run": 47108104717,
+      "job": 144259372144,
+      "step": 29,
+      "passed": 2,
+      "failed": 0,
+      "source_sha256": "699ad020436f02fe1cc2838e9f4b8adc06bc867c34f9742b691170cf7337fcd4",
+      "receipt_blob": "aee08d29a27fddba86a66775629df5d582b08270"
+    }
+  },
+  "replacement_fold": {
+    "standing": "conditional written schedule, unimplemented",
+    "delta": "n+1+5*q_active",
+    "max_active_partial": 56385,
+    "remaining_at_limit": 1,
+    "actual_active": null,
+    "source_blob": "ad67706b51d7bbc64b7feb30a88163217ff4f08f"
   }
 }
