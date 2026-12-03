@@ -263,6 +263,16 @@ jobs:
           rustc +1.90.0 --version --verbose
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-active-projection-controls"
           timeout 90s "$RUNNER_TEMP/ecc2k130-active-projection-controls" --nocapture --test-threads=1
+      - name: ECC2K matched replacement fold small controls (no frozen graphs)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-order31-scc-controls-20261203/replacement_fold_controls.rs
+          test "$(git hash-object "$src")" = a8c89da456a1b3552606e8fd3622099e1068f007
+          sha256sum "$src"
+          rustc +1.90.0 --version --verbose
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-replacement-fold-controls"
+          timeout 90s "$RUNNER_TEMP/ecc2k130-replacement-fold-controls" --nocapture --test-threads=1
       - name: ECC2K packed count-only projection small controls (no frozen graphs)
         timeout-minutes: 3
         run: |
