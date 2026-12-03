@@ -284,6 +284,16 @@ jobs:
           rustc +1.90.0 --version --verbose
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-active-projection-controls"
           timeout 90s "$RUNNER_TEMP/ecc2k130-active-projection-controls" --nocapture --test-threads=1
+      - name: ECC2K actual-carry replacement fold small fixtures (no new frozen census)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+          test "$(git hash-object "$src")" = df32250cdd61f35ebabcba9c7a8e55bdcb90f512
+          sha256sum "$src"
+          rustc +1.90.0 --version --verbose
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-actual-carry-fold"
+          timeout 90s "$RUNNER_TEMP/ecc2k130-actual-carry-fold" --nocapture --test-threads=1
       - name: ECC2K matched replacement fold small controls (no frozen graphs)
         timeout-minutes: 3
         run: |

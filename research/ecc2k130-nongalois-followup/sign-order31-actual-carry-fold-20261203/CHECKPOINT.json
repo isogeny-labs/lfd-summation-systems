@@ -1,0 +1,51 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 374,
+  "branch": "research/ecc2k130-actual-carry-fold-20261203",
+  "base": "9e1170fd064c2319a1de103585f82dc74aadd3e4",
+  "source_prs": [
+    366,
+    369,
+    371
+  ],
+  "prior_closures": [
+    84,
+    159,
+    176
+  ],
+  "standing": "proposal; actual-carry matched controls prepared, no execution receipt",
+  "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+  "source_commit": "e4e9b6ee6add03990fdd0083d2f07eb02e1cab72",
+  "report_blob": "05e7fe0335d9681fcd4406c5111cbf2fa0b40cd0",
+  "workflow_blob": "319a8e9b1149ceb44e56cf3d00691a1157cfea18",
+  "fixtures": 64,
+  "seed_manifest": [],
+  "executed": false,
+  "independent_review": false,
+  "coverage": null,
+  "limits": {
+    "states": 200000,
+    "edges_per_array": 2000000,
+    "graph_visits": 20000000,
+    "polynomial_pairs": 20000000,
+    "seconds": 90
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1,
+    "paid_compute": false
+  },
+  "next": "Obtain source-bound hosted CI logs; retain failures including mixed-coverage refusal; independently review, fix if necessary, then price complete downstream consumers before separately admitted frozen census.",
+  "remaining": [
+    "signed numerator",
+    "precisions 4-6",
+    "full symmetric lift",
+    "frozen Weil match",
+    "target action",
+    "evaluatable map",
+    "relation yield",
+    "complete transfer cost"
+  ]
+}
