@@ -1,0 +1,47 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "pr": 364,
+  "source_pr": 363,
+  "source_commit": "e2f4ed2c059b36d697733cae11f6226f39d79e21",
+  "source_blob": "afd28219efd171c816dd3cd64ec02ea6c177e0a0",
+  "source_path": "research/ecc2k130-nongalois-followup/sign-order31-packed-count-20261202/packed.rs",
+  "predecessor_blob": "fe88b53b142e6ef4bd74ca10fb02618f33993625",
+  "source_merged_as": "74509d4b1d7a78c173c833f6ccc771603c13ab12",
+  "standing": "uncompiled small-control implementation; no production integration",
+  "report": "research/ecc2k130-nongalois-followup/sign-order31-packed-count-20261202/REPORT.md",
+  "planned": {
+    "rust": "1.90.0",
+    "test_functions": 4,
+    "matched_invocations": 35840,
+    "hand_graphs": 7,
+    "seed_manifest": [],
+    "timeout_seconds": 90
+  },
+  "limits": {
+    "states": 200000,
+    "allocated_edges_per_array": 2000000,
+    "cumulative_graph_visits": 20000000,
+    "polynomial_pairs": 20000000
+  },
+  "new_execution": false,
+  "independent_review": false,
+  "ownership": "bounded writer released on evidence publication; draft retained pending receipt",
+  "next": "recover exact hosted receipt; review deficit handling, aggregate-edge uniqueness and actual capacities before production integration; no frozen graph or trace execution",
+  "remaining": [
+    "signed numerator",
+    "precision 4-6",
+    "symmetric lift",
+    "frozen Weil match",
+    "target action",
+    "evaluatable map",
+    "relation yield",
+    "total transfer cost"
+  ],
+  "runtime": {
+    "model": "GPT-6.2 family",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1,
+    "paid_compute": false
+  }
+}
