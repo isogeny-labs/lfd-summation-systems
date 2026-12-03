@@ -232,6 +232,27 @@ jobs:
       - name: ECC2K order-31 valuation-aware carry preflight (no high-degree traces)
         timeout-minutes: 6
         run: bash research/ecc2k130-nongalois-followup/sign-order31-valuation-preflight-20261202/verify.sh "$RUNNER_TEMP/order31-valuation"
+      - name: ECC2K small fused SCC compaction and slack counts (no frozen graphs)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/fused_compaction.rs
+          test "$(git hash-object "$src")" = fe88b53b142e6ef4bd74ca10fb02618f33993625
+          sha256sum "$src"
+          rustc +1.90.0 --version --verbose
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-fused-compaction"
+          timeout 90s "$RUNNER_TEMP/ecc2k130-fused-compaction" --nocapture --test-threads=1
+      - name: ECC2K bounded core-excursion determinant oracle (no frozen traces)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/oracle.rs
+          test "$(git hash-object "$src")" = 0e6c10355109fe9874e9cacefab1286e7523abca
+          sha256sum "$src"
+          rustc +1.90.0 --version --verbose
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-excursion-oracle"
+          timeout 90s "$RUNNER_TEMP/ecc2k130-excursion-oracle" --nocapture --test-threads=1
+          echo 'PASS: bounded core-excursion determinant oracle (not a target cover verdict)'
       - name: Saved hashes, audit report, sweep counts, submission abstract and PDF metadata
         # Before the steps below, which rewrite a timing field and redraw figures in the checkout.
         run: |

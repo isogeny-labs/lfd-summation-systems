@@ -454,3 +454,58 @@ fn frozen_acceptance_composes_fractional_controls() {
     assert!(!member(&corrupt));
     assert!(!verifier.accepts(&corrupt,&good_degree));
 }
+
+
+// Separate bounded-certificate gate. This does not change the general
+// acceptance contract or the immutable model/controls. No degree <=58
+// witness is supplied. The cutoff is inclusive and applies to the
+// polarization coefficient, not an independently constructed curve map.
+fn degree58_cutoff(q: &BigInt) -> bool {
+    q >= &BigInt::from(1) && q <= &BigInt::from(58)
+}
+
+impl FrozenAcceptance {
+    fn accepts_degree58(&self, n: &[Q], claimed: &BigInt) -> bool {
+        if !degree58_cutoff(claimed) || !self.accepts(n, claimed) {
+            return false;
+        }
+        // The general predicate has already checked exact positive degree,
+        // recurrence-based membership and nonzero action (and valuation).
+        // Bind a second membership check directly to the frozen generator.
+        let g = paired(&row_field(MODEL, "generator_numerator", 260).unwrap());
+        let d = BigInt::from(263);
+        assert_eq!(g[0].0, BigInt::from(1));
+        let k = rem(&n[0].0, &d);
+        let direct = n.len() == 130 && n.iter().zip(&g).all(|(x,v)| {
+            rem(&(&x.0 - &k*&v.0), &d) == BigInt::from(0)
+                && rem(&(&x.1 - &k*&v.1), &d) == BigInt::from(0)
+        });
+        // Distinct contraction order, same frozen model. If the independent
+        // integral/positive-degree assertions fail, qualification fails;
+        // this test harness is not an exception-safe public verifier API.
+        direct && &cartan_degree_control(n, &self.w) == claimed
+    }
+}
+
+#[test]
+fn degree58_gate_rejects_archived_and_unqualified_inputs() {
+    // Scalar-only boundary control: not a positive mathematical witness.
+    for (q, expected) in [(-1,false),(0,false),(1,true),(57,true),
+                         (58,true),(59,false),(1163,false)] {
+        assert_eq!(degree58_cutoff(&BigInt::from(q)), expected);
+    }
+    let verifier = FrozenAcceptance::load(MODEL,C).unwrap();
+    let n = paired(&quoted_row(F0,
+        "best_good_numerator_over_263_1_alpha_over_zeta",260).unwrap());
+    let old = BigInt::from(1163);
+    assert!(verifier.accepts(&n,&old)); // existing accepted positive control
+    assert!(!verifier.accepts_degree58(&n,&old)); // honest but above cutoff
+    assert!(!verifier.accepts_degree58(&n,&BigInt::from(58))); // false claim
+    let mut corrupt = n.clone();
+    corrupt[1].0 += BigInt::from(1);
+    assert!(!verifier.accepts_degree58(&corrupt,&BigInt::from(58)));
+    assert!(!verifier.accepts_degree58(&[],&BigInt::from(58)));
+    let zero = vec![Q::int(0);130];
+    assert!(!verifier.accepts_degree58(&zero,&BigInt::from(0)));
+    assert!(!verifier.accepts_degree58(&zero,&BigInt::from(58)));
+}
