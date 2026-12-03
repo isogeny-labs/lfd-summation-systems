@@ -181,3 +181,63 @@ fn higher_degree_vanishes_and_mod_four_counter_wraps() {
     assert_eq!(&p[..3],&expected);
     assert_eq!(&p[3..],&[0,0]);
 }
+
+#[test]
+fn weighted_three_edge_slack_filter() {
+    // No assumption on odd unit beyond the frozen local slack inequality.
+    for j in 1..=2u8 { for h in 1..=2u8 {
+        for b in 1..8u8 { for n in 1..8u8 { for c in 1..8u8 {
+            let sl=[slack(b,0,j),slack(n,j,h),slack(c,h,0)];
+            if sl.iter().any(|&x|x<0) {continue;}
+            let direct=((u16::from(b)*u16::from(n)*u16::from(c))%8) as u8;
+            assert_eq!(direct,if sl==[0,0,0]{4}else{0});
+        }}}
+    }}
+}
+type Coord=[i32;2];
+fn exponent(u:Coord,v:Coord)->Coord { [2*v[0]-u[0],2*v[1]-u[1]] }
+fn lookup(poly:&[(Coord,u8)], e:Coord, m:&mut Meter)->Result<u8,Refused> {
+    // A negative exponent is absent, and not converted to unsigned.
+    m.charge(1)?;
+    if e.iter().any(|&x|x<0) {return Ok(0);}
+    for &(key,x) in poly {m.charge(1)?;if key==e {return Ok(x);}}
+    Ok(0)
+}
+fn reciprocal(u:Coord,v:Coord,du:u8,dv:u8,x:u8,poly:&[(Coord,u8)],m:&mut Meter)->Result<u8,Refused> {
+    m.charge(1)?;
+    let s=slack(x,du,dv);
+    assert!(s>=0 && du>0 && dv>0);
+    if s>0 {return Ok(0);}
+    m.charge(1)?;
+    let y=lookup(poly,exponent(v,u),m)?;
+    if y==0 {return Ok(0);}
+    m.charge(1)?;
+    let t=slack(y,dv,du);
+    assert!(t>=0);
+    let product=x*y%8;
+    assert_eq!(product,if t==0 {4}else{0});
+    Ok(u8::from(product==4))
+}
+#[test]
+fn translated_fixed_axis_reverse_lookup() {
+    // Deficiencies of u=(1,4), v=(2,4) are 2,1. Translating
+    // the first coordinate by multiples of four preserves both
+    // deficiencies and the coefficient lattice at precision three.
+    for shift in [0,4,8] {
+        let u=[1+shift,4];let v=[2+shift,4];
+        let poly=[(exponent(u,v),4),(exponent(v,u),3)];
+        let mut m=Meter{used:0,cap:20_000_000};
+        assert_eq!(reciprocal(u,v,2,1,4,&poly,&mut m).unwrap(),1);
+        let mut exact=Meter{used:0,cap:m.used};
+        assert_eq!(reciprocal(u,v,2,1,4,&poly,&mut exact).unwrap(),1);
+        let mut below=Meter{used:0,cap:m.used-1};
+        assert_eq!(reciprocal(u,v,2,1,4,&poly,&mut below),Err(Refused));
+        let mut m=Meter{used:0,cap:20_000_000};
+        assert_eq!(reciprocal(v,u,1,2,3,&poly,&mut m).unwrap(),1);
+    }
+    let mut m=Meter{used:0,cap:20_000_000};
+    // Equal deficiency two: coefficient valuation one would be
+    // necessary for slack zero, but the negative reverse exponent
+    // is absent irrespective of the forward coefficient.
+    assert_eq!(reciprocal([1,4],[3,4],2,2,2,&[],&mut m).unwrap(),0);
+}
