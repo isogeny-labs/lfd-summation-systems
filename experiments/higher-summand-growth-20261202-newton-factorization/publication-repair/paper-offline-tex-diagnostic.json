@@ -1,0 +1,48 @@
+{
+  "phase": "diagnostic replay of canonical compile commands; not accepted publication build",
+  "passes": [
+    {
+      "command": [
+        "/usr/bin/pdflatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-output-directory",
+        "/tmp/lfd-offline-tex-diagnostic",
+        "curve-lfd-bounds.tex"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.513
+    },
+    {
+      "command": [
+        "/usr/bin/pdflatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-output-directory",
+        "/tmp/lfd-offline-tex-diagnostic",
+        "curve-lfd-bounds.tex"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.909
+    },
+    {
+      "command": [
+        "/usr/bin/pdflatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-output-directory",
+        "/tmp/lfd-offline-tex-diagnostic",
+        "curve-lfd-bounds.tex"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.807
+    }
+  ],
+  "warnings": [
+    "Package epstopdf Warning: Shell escape feature is not enabled."
+  ],
+  "overfull_boxes": 0
+}

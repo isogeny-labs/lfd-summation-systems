@@ -1,0 +1,23 @@
+{
+  "final_pdf_sha256": "bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3",
+  "reviewed_lm_pdf_sha256": "6b0e287b33d41cfc2d2d16d064daf78ea24ce86e798d8ccc6e60b866a330f937",
+  "differences": [
+    {
+      "page": 4,
+      "groups": [
+        {
+          "kind": "replace",
+          "reviewed_lm": "\u0000",
+          "final": "(\n"
+        },
+        {
+          "kind": "replace",
+          "reviewed_lm": "\u0001",
+          "final": ")"
+        }
+      ]
+    }
+  ],
+  "all_other_pages_exactly_same_extracted_text": true,
+  "note": "Only the one CMEX8 pair gains the original parentheses Unicode labels. Earlier source comparison/classification applies to the remaining text."
+}

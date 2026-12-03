@@ -1,0 +1,26 @@
+{
+  "phase": "source receipt binding pending coordinator verification",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "scripts/build_ic_curve_paper.py"
+  ],
+  "environment_overrides": {
+    "PATH": "/usr/bin:/bin",
+    "TEXMFCNF": "/usr/share/texlive/texmf-dist/web2c",
+    "TEXMF": "{/tmp/lfd-offline-texfmt,/usr/share/texlive/texmf-dist,/usr/share/texmf}",
+    "TEXMFDBS": "",
+    "TEXMFVAR": "/tmp/lfd-offline-texfmt",
+    "TEXMFCONFIG": "/tmp/lfd-offline-texfmt",
+    "TEXFORMATS": "/tmp/lfd-offline-texfmt//",
+    "MFBASES": "/tmp/lfd-offline-texfmt//",
+    "VARTEXFONTS": "/tmp/lfd-offline-texfmt/fonts",
+    "TEXFONTMAPS": "/tmp/lfd-offline-texfmt/maps//:"
+  },
+  "exit_code": 1,
+  "wall_seconds": 17.572,
+  "lean_receipt_sha256_before": "4223fae7c176d363f5c4fec1a80f1cd18f56f5abed439aebb60a40e229054622",
+  "lean_receipt_sha256_after": "4223fae7c176d363f5c4fec1a80f1cd18f56f5abed439aebb60a40e229054622",
+  "receipt_unchanged_during_build": true,
+  "pdf_sha256": "59ffec43bbd0fd56038a18db2938955f2a5014e9fcdc255ac390fcaaaa67e048",
+  "build_log_sha256": "c4e20ca7ded63f8428dd126a250c5fdec929de2617ecb678d65750c31362f499"
+}

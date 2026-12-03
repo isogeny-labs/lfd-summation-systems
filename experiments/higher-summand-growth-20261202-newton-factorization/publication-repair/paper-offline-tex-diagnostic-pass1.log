@@ -1,0 +1,2654 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+entering extended mode
+(./curve-lfd-bounds.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.de
+f)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex)) (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarytopaths.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarypositioning.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryshapes.geometric.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshape
+s.geometric.code.tex))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(./curve-sweep-data.tex) (./solving-degree-data.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+No file curve-lfd-bounds.aux.
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+
+Package epstopdf Warning: Shell escape feature is not enabled.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+
+LaTeX Warning: Citation `semaev' on page 1 undefined on input line 74.
+
+
+LaTeX Warning: Reference `sec:related' on page 1 undefined on input line 81.
+
+
+LaTeX Warning: Citation `pkm' on page 1 undefined on input line 85.
+
+
+LaTeX Warning: Citation `gg' on page 1 undefined on input line 85.
+
+
+LaTeX Warning: Citation `pkm' on page 1 undefined on input line 88.
+
+
+LaTeX Warning: Citation `ky' on page 1 undefined on input line 89.
+
+
+LaTeX Warning: Citation `kw19' on page 1 undefined on input line 89.
+
+
+LaTeX Warning: Reference `sec:ffd' on page 1 undefined on input line 90.
+
+
+LaTeX Warning: Citation `hky15' on page 1 undefined on input line 91.
+
+
+LaTeX Warning: Citation `hkyy' on page 1 undefined on input line 92.
+
+
+LaTeX Warning: Citation `hkyy' on page 1 undefined on input line 95.
+
+
+[1{/tmp/lfd-offline-texfmt/maps/pdftex.map}]
+
+LaTeX Warning: Reference `sec:meaning' on page 2 undefined on input line 110.
+
+
+LaTeX Warning: Reference `app:lean' on page 2 undefined on input line 114.
+
+
+LaTeX Warning: Reference `app:methods' on page 2 undefined on input line 116.
+
+
+LaTeX Warning: Reference `sec:depth14' on page 2 undefined on input line 119.
+
+
+LaTeX Warning: Reference `sec:depth14' on page 2 undefined on input line 122.
+
+
+LaTeX Warning: Reference `rem:binarydraft' on page 2 undefined on input line 12
+4.
+
+
+LaTeX Warning: Reference `sec:bounds' on page 2 undefined on input line 128.
+
+
+LaTeX Warning: Reference `thm:chain' on page 2 undefined on input line 130.
+
+
+LaTeX Warning: Reference `cor:m2' on page 2 undefined on input line 131.
+
+
+LaTeX Warning: Reference `tab:bounds' on page 2 undefined on input line 132.
+
+
+LaTeX Warning: Reference `thm:selector' on page 2 undefined on input line 134.
+
+
+LaTeX Warning: Reference `sec:bounds' on page 2 undefined on input line 135.
+
+
+LaTeX Warning: Reference `thm:three' on page 2 undefined on input line 137.
+
+
+LaTeX Warning: Reference `thm:carry' on page 2 undefined on input line 138.
+
+
+LaTeX Warning: Reference `thm:allm' on page 2 undefined on input line 140.
+
+
+LaTeX Warning: Reference `thm:reduction' on page 2 undefined on input line 142.
+
+
+
+LaTeX Warning: Reference `thm:exactsix' on page 2 undefined on input line 143.
+
+
+LaTeX Warning: Reference `thm:restrict' on page 2 undefined on input line 144.
+
+
+LaTeX Warning: Reference `lem:unit' on page 2 undefined on input line 145.
+
+
+LaTeX Warning: Reference `sec:computations' on page 2 undefined on input line 1
+46.
+
+
+LaTeX Warning: Reference `tab:profile' on page 2 undefined on input line 148.
+
+
+LaTeX Warning: Reference `tab:msum' on page 2 undefined on input line 149.
+
+
+LaTeX Warning: Reference `sec:growth' on page 2 undefined on input line 151.
+
+
+LaTeX Warning: Reference `thm:growth' on page 2 undefined on input line 153.
+
+
+LaTeX Warning: Reference `thm:growthfixed' on page 2 undefined on input line 15
+6.
+
+
+LaTeX Warning: Reference `cor:rationalprime' on page 2 undefined on input line 
+157.
+
+
+LaTeX Warning: Reference `prop:nontorsion' on page 2 undefined on input line 15
+9.
+
+
+LaTeX Warning: Reference `cor:growthm' on page 2 undefined on input line 162.
+
+
+LaTeX Warning: Reference `sec:solving' on page 2 undefined on input line 164.
+
+
+LaTeX Warning: Reference `thm:sd' on page 2 undefined on input line 165.
+
+
+LaTeX Warning: Citation `cg' on page 2 undefined on input line 166.
+
+
+LaTeX Warning: Reference `lem:cube' on page 2 undefined on input line 166.
+
+
+LaTeX Warning: Reference `tab:sd' on page 2 undefined on input line 168.
+
+
+[2]
+
+LaTeX Warning: Reference `sec:meaning' on page 3 undefined on input line 170.
+
+
+LaTeX Warning: Reference `sec:conjecture' on page 3 undefined on input line 178
+.
+
+
+LaTeX Warning: Reference `sec:depthsix' on page 3 undefined on input line 185.
+
+
+LaTeX Warning: Reference `sec:sweep' on page 3 undefined on input line 187.
+
+
+LaTeX Warning: Reference `sec:background' on page 3 undefined on input line 190
+.
+
+
+LaTeX Warning: Reference `sec:systems' on page 3 undefined on input line 192.
+
+
+LaTeX Warning: Reference `sec:bounds' on page 3 undefined on input line 193.
+
+
+LaTeX Warning: Reference `sec:computations' on page 3 undefined on input line 1
+94.
+
+
+LaTeX Warning: Reference `sec:growth' on page 3 undefined on input line 196.
+
+
+LaTeX Warning: Reference `sec:solving' on page 3 undefined on input line 197.
+
+
+LaTeX Warning: Reference `sec:meaning' on page 3 undefined on input line 198.
+
+
+LaTeX Warning: Reference `sec:limitations' on page 3 undefined on input line 19
+9.
+
+
+LaTeX Warning: Reference `sec:conclusion' on page 3 undefined on input line 199
+.
+
+
+LaTeX Warning: Reference `app:lean' on page 3 undefined on input line 201.
+
+
+LaTeX Warning: Reference `app:methods' on page 3 undefined on input line 202.
+
+
+LaTeX Warning: Reference `app:growthproof' on page 3 undefined on input line 20
+3.
+
+
+LaTeX Warning: Reference `app:data' on page 3 undefined on input line 204.
+
+
+LaTeX Warning: Reference `app:checks' on page 3 undefined on input line 208.
+
+
+LaTeX Warning: Reference `sec:ic' on page 3 undefined on input line 216.
+
+
+LaTeX Warning: Reference `sec:gb' on page 3 undefined on input line 219.
+
+
+LaTeX Warning: Reference `fig:degrees' on page 3 undefined on input line 221.
+
+
+LaTeX Warning: Reference `sec:ffd' on page 3 undefined on input line 222.
+
+
+LaTeX Warning: Reference `sec:lfd' on page 3 undefined on input line 225.
+
+
+LaTeX Warning: Reference `sec:solving' on page 3 undefined on input line 229.
+
+
+LaTeX Warning: Citation `cg' on page 3 undefined on input line 230.
+
+
+[3]
+
+LaTeX Warning: Reference `thm:growth' on page 4 undefined on input line 263.
+
+
+LaTeX Warning: Citation `cg' on page 4 undefined on input line 277.
+
+
+LaTeX Warning: Citation `pkm' on page 4 undefined on input line 277.
+
+
+LaTeX Warning: Citation `gg' on page 4 undefined on input line 277.
+
+
+LaTeX Warning: Reference `sec:gb' on page 4 undefined on input line 277.
+
+
+LaTeX Warning: Citation `pkm' on page 4 undefined on input line 277.
+
+
+LaTeX Warning: Reference `sec:related' on page 4 undefined on input line 277.
+
+
+LaTeX Warning: Citation `cg' on page 4 undefined on input line 277.
+
+
+LaTeX Warning: Citation `pkm' on page 4 undefined on input line 277.
+
+
+LaTeX Warning: Citation `gg' on page 4 undefined on input line 277.
+
+
+LaTeX Warning: Reference `sec:gb' on page 4 undefined on input line 277.
+
+
+LaTeX Warning: Citation `pkm' on page 4 undefined on input line 277.
+
+
+LaTeX Warning: Reference `sec:related' on page 4 undefined on input line 277.
+
+
+LaTeX Warning: Reference `fig:ic' on page 4 undefined on input line 292.
+
+
+LaTeX Warning: Reference `sec:related' on page 4 undefined on input line 332.
+
+
+LaTeX Warning: Reference `sec:related' on page 4 undefined on input line 332.
+
+
+LaTeX Warning: Citation `semaev' on page 4 undefined on input line 336.
+
+
+LaTeX Warning: Citation `pkm' on page 4 undefined on input line 351.
+
+
+LaTeX Warning: Citation `gaudry09' on page 4 undefined on input line 356.
+
+
+LaTeX Warning: Citation `diem11' on page 4 undefined on input line 357.
+
+
+LaTeX Warning: Citation `fppr' on page 4 undefined on input line 358.
+
+
+LaTeX Warning: Citation `silv' on page 4 undefined on input line 361.
+
+
+LaTeX Warning: Citation `fghr14' on page 4 undefined on input line 363.
+
+
+LaTeX Warning: Citation `ggmp21' on page 4 undefined on input line 363.
+
+
+LaTeX Warning: Reference `sec:presentations' on page 4 undefined on input line 
+364.
+
+
+[4]
+
+LaTeX Warning: Citation `cg' on page 5 undefined on input line 374.
+
+
+LaTeX Warning: Reference `sec:solving' on page 5 undefined on input line 375.
+
+
+LaTeX Warning: Citation `pkm' on page 5 undefined on input line 381.
+
+
+[5]
+
+LaTeX Warning: Citation `ky' on page 6 undefined on input line 415.
+
+
+LaTeX Warning: Reference `fig:degrees' on page 6 undefined on input line 418.
+
+
+LaTeX Warning: Reference `app:lean' on page 6 undefined on input line 421.
+
+
+LaTeX Warning: Reference `sec:computations' on page 6 undefined on input line 4
+22.
+
+
+LaTeX Warning: Citation `hkyy' on page 6 undefined on input line 432.
+
+
+LaTeX Warning: Reference `fig:fall' on page 6 undefined on input line 443.
+
+
+LaTeX Warning: Citation `hkyy' on page 6 undefined on input line 450.
+
+
+LaTeX Warning: Citation `cg' on page 6 undefined on input line 452.
+
+
+LaTeX Warning: Citation `hkyy' on page 6 undefined on input line 453.
+
+
+LaTeX Warning: Citation `cg' on page 6 undefined on input line 454.
+
+
+LaTeX Warning: Reference `sec:future' on page 6 undefined on input line 458.
+
+
+LaTeX Warning: Reference `ex:lfd' on page 6 undefined on input line 507.
+
+
+LaTeX Warning: Reference `sec:depth14' on page 6 undefined on input line 507.
+
+
+LaTeX Warning: Reference `ex:lfd' on page 6 undefined on input line 507.
+
+
+LaTeX Warning: Reference `sec:depth14' on page 6 undefined on input line 507.
+
+
+LaTeX Warning: Citation `semaev' on page 6 undefined on input line 514.
+
+
+LaTeX Warning: Citation `gaudry09' on page 6 undefined on input line 516.
+
+
+LaTeX Warning: Citation `diem11' on page 6 undefined on input line 516.
+
+
+LaTeX Warning: Citation `diem11' on page 6 undefined on input line 518.
+
+
+LaTeX Warning: Citation `pq12' on page 6 undefined on input line 518.
+
+
+LaTeX Warning: Citation `fppr' on page 6 undefined on input line 519.
+
+
+LaTeX Warning: Citation `fhjrv' on page 6 undefined on input line 525.
+
+
+LaTeX Warning: Citation `fghr14' on page 6 undefined on input line 526.
+
+
+LaTeX Warning: Citation `gg' on page 6 undefined on input line 526.
+
+
+LaTeX Warning: Citation `ggmp21' on page 6 undefined on input line 528.
+
+
+[6]
+
+LaTeX Warning: Citation `pkm' on page 7 undefined on input line 533.
+
+
+LaTeX Warning: Citation `hky15' on page 7 undefined on input line 552.
+
+
+LaTeX Warning: Citation `hkyy' on page 7 undefined on input line 553.
+
+
+LaTeX Warning: Citation `hky15' on page 7 undefined on input line 554.
+
+
+LaTeX Warning: Citation `huang21' on page 7 undefined on input line 554.
+
+
+LaTeX Warning: Citation `gmp21' on page 7 undefined on input line 555.
+
+
+LaTeX Warning: Citation `cg' on page 7 undefined on input line 555.
+
+
+LaTeX Warning: Citation `steiner24' on page 7 undefined on input line 561.
+
+
+LaTeX Warning: Citation `ky' on page 7 undefined on input line 563.
+
+
+LaTeX Warning: Citation `kw19' on page 7 undefined on input line 569.
+
+
+[7]
+
+LaTeX Warning: Citation `thery01' on page 8 undefined on input line 572.
+
+
+LaTeX Warning: Citation `maletzky-immler18' on page 8 undefined on input line 5
+72.
+
+
+LaTeX Warning: Citation `guo26' on page 8 undefined on input line 573.
+
+
+LaTeX Warning: Citation `pkm' on page 8 undefined on input line 577.
+
+
+LaTeX Warning: Citation `gg' on page 8 undefined on input line 577.
+
+
+LaTeX Warning: Citation `ky' on page 8 undefined on input line 578.
+
+
+LaTeX Warning: Citation `kw19' on page 8 undefined on input line 578.
+
+
+LaTeX Warning: Reference `app:lean' on page 8 undefined on input line 584.
+
+
+LaTeX Warning: Reference `sec:presentations' on page 8 undefined on input line 
+588.
+
+
+LaTeX Warning: Reference `thm:reduced' on page 8 undefined on input line 597.
+
+
+LaTeX Warning: Reference `tab:profile' on page 8 undefined on input line 600.
+
+
+LaTeX Warning: Reference `sec:depthsix' on page 8 undefined on input line 610.
+
+
+LaTeX Warning: Citation `ggmp21' on page 8 undefined on input line 611.
+
+
+LaTeX Warning: Reference `thm:growthfixed' on page 8 undefined on input line 61
+5.
+
+
+LaTeX Warning: Reference `fig:pipeline' on page 8 undefined on input line 618.
+
+
+LaTeX Warning: Reference `sec:lfd' on page 8 undefined on input line 619.
+
+
+[8]
+
+LaTeX Warning: Reference `thm:bridge' on page 9 undefined on input line 682.
+
+
+LaTeX Warning: Reference `app:methods' on page 9 undefined on input line 689.
+
+
+[9]
+
+LaTeX Warning: Reference `sec:certs' on page 10 undefined on input line 774.
+
+
+LaTeX Warning: Reference `sec:depth14' on page 10 undefined on input line 774.
+
+
+LaTeX Warning: Reference `sec:certs' on page 10 undefined on input line 774.
+
+
+LaTeX Warning: Reference `sec:depth14' on page 10 undefined on input line 774.
+
+
+LaTeX Warning: Reference `sec:chain' on page 10 undefined on input line 788.
+
+
+LaTeX Warning: Reference `thm:chain' on page 10 undefined on input line 790.
+
+
+LaTeX Warning: Reference `cor:m2' on page 10 undefined on input line 791.
+
+
+LaTeX Warning: Reference `tab:bounds' on page 10 undefined on input line 792.
+
+
+LaTeX Warning: Reference `sec:unified' on page 10 undefined on input line 793.
+
+
+LaTeX Warning: Reference `thm:selector' on page 10 undefined on input line 795.
+
+
+
+LaTeX Warning: Reference `sec:lower' on page 10 undefined on input line 795.
+
+
+LaTeX Warning: Reference `thm:three' on page 10 undefined on input line 797.
+
+
+LaTeX Warning: Reference `thm:carry' on page 10 undefined on input line 798.
+
+
+LaTeX Warning: Reference `sec:depthred' on page 10 undefined on input line 799.
+
+
+
+LaTeX Warning: Reference `thm:bridge' on page 10 undefined on input line 800.
+
+
+LaTeX Warning: Reference `thm:reduction' on page 10 undefined on input line 802
+.
+
+
+LaTeX Warning: Reference `thm:restrict' on page 10 undefined on input line 803.
+
+
+
+[10]
+
+LaTeX Warning: Citation `clo15' on page 11 undefined on input line 848.
+
+
+LaTeX Warning: Reference `lem:leading' on page 11 undefined on input line 856.
+
+
+LaTeX Warning: Reference `thm:reduced' on page 11 undefined on input line 856.
+
+
+LaTeX Warning: Reference `thm:chain' on page 11 undefined on input line 868.
+
+
+[11]
+
+LaTeX Warning: Reference `thm:chain' on page 12 undefined on input line 894.
+
+
+LaTeX Warning: Reference `lem:degree' on page 12 undefined on input line 896.
+
+
+LaTeX Warning: Reference `tab:bounds' on page 12 undefined on input line 908.
+
+
+LaTeX Warning: Reference `sec:sweep' on page 12 undefined on input line 914.
+
+
+LaTeX Warning: Reference `tab:twosided' on page 12 undefined on input line 915.
+
+
+
+LaTeX Warning: Reference `app:lean' on page 12 undefined on input line 937.
+
+
+LaTeX Warning: Reference `app:lean' on page 12 undefined on input line 937.
+
+
+Underfull \hbox (badness 1308) in paragraph at lines 945--945
+[]|\T1/cmr/m/n/8 Family ($\OML/cmm/m/it/8 m \OT1/cmr/m/n/8 =
+
+Underfull \hbox (badness 10000) in paragraph at lines 947--947
+[]|\T1/cmr/m/n/8 Prime chain-s,
+
+LaTeX Warning: Reference `thm:selector' on page 12 undefined on input line 947.
+
+
+
+Underfull \hbox (badness 1577) in paragraph at lines 947--947
+\T1/cmr/m/n/8 al-l $\OML/cmm/m/it/8 m$\T1/cmr/m/n/8 ; $\OML/cmm/m/it/8 k \OT1/c
+mr/m/n/8 + 2$ \T1/cmr/m/n/8 for
+
+Underfull \hbox (badness 1275) in paragraph at lines 947--948
+\OT1/cmr/m/n/8 10\OML/cmm/m/it/8 ; [] ; \OT1/cmr/m/n/8 13$\T1/cmr/m/n/8 , u-nit
+ in-stance
+
+Underfull \hbox (badness 1194) in paragraph at lines 948--948
+[]|\T1/cmr/m/n/8 Binary, s-paces
+
+Underfull \hbox (badness 10000) in paragraph at lines 948--948
+\T1/cmr/m/n/8 of di-men-sion
+
+LaTeX Warning: Reference `rem:binarydraft' on page 12 undefined on input line 9
+48.
+
+
+LaTeX Warning: Reference `rem:binarydraft' on page 12 undefined on input line 9
+48.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 950--950
+[]|\T1/cmr/m/n/8 Boolean ab-
+
+Underfull \hbox (badness 10000) in paragraph at lines 950--950
+\T1/cmr/m/n/8 strac-t, $\OML/cmm/m/it/8 r$
+
+LaTeX Warning: Reference `thm:selector' on page 12 undefined on input line 958.
+
+
+
+LaTeX Warning: Reference `sec:computations' on page 12 undefined on input line 
+958.
+
+
+LaTeX Warning: Reference `sec:depth14' on page 12 undefined on input line 958.
+
+
+LaTeX Warning: Reference `rem:binarydraft' on page 12 undefined on input line 9
+58.
+
+
+LaTeX Warning: Reference `thm:selector' on page 12 undefined on input line 958.
+
+
+
+LaTeX Warning: Reference `sec:computations' on page 12 undefined on input line 
+958.
+
+
+LaTeX Warning: Reference `sec:depth14' on page 12 undefined on input line 958.
+
+
+LaTeX Warning: Reference `rem:binarydraft' on page 12 undefined on input line 9
+58.
+
+
+LaTeX Warning: Reference `sec:selector' on page 12 undefined on input line 964.
+
+
+
+LaTeX Warning: Reference `sec:binarydeep' on page 12 undefined on input line 97
+7.
+
+
+[12]
+
+LaTeX Warning: Reference `app:checks' on page 13 undefined on input line 1024.
+
+
+LaTeX Warning: Reference `tab:profile' on page 13 undefined on input line 1029.
+
+
+
+[13]
+
+LaTeX Warning: Reference `cor:m2' on page 14 undefined on input line 1037.
+
+
+LaTeX Warning: Reference `tab:twosided' on page 14 undefined on input line 1050
+.
+
+
+LaTeX Warning: Reference `sec:ffd' on page 14 undefined on input line 1052.
+
+
+[14]
+
+LaTeX Warning: Reference `app:lean' on page 15 undefined on input line 1123.
+
+
+LaTeX Warning: Reference `thm:exactsix' on page 15 undefined on input line 1180
+.
+
+
+LaTeX Warning: Reference `sec:computations' on page 15 undefined on input line 
+1183.
+
+
+[15]
+
+LaTeX Warning: Reference `sec:bounds' on page 16 undefined on input line 1229.
+
+
+LaTeX Warning: Reference `sec:certs' on page 16 undefined on input line 1231.
+
+
+LaTeX Warning: Reference `app:methods' on page 16 undefined on input line 1234.
+
+
+
+LaTeX Warning: Reference `app:data' on page 16 undefined on input line 1235.
+
+
+LaTeX Warning: Reference `sec:sweep' on page 16 undefined on input line 1239.
+
+
+LaTeX Warning: Reference `sec:depth89' on page 16 undefined on input line 1240.
+
+
+
+LaTeX Warning: Reference `sec:depthsix' on page 16 undefined on input line 1241
+.
+
+
+LaTeX Warning: Reference `sec:depth10' on page 16 undefined on input line 1242.
+
+
+
+LaTeX Warning: Reference `sec:depth14' on page 16 undefined on input line 1244.
+
+
+
+LaTeX Warning: Reference `sec:recursion' on page 16 undefined on input line 124
+5.
+
+
+LaTeX Warning: Reference `sec:conjecture' on page 16 undefined on input line 12
+46.
+
+
+LaTeX Warning: Reference `sec:msummands' on page 16 undefined on input line 124
+8.
+
+
+LaTeX Warning: Reference `sec:binarydeep' on page 16 undefined on input line 12
+49.
+
+
+[16]
+
+LaTeX Warning: Reference `sec:certs' on page 17 undefined on input line 1278.
+
+
+[17]
+
+LaTeX Warning: Reference `tab:ffdlfdgrid' on page 18 undefined on input line 12
+86.
+
+
+LaTeX Warning: Reference `sec:limitations' on page 18 undefined on input line 1
+319.
+
+
+[18]
+
+LaTeX Warning: Reference `app:methods' on page 19 undefined on input line 1373.
+
+
+
+[19]
+
+LaTeX Warning: Reference `thm:three' on page 20 undefined on input line 1399.
+
+
+LaTeX Warning: Reference `fig:closures' on page 20 undefined on input line 1414
+.
+
+
+LaTeX Warning: Reference `thm:reduction' on page 20 undefined on input line 141
+8.
+
+
+LaTeX Warning: Reference `sec:future' on page 20 undefined on input line 1430.
+
+
+[20 <./figures/curve-sweep.pdf>]
+
+LaTeX Warning: Reference `thm:three' on page 21 undefined on input line 1449.
+
+
+LaTeX Warning: Reference `app:data' on page 21 undefined on input line 1458.
+
+
+LaTeX Warning: Reference `sec:depthsix' on page 21 undefined on input line 1477
+.
+
+
+LaTeX Warning: Reference `app:checks' on page 21 undefined on input line 1491.
+
+
+[21]
+
+LaTeX Warning: Reference `app:methods' on page 22 undefined on input line 1507.
+
+
+
+LaTeX Warning: Reference `tab:profile' on page 22 undefined on input line 1508.
+
+
+
+LaTeX Warning: Reference `sec:related' on page 22 undefined on input line 1511.
+
+
+
+LaTeX Warning: Citation `pkm' on page 22 undefined on input line 1512.
+
+
+LaTeX Warning: Reference `thm:restrict' on page 22 undefined on input line 1514
+.
+
+
+LaTeX Warning: Reference `thm:restrict' on page 22 undefined on input line 1526
+.
+
+
+LaTeX Warning: Reference `tab:profile' on page 22 undefined on input line 1528.
+
+
+
+LaTeX Warning: Reference `app:engines' on page 22 undefined on input line 1531.
+
+
+
+LaTeX Warning: Reference `lem:unit' on page 22 undefined on input line 1554.
+
+
+[22]
+
+LaTeX Warning: Reference `thm:restrict' on page 23 undefined on input line 1574
+.
+
+
+LaTeX Warning: Reference `lem:unit' on page 23 undefined on input line 1575.
+
+
+LaTeX Warning: Reference `app:lift' on page 23 undefined on input line 1615.
+
+
+LaTeX Warning: Reference `app:checks' on page 23 undefined on input line 1623.
+
+
+LaTeX Warning: Reference `sec:depthred' on page 23 undefined on input line 1642
+.
+
+
+[23]
+
+LaTeX Warning: Reference `app:record' on page 24 undefined on input line 1732.
+
+
+LaTeX Warning: Reference `sec:presentations' on page 24 undefined on input line
+ 1736.
+
+
+LaTeX Warning: Reference `sec:sweep' on page 24 undefined on input line 1738.
+
+
+LaTeX Warning: Reference `sec:depthsix' on page 24 undefined on input line 1747
+.
+
+
+[24]
+
+LaTeX Warning: Reference `sec:presentations' on page 25 undefined on input line
+ 1762.
+
+
+LaTeX Warning: Reference `lem:unit' on page 25 undefined on input line 1789.
+
+
+LaTeX Warning: Reference `thm:restrict' on page 25 undefined on input line 1794
+.
+
+
+LaTeX Warning: Reference `lem:unit' on page 25 undefined on input line 1798.
+
+
+LaTeX Warning: Reference `thm:restrict' on page 25 undefined on input line 1805
+.
+
+
+LaTeX Warning: Reference `sec:recursion' on page 25 undefined on input line 181
+2.
+
+
+LaTeX Warning: Reference `sec:conjecture' on page 25 undefined on input line 18
+16.
+
+
+[25]
+
+LaTeX Warning: Reference `thm:reduction' on page 26 undefined on input line 185
+5.
+
+
+LaTeX Warning: Reference `sec:conjecture' on page 26 undefined on input line 18
+61.
+
+
+LaTeX Warning: Reference `fig:closures' on page 26 undefined on input line 1862
+.
+
+
+LaTeX Warning: Reference `thm:reduction' on page 26 undefined on input line 187
+2.
+
+
+LaTeX Warning: Reference `sec:depth14' on page 26 undefined on input line 1879.
+
+
+
+LaTeX Warning: Reference `tab:profile' on page 26 undefined on input line 1909.
+
+
+
+LaTeX Warning: Reference `thm:exactsix' on page 26 undefined on input line 1920
+.
+
+
+LaTeX Warning: Reference `thm:restrict' on page 26 undefined on input line 1928
+.
+
+
+LaTeX Warning: Reference `thm:three' on page 26 undefined on input line 1930.
+
+
+LaTeX Warning: Reference `cor:m2' on page 26 undefined on input line 1931.
+
+
+LaTeX Warning: Reference `sec:computations' on page 26 undefined on input line 
+1952.
+
+
+LaTeX Warning: Reference `sec:depth14' on page 26 undefined on input line 1952.
+
+
+
+LaTeX Warning: Citation `pkm' on page 26 undefined on input line 1952.
+
+
+LaTeX Warning: Reference `sec:related' on page 26 undefined on input line 1952.
+
+
+
+LaTeX Warning: Reference `sec:computations' on page 26 undefined on input line 
+1952.
+
+
+LaTeX Warning: Reference `sec:depth14' on page 26 undefined on input line 1952.
+
+
+
+LaTeX Warning: Citation `pkm' on page 26 undefined on input line 1952.
+
+
+LaTeX Warning: Reference `sec:related' on page 26 undefined on input line 1952.
+
+
+
+LaTeX Warning: Reference `fig:lfddepth' on page 26 undefined on input line 1958
+.
+
+
+LaTeX Warning: Reference `tab:profile' on page 26 undefined on input line 1977.
+
+
+
+LaTeX Warning: Reference `thm:growth' on page 26 undefined on input line 1977.
+
+
+LaTeX Warning: Reference `tab:profile' on page 26 undefined on input line 1977.
+
+
+
+LaTeX Warning: Reference `thm:growth' on page 26 undefined on input line 1977.
+
+
+LaTeX Warning: Reference `sec:sweep' on page 26 undefined on input line 1986.
+
+
+LaTeX Warning: Reference `thm:restrict' on page 26 undefined on input line 1987
+.
+
+
+LaTeX Warning: Reference `sec:blockfour' on page 26 undefined on input line 198
+8.
+
+
+[26]
+[27 <./figures/closure-dims.pdf> <./figures/lfd-depth.pdf>]
+[28]
+
+LaTeX Warning: Reference `sec:depth14' on page 29 undefined on input line 2007.
+
+
+
+LaTeX Warning: Reference `sec:limitations' on page 29 undefined on input line 2
+008.
+
+
+LaTeX Warning: Reference `thm:carry' on page 29 undefined on input line 2024.
+
+
+LaTeX Warning: Reference `tab:splitm' on page 29 undefined on input line 2039.
+
+
+LaTeX Warning: Reference `app:checks' on page 29 undefined on input line 2046.
+
+
+LaTeX Warning: Reference `tab:splitm' on page 29 undefined on input line 2077.
+
+
+[29]
+
+LaTeX Warning: Reference `sec:depth14' on page 30 undefined on input line 2093.
+
+
+
+LaTeX Warning: Reference `tab:splitlarge' on page 30 undefined on input line 20
+94.
+
+
+LaTeX Warning: Reference `sec:related' on page 30 undefined on input line 2128.
+
+
+
+[30]
+
+LaTeX Warning: Reference `sec:depth14' on page 31 undefined on input line 2162.
+
+
+
+LaTeX Warning: Reference `thm:allm' on page 31 undefined on input line 2186.
+
+
+LaTeX Warning: Reference `cor:allm' on page 31 undefined on input line 2194.
+
+
+LaTeX Warning: Reference `thm:carry' on page 31 undefined on input line 2195.
+
+
+LaTeX Warning: Reference `lem:degree' on page 31 undefined on input line 2197.
+
+
+LaTeX Warning: Reference `thm:allm' on page 31 undefined on input line 2200.
+
+
+[31]
+
+LaTeX Warning: Reference `thm:allm' on page 32 undefined on input line 2233.
+
+
+LaTeX Warning: Reference `thm:carry' on page 32 undefined on input line 2265.
+
+
+LaTeX Warning: Reference `thm:carry' on page 32 undefined on input line 2267.
+
+
+LaTeX Warning: Reference `cor:allm' on page 32 undefined on input line 2268.
+
+
+[32]
+
+LaTeX Warning: Reference `tab:msum' on page 33 undefined on input line 2329.
+
+
+LaTeX Warning: Reference `tab:profile' on page 33 undefined on input line 2329.
+
+
+
+LaTeX Warning: Reference `tab:msum' on page 33 undefined on input line 2329.
+
+
+LaTeX Warning: Reference `tab:profile' on page 33 undefined on input line 2329.
+
+
+
+LaTeX Warning: Reference `tab:msum' on page 33 undefined on input line 2335.
+
+
+LaTeX Warning: Reference `fig:variables' on page 33 undefined on input line 233
+5.
+
+
+LaTeX Warning: Reference `thm:allm' on page 33 undefined on input line 2336.
+
+
+LaTeX Warning: Reference `tab:msum' on page 33 undefined on input line 2338.
+
+
+LaTeX Warning: Reference `tab:bounds' on page 33 undefined on input line 2344.
+
+
+[33 <./figures/lfd-variables.pdf>]
+
+LaTeX Warning: Reference `thm:allm' on page 34 undefined on input line 2357.
+
+
+LaTeX Warning: Reference `fig:msummands' on page 34 undefined on input line 236
+9.
+
+
+LaTeX Warning: Reference `sec:msummands' on page 34 undefined on input line 239
+6.
+
+
+LaTeX Warning: Reference `sec:msummands' on page 34 undefined on input line 239
+6.
+
+
+[34]
+
+LaTeX Warning: Reference `app:engines' on page 35 undefined on input line 2432.
+
+
+
+LaTeX Warning: Reference `fig:binarydeep' on page 35 undefined on input line 24
+53.
+
+
+LaTeX Warning: Reference `sec:binarydeep' on page 35 undefined on input line 24
+67.
+
+
+LaTeX Warning: Reference `sec:binarydeep' on page 35 undefined on input line 24
+67.
+
+
+LaTeX Warning: Reference `sec:conjecture' on page 35 undefined on input line 24
+74.
+
+
+LaTeX Warning: Reference `sec:certs' on page 35 undefined on input line 2480.
+
+
+LaTeX Warning: Reference `sec:growthfixed' on page 35 undefined on input line 2
+489.
+
+
+LaTeX Warning: Reference `sec:growthnontorsion' on page 35 undefined on input l
+ine 2491.
+
+
+LaTeX Warning: Reference `sec:growthm' on page 35 undefined on input line 2492.
+
+
+
+LaTeX Warning: Reference `sec:blockfour' on page 35 undefined on input line 249
+4.
+
+
+[35 <./figures/msummands.pdf>]
+
+LaTeX Warning: Reference `thm:selector' on page 36 undefined on input line 2506
+.
+
+
+LaTeX Warning: Reference `app:growthproof' on page 36 undefined on input line 2
+513.
+
+
+LaTeX Warning: Reference `thm:bridge' on page 36 undefined on input line 2514.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueuf.fd)
+
+LaTeX Warning: Citation `voloch85' on page 36 undefined on input line 2525.
+
+
+LaTeX Warning: Citation `bm86' on page 36 undefined on input line 2526.
+
+
+LaTeX Warning: Citation `gv87' on page 36 undefined on input line 2534.
+
+
+LaTeX Warning: Citation `wang99' on page 36 undefined on input line 2535.
+
+
+LaTeX Warning: Reference `thm:vanishing' on page 36 undefined on input line 253
+6.
+
+
+LaTeX Warning: Reference `lem:unit' on page 36 undefined on input line 2543.
+
+
+[36 <./figures/binary-deep.pdf>]
+
+LaTeX Warning: Reference `thm:growthfixed' on page 37 undefined on input line 2
+562.
+
+
+LaTeX Warning: Reference `thm:growthfixed' on page 37 undefined on input line 2
+565.
+
+
+LaTeX Warning: Reference `cor:rationalprime' on page 37 undefined on input line
+ 2566.
+
+
+LaTeX Warning: Reference `prop:nontorsion' on page 37 undefined on input line 2
+568.
+
+
+LaTeX Warning: Reference `app:growthproof' on page 37 undefined on input line 2
+573.
+
+
+LaTeX Warning: Reference `app:checks' on page 37 undefined on input line 2574.
+
+
+LaTeX Warning: Citation `voloch85' on page 37 undefined on input line 2575.
+
+
+LaTeX Warning: Citation `bm86' on page 37 undefined on input line 2576.
+
+
+LaTeX Warning: Reference `thm:vanishing' on page 37 undefined on input line 257
+8.
+
+
+LaTeX Warning: Citation `gv87' on page 37 undefined on input line 2579.
+
+
+[37]
+
+LaTeX Warning: Reference `thm:growth' on page 38 undefined on input line 2633.
+
+
+LaTeX Warning: Reference `thm:selector' on page 38 undefined on input line 2657
+.
+
+
+[38]
+
+LaTeX Warning: Reference `thm:growth' on page 39 undefined on input line 2672.
+
+
+LaTeX Warning: Reference `sec:blockfour' on page 39 undefined on input line 267
+4.
+
+
+LaTeX Warning: Reference `thm:growth' on page 39 undefined on input line 2676.
+
+
+LaTeX Warning: Reference `sec:growthnontorsion' on page 39 undefined on input l
+ine 2678.
+
+
+LaTeX Warning: Reference `cor:rationalprime' on page 39 undefined on input line
+ 2683.
+
+
+LaTeX Warning: Reference `rem:fermatbad' on page 39 undefined on input line 269
+1.
+
+
+LaTeX Warning: Reference `thm:three' on page 39 undefined on input line 2696.
+
+
+LaTeX Warning: Reference `prop:nontorsion' on page 39 undefined on input line 2
+698.
+
+
+LaTeX Warning: Reference `app:lean' on page 39 undefined on input line 2700.
+
+
+LaTeX Warning: Reference `thm:growthfixed' on page 39 undefined on input line 2
+725.
+
+
+[39]
+
+LaTeX Warning: Reference `tab:fermatlfd' on page 40 undefined on input line 275
+8.
+
+
+LaTeX Warning: Reference `app:data' on page 40 undefined on input line 2781.
+
+
+LaTeX Warning: Reference `app:data' on page 40 undefined on input line 2781.
+
+
+LaTeX Warning: Reference `cor:rationalprime' on page 40 undefined on input line
+ 2796.
+
+
+LaTeX Warning: Reference `thm:growth' on page 40 undefined on input line 2800.
+
+
+LaTeX Warning: Reference `fig:lfddepth' on page 40 undefined on input line 2806
+.
+
+
+LaTeX Warning: Reference `thm:growthfixed' on page 40 undefined on input line 2
+810.
+
+
+LaTeX Warning: Reference `thm:growth' on page 40 undefined on input line 2815.
+
+
+LaTeX Warning: Reference `thm:growth' on page 40 undefined on input line 2818.
+
+
+[40]
+[41]
+
+LaTeX Warning: Reference `thm:allm' on page 42 undefined on input line 2891.
+
+
+LaTeX Warning: Reference `thm:growth' on page 42 undefined on input line 2897.
+
+
+LaTeX Warning: Reference `thm:growth' on page 42 undefined on input line 2901.
+
+
+LaTeX Warning: Reference `thm:growth' on page 42 undefined on input line 2929.
+
+
+LaTeX Warning: Reference `thm:allm' on page 42 undefined on input line 2943.
+
+
+LaTeX Warning: Reference `app:growthsetting' on page 42 undefined on input line
+ 2946.
+
+
+LaTeX Warning: Citation `semaev' on page 42 undefined on input line 2954.
+
+
+LaTeX Warning: Reference `app:growthproof' on page 42 undefined on input line 2
+956.
+
+
+LaTeX Warning: Reference `lem:divisors' on page 42 undefined on input line 2957
+.
+
+
+LaTeX Warning: Reference `prop:feired' on page 42 undefined on input line 2960.
+
+
+
+LaTeX Warning: Reference `thm:feiholds' on page 42 undefined on input line 2962
+.
+
+
+LaTeX Warning: Reference `thm:bridge' on page 42 undefined on input line 2963.
+
+
+LaTeX Warning: Reference `thm:growth' on page 42 undefined on input line 2965.
+
+
+LaTeX Warning: Reference `cor:allm' on page 42 undefined on input line 2966.
+
+
+[42]
+
+LaTeX Warning: Reference `thm:growth' on page 43 undefined on input line 2986.
+
+
+LaTeX Warning: Reference `thm:growth' on page 43 undefined on input line 2988.
+
+
+LaTeX Warning: Reference `def:fei' on page 43 undefined on input line 2992.
+
+
+LaTeX Warning: Reference `thm:growth' on page 43 undefined on input line 2994.
+
+
+LaTeX Warning: Reference `thm:allm' on page 43 undefined on input line 3009.
+
+
+LaTeX Warning: Reference `sec:meaning' on page 43 undefined on input line 3013.
+
+
+
+[43]
+
+LaTeX Warning: Reference `sec:depthsix' on page 44 undefined on input line 3047
+.
+
+
+LaTeX Warning: Reference `sec:recursion' on page 44 undefined on input line 305
+2.
+
+
+LaTeX Warning: Reference `fig:closures' on page 44 undefined on input line 3068
+.
+
+
+LaTeX Warning: Reference `thm:restrict' on page 44 undefined on input line 3072
+.
+
+
+LaTeX Warning: Reference `sec:limitations' on page 44 undefined on input line 3
+078.
+
+
+LaTeX Warning: Reference `thm:growth' on page 44 undefined on input line 3082.
+
+
+LaTeX Warning: Citation `cg' on page 44 undefined on input line 3095.
+
+
+LaTeX Warning: Reference `thm:selector' on page 44 undefined on input line 3109
+.
+
+
+LaTeX Warning: Reference `app:data' on page 44 undefined on input line 3112.
+
+
+[44]
+
+LaTeX Warning: Citation `pkm' on page 45 undefined on input line 3118.
+
+
+LaTeX Warning: Reference `sec:gb' on page 45 undefined on input line 3119.
+
+
+LaTeX Warning: Citation `cg' on page 45 undefined on input line 3123.
+
+
+LaTeX Warning: Citation `steiner24' on page 45 undefined on input line 3128.
+
+
+LaTeX Warning: Citation `gmp21' on page 45 undefined on input line 3130.
+
+
+LaTeX Warning: Reference `lem:leading' on page 45 undefined on input line 3158.
+
+
+
+LaTeX Warning: Citation `meszaros19' on page 45 undefined on input line 3174.
+
+
+[45]
+
+LaTeX Warning: Reference `lem:cube' on page 46 undefined on input line 3208.
+
+
+LaTeX Warning: Reference `thm:cg' on page 46 undefined on input line 3213.
+
+
+LaTeX Warning: Reference `lem:cube' on page 46 undefined on input line 3213.
+
+
+LaTeX Warning: Reference `lem:count2' on page 46 undefined on input line 3213.
+
+
+LaTeX Warning: Reference `thm:selector' on page 46 undefined on input line 3216
+.
+
+
+LaTeX Warning: Reference `thm:chain' on page 46 undefined on input line 3221.
+
+
+LaTeX Warning: Reference `thm:growth' on page 46 undefined on input line 3227.
+
+
+LaTeX Warning: Reference `thm:carry' on page 46 undefined on input line 3229.
+
+
+LaTeX Warning: Reference `thm:allm' on page 46 undefined on input line 3231.
+
+
+LaTeX Warning: Reference `thm:sd' on page 46 undefined on input line 3236.
+
+
+LaTeX Warning: Reference `tab:sd' on page 46 undefined on input line 3245.
+
+
+[46]
+
+LaTeX Warning: Reference `tab:profile' on page 47 undefined on input line 3276.
+
+
+
+LaTeX Warning: Reference `app:checks' on page 47 undefined on input line 3281.
+
+
+LaTeX Warning: Reference `thm:sd' on page 47 undefined on input line 3290.
+
+
+LaTeX Warning: Reference `thm:sd' on page 47 undefined on input line 3290.
+
+
+LaTeX Warning: Reference `thm:sd' on page 47 undefined on input line 3290.
+
+
+LaTeX Warning: Reference `thm:sd' on page 47 undefined on input line 3290.
+
+
+LaTeX Warning: Reference `sec:sweep' on page 47 undefined on input line 3296.
+
+
+LaTeX Warning: Reference `sec:depth89' on page 47 undefined on input line 3296.
+
+
+
+LaTeX Warning: Reference `sec:depth14' on page 47 undefined on input line 3296.
+
+
+
+LaTeX Warning: Reference `sec:msummands' on page 47 undefined on input line 329
+6.
+
+
+LaTeX Warning: Reference `sec:sweep' on page 47 undefined on input line 3296.
+
+
+LaTeX Warning: Reference `sec:binarydeep' on page 47 undefined on input line 32
+96.
+
+
+LaTeX Warning: Reference `sec:solving' on page 47 undefined on input line 3309.
+
+
+
+LaTeX Warning: Reference `conj:law' on page 47 undefined on input line 3313.
+
+
+[47]
+
+LaTeX Warning: Citation `pkm' on page 48 undefined on input line 3318.
+
+
+LaTeX Warning: Reference `sec:depth10' on page 48 undefined on input line 3321.
+
+
+
+LaTeX Warning: Reference `sec:solving' on page 48 undefined on input line 3330.
+
+
+
+LaTeX Warning: Reference `thm:growth' on page 48 undefined on input line 3331.
+
+
+LaTeX Warning: Reference `sec:solving' on page 48 undefined on input line 3340.
+
+
+
+LaTeX Warning: Reference `conj:law' on page 48 undefined on input line 3344.
+
+
+LaTeX Warning: Reference `thm:sd' on page 48 undefined on input line 3346.
+
+
+LaTeX Warning: Reference `thm:allm' on page 48 undefined on input line 3348.
+
+
+LaTeX Warning: Reference `thm:cg' on page 48 undefined on input line 3349.
+
+
+LaTeX Warning: Reference `thm:sd' on page 48 undefined on input line 3358.
+
+
+LaTeX Warning: Reference `cor:growthm' on page 48 undefined on input line 3367.
+
+
+
+LaTeX Warning: Reference `sec:msummands' on page 48 undefined on input line 337
+0.
+
+
+LaTeX Warning: Reference `thm:allm' on page 48 undefined on input line 3389.
+
+
+[48]
+
+LaTeX Warning: Reference `cor:growthm' on page 49 undefined on input line 3416.
+
+
+
+LaTeX Warning: Reference `sec:growthm' on page 49 undefined on input line 3418.
+
+
+
+LaTeX Warning: Reference `thm:allm' on page 49 undefined on input line 3424.
+
+
+LaTeX Warning: Reference `tab:twosided' on page 49 undefined on input line 3438
+.
+
+
+LaTeX Warning: Reference `conj:law' on page 49 undefined on input line 3444.
+
+
+[49]
+
+LaTeX Warning: Reference `sec:depth14' on page 50 undefined on input line 3451.
+
+
+
+LaTeX Warning: Reference `app:record' on page 50 undefined on input line 3457.
+
+
+LaTeX Warning: Reference `sec:solving' on page 50 undefined on input line 3463.
+
+
+
+LaTeX Warning: Reference `app:checks' on page 50 undefined on input line 3468.
+
+
+LaTeX Warning: Reference `thm:restrict' on page 50 undefined on input line 3484
+.
+
+
+LaTeX Warning: Reference `thm:growthfixed' on page 50 undefined on input line 3
+495.
+
+
+LaTeX Warning: Reference `sec:growthnontorsion' on page 50 undefined on input l
+ine 3501.
+
+
+LaTeX Warning: Reference `tab:splitm' on page 50 undefined on input line 3504.
+
+
+LaTeX Warning: Reference `tab:splitm' on page 50 undefined on input line 3512.
+
+
+LaTeX Warning: Reference `thm:allm' on page 50 undefined on input line 3515.
+
+
+LaTeX Warning: Reference `cor:growthm' on page 50 undefined on input line 3520.
+
+
+
+[50]
+
+LaTeX Warning: Reference `sec:meaning' on page 51 undefined on input line 3527.
+
+
+
+LaTeX Warning: Reference `lem:degree' on page 51 undefined on input line 3537.
+
+
+LaTeX Warning: Reference `sec:depthsix' on page 51 undefined on input line 3556
+.
+
+
+LaTeX Warning: Reference `thm:three' on page 51 undefined on input line 3558.
+
+
+LaTeX Warning: Reference `sec:blockfour' on page 51 undefined on input line 356
+3.
+
+
+LaTeX Warning: Reference `app:lean' on page 51 undefined on input line 3567.
+
+
+LaTeX Warning: Reference `thm:reduction' on page 51 undefined on input line 356
+9.
+
+
+[51]
+
+LaTeX Warning: Reference `sec:blockfour' on page 52 undefined on input line 358
+0.
+
+
+LaTeX Warning: Reference `rem:binarydraft' on page 52 undefined on input line 3
+586.
+
+
+LaTeX Warning: Reference `sec:binarydeep' on page 52 undefined on input line 35
+88.
+
+
+LaTeX Warning: Reference `cor:rationalprime' on page 52 undefined on input line
+ 3592.
+
+
+LaTeX Warning: Reference `prop:nontorsion' on page 52 undefined on input line 3
+595.
+
+
+LaTeX Warning: Reference `tab:fermatlfd' on page 52 undefined on input line 359
+9.
+
+
+LaTeX Warning: Citation `hkyy' on page 52 undefined on input line 3614.
+
+
+LaTeX Warning: Reference `sec:meaning' on page 52 undefined on input line 3615.
+
+
+
+LaTeX Warning: Reference `cor:growthm' on page 52 undefined on input line 3621.
+
+
+
+LaTeX Warning: Reference `sec:presentations' on page 52 undefined on input line
+ 3624.
+
+
+LaTeX Warning: Citation `fppr' on page 52 undefined on input line 3636.
+
+
+[52]
+
+LaTeX Warning: Reference `sec:meaning' on page 53 undefined on input line 3661.
+
+
+
+LaTeX Warning: Reference `sec:blockfour' on page 53 undefined on input line 370
+3.
+
+
+LaTeX Warning: Reference `sec:future' on page 53 undefined on input line 3703.
+
+
+[53]
+
+LaTeX Warning: Reference `prop:nontorsion' on page 54 undefined on input line 3
+717.
+
+
+LaTeX Warning: Reference `prop:nontorsion' on page 54 undefined on input line 3
+730.
+
+
+LaTeX Warning: Reference `thm:allm' on page 54 undefined on input line 3735.
+
+
+LaTeX Warning: Reference `cor:growthm' on page 54 undefined on input line 3740.
+
+
+
+LaTeX Warning: Reference `tab:lean' on page 54 undefined on input line 3748.
+
+
+Underfull \hbox (badness 2005) in paragraph at lines 3759--3760
+[]|\T1/cmtt/m/n/8 FiniteQuotient.finite_quotient_lfd_of_reduced_zero\T1/cmr/m/n
+/8 ; Boolean in-stance
+
+LaTeX Warning: Reference `lem:leading' on page 54 undefined on input line 3760.
+
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3760--3761
+[]|\T1/cmtt/m/n/8 ChainQuotient.leading_chainPolynomial\T1/cmr/m/n/8 , \T1/cmtt
+/m/n/8 standard_le_one\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 standard_
+
+LaTeX Warning: Reference `thm:reduced' on page 54 undefined on input line 3761.
+
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3761--3762
+[]|\T1/cmtt/m/n/8 ChainQuotient.expand_chainPolynomial\T1/cmr/m/n/8 , \T1/cmtt/
+m/n/8 expand_monomial\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 bitExp_lt\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 2103) in paragraph at lines 3761--3762
+\T1/cmtt/m/n/8 binary_sum_injective\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 bitExp_inject
+ive\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 reduced_chain_ideal_trivial\T1/cmr/m/n/8 ;
+
+LaTeX Warning: Reference `thm:chain' on page 54 undefined on input line 3762.
+
+
+LaTeX Warning: Reference `cor:m2' on page 54 undefined on input line 3763.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3763--3764
+[]|\T1/cmr/m/n/8 system \T1/cmtt/m/n/8 PrimeM2General\T1/cmr/m/n/8 ; \T1/cmtt/m
+/n/8 PrimeM2General.degree_and_top\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3763--3764
+\T1/cmtt/m/n/8 ChainQuotient.chainInputs_two_subset\T1/cmr/m/n/8 , \T1/cmtt/m/n
+/8 prime_m2_lfd_bound\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 prime_
+
+LaTeX Warning: Reference `cor:allm' on page 54 undefined on input line 3764.
+
+
+LaTeX Warning: Reference `tab:bounds' on page 54 undefined on input line 3765.
+
+
+Underfull \hbox (badness 4569) in paragraph at lines 3765--3766
+[]|\T1/cmr/m/n/8 namespace \T1/cmtt/m/n/8 CurveBounds\T1/cmr/m/n/8 : \T1/cmtt/m
+/n/8 prime_chain_lfd_bound\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 prime_m2_lfd_bound\T1/
+cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3765--3766
+\T1/cmtt/m/n/8 binary_descent_lfd_bound\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 koblitz_d
+escent_lfd_bound \T1/cmr/m/n/8 (sys-tem-s of
+
+LaTeX Warning: Reference `tab:twosided' on page 54 undefined on input line 3766
+.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3766--3767
+[]|\T1/cmtt/m/n/8 PrimeFieldConclusions.sharp_lfd \T1/cmr/m/n/8 (fam-i-ly \T1/c
+mtt/m/n/8 PrimeM2Sharp\T1/cmr/m/n/8 ),
+
+LaTeX Warning: Reference `thm:selector' on page 54 undefined on input line 3768
+.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3768--3769
+[]|\T1/cmtt/m/n/8 SelectorBound.lfd_le_depth_add_two\T1/cmr/m/n/8 , \T1/cmtt/m/
+n/8 SelectorExtension.lfd_le_depth_
+
+Underfull \hbox (badness 1237) in paragraph at lines 3768--3769
+\T1/cmtt/m/n/8 add_two_of_two_ne \T1/cmr/m/n/8 (six mod-ules \T1/cmtt/m/n/8 Sel
+ector*.lean\T1/cmr/m/n/8 ); val-ue $\OT1/cmr/m/n/8 4$ \T1/cmr/m/n/8 at $\OML/cm
+m/m/it/8 k \OT1/cmr/m/n/8 = 2$\T1/cmr/m/n/8 :
+
+LaTeX Warning: Reference `thm:three' on page 54 undefined on input line 3769.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3769--3770
+[]|\T1/cmtt/m/n/8 QuadraticNoLow.no_one_at_three\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 
+GeneralQuadraticClassification.
+
+LaTeX Warning: Reference `thm:carry' on page 54 undefined on input line 3770.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3770--3771
+\T1/cmtt/m/n/8 CarryLower.not_hasLFDBound_of_carry\T1/cmr/m/n/8 , \T1/cmtt/m/n/
+8 chain_carry_lower\T1/cmr/m/n/8 ,
+
+LaTeX Warning: Reference `thm:allm' on page 54 undefined on input line 3771.
+
+
+LaTeX Warning: Reference `thm:bridge' on page 54 undefined on input line 3772.
+
+
+LaTeX Warning: Reference `thm:reduction' on page 54 undefined on input line 377
+3.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3774--3775
+[]|\T1/cmtt/m/n/8 N5CertInstanceP40961.not_one_in_closure\T1/cmr/m/n/8 , \T1/cm
+tt/m/n/8 N5CertInstanceP11.not_one_
+
+LaTeX Warning: Reference `thm:exactsix' on page 54 undefined on input line 3775
+.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3775--3776
+[]|\T1/cmtt/m/n/8 ExactK6InstanceP1153.exact_lfd_five\T1/cmr/m/n/8 ; deep-er ex
+-clu-sion
+
+LaTeX Warning: Reference `thm:restrict' on page 54 undefined on input line 3776
+.
+
+
+LaTeX Warning: Reference `lem:unit' on page 54 undefined on input line 3777.
+
+
+LaTeX Warning: Reference `sec:related' on page 54 undefined on input line 3778.
+
+
+
+Underfull \hbox (badness 7064) in paragraph at lines 3778--3778
+[]|\T1/cmr/m/n/8 Presentation de-pen-dence (Sec-
+
+LaTeX Warning: Reference `thm:growth' on page 54 undefined on input line 3783.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3783--3784
+[]|\T1/cmtt/m/n/8 GrowthMain.CurveModel\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 growth_th
+eorem\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 growth_theorem_linear\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3783--3784
+\T1/cmtt/m/n/8 growth_lfd_window\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 GrowthExistence.
+growth_instance_window\T1/cmr/m/n/8 ,
+
+LaTeX Warning: Reference `thm:growthfixed' on page 54 undefined on input line 3
+784.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3784--3785
+[]|\T1/cmr/m/n/8 (1) \T1/cmtt/m/n/8 GrowthCharZeroSeparatedFamily.unit_complex_
+of_norm_
+
+Underfull \hbox (badness 10000) in paragraph at lines 3784--3785
+\T1/cmtt/m/n/8 gt\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 GrowthTwoTorsionFamily.exists_l
+fd_linear_window\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3784--3785
+\T1/cmtt/m/n/8 GrowthRationalParameterClassification.exists_lfd_linear_window\T
+1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3784--3785
+\T1/cmtt/m/n/8 grid_zero_iff\T1/cmr/m/n/8 ; (2) \T1/cmtt/m/n/8 GrowthPrimeE6Nat
+iveNonmembership.e6_not_one_of_
+
+Underfull \hbox (badness 2460) in paragraph at lines 3784--3785
+\T1/cmtt/m/n/8 large_prime\T1/cmr/m/n/8 ; (3) \T1/cmtt/m/n/8 GrowthSharpPrimeBo
+und.prime_lfd_window\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 eliminant_
+
+Underfull \hbox (badness 10000) in paragraph at lines 3784--3785
+\T1/cmtt/m/n/8 det_bound\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 GrowthExplicitPrimeBound
+.exists_prime_window_above\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3784--3785
+\T1/cmtt/m/n/8 GrowthFixedE6PrimeSequence.exists_actual_growing_prime_theta_
+
+Underfull \hbox (badness 1107) in paragraph at lines 3784--3785
+\T1/cmtt/m/n/8 sequence\T1/cmr/m/n/8 ; (4) \T1/cmtt/m/n/8 GrowthFermatDiagonalO
+bstruction.e6_not_unit_of_fermat_
+
+LaTeX Warning: Reference `cor:rationalprime' on page 54 undefined on input line
+ 3785.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3785--3786
+[]|\T1/cmtt/m/n/8 GrowthRationalPrimeCutoff.rational_prime_growth\T1/cmr/m/n/8 
+, \T1/cmtt/m/n/8 denominator_and_
+
+LaTeX Warning: Reference `cor:growthm' on page 54 undefined on input line 3786.
+
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3786--3787
+[]|\T1/cmtt/m/n/8 GrowthSlice.slice_not_one\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 not_o
+ne_of_fei_inputs\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 slice_lfd_gt\T1/cmr/m/n/8 ;
+
+Underfull \hbox (badness 10000) in paragraph at lines 3786--3787
+\T1/cmtt/m/n/8 SummandGrowthTransfer.map_closure_budget\T1/cmr/m/n/8 , \T1/cmtt
+/m/n/8 exists_target_outside_
+
+LaTeX Warning: Reference `prop:nontorsion' on page 54 undefined on input line 3
+794.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3794--3795
+ []\T1/cmr/bx/n/10.95 Declarations of Propo-si-tion [].[] \T1/cmr/m/n/10 These 
+lie out-side the de-fault au-dit (sep-a-
+
+Underfull \hbox (badness 10000) in paragraph at lines 3794--3795
+\T1/cmr/m/n/10 rate work-flow; see above), in the names-paces of the mod-ules \
+T1/cmtt/m/n/10 GrowthNonTorsion*\T1/cmr/m/n/10 :
+
+Underfull \hbox (badness 10000) in paragraph at lines 3794--3795
+\T1/cmr/m/n/10 (1) \T1/cmtt/m/n/10 GrowthNonTorsionBridge.recoverY_square\T1/cm
+r/m/n/10 , \T1/cmtt/m/n/10 recoverY_secantX\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 sec
+antX_
+
+Underfull \hbox (badness 10000) in paragraph at lines 3794--3795
+\T1/cmtt/m/n/10 recoverY\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 GrowthNonTorsionRation
+alObstruction.cubicPolynomial_nonsquare\T1/cmr/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3794--3795
+\T1/cmtt/m/n/10 generic_s3_ne_zero\T1/cmr/m/n/10 ; (2) \T1/cmtt/m/n/10 GrowthNo
+nTorsionFunctionField.equation_irreducible\T1/cmr/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3794--3795
+\T1/cmtt/m/n/10 finrank_two\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 y_square\T1/cmr/m/n
+/10 , \T1/cmtt/m/n/10 x_ne_zero\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 x_ne_constant\T
+1/cmr/m/n/10 , \T1/cmtt/m/n/10 s3_zero\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 z_ne_zer
+o\T1/cmr/m/n/10 ; (3)
+
+Underfull \hbox (badness 10000) in paragraph at lines 3794--3795
+\T1/cmtt/m/n/10 uniformizer\T1/cmr/m/n/10 , \T1/cmtt/m/n/10 GrowthNonTorsionInf
+initySecant.infinityValuation_companion\T1/cmr/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3794--3795
+\T1/cmtt/m/n/10 infinityValuation_monomial_ratio\T1/cmr/m/n/10 , \T1/cmtt/m/n/1
+0 GrowthNonTorsionTargetLocal.pointLocal_dvr\T1/cmr/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3794--3795
+\T1/cmtt/m/n/10 GrowthNonTorsionTargetValuation.targetValuation_parameter\T1/cm
+r/m/n/10 , \T1/cmtt/m/n/10 targetValuation_X\T1/cmr/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 3794--3795
+\T1/cmtt/m/n/10 GrowthNonTorsionTargetSecant.targetValuation_companion\T1/cmr/m
+/n/10 , \T1/cmtt/m/n/10 targetValuation_monomial_
+
+LaTeX Warning: Reference `sec:depth14' on page 54 undefined on input line 3798.
+
+
+
+LaTeX Warning: Reference `thm:growthfixed' on page 54 undefined on input line 3
+800.
+
+
+LaTeX Warning: Reference `thm:growthfixed' on page 54 undefined on input line 3
+800.
+
+
+LaTeX Warning: Reference `cor:rationalprime' on page 54 undefined on input line
+ 3801.
+
+
+LaTeX Warning: Reference `sec:depthred' on page 54 undefined on input line 3810
+.
+
+
+LaTeX Warning: Reference `thm:exactsix' on page 54 undefined on input line 3812
+.
+
+
+LaTeX Warning: Reference `thm:carry' on page 54 undefined on input line 3816.
+
+
+[54]
+[55]
+
+LaTeX Warning: Reference `sec:certs' on page 56 undefined on input line 3822.
+
+
+LaTeX Warning: Reference `sec:depth14' on page 56 undefined on input line 3879.
+
+
+
+[56]
+
+LaTeX Warning: Reference `sec:binarydeep' on page 57 undefined on input line 39
+17.
+
+
+LaTeX Warning: Reference `sec:depth14' on page 57 undefined on input line 3920.
+
+
+
+LaTeX Warning: Reference `sec:depth14' on page 57 undefined on input line 3944.
+
+
+
+LaTeX Warning: Reference `thm:bridge' on page 57 undefined on input line 3964.
+
+
+LaTeX Warning: Reference `thm:selector' on page 57 undefined on input line 3967
+.
+
+
+LaTeX Warning: Reference `app:data' on page 57 undefined on input line 3975.
+
+
+LaTeX Warning: Reference `thm:growth' on page 57 undefined on input line 3976.
+
+
+LaTeX Warning: Reference `app:growthproof' on page 57 undefined on input line 3
+977.
+
+
+[57]
+
+LaTeX Warning: Reference `app:engines' on page 58 undefined on input line 4036.
+
+
+
+LaTeX Warning: Reference `sec:solving' on page 58 undefined on input line 4039.
+
+
+
+[58]
+
+LaTeX Warning: Citation `cg' on page 59 undefined on input line 4056.
+
+
+LaTeX Warning: Reference `thm:growth' on page 59 undefined on input line 4070.
+
+
+LaTeX Warning: Reference `thm:bridge' on page 59 undefined on input line 4085.
+
+
+LaTeX Warning: Citation `semaev' on page 59 undefined on input line 4104.
+
+
+LaTeX Warning: Reference `eq:lift' on page 59 undefined on input line 4116.
+
+
+LaTeX Warning: Reference `eq:lift' on page 59 undefined on input line 4126.
+
+
+[59]
+
+LaTeX Warning: Citation `voloch85' on page 60 undefined on input line 4166.
+
+
+LaTeX Warning: Citation `bm86' on page 60 undefined on input line 4168.
+
+
+LaTeX Warning: Citation `gv87' on page 60 undefined on input line 4171.
+
+
+LaTeX Warning: Citation `wang99' on page 60 undefined on input line 4173.
+
+
+LaTeX Warning: Reference `eq:wronskout' on page 60 undefined on input line 4222
+.
+
+
+LaTeX Warning: Reference `eq:wronskS' on page 60 undefined on input line 4231.
+
+
+LaTeX Warning: Reference `eq:wronskout' on page 60 undefined on input line 4231
+.
+
+
+[60]
+
+LaTeX Warning: Reference `thm:vanishing' on page 61 undefined on input line 427
+9.
+
+
+LaTeX Warning: Reference `lem:divisors' on page 61 undefined on input line 4280
+.
+
+
+LaTeX Warning: Reference `eq:heightpair' on page 61 undefined on input line 428
+3.
+
+
+LaTeX Warning: Reference `lem:divisors' on page 61 undefined on input line 4285
+.
+
+
+LaTeX Warning: Reference `thm:circuits' on page 61 undefined on input line 4310
+.
+
+
+[61]
+
+LaTeX Warning: Reference `thm:circuits' on page 62 undefined on input line 4373
+.
+
+
+LaTeX Warning: Reference `lem:window' on page 62 undefined on input line 4375.
+
+
+LaTeX Warning: Reference `thm:circuits' on page 62 undefined on input line 4381
+.
+
+
+LaTeX Warning: Reference `thm:growth' on page 62 undefined on input line 4402.
+
+
+LaTeX Warning: Reference `lem:smallcircuit' on page 62 undefined on input line 
+4420.
+
+
+LaTeX Warning: Reference `lem:straddle' on page 62 undefined on input line 4421
+.
+
+
+LaTeX Warning: Reference `lem:circuitsplit' on page 62 undefined on input line 
+4425.
+
+
+LaTeX Warning: Reference `prop:feired' on page 62 undefined on input line 4426.
+
+
+
+LaTeX Warning: Reference `thm:growth' on page 62 undefined on input line 4429.
+
+
+LaTeX Warning: Reference `thm:feiholds' on page 62 undefined on input line 4430
+.
+
+
+LaTeX Warning: Reference `thm:bridge' on page 62 undefined on input line 4431.
+
+
+LaTeX Warning: Reference `thm:selector' on page 62 undefined on input line 4434
+.
+
+
+LaTeX Warning: Reference `lem:lambda' on page 62 undefined on input line 4436.
+
+
+[62]
+
+LaTeX Warning: Reference `lem:unit' on page 63 undefined on input line 4444.
+
+
+LaTeX Warning: Reference `sec:computations' on page 63 undefined on input line 
+4447.
+
+
+LaTeX Warning: Reference `lem:straddle' on page 63 undefined on input line 4449
+.
+
+
+LaTeX Warning: Reference `tab:data' on page 63 undefined on input line 4461.
+
+
+LaTeX Warning: Reference `tab:data2' on page 63 undefined on input line 4461.
+
+
+LaTeX Warning: Reference `rem:fermatbad' on page 63 undefined on input line 447
+8.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 4478--4479
+[]|\T1/cmtt/m/n/8 experiments/explicit-prime-bound-20261115/\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4478--4479
+\T1/cmtt/m/n/8 experiments/sharp-prime-bound-20261115/\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4478--4479
+\T1/cmtt/m/n/8 experiments/rational-prime-growth-20261115/\T1/cmr/m/n/8 ; scrip
+t-s \T1/cmtt/m/n/8 check_
+
+Underfull \hbox (badness 10000) in paragraph at lines 4478--4479
+\T1/cmtt/m/n/8 n8_explicit_prime_bound.py\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 check_n
+8_sharp_prime_bound.py\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 3240) in paragraph at lines 4478--4479
+\T1/cmtt/m/n/8 check_n8_rational_prime_growth.py \T1/cmr/m/n/8 in \T1/cmtt/m/n/
+8 scripts/\T1/cmr/m/n/8 ; Re-mark []:
+
+Underfull \hbox (badness 1577) in paragraph at lines 4478--4479
+\T1/cmtt/m/n/8 ic-bounds-growth/prime-grid-exceptions.json\T1/cmr/m/n/8 , \T1/c
+mtt/m/n/8 check_n8_prime_
+
+LaTeX Warning: Reference `prop:nontorsion' on page 63 undefined on input line 4
+479.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 4479--4480
+[]|\T1/cmtt/m/n/8 formal/ICFallDegrees/GrowthNonTorsion*.lean\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4479--4480
+\T1/cmtt/m/n/8 formal/N8NonTwoTorsionPolesAudit.lean\T1/cmr/m/n/8 ; notes
+
+Underfull \hbox (badness 10000) in paragraph at lines 4479--4480
+\T1/cmtt/m/n/8 docs/proofs/N8-non-t*.md\T1/cmr/m/n/8 ; lo-cal k-er-nel re-ceipt
+-s
+
+LaTeX Warning: Reference `thm:growthfixed' on page 63 undefined on input line 4
+481.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 4481--4482
+[]|\T1/cmtt/m/n/8 docs/proofs/U1-upper-bounds.md \T1/cmr/m/n/8 (s-e-lec-tor), \
+T1/cmtt/m/n/8 N5-reduction.md\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4481--4482
+\T1/cmtt/m/n/8 N6-genericity.md\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 N8-growth.md\T1/c
+mr/m/n/8 ; notes on The-o-rem []:
+
+Underfull \hbox (badness 10000) in paragraph at lines 4481--4482
+\T1/cmtt/m/n/8 N8-prime-specialization-20261113.md\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4481--4482
+\T1/cmtt/m/n/8 N8-fermat-diagonal-obstruction-20261114.md \T1/cmr/m/n/8 and the
+ oth-er
+
+LaTeX Warning: Reference `thm:allm' on page 63 undefined on input line 4482.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 4483--4484
+[]|\T1/cmtt/m/n/8 experiments/ic-bounds-upper/\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 ex
+periments/
+
+Underfull \hbox (badness 10000) in paragraph at lines 4485--4486
+[]|\T1/cmtt/m/n/8 docs/reviews-papers-proofs-20261112.md \T1/cmr/m/n/8 and
+
+Underfull \hbox (badness 10000) in paragraph at lines 4485--4486
+\T1/cmtt/m/n/8 docs/reviews-20261112/ \T1/cmr/m/n/8 (in-ter-nal AI ref-er-ee re
+-
+
+Underfull \hbox (badness 10000) in paragraph at lines 4485--4486
+\T1/cmr/m/n/8 port-s), \T1/cmtt/m/n/8 docs/reviews-paper-audit-20261112.md\T1/c
+mr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4485--4486
+\T1/cmtt/m/n/8 docs/reviews-curve-lfd-redteam-20261105.md\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4485--4486
+\T1/cmtt/m/n/8 docs/reviews-curve-lfd-novelty-20261105.md\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4485--4486
+\T1/cmtt/m/n/8 docs/reviews-U1-upper-bound-redteam-20261110.md\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4485--4486
+\T1/cmtt/m/n/8 docs/reviews-N8-growth-redteam-20261112.md\T1/cmr/m/n/8 ,
+
+LaTeX Warning: Reference `sec:sweep' on page 63 undefined on input line 4500.
+
+
+LaTeX Warning: Reference `fig:sweep' on page 63 undefined on input line 4500.
+
+
+LaTeX Warning: Reference `tab:ffdlfdgrid' on page 63 undefined on input line 45
+01.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 4501--4502
+[]|\T1/cmtt/m/n/8 experiments/ffd-lfd-grid-20261124/ \T1/cmr/m/n/8 (\T1/cmtt/m/
+n/8 grid-status.json\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4502--4503
+[]|\T1/cmtt/m/n/8 experiments/ic-chain-depth8/\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 ex
+periments/ic-chain-depth9/
+
+Underfull \hbox (badness 10000) in paragraph at lines 4505--4506
+[]|\T1/cmtt/m/n/8 experiments/ic-chain-depth10/ \T1/cmr/m/n/8 (\T1/cmtt/m/n/8 d
+egree6.json\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 rerun.json\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4506--4507
+[]|\T1/cmtt/m/n/8 experiments/ic-bounds-d5/ \T1/cmr/m/n/8 (\T1/cmtt/m/n/8 VERIF
+Y.md\T1/cmr/m/n/8 ;
+
+Underfull \hbox (badness 3514) in paragraph at lines 4507--4508
+[]|\T1/cmtt/m/n/8 experiments/ic-bounds-k14/ \T1/cmr/m/n/8 (\T1/cmtt/m/n/8 RESU
+LTS.md\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 README.md\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 LI
+FT.md\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4507--4508
+\T1/cmtt/m/n/8 CERTCHECK.md\T1/cmr/m/n/8 ; \T1/cmtt/m/n/8 runs/lift-unit-p65537
+-k14-D6to7.json\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4507--4508
+\T1/cmtt/m/n/8 runs/lift-unit-p163841-k14-D6to7.json\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4507--4508
+\T1/cmtt/m/n/8 runs/lift-proper-p114689-k14-D6to7.json\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4507--4508
+\T1/cmtt/m/n/8 runs/reference-engine-unit-p65537-k14-D5.json
+
+Underfull \hbox (badness 10000) in paragraph at lines 4507--4508
+\T1/cmr/m/n/8 with \T1/cmtt/m/n/8 -k10-D6.json \T1/cmr/m/n/8 and \T1/cmtt/m/n/8
+ -k11-D6.json\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4508--4509
+[]|\T1/cmtt/m/n/8 experiments/ic-bounds-k14-independent/ \T1/cmr/m/n/8 (\T1/cmt
+t/m/n/8 PLAN.md\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4508--4509
+\T1/cmtt/m/n/8 RESULT-unit-p65537.md\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 RESULT-unit-
+p163841.md\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 pod/\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 6204) in paragraph at lines 4509--4510
+[]|\T1/cmtt/m/n/8 second-engine/ \T1/cmr/m/n/8 (\T1/cmtt/m/n/8 README.md\T1/cmr
+/m/n/8 , \T1/cmtt/m/n/8 PROVENANCE.md\T1/cmr/m/n/8 ; \T1/cmtt/m/n/8 engine/\T1/
+cmr/m/n/8 , \T1/cmtt/m/n/8 lift/\T1/cmr/m/n/8 ,
+
+LaTeX Warning: Reference `sec:meaning' on page 63 undefined on input line 4511.
+
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 4511--4512
+[]|\T1/cmtt/m/n/8 experiments/ic-endtoend/ \T1/cmr/m/n/8 (\T1/cmtt/m/n/8 README
+.md\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 PREREGISTRATION.md\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4511--4512
+\T1/cmtt/m/n/8 results/summary.md\T1/cmr/m/n/8 ); \T1/cmtt/m/n/8 experiments/ic
+-costmodel/ \T1/cmr/m/n/8 (\T1/cmtt/m/n/8 README.md\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4512--4513
+[]|\T1/cmtt/m/n/8 second-engine/records/hky_pod_runs_20261117/ \T1/cmr/m/n/8 (\
+T1/cmtt/m/n/8 RESULTS.md\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4512--4513
+\T1/cmtt/m/n/8 LAUNCH.md\T1/cmr/m/n/8 ; \T1/cmtt/m/n/8 results/t13_hky2.jsonl\T
+1/cmr/m/n/8 , \T1/cmtt/m/n/8 t14_hky2.jsonl\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 t14_
+
+Underfull \hbox (badness 10000) in paragraph at lines 4512--4513
+\T1/cmtt/m/n/8 records/hky_engine_speed_20261117/README.md\T1/cmr/m/n/8 , \T1/c
+mtt/m/n/8 second-engine/
+
+Underfull \hbox (badness 10000) in paragraph at lines 4513--4514
+[]|\T1/cmtt/m/n/8 second-engine/records/hky_paper_runs_20261118/ \T1/cmr/m/n/8 
+(\T1/cmtt/m/n/8 README.md\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4513--4514
+\T1/cmtt/m/n/8 pod/LAUNCH.md\T1/cmr/m/n/8 ; \T1/cmtt/m/n/8 results/J1/record.js
+on\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 job.json\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4513--4514
+\T1/cmtt/m/n/8 basis.bin.json\T1/cmr/m/n/8 ); en-gine \T1/cmtt/m/n/8 second-eng
+ine/engine/ \T1/cmr/m/n/8 (\T1/cmtt/m/n/8 src/
+
+Underfull \hbox (badness 10000) in paragraph at lines 4513--4514
+\T1/cmtt/m/n/8 cryptanalysis/hky_fp_tower_fast2.rs\T1/cmr/m/n/8 , \T1/cmtt/m/n/
+8 examples/pkm_
+
+Underfull \hbox (badness 10000) in paragraph at lines 4513--4514
+\T1/cmtt/m/n/8 tower_pilot.rs\T1/cmr/m/n/8 ), \T1/cmtt/m/n/8 second-engine/reco
+rds/hky_engine_opt_
+
+Underfull \hbox (badness 10000) in paragraph at lines 4514--4515
+[]|\T1/cmtt/m/n/8 second-engine/records/hky_paper_runs_20261118/\T1/cmr/m/n/8 :
+
+
+Underfull \hbox (badness 2753) in paragraph at lines 4514--4515
+\T1/cmtt/m/n/8 results/J1/lift/ \T1/cmr/m/n/8 (\T1/cmtt/m/n/8 lift_ref.rust.jso
+n\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 lift_ref.verify.json\T1/cmr/m/n/8 );
+
+Underfull \hbox (badness 10000) in paragraph at lines 4514--4515
+\T1/cmtt/m/n/8 instances/unit-p786433-a1-s10-k16.json\T1/cmr/m/n/8 ; \T1/cmtt/m
+/n/8 PREDICTIONS.md\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4514--4515
+\T1/cmtt/m/n/8 pod/LAUNCH.md\T1/cmr/m/n/8 ; lift \T1/cmtt/m/n/8 second-engine/l
+ift/\T1/cmr/m/n/8 ; skip cri-te-ri-on
+
+Underfull \hbox (badness 10000) in paragraph at lines 4514--4515
+\T1/cmtt/m/n/8 second-engine/records/hky_engine_skip_20261118/ \T1/cmr/m/n/8 (\
+T1/cmtt/m/n/8 PROOF.md\T1/cmr/m/n/8 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 4515--4516
+[]|\T1/cmtt/m/n/8 second-engine/records/hky_paper_runs_20261118/\T1/cmr/m/n/8 :
+
+
+Underfull \hbox (badness 6675) in paragraph at lines 4515--4516
+\T1/cmtt/m/n/8 results/J2/lift/ \T1/cmr/m/n/8 (\T1/cmtt/m/n/8 lift_ref.rust.jso
+n\T1/cmr/m/n/8 , \T1/cmtt/m/n/8 lift_ref.verify.json\T1/cmr/m/n/8 ,
+
+LaTeX Warning: Reference `sec:depth14' on page 63 undefined on input line 4527.
+
+
+
+LaTeX Warning: Reference `sec:msummands' on page 63 undefined on input line 456
+3.
+
+
+[63]
+
+LaTeX Warning: Reference `sec:solving' on page 64 undefined on input line 4576.
+
+
+
+[64]
+[65]
+[66] (/tmp/lfd-offline-tex-diagnostic/curve-lfd-bounds.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `curve-lfd-bounds.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information) </tmp/lfd-offline-texfmt/f
+onts/pk/ljfour/jknappen/ec/ecti0900.600pk> </tmp/lfd-offline-texfmt/fonts/pk/lj
+four/jknappen/ec/ecti1000.600pk> </tmp/lfd-offline-texfmt/fonts/pk/ljfour/jknap
+pen/ec/tcrm1000.600pk> </tmp/lfd-offline-texfmt/fonts/pk/ljfour/jknappen/ec/ect
+t0800.600pk> </tmp/lfd-offline-texfmt/fonts/pk/ljfour/jknappen/ec/ectt1000.600p
+k> </tmp/lfd-offline-texfmt/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk> </tmp/l
+fd-offline-texfmt/fonts/pk/ljfour/jknappen/ec/ectt1095.600pk> </tmp/lfd-offline
+-texfmt/fonts/pk/ljfour/jknappen/ec/ecrm0900.600pk> </tmp/lfd-offline-texfmt/fo
+nts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </tmp/lfd-offline-texfmt/fonts/pk/ljf
+our/jknappen/ec/ecbx0800.600pk> </tmp/lfd-offline-texfmt/fonts/pk/ljfour/jknapp
+en/ec/ecti0800.600pk> </tmp/lfd-offline-texfmt/fonts/pk/ljfour/jknappen/ec/ecrm
+0800.600pk> </tmp/lfd-offline-texfmt/fonts/pk/ljfour/jknappen/ec/ecbx0900.600pk
+> </tmp/lfd-offline-texfmt/fonts/pk/ljfour/jknappen/ec/ecti1095.600pk> </tmp/lf
+d-offline-texfmt/fonts/pk/ljfour/jknappen/ec/ecbx1095.600pk> </tmp/lfd-offline-
+texfmt/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk> </tmp/lfd-offline-texfmt/fon
+ts/pk/ljfour/jknappen/ec/ecbx1440.600pk> </tmp/lfd-offline-texfmt/fonts/pk/ljfo
+ur/jknappen/ec/ecrm1000.600pk> </tmp/lfd-offline-texfmt/fonts/pk/ljfour/jknappe
+n/ec/ecbx1000.600pk> </tmp/lfd-offline-texfmt/fonts/pk/ljfour/jknappen/ec/ectt1
+200.600pk> </tmp/lfd-offline-texfmt/fonts/pk/ljfour/jknappen/ec/ecrm1200.600pk>
+ </tmp/lfd-offline-texfmt/fonts/pk/ljfour/jknappen/ec/ecrm1728.600pk></usr/shar
+e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/te
+xmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+mi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy
+8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/euler/eufm10.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr
+/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on /tmp/lfd-offline-tex-diagnostic/curve-lfd-bounds.pdf (66 page
+s, 1062545 bytes).
+Transcript written on /tmp/lfd-offline-tex-diagnostic/curve-lfd-bounds.log.

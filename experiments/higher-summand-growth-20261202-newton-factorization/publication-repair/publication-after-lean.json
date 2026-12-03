@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python3",
+    "scripts/check_publication_artifacts.py"
+  ],
+  "exit_code": 1,
+  "scope": "Transitional check immediately after hosted Lean adoption and before paper-worker handoff; not the final publication state.",
+  "result": {
+    "status": "failed",
+    "scope": "artifact consistency only; not a fresh Lean build or closure replay",
+    "checks": 457,
+    "audited_declarations": 679,
+    "sweep_systems": 3005,
+    "failures": [
+      "ic-curve-paper:source_sha256:experiments/ic-lean/verification.json"
+    ]
+  },
+  "log_sha256": "b6a6252da28f6c01dcd353235c828814a2e645012a0570bb6760632c6905406d"
+}

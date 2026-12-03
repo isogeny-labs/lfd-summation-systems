@@ -1,0 +1,179 @@
+{
+  "pdf_sha256": "bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3",
+  "normalization": "Unicode NFKC; remove line-end hyphen before word continuation; collapse whitespace; no alphabetic deletion",
+  "sequence_matcher_autojunk": false,
+  "final_png_hashes_match_all_reviewed_lm_pages": true,
+  "font_control_counts_equal_original": {
+    "0": 46,
+    "1": 46,
+    "12": 4,
+    "18": 2,
+    "19": 2
+  },
+  "normalized_page_exact_count": 49,
+  "normalized_token_similarity": 0.9968606562021873,
+  "difference_groups": [
+    {
+      "kind": "replace",
+      "old": "linearalgebra",
+      "new": "linear-algebra"
+    },
+    {
+      "kind": "replace",
+      "old": "offthe",
+      "new": "off the"
+    },
+    {
+      "kind": "insert",
+      "old": "",
+      "new": "4.3 The selector bound Theorem 12 (Selector bound; kernel-checked). Let K be a field of characteristic other than two, k \u22652, and a, b, t \u2208K with 4a3 + 27b2 \u0338= 0. The normalized two-summand chain"
+    },
+    {
+      "kind": "delete",
+      "old": "4.3 The selector bound Theorem 12 (Selector bound; kernel-checked). Let K be a field of characteristic other than two, k \u22652, and a, b, t \u2208K with 4a3 + 27b2 \u0338= 0. The normalized two-summand chain",
+      "new": ""
+    },
+    {
+      "kind": "delete",
+      "old": "13",
+      "new": ""
+    },
+    {
+      "kind": "insert",
+      "old": "",
+      "new": "13"
+    },
+    {
+      "kind": "delete",
+      "old": "14",
+      "new": ""
+    },
+    {
+      "kind": "insert",
+      "old": "",
+      "new": "14"
+    },
+    {
+      "kind": "delete",
+      "old": "15",
+      "new": ""
+    },
+    {
+      "kind": "insert",
+      "old": "",
+      "new": "15"
+    },
+    {
+      "kind": "delete",
+      "old": "16",
+      "new": ""
+    },
+    {
+      "kind": "insert",
+      "old": "",
+      "new": "16"
+    },
+    {
+      "kind": "insert",
+      "old": "",
+      "new": "subgroup bases in 0 cells, is lower in 0 and equal in 311; the cell means are 4.24 (random) and 4.24 (subgroup). Binary ordinary: over 164 cells (field, curve, k, target class) with both"
+    },
+    {
+      "kind": "delete",
+      "old": "subgroup bases in 0 cells, is lower in 0 and equal in 311; the cell means are 4.24 (random) and 4.24 (subgroup). Binary ordinary: over 164 cells (field, curve, k, target class) with both",
+      "new": ""
+    },
+    {
+      "kind": "delete",
+      "old": "18",
+      "new": ""
+    },
+    {
+      "kind": "insert",
+      "old": "",
+      "new": "This finite grid is distinct from the depth-14 and depth-18 publication continuations. Their 18"
+    },
+    {
+      "kind": "delete",
+      "old": "This finite grid is distinct from the depth-14 and depth-18 publication continuations. Their",
+      "new": ""
+    },
+    {
+      "kind": "insert",
+      "old": "",
+      "new": "arm has 8 systems over p = 7681 (same curves, bases and target classes) with two further k = 7 controls. Each system is certified by reaching rank |M\u22645| \u2212|Z| with the evaluation of"
+    },
+    {
+      "kind": "delete",
+      "old": "arm has 8 systems over p = 7681 (same curves, bases and target classes) with two further k = 7 controls. Each system is certified by reaching rank |M\u22645| \u2212|Z| with the evaluation of",
+      "new": ""
+    },
+    {
+      "kind": "delete",
+      "old": "20",
+      "new": ""
+    },
+    {
+      "kind": "insert",
+      "old": "",
+      "new": "20"
+    },
+    {
+      "kind": "delete",
+      "old": "21",
+      "new": ""
+    },
+    {
+      "kind": "insert",
+      "old": "",
+      "new": "21"
+    },
+    {
+      "kind": "replace",
+      "old": "cutoffBk,",
+      "new": "cutoff Bk,"
+    },
+    {
+      "kind": "replace",
+      "old": "cutoffremains",
+      "new": "cutoff remains"
+    },
+    {
+      "kind": "replace",
+      "old": "cutofffor",
+      "new": "cutoff for"
+    },
+    {
+      "kind": "replace",
+      "old": "cutoffensures",
+      "new": "cutoff ensures"
+    },
+    {
+      "kind": "replace",
+      "old": "\u221210)/14\u230b+1;",
+      "new": "\u221210)/14\u230b+ 1;"
+    },
+    {
+      "kind": "replace",
+      "old": "cutoffof",
+      "new": "cutoff of"
+    },
+    {
+      "kind": "replace",
+      "old": "cutoffcould",
+      "new": "cutoff could"
+    },
+    {
+      "kind": "replace",
+      "old": "cutofftracking",
+      "new": "cutoff tracking"
+    }
+  ],
+  "difference_classification": {
+    "paragraph_float_or_page_number_reorder_groups": 21,
+    "reorder_token_multisets_equal": true,
+    "whitespace_or_line_hyphen_segmentation_groups": 10,
+    "replacement_letters_numbers_and_math_symbols_preserved": true,
+    "new_unclassified_groups": 0
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "phase": "canonical offline paper rebuild with original Latin Modern text defaults",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "scripts/build_ic_curve_paper.py"
+  ],
+  "environment_overrides": {
+    "PATH": "/usr/bin:/bin",
+    "TEXMFCNF": "/usr/share/texlive/texmf-dist/web2c",
+    "TEXMF": "{/tmp/lfd-offline-texfmt,/usr/share/texlive/texmf-dist,/usr/share/texmf}",
+    "TEXMFDBS": "",
+    "TEXMFVAR": "/tmp/lfd-offline-texfmt",
+    "TEXMFCONFIG": "/tmp/lfd-offline-texfmt",
+    "TEXFORMATS": "/tmp/lfd-offline-texfmt//",
+    "MFBASES": "/tmp/lfd-offline-texfmt//",
+    "VARTEXFONTS": "/tmp/lfd-offline-texfmt/fonts",
+    "TEXFONTMAPS": "/tmp/lfd-offline-texfmt/maps//:"
+  },
+  "exit_code": 0,
+  "wall_seconds": 13.562,
+  "lean_receipt_sha256_before": "4223fae7c176d363f5c4fec1a80f1cd18f56f5abed439aebb60a40e229054622",
+  "lean_receipt_sha256_after": "4223fae7c176d363f5c4fec1a80f1cd18f56f5abed439aebb60a40e229054622",
+  "receipt_unchanged_during_build": true,
+  "pdf_sha256": "6b0e287b33d41cfc2d2d16d064daf78ea24ce86e798d8ccc6e60b866a330f937",
+  "paper_receipt_sha256": "30a33812e8dc87010d69022abb997c179bcedb623dc8e05a24fcefe84941d2ae",
+  "build_log_sha256": "1918c475cdada85e5c1398b7c23fa166fef60658cd9c37cb732cedef77638b38",
+  "fonttext_config_sha256": "069961285e23a8983863568dbf4ee6eb3cbb7742eade58da1c867f31eb8b225c",
+  "graphics_config_sha256": "dc2341295370aa9189e0954e6e7b1f83b20eb7df8e1ac7e927877ffb857af378"
+}
