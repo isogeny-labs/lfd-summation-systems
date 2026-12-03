@@ -596,3 +596,7 @@ The [written map note](session-logs/2026-12-02-jacobian-explicit-degree-three-ma
 ## Explicit map exceptional charts and archive labels (2026-12-02)
 
 The [written chart and label certificate](session-logs/2026-12-02-jacobian-explicit-map-chart-labels.md) gives all exceptional projection values and exact ramification (different 2 at the double-zero point and infinity, none elsewhere), and matches the three conjugate maps to A, B, A+B via their common-cover origin slopes, conditional on #346 and #337. The wrong embedding order produces the disjoint opposite-orientation slopes. Rust replay and independent review are still required; no genus-130 conclusion.
+
+## Explicit map replay preparation (2026-12-02)
+
+The [pinned Rust verifier and replay contract](session-logs/2026-12-02-jacobian-explicit-map-replay.md) implement exact cross-multiplication, valuation and differential checks, residue orientation gates and matched mutations for the dimension-two control. Source is uncompiled and unexecuted; independent review and single-double completeness review remain pending. No new genus-130 conclusion.
