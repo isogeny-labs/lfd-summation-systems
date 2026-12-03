@@ -1,0 +1,138 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 371,
+  "branch": "research/ecc2k130-scc-small-controls-20261203",
+  "source_prs": [
+    366,
+    369
+  ],
+  "source_head": "9585e1e967a71c9aa57a0c1a5c54770649803cff",
+  "standing": "11 source-bound hosted small tests passed; production integration boundary audited in writing; proposal",
+  "control_blob": "ebe71bfd30537b3d1cbce0c839d621116339d0cf",
+  "control_commit": "ea97edb91b7684c35c851713d246948ef5ff7399",
+  "report_blob": "2678f12cdd17d4e4b6bad6646240d55bfd84aa4b",
+  "randomization": {
+    "randomized": false,
+    "seeds": []
+  },
+  "limits": {
+    "states": 200000,
+    "edges_per_array": 2000000,
+    "cumulative_graph_visits": 20000000,
+    "polynomial_pairs_per_multiplication": 20000000,
+    "seconds_per_executable": 90
+  },
+  "new_execution": true,
+  "independent_review": false,
+  "compiler": "Rust 1.90.0 hosted qualification passed for all three small-control sources; no new local compilation",
+  "next": "After #366 reconciliation qualify replacement inside cyclic_project before buffers drop, using small actual-carry fixtures, matched complete prefixes and nonvacuous active/inactive edges; then price downstream consumers before separately admitted metadata census.",
+  "remaining": [
+    "signed numerator",
+    "precisions 4-6",
+    "full symmetric lift",
+    "frozen Weil match",
+    "target action",
+    "evaluatable map",
+    "relation yield",
+    "complete transfer cost"
+  ],
+  "ownership": "bounded writer reacquired d4fd6fadbf1fb1de27436a26fae1e87922ed44f0; release in final tracking update; draft remains",
+  "runtime": {
+    "model": "GPT-6.2 family",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1,
+    "paid_compute": false
+  },
+  "prior_closures": [
+    84,
+    159,
+    176
+  ],
+  "followup": {
+    "source_head": "02983f004694ea130ddad69f5473e04891f1579a",
+    "workflow_blob": "754b9d989f311540ec1118c2fdf9fca4efc1266a",
+    "prior_run_id": 47097463588,
+    "prior_step_status": "superseded by successful final-head run 47097930814",
+    "tests_executed": true,
+    "active_projection": {
+      "core_guard": 32767,
+      "largest_row": {
+        "n": 137241,
+        "q": 234448,
+        "w2": 5846938,
+        "core": 1080,
+        "residual": 419168,
+        "partial_fixed": 371690,
+        "partial_max_q_active": 11869
+      },
+      "standing": "written conditional representation and schedule bound; actual q_active unknown"
+    }
+  },
+  "hosted_receipt": {
+    "head": "0aa9daad6e28e6440ad8fa4a9a4ee32403bc4fb7",
+    "run": 47097930814,
+    "job": 144223815487,
+    "step": 28,
+    "conclusion": "success",
+    "passed": 6,
+    "failed": 0,
+    "source_sha256": "1417a67faf51179a5b6bd85d7cfa15b469eb64b803a5c3ce6194332aa6e85589",
+    "receipt_blob": "a0fdeab16600b457625e21572752cb851c1b58e7"
+  },
+  "compaction_control": {
+    "blob": "ade84d1a413f700074a1e04ab2d5f7e0061e9aaa",
+    "source_commit": "79d0cbed22881372a466566085c488f21306f3a2",
+    "cases_prepared": 32768,
+    "executed": true,
+    "seed_manifest": [],
+    "guard": 32767,
+    "scope": "standalone small controls only",
+    "receipt": {
+      "head": "7f2d574467abf04ade21df88aefccc96e21f5250",
+      "run": 47108104717,
+      "job": 144259372144,
+      "step": 29,
+      "passed": 2,
+      "failed": 0,
+      "source_sha256": "699ad020436f02fe1cc2838e9f4b8adc06bc867c34f9742b691170cf7337fcd4",
+      "receipt_blob": "aee08d29a27fddba86a66775629df5d582b08270"
+    }
+  },
+  "replacement_fold": {
+    "standing": "standalone matched synthetic qualification passed; actual-carry integration pending",
+    "delta": "n+1+5*q_active",
+    "max_active_partial": 56385,
+    "remaining_at_limit": 1,
+    "actual_active": null,
+    "source_blob": "ad67706b51d7bbc64b7feb30a88163217ff4f08f",
+    "control_blob": "a8c89da456a1b3552606e8fd3622099e1068f007",
+    "control_commit": "70ede3d4e360dcef35976bc53aa0929bf328392c",
+    "workflow_blob": "11ef1d0a1895709d0d95351717c981cd94440e46",
+    "workflow_commit": "f04b2b9dddeaf631f4f4dc02c3083fc1bf32e67d",
+    "cases_prepared": 104976,
+    "tests_prepared": 3,
+    "executed": true,
+    "seed_manifest": [],
+    "old_fold": "n+3*h+2*q",
+    "new_fold": "2*n+1+3*h+2*q+5*a",
+    "actual_carry": false,
+    "receipt": {
+      "head": "155809bb13e99a2c142db4dd2fb12f99b39940ee",
+      "run": 47140438703,
+      "job": 144374201953,
+      "step": 30,
+      "passed": 3,
+      "failed": 0,
+      "source_sha256": "114530f7aae52fd4ff89bf6f5b1eae1edbdda33d3cec860a3657f2f2dabb0737",
+      "receipt_blob": "4858a999d97f97060b3cd7330ab680e864a1c942"
+    }
+  },
+  "integration_audit": {
+    "standing": "written coordinator audit only",
+    "production_head": "9585e1e967a71c9aa57a0c1a5c54770649803cff",
+    "scope": "cyclic_project lines 1140-1340 and small actual-carry fixtures 1538-1636",
+    "actual_carry_executed": false,
+    "independent_review": false
+  }
+}
