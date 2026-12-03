@@ -60,7 +60,7 @@
     "peak": 1,
     "paid_compute": false
   },
-  "next": "Independent review of unit convention and bound; qualify distinct weighted BC consumer or explicitly fused logical counter against exact small mod8 weighted reference; complete alternative meter before any frozen admission.",
+  "next": "Obtain source-bound Rust qualification of weighted_bc_controls.rs; independently review normalization, cost convention, then qualify SCC-local support/word accounting, BNC high-plane consumption and complete downstream meter before any frozen admission.",
   "remaining": [
     "signed numerator",
     "precisions 4-6",
@@ -71,5 +71,29 @@
     "relation yield",
     "complete transfer cost"
   ],
-  "owner": "bounded writer released on final tracking update"
+  "owner": "bounded writer released on final tracking update",
+  "weighted_bc_alternative": {
+    "standing": "written proof and unexecuted small-control instrument; no full meter",
+    "report_commit": "e3905775aa3f00c0b7f4930339922f4c4edf9364",
+    "report_blob": "e6b6c5b09b0bbc542c694d87454c7828801c6bd0",
+    "code_commit": "fb39e237d53011b228c7fa682755af87969644a8",
+    "code_blob": "c30e9e42944e5c2f8653754bdb61f88679a3ed0a",
+    "normalization": "BC = 2*(b*c mod4) mod8",
+    "word_units_by_weight": [
+      0,
+      4,
+      1,
+      5
+    ],
+    "largest_row_residual_before_consumers": "281926-5a",
+    "planned_matrix_pairs": 65536,
+    "planned_tests": 3,
+    "executed_tests": 0,
+    "seed_manifest": [],
+    "rust": "1.90.0",
+    "compile_command": "rustc --test -O -C overflow-checks=yes -D warnings weighted_bc_controls.rs -o /tmp/weighted_bc_controls",
+    "run_command": "timeout 90s /tmp/weighted_bc_controls --test-threads=1",
+    "local_blocker": "rustc unavailable; git ls-remote DNS Could not resolve host: github.com",
+    "review": "self-review only"
+  }
 }
