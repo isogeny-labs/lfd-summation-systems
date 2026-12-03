@@ -1,0 +1,162 @@
+{
+  "schema": "isogeny-labs.independent-aggregate-review/v1",
+  "status": "passed",
+  "reviewer": "/root/interchange_review",
+  "inspected_utc": "2026-12-03T10:02:14.887527+00:00",
+  "scope": "Exact published N12\u2013N40 local qualification inventory; custody/replay only",
+  "command": [
+    "python",
+    "experiments/higher-summand-growth-20261202-universal-interchange/verify_successor_local_qualification.py",
+    "--output",
+    "/workspace/scratch/0fa0dde44471/n40-independent-replay.json"
+  ],
+  "workdir": "/workspace/scratch/0fa0dde44471/lfd-summation-systems",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "exit_code": 0,
+  "stdout": "Verified 29 modules and 249 exact local axiom answers; wrote /workspace/scratch/0fa0dde44471/n40-independent-replay.json\n",
+  "new_lean_execution": false,
+  "scientific_controls_rerun": false,
+  "frozen_inputs_unchanged": true,
+  "semantic_comparison_ignored_fields": [
+    "inspected_utc"
+  ],
+  "all_other_fields_identical": true,
+  "compared_canonical_json_sha256": "8aff6620ae729c927b52b39b1fcc74e4aeed41ae632cbfc0f963788150613965",
+  "fresh_replay_sha256": "b24fa1ea7046d80abaa6083db353feeb8a6c0f1c5a7ba90328fbd5af18f5ede0",
+  "modules": 29,
+  "audited_declarations": 249,
+  "unique_audited_declarations": 249,
+  "verified_file_bindings": 185,
+  "receipt_referenced_evidence_hashes_rechecked": 103,
+  "json_review_receipts": 28,
+  "markdown_only_review_component": "n13-power-evaluation",
+  "exact_compiler_command_shapes_verified": true,
+  "independent_source_audit_enumeration_verified": true,
+  "components": [
+    {
+      "component": "n12-recursion",
+      "audits": 24
+    },
+    {
+      "component": "n13-power-evaluation",
+      "audits": 5
+    },
+    {
+      "component": "n14-grouping",
+      "audits": 6
+    },
+    {
+      "component": "n15-grid-unit",
+      "audits": 5
+    },
+    {
+      "component": "n16-symmetry",
+      "audits": 6
+    },
+    {
+      "component": "n17-degree-reduction",
+      "audits": 5
+    },
+    {
+      "component": "n18-s3-nonvanishing",
+      "audits": 3
+    },
+    {
+      "component": "n19-native-recursion",
+      "audits": 2
+    },
+    {
+      "component": "n20-summation-nonvanishing",
+      "audits": 5
+    },
+    {
+      "component": "n21-pair-specialization",
+      "audits": 12
+    },
+    {
+      "component": "n22-target-existence",
+      "audits": 5
+    },
+    {
+      "component": "n23-raw-source",
+      "audits": 13
+    },
+    {
+      "component": "n24-prime-progression",
+      "audits": 3
+    },
+    {
+      "component": "n25-root-grid-unit",
+      "audits": 6
+    },
+    {
+      "component": "n26-target-transport",
+      "audits": 4
+    },
+    {
+      "component": "n27-function-field",
+      "audits": 11
+    },
+    {
+      "component": "n28-elliptic-derivation",
+      "audits": 12
+    },
+    {
+      "component": "n29-frobenius-constants",
+      "audits": 13
+    },
+    {
+      "component": "n30-differential-wronskian",
+      "audits": 1
+    },
+    {
+      "component": "n31-derivation-infinity",
+      "audits": 10
+    },
+    {
+      "component": "n32-normalized-cofactors",
+      "audits": 7
+    },
+    {
+      "component": "n33-differential-valuation",
+      "audits": 7
+    },
+    {
+      "component": "n34-elliptic-wronskian",
+      "audits": 5
+    },
+    {
+      "component": "n35-elliptic-base-change",
+      "audits": 18
+    },
+    {
+      "component": "n36-weierstrass-conjugation",
+      "audits": 16
+    },
+    {
+      "component": "n37-branch-local",
+      "audits": 13
+    },
+    {
+      "component": "n38-finite-regularity",
+      "audits": 14
+    },
+    {
+      "component": "n39-conjugation-valuations",
+      "audits": 14
+    },
+    {
+      "component": "n40-polynomial-valuations",
+      "audits": 4
+    }
+  ],
+  "evidence_sha256": {
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-local-qualification-n40.json": "d98a28b5edbb51dc591f19e9644d9759885d4d45aaebaa5520c8c55d61feb145",
+    "experiments/higher-summand-growth-20261202-universal-interchange/verify_successor_local_qualification.py": "33c277107d798e73512e05433bf41fac11d35fcbda737aadb6c850fd7767efce",
+    "experiments/higher-summand-growth-20261202-universal-interchange/SUCCESSOR_LOCAL_QUALIFICATION_N40.md": "bc957c816e3a3b7ab62c3b80a7f4c3dd7efb4f407f18cbf622c3dd1a7d509728",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-local-qualification-n27.json": "6a85b405b833da383b40f16258d8e61b5bde45bb15b42179ec7740a617c18a36",
+    "scripts/lean_check_all.py": "58aff36263ab99bd40e9a89512f96daa748240609708f878dffa5d2610ef073c",
+    "scripts/verify_lean_fall_degrees.py": "30e73945f10dfbdaabe076874579f272a06a545d8312b8165576839682a5b1f3",
+    "experiments/higher-summand-growth-20261202-universal-interchange/SUCCESSOR_LOCAL_QUALIFICATION_N40_INDEPENDENT_REVIEW.md": "fdb894cf7bf260e8697d03d778095ce85892d8c7efd1de0c7bdc2f09e75b58d6"
+  }
+}
