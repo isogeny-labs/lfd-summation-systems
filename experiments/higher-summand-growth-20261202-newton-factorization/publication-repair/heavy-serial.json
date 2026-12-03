@@ -1,0 +1,26 @@
+{
+  "environment": {
+    "LEAN_NUM_THREADS": "1"
+  },
+  "stage": "heavy-serial",
+  "command": [
+    "/home/agent/.elan/toolchains/leanprover--lean4---v4.19.0/bin/lake",
+    "-d",
+    "formal",
+    "build",
+    "ICFallDegrees.GeneratedPrimeUpper"
+  ],
+  "cwd": "/workspace/scratch/0fa0dde44471/lfd-summation-systems",
+  "started_utc": "2026-12-02T23:56:50.069251+00:00",
+  "finished_utc": "2026-12-02T23:57:42.160388+00:00",
+  "exit_code": 1,
+  "wall_seconds": 52.091,
+  "max_child_rss_kib": 3666024,
+  "min_available_memory_kib": 1268100,
+  "limits": {
+    "stage_wall_seconds": 2700,
+    "minimum_available_memory_kib": 524288
+  },
+  "resource_limit_reason": null,
+  "log_sha256": "560ff2026f375d26fa5a8727344db9d0f7702f45ebd1eb433e164c4d10eb88ff"
+}

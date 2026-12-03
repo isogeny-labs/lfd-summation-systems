@@ -1,0 +1,16 @@
+{
+  "purpose": "Explicit engine selection to preserve committed Tectonic output; pdfLaTeX remains installed but is outside this task-specific build PATH.",
+  "script": "scripts/build_ic_curve_paper.py",
+  "script_sha256": "787834c6878558c565224e766b066469ff6090adf4698785252ed0b51399c5a0",
+  "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+  "PATH": "/tmp/lfd-paper-engine/bin",
+  "links": {
+    "fc-match": "/usr/bin/fc-match",
+    "fc-list": "/usr/bin/fc-list",
+    "tectonic": "/opt/codex/runtimes/codex-primary-runtime/dependencies/native/tectonic/tectonic"
+  },
+  "tectonic_version": "Tectonic 0.17.0",
+  "tectonic_sha256": "a98aa59ad5c1df39a6c9e56cbfc5088f2b11d6c179c0130b97998e4bd46a46da",
+  "system_pdflatex": "/usr/bin/pdflatex",
+  "matplotlib_version": "3.10.8"
+}

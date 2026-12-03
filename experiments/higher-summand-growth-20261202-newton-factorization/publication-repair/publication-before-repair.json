@@ -1,0 +1,23 @@
+{
+  "environment": {
+    "LEAN_NUM_THREADS": null
+  },
+  "stage": "publication-before-repair",
+  "command": [
+    "python3",
+    "scripts/check_publication_artifacts.py"
+  ],
+  "cwd": "/workspace/scratch/0fa0dde44471/lfd-summation-systems",
+  "started_utc": "2026-12-02T23:58:08.261891+00:00",
+  "finished_utc": "2026-12-02T23:58:09.262900+00:00",
+  "exit_code": 1,
+  "wall_seconds": 1.001,
+  "max_child_rss_kib": 31728,
+  "min_available_memory_kib": 4222896,
+  "limits": {
+    "stage_wall_seconds": 2700,
+    "minimum_available_memory_kib": 524288
+  },
+  "resource_limit_reason": null,
+  "log_sha256": "c8c121d57144123ad0081f5c4327843f019e0e636f34c3d39621d509c43d0c3b"
+}
