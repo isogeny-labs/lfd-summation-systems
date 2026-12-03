@@ -1,0 +1,75 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "date": "2026-12-03",
+  "tracking_pr": 379,
+  "branch": "research/ecc2k130-downstream-meter-20261203",
+  "base": "d47a95e54850b5c2c04ee7b7427d73faf231fd30",
+  "predecessor": 376,
+  "prior_closures": [
+    84,
+    159,
+    176
+  ],
+  "report_commit": "42e0d361027d0b4c1122aba265caf2d59e116528",
+  "report_blob": "2a9f7c1cf531bfc6400568e39c9e3ec4cf5e1fd8",
+  "source_blobs": {
+    "actual_carry": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "archived_meter": "aa4e5416593e6d3f8519ecb9d03f32980cef79e8",
+    "previous_checkpoint": "51d3d27825078351e5395c161c7ecd9f2a41f15e"
+  },
+  "standing": "written schedule-specific negative result, self-reviewed, proposal standing",
+  "limits": {
+    "states": 200000,
+    "edges_per_array": 2000000,
+    "graph_visits": 20000000,
+    "polynomial_pairs": 20000000,
+    "seconds": 90
+  },
+  "archived_row": {
+    "k": 3,
+    "zero_mask": 0,
+    "subset": 7,
+    "n": 137241,
+    "c": 1080,
+    "q": 234448,
+    "count_only": 19580832,
+    "w1": 158960,
+    "w2": 5846938
+  },
+  "result": {
+    "condition": "replacement fold followed by separate one-unit candidate traversal and one-unit modular accumulator update per W1 term",
+    "minimum_active_edges": 6,
+    "optimistic_a_zero_work": 20035994,
+    "lower_bound": 20036024,
+    "excess": 36024,
+    "scope": "excludes only specified schedule, conditional on qualified partial replacement meter; actual a not known",
+    "complete_alternative_meter": false
+  },
+  "validation": {
+    "new_executed_tests": 0,
+    "method": "coordinator source inspection and manual integer arithmetic",
+    "independent_review": false,
+    "seed_manifest": [],
+    "frozen_execution": false,
+    "prior_ci_failure": "publication guard; unresolved as separate issue"
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1,
+    "paid_compute": false
+  },
+  "next": "Independent review of unit convention and bound; qualify distinct weighted BC consumer or explicitly fused logical counter against exact small mod8 weighted reference; complete alternative meter before any frozen admission.",
+  "remaining": [
+    "signed numerator",
+    "precisions 4-6",
+    "full symmetric lift",
+    "frozen Weil match",
+    "target action",
+    "evaluatable map",
+    "relation yield",
+    "complete transfer cost"
+  ],
+  "owner": "bounded writer released on final tracking update"
+}
