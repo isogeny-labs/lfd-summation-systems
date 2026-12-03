@@ -1,0 +1,126 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "purpose": "Exact bounded carry-graph preflight; no high-degree frozen traces",
+  "date_local": "2026-12-02",
+  "timezone": "America/Los_Angeles",
+  "toolchain": {
+    "rust": "1.90.0",
+    "host": "x86_64-unknown-linux-gnu",
+    "edition": "2021",
+    "flags": [
+      "-O",
+      "-C",
+      "overflow-checks=yes",
+      "-D",
+      "warnings"
+    ],
+    "external_crates": []
+  },
+  "inputs": {
+    "precisions": [
+      2,
+      3
+    ],
+    "zero_masks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "equation_subsets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "rows": 256,
+    "source": "research/ecc2k130-nongalois-followup/sign-order31-carry-preflight-20261202/preflight.rs",
+    "source_sha256": "86691a3c0eeb1c7858a01e95ed81d19fc5a68a28d4dc344dec18d61afb2366fd",
+    "baseline_commit": "d21712a2076e5e11eff93133c793ebf7c9bdd60c",
+    "baseline_sha256": "78345f4894950cc9b345511395991a490b07cf3e3cbab4e22ad3718246e217a8",
+    "coefficient_convention": "Integer coefficient one; zero-coordinate restriction before powering; reduction after each multiplication"
+  },
+  "randomization": {
+    "randomized": false,
+    "seeds": [],
+    "reason": "Exhaustive fixed finite panel and exact deterministic controls"
+  },
+  "limits": {
+    "actual_states": 200000,
+    "allocated_edges": 2000000,
+    "graph_logical_visits_per_row": 20000000,
+    "polynomial_input_pairs_per_multiplication": 20000000,
+    "timeout_seconds_per_executable": 90
+  },
+  "work_counter": {
+    "charged": [
+      "odd-core digit classes",
+      "quotient digit insertions",
+      "quotient source-destination pairs",
+      "Floyd inner destination visits",
+      "exponent-source-class inspections",
+      "actual edges in both CSR passes",
+      "SCC vertex and edge visits"
+    ],
+    "excluded": [
+      "polynomial multiplication (separate pair cap)",
+      "metadata and hull scans",
+      "coefficient-lattice assertions",
+      "allocation and initialization",
+      "prefix sums",
+      "stack bookkeeping",
+      "coordinate arithmetic within a charged visit",
+      "I/O"
+    ],
+    "not_a_runtime_measurement": true
+  },
+  "acceptance": [
+    "No removed small-control edge has a real return below the valuation threshold",
+    "Dense small traces agree",
+    "All 256 baseline keys and raw metadata match",
+    "Filtered SCC counts do not exceed known predecessor SCC counts",
+    "Capped results remain unknown",
+    "Both complete CSV outputs reproduce byte-for-byte"
+  ],
+  "source_sha256": "2ffb2314d437d36d5edbc7d8b8bc1c6d2264865240006dbaa8a74b8f755b80eb",
+  "output_sha256": "61b8aea2c96e757a5a7492702714e128f2f9b3ee13a82d1333e1a866dc519ae8",
+  "replay": "bash research/ecc2k130-nongalois-followup/sign-order31-valuation-preflight-20261202/verify.sh /tmp/ecc2k130-valuation-replay",
+  "runtime": {
+    "coordinator_declared_model": "GPT-6 Astra Pro",
+    "coordinator_served_id": "unknown",
+    "coordinator_effort": "unknown; not exposed",
+    "inherited_worker_effort": "unknown; not independently exposed",
+    "additional_reviewer": {
+      "configured_model": "gpt-6.2-astra",
+      "configured_effort": "ultra"
+    },
+    "active_agent_cap_including_coordinator": 4,
+    "peak_active_agents_including_coordinator": 4,
+    "distinct_child_tasks": 4,
+    "task_path": "/root",
+    "runtime_session_id": "unknown",
+    "paid_compute": false,
+    "run_hash_id": "rh1-95c21a4825f41d59",
+    "run_hash_inputs": {
+      "model": "gpt-6 astra pro",
+      "version": "unknown",
+      "thinking": "unknown"
+    }
+  }
+}
