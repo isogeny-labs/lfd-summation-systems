@@ -1,0 +1,93 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 335,
+  "publication_pr": 340,
+  "publication_branch": "research/ecc2k130-order31-valuation-evidence-20261202",
+  "writer": "released on substantive publication",
+  "standing": "exact-checked for frozen finite preflight; written general proofs independently reviewed, not formally certified",
+  "admission_base": "ba16807ad249a68d7432c702e9816eeaf4f30f80",
+  "predecessor": {
+    "pr": 334,
+    "head": "580c14e3954587710722b8f037f798f40492b7f3",
+    "raw_csv_pr": 332,
+    "raw_csv_head": "d21712a2076e5e11eff93133c793ebf7c9bdd60c"
+  },
+  "early_tracking_merge": {
+    "pr": 335,
+    "merge": "7b580498ae146b90a1984139026df2b6f043e478",
+    "substantive_delivery": false
+  },
+  "evidence": {
+    "source": "valuation_preflight.rs",
+    "source_sha256": "2ffb2314d437d36d5edbc7d8b8bc1c6d2264865240006dbaa8a74b8f755b80eb",
+    "csv": "valuation-census.csv",
+    "csv_sha256": "61b8aea2c96e757a5a7492702714e128f2f9b3ee13a82d1333e1a866dc519ae8",
+    "baseline_csv_sha256": "78345f4894950cc9b345511395991a490b07cf3e3cbab4e22ad3718246e217a8",
+    "independent_oracle_sha256": "0a9fe227aee7c7a7ee998abac4ae735a799db583038597526c7016deab497be1"
+  },
+  "results": {
+    "rows": 256,
+    "nonzero_completed": 212,
+    "zero": 44,
+    "new_censored": 0,
+    "previously_censored_completed": 4,
+    "largest_raw_edges": 64306861,
+    "largest_filtered_allocated_edges": 1994229,
+    "largest_filtered_cyclic_vertices": 19500,
+    "largest_filtered_cyclic_edges": 394486,
+    "largest_tracked_graph_visits": 18197959,
+    "baseline_tests_passed": 5,
+    "new_tests_passed": 7,
+    "independent_oracle_tests_passed": 3,
+    "independent_oracle_cases": 2626,
+    "independent_trace_equalities": 20976,
+    "high_degree_frozen_traces": 0,
+    "independent_negative_factor": null
+  },
+  "limits": {
+    "actual_states": 200000,
+    "allocated_edges": 2000000,
+    "graph_logical_visits_per_row": 20000000,
+    "polynomial_input_pairs_per_multiplication": 20000000,
+    "timeout_seconds_per_executable": 90
+  },
+  "runtime": {
+    "coordinator_declared_model": "GPT-6 Astra Pro",
+    "coordinator_served_id": "unknown",
+    "coordinator_effort": "unknown; not exposed",
+    "inherited_worker_effort": "unknown; not independently exposed",
+    "additional_reviewer": {
+      "configured_model": "gpt-6.2-astra",
+      "configured_effort": "ultra"
+    },
+    "active_agent_cap_including_coordinator": 4,
+    "peak_active_agents_including_coordinator": 4,
+    "distinct_child_tasks": 4,
+    "task_path": "/root",
+    "runtime_session_id": "unknown",
+    "paid_compute": false,
+    "run_hash_id": "rh1-95c21a4825f41d59",
+    "run_hash_inputs": {
+      "model": "gpt-6 astra pro",
+      "version": "unknown",
+      "thinking": "unknown"
+    }
+  },
+  "reviews": [
+    "reviews/math-review.md",
+    "reviews/implementation-review.md",
+    "reviews/proof-redteam.md"
+  ],
+  "failures": "validation/attempts.json retains the usage error, formatting failure, and corrected unknown-as-zero cap defect",
+  "next": "Design and qualify a bounded finite core/excursion transfer using N^2=0 mod4 and N^4=0 mod8; preserve nonconstant determinant corrections and cap fill-in. Check dense small controls before any high-degree trace arm. Precisions4..6 remain unscreened.",
+  "remaining": [
+    "Independent negative signed numerator factor",
+    "Full symmetric lift and frozen Weil match",
+    "Target action and evaluatable map",
+    "Relation yield and complete transfer cost"
+  ],
+  "workspace_index_pr": 260,
+  "remote_ci": "Check at published head; not inferred from local execution or external merge",
+  "publication_base": "f42ef6b8d0b1043083480fcbddfc1ddaf7a825d6",
+  "additional_tracking_only_pr": 339
+}
