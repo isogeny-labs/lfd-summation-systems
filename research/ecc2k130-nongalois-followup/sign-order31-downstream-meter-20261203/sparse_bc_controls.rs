@@ -20,6 +20,8 @@ fn dense(c: &[Word], b: &[u8], cap: u64) -> Option<(Vec<Vec<Word>>, Meter)> {
     let mut meter = Meter::default();
     let mut out = vec![vec![Word::default(); c.len()]; b.len()];
     for (row, &weight) in out.iter_mut().zip(b) {
+        assert!(weight < 4);
+        if weight == 0 { continue; }
         for (d, s) in row.iter_mut().zip(c) {
             match weight {
                 0 => {}
@@ -69,7 +71,8 @@ fn sparse_into(c: &[Word], b: &[u8], out: &mut [Vec<Word>],
             1 | 3 => {
                 for &(j,l) in &low {
                     meter.charge(false, 4, cap)?;
-                    row[j].hi ^= row[j].lo & l;
+                    let carry = row[j].lo & l;
+                    row[j].hi ^= carry;
                     row[j].lo ^= l;
                 }
                 let list = if weight == 1 { &high } else { &transformed };
