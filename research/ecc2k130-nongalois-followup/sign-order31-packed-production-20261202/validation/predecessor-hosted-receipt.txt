@@ -1,0 +1,114 @@
+Repository: isogeny-labs/lfd-summation-systems
+PR: 364
+Head: cf1eeaee3641dda22dd161d47518977547fa1759
+Workflow run: 47051370531
+Job: 144064003275
+URL: https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/47051370531/job/144064003275
+Scope: exact contiguous log excerpt from fused-compaction, packed-projection and determinant-oracle steps; ANSI escapes preserved.
+
+2026-12-03T06:39:35.6466239Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/fused_compaction.rs[0m
+2026-12-03T06:39:35.6467261Z [36;1mtest "$(git hash-object "$src")" = fe88b53b142e6ef4bd74ca10fb02618f33993625[0m
+2026-12-03T06:39:35.6467849Z [36;1msha256sum "$src"[0m
+2026-12-03T06:39:35.6468202Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-03T06:39:35.6469046Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-fused-compaction"[0m
+2026-12-03T06:39:35.6470119Z [36;1mtimeout 90s "$RUNNER_TEMP/ecc2k130-fused-compaction" --nocapture --test-threads=1[0m
+2026-12-03T06:39:35.6513057Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:39:35.6513394Z env:
+2026-12-03T06:39:35.6513754Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T06:39:35.6514424Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T06:39:35.6515078Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T06:39:35.6515697Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T06:39:35.6516316Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T06:39:35.6516934Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T06:39:35.6517452Z ##[endgroup]
+2026-12-03T06:39:35.6611996Z b35a82c1b2460a85ca37d2b557df818af626627befa00d763ddc6b3078ef08fb  research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/fused_compaction.rs
+2026-12-03T06:39:35.6734378Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T06:39:35.6735122Z binary: rustc
+2026-12-03T06:39:35.6735664Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T06:39:35.6736401Z commit-date: 2025-09-14
+2026-12-03T06:39:35.6736957Z host: x86_64-unknown-linux-gnu
+2026-12-03T06:39:35.6737595Z release: 1.90.0
+2026-12-03T06:39:35.6738191Z LLVM version: 20.1.8
+2026-12-03T06:39:36.0255000Z 
+2026-12-03T06:39:36.0255207Z running 2 tests
+2026-12-03T06:39:36.0687672Z test exhaustive_three_vertices ... PASS: 35840 deterministic small-graph invocations (not distinct inputs)
+2026-12-03T06:39:36.0689895Z ok
+2026-12-03T06:39:36.0690695Z test hand_and_censorship ... ok
+2026-12-03T06:39:36.0691447Z 
+2026-12-03T06:39:36.0692457Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+2026-12-03T06:39:36.0694188Z 
+2026-12-03T06:39:36.0731044Z ##[group]Run set -euo pipefail
+2026-12-03T06:39:36.0731384Z [36;1mset -euo pipefail[0m
+2026-12-03T06:39:36.0731894Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-order31-packed-count-20261202/packed.rs[0m
+2026-12-03T06:39:36.0733003Z [36;1mold=research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/fused_compaction.rs[0m
+2026-12-03T06:39:36.0733855Z [36;1mtest "$(git hash-object "$src")" = afd28219efd171c816dd3cd64ec02ea6c177e0a0[0m
+2026-12-03T06:39:36.0734496Z [36;1mtest "$(git hash-object "$old")" = fe88b53b142e6ef4bd74ca10fb02618f33993625[0m
+2026-12-03T06:39:36.0734988Z [36;1msha256sum "$src" "$old"[0m
+2026-12-03T06:39:36.0735311Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-03T06:39:36.0736007Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-packed-count"[0m
+2026-12-03T06:39:36.0736932Z [36;1mtimeout 90s "$RUNNER_TEMP/ecc2k130-packed-count" --nocapture --test-threads=1[0m
+2026-12-03T06:39:36.0779808Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:39:36.0780144Z env:
+2026-12-03T06:39:36.0780501Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T06:39:36.0781128Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T06:39:36.0781743Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T06:39:36.0782303Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T06:39:36.0783113Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T06:39:36.0783674Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T06:39:36.0784138Z ##[endgroup]
+2026-12-03T06:39:36.0896837Z 553b256b3c60e290550502fe76283ef41eba56405c5f540014adf24a9836fc30  research/ecc2k130-nongalois-followup/sign-order31-packed-count-20261202/packed.rs
+2026-12-03T06:39:36.0899293Z b35a82c1b2460a85ca37d2b557df818af626627befa00d763ddc6b3078ef08fb  research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/fused_compaction.rs
+2026-12-03T06:39:36.1021850Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T06:39:36.1022565Z binary: rustc
+2026-12-03T06:39:36.1023570Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T06:39:36.1024515Z commit-date: 2025-09-14
+2026-12-03T06:39:36.1025196Z host: x86_64-unknown-linux-gnu
+2026-12-03T06:39:36.1025906Z release: 1.90.0
+2026-12-03T06:39:36.1026493Z LLVM version: 20.1.8
+2026-12-03T06:39:36.5853450Z 
+2026-12-03T06:39:36.5853923Z running 4 tests
+2026-12-03T06:39:36.5854997Z test packed_hand_and_guards ... ok
+2026-12-03T06:39:36.6426674Z test packed_matched_panel ... PASS: 35840 matched deterministic packed graph invocations (not distinct inputs)
+2026-12-03T06:39:36.6427870Z ok
+2026-12-03T06:39:36.6849223Z test predecessor::exhaustive_three_vertices ... PASS: 35840 deterministic small-graph invocations (not distinct inputs)
+2026-12-03T06:39:36.6850742Z ok
+2026-12-03T06:39:36.6851706Z test predecessor::hand_and_censorship ... ok
+2026-12-03T06:39:36.6853092Z 
+2026-12-03T06:39:36.6857051Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+2026-12-03T06:39:36.6857665Z 
+2026-12-03T06:39:36.6891582Z ##[group]Run set -euo pipefail
+2026-12-03T06:39:36.6892072Z [36;1mset -euo pipefail[0m
+2026-12-03T06:39:36.6893083Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/oracle.rs[0m
+2026-12-03T06:39:36.6893965Z [36;1mtest "$(git hash-object "$src")" = 0e6c10355109fe9874e9cacefab1286e7523abca[0m
+2026-12-03T06:39:36.6894580Z [36;1msha256sum "$src"[0m
+2026-12-03T06:39:36.6895015Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-03T06:39:36.6895840Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-excursion-oracle"[0m
+2026-12-03T06:39:36.6896893Z [36;1mtimeout 90s "$RUNNER_TEMP/ecc2k130-excursion-oracle" --nocapture --test-threads=1[0m
+2026-12-03T06:39:36.6897777Z [36;1mecho 'PASS: bounded core-excursion determinant oracle (not a target cover verdict)'[0m
+2026-12-03T06:39:36.6940782Z shell: /usr/bin/bash -e {0}
+2026-12-03T06:39:36.6941213Z env:
+2026-12-03T06:39:36.6941916Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T06:39:36.6942638Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T06:39:36.6943731Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T06:39:36.6944434Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T06:39:36.6945143Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T06:39:36.6945840Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T06:39:36.6946391Z ##[endgroup]
+2026-12-03T06:39:36.7049416Z 64ba722bb425af563c4f47a4275c1e6682429834560919a5830bccdeae6007b5  research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/oracle.rs
+2026-12-03T06:39:36.7178007Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T06:39:36.7178936Z binary: rustc
+2026-12-03T06:39:36.7179768Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T06:39:36.7181037Z commit-date: 2025-09-14
+2026-12-03T06:39:36.7181560Z host: x86_64-unknown-linux-gnu
+2026-12-03T06:39:36.7182125Z release: 1.90.0
+2026-12-03T06:39:36.7182571Z LLVM version: 20.1.8
+2026-12-03T06:39:37.2670168Z 
+2026-12-03T06:39:37.2670788Z running 3 tests
+2026-12-03T06:39:37.3059710Z test fixed_carry ... ok
+2026-12-03T06:39:37.3061163Z test hand_controls ... ok
+2026-12-03T06:39:37.3091471Z test two_state ... ok
+2026-12-03T06:39:37.3091865Z 
+2026-12-03T06:39:37.3092613Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+2026-12-03T06:39:37.3093483Z 
+2026-12-03T06:39:37.3097151Z PASS: bounded core-excursion determinant oracle (not a target cover verdict)
+

@@ -1,0 +1,9 @@
+
+running 2 tests
+test independent_projection::actual_capacity_guards_and_full_core_lane_refusal ... INDEPENDENT_CAPACITY_GUARDS overcapacity_refusals=4 core_lane_refusal=1 guard_states=196605 core_states=65536
+ok
+test independent_projection::real_carry_graphs_against_independent_coordinates_and_paths ... INDEPENDENT_PRODUCTION_ORACLE cases=10370 empty=2 raw_edges=166082 retained_edges=106335 deleted_edges=59747 surviving_two_edge_paths=7025 surviving_three_edge_paths=2052 exact_cap_passes=10368 one_below_refusals=10368
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.16s
+

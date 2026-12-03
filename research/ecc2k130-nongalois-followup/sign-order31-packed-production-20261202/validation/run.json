@@ -1,0 +1,22 @@
+{
+  "model": "GPT-6 Astra Pro (runtime designation)",
+  "exact_served_model_id": "unavailable",
+  "version": "unknown",
+  "thinking": "unknown; runtime does not expose coordinator or inherited-worker effort",
+  "run_hash": "rh1-95c21a4825f41d59",
+  "run_hash_input": "run-hash/v1\nmodel=gpt-6 astra pro\nversion=unknown\nthinking=unknown\n",
+  "task_path": "/root",
+  "unique_session_id": "unavailable",
+  "date_local": "2026-12-02",
+  "timezone": "America/Los_Angeles",
+  "concurrency_cap": 4,
+  "peak_agents_including_coordinator": 4,
+  "workers": [
+    "packed_implementation",
+    "packed_math_review",
+    "packed_independent_audit"
+  ],
+  "paid_compute": false,
+  "scientific_runtime": "Rust 1.90.0",
+  "metadata_runtime": "Python and JavaScript for file handling, hashes and publication only"
+}

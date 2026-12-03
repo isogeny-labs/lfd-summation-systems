@@ -1,0 +1,9 @@
+
+running 2 tests
+test cancellation_deficiency_two_and_slack_negative_controls ... INDEPENDENT_E2_PARITY_HAND cases=6 cancellation=1 deficiency_two=1 positive_slack_negative=1
+ok
+test deterministic_weighted_matrices_match_f2_composition ... INDEPENDENT_E2_PARITY cases=165888 matrix_entry_comparisons=276480 surviving_candidate_products=9216 cancelled_nonempty_entries=936
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+

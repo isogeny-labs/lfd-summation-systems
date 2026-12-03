@@ -265,6 +265,9 @@ jobs:
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-excursion-oracle"
           timeout 90s "$RUNNER_TEMP/ecc2k130-excursion-oracle" --nocapture --test-threads=1
           echo 'PASS: bounded core-excursion determinant oracle (not a target cover verdict)'
+      - name: ECC2K packed production census and parity controls (no high-degree traces)
+        timeout-minutes: 6
+        run: bash research/ecc2k130-nongalois-followup/sign-order31-packed-production-20261202/verify.sh "$RUNNER_TEMP/ecc2k130-packed-production"
       - name: Saved hashes, audit report, sweep counts, submission abstract and PDF metadata
         # Before the steps below, which rewrite a timing field and redraw figures in the checkout.
         run: |
