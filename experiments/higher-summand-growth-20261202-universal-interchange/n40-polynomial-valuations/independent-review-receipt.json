@@ -1,0 +1,38 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T09:29:12.431628+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root",
+  "parent_pr": 365,
+  "verdict": "pass for root-multiplicity valuation laws with exact ramification factors",
+  "source_path": "formal/ICFallDegrees/PolynomialValuationMultiplicity.lean",
+  "source_sha256": "b3d7d03e8ad6fa34a328117f579ab929f58bf28cfde4125d862a2a0952a4ba86",
+  "source_git_blob_sha1": "3539ccb80e89e733020be2e068fbb181573e1238",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 4,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true,
+    "exact_direct_project_import_set_verified": true
+  },
+  "semantic_checks": {
+    "existing_exact_root_factorization": true,
+    "polynomial_nonzero_premise_retained": true,
+    "residual_unit_condition_explicit": true,
+    "zero_generator_and_zero_multiplicity_cases": true,
+    "no_generic_map_injectivity_assumed": true,
+    "actual_polynomial_coordinate_and_residue_map": true,
+    "nonbranch_exponent_minus_m": true,
+    "branch_exponent_minus_two_m": true,
+    "branch_and_nonbranch_guards_preserved": true,
+    "no_global_product_formula_or_support_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "769436d624de8e34036526c65d7bb9c1d77259116a7a4ec17332688f607ade6e",
+    "summary.json": "913a0950ee4d7ddb38cec23b582e1c479c2e4fdc5653da612959c7f937168a1b",
+    "compile.log": "87f88346dfc8c0041d557d44415aa780d77a0e8ab6e23ddd5c1da4718bfb706d",
+    "PROOF_MAP.md": "802bbb6fb5d951d6787849aa77528a44a55af13db70da030b05e204bad6986a4"
+  },
+  "scope": "Local root multiplicity and actual point valuation formulas; no new execution or global product-formula qualification."
+}

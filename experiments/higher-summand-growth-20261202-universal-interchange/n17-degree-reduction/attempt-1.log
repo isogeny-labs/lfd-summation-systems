@@ -1,0 +1,146 @@
+N17PaddedDegreeReduction.lean:45:29: error: unknown constant 'Fin.val_castSucc'
+N17PaddedDegreeReduction.lean:48:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  c ≥ 0
+  c - e ≤ -2
+  b ≥ 0
+  b - c + e ≥ 1
+  b ≥ 0
+  b + e ≥ 1
+  a ≥ 0
+  a - b - c - e ≤ 0
+  a - b - 2*e ≤ 0
+  a - b - e ≤ 0
+  0 ≤ a - c ≤ 1
+  -1 ≤ a - e ≤ 0
+where
+ a := ↑↑j
+ b := ↑(d + 1 - (↑j + 1 - ↑i.castSucc))
+ c := ↑(↑j - ↑i)
+ e := ↑(↑j + 1 - ↑i.castSucc)
+N17PaddedDegreeReduction.lean:49:50: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  c ≥ 0
+  -1 ≤ c - e ≤ 0
+  0 ≤ b ≤ 1
+  b - c ≤ 1
+  a ≥ 0
+  a - b ≥ -2
+  a - c ≥ -1
+  a - c + e ≥ 0
+  a ≥ 0
+  a - e ≤ -2
+  a + b - c ≥ 0
+where
+ a := ↑d
+ b := ↑↑i.castSucc
+ c := ↑↑j
+ e := ↑(↑j + 1 - ↑i)
+N17PaddedDegreeReduction.lean:50:10: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  d + 1 - (↑j + 1 - ↑i)
+case neg
+R : Type u_1
+inst✝ : CommRing R
+d : ℕ
+F G : ℕ → R
+hF : F (d + 1) = 0
+i : Fin (d + 1 + 1)
+j : Fin (d + 2)
+hi : ↑i < 2
+hold : ↑i.castSucc < 2
+hnew : ↑i.castSucc ≤ ↑j + 1 ∧ ↑j + 1 ≤ ↑i.castSucc + (d + 1)
+h✝ : ¬(↑i ≤ ↑j ∧ ↑j ≤ ↑i + d)
+he : d + 1 - (↑j + 1 - ↑i) = d + 1
+⊢ F (d + 1 - (↑j + 1 - ↑i.castSucc)) = 0
+N17PaddedDegreeReduction.lean:51:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  0 ≤ c ≤ 1
+  b ≥ 0
+  b - c ≥ -2
+  b - e ≥ -1
+  b + c - e ≤ -1
+  0 ≤ a ≤ 1
+  a - b ≤ 1
+  a - e ≤ 0
+  a + b - e ≥ 0
+where
+ a := ↑↑i
+ b := ↑d
+ c := ↑↑i.castSucc
+ e := ↑↑j
+N17PaddedDegreeReduction.lean:44:2: error: unsolved goals
+case pos
+R : Type u_1
+inst✝ : CommRing R
+d : ℕ
+F G : ℕ → R
+hF : F (d + 1) = 0
+i : Fin (d + 1 + 1)
+j : Fin (d + 2)
+hi : ↑i < 2
+hold : ¬↑i.castSucc < 2
+h✝¹ : ↑i.castSucc - 2 ≤ ↑j + 1 ∧ ↑j + 1 ≤ ↑i.castSucc
+h✝ : ↑i ≤ ↑j ∧ ↑j ≤ ↑i + d
+⊢ G (2 - (↑j + 1 - (↑i.castSucc - 2))) = F (d - (↑j - ↑i))
+
+case neg
+R : Type u_1
+inst✝ : CommRing R
+d : ℕ
+F G : ℕ → R
+hF : F (d + 1) = 0
+i : Fin (d + 1 + 1)
+j : Fin (d + 2)
+hi : ↑i < 2
+hold : ¬↑i.castSucc < 2
+h✝¹ : ↑i.castSucc - 2 ≤ ↑j + 1 ∧ ↑j + 1 ≤ ↑i.castSucc
+h✝ : ¬(↑i ≤ ↑j ∧ ↑j ≤ ↑i + d)
+⊢ G (2 - (↑j + 1 - (↑i.castSucc - 2))) = 0
+
+case pos
+R : Type u_1
+inst✝ : CommRing R
+d : ℕ
+F G : ℕ → R
+hF : F (d + 1) = 0
+i : Fin (d + 1 + 1)
+j : Fin (d + 2)
+hi : ↑i < 2
+hold : ¬↑i.castSucc < 2
+h✝¹ : ¬(↑i.castSucc - 2 ≤ ↑j + 1 ∧ ↑j + 1 ≤ ↑i.castSucc)
+h✝ : ↑i ≤ ↑j ∧ ↑j ≤ ↑i + d
+⊢ 0 = F (d - (↑j - ↑i))
+
+case neg
+R : Type u_1
+inst✝ : CommRing R
+d : ℕ
+F G : ℕ → R
+hF : F (d + 1) = 0
+i : Fin (d + 1 + 1)
+j : Fin (d + 2)
+hi : ↑i < 2
+hold : ¬↑i.castSucc < 2
+h✝¹ : ¬(↑i.castSucc - 2 ≤ ↑j + 1 ∧ ↑j + 1 ≤ ↑i.castSucc)
+h✝ : ¬(↑i ≤ ↑j ∧ ↑j ≤ ↑i + d)
+⊢ 0 = 0
+'HigherSummandPaddedProbe.paddedMatrix_succ_two_firstColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPaddedProbe.paddedMatrix_succ_two_minor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.paddedResultant_succ_left_two' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.paddedResultant_coeff_add_padding_two' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HigherSummandPaddedProbe.paddedResultant_coeff_padding_two' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

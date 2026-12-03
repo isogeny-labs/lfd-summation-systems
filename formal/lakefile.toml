@@ -12,4 +12,11 @@ name = "ICFallDegrees"
 
 [[lean_lib]]
 name = "PaddedResultantProof"
-roots = ["N8PaddedResultantProbe", "N9PaddedRootProduct", "N10PaddedInterchangeProbe", "N11PaddedInterchangeDescent"]
+roots = [
+  "N8PaddedResultantProbe", "N8S4SymmetryProbe", "N9PaddedRootProduct",
+  "N10PaddedInterchangeProbe", "N11PaddedInterchangeDescent",
+  "N12SummationRecursion", "N13PaddedPowerEvaluation", "N14SummationGrouping",
+  "N16SummationSymmetry", "N17PaddedDegreeReduction", "N18S3Nonvanishing",
+  "N19NativeRecursionBridge", "N20SummationNonvanishing", "N21SummationPairSpecialization",
+  "N22FiniteFieldTarget", "N24PrimeProgression", "N26OrderTwoTargetTransport"
+]

@@ -1,0 +1,61 @@
+ICFallDegrees/WeierstrassConjugation.lean:98:68: error: unsolved goals
+case intro.intro
+K : Type u_1
+inst✝ : Field K
+W : WeierstrassCurve.Affine K
+t Y : K
+hR : W.Equation t Y
+p q : K[X]
+⊢ -Y - (W.a₁ * t + W.a₃) = -Y - W.a₁ * t - W.a₃ ∨ eval t q = 0
+ICFallDegrees/WeierstrassConjugation.lean:119:82: error: unsolved goals
+case intro.intro.intro
+K : Type u_1
+inst✝ : Field K
+W : WeierstrassCurve.Affine K
+u v : W.CoordinateRing
+hv : v ∈ nonZeroDivisors W.CoordinateRing
+⊢ (algebraMap W.CoordinateRing W.FunctionField) ((coordinateConjugation W) ((coordinateConjugation W) u)) /
+      (algebraMap W.CoordinateRing W.FunctionField) ((coordinateConjugation W) ((coordinateConjugation W) v)) =
+    (algebraMap W.CoordinateRing W.FunctionField) u / (algebraMap W.CoordinateRing W.FunctionField) v
+'ICFallDegrees.WeierstrassConjugation.aeval_mk_eq_mk_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.polynomial_comp_negPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.negPolynomial_comp_negPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_Y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_involutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.mul_coordinateConjugation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.pointEval_coordinateConjugation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.fieldConjugation_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.fieldConjugation_involutive' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.fieldConjugation_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.fieldConjugation_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.fieldConjugation_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.WeierstrassConjugation.fraction_mul_fieldConjugation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

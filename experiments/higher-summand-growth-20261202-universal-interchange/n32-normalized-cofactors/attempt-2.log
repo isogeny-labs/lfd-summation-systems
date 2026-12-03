@@ -1,0 +1,31 @@
+ICFallDegrees/DifferentialWronskianCofactors.lean:81:68: error: unsolved goals
+case h
+K : Type u_1
+F : Type u_2
+inst✝² : CommRing K
+inst✝¹ : Field F
+inst✝ : Algebra K F
+D : Derivation K F F
+n : ℕ
+f c : Fin n → F
+g : F
+i : Fin n
+hf : ∀ (j : Fin n), f j ≠ 0
+hg : g ≠ 0
+hc : ∀ (j : Fin n), D (c j) = 0
+hrel : g = ∑ j, c j * f j
+k : Fin n
+hder : (⇑D)^[↑k] g = ∑ j, c j * (⇑D)^[↑k] (f j)
+j : Fin n
+hj : j ∈ Finset.univ
+⊢ c j * (⇑D)^[↑k] (f j) * (g * f j) = c j * f j * (⇑D)^[↑k] (f j) * g
+'DifferentialWronskian.iterate_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskian.iterate_const_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskian.normalizedMatrix_eq_mul_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskian.det_normalizedMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskian.det_normalizedMatrix_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialWronskian.det_normalizedMatrix_update' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DifferentialWronskian.det_normalizedMatrix_update_cross' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

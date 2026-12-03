@@ -1,0 +1,38 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T09:12:13.255543+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root",
+  "parent_pr": 365,
+  "verdict": "pass for generic normalized differential determinant and exact column replacement identities",
+  "source_path": "formal/ICFallDegrees/DifferentialWronskianCofactors.lean",
+  "source_sha256": "7fcadac80fdc800595f3e1225ceb25209755b09dfd8aa21d4f663d04857ee613",
+  "source_git_blob_sha1": "684689d984a167390dc1bace7b4d949c3328d5f5",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 7,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true,
+    "exact_direct_project_import_set_verified": true
+  },
+  "semantic_checks": {
+    "same_N30_matrix_and_row_column_orientation": true,
+    "inverse_diagonal_right_multiplication": true,
+    "normalization_allows_zero_and_empty_family": true,
+    "nonzero_hypotheses_retained": true,
+    "differential_constants_explicit": true,
+    "finite_sum_from_actual_linear_map": true,
+    "replacement_factor_exact": true,
+    "no_permutation_sign": true,
+    "cross_identity_and_cancellation": true,
+    "no_circuit_height_or_spread_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "352ca42ac01cf6f2eb95fc61934e3a90cd3b0a729e1a067a0b26fcb9e479230e",
+    "summary.json": "d3d5ad895acbab01386a8738e01f203947a9e55e0968a1ee144493e43c618b7b",
+    "compile.log": "b734c6ba0654ff0ef506e5d5890b814cd7c0fef17baeca3e68ff5b8888af032f",
+    "PROOF_MAP.md": "9fc381f3d5c0c9ef7aefd649584f7211fc9174cda115c8736c2896b57a554e08"
+  },
+  "scope": "pass for generic normalized differential determinant and exact column replacement identities; no new execution or global height qualification."
+}

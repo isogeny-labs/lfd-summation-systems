@@ -1,0 +1,55 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/PolynomialValuationMultiplicity.olean",
+    "ICFallDegrees/PolynomialValuationMultiplicity.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 5.852,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/PolynomialValuationMultiplicity.lean",
+  "source_sha256": "b3d7d03e8ad6fa34a328117f579ab929f58bf28cfde4125d862a2a0952a4ba86",
+  "source_git_blob_sha1": "3539ccb80e89e733020be2e068fbb181573e1238",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/GrowthEllipticBranchLocal.lean": "9cb58c2bf5968cfd83382e03a9f5407ac345fe3cd83c00e7ffa0f1a7ae0d607e",
+    "ICFallDegrees/GrowthNonTorsionTargetValuation.lean": "8043b46e873f385022d444bef5694899d7c1a1b979e4e735dbd8254f2ec33e11"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "87f88346dfc8c0041d557d44415aa780d77a0e8ab6e23ddd5c1da4718bfb706d",
+  "declaration_count": 4,
+  "declaration_axioms": {
+    "ICFallDegrees.PolynomialValuationMultiplicity.valuation_polynomial_of_residue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.PolynomialValuationMultiplicity.pointEval_polynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.PolynomialValuationMultiplicity.targetValuation_polynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.PolynomialValuationMultiplicity.branchValuation_polynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

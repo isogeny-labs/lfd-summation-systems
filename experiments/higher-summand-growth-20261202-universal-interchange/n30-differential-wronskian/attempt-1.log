@@ -1,0 +1,37 @@
+ICFallDegrees/DifferentialWronskian.lean:46:47: error: expected token
+ICFallDegrees/DifferentialWronskian.lean:42:52: error: application type mismatch
+  LinearIndependent.comp hf Fin.castSucc Fin.castSucc_injective
+argument
+  Fin.castSucc_injective
+has type
+  ∀ (n : ℕ), Function.Injective Fin.castSucc : Prop
+but is expected to have type
+  Function.Injective Fin.castSucc : Prop
+ICFallDegrees/DifferentialWronskian.lean:46:8: error: missing cases:
+ICFallDegrees/DifferentialWronskian.lean:39:14: error: unsolved goals
+case succ.intro.intro
+K : Type u_1
+C : Type u_2
+F : Type u_3
+inst✝⁴ : CommRing K
+inst✝³ : Field C
+inst✝² : Field F
+inst✝¹ : Algebra K F
+inst✝ : Algebra C F
+D : Derivation K F F
+hconstants : ∀ (x : F), D x = 0 → ∃ c, (algebraMap C F) c = x
+n : ℕ
+ih : ∀ (f : Fin n → F), LinearIndependent C f → (matrix D f).det ≠ 0
+f : Fin (n + 1) → F
+hf : LinearIndependent C f
+hdet : (matrix D f).det = 0
+hsmall : (matrix D (f ∘ Fin.castSucc)).det ≠ 0
+v : Fin (n + 1) → F
+hvne : v ≠ 0
+hv : (matrix D f).mulVec v = 0
+hvlast : v (Fin.last n) ≠ 0
+⊢ False
+'DifferentialWronskian.det_ne_zero_of_linearIndependent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

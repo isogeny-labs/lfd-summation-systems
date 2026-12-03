@@ -1,0 +1,5 @@
+$ /usr/bin/timeout 60s /tmp/lfd-n12-recursion-controls
+RLIMIT_AS=268435456 bytes
+PASS: 360 base-change cases, 288 native comparisons, 270 tensor checks, 360 tail checks, 648 degree checks, 192 S4 checks, 4 mutations, 1 invalid-node guard
+
+[exit 0, 0.052162 s]

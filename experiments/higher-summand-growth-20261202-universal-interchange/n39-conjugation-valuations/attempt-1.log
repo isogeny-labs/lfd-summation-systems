@@ -1,0 +1,107 @@
+ICFallDegrees/GrowthEllipticConjugationValuation.lean:51:41: error: tactic 'rewrite' failed, motive is not type correct:
+  fun _a => (pointEval W t _a ⋯) ↑s ≠ 0
+Error: application type mismatch
+  (equation_neg t (W.negY t Y)).mpr
+argument
+  equation_neg t (W.negY t Y)
+has type
+  W.Equation t (W.negY t (W.negY t Y)) ↔ W.Equation t (W.negY t Y) : Prop
+but is expected to have type
+  W.Equation t _a ↔ W.Equation t (W.negY t Y) : Prop
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+K : Type u_1
+inst✝ : Field K
+W : WeierstrassCurve.Affine K
+t Y : K
+hR : W.Equation t Y
+P : Ideal W.CoordinateRing := targetIdeal W t Y hR
+Q : Ideal W.CoordinateRing := targetIdeal W t (W.negY t Y) ⋯
+B : Type u_1 := PointLocalRing W t Y hR
+B' : Type u_1 := PointLocalRing W t (W.negY t Y) ⋯
+a : W.CoordinateRing
+s : ↥P.primeCompl
+⊢ (pointEval W t (W.negY t (W.negY t Y)) ⋯) ↑s ≠ 0
+ICFallDegrees/GrowthEllipticConjugationValuation.lean:58:2: error: no goals to be solved
+ICFallDegrees/GrowthEllipticConjugationValuation.lean:153:4: error: type mismatch, term
+  himage
+after simplification has type
+  ∃ (w : PointLocalRing { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := a, a₆ := b } t (-Y - 0 * t - 0) ⋯),
+    (algebraMap (PointLocalRing { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := a, a₆ := b } t (-Y - 0 * t - 0) ⋯)
+          (FunctionField { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := a, a₆ := b }))
+        w =
+      (fieldConjugation { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := a, a₆ := b })
+        ((algebraMap (PointLocalRing { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := a, a₆ := b } t Y ⋯)
+            (FunctionField { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := a, a₆ := b }))
+          z) : Prop
+but is expected to have type
+  ∃ (w : PointLocalRing { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := a, a₆ := b } t (-Y) ⋯),
+    (algebraMap (PointLocalRing { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := a, a₆ := b } t (-Y) ⋯)
+          (FunctionField { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := a, a₆ := b }))
+        w =
+      (fieldConjugation { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := a, a₆ := b })
+        ((algebraMap (PointLocalRing { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := a, a₆ := b } t Y ⋯)
+            (FunctionField { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := a, a₆ := b }))
+          z) : Prop
+ICFallDegrees/GrowthEllipticConjugationValuation.lean:170:4: error: type mismatch, term
+  h
+after simplification has type
+  (finitePointValuation a b t Y ⋯ h2) ((fieldConjugation (shortCurve a b)) ((fieldConjugation (shortCurve a b)) f)) ≤
+    1 : Prop
+but is expected to have type
+  (finitePointValuation a b t Y hns h2) f ≤ 1 : Prop
+ICFallDegrees/GrowthEllipticConjugationValuation.lean:200:2: error: type mismatch, term
+  h
+after simplification has type
+  v ((fieldConjugation W) f) = w ((fieldConjugation W) f) : Prop
+but is expected to have type
+  (finitePointValuation a b t Y hns h2) ((fieldConjugation (shortCurve a b)) f) =
+    (finitePointValuation a b t (-Y) ⋯ h2) f : Prop
+'ICFallDegrees.GrowthEllipticConjugationValuation.valuation_eq_of_isEquiv_of_uniformizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticConjugationValuation.pointLocal_conjugation_image' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticConjugationValuation.short_nonsingular_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_eq_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_eq_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_integers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticConjugationValuation.fieldConjugation_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticConjugationValuation.short_fieldConjugation_Y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_Y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_X_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation_le_one' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation_isEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

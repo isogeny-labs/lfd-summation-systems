@@ -1,0 +1,18 @@
+{
+  "schema": "isogeny-labs.proof-gate/v1",
+  "created_utc": "2026-12-03T09:14:19.636171+00:00",
+  "source_owner": "/root/interchange_review",
+  "parent_pr": 365,
+  "gate_sha256": "32bc0e9a5b0ce0eaefeb573308d368bd80c3ffdc4fc8ac16b8450af76efdab81",
+  "source_existed_at_gate": false,
+  "pinned_sources": {
+    "formal/ICFallDegrees/GrowthEllipticDerivation.lean": "6a76bddf9c0423f62b7a8249cb1d6dd5b7c90fbef913625c483ada37702fb479",
+    "formal/ICFallDegrees/GrowthEllipticDerivationInfinity.lean": "9e8cd7c7c960c1ed32929f57431c91b3274811b25c592079448b41860e560e63",
+    "formal/ICFallDegrees/GrowthEllipticWronskian.lean": "337e143cfbc1508671426cec5fb639cf9870e5583aad2e1cccbb78ff002a8ced",
+    "formal/ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5",
+    "formal/.lake/packages/mathlib/Mathlib/AlgebraicGeometry/EllipticCurve/Group.lean": "723ba60095126c5935c76d08c800ba29acbd86c3d53f6af1e139d255d6bddd26",
+    "formal/.lake/packages/mathlib/Mathlib/RingTheory/Localization/FractionRing.lean": "82d70bec74451825511d0ab8b99e4f56c859d56a52bedcb450072786dd48a801",
+    "formal/.lake/packages/mathlib/Mathlib/Algebra/Polynomial/Derivative.lean": "8ae055f309f9ff1baee6c8bfedb4f34a06f13ab1bc49138d8f28bc11a3d19a14",
+    "formal/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean": "64b3f12689d9e37486a44ee94e90a16d8dbd66094a7ec7732b17288f21e0fdd0"
+  }
+}

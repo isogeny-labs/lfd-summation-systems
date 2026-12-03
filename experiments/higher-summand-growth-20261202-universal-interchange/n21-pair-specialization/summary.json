@@ -1,0 +1,92 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/N21SummationPairSpecialization.olean",
+    "N21SummationPairSpecialization.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 11.083,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/N21SummationPairSpecialization.lean",
+  "source_sha256": "24354c7cedfaafe8e3b6f8a52ece42dac073b3835ee9e3de28d1ffd677a6fcf7",
+  "source_git_blob_sha1": "47c27c0881f89d88b421e94deea621c2ae7cb5ea",
+  "direct_project_dependency_sha256": {
+    "N16SummationSymmetry.lean": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "4fbe25747f8b6108b5d8bba1b1b36b0ef438911320386ba8d1a2088d1098f323",
+  "declaration_count": 12,
+  "declaration_axioms": {
+    "HigherSummandRecursion.two_pow_pair_stage": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationValue_order_two_iterate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationValue_order_two_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.sequenceOfFin_swap_val": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.pairSourceSequence_swap_target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.pairSourceSequence_move_target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.pairSourceSequence_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.pairSource_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.pairSource_odd_base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.s3_one_linear_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.s4_order_two_translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.pairSource_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

@@ -1,0 +1,24 @@
+ICFallDegrees/HigherSummandUnit.lean:36:38: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+ICFallDegrees/HigherSummandUnit.lean:33:47: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+j k : ℕ
+u : Fin (j + 2) → K
+⊢ (∀ (a : Fin (j + 2)), u a ∈ Polynomial.nthRootsFinset (2 ^ k) 1) ↔ ∀ (i : Fin (j + 2)), u i ^ 2 ^ k = 1
+'ICFallDegrees.HigherSummandUnit.mem_rootGrid' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandUnit.card_rootGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandUnit.exists_root_grid_target' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandUnit.unit_of_summation_grid_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandUnit.exists_root_grid_unit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandUnit.exists_prime_root_grid_unit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

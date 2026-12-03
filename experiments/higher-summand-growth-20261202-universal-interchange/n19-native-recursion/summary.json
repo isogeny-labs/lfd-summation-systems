@@ -1,0 +1,43 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/N19NativeRecursionBridge.olean",
+    "N19NativeRecursionBridge.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 5.122,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/N19NativeRecursionBridge.lean",
+  "source_sha256": "c7e0e4cb974e55c9642d9e7d824875eb2bb312989d7957cde3a43e4e3fde88fe",
+  "source_git_blob_sha1": "850718690bf4744bb3638b8467d9f97e0e75d109",
+  "direct_project_dependency_sha256": {
+    "N16SummationSymmetry.lean": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "b73b6738cde399e98c5fee74309bd32f9d5aee3a5c791400dc8f39aa064cfd6d",
+  "declaration_count": 2,
+  "declaration_axioms": {
+    "HigherSummandRecursion.sequenceOfFin_rotate_block": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationValue_first_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/N12SummationRecursion.olean",
+    "N12SummationRecursion.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 6.866,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/N12SummationRecursion.lean",
+  "source_sha256": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267",
+  "source_git_blob_sha1": "c4c56b6116cb429d63bc70ed12d0f35d3a7cac1c",
+  "direct_project_dependency_sha256": {
+    "N11PaddedInterchangeDescent.lean": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "f915289fafd373e6608101609e542b30ce199c7ea6d8181e32d0f22c0e429b6b",
+  "declaration_count": 24,
+  "declaration_axioms": {
+    "HigherSummandPaddedProbe.map_quadraticCoeffs": [
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.paddedPolynomial_quadraticCoeffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandPaddedProbe.coeff_paddedPolynomial_quadraticCoeffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.map_s3Coeffs": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.map_s3Polynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.s3Polynomial_coeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.s3Polynomial_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.s3_swap_first": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.s3_swap_last": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.map_s3Tensor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.s3Tensor_symm": [
+      "propext"
+    ],
+    "HigherSummandRecursion.interchangeQw_s3Tensor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.interchangeQz_s3Tensor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationPolynomial_succ_source": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.map_summationPolynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationPolynomial_congr_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationPolynomial_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationPolynomial_reconstruct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationPolynomial_C_eval_X": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationValue_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.map_summationValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationValue_congr_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationValue_succ_source": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationValue_update_C_X": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

@@ -1,0 +1,21 @@
+ICFallDegrees/GrowthEllipticDerivation.lean:77:19: error: unsolved goals
+K : Type u_1
+A : Type u_2
+F : Type u_3
+inst✝⁷ : CommRing K
+inst✝⁶ : CommRing A
+inst✝⁵ : Field F
+inst✝⁴ : Algebra K A
+inst✝³ : Algebra A F
+inst✝² : Algebra K F
+inst✝¹ : IsScalarTower K A F
+inst✝ : IsFractionRing A F
+d : Derivation K A A
+c : K
+x : F
+⊢ c • ((fractionJet d) x).snd = (RingHom.id K) c • ((fractionJet d) x).snd
+'ICFallDegrees.GrowthEllipticDerivation.fractionJet_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.extendToFractionField_algebraMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

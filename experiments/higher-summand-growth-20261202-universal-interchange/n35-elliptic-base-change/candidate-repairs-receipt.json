@@ -1,0 +1,23 @@
+{
+  "schema": "isogeny-labs.candidate-repair-chain/v1",
+  "recorded_utc": "2026-12-03T09:25:44.243624+00:00",
+  "author": "/root/interchange_review",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticBaseChange.lean",
+  "final_candidate_sha256": "5f8e186bc6f4c98f552afdd8d5979f36a6cee2c552b31ee4e6acc0fb80e4025e",
+  "source_gate_sha256": "32bc0e9a5b0ce0eaefeb573308d368bd80c3ffdc4fc8ac16b8450af76efdab81",
+  "focused_attempt_3_audited_declarations": 18,
+  "focused_attempt_3_axioms_allowed": true,
+  "final_qualification_receipt_separate": true,
+  "evidence_sha256": {
+    "gate-receipt.json": "f3547c8a16d0b3a12266b1fc11e8de72a6a3d7c1086a37f36decd35e169a3c1b",
+    "attempt-1-source.lean": "dc22010fd0cc909f75f806655e668ca3246558dee86f4930f12c665a051679f4",
+    "attempt-1-source-receipt.json": "dc66151a624095507f61fbf83890eecb260ff6bb52b3dc838f6ee613199dccd3",
+    "attempt-1.log": "eb62c9776d5e8a52a5eb4617cd89c99eafad9752b8641ee953a512b574a12059",
+    "attempt-2-source.lean": "d75f2b2aada54285c9b032f19c88ce661c018a05e935d7b50fb7d81640cfdd56",
+    "attempt-2-source-receipt.json": "ac6cf2466b0754b3aa3c67f9e43855f63c8daf9c8b437fbc4cdc38202ffb9c5e",
+    "attempt-2.log": "e7be02924ffdba051a229c87720547674a795edc9949a9cce565e89b3b6fdaa6",
+    "attempt-3.log": "80a8bf73f544a1333cfeba29a51793123c68b04f4144ba0d152758aed488ceb4",
+    "candidate-repairs.diff": "b292102c14f54fb152883d333f5334786f26aabc38403f3e89b3ceca7f38f1a0",
+    "CANDIDATE_REPAIRS.md": "b72a3f261cc0aa939598794bc6940120041d458683edca1a09465d3d328de158"
+  }
+}

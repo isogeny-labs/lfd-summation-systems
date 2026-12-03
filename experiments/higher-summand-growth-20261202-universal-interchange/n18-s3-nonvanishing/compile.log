@@ -1,0 +1,8 @@
+$ lake env lean -o .lake/build/lib/lean/N18S3Nonvanishing.olean N18S3Nonvanishing.lean
+'HigherSummandRecursion.s3Polynomial_eq_zero_forces_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.s3Polynomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.characteristic_two_nonzero_disc_zero_s3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[exit 0, 3.849 s]

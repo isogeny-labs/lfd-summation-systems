@@ -1,0 +1,12 @@
+N14SummationGrouping.lean:77:50: error: unknown constant 'Polynomial.C_one'
+N14SummationGrouping.lean:87:13: error: unknown constant 'Polynomial.C_one'
+N14SummationGrouping.lean:87:2: error: simp made no progress
+'HigherSummandRecursion.paddedResultant_s3_s3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationValue_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.canonical_s3_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationValue_grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.s4_order_two_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.summationValue_order_two_pair' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

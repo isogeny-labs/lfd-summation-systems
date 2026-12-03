@@ -1,0 +1,7 @@
+$ lake env lean -o .lake/build/lib/lean/N26OrderTwoTargetTransport.olean N26OrderTwoTargetTransport.lean
+'HigherSummandTargetTransport.source_target_eq_rationalZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandTargetTransport.order_two_curve_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandTargetTransport.order_two_target_guards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandTargetTransport.e0_target_transport_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[exit 0, 3.387 s]

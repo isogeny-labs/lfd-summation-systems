@@ -1,0 +1,35 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T07:37:41.071128+00:00",
+  "reviewer": "/root/interchange_review",
+  "parent_pr": 365,
+  "verdict": "pass for six N14 grouping and final-pair specialization statements",
+  "source_path": "formal/N14SummationGrouping.lean",
+  "source_sha256": "d921742378a127706ad0c9a6ecdfa00c842cbe12216932f6f0f7b0a49878cf69",
+  "source_git_blob_sha1": "a17465a69248136f04b5aebfdf17c9edf564e4de",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 6,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "actual_S3_to_existing_S4_binding": true,
+    "canonical_Qz_first_orientation": true,
+    "two_actual_recursions": true,
+    "stage_j_plus_two_arity_j_plus_five": true,
+    "outer_prescribed_degree_two_pow_j_plus_one": true,
+    "pinned_pair_indices_j_plus_three_j_plus_four": true,
+    "remaining_value_stage_j_at_u_j_plus_two": true,
+    "quartic_scalar_exponent_correct": true,
+    "no_nonvanishing_assumption_or_conclusion": true,
+    "all_argument_symmetry_remains_separate": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "d5260655fee09563d8b56e3c5cfccfb570a38fe5af0d16e9a90a5203db78b9fe",
+    "summary.json": "cc3b6d2afa18b37ca9fe8735635b6f72bd7ed7e037206186df7ce13aabc17d38",
+    "compile.log": "0bb73890828263b86b5b888f964d549c3409e8db63e3d0bad6643ddbf92af83e"
+  },
+  "scope": "No all-argument symmetry, native source equality, normalized slice, nonvanishing/target existence or growth theorem is established by this component."
+}

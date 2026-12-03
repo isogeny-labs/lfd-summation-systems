@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "positive_cases": 648,
+  "tensor_literal_checks": 270,
+  "basechange_checks": 360,
+  "tail_checks": 360,
+  "native_correspondence_checks": 288,
+  "degree_checks": 648,
+  "s4_formula_checks": 192,
+  "negative_mutations_detected": 4,
+  "invalid_interpolation_guard_detected": true,
+  "native_primes": [17,257,65537],
+  "native_n": [3,4,5,6],
+  "seed": 20261203,
+  "negative_witnesses": {"tensor":[-16,-14],"prefix":[29584,6561],"raw_index":[29584,7573504],"padding":[1600,400]},
+  "scope": "Finite source-fidelity controls with d<p only; no universal grouping, native verification, DFT, target existence or growth claim"
+}

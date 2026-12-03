@@ -1,0 +1,20 @@
+{
+  "reviewer": "root, independent of proof author",
+  "scope": "Exact-source semantic and qualification receipt review; no additional Lean execution",
+  "source_sha256": "76f9fa63a69e874ff06f5943440a8009e4454e9a830a63fdf7d9f4f9ad792ef3",
+  "source_git_blob_sha1": "8c5ad8b794862ccf8675bf50e4691eef84f01041",
+  "summary_sha256": "4c936708de329f2b61d0d8695d77f4a50da06cdbf2f4fe42c7b0c7a3f5c63480",
+  "compile_log_sha256": "984fed6163b0696078c6501652b81fdbf20f6e4a8c5cfab8e6b750559d8da63a",
+  "checks": {
+    "source_hash": true,
+    "compile_log_hash": true,
+    "exit_zero": true,
+    "exact_three_declarations": true,
+    "receipt_axiom_sets_match": true,
+    "allowed_axioms": true,
+    "no_prohibited_construct_or_limit_override": true,
+    "manifest_match": true,
+    "dependency_hashes_match": true
+  },
+  "status": "passed"
+}

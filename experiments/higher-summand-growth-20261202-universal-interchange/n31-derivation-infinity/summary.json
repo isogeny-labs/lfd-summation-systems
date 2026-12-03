@@ -1,0 +1,84 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticDerivationInfinity.olean",
+    "ICFallDegrees/GrowthEllipticDerivationInfinity.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 9.779,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticDerivationInfinity.lean",
+  "source_sha256": "9e8cd7c7c960c1ed32929f57431c91b3274811b25c592079448b41860e560e63",
+  "source_git_blob_sha1": "9fb20f7334f130a45b496a2de4a22efda3c24e52",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/GrowthEllipticDerivation.lean": "6a76bddf9c0423f62b7a8249cb1d6dd5b7c90fbef913625c483ada37702fb479"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "2f3a8fa02a5b28cbaca08849ee68367f73673a4071ef24baebfd8f66e6a3b375",
+  "declaration_count": 10,
+  "declaration_axioms": {
+    "ICFallDegrees.GrowthEllipticDerivationInfinity.degree_derivative_add_one_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticDerivationInfinity.degree_constantCoefficient_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticDerivationInfinity.degree_linearCoefficient_add_one_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticDerivationInfinity.coordinateDerivation_smul_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticDerivationInfinity.norm_degree_coordinateDerivation_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticDerivationInfinity.coordinateValue_coordinateDerivation_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_fieldDerivation_map_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticDerivationInfinity.valuation_derivation_div_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_fieldDerivation_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_iterate_fieldDerivation_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

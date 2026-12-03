@@ -1,0 +1,37 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T08:05:32.736267+00:00",
+  "reviewer": "/root/interchange_review",
+  "parent_pr": 365,
+  "verdict": "pass for every-stage coefficient-polynomial nonvanishing under exact field/characteristic/discriminant assumptions",
+  "independence_note": "Reviewer authored N18 base lemma; that dependency has a separate root independent review. N20 source author is runtime_restore.",
+  "source_path": "formal/N20SummationNonvanishing.lean",
+  "source_sha256": "62ad0a566c897d57ec757ca0b4f147747b0795bfa79e7f8fc7ba510a54c96a91",
+  "source_git_blob_sha1": "62fe76abad837c7ba7b9e482dd4a648afc905194",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 5,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "actual_degree_r_equals_P_natDegree": true,
+    "mapped_PC_degree_bound_suffices": true,
+    "exact_G_two_padding_factor_retained": true,
+    "tensor_factor_bound_to_literal_N18_S3": true,
+    "root_multiplicities_preserved": true,
+    "empty_r_zero_product_and_constant_P_included": true,
+    "nonzero_products_only_in_field_polynomial_domain": true,
+    "algebraic_closure_injectivity_preserves_two_and_discriminant": true,
+    "final_descent_via_coefficient_naturality": true,
+    "char_three_allowed_char_two_explicitly_excluded": true,
+    "polynomial_nonzero_distinct_from_all_grid_nonzero": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "bfaa032bf89999114fd3c8e25381b1a73fa547ba783392bff71318aa74b79143",
+    "summary.json": "b49d46e895ec5049351a0e74534eb87f54491263d3d6a5fd38228fb5db90a341",
+    "compile.log": "d158bfd505ef33b6f65c118546d843d6dcc07e10082ab69e4d7fdc49e5e6dbf3"
+  },
+  "scope": "Nonzero coefficient polynomial only; selected-target/whole-grid nonvanishing, native producer and growth remain separate."
+}

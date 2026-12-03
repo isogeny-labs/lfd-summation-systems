@@ -1,0 +1,115 @@
+{
+  "schema": "isogeny-labs.exact-source-control-receipt/v1",
+  "started_utc": "2026-12-03T07:29:46.975847+00:00",
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion",
+  "frozen_manifest_sha256": "d88538a62d42a9c5ba60365c8ab61863b86226b60b25a1db1db3c8c8c8e5c8cc",
+  "frozen_inputs_verified_before_compilation": true,
+  "exact_native_fragment_verified_before_compilation": true,
+  "inputs": {
+    "controls-experiment.yaml": "76eb08147f5b916e34990095151eaa2c0edfb88dbc5a3ffbbd194949fe38e538",
+    "controls.rs": "e2baa98ff9a161b258a8a96ceb67a22b814d50bbed322dbbd82bca9a66ff3537",
+    "native-fragment.rs": "717f0d6914e94ae021f7027331019bdd8d79a4104a29b7664c684dfab3fcfb6f",
+    "native-fragment-provenance.json": "b60cd5159025a6693240ccff1f478fd922aedd22ea32f65cd99a9744d171b003"
+  },
+  "native_source_path": "experiments/msum-growth/rust/src/main.rs",
+  "native_source_sha256": "2713725ba1b23880409775aa6ed90f6f113551b142df01c764cb3661174f3fc8",
+  "compiler": {
+    "path": "/workspace/scratch/0fa0dde44471/runtime/rust-1.90.0/bin/rustc",
+    "verbose_version": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+    "sha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa"
+  },
+  "scope": "Finite exact source-fidelity controls only; native comparison domain d<p",
+  "compilation": {
+    "argv": [
+      "/workspace/scratch/0fa0dde44471/runtime/rust-1.90.0/bin/rustc",
+      "--edition=2021",
+      "-O",
+      "-C",
+      "overflow-checks=on",
+      "-D",
+      "warnings",
+      "controls.rs",
+      "-o",
+      "/tmp/lfd-n12-recursion-controls"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.2104391749999195,
+    "log_sha256": "cdde9d773f5f7ebee17e419eab0fafedd46b51d3a402eccfbfc910ffda20e15a"
+  },
+  "execution": {
+    "argv": [
+      "/usr/bin/timeout",
+      "60s",
+      "/tmp/lfd-n12-recursion-controls"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.052162038999995275,
+    "wall_limit_seconds": 60,
+    "address_space_limit_bytes": 268435456,
+    "binary_sha256": "bf84fd7de23eceb4299220aef55aebf7c5da370b8c95ff5627a1d32e989ff4a2",
+    "log_sha256": "e5974f69ce221c3473d822c0894bb5b601f21efdcee07e5e56c3be69908bc4a4"
+  },
+  "status": "passed",
+  "summary": {
+    "status": "passed",
+    "positive_cases": 648,
+    "tensor_literal_checks": 270,
+    "basechange_checks": 360,
+    "tail_checks": 360,
+    "native_correspondence_checks": 288,
+    "degree_checks": 648,
+    "s4_formula_checks": 192,
+    "negative_mutations_detected": 4,
+    "invalid_interpolation_guard_detected": true,
+    "native_primes": [
+      17,
+      257,
+      65537
+    ],
+    "native_n": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "seed": 20261203,
+    "negative_witnesses": {
+      "tensor": [
+        -16,
+        -14
+      ],
+      "prefix": [
+        29584,
+        6561
+      ],
+      "raw_index": [
+        29584,
+        7573504
+      ],
+      "padding": [
+        1600,
+        400
+      ]
+    },
+    "scope": "Finite source-fidelity controls with d<p only; no universal grouping, native verification, DFT, target existence or growth claim"
+  },
+  "outputs": {
+    "controls.csv": {
+      "sha256": "f3ace47e47ad074a83cec787bb8b7b4e855855395b4f40f5799dbfabb70b347a",
+      "bytes": 21551
+    },
+    "controls-summary.json": {
+      "sha256": "aa28cecdc2451aec38159a75eb39cfe6619e7b52d800ad00bf78f150be712acc",
+      "bytes": 647
+    },
+    "controls-run.log": {
+      "sha256": "e5974f69ce221c3473d822c0894bb5b601f21efdcee07e5e56c3be69908bc4a4",
+      "bytes": 260
+    },
+    "controls-compile.log": {
+      "sha256": "cdde9d773f5f7ebee17e419eab0fafedd46b51d3a402eccfbfc910ffda20e15a",
+      "bytes": 185
+    }
+  },
+  "finished_utc": "2026-12-03T07:29:48.247373+00:00"
+}

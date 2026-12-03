@@ -1,0 +1,45 @@
+$ lake env lean -o .lake/build/lib/lean/ICFallDegrees/GrowthEllipticDerivationLocal.olean ICFallDegrees/GrowthEllipticDerivationLocal.lean
+'ICFallDegrees.GrowthEllipticDerivationLocal.extendToFractionField_localization_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationLocal.local_adicValuation_integers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationLocal.valuation_regular_of_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationLocal.pointLocal_derivation_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_integers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_derivation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_normalized_iterate_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_normalized_iterate_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_integers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_derivation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_normalized_iterate_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_normalized_iterate_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[exit 0, 16.476 s]

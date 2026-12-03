@@ -1,0 +1,5 @@
+'HigherSummandPrimeSupply.progression_residue_mod_three' depends on axioms: [propext]
+'HigherSummandPrimeSupply.progression_residue_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandPrimeSupply.exists_prime_gt_two_pow_dvd_sub_one_mod_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

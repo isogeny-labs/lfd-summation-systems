@@ -1,0 +1,13 @@
+N18S3Nonvanishing.lean:83:2: error: unsolved goals
+case left.a
+i : ℕ
+⊢ ¬i = 0 → i = 1 → 4 = 0
+N18S3Nonvanishing.lean:86:2: error: unsolved goals
+case right
+⊢ ¬27 = 0
+'HigherSummandRecursion.s3Polynomial_eq_zero_forces_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.s3Polynomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandRecursion.characteristic_two_nonzero_disc_zero_s3' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

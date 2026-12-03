@@ -1,0 +1,38 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T09:19:16.344866+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root",
+  "parent_pr": 365,
+  "verdict": "pass for actual Weierstrass conjugation and the inherited norm-product identities",
+  "source_path": "formal/ICFallDegrees/WeierstrassConjugation.lean",
+  "source_sha256": "935864f0f0b494fa0d05b68ce861025633aeb16530d365a82bbbb463eafa2ecb",
+  "source_git_blob_sha1": "fbdf500ad75e81f20e2c7a2bb074b9f57395eb15",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 16,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true,
+    "exact_direct_project_import_set_verified": true
+  },
+  "semantic_checks": {
+    "actual_negation_polynomial_and_quotient": true,
+    "relation_preserved_and_double_substitution": true,
+    "involution_implies_injectivity": true,
+    "all_Weierstrass_coefficients_and_characteristics": true,
+    "existing_basis_norm_reused_without_new_norm": true,
+    "opposite_point_evaluation_orientation": true,
+    "same_fraction_field_lift": true,
+    "all_fractions_and_zero_denominator": true,
+    "no_distinct_point_assumption": true,
+    "no_local_valuation_or_global_product_formula": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "03f8102be12195fa8368686e4ff1429c143c7084300eb8903e1acc92b15df9ec",
+    "summary.json": "875e732679d647a511094a3e55e8b0fd8cc8f39b4d0b53f03dcadbc0a5026794",
+    "compile.log": "4d5044fa5ea7e60e11b4b8c33d525e02d6aef91e704a599809890393b825eeb8",
+    "PROOF_MAP.md": "d7cb65773141346e7d78ac3d5b8bf7a03dc748e6e6051e2b48721c1c7bcfad83"
+  },
+  "scope": "pass for actual Weierstrass conjugation and the inherited norm-product identities; no new execution or global product-formula qualification."
+}

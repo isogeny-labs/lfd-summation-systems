@@ -1,0 +1,42 @@
+ICFallDegrees/DifferentialValuation.lean:30:29: error: invalid field 'intCast_mem', the environment does not contain 'Subring.intCast_mem'
+  v.integer
+has type
+  Subring F
+ICFallDegrees/DifferentialValuation.lean:86:25: error: unsolved goals
+K : Type u_1
+F : Type u_2
+inst✝² : CommRing K
+inst✝¹ : Field F
+inst✝ : Algebra K F
+v : Valuation F ℤₘ₀
+D : Derivation K F F
+hregular : ∀ (f : F), v f ≤ 1 → v (D f) ≤ 1
+π : F
+hπ : v π = ↑(ofAdd (-1))
+f : F
+hf : ¬f = 0
+hπv0 : v π ≠ 0
+⊢ (↑(ofAdd 1))⁻¹ ≤ 1
+ICFallDegrees/DifferentialValuation.lean:89:48: error: unsolved goals
+K : Type u_1
+F : Type u_2
+inst✝² : CommRing K
+inst✝¹ : Field F
+inst✝ : Algebra K F
+v : Valuation F ℤₘ₀
+D : Derivation K F F
+hregular : ∀ (f : F), v f ≤ 1 → v (D f) ≤ 1
+π : F
+hπ : v π = ↑(ofAdd (-1))
+f : F
+hf : ¬f = 0
+hπv0 : v π ≠ 0
+hπle : v π ≤ 1
+⊢ 1 ≤ ofAdd 1
+'DifferentialValuation.derivation_zpow_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DifferentialValuation.iterate_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialValuation.normalized_iterate_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialValuation.exists_unit_mul_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferentialValuation.derivation_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DifferentialValuation.iterate_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DifferentialValuation.normalized_iterate_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
