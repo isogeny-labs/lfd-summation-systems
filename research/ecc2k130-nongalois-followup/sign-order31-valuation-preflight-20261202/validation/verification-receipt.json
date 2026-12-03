@@ -1,0 +1,16 @@
+{
+  "command": "bash research/ecc2k130-nongalois-followup/sign-order31-valuation-preflight-20261202/verify.sh /tmp/ecc2k130-valuation-final-verification",
+  "exit_code": 0,
+  "tests": {
+    "baseline": 5,
+    "instrument": 7,
+    "independent_oracle": 3
+  },
+  "csv_rows": 256,
+  "baseline_csv_sha256": "78345f4894950cc9b345511395991a490b07cf3e3cbab4e22ad3718246e217a8",
+  "valuation_csv_sha256": "61b8aea2c96e757a5a7492702714e128f2f9b3ee13a82d1333e1a866dc519ae8",
+  "source_sha256": "2ffb2314d437d36d5edbc7d8b8bc1c6d2264865240006dbaa8a74b8f755b80eb",
+  "format_check": "passed",
+  "ci_yaml_check": "passed",
+  "note": "Complete executable replay preceded publication metadata updates; executable, inputs, and outputs unchanged. Evidence hashes regenerated after metadata updates."
+}

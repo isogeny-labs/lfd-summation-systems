@@ -1,0 +1,26 @@
+{
+  "attempts": [
+    {
+      "phase": "root initial instrument invocation",
+      "source_sha256": "a56c4668e14a5ce2e36b22fb716ac4212d51ba4228c2adfbfd58dbe85e1004fd",
+      "command": "/tmp/ecc2k130-valuation-preflight",
+      "exit_code": 101,
+      "observation": "The root omitted the required baseline-census.csv argument. The usage assertion stopped execution before any census row was produced.",
+      "resolution": "Pass the frozen baseline CSV explicitly in verify.sh. This invocation error is retained separately from scientific censoring."
+    },
+    {
+      "phase": "initial formatting check",
+      "source_sha256": "a56c4668e14a5ce2e36b22fb716ac4212d51ba4228c2adfbfd58dbe85e1004fd",
+      "command": "rustfmt +1.90.0 --check valuation_preflight.rs",
+      "exit_code": 1,
+      "observation": "Formatting differences only.",
+      "resolution": "Apply pinned rustfmt before the final source-bound replay."
+    },
+    {
+      "phase": "independent implementation review",
+      "source_sha256": "a56c4668e14a5ce2e36b22fb716ac4212d51ba4228c2adfbfd58dbe85e1004fd",
+      "observation": "An odd-core computation stopped by a cap would have rendered unavailable core counts as zero through unwrap_or_default. No frozen panel row takes this path.",
+      "resolution": "Render unavailable fields as NA and add a targeted regression before final validation."
+    }
+  ]
+}

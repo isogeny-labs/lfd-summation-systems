@@ -1,0 +1,11 @@
+
+running 3 tests
+test independent_dense_review::exhaustive_lattice_coefficients_and_shifted_boxes ... independent_exhaustive_cases=2560,original_edges=22448,retained_edges=15096
+ok
+test independent_dense_review::four_axes_and_nonzero_fixed_residues ... independent_four_axes_cases=4,original_edges=190,retained_edges=89
+ok
+test independent_dense_review::two_dimensional_powered_input_panel ... independent_2d_cases=62,original_edges=3557,retained_edges=1523
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.05s
+
