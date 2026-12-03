@@ -294,6 +294,16 @@ jobs:
           rustc +1.90.0 --version --verbose
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-actual-carry-fold"
           timeout 90s "$RUNNER_TEMP/ecc2k130-actual-carry-fold" --nocapture --test-threads=1
+      - name: ECC2K weighted BC two-plane small controls (no frozen graphs)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-order31-downstream-meter-20261203/weighted_bc_controls.rs
+          test "$(git hash-object "$src")" = c30e9e42944e5c2f8653754bdb61f88679a3ed0a
+          sha256sum "$src"
+          rustc +1.90.0 --version --verbose
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-weighted-bc-controls"
+          timeout 90s "$RUNNER_TEMP/ecc2k130-weighted-bc-controls" --nocapture --test-threads=1
       - name: ECC2K matched replacement fold small controls (no frozen graphs)
         timeout-minutes: 3
         run: |
