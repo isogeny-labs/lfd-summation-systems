@@ -1,0 +1,5 @@
+$ /usr/bin/timeout 60s /tmp/lfd-interchange-controls
+RLIMIT_AS=268435456 bytes
+PASS: 4300 canonical interchange cases, 2700 repeated-product checks, 100 tail checks, 108 determinant checks, 5 negative controls, 2 assumption controls
+
+[exit 0, 0.137329 s]
