@@ -242,6 +242,17 @@ jobs:
           rustc +1.90.0 --version --verbose
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-fused-compaction"
           timeout 90s "$RUNNER_TEMP/ecc2k130-fused-compaction" --nocapture --test-threads=1
+      - name: ECC2K SCC-local parity and determinant small controls (no frozen graphs)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-order31-scc-controls-20261203/controls.rs
+          test "$(git hash-object "$src")" = ebe71bfd30537b3d1cbce0c839d621116339d0cf
+          sha256sum "$src"
+          rustc +1.90.0 --version --verbose
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-scc-small-controls"
+          timeout 90s "$RUNNER_TEMP/ecc2k130-scc-small-controls" --nocapture --test-threads=1
+          echo 'PASS: SCC-local parity and determinant small controls (not frozen execution)'
       - name: ECC2K packed count-only projection small controls (no frozen graphs)
         timeout-minutes: 3
         run: |
