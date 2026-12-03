@@ -60,7 +60,7 @@
     "peak": 1,
     "paid_compute": false
   },
-  "next": "Obtain source-bound Rust qualification of weighted_bc_controls.rs; independently review normalization, cost convention, then qualify SCC-local support/word accounting, BNC high-plane consumption and complete downstream meter before any frozen admission.",
+  "next": "Retrieve exact weighted BC gate receipt; then qualify sparse list construction/consumer against scalar and dense reference, with complete setup and shared BNC indexing. No frozen census until full meter and independent review.",
   "remaining": [
     "signed numerator",
     "precisions 4-6",
@@ -94,6 +94,25 @@
     "compile_command": "rustc --test -O -C overflow-checks=yes -D warnings weighted_bc_controls.rs -o /tmp/weighted_bc_controls",
     "run_command": "timeout 90s /tmp/weighted_bc_controls --test-threads=1",
     "local_blocker": "rustc unavailable; git ls-remote DNS Could not resolve host: github.com",
-    "review": "self-review only"
+    "review": "self-review only",
+    "qualification": {
+      "gate_commit": "6f8da12308efc7292cc6f58eea81af6dc421eacf",
+      "workflow": 47208495966,
+      "status": "pending at observation",
+      "prior_workflow": 47198605824,
+      "prior_job": 144583628390,
+      "prior_disposition": "weighted gate absent; publication artifact guard failed",
+      "executed_weighted_tests": 0
+    }
+  },
+  "sparse_word_screen": {
+    "standing": "written conditional schedule, self-reviewed only",
+    "report_commit": "9e1a1de23debd3c3c356cdd903748a1d7cbd5252",
+    "report_blob": "06d5ec09a3175cb56a041a267ba136ce2b59e872",
+    "consumer": "S_j=(4*(b1+b3)+2*b2)*ell+2*b1*hcount+2*b3*tcount",
+    "dense_comparison": "D_j=width*(5*b1+2*b2+6*b3)",
+    "setup_and_complete_meter": "not included; must separately charge",
+    "seed_manifest": [],
+    "executed_tests": 0
   }
 }
