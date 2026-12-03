@@ -600,3 +600,7 @@ The [written chart and label certificate](session-logs/2026-12-02-jacobian-expli
 ## Explicit map replay preparation (2026-12-02)
 
 The [pinned Rust verifier and replay contract](session-logs/2026-12-02-jacobian-explicit-map-replay.md) implement exact cross-multiplication, valuation and differential checks, residue orientation gates and matched mutations for the dimension-two control. Source is uncompiled and unexecuted; independent review and single-double completeness review remain pending. No new genus-130 conclusion.
+
+## Explicit-map runner and completeness audit (2026-12-02)
+
+The [runner and single-double audit](session-logs/2026-12-02-jacobian-explicit-map-ci-audit.md) establishes that earlier green CI did not execute the explicit-map verifier. The pinned existing Jacobian CI job now invokes the exact frozen source as an additional check with separate compile and execution receipts. The written classification handles the unordered simple pole pair explicitly over the algebraic closure: selecting the pole b=a^2 forces the forbidden collision d=a. The other one-double case would force three roots of a monic quadratic. Conditional on the prior identities, the six based degree-three maps have minimal field F8. Execution of the new check and independent geometric review remain pending; the genus-130 realization question is unchanged.
