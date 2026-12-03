@@ -236,7 +236,7 @@ is gated on that final CI run; see PR #32 for the tested commit and run.
 This sheet does not treat the older saved audit as evidence for modules
 added later.
 
-**Current Lean receipt, verified 2 December 2026.** The successful Lean job
+**Prior Lean receipt, verified 2 December 2026.** The successful Lean job
 of hosted run `46997638627`, artifact `15669859253`, regenerated the canonical
 receipt using the pinned Lean 4.19.0 and Mathlib revision
 `c44e0c8ee63ca166450922a373c7409c5d26b00b`. Its actual tested merge was
@@ -244,7 +244,7 @@ receipt using the pinned Lean 4.19.0 and Mathlib revision
 match this repair's sources. The adopted, unmodified
 `experiments/ic-lean/verification.json` has SHA-256
 `4223fae7c176d363f5c4fec1a80f1cd18f56f5abed439aebb60a40e229054622`,
-which the current paper-build receipt records as an input. Its default audit
+which that paper-build receipt records as an input. Its default audit
 still covers 679 declarations. The separate successful all-module audit
 covers 1,055 unique declarations, including the nine N9 padded-resultant
 declarations; that separate scope is not represented by the number 679.
@@ -255,6 +255,36 @@ This receipt refresh changes no manuscript theorem or proof-status claim
 and does not complete the higher-summand growth theorem. See the recorded
 hosted-adoption and final paper-replay evidence for the exact custody and
 validation chain.
+
+**Current Lean receipt and artifact replay, verified 3 December 2026.**
+The successful Lean job `144084336763` of hosted run `47057418333` produced
+artifact `15699057608`. Its archive SHA-256 is
+`52d69f816fef3a5e529ca33eb16f6c6eece92f823fbbf96cd275e1b6fdfcde2d`.
+The actual tested merge `4b68d9986bf1fdd86bb9d6044aedd6afa8b3138b` has
+exactly the published proof commit's tree. All 296 canonical source hashes
+match that tree, including the N10/N11 build registration. The canonical
+audit still has 679 declarations; the separate all-module audit passed 240
+build targets and 101 audit files, with 1,172 printed answers covering 1,085
+unique declarations. All 13 N11 universal-interchange declarations agree
+with their independently reviewed local receipt. Only propext,
+Classical.choice and Quot.sound occur in the audited dependency sets.
+
+The unmodified hosted `experiments/ic-lean/verification.json` has SHA-256
+`57d7dbe78eee239a87e8f943332b9f157112c10b5ccf920ff8819bb1c99a9789`.
+Running the unchanged canonical paper builder against it, using the same
+offline configuration as the prior replay, produced the paper-build receipt
+SHA-256 `2e6039344d747f70db55f7b073afb0839059e2c4cd8d21d1a6762a08c8f6b909`.
+The PDF and all figures are byte-identical to the preceding reviewed
+66-page publication; the PDF digest in the table above is unchanged.
+The manuscript, abstract, proof-status claims and numerical data are also
+unchanged. The unchanged publication guard passes all 459 consistency checks.
+
+The originating workflow's Python job encountered the expected stale saved
+Lake-configuration hash before this repair; the Lean job passed. The fresh
+audit does not cover later local continuation modules or complete the full
+higher-summand growth theorem. Exact archive, job log, source verification,
+adoption and paper-replay evidence are under
+`../../experiments/higher-summand-growth-20261202-universal-interchange/publication-refresh/`.
 
 ## Checks
 

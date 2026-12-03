@@ -1,0 +1,38 @@
+{
+  "phase": "Canonical offline rebuild after verified N11 hosted audit adoption",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "scripts/build_ic_curve_paper.py"
+  ],
+  "environment_overrides": {
+    "PATH": "/usr/bin:/bin",
+    "TEXMFCNF": "/usr/share/texlive/texmf-dist/web2c",
+    "TEXMF": "{/tmp/lfd-offline-texfmt,/usr/share/texlive/texmf-dist,/usr/share/texmf}",
+    "TEXMFDBS": "",
+    "TEXMFVAR": "/tmp/lfd-offline-texfmt",
+    "TEXMFCONFIG": "/tmp/lfd-offline-texfmt",
+    "TEXFORMATS": "/tmp/lfd-offline-texfmt//",
+    "MFBASES": "/tmp/lfd-offline-texfmt//",
+    "VARTEXFONTS": "/tmp/lfd-offline-texfmt/fonts",
+    "TEXFONTMAPS": "/tmp/lfd-offline-texfmt/maps//:"
+  },
+  "exit_code": 0,
+  "wall_seconds": 18.391,
+  "lean_receipt_sha256_before": "57d7dbe78eee239a87e8f943332b9f157112c10b5ccf920ff8819bb1c99a9789",
+  "lean_receipt_sha256_after": "57d7dbe78eee239a87e8f943332b9f157112c10b5ccf920ff8819bb1c99a9789",
+  "source_sha256_before": {
+    "scripts/build_ic_curve_paper.py": "787834c6878558c565224e766b066469ff6090adf4698785252ed0b51399c5a0",
+    "scripts/make_paper_figures.py": "06c2c487ebc061994960372e612820924d4cae3d19c4cd27302c23fd7cef6cf5",
+    "paper/curve-lfd-bounds.tex": "2e5096c14d63368559eb467a5fc037744b1da3ddafb92d9f26d9eadeedf60d69",
+    "paper/proof-status.json": "866f36495c3f3c57a4c9ceb63b815a8d31d93e0d5ecf0463f57caffe4118c90a"
+  },
+  "source_invariants": {
+    "scripts/build_ic_curve_paper.py": true,
+    "scripts/make_paper_figures.py": true,
+    "paper/curve-lfd-bounds.tex": true,
+    "paper/proof-status.json": true
+  },
+  "build_log_sha256": "95056c148505d2c343d1e9c97a6b656bba0e45c39b85272e7779fb12ebed411a",
+  "pdf_sha256": "bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3",
+  "paper_receipt_sha256": "2e6039344d747f70db55f7b073afb0839059e2c4cd8d21d1a6762a08c8f6b909"
+}
