@@ -1,0 +1,52 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 371,
+  "branch": "research/ecc2k130-scc-small-controls-20261203",
+  "source_prs": [
+    366,
+    369
+  ],
+  "source_head": "9585e1e967a71c9aa57a0c1a5c54770649803cff",
+  "standing": "written conditional reciprocal filter and uncompiled deterministic control implementation",
+  "control_blob": "ebe71bfd30537b3d1cbce0c839d621116339d0cf",
+  "control_commit": "ea97edb91b7684c35c851713d246948ef5ff7399",
+  "report_blob": "5587851db06f39fb70460543f7a0d80916d42be5",
+  "randomization": {
+    "randomized": false,
+    "seeds": []
+  },
+  "limits": {
+    "states": 200000,
+    "edges_per_array": 2000000,
+    "cumulative_graph_visits": 20000000,
+    "polynomial_pairs_per_multiplication": 20000000,
+    "seconds_per_executable": 90
+  },
+  "new_execution": false,
+  "independent_review": false,
+  "compiler": "unavailable; toolchain download DNS failure",
+  "next": "Compile pinned Rust 1.90.0 controls and review; integrate real carry fixtures, allocation capacities and full meter, then separately admit metadata-only SCC census. Do not run frozen matrix or traces yet.",
+  "remaining": [
+    "signed numerator",
+    "precisions 4-6",
+    "full symmetric lift",
+    "frozen Weil match",
+    "target action",
+    "evaluatable map",
+    "relation yield",
+    "complete transfer cost"
+  ],
+  "ownership": "bounded writer released after publication; draft remains for follow-up",
+  "runtime": {
+    "model": "GPT-6.2 family",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1,
+    "paid_compute": false
+  },
+  "prior_closures": [
+    84,
+    159,
+    176
+  ]
+}
