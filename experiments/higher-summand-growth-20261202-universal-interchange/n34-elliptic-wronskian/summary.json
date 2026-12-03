@@ -1,0 +1,60 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticWronskian.olean",
+    "ICFallDegrees/GrowthEllipticWronskian.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 8.397,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticWronskian.lean",
+  "source_sha256": "337e143cfbc1508671426cec5fb639cf9870e5583aad2e1cccbb78ff002a8ced",
+  "source_git_blob_sha1": "8074f307980403f706004af8aea516d426e7dda1",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/GrowthEllipticFrobenius.lean": "7a3a4e8e77d1744f34f3743ee57fd0086d1150cfd899d1ba1158e72d3ec2e19a",
+    "ICFallDegrees/DifferentialWronskian.lean": "9e70c0789a276946f8fba5a08b463c5ab1324a5890cf4a20ac71b570f54866a1"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "61cd977d9d9feb7809123cd874133285c7e8ec87b27116c0231345c8e20a71f7",
+  "declaration_count": 5,
+  "declaration_axioms": {
+    "ICFallDegrees.GrowthEllipticWronskian.fieldDerivation_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticWronskian.det_ne_zero_of_linearIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticWronskian.fieldDerivation_det_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticWronskian.normalizedDerivation_det_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticWronskian.monomial_det_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

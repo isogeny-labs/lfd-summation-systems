@@ -1,0 +1,1655 @@
+{
+  "schema": "isogeny-labs.successor-local-qualification/v2",
+  "status": "passed",
+  "inspected_utc": "2026-12-03T08:51:15.915864+00:00",
+  "reviewer": "/root/interchange_review",
+  "parent_pr": 365,
+  "scope": "Aggregate exact-source custody check for locally qualified and independently reviewed N12 through N27; no new Lean execution or hosted qualification is claimed.",
+  "new_lean_execution": false,
+  "scientific_controls_rerun": false,
+  "read_only_verifier": {
+    "runtime": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "procedure": "Recompute source/blob/log/summary/dependency/review hashes; compare every direct project import, printed axiom map, command, exit, manifest/toolchain and receipt evidence binding; compare frozen N12\u2013N21 prefix; count unique audits."
+  },
+  "prior_inventory": {
+    "path": "experiments/higher-summand-growth-20261202-universal-interchange/successor-local-qualification.json",
+    "sha256": "a3ea303e89d0ff24c0b4111daf85410aa984139124366afa1f14d25d3199a379",
+    "frozen_components_revalidated": 10,
+    "published_n11_head_recorded_by_prior_inventory": "6611f00423d9f8b495c504b8d876aafe930f01fd",
+    "unchanged": true
+  },
+  "checkpoint": {
+    "path": "experiments/higher-summand-growth-20261202-universal-interchange/SUCCESSOR_LOCAL_QUALIFICATION_N27.md",
+    "sha256": "b1ef9af4ccf200b9d6da5d4f04a6e45dbe0d1cb1503ad09af5052bec2cd23a17"
+  },
+  "modules": 16,
+  "audited_declarations": 115,
+  "unique_audited_declarations": 115,
+  "expected_count_comparison": {
+    "modules_expected": 16,
+    "audits_expected": 115,
+    "both_match": true
+  },
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lean_version": "4.19.0",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "toolchain_file": {
+    "path": "formal/lean-toolchain",
+    "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "contents": "leanprover/lean4:v4.19.0"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "checks": [
+    "source hashes and Git blobs",
+    "exact logged compiler commands and successful exits",
+    "final compile-log and summary hashes",
+    "exact printed axiom maps and unique counts",
+    "pinned Lean toolchain and Mathlib manifest",
+    "complete direct project import coverage and dependency hashes",
+    "source scans without placeholders, new axioms, native escapes or limit overrides",
+    "independent review source bindings and all receipt-referenced evidence hashes",
+    "unchanged frozen N12\u2013N21 prefix and prior inventory"
+  ],
+  "receipt_referenced_evidence_hashes_rechecked": 54,
+  "components": [
+    {
+      "component": "n12-recursion",
+      "source": "formal/N12SummationRecursion.lean",
+      "source_sha256": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267",
+      "source_git_blob_sha1": "c4c56b6116cb429d63bc70ed12d0f35d3a7cac1c",
+      "declarations": 24,
+      "audited_declaration_names": [
+        "HigherSummandPaddedProbe.map_quadraticCoeffs",
+        "HigherSummandPaddedProbe.paddedPolynomial_quadraticCoeffs",
+        "HigherSummandPaddedProbe.coeff_paddedPolynomial_quadraticCoeffs",
+        "HigherSummandRecursion.map_s3Coeffs",
+        "HigherSummandRecursion.map_s3Polynomial",
+        "HigherSummandRecursion.s3Polynomial_coeff",
+        "HigherSummandRecursion.s3Polynomial_eval",
+        "HigherSummandRecursion.s3_swap_first",
+        "HigherSummandRecursion.s3_swap_last",
+        "HigherSummandRecursion.map_s3Tensor",
+        "HigherSummandRecursion.s3Tensor_symm",
+        "HigherSummandRecursion.interchangeQw_s3Tensor",
+        "HigherSummandRecursion.interchangeQz_s3Tensor",
+        "HigherSummandRecursion.summationPolynomial_succ_source",
+        "HigherSummandRecursion.map_summationPolynomial",
+        "HigherSummandRecursion.summationPolynomial_congr_prefix",
+        "HigherSummandRecursion.summationPolynomial_degree",
+        "HigherSummandRecursion.summationPolynomial_reconstruct",
+        "HigherSummandRecursion.summationPolynomial_C_eval_X",
+        "HigherSummandRecursion.summationValue_zero",
+        "HigherSummandRecursion.map_summationValue",
+        "HigherSummandRecursion.summationValue_congr_prefix",
+        "HigherSummandRecursion.summationValue_succ_source",
+        "HigherSummandRecursion.summationValue_update_C_X"
+      ],
+      "declaration_axioms": {
+        "HigherSummandPaddedProbe.map_quadraticCoeffs": [
+          "propext"
+        ],
+        "HigherSummandPaddedProbe.paddedPolynomial_quadraticCoeffs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.coeff_paddedPolynomial_quadraticCoeffs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.map_s3Coeffs": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.map_s3Polynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3Polynomial_coeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3Polynomial_eval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3_swap_first": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3_swap_last": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.map_s3Tensor": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3Tensor_symm": [
+          "propext"
+        ],
+        "HigherSummandRecursion.interchangeQw_s3Tensor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.interchangeQz_s3Tensor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_succ_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.map_summationPolynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_congr_prefix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_reconstruct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_C_eval_X": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.map_summationValue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_congr_prefix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_succ_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_update_C_X": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/summary.json",
+      "summary_sha256": "74b81243afc3bacca2dac88e558593a23e4dae01f01547a3b1c5f8e76322e108",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/compile.log",
+      "compile_log_sha256": "f915289fafd373e6608101609e542b30ce199c7ea6d8181e32d0f22c0e429b6b",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N12SummationRecursion.olean",
+        "N12SummationRecursion.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 6.866,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "f68bda546ada3c5c1953ffc4aa0018a5a3bf1f0dd2f8b7744c6739a86c7079d5",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/independent-review-receipt.json",
+          "sha256": "55e712e41139170074d6af19fbde73fc5f28eaf38b0b1ab2d50c06ddc03fa91f",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N11PaddedInterchangeDescent.lean": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n13-power-evaluation",
+      "source": "formal/N13PaddedPowerEvaluation.lean",
+      "source_sha256": "fb2a4687c4ecac00b846584f3a79437bea4a5489d9c0920f9fd3a1c043b49dfb",
+      "source_git_blob_sha1": "1044cd41787d494ef303158a5b0b37a29c8d3f0d",
+      "declarations": 5,
+      "audited_declaration_names": [
+        "HigherSummandPaddedProbe.newtonPrefix_const",
+        "HigherSummandPaddedProbe.scalar_linear_power_natDegree_le",
+        "HigherSummandPaddedProbe.paddedResultant_even_linear_power",
+        "HigherSummandPaddedProbe.paddedResultant_quadratic_linear_power",
+        "HigherSummandPaddedProbe.paddedResultant_quartic_linear_power"
+      ],
+      "declaration_axioms": {
+        "HigherSummandPaddedProbe.newtonPrefix_const": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.scalar_linear_power_natDegree_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedResultant_even_linear_power": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedResultant_quadratic_linear_power": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedResultant_quartic_linear_power": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/summary.json",
+      "summary_sha256": "292cf003059b25b6c405675b02032ededc63c22e0b4f6fdbac271bb9ec34e749",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/compile.log",
+      "compile_log_sha256": "0ee18a117b47bf43a9c6fe600242bab82615fc55b6710c337f0b84ad44d93a86",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N13PaddedPowerEvaluation.olean",
+        "N13PaddedPowerEvaluation.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 3.799,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "2d05a84ff4c09f8c2fd85a7fad278d8d17c5b2ec80deb28d4c8fee1bcec3cbc5",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [],
+      "direct_project_dependency_sha256": {
+        "N11PaddedInterchangeDescent.lean": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n14-grouping",
+      "source": "formal/N14SummationGrouping.lean",
+      "source_sha256": "d921742378a127706ad0c9a6ecdfa00c842cbe12216932f6f0f7b0a49878cf69",
+      "source_git_blob_sha1": "a17465a69248136f04b5aebfdf17c9edf564e4de",
+      "declarations": 6,
+      "audited_declaration_names": [
+        "HigherSummandRecursion.paddedResultant_s3_s3",
+        "HigherSummandRecursion.summationValue_one",
+        "HigherSummandRecursion.canonical_s3_inner",
+        "HigherSummandRecursion.summationValue_grouping",
+        "HigherSummandRecursion.s4_order_two_polynomial",
+        "HigherSummandRecursion.summationValue_order_two_pair"
+      ],
+      "declaration_axioms": {
+        "HigherSummandRecursion.paddedResultant_s3_s3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.canonical_s3_inner": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_grouping": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s4_order_two_polynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_order_two_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/summary.json",
+      "summary_sha256": "cc3b6d2afa18b37ca9fe8735635b6f72bd7ed7e037206186df7ce13aabc17d38",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/compile.log",
+      "compile_log_sha256": "0bb73890828263b86b5b888f964d549c3409e8db63e3d0bad6643ddbf92af83e",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N14SummationGrouping.olean",
+        "N14SummationGrouping.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 5.129,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "d5260655fee09563d8b56e3c5cfccfb570a38fe5af0d16e9a90a5203db78b9fe",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/independent-review-receipt.json",
+          "sha256": "63a7f77285bf5bc30c16b3b7c2908a2f8ad421b8bc2f0e544afc62f4d629928e",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N12SummationRecursion.lean": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267",
+        "N13PaddedPowerEvaluation.lean": "fb2a4687c4ecac00b846584f3a79437bea4a5489d9c0920f9fd3a1c043b49dfb",
+        "N8S4SymmetryProbe.lean": "b097ad5ba37565d6aad2c62dad6a022643e8409260a4b48b8fd0fa3933a08a4e"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n15-grid-unit",
+      "source": "formal/ICFallDegrees/GrowthSliceGridUnit.lean",
+      "source_sha256": "0e8764ab1695900e581f5b1f9b379545684ea0cb99532cc3bacbe6b9f128ddb4",
+      "source_git_blob_sha1": "0edb89146ac536e67eb155a3bc32abdfe0bb2e8c",
+      "declarations": 5,
+      "audited_declaration_names": [
+        "ICFallDegrees.GrowthSliceGridUnit.eval_expand_normalForm",
+        "ICFallDegrees.GrowthSliceGridUnit.fermat_power_mem_chain",
+        "ICFallDegrees.GrowthSliceGridUnit.unit_of_grid_nonzero",
+        "ICFallDegrees.GrowthSliceGridUnit.expand_rawEmbed_eq",
+        "ICFallDegrees.GrowthSliceGridUnit.unit_of_raw_grid_nonzero"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.GrowthSliceGridUnit.eval_expand_normalForm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.GrowthSliceGridUnit.fermat_power_mem_chain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.GrowthSliceGridUnit.unit_of_grid_nonzero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.GrowthSliceGridUnit.expand_rawEmbed_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.GrowthSliceGridUnit.unit_of_raw_grid_nonzero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/summary.json",
+      "summary_sha256": "94b45d51f51df764b784a53200c15d4a9244a17e0a728b1126716f556abc5d09",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/compile.log",
+      "compile_log_sha256": "e2808dc2de18b083903f72ec0f1b02a9eea2d5867816b4909c05133f34cdb92e",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/GrowthSliceGridUnit.olean",
+        "ICFallDegrees/GrowthSliceGridUnit.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 7.005,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "cc3967274c1c77eebb7b60c8b88a32b853b1e40b70d68dde20752136ab1937f2",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/independent-review-receipt.json",
+          "sha256": "63869dcb64cdc3dc2fbee3e337c6efb5e61ee028b7c71a8651bac2fecf6d8a10",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/SummandGrowthTransfer.lean": "5fcbe02db2f9388009b3713a5d31b964547fae36a717b6ccf77f3353606d5635",
+        "ICFallDegrees/SelectorGrid.lean": "3104bbc2455b0bfc4c61397b61a4652e9dd4974f2ab5dd2e6b888332b52847ff",
+        "ICFallDegrees/UnitInstance.lean": "7f3f799aa01a3fd1fe3c1f9cbdd1b873403692efc2f9eaeeed470d8f04bd067b"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n16-symmetry",
+      "source": "formal/N16SummationSymmetry.lean",
+      "source_sha256": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b",
+      "source_git_blob_sha1": "e70316e4772d93e75f23a413366b241f0b27fa85",
+      "declarations": 6,
+      "audited_declaration_names": [
+        "HigherSummandRecursion.summationValue_adjacent",
+        "HigherSummandRecursion.sequenceOfFin_apply",
+        "HigherSummandRecursion.summationTuple_of_sequence",
+        "HigherSummandRecursion.summationTuple_adjacent",
+        "HigherSummandRecursion.summationTuple_perm",
+        "HigherSummandRecursion.summationValue_perm"
+      ],
+      "declaration_axioms": {
+        "HigherSummandRecursion.summationValue_adjacent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.sequenceOfFin_apply": [
+          "propext"
+        ],
+        "HigherSummandRecursion.summationTuple_of_sequence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationTuple_adjacent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationTuple_perm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_perm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/summary.json",
+      "summary_sha256": "f2920d8b831e2e90495f0fb0b4a17fcfd75dcdc8499e6f5f98f118cebfc3a26f",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/compile.log",
+      "compile_log_sha256": "f1efd89d16059cf870953ab3c21e3dd2778baeea3d10f8e4920b2e3f68bcc2af",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N16SummationSymmetry.olean",
+        "N16SummationSymmetry.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 7.653,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "432d53fa62ff5074cea6fbd873c2b316a3ceb0cb29214309d237cfbf5a0cf980",
+      "review_source_binding": "exact source hash in explicitly referenced root review receipt",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/root-review-receipt.json",
+          "sha256": "067bb1796633d74121fd9a4ec54479243bc95bca168c6672eff4dc88023ba156",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N14SummationGrouping.lean": "d921742378a127706ad0c9a6ecdfa00c842cbe12216932f6f0f7b0a49878cf69"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n17-degree-reduction",
+      "source": "formal/N17PaddedDegreeReduction.lean",
+      "source_sha256": "33177eb52181f68f2244e53e2c9f835e33e138a5f1f5ca892fc76552d6276864",
+      "source_git_blob_sha1": "34738fdae4c438a2fbe0d8a8241b39e56b9dffde",
+      "declarations": 5,
+      "audited_declaration_names": [
+        "HigherSummandPaddedProbe.paddedMatrix_succ_two_firstColumn",
+        "HigherSummandPaddedProbe.paddedMatrix_succ_two_minor",
+        "HigherSummandPaddedProbe.paddedResultant_succ_left_two",
+        "HigherSummandPaddedProbe.paddedResultant_coeff_add_padding_two",
+        "HigherSummandPaddedProbe.paddedResultant_coeff_padding_two"
+      ],
+      "declaration_axioms": {
+        "HigherSummandPaddedProbe.paddedMatrix_succ_two_firstColumn": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedMatrix_succ_two_minor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedResultant_succ_left_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedResultant_coeff_add_padding_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPaddedProbe.paddedResultant_coeff_padding_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/summary.json",
+      "summary_sha256": "aa1b48a1c3971803f56808650686ab09ea1f911e962c137fd8206a8cd97ba330",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/compile.log",
+      "compile_log_sha256": "cb8e4ec6eb8f51ef440eda2cd0aeaca58c35047a2aa9843351522731a5a797e7",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N17PaddedDegreeReduction.olean",
+        "N17PaddedDegreeReduction.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 4.027,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "8eb86daa4f1e8bd34a2b504fce012a9dff122a6fc0eed9a609ee235a0c9b3e13",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/independent-review-receipt.json",
+          "sha256": "6eab75025d0b634c57c8b57b9042d5ecf63e2fd2ae85e894fe2e5ac98394cff1",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N8PaddedResultantProbe.lean": "d0cd53abf07db5b6fd1e5cb8fd44e6f9a20c626bf822272fab0ec1f6dc983e08"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n18-s3-nonvanishing",
+      "source": "formal/N18S3Nonvanishing.lean",
+      "source_sha256": "76f9fa63a69e874ff06f5943440a8009e4454e9a830a63fdf7d9f4f9ad792ef3",
+      "source_git_blob_sha1": "8c5ad8b794862ccf8675bf50e4691eef84f01041",
+      "declarations": 3,
+      "audited_declaration_names": [
+        "HigherSummandRecursion.s3Polynomial_eq_zero_forces_singular",
+        "HigherSummandRecursion.s3Polynomial_ne_zero",
+        "HigherSummandRecursion.characteristic_two_nonzero_disc_zero_s3"
+      ],
+      "declaration_axioms": {
+        "HigherSummandRecursion.s3Polynomial_eq_zero_forces_singular": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3Polynomial_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.characteristic_two_nonzero_disc_zero_s3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/summary.json",
+      "summary_sha256": "4c936708de329f2b61d0d8695d77f4a50da06cdbf2f4fe42c7b0c7a3f5c63480",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/compile.log",
+      "compile_log_sha256": "984fed6163b0696078c6501652b81fdbf20f6e4a8c5cfab8e6b750559d8da63a",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N18S3Nonvanishing.olean",
+        "N18S3Nonvanishing.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 3.849,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "8aabc7c2adb4f229449ab847e710e4178263712c14db7866a046acb461964af1",
+      "review_source_binding": "exact source hash in explicitly referenced root review receipt",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/root-review-receipt.json",
+          "sha256": "b0f298ced2f28cb39e51c13025e91fb76b847cd9ca1f49e3cc1266fca70dc0bf",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N12SummationRecursion.lean": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n19-native-recursion",
+      "source": "formal/N19NativeRecursionBridge.lean",
+      "source_sha256": "c7e0e4cb974e55c9642d9e7d824875eb2bb312989d7957cde3a43e4e3fde88fe",
+      "source_git_blob_sha1": "850718690bf4744bb3638b8467d9f97e0e75d109",
+      "declarations": 2,
+      "audited_declaration_names": [
+        "HigherSummandRecursion.sequenceOfFin_rotate_block",
+        "HigherSummandRecursion.summationValue_first_pair"
+      ],
+      "declaration_axioms": {
+        "HigherSummandRecursion.sequenceOfFin_rotate_block": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_first_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/summary.json",
+      "summary_sha256": "2458b0c71df26f95d423e000d399946713ef1a88797b188cfa01a6708d2dfed0",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/compile.log",
+      "compile_log_sha256": "b73b6738cde399e98c5fee74309bd32f9d5aee3a5c791400dc8f39aa064cfd6d",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N19NativeRecursionBridge.olean",
+        "N19NativeRecursionBridge.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 5.122,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "d3e87eba0fe47eef09d7a5e50651d072ca9686065b97a190ec23fb84de39fbb9",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/independent-review-receipt.json",
+          "sha256": "2b403e6c173ecf960548ce58eeb0456c7383b198479238ef71deae7d5e1c263d",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N16SummationSymmetry.lean": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n20-summation-nonvanishing",
+      "source": "formal/N20SummationNonvanishing.lean",
+      "source_sha256": "62ad0a566c897d57ec757ca0b4f147747b0795bfa79e7f8fc7ba510a54c96a91",
+      "source_git_blob_sha1": "62fe76abad837c7ba7b9e482dd4a648afc905194",
+      "declarations": 5,
+      "audited_declaration_names": [
+        "HigherSummandPaddedProbe.map_newtonPrefix",
+        "HigherSummandRecursion.s3Tensor_root_factor",
+        "HigherSummandRecursion.interchangeLeftInner_s3_ne_zero_of_splits",
+        "HigherSummandRecursion.summationPolynomial_ne_zero_of_isAlgClosed",
+        "HigherSummandRecursion.summationPolynomial_ne_zero"
+      ],
+      "declaration_axioms": {
+        "HigherSummandPaddedProbe.map_newtonPrefix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3Tensor_root_factor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.interchangeLeftInner_s3_ne_zero_of_splits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_ne_zero_of_isAlgClosed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationPolynomial_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/summary.json",
+      "summary_sha256": "b49d46e895ec5049351a0e74534eb87f54491263d3d6a5fd38228fb5db90a341",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/compile.log",
+      "compile_log_sha256": "d158bfd505ef33b6f65c118546d843d6dcc07e10082ab69e4d7fdc49e5e6dbf3",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N20SummationNonvanishing.olean",
+        "N20SummationNonvanishing.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 4.44,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "bfaa032bf89999114fd3c8e25381b1a73fa547ba783392bff71318aa74b79143",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/independent-review-receipt.json",
+          "sha256": "5c1867c0f586083faa4e22edfedcd607a54e1765cbe2038705bb82356869c1d2",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N17PaddedDegreeReduction.lean": "33177eb52181f68f2244e53e2c9f835e33e138a5f1f5ca892fc76552d6276864",
+        "N18S3Nonvanishing.lean": "76f9fa63a69e874ff06f5943440a8009e4454e9a830a63fdf7d9f4f9ad792ef3"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n21-pair-specialization",
+      "source": "formal/N21SummationPairSpecialization.lean",
+      "source_sha256": "24354c7cedfaafe8e3b6f8a52ece42dac073b3835ee9e3de28d1ffd677a6fcf7",
+      "source_git_blob_sha1": "47c27c0881f89d88b421e94deea621c2ae7cb5ea",
+      "declarations": 12,
+      "audited_declaration_names": [
+        "HigherSummandRecursion.two_pow_pair_stage",
+        "HigherSummandRecursion.summationValue_order_two_iterate",
+        "HigherSummandRecursion.summationValue_order_two_closed",
+        "HigherSummandRecursion.sequenceOfFin_swap_val",
+        "HigherSummandRecursion.pairSourceSequence_swap_target",
+        "HigherSummandRecursion.pairSourceSequence_move_target",
+        "HigherSummandRecursion.pairSourceSequence_closed",
+        "HigherSummandRecursion.pairSource_even",
+        "HigherSummandRecursion.pairSource_odd_base",
+        "HigherSummandRecursion.s3_one_linear_square",
+        "HigherSummandRecursion.s4_order_two_translate",
+        "HigherSummandRecursion.pairSource_odd"
+      ],
+      "declaration_axioms": {
+        "HigherSummandRecursion.two_pow_pair_stage": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_order_two_iterate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.summationValue_order_two_closed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.sequenceOfFin_swap_val": [
+          "propext",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.pairSourceSequence_swap_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.pairSourceSequence_move_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.pairSourceSequence_closed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.pairSource_even": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.pairSource_odd_base": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s3_one_linear_square": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.s4_order_two_translate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandRecursion.pairSource_odd": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/summary.json",
+      "summary_sha256": "2d45a7c63f7c8b7e49f11fab0ef76fe0f8d240a79a42436b43f45d82e5838fb5",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/compile.log",
+      "compile_log_sha256": "4fbe25747f8b6108b5d8bba1b1b36b0ef438911320386ba8d1a2088d1098f323",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N21SummationPairSpecialization.olean",
+        "N21SummationPairSpecialization.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 11.083,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "fe709ac0931d9a17fc805034e570e0b966f4c33002f626681313a0f2d64a593d",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/independent-review-receipt.json",
+          "sha256": "d25ddfb5b7914628e206887aae5f4dc4e93f85dccc45f629a5efa7e2eb88b890",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N16SummationSymmetry.lean": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n22-target-existence",
+      "source": "formal/N22FiniteFieldTarget.lean",
+      "source_sha256": "87baafa59585409eb58abcd46c5eb8fc7e78e6d79c836ed839462d156ffbce10",
+      "source_git_blob_sha1": "ed49ab3f5217d5f40d63d84c999bca76cd3249c9",
+      "declarations": 5,
+      "audited_declaration_names": [
+        "HigherSummandFiniteTarget.cube_surjective_of_coprime_card",
+        "HigherSummandFiniteTarget.exists_curve_point_avoiding_polynomial",
+        "HigherSummandFiniteTarget.exists_curve_point_avoiding_family",
+        "HigherSummandFiniteTarget.exists_summation_target",
+        "HigherSummandFiniteTarget.characteristic_five_no_exceptional_target"
+      ],
+      "declaration_axioms": {
+        "HigherSummandFiniteTarget.cube_surjective_of_coprime_card": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandFiniteTarget.exists_curve_point_avoiding_polynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandFiniteTarget.exists_curve_point_avoiding_family": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandFiniteTarget.exists_summation_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandFiniteTarget.characteristic_five_no_exceptional_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/summary.json",
+      "summary_sha256": "87f3a3f41d1bc1ebfb5f78f0f9fee221d61e00473d35f2a64a910b6309613eb0",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/compile.log",
+      "compile_log_sha256": "2f0e832417c8614aee732f086a7b49b8e9d4278d3dacff80e96e38345ee0854d",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N22FiniteFieldTarget.olean",
+        "N22FiniteFieldTarget.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 4.847,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "791fb6418c716fc00cfe64c80302515f755ff14af93118419b063f3f06350538",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/independent-review-receipt.json",
+          "sha256": "02eb3c9eb16e160e1ba023f6b6bf6e491c1250781c2de6132b38949adc2a7fa2",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N20SummationNonvanishing.lean": "62ad0a566c897d57ec757ca0b4f147747b0795bfa79e7f8fc7ba510a54c96a91",
+        "N16SummationSymmetry.lean": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n23-raw-source",
+      "source": "formal/ICFallDegrees/HigherSummandRaw.lean",
+      "source_sha256": "275a2174bb3458b4b84effb0fa804a2ef1001235902f133f4dd1e31bc9787ae4",
+      "source_git_blob_sha1": "7683756fcdb41112241c9b5241d37cb0ea779488",
+      "declarations": 13,
+      "audited_declaration_names": [
+        "ICFallDegrees.HigherSummandRaw.eval_raw",
+        "ICFallDegrees.HigherSummandRaw.slice_raw",
+        "ICFallDegrees.HigherSummandRaw.slice_raw_even",
+        "ICFallDegrees.HigherSummandRaw.slice_raw_odd",
+        "ICFallDegrees.HigherSummandRaw.slice_raw_even_degree",
+        "ICFallDegrees.HigherSummandRaw.slice_raw_odd_degree",
+        "ICFallDegrees.HigherSummandRaw.chainSlice_chainPolynomial",
+        "ICFallDegrees.HigherSummandRaw.chainSlice_rawEmbed",
+        "ICFallDegrees.HigherSummandRaw.normalForm_chainSlice_normalized",
+        "ICFallDegrees.HigherSummandRaw.expand_normalForm_chainSlice_normalized",
+        "ICFallDegrees.HigherSummandRaw.inputs_slice",
+        "ICFallDegrees.HigherSummandRaw.inputs_even_lfd_gt",
+        "ICFallDegrees.HigherSummandRaw.inputs_odd_lfd_gt"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.HigherSummandRaw.eval_raw": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.slice_raw": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.slice_raw_even": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.slice_raw_odd": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.slice_raw_even_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.slice_raw_odd_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.chainSlice_chainPolynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.chainSlice_rawEmbed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.normalForm_chainSlice_normalized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.expand_normalForm_chainSlice_normalized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.inputs_slice": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.inputs_even_lfd_gt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandRaw.inputs_odd_lfd_gt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/summary.json",
+      "summary_sha256": "6a6a0dd16cbff48ddfd992dad915774a85f59c3ae63bc362c46852a245d706e7",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/compile.log",
+      "compile_log_sha256": "ac27fc48b2e49da3612212b72dcd32ebb141d3d8dc16d36b0943d53db809e4f6",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/HigherSummandRaw.olean",
+        "ICFallDegrees/HigherSummandRaw.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 14.385,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "e7d3c729cc812e004dd9bc438d7d72b446d7cc5ceb8168979f5c8c3aa5108e40",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/independent-review-receipt.json",
+          "sha256": "5f71a21e9ee59859ee35a73b47886b6434002888d144de8d6278e0712de6336f",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N21SummationPairSpecialization.lean": "24354c7cedfaafe8e3b6f8a52ece42dac073b3835ee9e3de28d1ffd677a6fcf7",
+        "ICFallDegrees/GrowthSlice.lean": "4aa2d99ef9cf5e4d0cc651b87bba8ff8648e976ec3ddb59c8cc86516efe280d0",
+        "ICFallDegrees/PresentationTransport.lean": "bab249ea4a348f6ac824996f08eb71a8eda7ac58039f93f90014cd01e65fe9e5"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n24-prime-progression",
+      "source": "formal/N24PrimeProgression.lean",
+      "source_sha256": "c8ed8d5bc4d826d36326232a66ec652b7176b105aaac22238712cb1b7ce70a9e",
+      "source_git_blob_sha1": "2b527a8abc1a04c13b27ca3656f2fb767ef2cbaa",
+      "declarations": 3,
+      "audited_declaration_names": [
+        "HigherSummandPrimeSupply.progression_residue_mod_three",
+        "HigherSummandPrimeSupply.progression_residue_isUnit",
+        "HigherSummandPrimeSupply.exists_prime_gt_two_pow_dvd_sub_one_mod_three"
+      ],
+      "declaration_axioms": {
+        "HigherSummandPrimeSupply.progression_residue_mod_three": [
+          "propext"
+        ],
+        "HigherSummandPrimeSupply.progression_residue_isUnit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandPrimeSupply.exists_prime_gt_two_pow_dvd_sub_one_mod_three": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/summary.json",
+      "summary_sha256": "04a39ed6100cd7c7c0051ba79f46eefa39ba4c5f7747272477c270c934da7e74",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/compile.log",
+      "compile_log_sha256": "e59d46e1a05fed97d64bcca1832ccd1a1628e9444563eb2ae61d47c4822dab44",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N24PrimeProgression.olean",
+        "N24PrimeProgression.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 5.488,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "b9434cb0c44d8e4f01386b618b728f44115e352d09b1fbb62d0c62b8ce4758d2",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/independent-review-receipt.json",
+          "sha256": "a773fe607a4b814d8808e0b38f7524f333880edaeaa1e082b80fabf34593f31c",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {},
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n25-root-grid-unit",
+      "source": "formal/ICFallDegrees/HigherSummandUnit.lean",
+      "source_sha256": "1518b1a8ff5e5e2b97b8da67dd2e247f05c242031c51c24266b82d85621b1e51",
+      "source_git_blob_sha1": "3482d48626fa2504409040b5b26028122ed75500",
+      "declarations": 6,
+      "audited_declaration_names": [
+        "ICFallDegrees.HigherSummandUnit.mem_rootGrid",
+        "ICFallDegrees.HigherSummandUnit.card_rootGrid",
+        "ICFallDegrees.HigherSummandUnit.exists_root_grid_target",
+        "ICFallDegrees.HigherSummandUnit.unit_of_summation_grid_nonzero",
+        "ICFallDegrees.HigherSummandUnit.exists_root_grid_unit",
+        "ICFallDegrees.HigherSummandUnit.exists_prime_root_grid_unit"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.HigherSummandUnit.mem_rootGrid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandUnit.card_rootGrid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandUnit.exists_root_grid_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandUnit.unit_of_summation_grid_nonzero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandUnit.exists_root_grid_unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandUnit.exists_prime_root_grid_unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/summary.json",
+      "summary_sha256": "05595383ed4ec413ed258970e10f162a6fcbf16c3d29a8397594783cb1fcebb8",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/compile.log",
+      "compile_log_sha256": "58a3616e5f0332b416c87ecc1e643715f757d48a1fdb6003f0a71f7d8cdb302f",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/HigherSummandUnit.olean",
+        "ICFallDegrees/HigherSummandUnit.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 8.456,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "d4b32639f70383966c27aa8fc6aa63a82487bcc01434f565b1bdf661aaf31966",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/independent-review-receipt.json",
+          "sha256": "537f1b03132d7485bde3ba2eaca8974d0e85ce3f4cf76b1e5c4488ac5129c8fb",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N22FiniteFieldTarget.lean": "87baafa59585409eb58abcd46c5eb8fc7e78e6d79c836ed839462d156ffbce10",
+        "N24PrimeProgression.lean": "c8ed8d5bc4d826d36326232a66ec652b7176b105aaac22238712cb1b7ce70a9e",
+        "ICFallDegrees/HigherSummandRaw.lean": "275a2174bb3458b4b84effb0fa804a2ef1001235902f133f4dd1e31bc9787ae4",
+        "ICFallDegrees/GrowthSliceGridUnit.lean": "0e8764ab1695900e581f5b1f9b379545684ea0cb99532cc3bacbe6b9f128ddb4"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n26-target-transport",
+      "source": "formal/N26OrderTwoTargetTransport.lean",
+      "source_sha256": "7cbb47d109f2b7d5e74431dc5c76bc96b34638450f4117956e1bd31df032b47e",
+      "source_git_blob_sha1": "ab47891faa2c78391812f6e8038de11b806a986d",
+      "declarations": 4,
+      "audited_declaration_names": [
+        "HigherSummandTargetTransport.source_target_eq_rationalZ",
+        "HigherSummandTargetTransport.order_two_curve_transport",
+        "HigherSummandTargetTransport.order_two_target_guards",
+        "HigherSummandTargetTransport.e0_target_transport_zmod"
+      ],
+      "declaration_axioms": {
+        "HigherSummandTargetTransport.source_target_eq_rationalZ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandTargetTransport.order_two_curve_transport": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandTargetTransport.order_two_target_guards": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "HigherSummandTargetTransport.e0_target_transport_zmod": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/summary.json",
+      "summary_sha256": "5c414d8770172def752138080385a71a8ee47264f7069d9ec50add507b46dd6a",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/compile.log",
+      "compile_log_sha256": "c1eb1a591b43ee02d21160755be6c3f12d52c8e465ff81066aa4689883474009",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/N26OrderTwoTargetTransport.olean",
+        "N26OrderTwoTargetTransport.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 3.387,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "722bb25fb8cc07b8529900f55bd48f95cfd8fe447a84441f3ab6963b1c642304",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/independent-review-receipt.json",
+          "sha256": "ad3943bff76b594bce9c75118807d40019ee5ceaddb91c0481914ed1f2280e7d",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "ICFallDegrees/GrowthRationalMobius.lean": "7964828b8c680a9ed570bdb1b19bdbd73316291d35f149c038f15a2ae15bcc47"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    },
+    {
+      "component": "n27-function-field",
+      "source": "formal/ICFallDegrees/HigherSummandFunctionField.lean",
+      "source_sha256": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5",
+      "source_git_blob_sha1": "19c3814796d6aa32ad3199e6924209896a691c57",
+      "declarations": 11,
+      "audited_declaration_names": [
+        "ICFallDegrees.HigherSummandFunctionField.constants_eq_algebraMap",
+        "ICFallDegrees.HigherSummandFunctionField.coordinates_ne_zero",
+        "ICFallDegrees.HigherSummandFunctionField.coordinates_on_curve",
+        "ICFallDegrees.HigherSummandFunctionField.sourceKernel_isPrime",
+        "ICFallDegrees.HigherSummandFunctionField.X_not_mem_sourceKernel",
+        "ICFallDegrees.HigherSummandFunctionField.S3poly_mem_sourceKernel",
+        "ICFallDegrees.HigherSummandFunctionField.mono_eq_monomial",
+        "ICFallDegrees.HigherSummandFunctionField.infinityValue_mono_ratio",
+        "ICFallDegrees.HigherSummandFunctionField.targetValue_mono_ratio",
+        "ICFallDegrees.HigherSummandFunctionField.e0_even_kernel_data",
+        "ICFallDegrees.HigherSummandFunctionField.e0_odd_kernel_data"
+      ],
+      "declaration_axioms": {
+        "ICFallDegrees.HigherSummandFunctionField.constants_eq_algebraMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.coordinates_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.coordinates_on_curve": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.sourceKernel_isPrime": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.X_not_mem_sourceKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.S3poly_mem_sourceKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.mono_eq_monomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.infinityValue_mono_ratio": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.targetValue_mono_ratio": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.e0_even_kernel_data": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ICFallDegrees.HigherSummandFunctionField.e0_odd_kernel_data": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "summary": "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/summary.json",
+      "summary_sha256": "a9d8c9bc054453ee0ccc8d49324cb9b493768774960afd1801b0cddf61196692",
+      "compile_log": "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/compile.log",
+      "compile_log_sha256": "cf8581d0da8978080483a2c6416bd7f59a8d3cd2a0c84aef8ce3fe0be2716252",
+      "compiler_command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/ICFallDegrees/HigherSummandFunctionField.olean",
+        "ICFallDegrees/HigherSummandFunctionField.lean"
+      ],
+      "compiler_exit_code": 0,
+      "elapsed_seconds": 8.919,
+      "independent_review": "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/INDEPENDENT_REVIEW.md",
+      "independent_review_sha256": "215b94bc8b118a30bcde5e1732226804c9b4e9ad29b3308b30755ffef68c7b87",
+      "review_source_binding": "source hash in review Markdown",
+      "review_receipts": [
+        {
+          "path": "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/independent-review-receipt.json",
+          "sha256": "0876cd2cc390cd50e29750b0155e49e356b4dfbe1b285485c89012c17f907356",
+          "source_binding_verified": true,
+          "referenced_evidence_hashes_verified": true
+        }
+      ],
+      "direct_project_dependency_sha256": {
+        "N26OrderTwoTargetTransport.lean": "7cbb47d109f2b7d5e74431dc5c76bc96b34638450f4117956e1bd31df032b47e",
+        "ICFallDegrees/GrowthNonTorsionTargetSecant.lean": "593abd6ae1f4a1bcbc7ccc14c9582b60d3d3b34e6a2394e3bc50f71e2eb63a80",
+        "ICFallDegrees/GrowthMain.lean": "60f076a7c00b8d1424a8293d3893aa8cdd393984181a6f50b16959ed4241f46f"
+      },
+      "checks": {
+        "source_and_blob_match": true,
+        "command_and_successful_exit_match": true,
+        "exact_printed_audits_match": true,
+        "only_permitted_axioms": true,
+        "direct_import_list_and_hashes_match": true,
+        "manifest_and_toolchain_match": true,
+        "no_prohibited_construct_or_limit_override": true,
+        "no_error_or_warning": true,
+        "independent_review_binding_and_evidence_match": true
+      }
+    }
+  ],
+  "all_verified_file_sha256": {
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/INDEPENDENT_REVIEW.md": "f68bda546ada3c5c1953ffc4aa0018a5a3bf1f0dd2f8b7744c6739a86c7079d5",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/compile.log": "f915289fafd373e6608101609e542b30ce199c7ea6d8181e32d0f22c0e429b6b",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls-compile.log": "cdde9d773f5f7ebee17e419eab0fafedd46b51d3a402eccfbfc910ffda20e15a",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls-experiment.yaml": "76eb08147f5b916e34990095151eaa2c0edfb88dbc5a3ffbbd194949fe38e538",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls-frozen-inputs.json": "d88538a62d42a9c5ba60365c8ab61863b86226b60b25a1db1db3c8c8c8e5c8cc",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls-receipt.json": "39b235f1756a36333284a528186914b11d23584a932d851804927ff5967b659f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls-run.log": "e5974f69ce221c3473d822c0894bb5b601f21efdcee07e5e56c3be69908bc4a4",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls-summary.json": "aa28cecdc2451aec38159a75eb39cfe6619e7b52d800ad00bf78f150be712acc",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls.csv": "f3ace47e47ad074a83cec787bb8b7b4e855855395b4f40f5799dbfabb70b347a",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/controls.rs": "e2baa98ff9a161b258a8a96ceb67a22b814d50bbed322dbbd82bca9a66ff3537",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/independent-review-receipt.json": "55e712e41139170074d6af19fbde73fc5f28eaf38b0b1ab2d50c06ddc03fa91f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/native-fragment-provenance.json": "b60cd5159025a6693240ccff1f478fd922aedd22ea32f65cd99a9744d171b003",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/native-fragment.rs": "717f0d6914e94ae021f7027331019bdd8d79a4104a29b7664c684dfab3fcfb6f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion/summary.json": "74b81243afc3bacca2dac88e558593a23e4dae01f01547a3b1c5f8e76322e108",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/INDEPENDENT_REVIEW.md": "2d05a84ff4c09f8c2fd85a7fad278d8d17c5b2ec80deb28d4c8fee1bcec3cbc5",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/compile.log": "0ee18a117b47bf43a9c6fe600242bab82615fc55b6710c337f0b84ad44d93a86",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n13-power-evaluation/summary.json": "292cf003059b25b6c405675b02032ededc63c22e0b4f6fdbac271bb9ec34e749",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/INDEPENDENT_REVIEW.md": "d5260655fee09563d8b56e3c5cfccfb570a38fe5af0d16e9a90a5203db78b9fe",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/compile.log": "0bb73890828263b86b5b888f964d549c3409e8db63e3d0bad6643ddbf92af83e",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/independent-review-receipt.json": "63a7f77285bf5bc30c16b3b7c2908a2f8ad421b8bc2f0e544afc62f4d629928e",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n14-grouping/summary.json": "cc3b6d2afa18b37ca9fe8735635b6f72bd7ed7e037206186df7ce13aabc17d38",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/INDEPENDENT_REVIEW.md": "cc3967274c1c77eebb7b60c8b88a32b853b1e40b70d68dde20752136ab1937f2",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/compile.log": "e2808dc2de18b083903f72ec0f1b02a9eea2d5867816b4909c05133f34cdb92e",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/independent-review-receipt.json": "63869dcb64cdc3dc2fbee3e337c6efb5e61ee028b7c71a8651bac2fecf6d8a10",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n15-grid-unit/summary.json": "94b45d51f51df764b784a53200c15d4a9244a17e0a728b1126716f556abc5d09",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/INDEPENDENT_REVIEW.md": "432d53fa62ff5074cea6fbd873c2b316a3ceb0cb29214309d237cfbf5a0cf980",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/compile.log": "f1efd89d16059cf870953ab3c21e3dd2778baeea3d10f8e4920b2e3f68bcc2af",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/root-review-receipt.json": "067bb1796633d74121fd9a4ec54479243bc95bca168c6672eff4dc88023ba156",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n16-symmetry/summary.json": "f2920d8b831e2e90495f0fb0b4a17fcfd75dcdc8499e6f5f98f118cebfc3a26f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/INDEPENDENT_REVIEW.md": "8eb86daa4f1e8bd34a2b504fce012a9dff122a6fc0eed9a609ee235a0c9b3e13",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/compile.log": "cb8e4ec6eb8f51ef440eda2cd0aeaca58c35047a2aa9843351522731a5a797e7",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/independent-review-receipt.json": "6eab75025d0b634c57c8b57b9042d5ecf63e2fd2ae85e894fe2e5ac98394cff1",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n17-degree-reduction/summary.json": "aa1b48a1c3971803f56808650686ab09ea1f911e962c137fd8206a8cd97ba330",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/INDEPENDENT_REVIEW.md": "8aabc7c2adb4f229449ab847e710e4178263712c14db7866a046acb461964af1",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/compile.log": "984fed6163b0696078c6501652b81fdbf20f6e4a8c5cfab8e6b750559d8da63a",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/root-review-receipt.json": "b0f298ced2f28cb39e51c13025e91fb76b847cd9ca1f49e3cc1266fca70dc0bf",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n18-s3-nonvanishing/summary.json": "4c936708de329f2b61d0d8695d77f4a50da06cdbf2f4fe42c7b0c7a3f5c63480",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/INDEPENDENT_REVIEW.md": "d3e87eba0fe47eef09d7a5e50651d072ca9686065b97a190ec23fb84de39fbb9",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/compile.log": "b73b6738cde399e98c5fee74309bd32f9d5aee3a5c791400dc8f39aa064cfd6d",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/independent-review-receipt.json": "2b403e6c173ecf960548ce58eeb0456c7383b198479238ef71deae7d5e1c263d",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n19-native-recursion/summary.json": "2458b0c71df26f95d423e000d399946713ef1a88797b188cfa01a6708d2dfed0",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/INDEPENDENT_REVIEW.md": "bfaa032bf89999114fd3c8e25381b1a73fa547ba783392bff71318aa74b79143",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/compile.log": "d158bfd505ef33b6f65c118546d843d6dcc07e10082ab69e4d7fdc49e5e6dbf3",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/independent-review-receipt.json": "5c1867c0f586083faa4e22edfedcd607a54e1765cbe2038705bb82356869c1d2",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n20-summation-nonvanishing/summary.json": "b49d46e895ec5049351a0e74534eb87f54491263d3d6a5fd38228fb5db90a341",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/INDEPENDENT_REVIEW.md": "fe709ac0931d9a17fc805034e570e0b966f4c33002f626681313a0f2d64a593d",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/compile.log": "4fbe25747f8b6108b5d8bba1b1b36b0ef438911320386ba8d1a2088d1098f323",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/independent-review-receipt.json": "d25ddfb5b7914628e206887aae5f4dc4e93f85dccc45f629a5efa7e2eb88b890",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n21-pair-specialization/summary.json": "2d45a7c63f7c8b7e49f11fab0ef76fe0f8d240a79a42436b43f45d82e5838fb5",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/INDEPENDENT_REVIEW.md": "791fb6418c716fc00cfe64c80302515f755ff14af93118419b063f3f06350538",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/compile.log": "2f0e832417c8614aee732f086a7b49b8e9d4278d3dacff80e96e38345ee0854d",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/independent-review-receipt.json": "02eb3c9eb16e160e1ba023f6b6bf6e491c1250781c2de6132b38949adc2a7fa2",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n22-target-existence/summary.json": "87f3a3f41d1bc1ebfb5f78f0f9fee221d61e00473d35f2a64a910b6309613eb0",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/INDEPENDENT_REVIEW.md": "e7d3c729cc812e004dd9bc438d7d72b446d7cc5ceb8168979f5c8c3aa5108e40",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/compile.log": "ac27fc48b2e49da3612212b72dcd32ebb141d3d8dc16d36b0943d53db809e4f6",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/independent-review-receipt.json": "5f71a21e9ee59859ee35a73b47886b6434002888d144de8d6278e0712de6336f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n23-raw-source/summary.json": "6a6a0dd16cbff48ddfd992dad915774a85f59c3ae63bc362c46852a245d706e7",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/INDEPENDENT_REVIEW.md": "b9434cb0c44d8e4f01386b618b728f44115e352d09b1fbb62d0c62b8ce4758d2",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/compile.log": "e59d46e1a05fed97d64bcca1832ccd1a1628e9444563eb2ae61d47c4822dab44",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/independent-review-receipt.json": "a773fe607a4b814d8808e0b38f7524f333880edaeaa1e082b80fabf34593f31c",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n24-prime-progression/summary.json": "04a39ed6100cd7c7c0051ba79f46eefa39ba4c5f7747272477c270c934da7e74",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/INDEPENDENT_REVIEW.md": "d4b32639f70383966c27aa8fc6aa63a82487bcc01434f565b1bdf661aaf31966",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/compile.log": "58a3616e5f0332b416c87ecc1e643715f757d48a1fdb6003f0a71f7d8cdb302f",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/independent-review-receipt.json": "537f1b03132d7485bde3ba2eaca8974d0e85ce3f4cf76b1e5c4488ac5129c8fb",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n25-root-grid-unit/summary.json": "05595383ed4ec413ed258970e10f162a6fcbf16c3d29a8397594783cb1fcebb8",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/INDEPENDENT_REVIEW.md": "722bb25fb8cc07b8529900f55bd48f95cfd8fe447a84441f3ab6963b1c642304",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/compile.log": "c1eb1a591b43ee02d21160755be6c3f12d52c8e465ff81066aa4689883474009",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/independent-review-receipt.json": "ad3943bff76b594bce9c75118807d40019ee5ceaddb91c0481914ed1f2280e7d",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n26-target-transport/summary.json": "5c414d8770172def752138080385a71a8ee47264f7069d9ec50add507b46dd6a",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/INDEPENDENT_REVIEW.md": "215b94bc8b118a30bcde5e1732226804c9b4e9ad29b3308b30755ffef68c7b87",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/compile.log": "cf8581d0da8978080483a2c6416bd7f59a8d3cd2a0c84aef8ce3fe0be2716252",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/independent-review-receipt.json": "0876cd2cc390cd50e29750b0155e49e356b4dfbe1b285485c89012c17f907356",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n27-function-field/summary.json": "a9d8c9bc054453ee0ccc8d49324cb9b493768774960afd1801b0cddf61196692",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-local-qualification.json": "a3ea303e89d0ff24c0b4111daf85410aa984139124366afa1f14d25d3199a379",
+    "experiments/msum-growth/rust/src/main.rs": "2713725ba1b23880409775aa6ed90f6f113551b142df01c764cb3661174f3fc8",
+    "formal/ICFallDegrees/GrowthMain.lean": "60f076a7c00b8d1424a8293d3893aa8cdd393984181a6f50b16959ed4241f46f",
+    "formal/ICFallDegrees/GrowthNonTorsionTargetSecant.lean": "593abd6ae1f4a1bcbc7ccc14c9582b60d3d3b34e6a2394e3bc50f71e2eb63a80",
+    "formal/ICFallDegrees/GrowthRationalMobius.lean": "7964828b8c680a9ed570bdb1b19bdbd73316291d35f149c038f15a2ae15bcc47",
+    "formal/ICFallDegrees/GrowthSlice.lean": "4aa2d99ef9cf5e4d0cc651b87bba8ff8648e976ec3ddb59c8cc86516efe280d0",
+    "formal/ICFallDegrees/GrowthSliceGridUnit.lean": "0e8764ab1695900e581f5b1f9b379545684ea0cb99532cc3bacbe6b9f128ddb4",
+    "formal/ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5",
+    "formal/ICFallDegrees/HigherSummandRaw.lean": "275a2174bb3458b4b84effb0fa804a2ef1001235902f133f4dd1e31bc9787ae4",
+    "formal/ICFallDegrees/HigherSummandUnit.lean": "1518b1a8ff5e5e2b97b8da67dd2e247f05c242031c51c24266b82d85621b1e51",
+    "formal/ICFallDegrees/PresentationTransport.lean": "bab249ea4a348f6ac824996f08eb71a8eda7ac58039f93f90014cd01e65fe9e5",
+    "formal/ICFallDegrees/SelectorGrid.lean": "3104bbc2455b0bfc4c61397b61a4652e9dd4974f2ab5dd2e6b888332b52847ff",
+    "formal/ICFallDegrees/SummandGrowthTransfer.lean": "5fcbe02db2f9388009b3713a5d31b964547fae36a717b6ccf77f3353606d5635",
+    "formal/ICFallDegrees/UnitInstance.lean": "7f3f799aa01a3fd1fe3c1f9cbdd1b873403692efc2f9eaeeed470d8f04bd067b",
+    "formal/N11PaddedInterchangeDescent.lean": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da",
+    "formal/N12SummationRecursion.lean": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267",
+    "formal/N13PaddedPowerEvaluation.lean": "fb2a4687c4ecac00b846584f3a79437bea4a5489d9c0920f9fd3a1c043b49dfb",
+    "formal/N14SummationGrouping.lean": "d921742378a127706ad0c9a6ecdfa00c842cbe12216932f6f0f7b0a49878cf69",
+    "formal/N16SummationSymmetry.lean": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b",
+    "formal/N17PaddedDegreeReduction.lean": "33177eb52181f68f2244e53e2c9f835e33e138a5f1f5ca892fc76552d6276864",
+    "formal/N18S3Nonvanishing.lean": "76f9fa63a69e874ff06f5943440a8009e4454e9a830a63fdf7d9f4f9ad792ef3",
+    "formal/N19NativeRecursionBridge.lean": "c7e0e4cb974e55c9642d9e7d824875eb2bb312989d7957cde3a43e4e3fde88fe",
+    "formal/N20SummationNonvanishing.lean": "62ad0a566c897d57ec757ca0b4f147747b0795bfa79e7f8fc7ba510a54c96a91",
+    "formal/N21SummationPairSpecialization.lean": "24354c7cedfaafe8e3b6f8a52ece42dac073b3835ee9e3de28d1ffd677a6fcf7",
+    "formal/N22FiniteFieldTarget.lean": "87baafa59585409eb58abcd46c5eb8fc7e78e6d79c836ed839462d156ffbce10",
+    "formal/N24PrimeProgression.lean": "c8ed8d5bc4d826d36326232a66ec652b7176b105aaac22238712cb1b7ce70a9e",
+    "formal/N26OrderTwoTargetTransport.lean": "7cbb47d109f2b7d5e74431dc5c76bc96b34638450f4117956e1bd31df032b47e",
+    "formal/N8PaddedResultantProbe.lean": "d0cd53abf07db5b6fd1e5cb8fd44e6f9a20c626bf822272fab0ec1f6dc983e08",
+    "formal/N8S4SymmetryProbe.lean": "b097ad5ba37565d6aad2c62dad6a022643e8409260a4b48b8fd0fa3933a08a4e",
+    "formal/lake-manifest.json": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+    "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+  },
+  "not_attested": [
+    "new Lean execution",
+    "clean grouped build registration",
+    "hosted whole-project audit of these successor modules",
+    "N28 and later components, including pending derivation/constants/Wronskian work",
+    "global height or analytic finite-box spread for the selected non-two-torsion targets",
+    "unconditional FEI and full higher-summand growth theorem",
+    "native interpolation/DFT implementation refinement",
+    "low-degree bound for the source unit certificate"
+  ]
+}

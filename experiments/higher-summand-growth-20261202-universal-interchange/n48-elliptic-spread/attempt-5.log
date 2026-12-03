@@ -1,0 +1,66 @@
+ICFallDegrees/GrowthEllipticSpread.lean:102:9: error: failed to synthesize
+  LinearOrderedCommMonoidWithZero ℤₘ₀
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ICFallDegrees/GrowthEllipticSpread.lean:155:46: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticSpread.lean:177:73: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticSpread.lean:190:61: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticSpread.lean:194:22: error: unknown identifier 'mapped_frobenius_exponent'
+ICFallDegrees/GrowthEllipticSpread.lean:194:9: error: rcases tactic failed: x✝ : ?m.48686 is not an inductive datatype
+ICFallDegrees/GrowthEllipticSpread.lean:249:53: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticSpread.lean:281:40: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticSpread.lean:292:27: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticSpread.lean:299:15: error: unknown identifier 'hp'
+ICFallDegrees/GrowthEllipticSpread.lean:300:49: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  d - 2*e ≥ 1
+  c ≥ 1
+  14*c - f ≤ -10
+where
+ c := ↑D
+ d := ↑p
+ e := ↑2 ^ k
+ f := ↑k
+'ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.map_point_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.fieldMap_monomial_relation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.mapped_frobenius_exists_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.fieldDerivation_map_frobenius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ICFallDegrees/GrowthEllipticSpread.lean:312:14: error: unknown constant 'ICFallDegrees.GrowthEllipticSpread.mapped_frobenius_exponent'
+'ICFallDegrees.GrowthEllipticSpread.infinity_monomial_ratio_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.target_monomial_ratio_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.replacement_modular_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.distinct_circuit_pair_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.actual_spread_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.actual_fei' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.actual_fei_linear' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

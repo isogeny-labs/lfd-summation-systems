@@ -1,0 +1,60 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/N20SummationNonvanishing.olean",
+    "N20SummationNonvanishing.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 4.44,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/N20SummationNonvanishing.lean",
+  "source_sha256": "62ad0a566c897d57ec757ca0b4f147747b0795bfa79e7f8fc7ba510a54c96a91",
+  "source_git_blob_sha1": "62fe76abad837c7ba7b9e482dd4a648afc905194",
+  "direct_project_dependency_sha256": {
+    "N17PaddedDegreeReduction.lean": "33177eb52181f68f2244e53e2c9f835e33e138a5f1f5ca892fc76552d6276864",
+    "N18S3Nonvanishing.lean": "76f9fa63a69e874ff06f5943440a8009e4454e9a830a63fdf7d9f4f9ad792ef3"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "d158bfd505ef33b6f65c118546d843d6dcc07e10082ab69e4d7fdc49e5e6dbf3",
+  "declaration_count": 5,
+  "declaration_axioms": {
+    "HigherSummandPaddedProbe.map_newtonPrefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.s3Tensor_root_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.interchangeLeftInner_s3_ne_zero_of_splits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationPolynomial_ne_zero_of_isAlgClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.summationPolynomial_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

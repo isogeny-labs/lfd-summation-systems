@@ -1,0 +1,11 @@
+$ lake env lean -o .lake/build/lib/lean/ICFallDegrees/HigherSummandUnit.olean ICFallDegrees/HigherSummandUnit.lean
+'ICFallDegrees.HigherSummandUnit.mem_rootGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandUnit.card_rootGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandUnit.exists_root_grid_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandUnit.unit_of_summation_grid_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.HigherSummandUnit.exists_root_grid_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.HigherSummandUnit.exists_prime_root_grid_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[exit 0, 8.456 s]

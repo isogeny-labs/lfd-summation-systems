@@ -1,0 +1,83 @@
+{
+  "status": "adopted_verified_hosted_canonical_outputs",
+  "repository": "isogeny-labs/lfd-summation-systems",
+  "workflow_run": 47057418333,
+  "workflow_head": "6611f00423d9f8b495c504b8d876aafe930f01fd",
+  "actual_checkout_merge": "4b68d9986bf1fdd86bb9d6044aedd6afa8b3138b",
+  "tested_and_published_tree": "97c55e60579ca176cd2c2c29f125c60be0c33f45",
+  "lean_job_id": 144084336763,
+  "lean_job_conclusion": "success",
+  "aggregate_job_conclusion": "failure",
+  "aggregate_failure_scope": "Python saved-publication guard: old lakefile.toml hash; Lean succeeded.",
+  "artifact_id": 15699057608,
+  "archive_sha256": "52d69f816fef3a5e529ca33eb16f6c6eece92f823fbbf96cd275e1b6fdfcde2d",
+  "archive_bytes": 95093,
+  "zip_crc": "passed",
+  "archive_members": {
+    "_temp/lean-check/axioms.log": {
+      "bytes": 165306,
+      "sha256": "216b0dc4764addf47912a5859a7fbecb67f4f820fcff65b9f68814095582cb91"
+    },
+    "_temp/lean-check/build.log": {
+      "bytes": 200938,
+      "sha256": "645c94b26f1876b5f0a014ee272a10e932d2fb90196f98e19743d6de2a551cf5"
+    },
+    "_temp/lean-check/summary.json": {
+      "bytes": 186199,
+      "sha256": "1c902ad2a26403a4a7d8ef9d858d1caf185e46cc35e4b55956106cf4a01dd689"
+    },
+    "lfd-summation-systems/lfd-summation-systems/experiments/ic-lean/axioms.log": {
+      "bytes": 76235,
+      "sha256": "f1b477a5e11bbb63459941bf7c092ef6e0ffb20b4347132ee3a7a23616f449a1"
+    },
+    "lfd-summation-systems/lfd-summation-systems/experiments/ic-lean/build.log": {
+      "bytes": 55532,
+      "sha256": "98fbdb50f4d388fc9b9307e23ddb69bbfeff231ebbdbde5cb05882914cf86569"
+    },
+    "lfd-summation-systems/lfd-summation-systems/experiments/ic-lean/verification.json": {
+      "bytes": 129667,
+      "sha256": "57d7dbe78eee239a87e8f943332b9f157112c10b5ccf920ff8819bb1c99a9789"
+    }
+  },
+  "canonical_source_inventory": 296,
+  "lean_source_files": 292,
+  "source_hashes_match_exact_tested_tree_and_current_published_sources": true,
+  "validation_scripts_and_workflow_match_tested_tree": true,
+  "default_audited_declarations": 679,
+  "default_non_source_claim_fields_unchanged": true,
+  "only_allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "project_axioms": [],
+  "placeholders": [],
+  "all_module_audit": {
+    "build": "passed",
+    "targets_built": 240,
+    "audit_files": 101,
+    "unique_declarations": 1085,
+    "printed_axiom_answers": 1172,
+    "every_logged_audit_exit": 0,
+    "n11_declarations": 13,
+    "n11_matches_component_receipt": true
+  },
+  "sparse_demo": "Successful unchanged canonical verifier enforces its assertion. No new sparse-demo.log was uploaded; the existing local log remains historical.",
+  "adopted_outputs": {
+    "experiments/ic-lean/verification.json": {
+      "before_sha256": "4223fae7c176d363f5c4fec1a80f1cd18f56f5abed439aebb60a40e229054622",
+      "after_sha256": "57d7dbe78eee239a87e8f943332b9f157112c10b5ccf920ff8819bb1c99a9789"
+    },
+    "experiments/ic-lean/build.log": {
+      "before_sha256": "99752b899c990120e0724f5969efe586b5b9fb1656eb08a1776f9071598cca93",
+      "after_sha256": "98fbdb50f4d388fc9b9307e23ddb69bbfeff231ebbdbde5cb05882914cf86569"
+    },
+    "experiments/ic-lean/axioms.log": {
+      "before_sha256": "f1b477a5e11bbb63459941bf7c092ef6e0ffb20b4347132ee3a7a23616f449a1",
+      "after_sha256": "f1b477a5e11bbb63459941bf7c092ef6e0ffb20b4347132ee3a7a23616f449a1"
+    }
+  },
+  "job_log_sha256": "9fc13b233fd91e38a6228e84a09212cfe050f09937a472affa3a150bd4453a72",
+  "validator_sha256": "1e8f560500c1452f2b0225d4c5778d97dfd285dc66629f3dd5779c2ffb435adc",
+  "scope_limit": "The untracked N12+ continuation sources were not in this hosted tree. Their separate local receipts are not promoted by this adoption. No full higher-summand growth claim."
+}

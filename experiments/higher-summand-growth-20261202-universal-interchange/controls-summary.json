@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "positive_cases": 4300,
+  "ring_count": 10,
+  "prescribed_degrees": [0,1,2,3,4],
+  "tail_checks": 100,
+  "repeated_product_checks": 2700,
+  "independent_determinant_checks": 108,
+  "negative_controls_detected": 5,
+  "assumption_controls": 2,
+  "seed": 20261202,
+  "negative_witnesses": {"fixed":2160,"stripped":180,"wrong_outer_degree":720,"asymmetric":8640,"transposed_right":5040,"odd":-2,"odd_swap":2,"constant_padded":0,"constant_stripped":1},
+  "scope": "Finite exact controls only; no universal proof or source/grouping/growth claim"
+}

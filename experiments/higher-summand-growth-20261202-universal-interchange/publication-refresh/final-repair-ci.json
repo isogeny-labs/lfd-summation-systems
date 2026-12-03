@@ -1,0 +1,462 @@
+{
+  "schema": "isogeny-labs.ci-completion-observation/v1",
+  "observed_utc": "2026-12-03 09:22:09 UTC",
+  "repository": "isogeny-labs/lfd-summation-systems",
+  "pr": 365,
+  "source_head": "9656872caa99a2512d21f6204c0de3adafa8dfb0",
+  "workflow": {
+    "workflow_runs": [
+      {
+        "id": 47067651648,
+        "name": "ci",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 1399,
+        "jobs_url": "https://api.github.com/repos/isogeny-labs/lfd-summation-systems/actions/runs/47067651648/jobs",
+        "logs_url": "https://api.github.com/repos/isogeny-labs/lfd-summation-systems/actions/runs/47067651648/logs",
+        "workflow_id": 418557629
+      }
+    ]
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 144118683737,
+        "name": "Python self-tests",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47067651648,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r requirements.txt pytest",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Byte-compile every Python file",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Unit tests of the certificate code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "ECC2K-130 integral symmetry and all-degree zeta certificate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "ECC2K-130 local orders and explicit principally polarized module",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Sparse LFD derivations, compressed proofs and refusal controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "ECC2K non-Galois sign-cover residue and arithmetic controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "ECC2K S5 sign-lift replay (not a target cover verdict)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "ECC2K distinct quintic primitive-spectrum screen (not target verdict)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "ECC2K-130 short-transfer verifier qualification (not SVP replay)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "ECC2K-130 frozen theta projector replay (not Jacobian verdict)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "ECC2K-130 bounded twist-frame replay (not Jacobian verdict)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "ECC2K-130 frozen F8 coefficient descent (not Jacobian verdict)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "ECC2K-130 frozen origin-jet replay (not Jacobian verdict)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Frozen Jacobian cubic cusp replay (dimension-two control)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "ECC2K modified quintic exact Hasse-Witt rational-primary gate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "ECC2K frozen quintic full pullback naturality replay",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "ECC2K degree-five closed branch quintic spectrum (not target verdict)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          },
+          {
+            "name": "ECC2K degree-five branch order-31 Hasse-Witt gate (not target verdict)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "ECC2K matched order-31 constant-twist and scalar gate (not target verdict)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          },
+          {
+            "name": "ECC2K order-31 frozen sparse carry preflight (no high-degree traces)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24
+          },
+          {
+            "name": "Corrected Newton factorization exact algebra controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25
+          },
+          {
+            "name": "Universal padded interchange exact algebra controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "ECC2K order-31 valuation-aware carry preflight (no high-degree traces)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27
+          },
+          {
+            "name": "ECC2K small fused SCC compaction and slack counts (no frozen graphs)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "ECC2K packed count-only projection small controls (no frozen graphs)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          },
+          {
+            "name": "ECC2K bounded core-excursion determinant oracle (no frozen traces)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 30
+          },
+          {
+            "name": "Saved hashes, audit report, sweep counts, submission abstract and PDF metadata",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 31
+          },
+          {
+            "name": "Kernel-checked growth theorem, 35 exact regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 32
+          },
+          {
+            "name": "Growth for every number of summands (slice membership, order-two identities)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 33
+          },
+          {
+            "name": "Three to eight summands (second implementation against the records)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 34
+          },
+          {
+            "name": "Split presentation against the second instrument (recorded values of both sides)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 35
+          },
+          {
+            "name": "Independent fixed-curve obstructions and rational parameters",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 36
+          },
+          {
+            "name": "Fall counterexamples (recomputed against the record and its source hashes)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 37
+          },
+          {
+            "name": "Growth proof, finite lemmas (Semaev identity, table of Lambda)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 38
+          },
+          {
+            "name": "Depth-step table (recomputed and compared with the record)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 39
+          },
+          {
+            "name": "Figures from the records",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 40
+          },
+          {
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 79
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 80
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 81
+          }
+        ]
+      },
+      {
+        "id": 144118683907,
+        "name": "Lean build and axiom audit",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47067651648,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Install the pinned Lean toolchain",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Fetch the pinned Mathlib and its prebuilt oleans",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Build the largest module alone (parallel jobs ran out of memory on 15 GB)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Build everything",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Source scan, Mathlib pin check and axiom audit",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Every module and every printed axiom list",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Keep the audit",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          }
+        ]
+      },
+      {
+        "id": 144118684365,
+        "name": "Jacobian orbit, jet and genus-three controls",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47067651648,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install pinned Rust compiler",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Reproduce frozen arithmetic and bounded normalization candidates",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Keep exact replay evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 144143995918,
+        "name": "check",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47067651648,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Require every CI job to pass",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          }
+        ]
+      }
+    ]
+  },
+  "scope": "API observation of the full repair CI. This is separate from the original exact-source hosted Lean artifact and does not qualify later continuation sources."
+}

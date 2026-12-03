@@ -1,0 +1,35 @@
+{
+  "schema": "isogeny-labs.exact-source-fragment-custody/v1",
+  "status": "passed",
+  "verified_utc": "2026-12-03T07:35:26.969801+00:00",
+  "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "verifier_sha256": "205c5235c23af2445f55cc8d1a3a9cde123e3ba3fb47247ff74d4abff2fe40a6",
+  "frozen_manifest_sha256": "d88538a62d42a9c5ba60365c8ab61863b86226b60b25a1db1db3c8c8c8e5c8cc",
+  "provenance_sha256": "b60cd5159025a6693240ccff1f478fd922aedd22ea32f65cd99a9744d171b003",
+  "source_path": "experiments/msum-growth/rust/src/main.rs",
+  "source_sha256": "2713725ba1b23880409775aa6ed90f6f113551b142df01c764cb3661174f3fc8",
+  "spans": [
+    {
+      "start_inclusive_byte": 1587,
+      "end_exclusive_byte": 2232,
+      "sha256": "c9c188657d067a656571ff647616a6c0e284dfefbdfda8c3a0b5412e40f2aa33"
+    },
+    {
+      "start_inclusive_byte": 4205,
+      "end_exclusive_byte": 7862,
+      "sha256": "048dc662cb79f0c5c30d596eb58ecdb3f439bccb11ea8bed451fcdb7f735caf8"
+    }
+  ],
+  "separator_hex": "0a",
+  "fragment_sha256": "717f0d6914e94ae021f7027331019bdd8d79a4104a29b7664c684dfab3fcfb6f",
+  "checks": {
+    "frozen_source_identity": true,
+    "full_original_source_hash_and_length": true,
+    "exact_byte_and_line_boundaries": true,
+    "start_and_end_markers": true,
+    "each_span_digest": true,
+    "separator": true,
+    "saved_fragment_bytes_and_digest": true
+  },
+  "scope": "Provenance verification only; no scientific controls or Lean process executed"
+}

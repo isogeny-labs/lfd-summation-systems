@@ -1,0 +1,5 @@
+ICFallDegrees/DifferentialWronskian.lean:78:27: error: simp made no progress
+'DifferentialWronskian.det_ne_zero_of_linearIndependent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

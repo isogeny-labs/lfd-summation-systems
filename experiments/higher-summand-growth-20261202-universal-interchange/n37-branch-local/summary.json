@@ -1,0 +1,99 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticBranchLocal.olean",
+    "ICFallDegrees/GrowthEllipticBranchLocal.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 14.314,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticBranchLocal.lean",
+  "source_sha256": "9cb58c2bf5968cfd83382e03a9f5407ac345fe3cd83c00e7ffa0f1a7ae0d607e",
+  "source_git_blob_sha1": "67283494a7089557a87344c18744c69a2a02b005",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "bfa828998fb2c62b78dbc3d7e275a6d4b45fe75e78861c03d68d136eeac27bd7",
+  "declaration_count": 13,
+  "declaration_axioms": {
+    "ICFallDegrees.GrowthEllipticBranchLocal.branchEquation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticBranchLocal.branchFactor_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticBranchLocal.branch_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticBranchLocal.branchFactor_isUnit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_maximal_principal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticBranchLocal.branchParameter_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_not_field": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_dvr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_Y": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_X_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticBranchLocal.allPointLocal_dvr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

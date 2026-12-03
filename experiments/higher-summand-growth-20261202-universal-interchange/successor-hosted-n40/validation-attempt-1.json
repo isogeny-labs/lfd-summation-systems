@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python3",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-publication/verify_hosted_snapshot.py",
+    "--metadata",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-hosted-n40/hosted-metadata.json",
+    "--archive",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-hosted-n40/hosted-lean-audit-47082211687.zip",
+    "--local-inventory",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-local-qualification-n40.json",
+    "--output-dir",
+    "experiments/higher-summand-growth-20261202-universal-interchange/successor-hosted-n40/verified"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 6.677,
+  "log_sha256": "5d5d87b7b063945a5be7397ba70ea0ef2f06d1b58803dd88aa5e622838cbc481",
+  "mode": "read-only; no canonical adoption"
+}

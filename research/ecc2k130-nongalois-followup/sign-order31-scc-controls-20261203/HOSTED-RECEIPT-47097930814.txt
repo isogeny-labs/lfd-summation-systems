@@ -1,0 +1,40 @@
+Source PR 371 head 0aa9daad6e28e6440ad8fa4a9a4ee32403bc4fb7
+Workflow 47097930814; Python self-tests job 144223815487; step 28 success; aggregate check success.
+Exact log excerpt (ANSI presentation escapes removed):
+2026-12-03T11:41:35.0734414Z set -euo pipefail
+2026-12-03T11:41:35.0734864Z src=research/ecc2k130-nongalois-followup/sign-order31-scc-controls-20261203/controls.rs
+2026-12-03T11:41:35.0735475Z test "$(git hash-object "$src")" = ebe71bfd30537b3d1cbce0c839d621116339d0cf
+2026-12-03T11:41:35.0735875Z sha256sum "$src"
+2026-12-03T11:41:35.0736117Z rustc +1.90.0 --version --verbose
+2026-12-03T11:41:35.0736683Z rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-scc-small-controls"
+2026-12-03T11:41:35.0737404Z timeout 90s "$RUNNER_TEMP/ecc2k130-scc-small-controls" --nocapture --test-threads=1
+2026-12-03T11:41:35.0738000Z echo 'PASS: SCC-local parity and determinant small controls (not frozen execution)'
+2026-12-03T11:41:35.0781963Z shell: /usr/bin/bash -e {0}
+2026-12-03T11:41:35.0782231Z env:
+2026-12-03T11:41:35.0782548Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T11:41:35.0782993Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T11:41:35.0783416Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T11:41:35.0783790Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T11:41:35.0784161Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T11:41:35.0784536Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T11:41:35.0784856Z ##[endgroup]
+2026-12-03T11:41:35.0887748Z 1417a67faf51179a5b6bd85d7cfa15b469eb64b803a5c3ce6194332aa6e85589  research/ecc2k130-nongalois-followup/sign-order31-scc-controls-20261203/controls.rs
+2026-12-03T11:41:35.1015888Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T11:41:35.1016407Z binary: rustc
+2026-12-03T11:41:35.1016819Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T11:41:35.1017347Z commit-date: 2025-09-14
+2026-12-03T11:41:35.1017797Z host: x86_64-unknown-linux-gnu
+2026-12-03T11:41:35.1018139Z release: 1.90.0
+2026-12-03T11:41:35.1018347Z LLVM version: 20.1.8
+2026-12-03T11:41:35.6497715Z 
+2026-12-03T11:41:35.6498249Z running 6 tests
+2026-12-03T11:41:35.6576214Z test exhaustive_binary_two_by_two ... ok
+2026-12-03T11:41:35.6587410Z test exhaustive_weighted_noncore_two_by_two ... ok
+2026-12-03T11:41:35.6588212Z test higher_degree_vanishes_and_mod_four_counter_wraps ... ok
+2026-12-03T11:41:35.6589189Z test translated_fixed_axis_reverse_lookup ... ok
+2026-12-03T11:41:35.6590341Z test weighted_three_edge_slack_filter ... ok
+2026-12-03T11:41:35.6594013Z test word_boundary_and_filtered_edges ... ok
+2026-12-03T11:41:35.6594388Z 
+2026-12-03T11:41:35.6594811Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+2026-12-03T11:41:35.6595438Z 
+2026-12-03T11:41:35.6600177Z PASS: SCC-local parity and determinant small controls (not frozen execution)

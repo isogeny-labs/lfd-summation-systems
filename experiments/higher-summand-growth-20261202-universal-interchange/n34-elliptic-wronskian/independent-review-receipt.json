@@ -1,0 +1,36 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T09:00:45.951801+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root/interchange_proof",
+  "parent_pr": 365,
+  "verdict": "pass for actual standard-field nonzero Wronskians over the proved pth-power constant field",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticWronskian.lean",
+  "source_sha256": "337e143cfbc1508671426cec5fb639cf9870e5583aad2e1cccbb78ff002a8ced",
+  "source_git_blob_sha1": "8074f307980403f706004af8aea516d426e7dda1",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 5,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true
+  },
+  "semantic_checks": {
+    "same_actual_standard_field_and_Frobenius_subfield": true,
+    "N29_discharge_of_N30_constant_image_premise": true,
+    "unscaled_derivation_nonzero_from_actual_normalized_multiple": true,
+    "prime_characteristic_two_exclusion_correct": true,
+    "both_delta_and_D_instances_retained": true,
+    "literal_monomial_vector_and_argument_order": true,
+    "independence_over_Fp_explicit": true,
+    "empty_family_preserved": true,
+    "no_curve_guard_needed_for_generic_function_family": true,
+    "no_basechange_height_spread_or_FEI_assumed": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "7572a22ec085b49397f4ef45756f53469a6aced445dc95493eaf8587bcbc36bc",
+    "summary.json": "56c02ab66fcc89bafd177d1eddba707aebb0d23a99bc0163fd6948a5d9582407",
+    "compile.log": "61cd977d9d9feb7809123cd874133285c7e8ec87b27116c0231345c8e20a71f7"
+  },
+  "scope": "Nonzero Wronskians of explicitly independent actual-field families; base change, local regularity, common pole divisor, height and FEI are separate."
+}

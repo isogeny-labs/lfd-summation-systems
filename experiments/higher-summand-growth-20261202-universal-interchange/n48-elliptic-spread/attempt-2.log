@@ -1,0 +1,51 @@
+ICFallDegrees/GrowthEllipticSpread.lean:35:5: error: function expected at
+  shortCurve
+term has type
+  ?m.134
+ICFallDegrees/GrowthEllipticSpread.lean:35:36: error: function expected at
+  shortCurve
+term has type
+  ?m.134
+ICFallDegrees/GrowthEllipticSpread.lean:36:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  GrowthNonTorsionInfinitySecant.shortCurve (f a) (f b)
+K : Type u_1
+L : Type u_2
+inst✝¹ : Field K
+inst✝ : Field L
+x✝ : Sort u_3
+shortCurve : x✝
+f : K →+* L
+a b : K
+⊢ sorry = f sorry
+ICFallDegrees/GrowthEllipticSpread.lean:41:11: error: function expected at
+  shortCurve
+term has type
+  ?m.731
+ICFallDegrees/GrowthEllipticSpread.lean:41:37: error: function expected at
+  shortCurve
+term has type
+  ?m.731
+ICFallDegrees/GrowthEllipticSpread.lean:42:6: error: failed to synthesize
+  Field ℕ
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ICFallDegrees/GrowthEllipticSpread.lean:53:18: error: function expected at
+  shortCurve
+term has type
+  ?m.2713
+ICFallDegrees/GrowthEllipticSpread.lean:77:27: error: function expected at
+  shortCurve
+term has type
+  ?m.16387
+ICFallDegrees/GrowthEllipticSpread.lean:79:28: error: function expected at
+  shortCurve
+term has type
+  ?m.16387
+'ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant' depends on axioms: [propext, sorryAx]
+'ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant_ne_zero' depends on axioms: [propext, sorryAx]
+'ICFallDegrees.GrowthEllipticSpread.map_point_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ICFallDegrees/GrowthEllipticSpread.lean:92:14: error: unknown constant 'ICFallDegrees.GrowthEllipticSpread.fieldMap_monomial_relation'
+'ICFallDegrees.GrowthEllipticSpread.mapped_frobenius_exists_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ICFallDegrees/GrowthEllipticSpread.lean:94:14: error: unknown constant 'ICFallDegrees.GrowthEllipticSpread.fieldDerivation_map_frobenius'

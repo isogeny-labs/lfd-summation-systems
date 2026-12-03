@@ -65,7 +65,9 @@
       "first fall degree of the two-summand prime systems is 3 or 4 at every depth k >= 2 (an FFD statement, not an LFD one)",
       "an exclusion of 1 from the degree-D closure at depth k persists at every larger depth, so unit-ideal instances there have LFD > D (Theorem thm:restrict)",
       "for the direct m-summand presentation and an arbitrary generator S: LFD = mk+1 when deg NF(S) = mk and some NF(x_i S) is not a multiple of NF(S); for k >= m >= 3, LFD >= m(m-1)+1 when S has degree at most 2^(m-1) in each variable and a nonzero coefficient at x^tau; the onset for m = 3 with the kernel expansion of S_4 (core of Theorem thm:allm)",
-      "growth for a target of order two (Theorem thm:growthfixed, items 1-5): over C for |a| > 5 and rational a outside {-3,-3/4,-1,1}; for E6 over F_p above the stated cutoffs; properness of the ideal at prime factors of Fermat numbers; for E6, k >= 38 and 2^(k+1) | p-1, LFD > floor((k-10)/14) without a unit-ideal premise"
+      "growth for a target of order two (Theorem thm:growthfixed, items 1-5): over C for |a| > 5 and rational a outside {-3,-3/4,-1,1}; for E6 over F_p above the stated cutoffs; properness of the ideal at prime factors of Fermat numbers; for E6, k >= 38 and 2^(k+1) | p-1, LFD > floor((k-10)/14) without a unit-ideal premise",
+      "Actual circuit spread and FEI for the standard short-curve function field over ZMod p, p prime > 2, with nonzero discriminant, Y^2=t^3+a*t+b, Y != 0 and t != 0; actual_fei_linear uses D >= 1, p >= 2*2^k+1 and k >= 14*D+10, without a CurveModel or height hypothesis (Section sec:growthnontorsion).",
+      "Canonical E0 higher-summand prime family (Proposition prop:e0highergrowth): for every j,k,L with max(24,j+2) <= k, there are arbitrarily large qualifying primes and actual targets whose literal HigherSummandRaw.inputs j k hk 0 (-1) t generate the unit ideal and have a genuine least last-fall-degree d with (k-10)/14 < d <= (j+2)*k+1. The prime satisfies L < p, 2*2^k < p, 2^k divides p-1, p % 3 = 2 and (2*2^k)^(j+2)+5 < p; Y^2=t^3-1, Y != 0 and t != 0,1,-2. No FEI, unit, grid-nonvanishing or analytic premise remains in the existence endpoint."
     ],
     "kernel_components": [
       "ICFallDegrees.SelectorExtension.lfd_le_depth_add_two_of_two_ne",
@@ -84,20 +86,30 @@
       "ICFallDegrees.GrowthSharpPrimeBound.prime_lfd_window",
       "ICFallDegrees.GrowthFermatDiagonalObstruction.e6_not_unit_of_fermat_factor",
       "ICFallDegrees.GrowthJetPolynomial.e6_prime_lfd_linear",
-      "ICFallDegrees.GrowthSlice.slice_not_one"
+      "ICFallDegrees.GrowthSlice.slice_not_one",
+      "ICFallDegrees.GrowthEllipticSpread.actual_spread_bound",
+      "ICFallDegrees.GrowthEllipticSpread.actual_fei",
+      "ICFallDegrees.GrowthEllipticSpread.actual_fei_linear",
+      "ICFallDegrees.HigherSummandGrowth.e0_discriminant",
+      "ICFallDegrees.HigherSummandGrowth.e0_good_characteristic",
+      "ICFallDegrees.HigherSummandGrowth.inputs_lfd_bound",
+      "ICFallDegrees.HigherSummandGrowth.e0_inputs_lfd_gt",
+      "ICFallDegrees.HigherSummandGrowth.exists_prime_growth",
+      "ICFallDegrees.HigherSummandGrowth.exists_lastFallDegree_of_bounds",
+      "ICFallDegrees.HigherSummandGrowth.exists_prime_lfd_window"
     ],
     "written_only": [
       "the local-to-global rank certificate for prime chains is the same argument as the Boolean one and is instantiated in Python, not in Lean",
       "characteristic-two validity of the chain statement (Buchberger coprime criterion) is not formalized",
-      "the growth theorem for unit-ideal instances with t != 0 in characteristic 0 or p > 2^(k+1) (Theorem thm:growth): written proof in Appendix C; its Lean reduction (GrowthMain.growth_theorem, growth_lfd_window) keeps the curve model GrowthMain.CurveModel as a hypothesis, discharged in Lean only for targets of order two (Theorem thm:growthfixed)",
+      "Theorem thm:growth in its full arbitrary-field characteristic-zero or large-positive-characteristic scope remains a written proof. GrowthMain retains CurveModel explicitly; earlier order-two families discharge it in their stated scope. GrowthEllipticSpread now separately proves actual prime-field spread and FEI for nonsingular short curves with rational targets t*Y != 0. This does not extend that new endpoint to arbitrary coefficient fields or prove the characteristic-zero genus-one specialization.",
       "LFD <= 7 at depth 14: the degree lift has a written proof and no final closure certificate; DepthFourteen.p65537_summary takes the recorded closures as hypotheses",
       "Theorem thm:allm outside its kernel core: the grid step of part (1), the bound 2^(m-1) on the degree of S_(m+1) in each variable for m >= 4 in part (2), and the genericity statement of part (3) (paper/notes/carry-allm.tex)",
       "solving degree = LFD for unit-ideal instances and the solving-degree bounds (Theorem thm:sd): written proof on top of the kernel-checked bounds and the cited theorem of Caminata and Gorla",
       "the relation-search consequence (Section sec:meaning): an attempt on a target of order greater than two finds no relation exactly when its ideal is the unit ideal (Frobenius argument), so each such attempt costs at least binom(2k, floor((k-10)/14)+1) Macaulay columns",
-      "growth for every number of summands (Corollary cor:growthm): for unit-ideal direct m-summand presentations, LFD >= floor((k-10)/14)+1 for k >= max(38, m) under the hypotheses of Theorem thm:growth with R' = R - Q_3 - ... - Q_m in place of R; written proof that uses the proof of Theorem thm:growth (same analytic input), the defining zero property of S_(m+1) (not formalized; exact checks in experiments/higher-summand-identities/) and, for unit instances, Hasse's bound; the slice transfer and the generator-independent exclusion are GrowthSlice.slice_not_one and GrowthSlice.not_one_of_fei_inputs, with the splitting hypothesis FEI explicit as in GrowthReduction.not_one_of_fei"
+      "Corollary cor:growthm retains its broader arbitrary-field, arbitrary-Q_i and all-curve/Hasse scope as a written proof. GrowthSlice supplies the generic conditional reduction. Canonical order-two parity identities, raw/normal-form specialization and membership in the actual kernel are now proved in HigherSummandRaw; actual prime-field FEI is proved in GrowthEllipticSpread. The closed E0 existence theorem is separately kernel-checked as Proposition prop:e0highergrowth. The arbitrary-Q_i geometric zero-property specialization and the Hasse-based all-curve target count remain outside that endpoint; historical exact checks remain in experiments/higher-summand-identities/."
     ],
-    "independent_review": "not obtained",
-    "kernel_components_note": "Every name above is in the saved default audit experiments/ic-lean/axioms.log (679 declarations) except GrowthJetPolynomial.e6_prime_lfd_linear and GrowthSlice.slice_not_one, whose modules are checked by the all-module CI step (scripts/lean_check_all.py) and by experiments/lfd-jet-polynomial-20261118/local-verification.json and experiments/higher-summand-identities/lean-local-20261123.txt respectively; all print only propext, Classical.choice and Quot.sound.",
+    "independent_review": "No outside human review is recorded. The new components have source-bound local Lean qualification and separate AI author/reviewer checks; final manuscript review and hosted publication adoption are tracked separately.",
+    "kernel_components_note": "The registered default audit now selects 689 unique names: the prior 679 plus the three GrowthEllipticSpread endpoints and all seven HigherSummandGrowth declarations. The saved canonical hosted receipt still describes the earlier N11 source snapshot until a new source-matched hosted run is adopted. N48 has 14 locally qualified selected audits and N49 has seven; only propext, Classical.choice and Quot.sound occur. Historical GrowthJetPolynomial/GrowthSlice checks and all-module receipts keep their original scope and are not retroactively evidence for N12-N49.",
     "abstract_claims": [
       {
         "claim": "LFD <= k+2 for two-summand prime-field systems on nonsingular curves at every depth k >= 2, in Lean 4 with only the standard axioms",
@@ -127,7 +139,7 @@
       {
         "claim": "the LFD of unit-ideal instances with t != 0, which equals their solving degree, is unbounded in k when p > 2^(k+1)",
         "label": "written proof",
-        "source": "Theorems thm:growth (Appendix C) and thm:sd; kernel-checked only for targets of order two (Theorem thm:growthfixed)"
+        "source": "Theorems thm:growth (Appendix C) and thm:sd in their stated written scope; order-two families and the separate E0 prime-family endpoint are kernel-checked. N48 actual spread/FEI covers nonsingular short curves over prime fields with rational t*Y != 0."
       },
       {
         "claim": "in the two-summand relation search of Petit, Kosters and Messeng, attempts that find no relation each cost a Macaulay-matrix solver an amount exponential in k",
@@ -142,9 +154,27 @@
       {
         "claim": "a two-summand slice extends the unbounded growth (LFD >= floor((k-10)/14)+1 for unit ideals) to unit-ideal direct presentations with any fixed number m of summands",
         "label": "written proof; reduction kernel-checked with the splitting property as a hypothesis",
-        "source": "Corollary cor:growthm; GrowthSlice.slice_not_one, not_one_of_fei_inputs, slice_lfd_gt; SummandGrowthTransfer.map_closure_budget; the membership s in p is written, checked numerically in experiments/higher-summand-identities/"
+        "source": "Corollary cor:growthm in its broader arbitrary-field/all-curve scope; GrowthSlice conditional transfer. The canonical E0 slices and actual prime-field FEI are now proved and give the separate closed endpoint prop:e0highergrowth; arbitrary-Q_i geometric specialization and Hasse counting remain written."
+      },
+      {
+        "claim": "For E0: y^2=x^3-1, every m >= 2 and k >= max(24,m) admit unit-ideal canonical direct instances over arbitrarily large primes with floor((k-10)/14)+1 <= LFD <= m*k+1.",
+        "label": "kernel-checked; source-bound local qualification complete, hosted replay pending",
+        "source": "Proposition prop:e0highergrowth; ICFallDegrees.HigherSummandGrowth.exists_prime_lfd_window, with m=j+2; exact prime, target and source conditions are in the proposition and qualification record."
       }
     ],
-    "abstract_claims_checked": "2026-11-24, against the abstract of paper/curve-lfd-bounds.tex (sha256 f9abd5a4...d634) and the theorem status paragraphs of the manuscript"
+    "abstract_claims_checked": "2 December 2026, against the revised abstract and theorem-status paragraphs; existing broader written claims retained and the exact E0 kernel theorem mapped separately. PDF rebuild and hosted source adoption remain pending.",
+    "higher_summand_qualification": {
+      "status": "local kernel qualification complete; registered hosted replay and revised PDF pending",
+      "source_family": "Canonical fixed-degree resultant recursion, stage j=m-2, literal original variable order and target t, rawEmbed and chain normalForm; no native interpolation/DFT correctness assertion.",
+      "preprocessing": "C_m=0 for direct prime-ideal slice membership; the proved 4*(m-2) target-derivation route is historical and is not a premise of the new endpoint.",
+      "spread_source": "formal/ICFallDegrees/GrowthEllipticSpread.lean",
+      "spread_sha256": "c52fff451da118ed9919c064421b74e5511c26620cf4a23c8acf91e7367adcb6",
+      "final_source": "formal/ICFallDegrees/HigherSummandGrowth.lean",
+      "final_sha256": "e90cd4246c787127b419f4ba7420a1de7f2ab7843908743a0410d2a2cda0a840",
+      "evidence": "experiments/higher-summand-growth-20261202-universal-interchange/n49-higher-summand-growth/",
+      "registered_default_declarations": 689,
+      "hosted_adoption": "pending; previous saved 679-declaration N11 receipt is historical for this extension",
+      "paper_rebuild": "pending; current PDF and its historical verification receipt precede this manuscript source revision"
+    }
   }
 }

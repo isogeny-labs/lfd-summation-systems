@@ -1,0 +1,45 @@
+{
+  "schema": "isogeny-labs.author-qualified-checkpoint/v1",
+  "recorded_utc": "2026-12-03T09:27:51.780275+00:00",
+  "source_author": "/root/interchange_review",
+  "execution_owner": "/root/interchange_proof",
+  "independent_reviewer": "/root",
+  "parent_pr": 365,
+  "source_path": "formal/ICFallDegrees/GrowthEllipticBaseChange.lean",
+  "source_sha256": "5f8e186bc6f4c98f552afdd8d5979f36a6cee2c552b31ee4e6acc0fb80e4025e",
+  "source_git_blob_sha1": "c62c3c05f57f0a34ade5b56b7ed937e8177056d3",
+  "exit_code": 0,
+  "declaration_count": 18,
+  "checks": {
+    "source_hash": true,
+    "git_blob": true,
+    "compile_log": true,
+    "manifest": true,
+    "exact_direct_imports_and_hashes": true,
+    "exact_printed_declarations": true,
+    "permitted_axioms": true,
+    "no_warnings_or_errors": true,
+    "gate_predated_source": true,
+    "gate_pinned_sources_unchanged": true,
+    "no_limit_override_or_placeholder": true
+  },
+  "evidence_sha256": {
+    "CHECKPOINT.md": "27da89303d2633927205ac9b33acb04117a302623efb7b7d70d973335b259a9d",
+    "summary.json": "2ee7f3e1a1740cde11acfb78067606da8f51740bc66ff3056e60b3c81ba2af5f",
+    "compile.log": "614b8be70673024111d149a4b6deba6e0cfa1d457f4aab0b762ba4a59ad92be1",
+    "PROOF_MAP.md": "32bc0e9a5b0ce0eaefeb573308d368bd80c3ffdc4fc8ac16b8450af76efdab81",
+    "gate-receipt.json": "f3547c8a16d0b3a12266b1fc11e8de72a6a3d7c1086a37f36decd35e169a3c1b",
+    "CANDIDATE_REPAIRS.md": "b72a3f261cc0aa939598794bc6940120041d458683edca1a09465d3d328de158",
+    "candidate-repairs.diff": "b292102c14f54fb152883d333f5334786f26aabc38403f3e89b3ceca7f38f1a0",
+    "candidate-repairs-receipt.json": "a737e452e6b857acca91de75c4e23eb7c2a44cbed2d5bf42551711eca50148a7"
+  },
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/GrowthEllipticDerivationInfinity.lean": "9e8cd7c7c960c1ed32929f57431c91b3274811b25c592079448b41860e560e63",
+    "ICFallDegrees/GrowthEllipticWronskian.lean": "337e143cfbc1508671426cec5fb639cf9870e5583aad2e1cccbb78ff002a8ced"
+  },
+  "importable_artifact": {
+    "path": "formal/.lake/build/lib/lean/ICFallDegrees/GrowthEllipticBaseChange.olean",
+    "sha256": "574c96295e79e496409f6220c0c78bfc6d06f97920afa1bbbdcea53c309bcc65"
+  },
+  "scope": "Author integrity verification and source handoff; independent semantic review is owned by root and recorded separately."
+}

@@ -1,0 +1,49 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/N18S3Nonvanishing.olean",
+    "N18S3Nonvanishing.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 3.849,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/N18S3Nonvanishing.lean",
+  "source_sha256": "76f9fa63a69e874ff06f5943440a8009e4454e9a830a63fdf7d9f4f9ad792ef3",
+  "source_git_blob_sha1": "8c5ad8b794862ccf8675bf50e4691eef84f01041",
+  "direct_project_dependency_sha256": {
+    "N12SummationRecursion.lean": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "984fed6163b0696078c6501652b81fdbf20f6e4a8c5cfab8e6b750559d8da63a",
+  "declaration_count": 3,
+  "declaration_axioms": {
+    "HigherSummandRecursion.s3Polynomial_eq_zero_forces_singular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.s3Polynomial_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HigherSummandRecursion.characteristic_two_nonzero_disc_zero_s3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

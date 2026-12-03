@@ -1,0 +1,35 @@
+{
+  "kind": "author_checkpoint_integrity_verification",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticDerivation.lean",
+  "source_sha256": "6a76bddf9c0423f62b7a8249cb1d6dd5b7c90fbef913625c483ada37702fb479",
+  "source_git_blob_sha1": "0a70fd5f2cb7ce1d0401ac087cd24ca044d92a33",
+  "kernel_execution_owner": "interchange_proof",
+  "checks": {
+    "final_exit_zero": true,
+    "exact_source_blob_and_sha256": true,
+    "exact_log_and_manifest": true,
+    "exact_direct_project_dependencies": true,
+    "exact_ordered_selected_audits": true,
+    "selected_audits_count": 12,
+    "permitted_axioms_only": true,
+    "no_final_warnings_or_errors": true,
+    "no_source_placeholder_or_resource_override": true,
+    "no_lean_execution_by_author": true
+  },
+  "artifact_sha256": {
+    "formal/ICFallDegrees/GrowthEllipticDerivation.lean": "6a76bddf9c0423f62b7a8249cb1d6dd5b7c90fbef913625c483ada37702fb479",
+    "formal/lake-manifest.json": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+    "formal/ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5",
+    "formal/ICFallDegrees/GrowthNonTorsionInfinity.lean": "e636204e179b096002c89e0fd4fe4d9f1a9faa36d99713b64293d392b302d988",
+    "formal/ICFallDegrees/GrowthNonTorsionInfinitySecant.lean": "589badb7b2b1cf4ed6178fd6532c17e49b78089a9d36d9470711419dba2e5935",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/PROOF_MAP.md": "d89186a3134068d369ff176365c840b17be2280839f0e74893e83381669747f4",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/CHECKPOINT.md": "f434cc3ac5da0c18856cacb3d463a4874fd20174bcb5699b2180a14a86a27583",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/summary.json": "78e5d83c53081ed802a7fcf88ffdfec8c8166e51859e473a790795e4fb7a4705",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/compile.log": "2d6449b7aa335504be376f4dcf646bc355e044c38a1759f95ebb2b1a33bbafc2",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/attempt-1.log": "fe599fd980124c1580171495b30350454c7bf98bbadc54781a1bf01a88ab468b",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/attempt-2.log": "f8edd94677afe883229bfe32136d26c3c2246ea8ba96f6ff6deadaf8a531fb76",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/attempt-2-source-receipt.json": "b7ebaed5aab8eca6ab5c3f7e6a6ab1ee7a2f6cca01a43369f1aaa5df0a0f8890",
+    "experiments/higher-summand-growth-20261202-universal-interchange/n28-elliptic-derivation/attempt-3.log": "84214b6adb9681d030caa6fc63d1e2b17ecc1e09f0f6d2628b1beb831c350ec1"
+  },
+  "scope": "Integrity check of the supplied source-bound local qualification, not a new Lean execution or the separate independent semantic review."
+}

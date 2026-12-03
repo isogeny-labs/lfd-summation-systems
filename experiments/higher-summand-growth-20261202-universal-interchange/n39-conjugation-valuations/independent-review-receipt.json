@@ -1,0 +1,41 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T09:34:07.297005+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root/interchange_proof",
+  "parent_pr": 365,
+  "verdict": "pass for exact opposite-point transport of the actual normalized finite valuations",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticConjugationValuation.lean",
+  "source_sha256": "1ddcd430d9163f9798937998df9b4bd64e147a8e9e542244356929b0bccf0290",
+  "source_git_blob_sha1": "c006a9774f5f9a5467d9ab2729a67e6ead7907a5",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 14,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true,
+    "exact_direct_project_import_set_verified": true
+  },
+  "semantic_checks": {
+    "equivalence_plus_actual_uniformizer_gives_exact_equality": true,
+    "nonzero_unit_power_factorization_and_zero_case": true,
+    "actual_localization_image_transport": true,
+    "denominator_guard_by_opposite_point_evaluation": true,
+    "same_PointLocalRing_and_adic_valuation": true,
+    "unified_branch_nonbranch_bindings": true,
+    "valuation_ring_equivalence_both_directions": true,
+    "nonbranch_x_minus_t_fixed": true,
+    "branch_y_negated_same_normalization": true,
+    "final_conjugation_direction_correct": true,
+    "no_distinct_branch_pair_assumed": true,
+    "nonsingular_and_two_nonzero_guards_retained": true,
+    "no_global_product_formula_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "a640cba1440e06b62abdb09224bc04b95ecc8739ec1938f7de14e94580c8bad0",
+    "summary.json": "2f44070564f5afebf76e281fa31c54fa3c445fbf23ab37039c8d59201c962ac6",
+    "compile.log": "4e2397dd02e0f718b8207b22174d218d7595aab7fff23204962b8cda249e3a81",
+    "PROOF_MAP.md": "57bcf71952e19f84022587cb548b6a380b64407b7d7b946c9ba81ce8a9d59690"
+  },
+  "scope": "Exact local conjugation transport only; no new execution or global product-formula qualification."
+}

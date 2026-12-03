@@ -1,0 +1,59 @@
+schema: isogeny-labs.deterministic-algebra-check/v1
+lead: LFD-HIGHER-SUMMAND-GROWTH
+question: Do the canonical padded polynomial recursion, its explicit S3 tensor, and the exact native first-pair evaluator agree on the prescribed finite controls with distinct interpolation nodes?
+classification: exact-source-fidelity-controls
+proof_target: formal/N12SummationRecursion.lean
+frozen_before_execution: true
+parameters:
+  coefficient_rings: [integers, Zmod1, Zmod2, Zmod4, Zmod6, Zmod7, Zmod8, Zmod9, Zmod12, Zmod17]
+  tensor_a_b_u: [-1, 0, 1]
+  tensor_literal_checks: 270
+  basechange_n: [3, 4, 5]
+  basechange_fixtures_per_n: 12
+  basechange_coefficient_range: [-1, 1]
+  basechange_checks: 360
+  basechange_nonidentity_maps: 324
+  basechange_cycle: [generic, first_pair_equal, all_x_zero, a_b_zero, last_pair_equal, first_pair_zero_a_zero_b_minus_one]
+  native_primes: [17, 257, 65537]
+  native_n: [3, 4, 5, 6]
+  native_fixtures_per_n_and_prime: 24
+  native_coefficient_range: full residue range
+  native_cycle: [generic, first_pair_equal, all_x_zero, a_b_zero, last_pair_equal, first_pair_zero_a_zero_b_minus_one, all_x_one, generic]
+  native_required_domain: 2^(n-3) < p
+  native_correspondence_checks: 288
+  expected_positive_csv_rows: 648
+  tail_checks: 360
+  final_coordinate_degree_checks: 648
+  s4_closed_formula_checks: 192
+  seed: 20261203
+  deterministic_generator: unsigned-64-bit LCG, multiplier 6364136223846793005, increment 1442695040888963407; high 32 bits reduced modulo sample bound
+  generator_order: basechange n then trial with a,b,xs; then native prime,n,trial with a,b,xs; degenerations occur after all draws
+construction:
+  recursion: P_0=S3(u0,u1,T); P_(j+1)=Res_(2^(j+1),2)^Z(P_j(Z),S3(u(j+2),T,Z))
+  scalar: eval P_(n-3) at x_(n-1), with prefix x_0 through x_(n-2)
+  raw_index: m inputs use j=m-2
+  coefficient_conventions: ascending vectors; prescribed resultant lengths retained independently of trimmed storage
+  canonical_arithmetic: checked i128 coefficient-vector convolution and division-free subset-DP determinant, reduced after every ring operation
+  canonical_implementation_origin: exact utility prefix reused from frozen parent N11 controls.rs; new recursion and literal-S3 checks are independent of Lean
+  native_implementation: exact byte spans of original Rust modular arithmetic, Curve, S3, determinant, resultant, interpolation and s_val; no edits within spans
+  extraction_receipt: native-fragment-provenance.json
+  native_source_sha256: 2713725ba1b23880409775aa6ed90f6f113551b142df01c764cb3661174f3fc8
+negative_controls:
+  - removing -2a from tensor Q_11 changes -16 to -14
+  - using u1 instead of u2 at first successor changes 29584 to 6561
+  - raw m=3 using j=2 instead of j=1 changes 29584 to 7573504 with zero tail
+  - stripping the degree-one first polynomial changes padded S4 value 1600 to 400
+domain_guard:
+  tuple: {m: 5, k: 1, p: 7, a: 0, b: 1, xs: [0, 1, 2, 3, 4, 5]}
+  expected: existing scalar/native interpolation panics because degree 8 requests repeated nodes 0 through 8 in F7
+  interpretation: uncovered native parameter domain; no source fix or universal failure claim
+acceptance: all stated equalities and counts pass, all four mutations differ exactly as prescribed, and the invalid-node native guard is detected
+budgets:
+  execution_wall_seconds: 60
+  execution_address_space_bytes: 268435456
+  compilation_wall_seconds: 60
+implementation: controls.rs
+compiler: Rust 1.90.0, overflow checks enabled, warnings denied
+command: rustc --edition=2021 -O -C overflow-checks=on -D warnings controls.rs -o /tmp/lfd-n12-recursion-controls && timeout 60s /tmp/lfd-n12-recursion-controls
+outputs: [controls.csv, controls-summary.json, controls-run.log, controls-receipt.json]
+limits: Finite tests establish neither universal recursive symmetry/grouping nor formal Rust execution correctness, normalized source/DFT equality, nonvanishing/target existence, analytic growth or cryptanalytic performance.

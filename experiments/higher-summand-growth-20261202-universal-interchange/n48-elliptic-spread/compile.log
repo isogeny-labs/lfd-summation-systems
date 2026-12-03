@@ -1,0 +1,37 @@
+$ lake env lean -o .lake/build/lib/lean/ICFallDegrees/GrowthEllipticSpread.olean ICFallDegrees/GrowthEllipticSpread.lean
+'ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.map_point_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.fieldMap_monomial_relation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.mapped_frobenius_exists_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.fieldDerivation_map_frobenius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.mapped_frobenius_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.infinity_monomial_ratio_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.target_monomial_ratio_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.replacement_modular_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.distinct_circuit_pair_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.actual_spread_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.actual_fei' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticSpread.actual_fei_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[exit 0, 21.091 s]

@@ -1,0 +1,106 @@
+{
+  "command": [
+    "/workspace/scratch/0fa0dde44471/toolchains/lean-4.19.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/N10PaddedInterchangeProbe.olean",
+    "N10PaddedInterchangeProbe.lean"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 5.697,
+  "peak_child_rss_kib": 2922040,
+  "source": "formal/N10PaddedInterchangeProbe.lean",
+  "source_sha256_before": "da12321091ea184113b65339f8869a0761aeeb05d1934fd95baa00ef66fecead",
+  "source_sha256_after": "da12321091ea184113b65339f8869a0761aeeb05d1934fd95baa00ef66fecead",
+  "expected_declarations": 17,
+  "printed_declarations": 17,
+  "exact_printed_set": true,
+  "only_allowed_axioms": true,
+  "axioms": {
+    "HigherSummandPaddedProbe.paddedPolynomial_natDegree_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.paddedPolynomial_reconstruct_of_natDegree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.eval_paddedResultant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.interchangeLeftInner_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.interchangeRightInner_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.interchange_eval_comm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.interchangeLeftInner_eval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.interchangeRightInner_eval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.interchange_scalar_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.interchange_oriented_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.padded_rotate_pow_val": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.padded_rotate_block_val": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.padded_swap_matrix": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.padded_rotate_even_sign": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.paddedResultant_swap_even_right": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.interchange_canonical_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HigherSummandPaddedProbe.padded_odd_swap_negative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "log_sha256": "01ce29e4e216fc3b866d61cb0dabe835f90a63037c9bf3a36449c5d01137d1ae",
+  "olean_exists": true
+}

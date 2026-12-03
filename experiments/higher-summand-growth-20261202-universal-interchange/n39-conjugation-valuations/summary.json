@@ -1,0 +1,105 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticConjugationValuation.olean",
+    "ICFallDegrees/GrowthEllipticConjugationValuation.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 19.861,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticConjugationValuation.lean",
+  "source_sha256": "1ddcd430d9163f9798937998df9b4bd64e147a8e9e542244356929b0bccf0290",
+  "source_git_blob_sha1": "c006a9774f5f9a5467d9ab2729a67e6ead7907a5",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/GrowthEllipticDerivationLocal.lean": "869acbefc1edb1305baa184221a6ef3a792a2fcc80c598a9b6920fd7ba8408a4",
+    "ICFallDegrees/WeierstrassConjugation.lean": "935864f0f0b494fa0d05b68ce861025633aeb16530d365a82bbbb463eafa2ecb"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "4e2397dd02e0f718b8207b22174d218d7595aab7fff23204962b8cda249e3a81",
+  "declaration_count": 14,
+  "declaration_axioms": {
+    "ICFallDegrees.GrowthEllipticConjugationValuation.valuation_eq_of_isEquiv_of_uniformizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticConjugationValuation.pointLocal_conjugation_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticConjugationValuation.short_nonsingular_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_eq_target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_eq_branch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_integers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticConjugationValuation.fieldConjugation_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticConjugationValuation.short_fieldConjugation_Y": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_Y": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_X_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation_isEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

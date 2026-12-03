@@ -1,0 +1,10 @@
+{
+  "status": "frozen before compilation/execution",
+  "files": {
+    "experiment.yaml": "5fcab82fa44e2f4c922dd7955fc5da595de2d7e415d1183aadfb63a7c269b7b3",
+    "controls.rs": "5aaeb79c268ba9d3505b0f6bd415a0cb4e031a5e2c3885b56289ab09384c6af5"
+  },
+  "expected_positive_cases": 4300,
+  "resource_limit_seconds": 60,
+  "scope": "Independent exact finite controls, not a universal proof"
+}

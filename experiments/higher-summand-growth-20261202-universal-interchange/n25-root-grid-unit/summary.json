@@ -1,0 +1,67 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/HigherSummandUnit.olean",
+    "ICFallDegrees/HigherSummandUnit.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 8.456,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/HigherSummandUnit.lean",
+  "source_sha256": "1518b1a8ff5e5e2b97b8da67dd2e247f05c242031c51c24266b82d85621b1e51",
+  "source_git_blob_sha1": "3482d48626fa2504409040b5b26028122ed75500",
+  "direct_project_dependency_sha256": {
+    "N22FiniteFieldTarget.lean": "87baafa59585409eb58abcd46c5eb8fc7e78e6d79c836ed839462d156ffbce10",
+    "N24PrimeProgression.lean": "c8ed8d5bc4d826d36326232a66ec652b7176b105aaac22238712cb1b7ce70a9e",
+    "ICFallDegrees/HigherSummandRaw.lean": "275a2174bb3458b4b84effb0fa804a2ef1001235902f133f4dd1e31bc9787ae4",
+    "ICFallDegrees/GrowthSliceGridUnit.lean": "0e8764ab1695900e581f5b1f9b379545684ea0cb99532cc3bacbe6b9f128ddb4"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "58a3616e5f0332b416c87ecc1e643715f757d48a1fdb6003f0a71f7d8cdb302f",
+  "declaration_count": 6,
+  "declaration_axioms": {
+    "ICFallDegrees.HigherSummandUnit.mem_rootGrid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandUnit.card_rootGrid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandUnit.exists_root_grid_target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandUnit.unit_of_summation_grid_nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandUnit.exists_root_grid_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ICFallDegrees.HigherSummandUnit.exists_prime_root_grid_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

@@ -1,0 +1,33 @@
+$ lake env lean -o .lake/build/lib/lean/ICFallDegrees/GrowthEllipticDerivationInfinity.olean ICFallDegrees/GrowthEllipticDerivationInfinity.lean
+'ICFallDegrees.GrowthEllipticDerivationInfinity.degree_derivative_add_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationInfinity.degree_constantCoefficient_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationInfinity.degree_linearCoefficient_add_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationInfinity.coordinateDerivation_smul_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationInfinity.norm_degree_coordinateDerivation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationInfinity.coordinateValue_coordinateDerivation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_fieldDerivation_map_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationInfinity.valuation_derivation_div_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_fieldDerivation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_iterate_fieldDerivation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[exit 0, 9.779 s]

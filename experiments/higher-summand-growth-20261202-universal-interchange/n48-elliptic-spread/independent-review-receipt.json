@@ -1,0 +1,114 @@
+{
+  "schema": "isogeny-labs.independent-proof-review/v1",
+  "status": "passed",
+  "reviewer": "/root/interchange_review",
+  "inspected_utc": "2026-12-03T10:26:17.602597+00:00",
+  "source_path": "formal/ICFallDegrees/GrowthEllipticSpread.lean",
+  "source_sha256": "c52fff451da118ed9919c064421b74e5511c26620cf4a23c8acf91e7367adcb6",
+  "source_git_blob_sha1": "d99872b406649888224fc519395b4b342a29d4ea",
+  "declaration_count": 14,
+  "declaration_axioms": {
+    "ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.map_point_equation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.fieldMap_monomial_relation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.mapped_frobenius_exists_pow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.fieldDerivation_map_frobenius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.mapped_frobenius_exponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.infinity_monomial_ratio_exponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.target_monomial_ratio_exponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.replacement_modular_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.distinct_circuit_pair_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.actual_spread_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.actual_fei": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.actual_fei_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "exact_direct_import_set_verified": true,
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/GrowthEllipticBaseChange.lean": "5f8e186bc6f4c98f552afdd8d5979f36a6cee2c552b31ee4e6acc0fb80e4025e",
+    "ICFallDegrees/GrowthEllipticCofactorHeight.lean": "82b46d3c01b869ec16241f11888ddd1460fa695773f24960259abb53fd2b5ac8",
+    "ICFallDegrees/GrowthCircuitReplacementFin.lean": "fdc3cc92db783b5aa44ed09dabd5fb37f6da87d320787e80fb8feb48dad81c48",
+    "ICFallDegrees/GrowthCircuitErasedBasis.lean": "4caf84d5c6a6352613bfa73eeccb6e9f050e3d11fa394bdd57de3619e540d6d6",
+    "ICFallDegrees/GrowthPoleArithmetic.lean": "2e266bcc965ab1a76dfd83ba75ea61f4bab2e412991e314de0d5c2196f3835b7",
+    "ICFallDegrees/GrowthBoxSpread.lean": "2231bb01c5e34aaa523bf6d76fb7b8119bd4358c59b0b275f4eb91c16342dd35"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/GrowthEllipticSpread.olean",
+    "ICFallDegrees/GrowthEllipticSpread.lean"
+  ],
+  "compiler_exit_code": 0,
+  "new_lean_execution": false,
+  "scientific_controls_rerun": false,
+  "final_source_equals_clean_attempt6": true,
+  "semantic_review": "Passed original Frobenius coefficient/circuit transport, determinant-only base change, actual p-divisible coefficient exponents, exact two-pole sign orientation, minimal-circuit cardinality boundaries, actual SpreadBound without analytic/model premises, and literal-kernel FEI with unchanged size/depth guards.",
+  "evidence_sha256": {
+    "PROOF_MAP.md": "b3597e0c7e71700d815228aafb0e3596405cfa848249439ac00031bd9c14d23f",
+    "summary.json": "7270bd5c512c172a91f5e52be69ae07a5e959689a2a1da250ff170dad7c41285",
+    "compile.log": "3da6f4db79b21e5490d599a7120c7396d4ffab05630eca38f2e0ddb0ed981a04",
+    "attempt-6-source.lean": "c52fff451da118ed9919c064421b74e5511c26620cf4a23c8acf91e7367adcb6",
+    "attempt-6-source-receipt.json": "5179e0e54c49930cb8aaa2c5597785bd1875b64742d653d10d4c172c00a7671b",
+    "INDEPENDENT_REVIEW.md": "ab116e5e9d203fb3bcffd807a5b5d493fb0f6a5640dc70ffee6ebd28d77727b1"
+  }
+}

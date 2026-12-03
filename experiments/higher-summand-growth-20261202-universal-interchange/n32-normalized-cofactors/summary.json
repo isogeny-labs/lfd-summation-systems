@@ -1,0 +1,69 @@
+{
+  "kind": "local_kernel_qualification",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-o",
+    ".lake/build/lib/lean/ICFallDegrees/DifferentialWronskianCofactors.olean",
+    "ICFallDegrees/DifferentialWronskianCofactors.lean"
+  ],
+  "working_directory": "/workspace/scratch/0fa0dde44471/lfd-summation-systems/formal",
+  "exit_code": 0,
+  "elapsed_seconds": 3.055,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_path": "formal/ICFallDegrees/DifferentialWronskianCofactors.lean",
+  "source_sha256": "7fcadac80fdc800595f3e1225ceb25209755b09dfd8aa21d4f663d04857ee613",
+  "source_git_blob_sha1": "684689d984a167390dc1bace7b4d949c3328d5f5",
+  "direct_project_dependency_sha256": {
+    "ICFallDegrees/DifferentialWronskian.lean": "9e70c0789a276946f8fba5a08b463c5ab1324a5890cf4a20ac71b570f54866a1"
+  },
+  "lake_manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "compile_log_sha256": "b734c6ba0654ff0ef506e5d5890b814cd7c0fef17baeca3e68ff5b8888af032f",
+  "declaration_count": 7,
+  "declaration_axioms": {
+    "DifferentialWronskian.iterate_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskian.iterate_const_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskian.normalizedMatrix_eq_mul_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskian.det_normalizedMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskian.det_normalizedMatrix_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskian.det_normalizedMatrix_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DifferentialWronskian.det_normalizedMatrix_update_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "compiler_exit_zero": true,
+    "exact_declaration_names": true,
+    "no_duplicate_audits": true,
+    "permitted_axioms_only": true,
+    "no_placeholder_or_limit_override": true
+  }
+}

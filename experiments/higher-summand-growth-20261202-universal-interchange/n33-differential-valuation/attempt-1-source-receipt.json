@@ -1,0 +1,10 @@
+{
+  "source_sha256": "9eda6443570c5cc386fee41cf0d16db2893c03f9957aa4152f58dbcfb94ebe38",
+  "source_git_blob": "ffac36082eccb5ca54a8a494c712e17f6ea12030",
+  "log_sha256": "3f48b71f9fbd18b04c141ca71bd3acadc383e02507760da152396e4f54870c4b",
+  "exit_code": 1,
+  "issues": [
+    "intCast_mem is global SubringClass law, not Subring method",
+    "explicit coe_le_one/one_le_coe then additive-order change required"
+  ]
+}

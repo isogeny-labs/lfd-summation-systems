@@ -1,0 +1,30 @@
+$ lake env lean -o .lake/build/lib/lean/ICFallDegrees/GrowthEllipticCofactorHeight.olean ICFallDegrees/GrowthEllipticCofactorHeight.lean
+'ICFallDegrees.GrowthEllipticCofactorHeight.rowBudget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticCofactorHeight.rowBudget_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticCofactorHeight.finitePointValuation_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticCofactorHeight.point_normalized_det_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticCofactorHeight.point_normalized_det_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticCofactorHeight.monomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticCofactorHeight.point_monomial_value_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticCofactorHeight.normalized_replacement_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticCofactorHeight.normalized_det_le_on_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticCofactorHeight.replacement_two_point_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticCofactorHeight.replacement_two_point_bound_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[exit 0, 16.062 s]

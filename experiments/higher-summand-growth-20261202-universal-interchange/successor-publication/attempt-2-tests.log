@@ -1,0 +1,28 @@
+test_adoption_refuses_newer_current_sources_without_writes (__main__.HostedSnapshotTests.test_adoption_refuses_newer_current_sources_without_writes) ... ok
+test_exact_adoption_preserves_original_bytes (__main__.HostedSnapshotTests.test_exact_adoption_preserves_original_bytes) ... ok
+test_historical_read_only_ignores_newer_current_sources (__main__.HostedSnapshotTests.test_historical_read_only_ignores_newer_current_sources) ... ok
+test_ignored_source_cannot_bypass_adoption_identity (__main__.HostedSnapshotTests.test_ignored_source_cannot_bypass_adoption_identity) ... ok
+test_n49_accepts_only_the_ten_exact_new_audits (__main__.HostedSnapshotTests.test_n49_accepts_only_the_ten_exact_new_audits) ... ok
+test_output_path_cannot_alias_canonical_directory (__main__.HostedSnapshotTests.test_output_path_cannot_alias_canonical_directory) ... ok
+test_refuses_archive_digest_mismatch (__main__.HostedSnapshotTests.test_refuses_archive_digest_mismatch) ... ok
+test_refuses_changed_old_axioms_even_when_new_logs_and_reports_agree (__main__.HostedSnapshotTests.test_refuses_changed_old_axioms_even_when_new_logs_and_reports_agree) ... ok
+test_refuses_conflicting_repeated_answer (__main__.HostedSnapshotTests.test_refuses_conflicting_repeated_answer) ... ok
+test_refuses_differing_evidence_before_canonical_write (__main__.HostedSnapshotTests.test_refuses_differing_evidence_before_canonical_write) ... ok
+test_refuses_duplicate_archive_member (__main__.HostedSnapshotTests.test_refuses_duplicate_archive_member) ... ok
+test_refuses_duplicate_json_keys (__main__.HostedSnapshotTests.test_refuses_duplicate_json_keys) ... ok
+test_refuses_extra_archive_member (__main__.HostedSnapshotTests.test_refuses_extra_archive_member) ... ok
+test_refuses_misnamed_component_answer (__main__.HostedSnapshotTests.test_refuses_misnamed_component_answer) ... ok
+test_refuses_missing_audit_block (__main__.HostedSnapshotTests.test_refuses_missing_audit_block) ... ok
+test_refuses_mutated_local_inventory (__main__.HostedSnapshotTests.test_refuses_mutated_local_inventory) ... ok
+test_refuses_non_source_claim_change (__main__.HostedSnapshotTests.test_refuses_non_source_claim_change) ... ok
+test_refuses_nonzero_audit_exit (__main__.HostedSnapshotTests.test_refuses_nonzero_audit_exit) ... ok
+test_refuses_unsupported_axiom (__main__.HostedSnapshotTests.test_refuses_unsupported_axiom) ... ok
+test_refuses_wrong_actual_checkout_log (__main__.HostedSnapshotTests.test_refuses_wrong_actual_checkout_log) ... ok
+test_refuses_wrong_artifact_run (__main__.HostedSnapshotTests.test_refuses_wrong_artifact_run) ... ok
+test_refuses_wrong_source_hash (__main__.HostedSnapshotTests.test_refuses_wrong_source_hash) ... ok
+test_replacement_failure_restores_originals_and_has_no_success_receipt (__main__.HostedSnapshotTests.test_replacement_failure_restores_originals_and_has_no_success_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 2.217s
+
+OK

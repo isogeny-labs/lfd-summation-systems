@@ -1,0 +1,11 @@
+$ lake env lean -o .lake/build/lib/lean/N8S4SymmetryProbe.olean N8S4SymmetryProbe.lean
+N8S4SymmetryProbe.lean:50:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'HigherSummandS4Probe.det_quadratic_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandS4Probe.swap_first' depends on axioms: [propext, Quot.sound]
+'HigherSummandS4Probe.swap_last' depends on axioms: [propext, Quot.sound]
+'HigherSummandS4Probe.swap_middle' depends on axioms: [propext, Quot.sound]
+'HigherSummandS4Probe.matrix_eq_s4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherSummandS4Probe.matrix_swap_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[exit 0, 19.996 s]

@@ -704,3 +704,15 @@ import ICFallDegrees
 #print axioms ICFallDegrees.GrowthRationalPrimeCutoff.denominator_and_parameter_guards
 #print axioms ICFallDegrees.GrowthRationalPrimeCutoff.prime_lfd_window
 #print axioms ICFallDegrees.GrowthRationalPrimeCutoff.rational_prime_growth
+
+-- Actual elliptic FEI and normalized higher-summand growth over arbitrarily large primes.
+#print axioms ICFallDegrees.GrowthEllipticSpread.actual_spread_bound
+#print axioms ICFallDegrees.GrowthEllipticSpread.actual_fei
+#print axioms ICFallDegrees.GrowthEllipticSpread.actual_fei_linear
+#print axioms ICFallDegrees.HigherSummandGrowth.e0_discriminant
+#print axioms ICFallDegrees.HigherSummandGrowth.e0_good_characteristic
+#print axioms ICFallDegrees.HigherSummandGrowth.inputs_lfd_bound
+#print axioms ICFallDegrees.HigherSummandGrowth.e0_inputs_lfd_gt
+#print axioms ICFallDegrees.HigherSummandGrowth.exists_prime_growth
+#print axioms ICFallDegrees.HigherSummandGrowth.exists_lastFallDegree_of_bounds
+#print axioms ICFallDegrees.HigherSummandGrowth.exists_prime_lfd_window

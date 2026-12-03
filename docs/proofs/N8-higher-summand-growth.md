@@ -1,8 +1,150 @@
-# Prime-field growth beyond depth fourteen and four summands
+# Prime-field higher-summand growth: the canonical E0 theorem
 
-Status: work in progress, PR #45. The higher-summand growth theorem is not
-proved. The transfer statements below have passed the local Lean elaborator;
-their CI validation is tracked on the PR. No new exact closure is asserted.
+## Current qualified endpoint
+
+The actual canonical higher-summand family now has a closed Lean theorem.
+`ICFallDegrees.HigherSummandGrowth.exists_prime_lfd_window` proves that,
+for every stage `j`, depth `k` and requested prime threshold `L` with
+
+```text
+m = j+2,    max(24,m) <= k,
+```
+
+there are a prime `p` and a target `(t,Y)` over `ZMod p` satisfying
+
+```text
+L < p,
+2*2^k < p,
+2^k divides p-1,
+p % 3 = 2,
+(2*2^k)^m+5 < p,
+Y^2 = t^3-1,    Y != 0,    t != 0,    t != 1,    t != -2.
+```
+
+For the literal source
+
+```text
+F = HigherSummandRaw.inputs j k hk 0 (-1) t
+  = chainInputs (ZMod p) m k
+      union {normalForm(chainInputs, rawEmbed(raw j 0 (-1) t))},
+```
+
+it proves that `1` belongs to `Ideal.span F` and returns an actual natural
+`d` with
+
+```text
+IsLastFallDegree F d,
+floor((k-10)/14)+1 <= d <= m*k+1.
+```
+
+The general core `exists_prime_growth` takes `m <= k`, `1 <= D` and
+`14*D+10 <= k`, constructs the same prime and target guards, and proves
+the actual unit ideal, `not HasLFDBound F D`, and
+`HasLFDBound F (m*k+1)`. Neither existence theorem has a FEI, unit,
+grid-nonvanishing, source-identity, height or abstract curve-model premise.
+The finite upper bound supplies the actual minimum by `Nat.find`; its
+existence is not assumed.
+
+Source: [`HigherSummandGrowth.lean`](../../formal/ICFallDegrees/HigherSummandGrowth.lean).
+Final SHA256:
+`e90cd4246c787127b419f4ba7420a1de7f2ab7843908743a0410d2a2cda0a840`.
+The final source-bound local compile exited zero with seven exact audits,
+only `propext`, `Classical.choice` and `Quot.sound`, and no warnings.
+The six-field gate, both successful source snapshots, logs, final summary,
+author checkpoint and custody receipt are in
+[`n49-higher-summand-growth/`](../../experiments/higher-summand-growth-20261202-universal-interchange/n49-higher-summand-growth/).
+The manuscript states this as Proposition `prop:e0highergrowth`.
+
+## What is bound to the literal source
+
+`HigherSummandRecursion.summationPolynomial a b u j` is the canonical
+fixed-degree resultant recursion for `S_(j+3)`, consuming the first `j+2`
+prefix coordinates. `HigherSummandRaw.raw` places the original coordinate
+variables in those positions and pins the target last. Its `inputs`
+definition applies the actual `rawEmbed` and chain normal form.
+
+The universal interchange/grouping laws and exact S3/S4 calculations prove
+both order-two parity formulas at every index, including the prescribed
+leading-coefficient factors after specialization. Setting the extra
+coordinates to `1` gives a scalar times a positive power of S3. For even
+`m` the actual kernel is evaluated at `(t,Y)`; for odd `m` it is evaluated at
+
+```text
+t'=(t+2)/(t-1),    Y'=-3*Y/(t-1)^2.
+```
+
+The E0 target transport proves the transformed curve equation and nonzero
+guards. The source input and its unit witness remain at the original `t`.
+
+The normal-form specialization proof retains the outer target normal form:
+it identifies `NF_2(phi(NF_m(...)))`, without silently replacing it by
+`phi(NF_m(...))`. Only the surviving two-coordinate degree bound is needed
+to recover the raw slice. It is at most `2^(m-1)` in each coordinate and is
+strictly below `2^k` from `m <= k`. No upper bound for every coordinate of
+the original raw polynomial is a premise of N49.
+
+The normalized slice belongs directly to the prime-ideal invariant space
+at its existing degree. Thus **the direct membership argument has
+preprocessing cost `C_m=0`**. The old proved `4*(m-2)` budget derives a
+normalized power from an S3 input; it is a separate historical route and
+is not a threshold of the new existence theorem. In particular, the old
+sufficient depths 178 for `m=5` and 234 for `m=6` do not apply to N49;
+the new sufficient depth is `max(24,m)`. This change does not prove the
+observed sharp slope `1/4` or identify any small-depth computational cell.
+
+## Actual unit and analytic inputs are discharged
+
+| Obligation | Qualified component and exact scope |
+| --- | --- |
+| Canonical recursion, grouping and parity identities | N12/N14/N16/N19/N21 and the N23 `HigherSummandRaw` adapters; all prescribed degrees and exact parity scalars are retained. |
+| Nonvanishing for every prefix | N20 `summationPolynomial_ne_zero`, using the N17 actual-degree padding law and nonzero literal S3 factors; intermediate degree drops and degree zero are included. |
+| Rational target avoiding the full root grid | N22 and N25 combine the final-variable degree bound with cube surjectivity for `p % 3 = 2`; the strict size bound is `(2*2^k)^m+5 < p`. This uses finite polynomial root bounds, not Hasse's inequality or an assumed geometric zero property. |
+| Actual unit ideal | N15 and N25 identify raw evaluation on the full grid and the actual chain quotient; the source unit is proved at the original target. |
+| Arbitrarily large admissible primes | N24 constructs primes above each requested threshold with `2^k` dividing `p-1` and `p % 3 = 2`. |
+| Standard function field and actual prime-field FEI | N27-N48 construct the exact standard curve coordinates/kernel, derivation, Frobenius field, Wronskians, finite-place regularity, infinity estimate, product formula, support at most six, base change and circuit spread. `GrowthEllipticSpread.actual_fei_linear` has no CurveModel or height premise. |
+| Exact lower, upper and minimum | N49 composes N23/N25/N26/N27/N48. The upper bound is `ChainQuotient.reduced_inputs_lfd_bound` applied to the literal normal form; ordinary natural well-ordering supplies the existing IsLastFallDegree predicate. |
+
+N48's concrete endpoint is over `ZMod p`, with `p` prime and `p > 2`, a
+nonsingular short curve and a rational target satisfying `t*Y != 0`.
+For `D >= 1`, `p >= 2*2^k+1` and `k >= 14*D+10` it proves FEI at weight
+`D-1` for the exact evaluation kernel. Its circuit spread is measured over
+the actual field of p-th powers in the original standard function field.
+The nonzero Wronskian is transported by an injective map to the standard
+curve field over algebraically closed constants; independence over an
+enlarged coefficient field is not assumed. N49 specializes this result
+to E0 and discharges its discriminant and every target guard.
+
+## Evidence and remaining scope
+
+Lean is pinned to 4.19.0 and Mathlib to
+`c44e0c8ee63ca166450922a373c7409c5d26b00b`. N48 has 14 clean selected local
+audits and N49 has seven. Standard registration now selects 689 default
+names, the prior 679 plus three N48 endpoints and all seven N49
+declarations. Hosted qualification/adoption for the expanded source is
+pending; the saved earlier hosted N11 receipt does not cover these later
+modules. The revised paper source and abstract also await a new canonical
+PDF build and publication receipt. Historical reports retain their original
+source and evidence scope.
+
+The paper's broader arbitrary-field/all-curve corollary is retained as a
+written proof. Its characteristic-zero genus-one specialization, arbitrary
+fixed-point geometric slice, and Hasse-based all-curve target count are not
+claimed by the new closed E0 endpoint. The theorem does not assert that a
+single prime or target works at every depth, and it does not certify the
+native interpolation/DFT producer. The sharp slope `1/4`, the depth-14 lift
+and the outstanding higher-depth closure certificates remain separate.
+
+# Historical PR #45 development record
+
+The sections below preserve the earlier route and its then-open gates.
+Their statements of provisional status refer to that stage. They are
+superseded for the exact canonical E0 endpoint by the qualification above;
+the broader written corollary retains the limits just stated.
+
+Historical status: work in progress, PR #45. At that stage the
+higher-summand growth theorem was not proved; the transfer statements had
+passed local Lean elaboration and CI was tracked on the PR. No new exact
+closure was asserted.
 
 ## Current preprocessing status
 

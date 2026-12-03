@@ -1,0 +1,38 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T09:12:13.257136+00:00",
+  "reviewer": "/root/interchange_review",
+  "source_author": "/root/interchange_proof",
+  "parent_pr": 365,
+  "verdict": "pass for generic local valuation estimates with explicit regularity and normalized uniformizer",
+  "source_path": "formal/ICFallDegrees/DifferentialValuation.lean",
+  "source_sha256": "cc8a36e4dc8669dbf972790df7a7d9814ed39dcec522d431223dd4e358ccfdfb",
+  "source_git_blob_sha1": "a417e01a06c21964d084298a7cbaa3030ad91405",
+  "kernel_evidence": {
+    "execution_by": "proof worker",
+    "exit_code": 0,
+    "audited_declarations": 7,
+    "all_axioms_permitted": true,
+    "source_dependency_and_manifest_hashes_verified": true,
+    "exact_direct_project_import_set_verified": true
+  },
+  "semantic_checks": {
+    "regularity_entire_valuation_ring_explicit": true,
+    "actual_normalized_uniformizer_explicit": true,
+    "general_group_unit_estimates": true,
+    "integer_power_formula_including_negative_and_zero_cases": true,
+    "integer_cast_integrality": true,
+    "factorization_sign_and_nonzero_cancellation": true,
+    "one_step_loss_sign": true,
+    "zero_function_and_zero_iteration": true,
+    "normalized_entry_positive_denominator": true,
+    "no_concrete_regularity_or_global_height_claim": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "8dba83e767ce6f2cc02dc797b415578d91384014699f92c1d412b341d73740ab",
+    "summary.json": "6155341f5f86e6a69867cea636dfc4d5fa9ff53a0473f1fef1cf5476f7959f81",
+    "compile.log": "310dab19ef5f27bae1221946034ab9bfa1d9948f4a2be8a6b3c0c94c3ebc2284",
+    "PROOF_MAP.md": "85f653c46e0889222e464efe4435798cb62192e30a04816e9ab2b3bc2d98ac54"
+  },
+  "scope": "pass for generic local valuation estimates with explicit regularity and normalized uniformizer; no new execution or global height qualification."
+}

@@ -1,0 +1,62 @@
+ICFallDegrees/GrowthEllipticDerivation.lean:123:2: error: typeclass instance problem is stuck, it is often due to metavariables
+  HSMul ?m.179497[X] (Derivation ?m.179707 ?m.179707[X][X] ?m.179707[X][X]) (Derivation K K[X][X] K[X][X])
+ICFallDegrees/GrowthEllipticDerivation.lean:128:84: error: unsolved goals
+K : Type u_1
+inst✝ : CommRing K
+a : K
+⊢ (sorry a) (C X) = 2 * X
+ICFallDegrees/GrowthEllipticDerivation.lean:129:2: warning: declaration uses 'sorry'
+ICFallDegrees/GrowthEllipticDerivation.lean:133:73: error: unsolved goals
+K : Type u_1
+inst✝ : CommRing K
+a : K
+⊢ (sorry a) X = 3 * C X ^ 2 + C (C a)
+ICFallDegrees/GrowthEllipticDerivation.lean:134:2: warning: declaration uses 'sorry'
+ICFallDegrees/GrowthEllipticDerivation.lean:245:2: warning: try 'simp at hv' instead of 'simpa using hv'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+ICFallDegrees/GrowthEllipticDerivation.lean:277:2: warning: try 'simp at hx' instead of 'simpa using hx'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'ICFallDegrees.GrowthEllipticDerivation.fractionJet_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.extendToFractionField_algebraMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.polynomialDerivation_relation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.coordinateDerivation_X' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.coordinateDerivation_Y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.fieldDerivation_X' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.fieldDerivation_Y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_X' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_Y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_constants' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_ne_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'ICFallDegrees.GrowthEllipticDerivation.exists_normalizedDerivation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,62 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 369,
+  "branch": "research/ecc2k130-parity-meter-20261202",
+  "standing": "written derivation and conditional schedule refusal; no independent review or execution",
+  "source_pr": 366,
+  "source_head": "9585e1e967a71c9aa57a0c1a5c54770649803cff",
+  "source_checkpoint_blob": "47ad88c06bf072a34de10e4671b0131121e1980d",
+  "report_blob": "aa4e5416593e6d3f8519ecb9d03f32980cef79e8",
+  "report_commit": "ec2ab73aa34fb91710d6f9e56cce5f881a0026fb",
+  "source_state_at_start": "open ready for review; bounded writer released",
+  "results": {
+    "unpruned_global_word_propagation": 3985616,
+    "baseline_residual": 1802041,
+    "excess": 2183575,
+    "count_only_residual": 419168,
+    "w1_plus_q": 393408,
+    "remaining_after_w1_plus_q": 25760,
+    "uniform_width_baseline_max": 7,
+    "uniform_width_after_count_max": 1,
+    "parity_kernel": "K=(H+J+A)*L+2*c_edges+q_filtered+b+(q_filtered+b)*L; compressed supports already prepared; all preparation and consumption separately charged",
+    "determinant_correction": "D_N=1-S*t+4*(choose(m,2) mod2 XOR p)*t^2 mod8; m mod4, p parity of reciprocal products equal4; reverse coefficient lookup g_(2u-v) valid under frozen cycle pruning"
+  },
+  "limits": {
+    "states": 200000,
+    "edges_per_array": 2000000,
+    "cumulative_graph_visits": 20000000,
+    "polynomial_pairs_per_multiplication": 20000000,
+    "seconds_per_executable": 90
+  },
+  "randomization": {
+    "randomized": false,
+    "seeds": []
+  },
+  "new_execution": false,
+  "independent_review": false,
+  "validation": "hand algebra and exact arithmetic from immutable predecessor; no Rust locally",
+  "ownership": "bounded writer released after this preparation; retain draft for successor validation",
+  "next": "Reconcile #366; implement independent deterministic Rust 1.90.0 controls for compressed SCC parity, transpose, streaming correction and reverse lookup with weighted direct expansion, exact cap and one-below, capacity/cancellation and translated/fixed-axis carry fixtures. Price support creation and lookup, then seek separate admission for metadata-only SCC statistics. Do not execute frozen matrices/traces from this report.",
+  "remaining": [
+    "independent signed numerator",
+    "precisions 4-6",
+    "full symmetric lift",
+    "frozen Weil match",
+    "target action",
+    "evaluatable map",
+    "relation yield",
+    "total transfer cost"
+  ],
+  "runtime": {
+    "model": "GPT-6.2 family",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1,
+    "paid_compute": false
+  },
+  "prior_closures": [
+    84,
+    159,
+    176
+  ]
+}

@@ -1,0 +1,13 @@
+$ python experiments/higher-summand-growth-20261202-universal-interchange/verify_successor_local_qualification_n49.py --output /workspace/scratch/0fa0dde44471/n49-independent-replay.json
+Traceback (most recent call last):
+  File "/workspace/scratch/0fa0dde44471/lfd-summation-systems/experiments/higher-summand-growth-20261202-universal-interchange/verify_successor_local_qualification_n49.py", line 214, in <module>
+    main()
+  File "/workspace/scratch/0fa0dde44471/lfd-summation-systems/experiments/higher-summand-growth-20261202-universal-interchange/verify_successor_local_qualification_n49.py", line 202, in main
+    require(not args.output.exists(), f"Refusing to overwrite evidence: {args.output}")
+  File "/workspace/scratch/0fa0dde44471/lfd-summation-systems/experiments/higher-summand-growth-20261202-universal-interchange/verify_successor_local_qualification.py", line 28, in require
+    raise ValueError(message)
+ValueError: Refusing to overwrite evidence: /workspace/scratch/0fa0dde44471/n49-independent-replay.json
+
+[exit 1]
+
+[existing output SHA256 unchanged: 6ec3ff69117c189b973ddeefdec88c8784e84d3294643c586083fbc9e60c9cd7]

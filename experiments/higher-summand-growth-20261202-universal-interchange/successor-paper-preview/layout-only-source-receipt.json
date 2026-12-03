@@ -1,0 +1,18 @@
+{
+  "scope": "Authorized appendix layout-only corrections; no mathematical/source-scope edits",
+  "before": {
+    "paper/curve-lfd-bounds.tex": "cbde47db6a20c986fa1534116a57f4d3288eb940a1420ee3e600c70c165ee2b2",
+    "paper/eprint-curve-lfd-bounds/EPRINT.md": "452fe2a1394d46e5d1cb992f5e46e48bc8ea3c21942619e22056f3dc9da1320b"
+  },
+  "after": {
+    "paper/curve-lfd-bounds.tex": "e05a0e7a16ba79ad58348be586e4a5cd5f243245ae00e92ef3d18f82c2dfe345",
+    "paper/eprint-curve-lfd-bounds/EPRINT.md": "8d9fc42f8c4022e14e243a4f14f432bd1b3d6efa2a0611390849a8655b24bae3"
+  },
+  "patch_sha256": "084534375d29ff2ac898b5969248c09f23fc977ac7c7d1eaef48f4844e27b7f4",
+  "changes": [
+    "One discretionary evidence-path break",
+    "Table 13 caption gap reduced locally from 10 pt to 4 pt",
+    "Current TeX digest synchronized in EPRINT only"
+  ],
+  "canonical_pdf_or_generated_data_edited": false
+}

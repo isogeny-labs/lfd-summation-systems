@@ -1,0 +1,4 @@
+$ lake env lean -o .lake/build/lib/lean/ICFallDegrees.olean ICFallDegrees.lean
+ICFallDegrees.lean:1:0: error: object file '././.lake/build/lib/lean/ICFallDegrees/LowerBounds.olean' of module ICFallDegrees.LowerBounds does not exist
+
+[exit 1, elapsed 0.788s]

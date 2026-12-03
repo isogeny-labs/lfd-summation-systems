@@ -229,9 +229,30 @@ jobs:
           rustc +1.90.0 --edition=2021 -C overflow-checks=on -D warnings check.rs -o "$RUNNER_TEMP/newton-factorization-controls"
           timeout 60s "$RUNNER_TEMP/newton-factorization-controls"
           git diff --exit-code -- controls.csv controls-summary.json
+      - name: Universal padded interchange exact algebra controls
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          cd experiments/higher-summand-growth-20261202-universal-interchange
+          rustc +1.90.0 --version --verbose
+          sha256sum experiment.yaml controls.rs
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=on -D warnings controls.rs -o "$RUNNER_TEMP/universal-interchange-controls"
+          timeout 60s "$RUNNER_TEMP/universal-interchange-controls"
+          git diff --exit-code -- controls.csv controls-summary.json
       - name: ECC2K order-31 valuation-aware carry preflight (no high-degree traces)
         timeout-minutes: 6
         run: bash research/ecc2k130-nongalois-followup/sign-order31-valuation-preflight-20261202/verify.sh "$RUNNER_TEMP/order31-valuation"
+      - name: Canonical higher-summand recursion native-source custody and controls
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          cd experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion
+          python3 verify_native_fragment.py
+          rustc +1.90.0 --version --verbose
+          sha256sum controls-experiment.yaml controls.rs native-fragment.rs
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=on -D warnings controls.rs -o "$RUNNER_TEMP/summation-recursion-controls"
+          timeout 60s "$RUNNER_TEMP/summation-recursion-controls"
+          git diff --exit-code -- controls.csv controls-summary.json
       - name: ECC2K small fused SCC compaction and slack counts (no frozen graphs)
         timeout-minutes: 3
         run: |
@@ -242,6 +263,37 @@ jobs:
           rustc +1.90.0 --version --verbose
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-fused-compaction"
           timeout 90s "$RUNNER_TEMP/ecc2k130-fused-compaction" --nocapture --test-threads=1
+      - name: ECC2K SCC-local parity and determinant small controls (no frozen graphs)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-order31-scc-controls-20261203/controls.rs
+          test "$(git hash-object "$src")" = ebe71bfd30537b3d1cbce0c839d621116339d0cf
+          sha256sum "$src"
+          rustc +1.90.0 --version --verbose
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-scc-small-controls"
+          timeout 90s "$RUNNER_TEMP/ecc2k130-scc-small-controls" --nocapture --test-threads=1
+          echo 'PASS: SCC-local parity and determinant small controls (not frozen execution)'
+      - name: ECC2K guarded active-arm projection small controls (no frozen graphs)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-order31-scc-controls-20261203/active_projection_controls.rs
+          test "$(git hash-object "$src")" = ade84d1a413f700074a1e04ab2d5f7e0061e9aaa
+          sha256sum "$src"
+          rustc +1.90.0 --version --verbose
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-active-projection-controls"
+          timeout 90s "$RUNNER_TEMP/ecc2k130-active-projection-controls" --nocapture --test-threads=1
+      - name: ECC2K matched replacement fold small controls (no frozen graphs)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-order31-scc-controls-20261203/replacement_fold_controls.rs
+          test "$(git hash-object "$src")" = a8c89da456a1b3552606e8fd3622099e1068f007
+          sha256sum "$src"
+          rustc +1.90.0 --version --verbose
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-replacement-fold-controls"
+          timeout 90s "$RUNNER_TEMP/ecc2k130-replacement-fold-controls" --nocapture --test-threads=1
       - name: ECC2K packed count-only projection small controls (no frozen graphs)
         timeout-minutes: 3
         run: |
