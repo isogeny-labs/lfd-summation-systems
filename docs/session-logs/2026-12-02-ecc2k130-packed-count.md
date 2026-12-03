@@ -1,0 +1,3 @@
+# Bounded packed count-only oracle
+
+Lead LFD-ECC2K130-NONGALOIS-COVER. Source #363 merged before report; successor #364. See [report](../../research/ecc2k130-nongalois-followup/sign-order31-packed-count-20261202/REPORT.md) and [checkpoint](../../research/ecc2k130-nongalois-followup/sign-order31-packed-count-20261202/CHECKPOINT.json). Source blob afd28219efd171c816dd3cd64ec02ea6c177e0a0. New implementation not compiled locally, hosted pinned controls pending. Exact meter identity and production boundary recorded. Writer released, no frozen traces or independent review. GPT-6.2 family; effort/cap unknown, peak one; no paid compute.
