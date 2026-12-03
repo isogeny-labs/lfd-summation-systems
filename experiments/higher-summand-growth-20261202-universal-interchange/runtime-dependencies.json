@@ -1,0 +1,59 @@
+{
+  "manifest_sha256": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
+  "packages": [
+    {
+      "name": "mathlib",
+      "revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "wall_seconds": 11.955
+    },
+    {
+      "name": "plausible",
+      "revision": "77e08eddc486491d7b9e470926b3dbe50319451a",
+      "url": "https://github.com/leanprover-community/plausible",
+      "wall_seconds": 4.332
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "wall_seconds": 4.18
+    },
+    {
+      "name": "importGraph",
+      "revision": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "wall_seconds": 3.939
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "c4919189477c3221e6a204008998b0d724f49904",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "wall_seconds": 9.058
+    },
+    {
+      "name": "aesop",
+      "revision": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+      "url": "https://github.com/leanprover-community/aesop",
+      "wall_seconds": 3.872
+    },
+    {
+      "name": "Qq",
+      "revision": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+      "url": "https://github.com/leanprover-community/quote4",
+      "wall_seconds": 4.189
+    },
+    {
+      "name": "batteries",
+      "revision": "f5d04a9c4973d401c8c92500711518f7c656f034",
+      "url": "https://github.com/leanprover-community/batteries",
+      "wall_seconds": 4.501
+    },
+    {
+      "name": "Cli",
+      "revision": "02dbd02bc00ec4916e99b04b2245b30200e200d0",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "wall_seconds": 4.074
+    }
+  ]
+}

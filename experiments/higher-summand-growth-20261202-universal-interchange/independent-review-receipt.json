@@ -1,0 +1,50 @@
+{
+  "schema": "isogeny-labs.independent-mathematical-review/v1",
+  "reviewed_utc": "2026-12-03T07:20:44.951215+00:00",
+  "reviewer": "/root/interchange_review",
+  "parent_pr": 365,
+  "verdict": "pass for canonical universal padded interchange; separate recursion/source/growth obligations remain open",
+  "source_path": "formal/N11PaddedInterchangeDescent.lean",
+  "source_sha256": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da",
+  "source_git_blob_sha1": "b48a5cf9f60fdb837d7d29294538fb89ac8e6ef4",
+  "kernel_evidence": {
+    "status": "source and logs independently verified; execution performed by proof worker",
+    "compiled_exit_code": 0,
+    "declaration_count": 13,
+    "only_permitted_axioms": true,
+    "registered_integration_exit_code": 0
+  },
+  "finite_controls": {
+    "status": "passed",
+    "positive_cases": 4300,
+    "repeated_product_checks": 2700,
+    "tail_checks": 100,
+    "independent_determinant_checks": 108,
+    "negative_controls_detected": 5,
+    "assumption_controls": 2
+  },
+  "semantic_checks": {
+    "canonical_rhs_Q_first": true,
+    "original_prescribed_matrix_dimensions": true,
+    "root_multiplicities_preserved": true,
+    "empty_degree_zero_included": true,
+    "field_injection_restricted_to_domain": true,
+    "universal_integer_domain_before_arbitrary_ring_specialization": true,
+    "final_theorem_only_CommRing": true
+  },
+  "evidence_sha256": {
+    "INDEPENDENT_REVIEW.md": "3a449ff6a06b132c324a2d52e0658403ab91b1c60511d9b29a6f523f195f5b2f",
+    "summary.json": "41e5a5ac86458eb00bb60e7bdab967950ff95460b7e6e28de738efb2a4c24e10",
+    "compile.log": "d1830b014ebd88461455bdd19f639b5bce120bb4243c34abe62eca4e6cb3e08b",
+    "integration.log": "0162b3a9c52e649a2dc260e53bf7279b7a9c2d7cf77f0cad5f39809d106d299d",
+    "experiment.yaml": "5fcab82fa44e2f4c922dd7955fc5da595de2d7e415d1183aadfb63a7c269b7b3",
+    "controls.rs": "5aaeb79c268ba9d3505b0f6bd415a0cb4e031a5e2c3885b56289ab09384c6af5",
+    "controls-frozen-inputs.json": "842967caebddb87457eb24fd478c1b2a2cec94ab33575514854c4ff8c51096b8",
+    "controls-receipt.json": "d103c2ad54d30d08813b056f9d1110381e0c2cb9dfc6151d1951181f414208f6",
+    "controls.csv": "04c9baf3ce196727ac9340c4cdb552ba5f105b39868bb07c802698133e89a3f0",
+    "controls-summary.json": "fe96e185d8817e5786e7b471b6fc6c829a1fb85ba72e6458eeb335e1c7221f51",
+    "controls-compile.log": "d26c48931eb676edaa3b55291ee333a39dddfe7c6b4df7423e470f79f0ab3096",
+    "controls-run.log": "5f4a9551439c970b76580c0a505df611e8a344c877e8885639d26a4648fed8ff"
+  },
+  "scope": "The full source/grouping theorem, interpolation correctness, normalized source/DFT binding, nonvanishing/target existence and analytic growth premise are not established by this component."
+}
