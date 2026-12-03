@@ -7,10 +7,10 @@
     369
   ],
   "source_head": "9585e1e967a71c9aa57a0c1a5c54770649803cff",
-  "standing": "eight source-bound hosted tests passed; new replacement fold controls prepared, not executed; proposal",
+  "standing": "11 source-bound hosted small tests passed; production integration boundary audited in writing; proposal",
   "control_blob": "ebe71bfd30537b3d1cbce0c839d621116339d0cf",
   "control_commit": "ea97edb91b7684c35c851713d246948ef5ff7399",
-  "report_blob": "17903e334e6434812d891553c42927885c08ded0",
+  "report_blob": "2678f12cdd17d4e4b6bad6646240d55bfd84aa4b",
   "randomization": {
     "randomized": false,
     "seeds": []
@@ -22,10 +22,10 @@
     "polynomial_pairs_per_multiplication": 20000000,
     "seconds_per_executable": 90
   },
-  "new_execution": false,
+  "new_execution": true,
   "independent_review": false,
-  "compiler": "Rust 1.90.0 hosted qualification passed for controls.rs and active_projection_controls.rs; no new local compilation",
-  "next": "Retrieve exact replacement-fold hosted test receipt; fix failures, independently review and qualify actual-carry small fixtures after #366 reconciliation; complete meter before separately admitted metadata census.",
+  "compiler": "Rust 1.90.0 hosted qualification passed for all three small-control sources; no new local compilation",
+  "next": "After #366 reconciliation qualify replacement inside cyclic_project before buffers drop, using small actual-carry fixtures, matched complete prefixes and nonvacuous active/inactive edges; then price downstream consumers before separately admitted metadata census.",
   "remaining": [
     "signed numerator",
     "precisions 4-6",
@@ -36,7 +36,7 @@
     "relation yield",
     "complete transfer cost"
   ],
-  "ownership": "bounded writer reacquired at b08dfcdd237b40dfaa3ff7dc5285e425fdf6760b; release in final tracking update; draft remains",
+  "ownership": "bounded writer reacquired d4fd6fadbf1fb1de27436a26fae1e87922ed44f0; release in final tracking update; draft remains",
   "runtime": {
     "model": "GPT-6.2 family",
     "effort": "unknown",
@@ -100,7 +100,7 @@
     }
   },
   "replacement_fold": {
-    "standing": "standalone matched controls implemented, uncompiled/unexecuted at checkpoint",
+    "standing": "standalone matched synthetic qualification passed; actual-carry integration pending",
     "delta": "n+1+5*q_active",
     "max_active_partial": 56385,
     "remaining_at_limit": 1,
@@ -112,10 +112,27 @@
     "workflow_commit": "f04b2b9dddeaf631f4f4dc02c3083fc1bf32e67d",
     "cases_prepared": 104976,
     "tests_prepared": 3,
-    "executed": false,
+    "executed": true,
     "seed_manifest": [],
     "old_fold": "n+3*h+2*q",
     "new_fold": "2*n+1+3*h+2*q+5*a",
-    "actual_carry": false
+    "actual_carry": false,
+    "receipt": {
+      "head": "155809bb13e99a2c142db4dd2fb12f99b39940ee",
+      "run": 47140438703,
+      "job": 144374201953,
+      "step": 30,
+      "passed": 3,
+      "failed": 0,
+      "source_sha256": "114530f7aae52fd4ff89bf6f5b1eae1edbdda33d3cec860a3657f2f2dabb0737",
+      "receipt_blob": "4858a999d97f97060b3cd7330ab680e864a1c942"
+    }
+  },
+  "integration_audit": {
+    "standing": "written coordinator audit only",
+    "production_head": "9585e1e967a71c9aa57a0c1a5c54770649803cff",
+    "scope": "cyclic_project lines 1140-1340 and small actual-carry fixtures 1538-1636",
+    "actual_carry_executed": false,
+    "independent_review": false
   }
 }
