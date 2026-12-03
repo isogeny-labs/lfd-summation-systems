@@ -1,0 +1,22 @@
+# Archived-span compilation custody: cancelled before verifier
+
+2026-12-03 UTC. Lead LFD-ECC2K130-SHORT-TRANSFER only, PR #367. Changed blocker evidence; not an executed lattice result.
+
+## Observed execution
+
+- Source commit 7729a605b38b25f4697441245e71e5253705bc44; tests/model_input.rs blob a3565080dcfd95d3110cd63ea8c806e17c9bd1ea remains at pre-audit head 1c22ddf72ef8d33d799f56014243bf1df99d41a6.
+- GitHub Actions run [47067320972](https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/47067320972), status completed, conclusion cancelled. Python self-tests job [144117722924](https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/47067320972/job/144117722924).
+- Raw checkout log 08:32:13.8020875Z: HEAD is now at c2a7f5f Merge 7729a605b38b25f4697441245e71e5253705bc44 into dc4f2feaa050c0180cddd3b52269fb8466cf6ac8. 08:32:29.0318749Z: The operation was canceled.
+- Steps 1–4 succeeded; step 5 Python byte compilation cancelled; step 13 ECC2K-130 short-transfer verifier qualification (not SVP replay) skipped. Neither Rust compilation nor synthetic controls nor ignored archive test ran in this job. This is censoring, not a compiler error or a scientific rejection.
+- Pull-request and push workflow queries for 1c22ddf72ef8d33d799f56014243bf1df99d41a6 returned zero runs at observation; push query for source commit also empty. Do not infer a permanent absence of CI from this snapshot.
+- Workflow .github/workflows/ci.yml blob c17d5bfd6f91181a154df19ad6eda1dc06762108 uses per-PR cancel-in-progress. This permits cancellation when another commit arrives; actual cancellation initiator not established. Avoid incremental cosmetic pushes while the next source-bound qualification is running. The historical 17/17 receipt pertains to older source and does not qualify the new integration test.
+
+## Next discriminating action and unchanged gate
+
+Keep the ignored scientific test ignored. Obtain completed qualification for the exact source blob using the existing CI step 13 and qualify.sh blob fbccc9d9c41c5a7ddbb4f8102f1a5c96b1dc876e (Rust 1.90.0, two 120s caps, frozen Git blob checks, SHA256 output, cargo test --locked). Inspect actual logs, not aggregate status. If no current run materializes, request an exact-job retry only after checking no competing live qualification; no larger search or new paid resources. Once compiled and controls pass, resolve applicable archive-check execution admission and record the exact ignored-test output or censoring. No randomized treatment, timing benchmark, source changes, frozen-contract changes or newly executed arithmetic in this audit.
+
+## Run report / custody
+
+Model GPT-6.2; exact effort and concurrency limit not exposed; peak one coordinator, no independent worker or review; run hash unavailable. Root AGENTS blob 16dce767a08cc83c1157f1f9f2465051ba118615; scoped docs/experiments/parent/lead/verifier/tests AGENTS paths 404. Main ACTIVE blob 8971a039ed318919e0cd40e9ac4d23196c967664; prior branch ACTIVE 7f08831e78f207b3dc2220815fb60a3afa570503 writer released; audit acquisition 9ceb4837a09cf800cb381a028d068eff0231e70c. PRs #133/#134/#136/#164/#170/#174/#358 merged, #367 sole matching open draft in search. Current PR base metadata 9b313d677011c002027ab7dc9acff8a330581976 (not asserted to be current main tip). REPORT blob 8f00d42adeb394b0234e8682bfcae2bb9974dc7a; session 2026-11-28 be9ac2050694067e1efa57bf9b6704c9ca39bb8f; implementation record d34b28a351743e4132fb03132d776dd7fd9c95e1; old receipt 2fd7e9feb5028423721c1133f0065962fcb01496. Workspace AGENTS 46e1c6820c4d135bf115bc33e9d61790fd86fe14, results index 0a957951a5bed1196592da53002472d6199f7d63 inspected: no exact-lead entry and no new landed science to promote. research-kb repository reachable, README d49407ff63d4738f83831757ce5f9ffc255be1a6 and AGENTS c795e4248f7c4078c04dddcb9df0433ed4bd4b1c inspected; knowledge ACTIVE 598bac7f7ee43f7a4ea88d7ad7ff8a97d03cd017 read. Live catalog/atlas tools not exposed; standalone lead-atlas repository lookup 404. No exhaustive prior-art clearance. Local command -v rustc cargo gh git returned git only; git ls-remote failed Could not resolve host: github.com. Connected GitHub isolated branch used for publication. No new compute launched.
+
+Disposition: unresolved degree-58 target-preserving witness; no full-lattice exclusion, genus-130 Jacobian recognition, evaluatable map or end-to-end improvement. Retain draft; release audit writer.
