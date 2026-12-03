@@ -236,8 +236,8 @@ fn translated_fixed_axis_reverse_lookup() {
         assert_eq!(reciprocal(v,u,1,2,3,&poly,&mut m).unwrap(),1);
     }
     let mut m=Meter{used:0,cap:20_000_000};
-    // Equal deficiency two: coefficient valuation one would be
+    // Equal deficiency one: coefficient valuation one would be
     // necessary for slack zero, but the negative reverse exponent
     // is absent irrespective of the forward coefficient.
-    assert_eq!(reciprocal([1,4],[3,4],2,2,2,&[],&mut m).unwrap(),0);
+    assert_eq!(reciprocal([2,4],[6,4],1,1,2,&[([10,4],2)],&mut m).unwrap(),0);
 }
