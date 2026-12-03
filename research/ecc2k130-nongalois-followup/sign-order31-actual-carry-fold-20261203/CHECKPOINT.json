@@ -1,7 +1,7 @@
 {
   "lead": "LFD-ECC2K130-NONGALOIS-COVER",
-  "tracking_pr": 374,
-  "branch": "research/ecc2k130-actual-carry-fold-20261203",
+  "tracking_pr": 376,
+  "branch": "research/ecc2k130-actual-carry-receipt-20261203",
   "base": "9e1170fd064c2319a1de103585f82dc74aadd3e4",
   "source_prs": [
     366,
@@ -13,16 +13,23 @@
     159,
     176
   ],
-  "standing": "proposal; actual-carry matched controls prepared, no execution receipt",
+  "standing": "exact-checked small matched actual-carry controls only; full downstream accounting and independent review pending",
   "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
   "source_commit": "e4e9b6ee6add03990fdd0083d2f07eb02e1cab72",
   "report_blob": "05e7fe0335d9681fcd4406c5111cbf2fa0b40cd0",
   "workflow_blob": "319a8e9b1149ceb44e56cf3d00691a1157cfea18",
   "fixtures": 64,
   "seed_manifest": [],
-  "executed": false,
+  "executed": true,
   "independent_review": false,
-  "coverage": null,
+  "coverage": {
+    "fixtures": 64,
+    "active_rows": 44,
+    "inactive_rows": 50,
+    "mixed_rows": 44,
+    "projected_edges_sum": 1294,
+    "active_edges_sum": 640
+  },
   "limits": {
     "states": 200000,
     "edges_per_array": 2000000,
@@ -37,7 +44,7 @@
     "peak": 1,
     "paid_compute": false
   },
-  "next": "Obtain source-bound hosted CI logs; retain failures including mixed-coverage refusal; independently review, fix if necessary, then price complete downstream consumers before separately admitted frozen census.",
+  "next": "Independently review actual-carry integration; price every downstream consumer under cumulative limits before any separately admitted frozen census. Retain failed broader CI as separate blocker; do not modify unrelated publication files.",
   "remaining": [
     "signed numerator",
     "precisions 4-6",
@@ -47,5 +54,21 @@
     "evaluatable map",
     "relation yield",
     "complete transfer cost"
-  ]
+  ],
+  "receipt": {
+    "tested_head": "ca28981113a5bdcf7395f4e066af20e47d5119e8",
+    "source_sha256": "b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090",
+    "workflow": 47165209923,
+    "job": 144463297649,
+    "step": 32,
+    "passed": 12,
+    "failed": 0,
+    "workflow_conclusion": "cancelled",
+    "job_conclusion": "failure",
+    "later_failure": "scripts/check_publication_artifacts.py line 105: page-count regex returned None; AttributeError",
+    "receipt_blob": "83d7a2512af5ef138c15b95400851a680fd9be96",
+    "second_run": 47166147264,
+    "second_run_step32": "success",
+    "second_run_python_job": "failure"
+  }
 }

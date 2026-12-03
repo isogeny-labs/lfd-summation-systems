@@ -1,0 +1,123 @@
+Source head ca28981113a5bdcf7395f4e066af20e47d5119e8
+Source blob df32250cdd61f35ebabcba9c7a8e55bdcb90f512
+Workflow 47165209923, Python job 144463297649 step 32 success; overall workflow cancelled, job failed later in publication guard. Exact excerpts below (ANSI color escapes retained). No new execution in this invocation.
+
+2026-12-03T17:43:43.6257458Z ##[group]Run set -euo pipefail
+2026-12-03T17:43:43.6257947Z [36;1mset -euo pipefail[0m
+2026-12-03T17:43:43.6258692Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs[0m
+2026-12-03T17:43:43.6259683Z [36;1mtest "$(git hash-object "$src")" = df32250cdd61f35ebabcba9c7a8e55bdcb90f512[0m
+2026-12-03T17:43:43.6260309Z [36;1msha256sum "$src"[0m
+2026-12-03T17:43:43.6260661Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-03T17:43:43.6261429Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-actual-carry-fold"[0m
+2026-12-03T17:43:43.6262477Z [36;1mtimeout 90s "$RUNNER_TEMP/ecc2k130-actual-carry-fold" --nocapture --test-threads=1[0m
+2026-12-03T17:43:43.6323732Z shell: /usr/bin/bash -e {0}
+2026-12-03T17:43:43.6324075Z env:
+2026-12-03T17:43:43.6324351Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T17:43:43.6324814Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T17:43:43.6325204Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T17:43:43.6325560Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T17:43:43.6325915Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T17:43:43.6326271Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T17:43:43.6326564Z ##[endgroup]
+2026-12-03T17:43:43.7453102Z b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090  research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+2026-12-03T17:43:43.7576933Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T17:43:43.7577680Z binary: rustc
+2026-12-03T17:43:43.7578473Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T17:43:43.7579217Z commit-date: 2025-09-14
+2026-12-03T17:43:43.7579551Z host: x86_64-unknown-linux-gnu
+2026-12-03T17:43:43.7579796Z release: 1.90.0
+2026-12-03T17:43:43.7580023Z LLVM version: 20.1.8
+2026-12-03T17:43:45.1999807Z 
+2026-12-03T17:43:45.2000412Z running 12 tests
+2026-12-03T17:43:45.2001221Z test actual_carry_replacement_tests::actual_carry_matched_prefixes ... fixture=0 q=0 active=0 old=17 new=19
+2026-12-03T17:43:45.2001942Z fixture=1 q=0 active=0 old=17 new=19
+2026-12-03T17:43:45.2002686Z fixture=2 q=5 active=0 old=211 new=217
+2026-12-03T17:43:45.2003059Z fixture=3 q=0 active=0 old=17 new=19
+2026-12-03T17:43:45.2003582Z fixture=4 q=0 active=0 old=210 new=220
+2026-12-03T17:43:45.2003957Z fixture=5 q=5 active=0 old=211 new=217
+2026-12-03T17:43:45.2004315Z fixture=6 q=10 active=4 old=352 new=382
+2026-12-03T17:43:45.2004681Z fixture=7 q=0 active=0 old=17 new=19
+2026-12-03T17:43:45.2005047Z fixture=8 q=11 active=2 old=383 new=407
+2026-12-03T17:43:45.2005412Z fixture=9 q=0 active=0 old=210 new=220
+2026-12-03T17:43:45.2005783Z fixture=10 q=18 active=10 old=579 new=643
+2026-12-03T17:43:45.2006165Z fixture=11 q=5 active=0 old=211 new=217
+2026-12-03T17:43:45.2006556Z fixture=12 q=18 active=10 old=579 new=643
+2026-12-03T17:43:45.2006935Z fixture=13 q=10 active=4 old=352 new=382
+2026-12-03T17:43:45.2007325Z fixture=14 q=24 active=8 old=611 new=665
+2026-12-03T17:43:45.2007692Z fixture=15 q=0 active=0 old=17 new=19
+2026-12-03T17:43:45.2008048Z fixture=16 q=0 active=0 old=258 new=276
+2026-12-03T17:43:45.2008428Z fixture=17 q=11 active=2 old=383 new=407
+2026-12-03T17:43:45.2008799Z fixture=18 q=28 active=14 old=825 new=913
+2026-12-03T17:43:45.2009168Z fixture=19 q=0 active=0 old=210 new=220
+2026-12-03T17:43:45.2009527Z fixture=20 q=0 active=0 old=368 new=386
+2026-12-03T17:43:45.2009969Z fixture=21 q=18 active=10 old=579 new=643
+2026-12-03T17:43:45.2010760Z fixture=22 q=30 active=18 old=814 new=922
+2026-12-03T17:43:45.2011153Z fixture=23 q=5 active=0 old=211 new=217
+2026-12-03T17:43:45.2011941Z fixture=24 q=28 active=14 old=825 new=913
+2026-12-03T17:43:45.2012564Z fixture=25 q=18 active=10 old=579 new=643
+2026-12-03T17:43:45.2013551Z fixture=26 q=32 active=16 old=802 new=900
+2026-12-03T17:43:45.2014251Z fixture=27 q=10 active=4 old=352 new=382
+2026-12-03T17:43:45.2014815Z fixture=28 q=30 active=18 old=814 new=922
+2026-12-03T17:43:45.2015472Z fixture=29 q=24 active=8 old=611 new=665
+2026-12-03T17:43:45.2016669Z fixture=30 q=36 active=24 old=932 new=1070
+2026-12-03T17:43:45.2017057Z fixture=31 q=0 active=0 old=17 new=19
+2026-12-03T17:43:45.2017422Z fixture=32 q=17 active=8 old=551 new=613
+2026-12-03T17:43:45.2017795Z fixture=33 q=0 active=0 old=258 new=276
+2026-12-03T17:43:45.2018805Z fixture=34 q=36 active=18 old=1011 new=1123
+2026-12-03T17:43:45.2019264Z fixture=35 q=11 active=2 old=383 new=407
+2026-12-03T17:43:45.2020302Z fixture=36 q=35 active=20 old=1021 new=1143
+2026-12-03T17:43:45.2021085Z fixture=37 q=28 active=14 old=825 new=913
+2026-12-03T17:43:45.2022236Z fixture=38 q=44 active=25 old=1100 new=1247
+2026-12-03T17:43:45.2022612Z fixture=39 q=0 active=0 old=210 new=220
+2026-12-03T17:43:45.2023823Z fixture=40 q=35 active=20 old=1021 new=1143
+2026-12-03T17:43:45.2024268Z fixture=41 q=0 active=0 old=368 new=386
+2026-12-03T17:43:45.2025322Z fixture=42 q=38 active=24 old=1012 new=1154
+2026-12-03T17:43:45.2025928Z fixture=43 q=18 active=10 old=579 new=643
+2026-12-03T17:43:45.2027033Z fixture=44 q=36 active=12 old=1035 new=1117
+2026-12-03T17:43:45.2027839Z fixture=45 q=30 active=18 old=814 new=922
+2026-12-03T17:43:45.2029040Z fixture=46 q=46 active=24 old=1120 new=1262
+2026-12-03T17:43:45.2029421Z fixture=47 q=5 active=0 old=211 new=217
+2026-12-03T17:43:45.2030367Z fixture=48 q=36 active=18 old=1011 new=1123
+2026-12-03T17:43:45.2031124Z fixture=49 q=28 active=14 old=825 new=913
+2026-12-03T17:43:45.2032152Z fixture=50 q=38 active=10 old=975 new=1047
+2026-12-03T17:43:45.2032721Z fixture=51 q=18 active=10 old=579 new=643
+2026-12-03T17:43:45.2033973Z fixture=52 q=38 active=24 old=1012 new=1154
+2026-12-03T17:43:45.2034774Z fixture=53 q=32 active=16 old=802 new=900
+2026-12-03T17:43:45.2035854Z fixture=54 q=46 active=28 old=1046 new=1208
+2026-12-03T17:43:45.2036279Z fixture=55 q=10 active=4 old=352 new=382
+2026-12-03T17:43:45.2037401Z fixture=56 q=44 active=25 old=1100 new=1247
+2026-12-03T17:43:45.2038198Z fixture=57 q=30 active=18 old=814 new=922
+2026-12-03T17:43:45.2039250Z fixture=58 q=46 active=28 old=1046 new=1208
+2026-12-03T17:43:45.2039873Z fixture=59 q=24 active=8 old=611 new=665
+2026-12-03T17:43:45.2041000Z fixture=60 q=46 active=24 old=1120 new=1262
+2026-12-03T17:43:45.2041926Z fixture=61 q=36 active=24 old=932 new=1070
+2026-12-03T17:43:45.2043075Z fixture=62 q=57 active=18 old=1176 new=1288
+2026-12-03T17:43:45.2045346Z fixture=63 q=10 active=0 old=3273 new=3319
+2026-12-03T17:43:45.2045796Z coverage active=44 inactive=50 mixed=44
+2026-12-03T17:43:45.2046210Z ok
+2026-12-03T17:43:45.2047569Z test projection_tests::deficit_core_is_full_box_not_cyclic_odd_core ... ok
+2026-12-03T17:43:45.2049577Z test projection_tests::exact_projection_charge_and_one_below ... ok
+2026-12-03T17:43:45.2050536Z test projection_tests::late_capacity_refusal_preserves_extra_counter ... ok
+2026-12-03T17:43:45.2051777Z test projection_tests::packed_lanes_and_checked_arithmetic ... ok
+2026-12-03T17:43:45.2052414Z test tests::budget_and_allocation_guards_fail_closed ... ok
+2026-12-03T17:43:45.2053297Z test tests::capped_odd_core_output_remains_unknown_not_zero ... ok
+2026-12-03T17:43:45.2054625Z test tests::frozen_equations_and_coefficient_lattice ... ok
+2026-12-03T17:43:45.2056165Z test tests::odd_core_matches_full_odd_support_cycles ... ok
+2026-12-03T17:43:45.2057091Z test tests::positive_cost_offcore_loop_and_excursion_are_retained ... ok
+2026-12-03T17:43:45.2076037Z test tests::quotient_filter_matches_brute_entries_and_small_traces ... ok
+2026-12-03T17:43:45.2087518Z test tests::translated_and_two_dimensional_parity_classes ... ok
+2026-12-03T17:43:45.2087926Z 
+2026-12-03T17:43:45.2088312Z test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+Later failure excerpt:
+2026-12-03T17:44:05.0233948Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T17:44:06.3110385Z Traceback (most recent call last):
+2026-12-03T17:44:06.3119111Z   File "/home/runner/work/lfd-summation-systems/lfd-summation-systems/scripts/check_publication_artifacts.py", line 118, in <module>
+2026-12-03T17:44:06.3119737Z     main()
+2026-12-03T17:44:06.3120270Z   File "/home/runner/work/lfd-summation-systems/lfd-summation-systems/scripts/check_publication_artifacts.py", line 105, in main
+2026-12-03T17:44:06.3120949Z     check('submission sheet page count', re.search(r'\((\d+) pages\)', sheet).group(1) ==
+2026-12-03T17:44:06.3121370Z                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-03T17:44:06.3121720Z AttributeError: 'NoneType' object has no attribute 'group'
+2026-12-03T17:44:06.3350436Z ##[error]Process completed with exit code 1.
+
+Receipt parse: 64 ordered rows, mixed=44, q total=1294, active total=640. These are toy fixtures, not frozen census or runtime measurement.
