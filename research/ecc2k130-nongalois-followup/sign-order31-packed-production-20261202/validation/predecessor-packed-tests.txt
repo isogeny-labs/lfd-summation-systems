@@ -1,0 +1,11 @@
+
+running 4 tests
+test packed_hand_and_guards ... ok
+test packed_matched_panel ... PASS: 35840 matched deterministic packed graph invocations (not distinct inputs)
+ok
+test predecessor::exhaustive_three_vertices ... PASS: 35840 deterministic small-graph invocations (not distinct inputs)
+ok
+test predecessor::hand_and_censorship ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+

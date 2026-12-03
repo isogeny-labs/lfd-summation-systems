@@ -1,0 +1,62 @@
+rustc 1.90.0 (1159e78c4 2025-09-14)
+binary: rustc
+commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+commit-date: 2025-09-14
+host: x86_64-unknown-linux-gnu
+release: 1.90.0
+LLVM version: 20.1.8
+CHECKPOINT.json: OK
+MANIFEST.json: OK
+REPORT.md: OK
+baseline-census.csv: OK
+reviews/dense-oracle-results.txt: OK
+reviews/dense-oracle.rs: OK
+reviews/implementation-review.md: OK
+reviews/math-review.md: OK
+reviews/proof-redteam.md: OK
+validation/attempts.json: OK
+validation/baseline-tests.txt: OK
+validation/census-replay.txt: OK
+validation/toolchain.txt: OK
+validation/valuation-tests.txt: OK
+validation/verification-receipt.json: OK
+valuation-census.csv: OK
+valuation_preflight.rs: OK
+verify.sh: OK
+
+running 5 tests
+test tests::brute_parity_controls ... ok
+test tests::cancellation_and_shift ... ok
+test tests::frozen_equation_support ... ok
+test tests::scc_two_cycle_and_dead_edge ... ok
+test tests::square_and_graph ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test tests::budget_and_allocation_guards_fail_closed ... ok
+test tests::capped_odd_core_output_remains_unknown_not_zero ... ok
+test tests::frozen_equations_and_coefficient_lattice ... ok
+test tests::odd_core_matches_full_odd_support_cycles ... ok
+test tests::positive_cost_offcore_loop_and_excursion_are_retained ... ok
+test tests::quotient_filter_matches_brute_entries_and_small_traces ... ok
+test tests::translated_and_two_dimensional_parity_classes ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test independent_dense_review::exhaustive_lattice_coefficients_and_shifted_boxes ... independent_exhaustive_cases=2560,original_edges=22448,retained_edges=15096
+ok
+test independent_dense_review::four_axes_and_nonzero_fixed_residues ... independent_four_axes_cases=4,original_edges=190,retained_edges=89
+ok
+test independent_dense_review::two_dimensional_powered_input_panel ... independent_2d_cases=62,original_edges=3557,retained_edges=1523
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.06s
+
+baseline metadata matched: 256 rows, 208 uncensored nonzero, 44 zero, 4 originally graph-censored
+78345f4894950cc9b345511395991a490b07cf3e3cbab4e22ad3718246e217a8  /tmp/ecc2k-packed-execution/valuation/baseline-census.csv
+61b8aea2c96e757a5a7492702714e128f2f9b3ee13a82d1333e1a866dc519ae8  /tmp/ecc2k-packed-execution/valuation/valuation-census.csv
+PASS: frozen baseline and valuation-aware preflight reproduced; no high-degree traces evaluated.

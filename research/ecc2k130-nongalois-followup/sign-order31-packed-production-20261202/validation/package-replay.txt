@@ -1,0 +1,95 @@
+rustc 1.90.0 (1159e78c4 2025-09-14)
+binary: rustc
+commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+commit-date: 2025-09-14
+host: x86_64-unknown-linux-gnu
+release: 1.90.0
+LLVM version: 20.1.8
+CHECKPOINT.json: OK
+EXPERIMENT.yaml: OK
+IMPLEMENTATION.md: OK
+MANIFEST.json: OK
+REPORT.md: OK
+production-census.csv: OK
+production.rs: OK
+reviews/implementation-review.md: OK
+reviews/independent-oracle-results.txt: OK
+reviews/independent-oracle.rs: OK
+reviews/math-review.md: OK
+reviews/parity-oracle-results.txt: OK
+reviews/parity-oracle.rs: OK
+reviews/reviewer-attempts.json: OK
+summarize.rs: OK
+summary.json: OK
+validation/admission.json: OK
+validation/attempts.json: OK
+validation/independent-tests.txt: OK
+validation/predecessor-determinant-tests.txt: OK
+validation/predecessor-hosted-receipt.txt: OK
+validation/predecessor-packed-tests.txt: OK
+validation/predecessor-valuation-replay.txt: OK
+validation/production-census-exit.txt: OK
+validation/production-census-stderr.txt: OK
+validation/production-tests.txt: OK
+validation/run.json: OK
+validation/toolchain.txt: OK
+verify.sh: OK
+
+running 4 tests
+test packed_hand_and_guards ... ok
+test packed_matched_panel ... PASS: 35840 matched deterministic packed graph invocations (not distinct inputs)
+ok
+test predecessor::exhaustive_three_vertices ... PASS: 35840 deterministic small-graph invocations (not distinct inputs)
+ok
+test predecessor::hand_and_censorship ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 3 tests
+test fixed_carry ... ok
+test hand_controls ... ok
+test two_state ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 11 tests
+test projection_tests::deficit_core_is_full_box_not_cyclic_odd_core ... ok
+test projection_tests::exact_projection_charge_and_one_below ... ok
+test projection_tests::late_capacity_refusal_preserves_extra_counter ... ok
+test projection_tests::packed_lanes_and_checked_arithmetic ... ok
+test tests::budget_and_allocation_guards_fail_closed ... ok
+test tests::capped_odd_core_output_remains_unknown_not_zero ... ok
+test tests::frozen_equations_and_coefficient_lattice ... ok
+test tests::odd_core_matches_full_odd_support_cycles ... ok
+test tests::positive_cost_offcore_loop_and_excursion_are_retained ... ok
+test tests::quotient_filter_matches_brute_entries_and_small_traces ... ok
+test tests::translated_and_two_dimensional_parity_classes ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test independent_projection::actual_capacity_guards_and_full_core_lane_refusal ... INDEPENDENT_CAPACITY_GUARDS overcapacity_refusals=4 core_lane_refusal=1 guard_states=196605 core_states=65536
+ok
+test independent_projection::real_carry_graphs_against_independent_coordinates_and_paths ... INDEPENDENT_PRODUCTION_ORACLE cases=10370 empty=2 raw_edges=166082 retained_edges=106335 deleted_edges=59747 surviving_two_edge_paths=7025 surviving_three_edge_paths=2052 exact_cap_passes=10368 one_below_refusals=10368
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.09s
+
+
+running 2 tests
+test cancellation_deficiency_two_and_slack_negative_controls ... INDEPENDENT_E2_PARITY_HAND cases=6 cancellation=1 deficiency_two=1 positive_slack_negative=1
+ok
+test deterministic_weighted_matrices_match_f2_composition ... INDEPENDENT_E2_PARITY cases=165888 matrix_entry_comparisons=276480 surviving_candidate_products=9216 cancelled_nonempty_entries=936
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+baseline metadata matched: 256 rows, 208 uncensored nonzero, 44 zero, 4 originally graph-censored
+packed projection panel: 256 frozen keys; predecessor metadata and all completed baseline counters checked; no matrices or traces evaluated
+61b8aea2c96e757a5a7492702714e128f2f9b3ee13a82d1333e1a866dc519ae8  /tmp/ecc2k-packed-package-replay/valuation-census.csv
+74cf7d37fd2104570748150ecb96f0d058950702ec6a2d9020f8a51f4593dbcd  /tmp/ecc2k-packed-package-replay/production-census.csv
+9b3152534dd78b36ee1e3f017a34a3bec06dab3be794f2423457ae40a0235d24  /tmp/ecc2k-packed-package-replay/summary.json
+PASS: exact packed production census, independent controls and literal-continuation diagnostic reproduced.

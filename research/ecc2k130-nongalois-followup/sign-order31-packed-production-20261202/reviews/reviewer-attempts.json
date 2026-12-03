@@ -1,0 +1,52 @@
+{
+  "reviewer": "/root/packed_independent_audit",
+  "production_source_sha256": "be3f4319a044d7c2fe3c43aaf59c59e641b401f110f47a6fd3c556da4fa216b4",
+  "attempts": [
+    {
+      "stage": "initial independent-oracle compilation",
+      "status": "failed",
+      "compiler_error": "E0689: can't call method saturating_sub on ambiguous numeric type {integer}",
+      "cause": "The reviewer harness used for k in [2, 3] before a type was inferred for (k - 1).saturating_sub(...).",
+      "correction": "Explicitly type the loop as for k in [2u32, 3].",
+      "tests_executed": false,
+      "production_numerical_failure": false,
+      "initial_harness_sha256": null,
+      "initial_harness_hash_note": "The failed pre-fix harness hash was not recorded. The exact error was returned by the compiler tool output."
+    },
+    {
+      "stage": "first executed real-carry independent panel",
+      "status": "passed",
+      "test_functions": 1,
+      "carry_invocations": 10370,
+      "nonempty_integrated_cases": 10368,
+      "reference_mismatches": 0
+    },
+    {
+      "stage": "final independent panel and actual capacity controls",
+      "status": "passed",
+      "test_functions": 2,
+      "source_sha256": "3dc5004c18f1ce61ecb5d10b12fe7ad22289f5199dc21aef4fab36a0ffe83156",
+      "log": "reviews/independent-oracle-results.txt",
+      "reference_mismatches": 0
+    },
+    {
+      "stage": "separate parity consequence control",
+      "status": "passed",
+      "test_functions": 2,
+      "source_sha256": "993cda7478bc4d88bd222b89d531beebde206d116e4e6f2e62a1d5bcafdc1cd5",
+      "log": "reviews/parity-oracle-results.txt",
+      "deterministic_matrix_invocations": 165888,
+      "core_matrix_entry_comparisons": 276480,
+      "hand_controls": 6,
+      "reference_mismatches": 0,
+      "frozen_matrix_execution": false
+    }
+  ],
+  "corrected_production_review_finding": {
+    "finding": "Late reserve capacity refusal initially reset extra_units to zero after extra work had been charged.",
+    "impact": "Incorrect baseline/extra split in a censored CSV row; no successful count mutation.",
+    "resolution": "Pass the current extra counter into reserve and cover it with a focused regression.",
+    "fixed_in_reviewed_source": true,
+    "frozen_panel_executed_before_fix": false
+  }
+}

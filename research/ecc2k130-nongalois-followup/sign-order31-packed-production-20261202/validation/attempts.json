@@ -1,0 +1,30 @@
+[
+  {
+    "kind": "infrastructure",
+    "attempt": "use previous local checkout",
+    "result": "prior checkout absent in this executor",
+    "resolution": "restored exact main through read-only blobless clone and reinstalled pinned Rust1.90.0",
+    "scientific_rows_executed": 0
+  },
+  {
+    "kind": "implementation-review",
+    "attempt": "initial late capacity refusal metadata",
+    "result": "reserve returned extra_units0 after new work was charged; counter partition would be mislabeled",
+    "resolution": "preserve current extra_units, targeted late_capacity_refusal_preserves_extra_counter regression; production source frozen only after correction",
+    "frozen_rows_executed_before_fix": 0
+  },
+  {
+    "kind": "reviewer-harness",
+    "attempt": "first independent oracle compile",
+    "result": "E0689 ambiguous integer loop type",
+    "resolution": "typed precision array as2u32,3; see reviews/reviewer-attempts.json",
+    "tests_executed_before_fix": 0
+  },
+  {
+    "kind": "infrastructure",
+    "attempt": "optional metadata-only workspace clone",
+    "result": "HTTPS credentials unavailable for private workspace checkout",
+    "resolution": "use authorized GitHub connector with guarded file/tree writes and incremental official index validation",
+    "scientific_rows_executed": 0
+  }
+]
