@@ -1,0 +1,25 @@
+{
+  "status": "local_resource_blocked_hosted_replay_pending",
+  "input_commit": "f81da38fbb2f04edbcb437146f458a6ed3249bba",
+  "source_files": 295,
+  "sources_unchanged": true,
+  "attempts": [
+    "heavy-build.json",
+    "heavy-serial.json"
+  ],
+  "observed_failure": "Lean exited with code 137 compiling ICFallDegrees.GeneratedPrimeLower; no Lean proof diagnostic",
+  "interpretation": "Consistent with an external memory limit; no cgroup limit was exposed and the available-memory safeguard did not trigger.",
+  "canonical_verifier_run": false,
+  "canonical_verification_json_changed": false,
+  "fallback": "Validate fresh lean-audit artifact from hosted run 46997638627 against every frozen source and pinned dependency before adopting canonical outputs.",
+  "publication_before_repair": {
+    "status": "failed",
+    "scope": "artifact consistency only; not a fresh Lean build or closure replay",
+    "checks": 452,
+    "audited_declarations": 679,
+    "sweep_systems": 3005,
+    "failures": [
+      "ic-lean:source_sha256:formal/lakefile.toml"
+    ]
+  }
+}
