@@ -1,0 +1,47 @@
+Source-bound GitHub Actions log excerpt; workflow 47208736279; job 144620210715; source head c55e468e08eb8a38bbf12168bf8c57bb46a762ce; weighted source blob c30e9e42944e5c2f8653754bdb61f88679a3ed0a.
+Weighted gate success; overall workflow failure. ANSI escapes removed; omitted unrelated sections.
+2026-12-03T21:38:38.2937652Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T21:38:38.2937900Z 
+2026-12-03T21:38:38.2938179Z HEAD is now at c4cd285 Merge c55e468e08eb8a38bbf12168bf8c57bb46a762ce into d47a95e54850b5c2c04ee7b7427d73faf231fd30
+2026-12-03T21:38:38.3039768Z ##[endgroup]
+2026-12-03T21:38:38.3094044Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T21:41:07.0050420Z ##[group]Run set -euo pipefail
+2026-12-03T21:41:07.0050688Z set -euo pipefail
+2026-12-03T21:41:07.0051093Z src=research/ecc2k130-nongalois-followup/sign-order31-downstream-meter-20261203/weighted_bc_controls.rs
+2026-12-03T21:41:07.0051613Z test "$(git hash-object "$src")" = c30e9e42944e5c2f8653754bdb61f88679a3ed0a
+2026-12-03T21:41:07.0051927Z sha256sum "$src"
+2026-12-03T21:41:07.0052163Z rustc +1.90.0 --version --verbose
+2026-12-03T21:41:07.0052615Z rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-weighted-bc-controls"
+2026-12-03T21:41:07.0053202Z timeout 90s "$RUNNER_TEMP/ecc2k130-weighted-bc-controls" --nocapture --test-threads=1
+2026-12-03T21:41:07.0091510Z shell: /usr/bin/bash -e {0}
+2026-12-03T21:41:07.0091721Z env:
+2026-12-03T21:41:07.0091948Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T21:41:07.0092333Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T21:41:07.0092673Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T21:41:07.0092975Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T21:41:07.0093272Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T21:41:07.0093571Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T21:41:07.0093843Z ##[endgroup]
+2026-12-03T21:41:07.0177936Z 8772ea2bd943ddb4b87017eccde4c7784b65264ef1c34f5cc6e41e6dd6221929  research/ecc2k130-nongalois-followup/sign-order31-downstream-meter-20261203/weighted_bc_controls.rs
+2026-12-03T21:41:07.0287702Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T21:41:07.0288102Z binary: rustc
+2026-12-03T21:41:07.0288527Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T21:41:07.0288979Z commit-date: 2025-09-14
+2026-12-03T21:41:07.0289336Z host: x86_64-unknown-linux-gnu
+2026-12-03T21:41:07.0289603Z release: 1.90.0
+2026-12-03T21:41:07.0289840Z LLVM version: 20.1.8
+2026-12-03T21:41:07.3248720Z 
+2026-12-03T21:41:07.3249261Z running 3 tests
+2026-12-03T21:41:07.3249864Z test boundaries_and_zero_dimensions ... ok
+2026-12-03T21:41:07.3628549Z test exhaustive_two_by_two ... ok
+2026-12-03T21:41:07.3630984Z test normalized_arm_identity ... ok
+2026-12-03T21:41:07.3631217Z 
+2026-12-03T21:41:07.3631504Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+2026-12-03T21:41:07.3632363Z 
+2026-12-03T21:41:35.1031571Z   File "/home/runner/work/lfd-summation-systems/lfd-summation-systems/scripts/check_publication_artifacts.py", line 118, in <module>
+2026-12-03T21:41:35.1032308Z     main()
+2026-12-03T21:41:35.1032941Z   File "/home/runner/work/lfd-summation-systems/lfd-summation-systems/scripts/check_publication_artifacts.py", line 105, in main
+2026-12-03T21:41:35.1033778Z     check('submission sheet page count', re.search(r'\((\d+) pages\)', sheet).group(1) ==
+2026-12-03T21:41:35.1034326Z                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-03T21:41:35.1034764Z AttributeError: 'NoneType' object has no attribute 'group'
+2026-12-03T21:41:35.1199813Z ##[error]Process completed with exit code 1.
