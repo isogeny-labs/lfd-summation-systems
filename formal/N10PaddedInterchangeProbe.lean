@@ -1,4 +1,5 @@
 import N9PaddedRootProduct
+import Mathlib.GroupTheory.Perm.Fin
 
 /-!
 # Split-root, oriented elimination interchange (qualification candidate)
@@ -182,3 +183,148 @@ end HigherSummandPaddedProbe
 #print axioms HigherSummandPaddedProbe.interchangeRightInner_eval
 #print axioms HigherSummandPaddedProbe.interchange_scalar_product
 #print axioms HigherSummandPaddedProbe.interchange_oriented_split
+
+
+/-!
+## Canonical even-block swap adapter (2026-12-02)
+
+Uncompiled extension of the qualified oriented split endpoint. The pinned
+Mathlib permutation API provides finRotate_succ_apply, sign_finRotate,
+Matrix.det_permute and Matrix.det_submatrix_equiv_self. Instead of counting
+inversions in Lean, rotate the rows by the size of the old first block.
+An even power of any permutation has sign one, including empty blocks.
+The row/column cast preserves values; no actual-degree stripping.
+
+Scope: prove only the even-right-block swap needed twice in canonical
+interchange. The general (-1)^(d*e) identity remains a written argument.
+No generic descent, native recursion, arbitrary-m growth or target-existence
+claim. No local Lean toolchain, no independent review; all new declarations
+require pinned hosted qualification.
+-/
+
+namespace HigherSummandPaddedProbe
+
+open Polynomial
+variable {R : Type*} [CommRing R]
+
+noncomputable section
+
+/-- Iteration of the standard cyclic row permutation, at positive size. -/
+theorem padded_rotate_pow_val (n k : ℕ) (r : Fin (n+1)) :
+    (((finRotate (n+1))^k) r).val = (r.val+k) % (n+1) := by
+  induction k with
+  | zero =>
+    simp [Nat.mod_eq_of_lt r.isLt]
+  | succ k ih =>
+    rw [pow_succ', Equiv.Perm.mul_apply, finRotate_succ_apply]
+    rw [Fin.val_add, Fin.val_one' (n+1), ih]
+    calc
+      ((r.val+k) % (n+1) + 1 % (n+1)) % (n+1) =
+          (r.val+k+1) % (n+1) := (Nat.add_mod (r.val+k) 1 (n+1)).symm
+      _ = _ := by rw [Nat.add_assoc]
+
+/-- Pullback row index for the block swap; empty index sets are vacuous. -/
+theorem padded_rotate_block_val (d e : ℕ) (r : Fin (d+e)) :
+    (((finRotate (d+e))^e) r).val =
+      if r.val < d then e+r.val else r.val-d := by
+  have hmod : (((finRotate (d+e))^e) r).val = (r.val+e) % (d+e) := by
+    generalize h : d+e = n at r ⊢
+    cases n with
+    | zero => exact Fin.elim0 r
+    | succ n => exact padded_rotate_pow_val n e r
+  rw [hmod]
+  have hr := r.isLt
+  by_cases h : r.val < d
+  · rw [if_pos h, Nat.mod_eq_of_lt (by omega : r.val+e < d+e)]
+    omega
+  · rw [if_neg h, show r.val+e = (r.val-d)+(d+e) by omega]
+    rw [Nat.add_mod_right, Nat.mod_eq_of_lt (by omega : r.val-d < d+e)]
+
+/-- Exact entry identity, with the dimension cast applied to both indices. -/
+theorem padded_swap_matrix (d e : ℕ) (F G : ℕ → R) :
+    (paddedMatrix e d G F).submatrix (finCongr (Nat.add_comm d e))
+      (finCongr (Nat.add_comm d e)) =
+      (paddedMatrix d e F G).submatrix ((finRotate (d+e))^e) id := by
+  ext r c
+  have hr := r.isLt
+  have hcr : (finCongr (Nat.add_comm d e) r).val = r.val := rfl
+  have hcc : (finCongr (Nat.add_comm d e) c).val = c.val := rfl
+  simp only [Matrix.submatrix_apply, paddedMatrix, hcr, hcc, id_eq,
+    padded_rotate_block_val]
+  by_cases h : r.val < d
+  · simp only [if_pos h, Nat.add_comm e r.val]
+    simp only [if_neg (by omega : ¬ r.val+e < e),
+      show r.val+e-e = r.val by omega]
+  · simp only [if_neg h, if_pos (by omega : r.val-d < e),
+      show r.val-d+d = r.val by omega]
+
+/-- Even rotation power is sign one, without a nonempty-size assumption. -/
+theorem padded_rotate_even_sign (n k : ℕ) :
+    Equiv.Perm.sign ((finRotate n)^(2*k)) = 1 := by
+  rw [map_pow, pow_mul]
+  rcases Int.units_eq_one_or (Equiv.Perm.sign (finRotate n)) with h | h
+  · simp [h]
+  · simp [h]
+
+theorem paddedResultant_swap_even_right (d k : ℕ) (F G : ℕ → R) :
+    paddedResultant (2*k) d G F = paddedResultant d (2*k) F G := by
+  unfold paddedResultant
+  rw [← Matrix.det_submatrix_equiv_self (finCongr (Nat.add_comm d (2*k)))
+      (paddedMatrix (2*k) d G F), padded_swap_matrix,
+    Matrix.det_permute, padded_rotate_even_sign]
+  simp
+
+/-- Canonical split interchange; both swaps have even block size.
+The generic statement without hF and hL is intentionally not asserted. -/
+theorem interchange_canonical_split (d : ℕ) (F L : ℕ → R)
+    (Q : ℕ → ℕ → R) (a b : R) (alpha beta : ℕ → R)
+    (hF : paddedPolynomial d F = Polynomial.C a * newtonPrefix alpha d)
+    (hL : paddedPolynomial 2 L = Polynomial.C b * newtonPrefix beta 2) :
+    paddedResultant (2*d) 2 (interchangeLeftInner d F Q).coeff L =
+      paddedResultant d 4 F
+        (paddedResultant 2 2 (interchangeQz Q)
+          (fun j => Polynomial.C (L j))).coeff := by
+  have houter := paddedResultant_swap_even_right 2 d L
+    (interchangeLeftInner d F Q).coeff
+  have hinner : paddedResultant 2 2 (interchangeQz Q)
+      (fun j => Polynomial.C (L j)) = interchangeRightInner L Q := by
+    unfold interchangeRightInner
+    exact paddedResultant_swap_even_right 2 1
+      (fun j => Polynomial.C (L j)) (interchangeQz Q)
+  rw [houter, hinner]
+  exact interchange_oriented_split d F L Q a b alpha beta hF hL
+
+/-- Odd-block negative regression over integers: an unconditional
+signless swap would identify -2 and +2. -/
+theorem padded_odd_swap_negative :
+    paddedResultant 1 1 (fun i => if i = 0 then (-1 : ℤ) else 1)
+      (fun i => if i = 0 then (-3 : ℤ) else 1) ≠
+    paddedResultant 1 1 (fun i => if i = 0 then (-3 : ℤ) else 1)
+      (fun i => if i = 0 then (-1 : ℤ) else 1) := by
+  have h₁ : paddedMatrix 1 1 (fun i => if i = 0 then (-1 : ℤ) else 1)
+      (fun i => if i = 0 then (-3 : ℤ) else 1) =
+      (!![1, -1; 1, -3] : Matrix (Fin 2) (Fin 2) ℤ) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have h₂ : paddedMatrix 1 1 (fun i => if i = 0 then (-3 : ℤ) else 1)
+      (fun i => if i = 0 then (-1 : ℤ) else 1) =
+      (!![1, -3; 1, -1] : Matrix (Fin 2) (Fin 2) ℤ) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  unfold paddedResultant
+  rw [h₁, h₂]
+  change (Matrix.det (!![1, -1; 1, -3] : Matrix (Fin 2) (Fin 2) ℤ)) ≠
+    Matrix.det (!![1, -3; 1, -1] : Matrix (Fin 2) (Fin 2) ℤ)
+  rw [Matrix.det_fin_two_of, Matrix.det_fin_two_of]
+  norm_num
+
+end
+end HigherSummandPaddedProbe
+
+#print axioms HigherSummandPaddedProbe.padded_rotate_pow_val
+#print axioms HigherSummandPaddedProbe.padded_rotate_block_val
+#print axioms HigherSummandPaddedProbe.padded_swap_matrix
+#print axioms HigherSummandPaddedProbe.padded_rotate_even_sign
+#print axioms HigherSummandPaddedProbe.paddedResultant_swap_even_right
+#print axioms HigherSummandPaddedProbe.interchange_canonical_split
+#print axioms HigherSummandPaddedProbe.padded_odd_swap_negative

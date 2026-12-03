@@ -1,0 +1,76 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "pr": 357,
+  "branch": "research/ecc2k130-core-excursion-replay-20261202",
+  "predecessors": [
+    84,
+    159,
+    176,
+    340,
+    347,
+    355
+  ],
+  "standing": "prior compaction hosted exact small controls passed; new packed projection written conditional accounting proposal",
+  "receipt": {
+    "run": 47037138882,
+    "job": 144016104066,
+    "source_blob": "fe88b53b142e6ef4bd74ca10fb02618f33993625",
+    "source_sha256": "b35a82c1b2460a85ca37d2b557df818af626627befa00d763ddc6b3078ef08fb",
+    "rust": "1.90.0",
+    "tests_passed": 2,
+    "invocations": 35840,
+    "distinct_inputs_not_asserted": true,
+    "oracle_tests_passed": 3,
+    "all_four_jobs_success": true
+  },
+  "report": {
+    "path": "research/ecc2k130-nongalois-followup/sign-order31-core-excursion-oracle-20261202/PACKED_PROJECTION_RECEIPT.md",
+    "blob": "6b319d5daa93c6a2f20e06c5828d6b3bb9dfa251",
+    "commit": "ef4966b806bf294acc27e30e6b8faa4443554bea"
+  },
+  "census": {
+    "blob": "c7d6ce53662e25376aae4b6f12cd9600a326c16e",
+    "nonzero_rows": 212,
+    "zero_rows": 44,
+    "conditional_over_budget": 0,
+    "largest_key": [
+      3,
+      0,
+      7
+    ],
+    "extra_upper": 1653682,
+    "total_upper": 19851641,
+    "headroom": 148359,
+    "packed_payload_bytes": 1097928
+  },
+  "limits": {
+    "states": 200000,
+    "allocated_edges": 2000000,
+    "graph_visits": 20000000,
+    "polynomial_pairs": 20000000,
+    "timeout_seconds": 90
+  },
+  "new_design_executed": false,
+  "new_design_independent_review": false,
+  "ownership": "bounded writer released after publication",
+  "seed_manifest": [],
+  "next": "Implement separate packed projection count-only Rust oracle, validate against frozen small controls, lane boundary and overflow, measure actual capacity and reconcile meter before any 256-row frozen count execution; no traces",
+  "remaining": [
+    "independent signed numerator",
+    "precision 4–6",
+    "full symmetric lift",
+    "frozen Weil match",
+    "target action",
+    "evaluatable map",
+    "relation yield",
+    "total transfer cost"
+  ],
+  "runtime": {
+    "model": "GPT-6.2 family",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1,
+    "paid_compute": false
+  },
+  "workspace_index_pr": 287
+}
