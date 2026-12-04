@@ -16,6 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: wire diagnostic refusal replay into bounded CI (GPT-6.2, started 2026-12-04, branch research/ecc2k130-refusal-ci-gate-20261204; successor to merged #404; writer active; no frozen execution)
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: deterministic diagnostic refusal continuation controls (GPT-6.2, started 2026-12-04, branch research/ecc2k130-refusal-control-20261204; successor to merged #402; PR #404; bounded writer released; test-only actual shared-buffer matched refusal replay prepared, eight source anchors verified; uncompiled/unexecuted; independent review and complete meter pending; no frozen execution)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: audit refusal continuation cost and scope (GPT-6.2, started 2026-12-04, branch research/ecc2k130-refusal-continuation-audit-20261204; successor to merged #400; PR #402; bounded writer released; written conditional count-only capacity-refusal continuation; seven negatives retained; review and executable qualification pending; no frozen execution)
