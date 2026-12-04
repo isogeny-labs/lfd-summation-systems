@@ -1,0 +1,64 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 382,
+  "predecessor": 381,
+  "base": "ae8f0b9be1cd2c67e6eea076136d37480215d9a0",
+  "date": "2026-12-03",
+  "prior_closures": [
+    84,
+    159,
+    176
+  ],
+  "status": "written conditional scan exclusion; small actual-CSR reference prepared, uncompiled/unexecuted",
+  "source_blobs": {
+    "actual_carry": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "control": "0d221379634bd9a35bce1e2e1df26220d85e71cb",
+    "census": "f95cb4ac531a7ea3187a6acf80a522a6f12284bf",
+    "report": "864130aac3b9aa426d42907a8c7585f4d0243f32"
+  },
+  "gate_commit": "6fbc69aa270e4309c3e8722154cd5cc1b1c82c75",
+  "limits": {
+    "graph_visits": 20000000,
+    "states": 200000,
+    "edges_per_array": 2000000,
+    "small_states": 128,
+    "seconds": 90
+  },
+  "scan": {
+    "key": [
+      3,
+      0,
+      7
+    ],
+    "prefix": 19580832,
+    "n": 137241,
+    "filtered_edges": 1994229,
+    "same_scc_edges": 394486,
+    "arms": 89251,
+    "residual": "281926-5a",
+    "full_scan_excess": "1712303+5a",
+    "same_scc_scan_excess": "112560+5a"
+  },
+  "manifest": {
+    "random_seeds": [],
+    "fixtures": "63 nonempty subsets of exponents 0..5 plus [[3,2,0,0],[4,3,0,0],[5,2,0,0]], power(poly,3)"
+  },
+  "test": {
+    "prepared": 1,
+    "fixtures": 64,
+    "executed": 0,
+    "nonvacuity": "BC or BNC nonsymmetric actual contribution required",
+    "command": "cat pinned actual_carry.rs forward_support_controls.rs > forward-support.rs; rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test forward-support.rs -o forward-support; timeout 90s ./forward-support forward_support_controls:: --nocapture --test-threads=1"
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "frozen_execution": false,
+  "paid_compute": false,
+  "independent_review": false,
+  "disposition": "open",
+  "next": "retrieve pinned hosted receipt; account fused final-scan arm extraction, SCC-local index and determinant correction; no frozen admission until complete"
+}
