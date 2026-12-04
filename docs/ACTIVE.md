@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: qualify tail storage layout independently (GPT-6.2, started 2026-12-04, branch research/ecc2k130-tail-layout-control-20261204; successor to merged #398; PR #400; bounded writer released; chronological tail replay; actual-carry scratch probe and CI gate prepared, uncompiled; conditional mixed-tail rank-first pass excluded; execution and full meter pending; no frozen execution)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: qualify tail storage layout independently (GPT-6.2, started 2026-12-04, branch research/ecc2k130-tail-layout-control-20261204; successor to merged #398; PR #400; bounded writer active: receipt and capacity audit 2026-12-04; chronological tail replay; actual-carry scratch probe and CI gate prepared, uncompiled; conditional mixed-tail rank-first pass excluded; execution and full meter pending; no frozen execution)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: archive production-boundary receipt and audit metadata cost (GPT-6.2, started 2026-12-04, branch research/ecc2k130-production-boundary-receipt-20261204; successor to merged #396; PR #398; bounded writer released; 1/1 hosted test, 64 fixtures; written tail-layout guard; full cost and review pending; no frozen execution)
 
