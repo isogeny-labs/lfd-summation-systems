@@ -1,0 +1,92 @@
+Workflow https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/47298973748
+Job 144949416915 step 38, main push 8b52227a436c9c41c624181fed100fd1a1e92322. Exact selected log lines follow.
+
+2026-12-04T09:25:44.4208863Z ##[group]Run bash research/ecc2k130-nongalois-followup/sign-order31-production-boundary-20261204/verify.sh
+2026-12-04T09:25:44.4209320Z [36;1mbash research/ecc2k130-nongalois-followup/sign-order31-production-boundary-20261204/verify.sh[0m
+2026-12-04T09:25:44.4243881Z shell: /usr/bin/bash -e {0}
+2026-12-04T09:25:44.4244028Z env:
+2026-12-04T09:25:44.4244256Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:25:44.4244496Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-04T09:25:44.4244732Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:25:44.4244944Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:25:44.4245153Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:25:44.4245363Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-04T09:25:44.4245541Z ##[endgroup]
+2026-12-04T09:25:44.5483111Z b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090  research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+2026-12-04T09:25:44.5484060Z 41164399a3cc7247691c343f1688dca8e80e9c1116890cb550ce989cd4271990  research/ecc2k130-nongalois-followup/sign-order31-production-boundary-20261204/boundary_controls.rs
+2026-12-04T09:25:44.5747951Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-04T09:25:44.5748264Z binary: rustc
+2026-12-04T09:25:44.5748489Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-04T09:25:44.5748757Z commit-date: 2025-09-14
+2026-12-04T09:25:44.5748945Z host: x86_64-unknown-linux-gnu
+2026-12-04T09:25:44.5749151Z release: 1.90.0
+2026-12-04T09:25:44.5749329Z LLVM version: 20.1.8
+2026-12-04T09:25:45.8565381Z 
+2026-12-04T09:25:45.8565915Z running 1 test
+2026-12-04T09:25:45.8566480Z test boundary_controls::actual_boundary_matched ... boundary states=1 core=1 mixed_rank_edges=0 no_core_scc=0
+2026-12-04T09:25:45.8566973Z boundary states=1 core=1 mixed_rank_edges=0 no_core_scc=0
+2026-12-04T09:25:45.8579561Z boundary states=5 core=2 mixed_rank_edges=0 no_core_scc=1
+2026-12-04T09:25:45.8579917Z boundary states=1 core=1 mixed_rank_edges=0 no_core_scc=0
+2026-12-04T09:25:45.8580240Z boundary states=9 core=3 mixed_rank_edges=0 no_core_scc=4
+2026-12-04T09:25:45.8580571Z boundary states=5 core=2 mixed_rank_edges=0 no_core_scc=1
+2026-12-04T09:25:45.8580897Z boundary states=9 core=3 mixed_rank_edges=0 no_core_scc=0
+2026-12-04T09:25:45.8581214Z boundary states=1 core=1 mixed_rank_edges=0 no_core_scc=0
+2026-12-04T09:25:45.8581500Z boundary states=13 core=4 mixed_rank_edges=2 no_core_scc=1
+2026-12-04T09:25:45.8581708Z boundary states=9 core=3 mixed_rank_edges=0 no_core_scc=4
+2026-12-04T09:25:45.8581913Z boundary states=13 core=4 mixed_rank_edges=2 no_core_scc=0
+2026-12-04T09:25:45.8582119Z boundary states=5 core=2 mixed_rank_edges=0 no_core_scc=1
+2026-12-04T09:25:45.8582323Z boundary states=13 core=4 mixed_rank_edges=2 no_core_scc=0
+2026-12-04T09:25:45.8582534Z boundary states=9 core=3 mixed_rank_edges=0 no_core_scc=0
+2026-12-04T09:25:45.8582735Z boundary states=13 core=4 mixed_rank_edges=2 no_core_scc=0
+2026-12-04T09:25:45.8583016Z boundary states=1 core=1 mixed_rank_edges=0 no_core_scc=0
+2026-12-04T09:25:45.8583335Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=12
+2026-12-04T09:25:45.8583653Z boundary states=13 core=4 mixed_rank_edges=2 no_core_scc=1
+2026-12-04T09:25:45.8583966Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=0
+2026-12-04T09:25:45.8584401Z boundary states=9 core=3 mixed_rank_edges=0 no_core_scc=4
+2026-12-04T09:25:45.8584723Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=8
+2026-12-04T09:25:45.8585053Z boundary states=13 core=4 mixed_rank_edges=2 no_core_scc=0
+2026-12-04T09:25:45.8600269Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=0
+2026-12-04T09:25:45.8600495Z boundary states=5 core=2 mixed_rank_edges=0 no_core_scc=1
+2026-12-04T09:25:45.8600710Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=0
+2026-12-04T09:25:45.8601329Z boundary states=13 core=4 mixed_rank_edges=2 no_core_scc=0
+2026-12-04T09:25:45.8601630Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=0
+2026-12-04T09:25:45.8601932Z boundary states=9 core=3 mixed_rank_edges=0 no_core_scc=0
+2026-12-04T09:25:45.8602242Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=0
+2026-12-04T09:25:45.8602557Z boundary states=13 core=4 mixed_rank_edges=2 no_core_scc=0
+2026-12-04T09:25:45.8602875Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=0
+2026-12-04T09:25:45.8603188Z boundary states=1 core=1 mixed_rank_edges=0 no_core_scc=0
+2026-12-04T09:25:45.8603498Z boundary states=21 core=6 mixed_rank_edges=4 no_core_scc=1
+2026-12-04T09:25:45.8603835Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=12
+2026-12-04T09:25:45.8604157Z boundary states=21 core=6 mixed_rank_edges=8 no_core_scc=0
+2026-12-04T09:25:45.8604834Z boundary states=13 core=4 mixed_rank_edges=2 no_core_scc=1
+2026-12-04T09:25:45.8605153Z boundary states=21 core=6 mixed_rank_edges=7 no_core_scc=0
+2026-12-04T09:25:45.8605484Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=0
+2026-12-04T09:25:45.8605795Z boundary states=21 core=6 mixed_rank_edges=8 no_core_scc=0
+2026-12-04T09:25:45.8606114Z boundary states=9 core=3 mixed_rank_edges=0 no_core_scc=4
+2026-12-04T09:25:45.8606634Z boundary states=21 core=6 mixed_rank_edges=7 no_core_scc=0
+2026-12-04T09:25:45.8606842Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=8
+2026-12-04T09:25:45.8607053Z boundary states=21 core=6 mixed_rank_edges=8 no_core_scc=0
+2026-12-04T09:25:45.8607260Z boundary states=13 core=4 mixed_rank_edges=2 no_core_scc=0
+2026-12-04T09:25:45.8607540Z boundary states=21 core=6 mixed_rank_edges=8 no_core_scc=0
+2026-12-04T09:25:45.8607893Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=0
+2026-12-04T09:25:45.8608211Z boundary states=21 core=6 mixed_rank_edges=8 no_core_scc=0
+2026-12-04T09:25:45.8608530Z boundary states=5 core=2 mixed_rank_edges=0 no_core_scc=1
+2026-12-04T09:25:45.8608852Z boundary states=21 core=6 mixed_rank_edges=8 no_core_scc=0
+2026-12-04T09:25:45.8609174Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=0
+2026-12-04T09:25:45.8609381Z boundary states=21 core=6 mixed_rank_edges=8 no_core_scc=0
+2026-12-04T09:25:45.8609595Z boundary states=13 core=4 mixed_rank_edges=2 no_core_scc=0
+2026-12-04T09:25:45.8609801Z boundary states=21 core=6 mixed_rank_edges=8 no_core_scc=0
+2026-12-04T09:25:45.8610007Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=0
+2026-12-04T09:25:45.8610212Z boundary states=21 core=6 mixed_rank_edges=8 no_core_scc=0
+2026-12-04T09:25:45.8610418Z boundary states=9 core=3 mixed_rank_edges=0 no_core_scc=0
+2026-12-04T09:25:45.8610625Z boundary states=21 core=6 mixed_rank_edges=8 no_core_scc=0
+2026-12-04T09:25:45.8610832Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=0
+2026-12-04T09:25:45.8611041Z boundary states=21 core=6 mixed_rank_edges=8 no_core_scc=0
+2026-12-04T09:25:45.8611249Z boundary states=13 core=4 mixed_rank_edges=2 no_core_scc=0
+2026-12-04T09:25:45.8611488Z boundary states=21 core=6 mixed_rank_edges=8 no_core_scc=0
+2026-12-04T09:25:45.8611692Z boundary states=17 core=5 mixed_rank_edges=4 no_core_scc=0
+2026-12-04T09:25:45.8611898Z boundary states=21 core=6 mixed_rank_edges=8 no_core_scc=0
+2026-12-04T09:25:45.8612111Z boundary states=45 core=6 mixed_rank_edges=0 no_core_scc=33
+2026-12-04T09:25:45.8612292Z ok
+2026-12-04T09:25:45.8612356Z 
+2026-12-04T09:25:45.8612499Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
