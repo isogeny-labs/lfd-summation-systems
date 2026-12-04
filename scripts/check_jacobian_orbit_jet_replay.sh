@@ -251,3 +251,28 @@ test "$(sed -n '132p' "$replayOut/target-crt-matrices.txt")" = 'H(alpha=1)'
 test "$(sed -n '263p' "$replayOut/target-crt-matrices.txt")" = 'C=H(alpha=1)^-1'
 test "$(grep -Ec '^[01]{130}$' "$replayOut/target-crt-matrices.txt")" -eq 390
 test "$(tail -n 1 "$replayOut/target-crt-matrices.txt")" = 'PASS: exact CRT congruence and matched controls'
+
+# Separate deterministic PLU qualification; preceding frozen checks unchanged.
+pluSource=docs/session-logs/2026-12-04-jacobian-target-plu.rs
+pluInput=docs/session-logs/2026-12-04-jacobian-target-crt-matrices.txt
+test "$(git hash-object "$pluSource")" = cf9479d3f42b83bf501bd337d6d54d6faa162508
+test "$(git hash-object "$pluInput")" = 5eb2fbcdaf21a30c020d266fce1f66ea2889de5d
+sha256sum "$pluSource" "$pluInput" > "$replayOut/target-plu-input.sha256"
+pluCompile=0
+rustc +1.85.1 --edition=2021 -C opt-level=2 -C overflow-checks=yes -D warnings \
+  "$pluSource" -o "$replayOut/target-plu" > "$replayOut/target-plu-compile.log" 2>&1 || pluCompile=$?
+printf '%s\n' "$pluCompile" > "$replayOut/target-plu-compile-status.txt"
+cat "$replayOut/target-plu-compile.log"
+pluRun=not-run
+if [ "$pluCompile" -eq 0 ]; then
+  pluRun=0
+  timeout 120s "$replayOut/target-plu" "$pluInput" > "$replayOut/target-plu-factors.txt" 2> "$replayOut/target-plu-stderr.log" || pluRun=$?
+  cat "$replayOut/target-plu-stderr.log"
+  cat "$replayOut/target-plu-factors.txt"
+fi
+printf '%s\n' "$pluRun" > "$replayOut/target-plu-run-status.txt"
+sha256sum "$replayOut"/target-plu-*.log "$replayOut"/target-plu-*.txt > "$replayOut/target-plu-outputs.sha256"
+cat "$replayOut/target-plu-input.sha256" "$replayOut/target-plu-outputs.sha256"
+test "$pluCompile" -eq 0
+test "$pluRun" -eq 0
+test "$(tail -n 1 "$replayOut/target-plu-factors.txt")" = 'PASS: deterministic PLU lift qualification; no Jacobian verdict'
