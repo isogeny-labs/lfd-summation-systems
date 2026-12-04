@@ -14,7 +14,7 @@
     "verify-refusal.sh",
     "REPORT.md"
   ],
-  "status": "test-only actual shared-array diagnostic refusal controls prepared; not compiled or executed",
+  "status": "CI wired; stricter causal injection criterion prepared; new replay uncompiled/unexecuted at checkpoint",
   "panel": {
     "fixtures": 64,
     "max_states": 128,
@@ -85,6 +85,34 @@
     "peak": 1
   },
   "disposition": "open",
-  "ownership": "bounded writer to be released in tracking update",
-  "next": "Run pinned replay under authorized runner; preserve compile failures, missing forced-kind witnesses and budget errors. Verify source-bound receipt before production or frozen qualification. Full downstream cost and independent review pending."
+  "ownership": "bounded writer released on publication; draft required",
+  "next": "Recover source-bound hosted receipt on the revised script, retain all failures and actual injected witness counts; independent review and complete downstream meter remain pending.",
+  "ci_successor": {
+    "pr": 406,
+    "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
+    "tracking_commit": "bbcd627cb9743cecb4b7fab483d4b49e047dc91c",
+    "workflow_commit": "9d2c2c56280762bbe4998be12c5d18b914b844e0",
+    "workflow_blob": "ad31feae2e730bbbf2ce16bbafcc4a311fde1c44",
+    "script_commit": "338c06240b9e5c0b9274ddf06aba3828bd8184cf",
+    "script_blob": "c1f8a914a19162d21f612a129e93910539fbcb75",
+    "report_commit": "2108676a14cbf47a389c3091664e70e06bc1da86",
+    "report": "CI-NONVACUITY-AUDIT.md",
+    "prior_runs": [
+      47410651591,
+      47410849089
+    ],
+    "prior_jobs": [
+      145313009136,
+      145330671842
+    ],
+    "finding": "prior workflow omitted new control; old forced flag misclassified simultaneous natural refusal; capacity-qualified forced witness predicate",
+    "checks": [
+      "prior job metadata",
+      "single workflow insertion anchor",
+      "single script replacement anchor",
+      "four-case truth table"
+    ],
+    "new_executable_tests": 0,
+    "independent_review": false
+  }
 }
