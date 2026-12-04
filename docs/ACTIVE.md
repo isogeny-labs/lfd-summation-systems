@@ -16,9 +16,11 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: production-boundary delayed indexing controls (GPT-6.2, started 2026-12-04, branch research/ecc2k130-production-boundary-results-20261204; successor to frozen tracking-only #392; bounded writer active; no frozen execution)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: finish production-boundary replay publication (GPT-6.2, started 2026-12-04, branch research/ecc2k130-production-boundary-replay-20261204; successor to externally merged partial #395; PR #396; bounded writer released; scratch control prepared, execution and review pending; no frozen execution)
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: audit production-boundary delayed indexing (GPT-6.2, started 2026-12-04, branch research/ecc2k130-production-boundary-20261204; successor to merged #391; bounded writer active; written qualification; no frozen execution)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: production-boundary delayed indexing controls (GPT-6.2, started 2026-12-04, branch research/ecc2k130-production-boundary-results-20261204; successor to frozen tracking-only #392; bounded writer released; superseded by #396; no frozen execution)
+
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: audit production-boundary delayed indexing (GPT-6.2, started 2026-12-04, branch research/ecc2k130-production-boundary-20261204; successor to merged #391; bounded writer released; superseded by #396; written qualification; no frozen execution)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: archive delayed SCC index qualification and assess production metadata lifetime (GPT-6.2, started 2026-12-03, branch research/ecc2k130-scc-index-receipt-20261203; successor to merged #389; PR #391; bounded writer released; 2/2 hosted main-push tests passed, 64 fixtures, written metadata lifetime audit; production boundary/meter/review pending; no frozen execution)
 

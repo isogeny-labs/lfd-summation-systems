@@ -350,6 +350,9 @@ jobs:
           cat "$old" "$control" > "$RUNNER_TEMP/delayed-index.rs"
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$RUNNER_TEMP/delayed-index.rs" -o "$RUNNER_TEMP/ecc2k130-delayed-index"
           timeout 90s "$RUNNER_TEMP/ecc2k130-delayed-index" delayed_index_controls:: --nocapture --test-threads=1
+      - name: ECC2K production boundary small controls (no frozen graphs)
+        timeout-minutes: 3
+        run: bash research/ecc2k130-nongalois-followup/sign-order31-production-boundary-20261204/verify.sh
       - name: ECC2K matched replacement fold small controls (no frozen graphs)
         timeout-minutes: 3
         run: |
