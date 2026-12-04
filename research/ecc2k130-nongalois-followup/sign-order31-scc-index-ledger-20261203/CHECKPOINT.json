@@ -1,0 +1,58 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 385,
+  "predecessor": 383,
+  "base": "554fc6fa2fa7aeb908a6e376e11d4549a37a4427",
+  "date": "2026-12-03",
+  "prior_closures": [
+    84,
+    159,
+    176
+  ],
+  "status": "written conditional indexing proof and event ledger; not implemented or executed",
+  "source": {
+    "report_blob": "11299bc6f98d2b9d2520b22d7b84abd263058dd4",
+    "actual_carry_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "forward_control_blob": "0d221379634bd9a35bce1e2e1df26220d85e71cb",
+    "prior_checkpoint_blob": "f8db5c6f780e694e5938c0d25b3258f318bfd135",
+    "census_blob": "f95cb4ac531a7ea3187a6acf80a522a6f12284bf"
+  },
+  "cost": {
+    "row": [
+      3,
+      0,
+      7
+    ],
+    "n": 137241,
+    "p": 89251,
+    "c": 1080,
+    "cap": 20000000,
+    "index_subtotal": "9c",
+    "index_units": 9720,
+    "core_list_payload_bytes": 4320,
+    "two_charge_with_index": 188222,
+    "two_charge_residual": "93704-5a",
+    "three_charge_with_index": 277473,
+    "three_charge_residual": "4453-5a",
+    "three_charge_refusal_a_min": 891,
+    "qualification": "conditional specified event schedule; compound arithmetic, allocation, routing and determinant not fully priced"
+  },
+  "checks": {
+    "manual": "induction, packing bounds, interleaved SCC example, empty/no-core and rank-zero cases, integer arithmetic",
+    "local_tests": 0,
+    "random_seeds": [],
+    "independent_review": false
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "exact_version": "unknown",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "ownership": "bounded writer released after final publication",
+  "frozen_execution": false,
+  "paid_compute": false,
+  "disposition": "open",
+  "next": "Implement matched bounded Rust SCC-local index controls versus source-pinned actual-carry global-ID oracle; 64 deterministic fixtures, 128 states, 90 seconds; prove destructive boundary and exact event count/one-below refusal; then complete downstream meter before admission."
+}
