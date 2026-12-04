@@ -220,3 +220,34 @@ cat "$replayOut/e8-run.log"
 test "$(tail -n 1 "$replayOut/e8-run.log")" = 'PASS: E8 rational chart addition and first-jet controls; no theta rank or Jacobian verdict'
 sha256sum "$replayOut"/e8-*.log "$replayOut"/e8-*.txt > "$replayOut/e8-outputs.sha256"
 cat "$replayOut/e8-input.sha256" "$replayOut/e8-outputs.sha256"
+
+# Actual target CRT replay; no changes to preceding frozen controls.
+crtSource=docs/session-logs/2026-12-04-jacobian-target-mod2.rs
+crtInput=experiments/ecc2k130-weil-factor/explicit_ppav.json
+test "$(git hash-object "$crtSource")" = 99265f765b38e4d11ffae451941b37acc3f13ef0
+test "$(git hash-object "$crtInput")" = 8b81c7415eafe7dc98d05ba4b84bd616a13b5333
+sha256sum "$crtSource" "$crtInput" > "$replayOut/target-crt-input.sha256"
+compileStatus=0
+rustc +1.85.1 --edition=2021 -C opt-level=2 -C overflow-checks=yes -D warnings \
+    "$crtSource" -o "$replayOut/target-crt" > "$replayOut/target-crt-compile.log" 2>&1 || compileStatus=$?
+printf '%s\n' "$compileStatus" > "$replayOut/target-crt-compile-status.txt"
+cat "$replayOut/target-crt-compile.log"
+if [ "$compileStatus" -eq 0 ]; then
+  runStatus=0
+  timeout 120s "$replayOut/target-crt" "$crtInput" > "$replayOut/target-crt-matrices.txt" 2> "$replayOut/target-crt-stderr.log" || runStatus=$?
+  printf '%s\n' "$runStatus" > "$replayOut/target-crt-run-status.txt"
+  cat "$replayOut/target-crt-stderr.log"
+  cat "$replayOut/target-crt-matrices.txt"
+else
+  printf 'not-run\n' > "$replayOut/target-crt-run-status.txt"
+fi
+sha256sum "$replayOut"/target-crt-*.log "$replayOut"/target-crt-*.txt > "$replayOut/target-crt-outputs.sha256"
+cat "$replayOut/target-crt-input.sha256" "$replayOut/target-crt-outputs.sha256"
+test "$compileStatus" -eq 0
+test "$runStatus" -eq 0
+test "$(wc -l < "$replayOut/target-crt-matrices.txt")" -eq 394
+test "$(sed -n '1p' "$replayOut/target-crt-matrices.txt")" = 'H(alpha=0)'
+test "$(sed -n '132p' "$replayOut/target-crt-matrices.txt")" = 'H(alpha=1)'
+test "$(sed -n '263p' "$replayOut/target-crt-matrices.txt")" = 'C=H(alpha=1)^-1'
+test "$(grep -Ec '^[01]{130}$' "$replayOut/target-crt-matrices.txt")" -eq 390
+test "$(tail -n 1 "$replayOut/target-crt-matrices.txt")" = 'PASS: exact CRT congruence and matched controls'
