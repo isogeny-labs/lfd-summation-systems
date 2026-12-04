@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released on publication; draft required",
-  "next": "Review diagnostic control evidence boundary before production qualification; seven archived negative keys retained.",
+  "next": "Independent review of guard/store ledger, then small later-budget-error boundary qualification; preserve seven archived capacity negatives. No frozen execution.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -139,5 +139,36 @@
     "job_conclusion": "failure at separate publication guard",
     "scope": "scratch diagnostic only",
     "review": false
+  },
+  "budget_boundary": {
+    "pr": 410,
+    "report_commit": "41cbf865b80e6978fb6204cd9a000b840ab99c74",
+    "report_blob": "d05b0207865aa31b1703e1005ddd50bf1d578d7b",
+    "census_commit": "7702125b435df2dfbe67700a894fd2d6e256644c",
+    "census_blob": "f95cb4ac531a7ea3187a6acf80a522a6f12284bf",
+    "rows": 256,
+    "k3_nonzero": 106,
+    "capacity_fit": 99,
+    "upper_bound_over_cap": 1,
+    "largest": {
+      "key": [
+        3,
+        0,
+        7
+      ],
+      "W": 19580832,
+      "c": 1080,
+      "p": 89251,
+      "q": 234448,
+      "e": 1994229,
+      "guard": 324779,
+      "store": 179582,
+      "required": 20085193,
+      "deficit": 85193
+    },
+    "status": "exact conditional exclusion of successful completion under scratch enabled guard/store schedule; not an observed cap stop or universal lower bound",
+    "new_tests": 0,
+    "independent_review": false,
+    "source": "BUDGET-BOUNDARY-AUDIT.md"
   }
 }
