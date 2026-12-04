@@ -1,0 +1,90 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 404,
+  "tracking_commit": "df1df94c0ff6c5934037e4a53881d6269197612c",
+  "source_main": "43c011a574a56a9a8b356fb975af5685b7640955",
+  "predecessor_pr": 402,
+  "source_blobs": {
+    "actual_carry": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "prior_checkpoint": "9ffc9320129b8e98b5bac8100c5c7b4af9384a55",
+    "script": "11b6a20b2f29aae2cf2a80e9090d96672a2d118e",
+    "report": "fcf52f904ed36eb56ac91cf10af1e3910ab21399"
+  },
+  "evidence": [
+    "verify-refusal.sh",
+    "REPORT.md"
+  ],
+  "status": "test-only actual shared-array diagnostic refusal controls prepared; not compiled or executed",
+  "panel": {
+    "fixtures": 64,
+    "max_states": 128,
+    "forced_kinds": [
+      "Core",
+      "Arm",
+      "Project"
+    ],
+    "natural_expected_not_measured": [
+      49,
+      15
+    ],
+    "archived_negative_keys": [
+      [
+        3,
+        8,
+        4
+      ],
+      [
+        3,
+        9,
+        4
+      ],
+      [
+        3,
+        10,
+        4
+      ],
+      [
+        3,
+        11,
+        4
+      ],
+      [
+        3,
+        11,
+        5
+      ],
+      [
+        3,
+        11,
+        6
+      ],
+      [
+        3,
+        11,
+        7
+      ]
+    ],
+    "seed_manifest": []
+  },
+  "validation": {
+    "unique_rewrite_anchors": 8,
+    "new_tests_executed": 0,
+    "command": "bash research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/verify-refusal.sh",
+    "toolchain": "Rust 1.90.0",
+    "blocker": "rustc/gh absent from PATH; git ls-remote exit 128 DNS github.com; authorized hosted execution not yet run",
+    "independent_review": false
+  },
+  "cap": 20000000,
+  "frozen_execution": false,
+  "paid_compute": false,
+  "standing": "proposal",
+  "runtime": {
+    "model": "GPT-6.2 family",
+    "effort": "unknown",
+    "agent_cap": "unknown",
+    "peak": 1
+  },
+  "disposition": "open",
+  "ownership": "bounded writer to be released in tracking update",
+  "next": "Run pinned replay under authorized runner; preserve compile failures, missing forced-kind witnesses and budget errors. Verify source-bound receipt before production or frozen qualification. Full downstream cost and independent review pending."
+}
