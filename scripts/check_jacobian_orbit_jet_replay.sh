@@ -299,10 +299,41 @@ fi
 printf '%s\n' "$hRun" > "$replayOut/exact-h-run-status.txt"
 sha256sum "$replayOut"/exact-h-*.log "$replayOut"/exact-h-*.txt > "$replayOut/exact-h-outputs.sha256"
 cat "$replayOut/exact-h-input.sha256" "$replayOut/exact-h-outputs.sha256"
+# v1 is a preserved negative regression: its mixed pivot assertion is false.
+test "$hCompile" -eq 0
+test "$hRun" -eq 101
+grep -F '2026-12-04-jacobian-target-exact-h.rs:211:5' "$replayOut/exact-h-run.log"
+grep -F 'assertion `left == right` failed' "$replayOut/exact-h-run.log"
+test ! -e "$replayOut/exact-h-matrix.txt"
+test ! -e "$replayOut/exact-h-principal.txt"
+
+# Corrected v2 gate; same input, caps and external principal digest acceptance.
+# Exact H reconstruction and principal-form digest, separate from frozen checks.
+hSource=docs/session-logs/2026-12-04-jacobian-target-exact-h-v2.rs
+hInput=experiments/ecc2k130-weil-factor/explicit_ppav.json
+hCRT=docs/session-logs/2026-12-04-jacobian-target-crt-matrices.txt
+test "$(git hash-object "$hSource")" = e7333c0a18fe38f1cd424ba74988ba7bf5dd6e3b
+test "$(git hash-object "$hInput")" = 8b81c7415eafe7dc98d05ba4b84bd616a13b5333
+test "$(git hash-object "$hCRT")" = 5eb2fbcdaf21a30c020d266fce1f66ea2889de5d
+sha256sum "$hSource" "$hInput" "$hCRT" > "$replayOut/exact-h-v2-input.sha256"
+hCompile=0
+rustc +1.85.1 --edition=2021 -D warnings -C overflow-checks=yes -C opt-level=2 \
+  "$hSource" -o "$replayOut/exact-h-v2" > "$replayOut/exact-h-v2-compile.log" 2>&1 || hCompile=$?
+printf '%s\n' "$hCompile" > "$replayOut/exact-h-v2-compile-status.txt"
+cat "$replayOut/exact-h-v2-compile.log"
+hRun=not-run
+if [ "$hCompile" -eq 0 ]; then
+  hRun=0
+  (ulimit -v 524288; timeout 120s "$replayOut/exact-h-v2" "$hInput" "$hCRT" "$replayOut") > "$replayOut/exact-h-v2-run.log" 2>&1 || hRun=$?
+  cat "$replayOut/exact-h-v2-run.log"
+fi
+printf '%s\n' "$hRun" > "$replayOut/exact-h-v2-run-status.txt"
+sha256sum "$replayOut"/exact-h-v2-*.log "$replayOut"/exact-h-v2-*.txt > "$replayOut/exact-h-v2-outputs.sha256"
+cat "$replayOut/exact-h-v2-input.sha256" "$replayOut/exact-h-v2-outputs.sha256"
 test "$hCompile" -eq 0
 test "$hRun" -eq 0
-test "$(wc -l < "$replayOut/exact-h-matrix.txt")" -eq 130
-test "$(wc -l < "$replayOut/exact-h-principal.txt")" -eq 260
-test "$(sha256sum "$replayOut/exact-h-principal.txt" | cut -d' ' -f1)" = 4ab7dd31504657e5ad4f180a96dbd9e5838d4cfaeb9c7fe7fccde26b988b94a4
-test "$(tail -n 1 "$replayOut/exact-h-run.log")" = 'PASS: exact H reconstruction internal checks; external principal digest required'
+test "$(wc -l < "$replayOut/exact-h-v2-matrix.txt")" -eq 130
+test "$(wc -l < "$replayOut/exact-h-v2-principal.txt")" -eq 260
+test "$(sha256sum "$replayOut/exact-h-v2-principal.txt" | cut -d' ' -f1)" = 4ab7dd31504657e5ad4f180a96dbd9e5838d4cfaeb9c7fe7fccde26b988b94a4
+test "$(tail -n 1 "$replayOut/exact-h-v2-run.log")" = 'PASS: exact H reconstruction internal checks; external principal digest required'
 echo 'PASS: exact H reconstruction and archived principal digest; no Jacobian verdict'
