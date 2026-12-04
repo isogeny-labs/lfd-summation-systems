@@ -50,6 +50,7 @@ impl Z {
     }
     fn positive(self)->bool {self.0.iter().rev().find(|&&x|x!=0).is_some_and(|&x|x>0)}
     fn parity(self)->u8 {self.0[0].rem_euclid(2) as u8}
+    fn residue(self,p:i64)->i64 {self.0.iter().rev().fold(0i64,|r,&x|(r*(B as i64%p)+x).rem_euclid(p))}
     fn decimal(self)->String{
         if self==ZERO{return "0".to_string()}
         let neg=!self.positive();
@@ -108,6 +109,30 @@ fn controls(){
     assert_eq!(mul_small([ZERO,Z::dec("1")],[0,1]),[Z::dec("-2"),Z::dec("-1")]);
     assert!(Z::dec("132").div(131).is_none());
 }
+// Independent field determinant over the three inert primes 3,5,13.
+// Finite-field checks are not an exact determinant proof.
+fn det_mod(h:&[Vec<Pair>],p:i64)->[i64;2]{
+    let mul=|a:[i64;2],b:[i64;2]|[
+        (a[0]*b[0]-2*a[1]*b[1]).rem_euclid(p),
+        (a[0]*b[1]+a[1]*b[0]-a[1]*b[1]).rem_euclid(p)];
+    let one=[1,0];let zero=[0,0];
+    assert!((0..p).all(|x|(x*x+x+2)%p!=0));
+    let mut a:Vec<Vec<[i64;2]>>=h.iter().map(|r|r.iter().map(|x|[x[0].residue(p),x[1].residue(p)]).collect()).collect();
+    let n=a.len();let mut d=one;
+    for k in 0..n{
+        let Some(i)=(k..n).find(|&i|a[i][k]!=zero) else{return zero};
+        if i!=k{a.swap(i,k);d=mul(d,[p-1,0]);}
+        let pivot=a[k][k];d=mul(d,pivot);
+        let inv=(0..p).flat_map(|x|(0..p).map(move|y|[x,y])).find(|&x|mul(x,pivot)==one).unwrap();
+        let row=a[k].clone();
+        for r in a.iter_mut().skip(k+1){
+            let f=mul(r[k],inv);
+            for j in k..n{let x=mul(f,row[j]);r[j]=[(r[j][0]-x[0]).rem_euclid(p),(r[j][1]-x[1]).rem_euclid(p)];}
+            assert_eq!(r[k],zero);
+        }
+    }
+    d
+}
 fn omega(h:&[Vec<Pair>],i:usize,j:usize)->Z{
     let [a,b]=h[i%N][j%N];
     match(i/N,j/N){(0,0)=>b,(0,1)=>a.sub(b),(1,0)=>a.scale(-1),(1,1)=>b.scale(2),_=>unreachable!()}
@@ -161,6 +186,15 @@ fn main(){
     assert_eq!(v.len(),2*N);
     let v:Vec<i128>=v.iter().map(|x|x.parse().unwrap()).collect();
     assert_eq!(v[0],1);assert!(v.iter().all(|&x|(0..DEG).contains(&x)));
+    for p in [3,5,13]{
+        assert_eq!(det_mod(&h,p),[(DEG%p as i128) as i64,0]);
+        let one=[Z::dec("1"),ZERO];
+        let zero=[ZERO;2];
+        assert_eq!(det_mod(&[vec![one,zero],vec![zero,one]],p),[1,0]);
+        assert_eq!(det_mod(&[vec![one,one],vec![one,one]],p),[0,0]);
+        println!("det_mod_{p}=passed");
+    }
+    let wrong_coordinate=(0..2*N).find(|&j|(0..2*N).any(|i|omega(&h,i,j).div(DEG).is_none())).expect("no off-kernel coordinate");
     let mut mixed=vec![ZERO;2*N];
     let mut wrong=false;
     for i in 0..2*N{
@@ -170,8 +204,8 @@ fn main(){
             assert_eq!(o,omega(&h,j,i).scale(-1));
             x=x.add(o.scale(val));
         }
-        // Add one to an actual off-kernel coordinate (0).
-        wrong |= x.add(omega(&h,i,0)).div(DEG).is_none();
+        // Add one to the first actual off-kernel coordinate.
+        wrong |= x.add(omega(&h,i,wrong_coordinate)).div(DEG).is_none();
         mixed[i]=x.div(DEG).expect("off-kernel input");
     }
     assert_eq!(mixed[0],ZERO);assert!(wrong,"wrong generator was not rejected");
