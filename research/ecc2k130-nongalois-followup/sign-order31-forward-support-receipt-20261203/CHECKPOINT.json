@@ -1,0 +1,80 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 383,
+  "predecessor": 382,
+  "base": "fd7dcdb9eb37103c7b3712721961f72a5362c1b9",
+  "prior_closures": [
+    84,
+    159,
+    176
+  ],
+  "date": "2026-12-03",
+  "status": "hosted small orientation qualification passed; conditional written capture schedule exclusions",
+  "source": {
+    "tested_head": "389a8c35ebc26cc45bc758911d5be5b691b0d158",
+    "actual_carry_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "control_blob": "0d221379634bd9a35bce1e2e1df26220d85e71cb",
+    "actual_carry_sha256": "b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090",
+    "control_sha256": "a617f106c7eb5d0886ad065651648f1eb203ffe109d41376ef495ea95a59b33c",
+    "census_blob": "f95cb4ac531a7ea3187a6acf80a522a6f12284bf",
+    "receipt_blob": "7d446c1b980a2f40b511b7a6598bbb177e6858e7",
+    "report_blob": "7954ebf1fc5055612df0b2c5bafdfcb7b5041f80"
+  },
+  "qualification": {
+    "run": 47260313871,
+    "job": 144797952118,
+    "step": 36,
+    "tests_passed": 1,
+    "failed": 0,
+    "filtered": 12,
+    "fixtures": 64,
+    "asymmetric_bc": 35,
+    "asymmetric_bnc": 31,
+    "asymmetric_both": 30,
+    "asymmetric_either": 36,
+    "asymmetric_neither": 28,
+    "overall_ci": "failure at separate publication guard step 41",
+    "rust": "1.90.0",
+    "new_local_tests": 0,
+    "random_seeds": []
+  },
+  "limits": {
+    "graph_visits": 20000000,
+    "states": 200000,
+    "edges_per_array": 2000000,
+    "small_states": 128,
+    "seconds": 90
+  },
+  "cost": {
+    "key": [
+      3,
+      0,
+      7
+    ],
+    "n": 137241,
+    "p": 89251,
+    "prefix": 19580832,
+    "residual": "281926-5a",
+    "record_payload_bits": 39,
+    "record_payload_bytes": 714008,
+    "append_plus_visit": 178502,
+    "residual_after_two": "103424-5a",
+    "append_visit_write": 267753,
+    "residual_after_three": "14173-5a",
+    "three_charge_refusal_a_min": 2835,
+    "two_charge_plus_n_excess_min": 33817,
+    "three_charge_plus_n_excess_min": 123068
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "ownership": "bounded writer released upon final publication",
+  "frozen_execution": false,
+  "paid_compute": false,
+  "independent_review": false,
+  "disposition": "open",
+  "next": "qualify producer-local SCC index assignment during existing discovery with explicit incremental meter, small orientation controls and complete determinant ledger; no frozen admission"
+}
