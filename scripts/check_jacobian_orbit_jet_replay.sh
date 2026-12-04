@@ -192,3 +192,31 @@ cat "$replayOut/ppav-run.log"
 test "$(tail -n 1 "$replayOut/ppav-run.log")" = 'PASS: exact unit and local generator replay; no Jacobian verdict'
 sha256sum "$replayOut"/ppav-*.log "$replayOut"/ppav-*.txt > "$replayOut/ppav-outputs.sha256"
 cat "$replayOut/ppav-input.sha256" "$replayOut/ppav-outputs.sha256"
+
+# Separate E8 small arithmetic control; preceding frozen contracts unchanged.
+e8Source=docs/session-logs/2026-12-03-jacobian-e8-jet-controls.rs
+e8Proof=docs/session-logs/2026-12-03-jacobian-e8-explicit-coframe.md
+test "$(git hash-object "$e8Source")" = 40bce64ba9436d129a73e512ebd6979cae26357d
+test "$(git hash-object "$e8Proof")" = 39ef3da787407ad9140059ffdcf5eaca16c68ac9
+sha256sum "$e8Source" "$e8Proof" > "$replayOut/e8-input.sha256"
+if rustc +1.85.1 --edition=2021 -D warnings -C overflow-checks=yes -C opt-level=2 \
+    "$e8Source" -o "$replayOut/e8-jet" > "$replayOut/e8-compile.log" 2>&1; then
+  printf '0\n' > "$replayOut/e8-compile-status.txt"
+else
+  status=$?
+  printf '%s\n' "$status" > "$replayOut/e8-compile-status.txt"
+  cat "$replayOut/e8-compile.log"
+  exit "$status"
+fi
+if timeout 120s "$replayOut/e8-jet" > "$replayOut/e8-run.log" 2>&1; then
+  printf '0\n' > "$replayOut/e8-run-status.txt"
+else
+  status=$?
+  printf '%s\n' "$status" > "$replayOut/e8-run-status.txt"
+  cat "$replayOut/e8-run.log"
+  exit "$status"
+fi
+cat "$replayOut/e8-run.log"
+test "$(tail -n 1 "$replayOut/e8-run.log")" = 'PASS: E8 rational chart addition and first-jet controls; no theta rank or Jacobian verdict'
+sha256sum "$replayOut"/e8-*.log "$replayOut"/e8-*.txt > "$replayOut/e8-outputs.sha256"
+cat "$replayOut/e8-input.sha256" "$replayOut/e8-outputs.sha256"
