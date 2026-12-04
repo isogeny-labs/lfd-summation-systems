@@ -1,0 +1,21 @@
+# LFD-ECC2K130-JACOBIAN — deterministic PLU qualification
+## What was done
+2026-12-04. Main base 43c011a574a56a9a8b356fb975af5685b7640955. #165/#168/#173/#399/#401 verified merged; #401 proof present on main; exact open-lead PR search empty and ACTIVE bounded writer released. New dedicated tracking-first draft #403, initial commit d05f18da98012b0b69a44a9ec4750727aa569348. No other lead modified. The new [Rust checker](2026-12-04-jacobian-target-plu.rs) commit a06892b279c6f00dab1e433eff5f766534c14608 blob cf9479d3f42b83bf501bd337d6d54d6faa162508 implements the four-factor construction from the bounded PLU proof. The archived matrix input blob is 5eb2fbcdaf21a30c020d266fce1f66ea2889de5d (prior SHA256 87eff42c9aa6bc29a4f36cc7a2286c96e1cdd805c7654eff33c4a874f2537d15; not recomputed here).
+ 
+Algorithm: use the first nonzero available pivot in each column, exchange previously populated L row prefixes when pivoting, then record binary elimination multipliers. Check QC=LV and the triangular shapes. Invert Q's row map, decompose each cycle into two reflections, check t[s[i]]=Q_inverse[i] and both involution identities. Lift each disjoint transposition to the determinant-one block of #401; check its determinant by ring multiplication. Lift L,V using alpha, form U=(S'T')(L'V'), check both CRT components against I,C and the exact weight bound 196n. Check input H1 C=C H1=I and H0=H1^t. Dump row maps, binary L,V, actual U coefficient pairs and maxima for U and direct beta I+alpha C. No H integer minors yet. The direct lift is a comparison, not presumed unimodular.
+ 
+Matched controls specified in code: all 512 binary 3x3 matrices, using independent exhaustive nonzero-vector kernel testing (168 invertible, 344 singular expected); target mutation of one lower-triangular bit, duplicated target row singularity; exact block determinant, CRT and cycle order assertions. Deterministic exhaustive controls, no random draws or seed. The factorization proof relies on Q row-map orientation and prior L-prefix swaps; checking only the final residue would not establish the advertised determinant-one construction. No numerical values reported before execution.
+ 
+## Reproduction and limits
+Separate append-only hosted replay gate at 82636ec9f8a12813f162054b7b053842bbe60ad9, script blob dfdc1b179d5a28e7451cbdb4117b8086c163b9b3; all prior frozen steps unchanged. Gate pins source and input Git blob hashes, records SHA256 and compile/run exit statuses, preserves stdout/stderr and uses the existing 120 s qualification timeout.
+ 
+    rustc +1.85.1 --edition=2021 -C opt-level=2 -C overflow-checks=yes -D warnings docs/session-logs/2026-12-04-jacobian-target-plu.rs -o /tmp/target-plu
+    timeout 120s /tmp/target-plu docs/session-logs/2026-12-04-jacobian-target-crt-matrices.txt
+ 
+Local command -v rustc/cargo found neither, standard rustup paths absent; git ls-remote returned 128 (Could not resolve host: github.com). Connected GitHub publication succeeded. Written source inspection only; compiler, scientific execution, CI, and independent review not claimed at this checkpoint. No benchmark or paid compute. No target verdict.
+ 
+## Custody and scope
+Live AGENTS blob 16dce767a08cc83c1157f1f9f2465051ba118615; docs/AGENTS.md, docs/session-logs/AGENTS.md and scripts/AGENTS.md returned 404. goal_brief read; main ACTIVE f6bbc2fd6eb5425bcbdae17db6990e8ec12912dd. Research-kb repository metadata accessible; exact lead code search empty, org lead-atlas search returned unrelated archived references, live catalog not queried. GPT-6.2; exact build, effort, provider session and worker cap unknown; peak one coordinator, zero delegates; no runtime controls exposed. Workspace #356 was open at preflight; update only same record if compatible.
+ 
+## Open threads
+Retrieve source-bound hosted receipt including unsuccessful runs and full factor output; archive exact stdout/hash, verify independently, then choose direct vs bounded PLU based on actual coefficients and capped multiprecision leading-minor sizes (not lift weight alone). Quotient linearization, evaluatable theta section, independent scientific review and general genus-130 Jacobian realization remain open. Keep draft; no merge requested.
