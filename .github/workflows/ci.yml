@@ -353,6 +353,9 @@ jobs:
       - name: ECC2K production boundary small controls (no frozen graphs)
         timeout-minutes: 3
         run: bash research/ecc2k130-nongalois-followup/sign-order31-production-boundary-20261204/verify.sh
+      - name: ECC2K reverse-array tail layout small controls (no frozen graphs)
+        timeout-minutes: 4
+        run: bash research/ecc2k130-nongalois-followup/sign-order31-tail-layout-20261204/verify-tail.sh
       - name: ECC2K matched replacement fold small controls (no frozen graphs)
         timeout-minutes: 3
         run: |

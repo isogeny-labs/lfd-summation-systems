@@ -1,0 +1,162 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 400,
+  "tracking_commit": "13a65d2eee278953eaedb866d7865fc9148b0483",
+  "source_main": "7702125b435df2dfbe67700a894fd2d6e256644c",
+  "predecessors": [
+    398,
+    396,
+    176,
+    159,
+    84
+  ],
+  "status": "Hosted small controls passed; retrospective archived full-panel capacity audit excludes universal mixed and arm-only layouts; production qualification open",
+  "evidence": [
+    "REPORT.md",
+    "tail_layout.rs",
+    "actual_tail_controls.rs",
+    "verify-tail.sh",
+    "HOSTED-RECEIPT-47345087004.txt",
+    "REFUSAL-AUDIT.md",
+    "RETRY-LEDGER.md"
+  ],
+  "source_blobs": {
+    "actual_carry": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "prior_boundary": "1917aa23c1b69d5a3f53fc486ac1bcd427780fcb"
+  },
+  "tests_executed": 3,
+  "deterministic_patterns": 729,
+  "seed_manifest": [],
+  "toolchain": "Rust 1.90.0",
+  "cap": 20000000,
+  "runtime": {
+    "model": "GPT-6.2 family",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "frozen_execution": false,
+  "paid_compute": false,
+  "independent_review": false,
+  "disposition": "open",
+  "ownership": "bounded writer released on publication",
+  "next": "Independent review of refusal and retry ledger; qualify separately admitted recovery with unchanged controls and seven mandatory negative keys; complete cost certificate before frozen execution.",
+  "recovery_tracking_commit": "8ef8bc14cbf7cd0886b029e3a806d94d11c1b8e8",
+  "prior_workflow": {
+    "id": 47326214971,
+    "conclusion": "failure",
+    "tail_layout_step": "absent"
+  },
+  "actual_fixture_count": 64,
+  "source_anchor_count": 6,
+  "rank_first_exclusion": {
+    "p": 89251,
+    "remaining_before": "4453-5a",
+    "remaining_after": "-84798-5a",
+    "scope": "separate sequential trailer inspection on three-charge ledger only"
+  },
+  "hosted_receipt": {
+    "workflow": 47345087004,
+    "job": 145082776204,
+    "step": 39,
+    "source_head": "b3ba0f1ad6de52c0bf206292ac3f4179e6ca2261",
+    "step_conclusion": "success",
+    "job_conclusion": "failure: later publication-artifact guard",
+    "fit": 49,
+    "refused": 15,
+    "exact_fit": 23,
+    "max_deficit_words": 6,
+    "arm_only_capacity_refusals": 0,
+    "source_sha256": {
+      "actual_carry": "b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090",
+      "tail_layout": "80d9cac4f84ce3371c74c335dfc2a0d0a2aa57b89aec2ce17bdd8eecb3ab2a2d",
+      "actual_tail_controls": "c0582a8bdb1750662534a94dd0109ddd65560b8ead25594467ccce55fcee824c"
+    }
+  },
+  "receipt_tracking_commit": "f58a4e5672e566e573f98bf32561e7a0bcadae04",
+  "archived_capacity_audit": {
+    "source_main": "7702125b435df2dfbe67700a894fd2d6e256644c",
+    "source_path": "research/ecc2k130-nongalois-followup/sign-order31-packed-production-20261202/production-census.csv",
+    "source_blob": "f95cb4ac531a7ea3187a6acf80a522a6f12284bf",
+    "archive_sha256_from_session": "74cf7d37fd2104570748150ecb96f0d058950702ec6a2d9020f8a51f4593dbcd",
+    "report_blob": "360eb56022012d447a07d3cd228957c68d84c7a5",
+    "tracking_commit": "b14cb55c03d9371043061da09c279d213a32a1cf",
+    "rows": 256,
+    "k3_nonzero": 106,
+    "k3_mixed_refusals": 7,
+    "k3_arm_only_refusals": 7,
+    "k3_min_mixed_margin": -20,
+    "k3_min_arm_margin": -8,
+    "k3_keys": [
+      [
+        3,
+        8,
+        4
+      ],
+      [
+        3,
+        9,
+        4
+      ],
+      [
+        3,
+        10,
+        4
+      ],
+      [
+        3,
+        11,
+        4
+      ],
+      [
+        3,
+        11,
+        5
+      ],
+      [
+        3,
+        11,
+        6
+      ],
+      [
+        3,
+        11,
+        7
+      ]
+    ],
+    "k2_nonzero": 106,
+    "k2_mixed_refusals": 6,
+    "k2_arm_only_refusals": 0,
+    "zero_rows": 44,
+    "checks": "two retrospective metadata arithmetic comparisons (header-name Number and positional BigInt); width, unique keys, domain, zero-row checks; no new Rust test execution",
+    "independent_review": false
+  },
+  "refusal_semantics_audit": {
+    "source_head": "edc8868742b7f0bc79089b97cec5ec185de9ea26",
+    "artifact_blob": "993d4aa60f37012877cb72260eb14ec1b2b91db1",
+    "tracking_commit": "6585f5ddb723871df30230b99c551c5e8df80116",
+    "new_tests_executed": 0,
+    "independent_review": false,
+    "result": "scratch per-record atomicity does not qualify projection rollback or fallback; q prefix writes already charged; seven mandatory negative keys pinned in report"
+  },
+  "retry_ledger": {
+    "source_head": "4531872f589a9cce447ccf99d80c62bf304eacc4",
+    "artifact_blob": "2207ec3e92f1cf52d254041bff07d4431af47c35",
+    "tracking_commit": "6f0e0bb5154ecd8d315fd6546feb500b7f6b6c60",
+    "key": [
+      3,
+      0,
+      7
+    ],
+    "n": 137241,
+    "e": 1994229,
+    "entry_cost": 11803549,
+    "attempt_pre_capture": 4537422,
+    "two_prefix_cost": 20878393,
+    "deficit": 878393,
+    "complete_count_only_retry_lower_bound": 24118254,
+    "scope": "hypothetical late refusal, full restart only; not observed capacity failure",
+    "new_tests_executed": 0,
+    "independent_review": false
+  }
+}
