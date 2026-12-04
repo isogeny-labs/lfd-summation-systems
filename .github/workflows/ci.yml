@@ -337,6 +337,19 @@ jobs:
           cat "$old" "$control" > "$RUNNER_TEMP/forward-support.rs"
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$RUNNER_TEMP/forward-support.rs" -o "$RUNNER_TEMP/ecc2k130-forward-support"
           timeout 90s "$RUNNER_TEMP/ecc2k130-forward-support" forward_support_controls:: --nocapture --test-threads=1
+      - name: ECC2K delayed SCC index small controls (no frozen graphs)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          old=research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+          control=research/ecc2k130-nongalois-followup/sign-order31-scc-index-controls-20261203/scc_index_controls.rs
+          test "$(git hash-object "$old")" = df32250cdd61f35ebabcba9c7a8e55bdcb90f512
+          test "$(git hash-object "$control")" = 06d50693803d68b981740245db9a75f7dfd3368e
+          sha256sum "$old" "$control"
+          rustc +1.90.0 --version --verbose
+          cat "$old" "$control" > "$RUNNER_TEMP/delayed-index.rs"
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$RUNNER_TEMP/delayed-index.rs" -o "$RUNNER_TEMP/ecc2k130-delayed-index"
+          timeout 90s "$RUNNER_TEMP/ecc2k130-delayed-index" delayed_index_controls:: --nocapture --test-threads=1
       - name: ECC2K matched replacement fold small controls (no frozen graphs)
         timeout-minutes: 3
         run: |
