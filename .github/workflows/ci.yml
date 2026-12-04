@@ -324,6 +324,19 @@ jobs:
           rustc +1.90.0 --version --verbose
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-shared-index-controls"
           timeout 90s "$RUNNER_TEMP/ecc2k130-shared-index-controls" --nocapture --test-threads=1
+      - name: ECC2K forward CSR provenance small fixtures (no new frozen census)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          old=research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+          control=research/ecc2k130-nongalois-followup/sign-order31-forward-support-20261203/forward_support_controls.rs
+          test "$(git hash-object "$old")" = df32250cdd61f35ebabcba9c7a8e55bdcb90f512
+          test "$(git hash-object "$control")" = 0d221379634bd9a35bce1e2e1df26220d85e71cb
+          sha256sum "$old" "$control"
+          rustc +1.90.0 --version --verbose
+          cat "$old" "$control" > "$RUNNER_TEMP/forward-support.rs"
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$RUNNER_TEMP/forward-support.rs" -o "$RUNNER_TEMP/ecc2k130-forward-support"
+          timeout 90s "$RUNNER_TEMP/ecc2k130-forward-support" forward_support_controls:: --nocapture --test-threads=1
       - name: ECC2K matched replacement fold small controls (no frozen graphs)
         timeout-minutes: 3
         run: |
