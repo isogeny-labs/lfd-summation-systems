@@ -17,7 +17,8 @@
     "actual_tail_controls.rs",
     "verify-tail.sh",
     "HOSTED-RECEIPT-47345087004.txt",
-    "REFUSAL-AUDIT.md"
+    "REFUSAL-AUDIT.md",
+    "RETRY-LEDGER.md"
   ],
   "source_blobs": {
     "actual_carry": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
@@ -39,7 +40,7 @@
   "independent_review": false,
   "disposition": "open",
   "ownership": "bounded writer released on publication",
-  "next": "Independent review of refusal semantics and cumulative meter; separate fallback qualification including first refusal, irreversible writes and all incurred charges; no frozen execution before complete cost evidence.",
+  "next": "Independent review of refusal and retry ledger; qualify separately admitted recovery with unchanged controls and seven mandatory negative keys; complete cost certificate before frozen execution.",
   "recovery_tracking_commit": "8ef8bc14cbf7cd0886b029e3a806d94d11c1b8e8",
   "prior_workflow": {
     "id": 47326214971,
@@ -137,5 +138,25 @@
     "new_tests_executed": 0,
     "independent_review": false,
     "result": "scratch per-record atomicity does not qualify projection rollback or fallback; q prefix writes already charged; seven mandatory negative keys pinned in report"
+  },
+  "retry_ledger": {
+    "source_head": "4531872f589a9cce447ccf99d80c62bf304eacc4",
+    "artifact_blob": "2207ec3e92f1cf52d254041bff07d4431af47c35",
+    "tracking_commit": "6f0e0bb5154ecd8d315fd6546feb500b7f6b6c60",
+    "key": [
+      3,
+      0,
+      7
+    ],
+    "n": 137241,
+    "e": 1994229,
+    "entry_cost": 11803549,
+    "attempt_pre_capture": 4537422,
+    "two_prefix_cost": 20878393,
+    "deficit": 878393,
+    "complete_count_only_retry_lower_bound": 24118254,
+    "scope": "hypothetical late refusal, full restart only; not observed capacity failure",
+    "new_tests_executed": 0,
+    "independent_review": false
   }
 }
