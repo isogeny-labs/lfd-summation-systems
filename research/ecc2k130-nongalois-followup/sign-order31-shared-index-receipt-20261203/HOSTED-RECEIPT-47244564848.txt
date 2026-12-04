@@ -1,0 +1,39 @@
+Workflow 47244564848 job 144744434792 step 35 passed; run cancelled; Python job later failed publication guard.
+Commit-filtered lookup: 3b7943855b0d9a77463d032d523e4b20f6f4e57b
+Selected raw lines:
+2026-12-04T01:34:26.4929151Z HEAD is now at 0fb6c49 Merge 3b7943855b0d9a77463d032d523e4b20f6f4e57b into d47a95e54850b5c2c04ee7b7427d73faf231fd30
+2026-12-04T01:36:49.0500749Z ##[group]Run set -euo pipefail
+2026-12-04T01:36:49.0500995Z [36;1mset -euo pipefail[0m
+2026-12-04T01:36:49.0501406Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-order31-downstream-meter-20261203/shared_index_controls.rs[0m
+2026-12-04T01:36:49.0501921Z [36;1mtest "$(git hash-object "$src")" = bd540214ca710a982c6ac619b5c87e1058a9aea4[0m
+2026-12-04T01:36:49.0502243Z [36;1msha256sum "$src"[0m
+2026-12-04T01:36:49.0502472Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-04T01:36:49.0502924Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-shared-index-controls"[0m
+2026-12-04T01:36:49.0503494Z [36;1mtimeout 90s "$RUNNER_TEMP/ecc2k130-shared-index-controls" --nocapture --test-threads=1[0m
+2026-12-04T01:36:49.0540743Z shell: /usr/bin/bash -e {0}
+2026-12-04T01:36:49.0540946Z env:
+2026-12-04T01:36:49.0541169Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T01:36:49.0541544Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-04T01:36:49.0541883Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T01:36:49.0542180Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T01:36:49.0542471Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T01:36:49.0542770Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-04T01:36:49.0543200Z ##[endgroup]
+2026-12-04T01:36:49.0627249Z c9c59d9942e8f28715a8c980a567e2dfc8e89dc59fdfcfd706f24727e643550e  research/ecc2k130-nongalois-followup/sign-order31-downstream-meter-20261203/shared_index_controls.rs
+2026-12-04T01:36:49.0731254Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-04T01:36:49.0731510Z binary: rustc
+2026-12-04T01:36:49.0731812Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-04T01:36:49.0732068Z commit-date: 2025-09-14
+2026-12-04T01:36:49.0732264Z host: x86_64-unknown-linux-gnu
+2026-12-04T01:36:49.0732460Z release: 1.90.0
+2026-12-04T01:36:49.0732746Z LLVM version: 20.1.8
+2026-12-04T01:36:49.3274447Z 
+2026-12-04T01:36:49.3274931Z running 3 tests
+2026-12-04T01:36:49.3282567Z test exhaustive_two_by_two ... ok
+2026-12-04T01:36:49.3283186Z test mismatches_and_alias_refuse_without_mutation ... ok
+2026-12-04T01:36:49.3285342Z test tail_and_word_boundaries ... ok
+2026-12-04T01:36:49.3285603Z 
+2026-12-04T01:36:49.3285996Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T01:36:49.3286507Z 
+2026-12-04T01:37:07.2887371Z   File "/home/runner/work/lfd-summation-systems/lfd-summation-systems/scripts/check_publication_artifacts.py", line 105, in main
+2026-12-04T01:37:07.2890148Z AttributeError: 'NoneType' object has no attribute 'group'
