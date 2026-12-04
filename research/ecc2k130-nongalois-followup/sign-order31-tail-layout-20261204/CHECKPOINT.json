@@ -10,7 +10,7 @@
     159,
     84
   ],
-  "status": "source-bound hosted qualification passed; actual mixed layout has 15 capacity refusals; no frozen or production qualification",
+  "status": "Hosted small controls passed; retrospective archived full-panel capacity audit excludes universal mixed and arm-only layouts; production qualification open",
   "evidence": [
     "REPORT.md",
     "tail_layout.rs",
@@ -37,8 +37,8 @@
   "paid_compute": false,
   "independent_review": false,
   "disposition": "open",
-  "ownership": "bounded writer released",
-  "next": "Independent review of capacity refusals and existing meter assumptions; complete source-bound cost evidence before production integration or frozen execution.",
+  "ownership": "bounded writer released on publication",
+  "next": "Retain seven archived k=3 capacity counterexamples; independent review of source and meter; any future layout/fallback needs separate bounded qualification and complete cost evidence before frozen execution.",
   "recovery_tracking_commit": "8ef8bc14cbf7cd0886b029e3a806d94d11c1b8e8",
   "prior_workflow": {
     "id": 47326214971,
@@ -71,5 +71,62 @@
       "actual_tail_controls": "c0582a8bdb1750662534a94dd0109ddd65560b8ead25594467ccce55fcee824c"
     }
   },
-  "receipt_tracking_commit": "f58a4e5672e566e573f98bf32561e7a0bcadae04"
+  "receipt_tracking_commit": "f58a4e5672e566e573f98bf32561e7a0bcadae04",
+  "archived_capacity_audit": {
+    "source_main": "7702125b435df2dfbe67700a894fd2d6e256644c",
+    "source_path": "research/ecc2k130-nongalois-followup/sign-order31-packed-production-20261202/production-census.csv",
+    "source_blob": "f95cb4ac531a7ea3187a6acf80a522a6f12284bf",
+    "archive_sha256_from_session": "74cf7d37fd2104570748150ecb96f0d058950702ec6a2d9020f8a51f4593dbcd",
+    "report_blob": "360eb56022012d447a07d3cd228957c68d84c7a5",
+    "tracking_commit": "b14cb55c03d9371043061da09c279d213a32a1cf",
+    "rows": 256,
+    "k3_nonzero": 106,
+    "k3_mixed_refusals": 7,
+    "k3_arm_only_refusals": 7,
+    "k3_min_mixed_margin": -20,
+    "k3_min_arm_margin": -8,
+    "k3_keys": [
+      [
+        3,
+        8,
+        4
+      ],
+      [
+        3,
+        9,
+        4
+      ],
+      [
+        3,
+        10,
+        4
+      ],
+      [
+        3,
+        11,
+        4
+      ],
+      [
+        3,
+        11,
+        5
+      ],
+      [
+        3,
+        11,
+        6
+      ],
+      [
+        3,
+        11,
+        7
+      ]
+    ],
+    "k2_nonzero": 106,
+    "k2_mixed_refusals": 6,
+    "k2_arm_only_refusals": 0,
+    "zero_rows": 44,
+    "checks": "two retrospective metadata arithmetic comparisons (header-name Number and positional BigInt); width, unique keys, domain, zero-row checks; no new Rust test execution",
+    "independent_review": false
+  }
 }
