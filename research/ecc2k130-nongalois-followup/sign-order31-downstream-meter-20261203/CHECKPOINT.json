@@ -60,7 +60,7 @@
     "peak": 1,
     "paid_compute": false
   },
-  "next": "Retrieve source-pinned sparse hosted qualification receipt, fix failures, then qualify shared BNC indexing and actual SCC support setup and complete meter with independent review before frozen admission.",
+  "next": "Qualify shared indexing with matched deterministic scalar controls including independent permutation, alias and tail negatives; then actual SCC support extraction and complete parity/determinant meter, independent review before frozen admission.",
   "remaining": [
     "signed numerator",
     "precisions 4-6",
@@ -118,7 +118,7 @@
     "dense_comparison": "D_j=width*(5*b1+2*b2+6*b3)",
     "setup_and_complete_meter": "not included; must separately charge",
     "seed_manifest": [],
-    "executed_tests": 0,
+    "executed_tests": 3,
     "setup_screen": {
       "formula": "w*(2+I1+2*I3)+ell+I1*hcount+I3*tcount",
       "scope": "conditional subtotal only; no sparse code execution",
@@ -126,14 +126,14 @@
       "report_blob": "df6111aeeca4452016a8c06e05770c45e570fdd9"
     },
     "implementation": {
-      "standing": "source-pinned standalone deterministic controls prepared; uncompiled/unexecuted in this run; proposal",
+      "standing": "source-bound hosted small controls passed; proposal; no production meter",
       "source_blob": "084c7db4bea54dffce6ecd32aa278647a091cd27",
       "source_commit": "6ec4cbadd618a949a67d44f8218c3ff3a4a6b64e",
       "gate_commit": "b7c22c7cdc8afd43d3d0fc77e74b779e47cde2d7",
       "report_commit": "3c8e4091faa57a6be0884fce3049eb1c3b192ad7",
       "report_blob": "b728df40964f7ec5ea233e6271f5e2d51afbdbaf",
       "planned_tests": 3,
-      "executed_tests": 0,
+      "executed_tests": 3,
       "exhaustive_panels": 65536,
       "boundary_panels": 20,
       "carry_cases": 64,
@@ -150,7 +150,27 @@
       ],
       "deduction": "single weight-two arm: dense=2w, sparse setup+consumer=2w+3ell; sparse never strictly wins under this subtotal",
       "review": "coordinator only",
-      "local_blocker": "rustc and gh absent; git ls-remote DNS error exit 128"
+      "local_blocker": "rustc and gh absent; git ls-remote DNS error exit 128",
+      "receipt": {
+        "workflow": 47229745936,
+        "job": 144693453851,
+        "step": 34,
+        "source_head": "3874bc5cc8d10b3f8245c941009fdceb0b9f57f8",
+        "source_sha256": "4787a3d06c02237b9565b24dd7ae1d53d513f8009ed648c433c9478a0e4380b7",
+        "passed": 3,
+        "failed": 0,
+        "path": "HOSTED-RECEIPT-47229745936.txt",
+        "blob": "4ce70a7af857c3db9f6d350f79ce72f947941469",
+        "job_disposition": "sparse step succeeded; later publication guard line 105 failed; overall run in progress at inspection"
+      }
     }
+  },
+  "shared_index": {
+    "standing": "written conditional interface and hand counterexample only",
+    "report_blob": "987b05b7ea370a9b8b7a3540a8839c12d07eaa13",
+    "condition": "identical injective endpoint-pair coordinates or verified bijection; masked tail and matching lifetime",
+    "identity": "2W+4P mod8 = two planes (W_low, W_high XOR P)",
+    "negative": "parity-only swap of two distinct destinations changes output from (4,0) to (0,4)",
+    "executed_tests": 0
   }
 }
