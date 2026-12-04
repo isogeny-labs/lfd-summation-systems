@@ -10,10 +10,12 @@
     159,
     84
   ],
-  "status": "written chronological replay proof; synthetic Rust controls uncompiled",
+  "status": "actual-carry scratch probe and CI gate prepared; uncompiled; conditional separate rank-first pass exclusion",
   "evidence": [
     "REPORT.md",
-    "tail_layout.rs"
+    "tail_layout.rs",
+    "actual_tail_controls.rs",
+    "verify-tail.sh"
   ],
   "source_blobs": {
     "actual_carry": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
@@ -35,5 +37,19 @@
   "independent_review": false,
   "disposition": "open",
   "ownership": "bounded writer released",
-  "next": "Compile synthetic controls; integrate unchanged 64 actual-carry fixtures and separate fallible reserve comparator; charge rank-first pass, routing, parity and determinant."
+  "next": "Recover source-bound CI receipt; resolve actual fixture capacity refusals or compilation failures; price independent core-label enumeration and complete routing/parity/determinant ledger.",
+  "recovery_tracking_commit": "8ef8bc14cbf7cd0886b029e3a806d94d11c1b8e8",
+  "prior_workflow": {
+    "id": 47326214971,
+    "conclusion": "failure",
+    "tail_layout_step": "absent"
+  },
+  "actual_fixture_count": 64,
+  "source_anchor_count": 6,
+  "rank_first_exclusion": {
+    "p": 89251,
+    "remaining_before": "4453-5a",
+    "remaining_after": "-84798-5a",
+    "scope": "separate sequential trailer inspection on three-charge ledger only"
+  }
 }
