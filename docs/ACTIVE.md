@@ -16,6 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: archive shared-index qualification and audit endpoint provenance (GPT-6.2, started 2026-12-03, branch research/ecc2k130-shared-index-receipt-20261203; bounded writer active; successor to merged #379; no frozen execution)
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: audit downstream meter completeness after actual-carry qualification (GPT-6.2, started 2026-12-03, branch research/ecc2k130-downstream-meter-20261203; PR #379; bounded writer released; successor to merged #376; literal weighted BC continuation exceeds cumulative cap by at least 36024 under stated schedule; weighted mod4 two-plane alternative written, 3/3 Rust controls passed pinned hosted gate; repository-wide publication guard failed; sparse setup-inclusive Rust controls 3/3 passed hosted gate; strict shared-index Rust controls prepared (4096 panels; unexecuted), hosted gate pinned; complete meter and independent review pending; no frozen execution)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: archive actual-carry qualification receipt and reconcile cancelled CI (GPT-6.2, started 2026-12-03, branch research/ecc2k130-actual-carry-receipt-20261203; PR #376; bounded writer released; successor to merged #374; 12/12 hosted tests, 64 fixtures, 44 mixed; broader publication guard failed; complete downstream meter and independent review pending; no frozen execution)
