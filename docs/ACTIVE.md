@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: audit SCC-local index schedule (GPT-6.2, started 2026-12-03, branch research/ecc2k130-scc-index-ledger-20261203; successor to merged #383; bounded writer active)
+
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: archive forward CSR orientation qualification and audit fused capture costs (GPT-6.2, started 2026-12-03, branch research/ecc2k130-forward-support-receipt-20261203; successor to merged #382; PR #383; bounded writer released; 1/1 hosted test passed, 64 actual fixtures, BC/BNC orientation nonvacuity 35/31; conditional regrouping cost exclusion; SCC-local indexing and full meter/review pending; no frozen execution)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: forward CSR support provenance and orientation control (GPT-6.2, started 2026-12-03, branch research/ecc2k130-forward-support-20261203; PR #382; bounded writer released; successor to merged #381; full and same-SCC second scans excluded; 64 small fixtures prepared; hosted qualification and full fused meter/review pending; no frozen execution)
