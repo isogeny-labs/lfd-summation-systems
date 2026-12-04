@@ -1,0 +1,111 @@
+Source-bound excerpt: https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/47282577164/job/144894258392
+Push commit 689f48b68b413782597c348fe2c5cae168d9e637; job failed overall; step 37 succeeded.
+2026-12-04T07:31:08.1316226Z ##[group]Run set -euo pipefail
+2026-12-04T07:31:08.1316531Z set -euo pipefail
+2026-12-04T07:31:08.1317018Z old=research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+2026-12-04T07:31:08.1318183Z control=research/ecc2k130-nongalois-followup/sign-order31-scc-index-controls-20261203/scc_index_controls.rs
+2026-12-04T07:31:08.1318864Z test "$(git hash-object "$old")" = df32250cdd61f35ebabcba9c7a8e55bdcb90f512
+2026-12-04T07:31:08.1319411Z test "$(git hash-object "$control")" = 06d50693803d68b981740245db9a75f7dfd3368e
+2026-12-04T07:31:08.1319831Z sha256sum "$old" "$control"
+2026-12-04T07:31:08.1320109Z rustc +1.90.0 --version --verbose
+2026-12-04T07:31:08.1320463Z cat "$old" "$control" > "$RUNNER_TEMP/delayed-index.rs"
+2026-12-04T07:31:08.1321209Z rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$RUNNER_TEMP/delayed-index.rs" -o "$RUNNER_TEMP/ecc2k130-delayed-index"
+2026-12-04T07:31:08.1322086Z timeout 90s "$RUNNER_TEMP/ecc2k130-delayed-index" delayed_index_controls:: --nocapture --test-threads=1
+2026-12-04T07:31:08.1363243Z shell: /usr/bin/bash -e {0}
+2026-12-04T07:31:08.1363485Z env:
+2026-12-04T07:31:08.1363746Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T07:31:08.1364201Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-04T07:31:08.1364639Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T07:31:08.1365027Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T07:31:08.1365402Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T07:31:08.1365783Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-04T07:31:08.1366102Z ##[endgroup]
+2026-12-04T07:31:08.1476495Z b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090  research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+2026-12-04T07:31:08.1478712Z 39e675651ab1f1ac3a26faca3ab46a6647f843bd2a90988b0dd15d324054ea36  research/ecc2k130-nongalois-followup/sign-order31-scc-index-controls-20261203/scc_index_controls.rs
+2026-12-04T07:31:08.1593891Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-04T07:31:08.1594388Z binary: rustc
+2026-12-04T07:31:08.1594821Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-04T07:31:08.1595372Z commit-date: 2025-09-14
+2026-12-04T07:31:08.1595769Z host: x86_64-unknown-linux-gnu
+2026-12-04T07:31:08.1596503Z release: 1.90.0
+2026-12-04T07:31:08.1596884Z LLVM version: 20.1.8
+2026-12-04T07:31:09.9043136Z 
+2026-12-04T07:31:09.9043589Z running 2 tests
+2026-12-04T07:31:09.9044472Z test delayed_index_controls::actual_forward_paths_and_orientation ... fixture=0 asymmetric_bc=false asymmetric_bnc=false oracle_visits=10
+2026-12-04T07:31:09.9045197Z fixture=1 asymmetric_bc=false asymmetric_bnc=false oracle_visits=10
+2026-12-04T07:31:09.9048155Z fixture=2 asymmetric_bc=false asymmetric_bnc=false oracle_visits=272
+2026-12-04T07:31:09.9048972Z fixture=3 asymmetric_bc=false asymmetric_bnc=false oracle_visits=10
+2026-12-04T07:31:09.9049751Z fixture=4 asymmetric_bc=false asymmetric_bnc=false oracle_visits=869
+2026-12-04T07:31:09.9050527Z fixture=5 asymmetric_bc=false asymmetric_bnc=false oracle_visits=272
+2026-12-04T07:31:09.9051293Z fixture=6 asymmetric_bc=false asymmetric_bnc=false oracle_visits=979
+2026-12-04T07:31:09.9052064Z fixture=7 asymmetric_bc=false asymmetric_bnc=false oracle_visits=10
+2026-12-04T07:31:09.9052855Z fixture=8 asymmetric_bc=false asymmetric_bnc=false oracle_visits=2424
+2026-12-04T07:31:09.9053635Z fixture=9 asymmetric_bc=false asymmetric_bnc=false oracle_visits=869
+2026-12-04T07:31:09.9054406Z fixture=10 asymmetric_bc=true asymmetric_bnc=true oracle_visits=2644
+2026-12-04T07:31:09.9055166Z fixture=11 asymmetric_bc=false asymmetric_bnc=false oracle_visits=272
+2026-12-04T07:31:09.9055930Z fixture=12 asymmetric_bc=true asymmetric_bnc=true oracle_visits=2644
+2026-12-04T07:31:09.9057004Z fixture=13 asymmetric_bc=false asymmetric_bnc=false oracle_visits=979
+2026-12-04T07:31:09.9058013Z fixture=14 asymmetric_bc=false asymmetric_bnc=false oracle_visits=2698
+2026-12-04T07:31:09.9058794Z fixture=15 asymmetric_bc=false asymmetric_bnc=false oracle_visits=10
+2026-12-04T07:31:09.9059670Z fixture=16 asymmetric_bc=false asymmetric_bnc=false oracle_visits=5055
+2026-12-04T07:31:09.9060524Z fixture=17 asymmetric_bc=false asymmetric_bnc=false oracle_visits=2424
+2026-12-04T07:31:09.9061347Z fixture=18 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5604
+2026-12-04T07:31:09.9062151Z fixture=19 asymmetric_bc=false asymmetric_bnc=false oracle_visits=869
+2026-12-04T07:31:09.9062948Z fixture=20 asymmetric_bc=true asymmetric_bnc=false oracle_visits=5151
+2026-12-04T07:31:09.9063729Z fixture=21 asymmetric_bc=true asymmetric_bnc=true oracle_visits=2644
+2026-12-04T07:31:09.9064494Z fixture=22 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5738
+2026-12-04T07:31:09.9065300Z fixture=23 asymmetric_bc=false asymmetric_bnc=false oracle_visits=272
+2026-12-04T07:31:09.9066073Z fixture=24 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5604
+2026-12-04T07:31:09.9066848Z fixture=25 asymmetric_bc=true asymmetric_bnc=true oracle_visits=2644
+2026-12-04T07:31:09.9067972Z fixture=26 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5639
+2026-12-04T07:31:09.9068754Z fixture=27 asymmetric_bc=false asymmetric_bnc=false oracle_visits=979
+2026-12-04T07:31:09.9069539Z fixture=28 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5738
+2026-12-04T07:31:09.9070333Z fixture=29 asymmetric_bc=false asymmetric_bnc=false oracle_visits=2698
+2026-12-04T07:31:09.9071129Z fixture=30 asymmetric_bc=true asymmetric_bnc=false oracle_visits=5941
+2026-12-04T07:31:09.9071920Z fixture=31 asymmetric_bc=false asymmetric_bnc=false oracle_visits=10
+2026-12-04T07:31:09.9072697Z fixture=32 asymmetric_bc=false asymmetric_bnc=true oracle_visits=9570
+2026-12-04T07:31:09.9073325Z fixture=33 asymmetric_bc=false asymmetric_bnc=false oracle_visits=5055
+2026-12-04T07:31:09.9073779Z fixture=34 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10082
+2026-12-04T07:31:09.9074225Z fixture=35 asymmetric_bc=false asymmetric_bnc=false oracle_visits=2424
+2026-12-04T07:31:09.9074662Z fixture=36 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10138
+2026-12-04T07:31:09.9075606Z fixture=37 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5604
+2026-12-04T07:31:09.9076404Z fixture=38 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10392
+2026-12-04T07:31:09.9077477Z fixture=39 asymmetric_bc=false asymmetric_bnc=false oracle_visits=869
+2026-12-04T07:31:09.9077927Z fixture=40 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10138
+2026-12-04T07:31:09.9078414Z fixture=41 asymmetric_bc=true asymmetric_bnc=false oracle_visits=5151
+2026-12-04T07:31:09.9078847Z fixture=42 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10342
+2026-12-04T07:31:09.9079272Z fixture=43 asymmetric_bc=true asymmetric_bnc=true oracle_visits=2644
+2026-12-04T07:31:09.9079702Z fixture=44 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10456
+2026-12-04T07:31:09.9080129Z fixture=45 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5738
+2026-12-04T07:31:09.9080554Z fixture=46 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10517
+2026-12-04T07:31:09.9080982Z fixture=47 asymmetric_bc=false asymmetric_bnc=false oracle_visits=272
+2026-12-04T07:31:09.9081416Z fixture=48 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10082
+2026-12-04T07:31:09.9081853Z fixture=49 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5604
+2026-12-04T07:31:09.9082282Z fixture=50 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10220
+2026-12-04T07:31:09.9082705Z fixture=51 asymmetric_bc=true asymmetric_bnc=true oracle_visits=2644
+2026-12-04T07:31:09.9083128Z fixture=52 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10342
+2026-12-04T07:31:09.9083549Z fixture=53 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5639
+2026-12-04T07:31:09.9084121Z fixture=54 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10390
+2026-12-04T07:31:09.9084592Z fixture=55 asymmetric_bc=false asymmetric_bnc=false oracle_visits=979
+2026-12-04T07:31:09.9085026Z fixture=56 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10392
+2026-12-04T07:31:09.9085457Z fixture=57 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5738
+2026-12-04T07:31:09.9085887Z fixture=58 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10390
+2026-12-04T07:31:09.9086321Z fixture=59 asymmetric_bc=false asymmetric_bnc=false oracle_visits=2698
+2026-12-04T07:31:09.9086776Z fixture=60 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10517
+2026-12-04T07:31:09.9087425Z fixture=61 asymmetric_bc=true asymmetric_bnc=false oracle_visits=5941
+2026-12-04T07:31:09.9087866Z fixture=62 asymmetric_bc=true asymmetric_bnc=false oracle_visits=10700
+2026-12-04T07:31:09.9088317Z fixture=63 asymmetric_bc=false asymmetric_bnc=false oracle_visits=94026
+2026-12-04T07:31:09.9088710Z asymmetric_bc_rows=35 asymmetric_bnc_rows=31
+2026-12-04T07:31:09.9088993Z ok
+2026-12-04T07:31:09.9089271Z test delayed_index_controls::packing_membership_and_budget ... ok
+2026-12-04T07:31:09.9089536Z 
+2026-12-04T07:31:09.9089783Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+Later failure excerpt:
+2026-12-04T07:31:25.7928409Z   File "/home/runner/work/lfd-summation-systems/lfd-summation-systems/scripts/check_publication_artifacts.py", line 118, in <module>
+2026-12-04T07:31:25.7937883Z     main()
+2026-12-04T07:31:25.7958819Z   File "/home/runner/work/lfd-summation-systems/lfd-summation-systems/scripts/check_publication_artifacts.py", line 105, in main
+2026-12-04T07:31:25.7959702Z     check('submission sheet page count', re.search(r'\((\d+) pages\)', sheet).group(1) ==
+2026-12-04T07:31:25.7960175Z                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-04T07:31:25.7960565Z AttributeError: 'NoneType' object has no attribute 'group'
+2026-12-04T07:31:25.8090114Z ##[error]Process completed with exit code 1.
