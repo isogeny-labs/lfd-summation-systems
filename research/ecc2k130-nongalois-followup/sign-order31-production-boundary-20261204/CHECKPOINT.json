@@ -1,0 +1,57 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "predecessors": [
+    391,
+    392,
+    395
+  ],
+  "tracking_commit": "5b56fe92c18711a05501e9606d442db0e9561313",
+  "source_main": "c02589ee8cab467e2db30ae7ef87735437f00ae2",
+  "prior_closures": [
+    84,
+    159,
+    176
+  ],
+  "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+  "control_blob": "1917aa23c1b69d5a3f53fc486ac1bcd427780fcb",
+  "status": "prepared_uncompiled_unexecuted",
+  "controls": {
+    "fixtures": 64,
+    "max_states": 128,
+    "seed_manifest": [],
+    "rust": "1.90.0",
+    "timeout_seconds": 90,
+    "mandatory": [
+      "mixed-rank same-SCC direct edge",
+      "no-core SCC"
+    ]
+  },
+  "cost": {
+    "cap": 20000000,
+    "conditional_index": "9c",
+    "requested_list_bytes": "4c",
+    "allocation_qualified": false
+  },
+  "checks": {
+    "manual_source_audit": true,
+    "anchor_counts": [
+      1,
+      1,
+      1
+    ],
+    "local_execution": false,
+    "independent_review": false
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "ownership": "bounded writer released after publication",
+  "frozen_execution": false,
+  "paid_compute": false,
+  "disposition": "open",
+  "next": "Obtain source-bound execution receipt; resolve compile or nonvacuity failures; price allocation, support routing and determinant correction.",
+  "tracking_pr": 396
+}
