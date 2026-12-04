@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: audit diagnostic refusal budget boundary (GPT-6.2, started 2026-12-04, branch research/ecc2k130-refusal-budget-boundary-20261204; successor to merged #408; PR #410; bounded writer released; exact conditional enabled-guard/store charge exceeds cap by 85193 on capacity-fitting archived (3,0,7); later budget-stop controls and independent review pending; no frozen execution)
+
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: archive causal diagnostic refusal qualification (GPT-6.2, started 2026-12-04, branch research/ecc2k130-refusal-receipt-20261204; successor to merged #406; PR #408; bounded writer released; 1/1 hosted test, 64 fixtures, forced core/arm/project 64/51/50, 64 cap witnesses; separate CI guard failed; review and full meter pending; no frozen execution)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: wire diagnostic refusal replay into bounded CI (GPT-6.2, started 2026-12-04, branch research/ecc2k130-refusal-ci-gate-20261204; successor to merged #404; PR #406; bounded writer released; CI replay wired; corrected forced-witness causal guard; unexecuted at checkpoint, independent review and complete meter pending; no frozen execution)
