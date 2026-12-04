@@ -10,18 +10,19 @@
     159,
     84
   ],
-  "status": "actual-carry scratch probe and CI gate prepared; uncompiled; conditional separate rank-first pass exclusion",
+  "status": "source-bound hosted qualification passed; actual mixed layout has 15 capacity refusals; no frozen or production qualification",
   "evidence": [
     "REPORT.md",
     "tail_layout.rs",
     "actual_tail_controls.rs",
-    "verify-tail.sh"
+    "verify-tail.sh",
+    "HOSTED-RECEIPT-47345087004.txt"
   ],
   "source_blobs": {
     "actual_carry": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
     "prior_boundary": "1917aa23c1b69d5a3f53fc486ac1bcd427780fcb"
   },
-  "tests_executed": 0,
+  "tests_executed": 3,
   "deterministic_patterns": 729,
   "seed_manifest": [],
   "toolchain": "Rust 1.90.0",
@@ -37,7 +38,7 @@
   "independent_review": false,
   "disposition": "open",
   "ownership": "bounded writer released",
-  "next": "Recover source-bound CI receipt; resolve actual fixture capacity refusals or compilation failures; price independent core-label enumeration and complete routing/parity/determinant ledger.",
+  "next": "Independent review of capacity refusals and existing meter assumptions; complete source-bound cost evidence before production integration or frozen execution.",
   "recovery_tracking_commit": "8ef8bc14cbf7cd0886b029e3a806d94d11c1b8e8",
   "prior_workflow": {
     "id": 47326214971,
@@ -51,5 +52,24 @@
     "remaining_before": "4453-5a",
     "remaining_after": "-84798-5a",
     "scope": "separate sequential trailer inspection on three-charge ledger only"
-  }
+  },
+  "hosted_receipt": {
+    "workflow": 47345087004,
+    "job": 145082776204,
+    "step": 39,
+    "source_head": "b3ba0f1ad6de52c0bf206292ac3f4179e6ca2261",
+    "step_conclusion": "success",
+    "job_conclusion": "failure: later publication-artifact guard",
+    "fit": 49,
+    "refused": 15,
+    "exact_fit": 23,
+    "max_deficit_words": 6,
+    "arm_only_capacity_refusals": 0,
+    "source_sha256": {
+      "actual_carry": "b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090",
+      "tail_layout": "80d9cac4f84ce3371c74c335dfc2a0d0a2aa57b89aec2ce17bdd8eecb3ab2a2d",
+      "actual_tail_controls": "c0582a8bdb1750662534a94dd0109ddd65560b8ead25594467ccce55fcee824c"
+    }
+  },
+  "receipt_tracking_commit": "f58a4e5672e566e573f98bf32561e7a0bcadae04"
 }

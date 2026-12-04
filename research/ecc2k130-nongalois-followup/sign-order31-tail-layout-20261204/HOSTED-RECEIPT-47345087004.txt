@@ -1,0 +1,101 @@
+Source workflow 47345087004; job 145082776204; step 39 success; PR head b3ba0f1ad6de52c0bf206292ac3f4179e6ca2261; tested merge 6365918 into 7702125b435df2dfbe67700a894fd2d6e256644c.
+2026-12-04T13:34:54.0465021Z HEAD is now at 6365918 Merge b3ba0f1ad6de52c0bf206292ac3f4179e6ca2261 into 7702125b435df2dfbe67700a894fd2d6e256644c
+2026-12-04T13:37:32.7468436Z ##[group]Run bash research/ecc2k130-nongalois-followup/sign-order31-tail-layout-20261204/verify-tail.sh
+2026-12-04T13:37:32.7469196Z [36;1mbash research/ecc2k130-nongalois-followup/sign-order31-tail-layout-20261204/verify-tail.sh[0m
+2026-12-04T13:37:32.7512499Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:37:32.7512740Z env:
+2026-12-04T13:37:32.7513194Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T13:37:32.7513640Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-04T13:37:32.7514074Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T13:37:32.7514450Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T13:37:32.7514822Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T13:37:32.7515198Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-04T13:37:32.7515517Z ##[endgroup]
+2026-12-04T13:37:32.7646323Z b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090  research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+2026-12-04T13:37:32.7647674Z 80d9cac4f84ce3371c74c335dfc2a0d0a2aa57b89aec2ce17bdd8eecb3ab2a2d  research/ecc2k130-nongalois-followup/sign-order31-tail-layout-20261204/tail_layout.rs
+2026-12-04T13:37:32.7650224Z c0582a8bdb1750662534a94dd0109ddd65560b8ead25594467ccce55fcee824c  research/ecc2k130-nongalois-followup/sign-order31-tail-layout-20261204/actual_tail_controls.rs
+2026-12-04T13:37:32.7784114Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-04T13:37:32.7784840Z binary: rustc
+2026-12-04T13:37:32.7785483Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-04T13:37:32.7786078Z commit-date: 2025-09-14
+2026-12-04T13:37:32.7786483Z host: x86_64-unknown-linux-gnu
+2026-12-04T13:37:32.7786740Z release: 1.90.0
+2026-12-04T13:37:32.7786954Z LLVM version: 20.1.8
+2026-12-04T13:37:33.0563902Z 
+2026-12-04T13:37:33.0564432Z running 2 tests
+2026-12-04T13:37:33.0565699Z test exact_meter_and_bad_tags ... ok
+2026-12-04T13:37:33.0594335Z test interleavings_and_compaction ... ok
+2026-12-04T13:37:33.0594707Z 
+2026-12-04T13:37:33.0595144Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:37:33.0595590Z 
+2026-12-04T13:37:34.9445326Z 
+2026-12-04T13:37:34.9445928Z running 1 test
+2026-12-04T13:37:34.9446814Z test tail_probe::actual_tail_matched ... tail_fixture n=1 e=1 q=0 p=0 c=1 required=1 accepted=1 refused=false
+2026-12-04T13:37:34.9447867Z tail_fixture n=1 e=1 q=0 p=0 c=1 required=1 accepted=1 refused=false
+2026-12-04T13:37:34.9448660Z tail_fixture n=5 e=11 q=5 p=0 c=2 required=7 accepted=7 refused=false
+2026-12-04T13:37:34.9449466Z tail_fixture n=1 e=1 q=0 p=0 c=1 required=1 accepted=1 refused=false
+2026-12-04T13:37:34.9450212Z tail_fixture n=9 e=11 q=0 p=4 c=3 required=11 accepted=7 refused=false
+2026-12-04T13:37:34.9450925Z tail_fixture n=5 e=11 q=5 p=0 c=2 required=7 accepted=7 refused=false
+2026-12-04T13:37:34.9451696Z tail_fixture n=9 e=25 q=10 p=6 c=3 required=25 accepted=19 refused=false
+2026-12-04T13:37:34.9452421Z tail_fixture n=1 e=1 q=0 p=0 c=1 required=1 accepted=1 refused=false
+2026-12-04T13:37:34.9453371Z tail_fixture n=13 e=27 q=11 p=6 c=4 required=27 accepted=21 refused=false
+2026-12-04T13:37:34.9454110Z tail_fixture n=9 e=11 q=0 p=4 c=3 required=11 accepted=7 refused=false
+2026-12-04T13:37:34.9454842Z tail_fixture n=13 e=52 q=18 p=14 c=4 required=50 accepted=36 refused=false
+2026-12-04T13:37:34.9455571Z tail_fixture n=5 e=11 q=5 p=0 c=2 required=7 accepted=7 refused=false
+2026-12-04T13:37:34.9456287Z tail_fixture n=13 e=52 q=18 p=14 c=4 required=50 accepted=36 refused=false
+2026-12-04T13:37:34.9457018Z tail_fixture n=9 e=25 q=10 p=6 c=3 required=25 accepted=19 refused=false
+2026-12-04T13:37:34.9457740Z tail_fixture n=13 e=57 q=24 p=12 c=4 required=52 accepted=40 refused=false
+2026-12-04T13:37:34.9458457Z tail_fixture n=1 e=1 q=0 p=0 c=1 required=1 accepted=1 refused=false
+2026-12-04T13:37:34.9459611Z tail_fixture n=17 e=13 q=0 p=0 c=5 required=5 accepted=5 refused=false
+2026-12-04T13:37:34.9460372Z tail_fixture n=13 e=27 q=11 p=6 c=4 required=27 accepted=21 refused=false
+2026-12-04T13:37:34.9461106Z tail_fixture n=17 e=82 q=28 p=25 c=5 required=83 accepted=57 refused=true
+2026-12-04T13:37:34.9461821Z tail_fixture n=9 e=11 q=0 p=4 c=3 required=11 accepted=7 refused=false
+2026-12-04T13:37:34.9462534Z tail_fixture n=17 e=27 q=0 p=10 c=5 required=25 accepted=15 refused=false
+2026-12-04T13:37:34.9463450Z tail_fixture n=13 e=52 q=18 p=14 c=4 required=50 accepted=36 refused=false
+2026-12-04T13:37:34.9464174Z tail_fixture n=17 e=81 q=30 p=24 c=5 required=83 accepted=57 refused=true
+2026-12-04T13:37:34.9464880Z tail_fixture n=5 e=11 q=5 p=0 c=2 required=7 accepted=7 refused=false
+2026-12-04T13:37:34.9465585Z tail_fixture n=17 e=82 q=28 p=25 c=5 required=83 accepted=57 refused=true
+2026-12-04T13:37:34.9466328Z tail_fixture n=13 e=52 q=18 p=14 c=4 required=50 accepted=36 refused=false
+2026-12-04T13:37:34.9467313Z tail_fixture n=17 e=79 q=32 p=22 c=5 required=81 accepted=57 refused=true
+2026-12-04T13:37:34.9468036Z tail_fixture n=9 e=25 q=10 p=6 c=3 required=25 accepted=19 refused=false
+2026-12-04T13:37:34.9468753Z tail_fixture n=17 e=81 q=30 p=24 c=5 required=83 accepted=57 refused=true
+2026-12-04T13:37:34.9469457Z tail_fixture n=13 e=57 q=24 p=12 c=4 required=52 accepted=40 refused=false
+2026-12-04T13:37:34.9470165Z tail_fixture n=17 e=97 q=36 p=28 c=5 required=97 accepted=69 refused=false
+2026-12-04T13:37:34.9470858Z tail_fixture n=1 e=1 q=0 p=0 c=1 required=1 accepted=1 refused=false
+2026-12-04T13:37:34.9471547Z tail_fixture n=21 e=41 q=17 p=12 c=6 required=47 accepted=30 refused=true
+2026-12-04T13:37:34.9472249Z tail_fixture n=17 e=13 q=0 p=0 c=5 required=5 accepted=5 refused=false
+2026-12-04T13:37:34.9475530Z tail_fixture n=21 e=105 q=36 p=30 c=6 required=102 accepted=72 refused=false
+2026-12-04T13:37:34.9476062Z tail_fixture n=13 e=27 q=11 p=6 c=4 required=27 accepted=21 refused=false
+2026-12-04T13:37:34.9476555Z tail_fixture n=21 e=107 q=35 p=33 c=6 required=107 accepted=74 refused=false
+2026-12-04T13:37:34.9477210Z tail_fixture n=17 e=82 q=28 p=25 c=5 required=83 accepted=57 refused=true
+2026-12-04T13:37:34.9477963Z tail_fixture n=21 e=117 q=44 p=36 c=6 required=122 accepted=82 refused=true
+2026-12-04T13:37:34.9478714Z tail_fixture n=9 e=11 q=0 p=4 c=3 required=11 accepted=7 refused=false
+2026-12-04T13:37:34.9479590Z tail_fixture n=21 e=107 q=35 p=33 c=6 required=107 accepted=74 refused=false
+2026-12-04T13:37:34.9480654Z tail_fixture n=17 e=27 q=0 p=10 c=5 required=25 accepted=15 refused=false
+2026-12-04T13:37:34.9481097Z tail_fixture n=21 e=106 q=38 p=31 c=6 required=106 accepted=75 refused=false
+2026-12-04T13:37:34.9481525Z tail_fixture n=13 e=52 q=18 p=14 c=4 required=50 accepted=36 refused=false
+2026-12-04T13:37:34.9481956Z tail_fixture n=21 e=113 q=36 p=32 c=6 required=106 accepted=74 refused=false
+2026-12-04T13:37:34.9482379Z tail_fixture n=17 e=81 q=30 p=24 c=5 required=83 accepted=57 refused=true
+2026-12-04T13:37:34.9483072Z tail_fixture n=21 e=122 q=46 p=33 c=6 required=118 accepted=85 refused=false
+2026-12-04T13:37:34.9483557Z tail_fixture n=5 e=11 q=5 p=0 c=2 required=7 accepted=7 refused=false
+2026-12-04T13:37:34.9483998Z tail_fixture n=21 e=105 q=36 p=30 c=6 required=102 accepted=72 refused=false
+2026-12-04T13:37:34.9484444Z tail_fixture n=17 e=82 q=28 p=25 c=5 required=83 accepted=57 refused=true
+2026-12-04T13:37:34.9484885Z tail_fixture n=21 e=103 q=38 p=26 c=6 required=96 accepted=70 refused=false
+2026-12-04T13:37:34.9485320Z tail_fixture n=13 e=52 q=18 p=14 c=4 required=50 accepted=36 refused=false
+2026-12-04T13:37:34.9485759Z tail_fixture n=21 e=106 q=38 p=31 c=6 required=106 accepted=75 refused=false
+2026-12-04T13:37:34.9486191Z tail_fixture n=17 e=79 q=32 p=22 c=5 required=81 accepted=57 refused=true
+2026-12-04T13:37:34.9486623Z tail_fixture n=21 e=109 q=46 p=29 c=6 required=110 accepted=80 refused=true
+2026-12-04T13:37:34.9487051Z tail_fixture n=9 e=25 q=10 p=6 c=3 required=25 accepted=19 refused=false
+2026-12-04T13:37:34.9487760Z tail_fixture n=21 e=117 q=44 p=36 c=6 required=122 accepted=83 refused=true
+2026-12-04T13:37:34.9488222Z tail_fixture n=17 e=81 q=30 p=24 c=5 required=83 accepted=57 refused=true
+2026-12-04T13:37:34.9488649Z tail_fixture n=21 e=109 q=46 p=29 c=6 required=110 accepted=80 refused=true
+2026-12-04T13:37:34.9489075Z tail_fixture n=13 e=57 q=24 p=12 c=4 required=52 accepted=40 refused=false
+2026-12-04T13:37:34.9489504Z tail_fixture n=21 e=122 q=46 p=33 c=6 required=118 accepted=85 refused=false
+2026-12-04T13:37:34.9489938Z tail_fixture n=17 e=97 q=36 p=28 c=5 required=97 accepted=69 refused=false
+2026-12-04T13:37:34.9490370Z tail_fixture n=21 e=129 q=57 p=30 c=6 required=123 accepted=93 refused=false
+2026-12-04T13:37:34.9490791Z tail_fixture n=45 e=46 q=10 p=4 c=6 required=24 accepted=20 refused=false
+2026-12-04T13:37:34.9491153Z tail_panel fit=49 refused=15
+2026-12-04T13:37:34.9491378Z ok
+2026-12-04T13:37:34.9491478Z 
+2026-12-04T13:37:34.9491735Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+2026-12-04T13:37:53.8630358Z   File "/home/runner/work/lfd-summation-systems/lfd-summation-systems/scripts/check_publication_artifacts.py", line 105, in main
