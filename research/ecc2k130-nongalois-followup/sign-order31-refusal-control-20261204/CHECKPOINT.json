@@ -12,9 +12,10 @@
   },
   "evidence": [
     "verify-refusal.sh",
-    "REPORT.md"
+    "REPORT.md",
+    "HOSTED-RECEIPT-47419927964.txt"
   ],
-  "status": "CI wired; stricter causal injection criterion prepared; new replay uncompiled/unexecuted at checkpoint",
+  "status": "hosted diagnostic control passed; full downstream unqualified",
   "panel": {
     "fixtures": 64,
     "max_states": 128,
@@ -68,10 +69,10 @@
   },
   "validation": {
     "unique_rewrite_anchors": 8,
-    "new_tests_executed": 0,
+    "new_tests_executed": 1,
     "command": "bash research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/verify-refusal.sh",
     "toolchain": "Rust 1.90.0",
-    "blocker": "rustc/gh absent from PATH; git ls-remote exit 128 DNS github.com; authorized hosted execution not yet run",
+    "blocker": "independent review and complete downstream accounting",
     "independent_review": false
   },
   "cap": 20000000,
@@ -86,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released on publication; draft required",
-  "next": "Recover source-bound hosted receipt on the revised script, retain all failures and actual injected witness counts; independent review and complete downstream meter remain pending.",
+  "next": "Review diagnostic control evidence boundary before production qualification; seven archived negative keys retained.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -114,5 +115,29 @@
     ],
     "new_executable_tests": 0,
     "independent_review": false
+  },
+  "receipt": {
+    "pr": 408,
+    "source_head": "b8ea557ad4ba71cf92b858670916064c7afab780",
+    "run": 47419927964,
+    "job": 145345541961,
+    "step": 40,
+    "tests_passed": 1,
+    "fixtures": 64,
+    "natural": [
+      49,
+      15
+    ],
+    "forced": [
+      64,
+      51,
+      50
+    ],
+    "budget_guard": 64,
+    "script_sha256": "db44d1350bc7e349fe59851dadbc9b43d3c8509ef54a01e09b9f8ce708a67626",
+    "actual_sha256": "b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090",
+    "job_conclusion": "failure at separate publication guard",
+    "scope": "scratch diagnostic only",
+    "review": false
   }
 }
