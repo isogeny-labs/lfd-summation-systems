@@ -1,0 +1,52 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 398,
+  "tracking_commit": "e8058e45f8e1ff6943d9299f1bc7083fcdc226fa",
+  "source_main": "8b52227a436c9c41c624181fed100fd1a1e92322",
+  "predecessors": [
+    396,
+    391
+  ],
+  "prior_closures": [
+    84,
+    159,
+    176
+  ],
+  "status": "hosted_small_qualification_passed_written_tail_layout_unexecuted",
+  "receipt": {
+    "run": 47298973748,
+    "job": 144949416915,
+    "step": 38,
+    "tests_passed": 1,
+    "fixtures": 64,
+    "mixed_rank": 44,
+    "no_core": 18,
+    "both": 8,
+    "max_states": 45,
+    "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "control_blob": "1917aa23c1b69d5a3f53fc486ac1bcd427780fcb",
+    "source_sha256": "b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090",
+    "control_sha256": "41164399a3cc7247691c343f1688dca8e80e9c1116890cb550ce989cd4271990",
+    "overall_ci": "failure: publication guard line 105"
+  },
+  "tail_layout": {
+    "condition": "q+2p+c<=e",
+    "archived_max_work_words": 414030,
+    "archived_unused_words": 1580199,
+    "unexecuted": true
+  },
+  "cap": 20000000,
+  "seed_manifest": [],
+  "runtime": {
+    "model": "GPT-6.2 family",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "independent_review": false,
+  "frozen_execution": false,
+  "paid_compute": false,
+  "disposition": "open",
+  "ownership": "bounded writer released",
+  "next": "Qualify two-ended capture and separate reserve on unchanged 64 fixtures, forced overlap and exact-cap guards; full operation meter and determinant pending."
+}

@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: archive production-boundary receipt and audit metadata cost (GPT-6.2, started 2026-12-04, branch research/ecc2k130-production-boundary-receipt-20261204; successor to merged #396; PR #398; bounded writer released; 1/1 hosted test, 64 fixtures; written tail-layout guard; full cost and review pending; no frozen execution)
+
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: finish production-boundary replay publication (GPT-6.2, started 2026-12-04, branch research/ecc2k130-production-boundary-replay-20261204; successor to externally merged partial #395; PR #396; bounded writer released; scratch control prepared, execution and review pending; no frozen execution)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: production-boundary delayed indexing controls (GPT-6.2, started 2026-12-04, branch research/ecc2k130-production-boundary-results-20261204; successor to frozen tracking-only #392; bounded writer released; superseded by #396; no frozen execution)
