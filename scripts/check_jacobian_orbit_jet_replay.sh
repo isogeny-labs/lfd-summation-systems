@@ -276,3 +276,33 @@ cat "$replayOut/target-plu-input.sha256" "$replayOut/target-plu-outputs.sha256"
 test "$pluCompile" -eq 0
 test "$pluRun" -eq 0
 test "$(tail -n 1 "$replayOut/target-plu-factors.txt")" = 'PASS: deterministic PLU lift qualification; no Jacobian verdict'
+
+# Exact H reconstruction and principal-form digest, separate from frozen checks.
+hSource=docs/session-logs/2026-12-04-jacobian-target-exact-h.rs
+hInput=experiments/ecc2k130-weil-factor/explicit_ppav.json
+hCRT=docs/session-logs/2026-12-04-jacobian-target-crt-matrices.txt
+test "$(git hash-object "$hSource")" = 0bf0e11af7aec7b736e0e3e8b527edfef31d56c6
+test "$(git hash-object "$hInput")" = 8b81c7415eafe7dc98d05ba4b84bd616a13b5333
+test "$(git hash-object "$hCRT")" = 5eb2fbcdaf21a30c020d266fce1f66ea2889de5d
+sha256sum "$hSource" "$hInput" "$hCRT" > "$replayOut/exact-h-input.sha256"
+hCompile=0
+rustc +1.85.1 --edition=2021 -D warnings -C overflow-checks=yes -C opt-level=2 \
+  "$hSource" -o "$replayOut/exact-h" > "$replayOut/exact-h-compile.log" 2>&1 || hCompile=$?
+printf '%s\n' "$hCompile" > "$replayOut/exact-h-compile-status.txt"
+cat "$replayOut/exact-h-compile.log"
+hRun=not-run
+if [ "$hCompile" -eq 0 ]; then
+  hRun=0
+  (ulimit -v 524288; timeout 120s "$replayOut/exact-h" "$hInput" "$hCRT" "$replayOut") > "$replayOut/exact-h-run.log" 2>&1 || hRun=$?
+  cat "$replayOut/exact-h-run.log"
+fi
+printf '%s\n' "$hRun" > "$replayOut/exact-h-run-status.txt"
+sha256sum "$replayOut"/exact-h-*.log "$replayOut"/exact-h-*.txt > "$replayOut/exact-h-outputs.sha256"
+cat "$replayOut/exact-h-input.sha256" "$replayOut/exact-h-outputs.sha256"
+test "$hCompile" -eq 0
+test "$hRun" -eq 0
+test "$(wc -l < "$replayOut/exact-h-matrix.txt")" -eq 130
+test "$(wc -l < "$replayOut/exact-h-principal.txt")" -eq 260
+test "$(sha256sum "$replayOut/exact-h-principal.txt" | cut -d' ' -f1)" = 4ab7dd31504657e5ad4f180a96dbd9e5838d4cfaeb9c7fe7fccde26b988b94a4
+test "$(tail -n 1 "$replayOut/exact-h-run.log")" = 'PASS: exact H reconstruction internal checks; external principal digest required'
+echo 'PASS: exact H reconstruction and archived principal digest; no Jacobian verdict'
