@@ -1,0 +1,56 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 381,
+  "predecessor": 379,
+  "date": "2026-12-03",
+  "base": "4e0fb980e4c40ed50973347a0b693352c9e2dfaf",
+  "prior_closures": [
+    84,
+    159,
+    176
+  ],
+  "receipt": {
+    "workflow": 47244564848,
+    "job": 144744434792,
+    "step": 35,
+    "source_head": "3b7943855b0d9a77463d032d523e4b20f6f4e57b",
+    "source_blob": "bd540214ca710a982c6ac619b5c87e1058a9aea4",
+    "sha256": "c9c59d9942e8f28715a8c980a567e2dfc8e89dc59fdfcfd706f24727e643550e",
+    "passed": 3,
+    "failed": 0,
+    "panels": 4096,
+    "run": "cancelled; Python job failed later",
+    "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test shared_index_controls.rs; timeout 90s executable --nocapture --test-threads=1"
+  },
+  "audit": {
+    "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "lines": [
+      "379-445",
+      "1199-1343"
+    ],
+    "status": "written self-review only; counts discard identities and coefficients"
+  },
+  "limits": {
+    "graph_visits": 20000000,
+    "polynomial_pairs": 20000000,
+    "states": 200000,
+    "edges_per_array": 2000000,
+    "seconds": 90
+  },
+  "seed_manifest": [],
+  "new_local_tests": 0,
+  "frozen_execution": false,
+  "paid_compute": false,
+  "independent_review": false,
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "owner": "release via ACTIVE",
+  "next": "actual small carry support extraction and nonsymmetric orientation control; full setup/determinant accounting",
+  "disposition": "open",
+  "REPORT.md_blob": "12f3d6d45c02b8562a2c08459b7a938d1a5d0a4a",
+  "HOSTED-RECEIPT-47244564848.txt_blob": "d53e6fb79442e2e39db3261bb317906ffc2e2540"
+}
