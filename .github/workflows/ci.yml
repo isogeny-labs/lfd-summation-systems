@@ -314,6 +314,16 @@ jobs:
           rustc +1.90.0 --version --verbose
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-sparse-bc-controls"
           timeout 90s "$RUNNER_TEMP/ecc2k130-sparse-bc-controls" --nocapture --test-threads=1
+      - name: ECC2K shared-index parity small controls (no frozen graphs)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-order31-downstream-meter-20261203/shared_index_controls.rs
+          test "$(git hash-object "$src")" = bd540214ca710a982c6ac619b5c87e1058a9aea4
+          sha256sum "$src"
+          rustc +1.90.0 --version --verbose
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-shared-index-controls"
+          timeout 90s "$RUNNER_TEMP/ecc2k130-shared-index-controls" --nocapture --test-threads=1
       - name: ECC2K matched replacement fold small controls (no frozen graphs)
         timeout-minutes: 3
         run: |
