@@ -1,0 +1,39 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 389,
+  "predecessor": 385,
+  "prior_closures": [
+    84,
+    159,
+    176
+  ],
+  "status": "prepared_unexecuted",
+  "source_blob": "06d50693803d68b981740245db9a75f7dfd3368e",
+  "parent_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+  "fixture_reference": "0d221379634bd9a35bce1e2e1df26220d85e71cb",
+  "checks": {
+    "prepared_tests": 2,
+    "fixtures": 64,
+    "executed": 0,
+    "seeds": [],
+    "max_states": 128,
+    "timeout_seconds": 90,
+    "independent_review": false
+  },
+  "cost": {
+    "cap": 20000000,
+    "index_subtotal": "9c (conditional modeled precharge)",
+    "production_complete": false
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "ownership": "bounded writer released",
+  "frozen_execution": false,
+  "paid_compute": false,
+  "disposition": "open",
+  "next": "Retrieve source-bound Rust qualification receipt, then qualify actual production lifetime and complete meter."
+}

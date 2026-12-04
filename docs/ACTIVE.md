@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: qualify delayed SCC-local core indexing (GPT-6.2, started 2026-12-03, branch research/ecc2k130-scc-index-controls-20261203; successor to merged #385; PR #389; bounded writer released; two deterministic Rust tests prepared, 64 actual-carry fixtures, hosted gate pending; no frozen execution)
+
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: audit SCC-local index schedule (GPT-6.2, started 2026-12-03, branch research/ecc2k130-scc-index-ledger-20261203; successor to merged #383; PR #385; bounded writer released; written core-only delayed index proof and conditional 9c subtotal; Rust matched qualification, complete meter/review pending; no frozen execution)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: archive forward CSR orientation qualification and audit fused capture costs (GPT-6.2, started 2026-12-03, branch research/ecc2k130-forward-support-receipt-20261203; successor to merged #382; PR #383; bounded writer released; 1/1 hosted test passed, 64 actual fixtures, BC/BNC orientation nonvacuity 35/31; conditional regrouping cost exclusion; SCC-local indexing and full meter/review pending; no frozen execution)
