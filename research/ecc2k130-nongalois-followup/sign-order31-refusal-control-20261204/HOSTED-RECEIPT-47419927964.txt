@@ -1,0 +1,31 @@
+Run 47419927964 job 145345541961 step 40 success; separate step 45 publication guard failed.
+2026-12-04T20:34:33.2980414Z HEAD is now at 4502e49 Merge b8ea557ad4ba71cf92b858670916064c7afab780 into f525e11ff26f0a74408934fd29f1011529f1c289
+2026-12-04T20:36:58.8586290Z ##[group]Run bash research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/verify-refusal.sh
+2026-12-04T20:36:58.8587114Z [36;1mbash research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/verify-refusal.sh[0m
+2026-12-04T20:36:58.8629256Z shell: /usr/bin/bash -e {0}
+2026-12-04T20:36:58.8629519Z env:
+2026-12-04T20:36:58.8629796Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T20:36:58.8630255Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-04T20:36:58.8630708Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T20:36:58.8631118Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T20:36:58.8631532Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T20:36:58.8631940Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-04T20:36:58.8632284Z ##[endgroup]
+2026-12-04T20:36:58.8740500Z b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090  research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+2026-12-04T20:36:58.8741769Z db44d1350bc7e349fe59851dadbc9b43d3c8509ef54a01e09b9f8ce708a67626  research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/verify-refusal.sh
+2026-12-04T20:36:58.8961727Z unique scratch rewrite anchors 8
+2026-12-04T20:36:58.9110377Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-04T20:36:58.9111010Z binary: rustc
+2026-12-04T20:36:58.9111829Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-04T20:36:58.9112206Z commit-date: 2025-09-14
+2026-12-04T20:36:58.9112468Z host: x86_64-unknown-linux-gnu
+2026-12-04T20:36:58.9112730Z release: 1.90.0
+2026-12-04T20:36:58.9112953Z LLVM version: 20.1.8
+2026-12-04T20:37:00.5748094Z 
+2026-12-04T20:37:00.5748528Z running 1 test
+2026-12-04T20:37:00.5800027Z test diagnostic_refusal::actual_diagnostic_refusal_matched ... diagnostic_refusal natural=[49, 15] forced=[64, 51, 50] budget_guard=64
+2026-12-04T20:37:00.5801524Z ok
+2026-12-04T20:37:00.5801824Z 
+2026-12-04T20:37:00.5802512Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.01s
+2026-12-04T20:37:00.5803195Z 
+2026-12-04T20:37:16.6380937Z ##[error]Process completed with exit code 1.
