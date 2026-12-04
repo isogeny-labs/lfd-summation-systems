@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: qualify later diagnostic budget stops (GPT-6.2, started 2026-12-04, branch research/ecc2k130-later-budget-controls-20261204; bounded writer active; successor to #410; small deterministic scratch controls only)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: qualify later diagnostic budget stops (GPT-6.2, started 2026-12-04, branch research/ecc2k130-later-budget-controls-20261204; PR #411; bounded writer active; successor to #410; small deterministic scratch controls only)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: audit diagnostic refusal budget boundary (GPT-6.2, started 2026-12-04, branch research/ecc2k130-refusal-budget-boundary-20261204; successor to merged #408; PR #410; bounded writer released; exact conditional enabled-guard/store charge exceeds cap by 85193 on capacity-fitting archived (3,0,7); later budget-stop controls and independent review pending; no frozen execution)
 
