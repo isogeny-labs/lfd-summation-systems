@@ -40,8 +40,11 @@ impl Probe {
         self.extra += 1;
         let next_q = q + usize::from(kind == Kind::Project);
         let width = payload.len();
-        let forced = self.force == Some(kind);
-        if forced || next_q > self.tail || width > self.tail - next_q {
+        let capacity_ok = next_q <= self.tail && width <= self.tail - next_q;
+        // A forced witness must have passed the unforced guard at this event.
+        // Otherwise record a natural refusal even when the requested kind matches.
+        let forced = capacity_ok && self.force == Some(kind);
+        if forced || !capacity_ok {
             self.refused = Some((kind, forced));
             self.enabled = false;
             return Ok(());
