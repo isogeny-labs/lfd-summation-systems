@@ -16,7 +16,8 @@
     "tail_layout.rs",
     "actual_tail_controls.rs",
     "verify-tail.sh",
-    "HOSTED-RECEIPT-47345087004.txt"
+    "HOSTED-RECEIPT-47345087004.txt",
+    "REFUSAL-AUDIT.md"
   ],
   "source_blobs": {
     "actual_carry": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
@@ -38,7 +39,7 @@
   "independent_review": false,
   "disposition": "open",
   "ownership": "bounded writer released on publication",
-  "next": "Retain seven archived k=3 capacity counterexamples; independent review of source and meter; any future layout/fallback needs separate bounded qualification and complete cost evidence before frozen execution.",
+  "next": "Independent review of refusal semantics and cumulative meter; separate fallback qualification including first refusal, irreversible writes and all incurred charges; no frozen execution before complete cost evidence.",
   "recovery_tracking_commit": "8ef8bc14cbf7cd0886b029e3a806d94d11c1b8e8",
   "prior_workflow": {
     "id": 47326214971,
@@ -128,5 +129,13 @@
     "zero_rows": 44,
     "checks": "two retrospective metadata arithmetic comparisons (header-name Number and positional BigInt); width, unique keys, domain, zero-row checks; no new Rust test execution",
     "independent_review": false
+  },
+  "refusal_semantics_audit": {
+    "source_head": "edc8868742b7f0bc79089b97cec5ec185de9ea26",
+    "artifact_blob": "993d4aa60f37012877cb72260eb14ec1b2b91db1",
+    "tracking_commit": "6585f5ddb723871df30230b99c551c5e8df80116",
+    "new_tests_executed": 0,
+    "independent_review": false,
+    "result": "scratch per-record atomicity does not qualify projection rollback or fallback; q prefix writes already charged; seven mandatory negative keys pinned in report"
   }
 }
