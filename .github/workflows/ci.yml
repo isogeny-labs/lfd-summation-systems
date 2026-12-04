@@ -359,6 +359,10 @@ jobs:
       - name: ECC2K diagnostic refusal continuation small controls (no frozen graphs)
         timeout-minutes: 4
         run: bash research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/verify-refusal.sh
+
+      - name: ECC2K later diagnostic budget boundaries (small controls only)
+        timeout-minutes: 3
+        run: bash research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/verify-later-budget.sh
       - name: ECC2K matched replacement fold small controls (no frozen graphs)
         timeout-minutes: 3
         run: |
