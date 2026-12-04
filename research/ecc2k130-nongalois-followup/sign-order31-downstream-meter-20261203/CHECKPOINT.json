@@ -60,7 +60,7 @@
     "peak": 1,
     "paid_compute": false
   },
-  "next": "Qualify shared indexing with matched deterministic scalar controls including independent permutation, alias and tail negatives; then actual SCC support extraction and complete parity/determinant meter, independent review before frozen admission.",
+  "next": "Retrieve source-bound shared-index hosted receipt; resolve failures; then certify actual producer endpoint labels and orientation, account for setup and complete parity/determinant meter; independent review before frozen admission.",
   "remaining": [
     "signed numerator",
     "precisions 4-6",
@@ -171,6 +171,30 @@
     "condition": "identical injective endpoint-pair coordinates or verified bijection; masked tail and matching lifetime",
     "identity": "2W+4P mod8 = two planes (W_low, W_high XOR P)",
     "negative": "parity-only swap of two distinct destinations changes output from (4,0) to (0,4)",
-    "executed_tests": 0
+    "executed_tests": 0,
+    "implementation": {
+      "standing": "standalone prepared, uncompiled and unexecuted; coordinator inspection only",
+      "source_commit": "7d6f0c5f6d7a9f0c3afa534ce2bde98b92626a7c",
+      "source_blob": "bd540214ca710a982c6ac619b5c87e1058a9aea4",
+      "gate_commit": "c80476250e098f84ff2932eeec12a60b336fdcc3",
+      "report_commit": "6271f25824633b915bf8c0552dc72d36239d8dcb",
+      "report_blob": "583e7f8d07cb478c6a280269ae13628a9b287fd2",
+      "planned_tests": 3,
+      "executed_tests": 0,
+      "deterministic_matrix_pairs": 4096,
+      "widths": [
+        0,
+        1,
+        63,
+        64,
+        65,
+        129
+      ],
+      "seed_manifest": [],
+      "validation": "all shape, alias, ordered labels and tail checks precede mutation; no production provenance or meter",
+      "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test shared_index_controls.rs; timeout 90s executable --nocapture --test-threads=1",
+      "local_blocker": "rustc and gh absent; git ls-remote DNS Could not resolve host: github.com",
+      "frozen_execution": false
+    }
   }
 }
