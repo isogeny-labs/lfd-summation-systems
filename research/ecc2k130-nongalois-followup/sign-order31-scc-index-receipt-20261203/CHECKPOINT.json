@@ -1,0 +1,49 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 391,
+  "predecessor": 389,
+  "prior_closures": [
+    84,
+    159,
+    176
+  ],
+  "status": "reference_qualified_production_pending",
+  "receipt": {
+    "run": 47282577164,
+    "job": 144894258392,
+    "step": 37,
+    "head": "689f48b68b413782597c348fe2c5cae168d9e637",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "fixtures": 64,
+    "asymmetric_bc": 35,
+    "asymmetric_bnc": 31,
+    "whole_job": "failed later publication guard",
+    "parent_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "control_blob": "06d50693803d68b981740245db9a75f7dfd3368e",
+    "receipt_blob": "68bb7c4d6e8cc808bcd8bf71f5ba6476db06a021",
+    "report_blob": "5f2b028ec9effc41e6d4f7b6863ffea833477f50"
+  },
+  "checks": {
+    "local_execution": false,
+    "independent_review": false,
+    "seed_manifest": [],
+    "manual_lifetime_audit": true
+  },
+  "cost": {
+    "cap": 20000000,
+    "index_subtotal": "9c conditional modeled only",
+    "production_complete": false
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "ownership": "bounded writer released after publication",
+  "frozen_execution": false,
+  "paid_compute": false,
+  "disposition": "open",
+  "next": "Qualify actual production-boundary delayed assignment against raw final scan, including same-SCC mixed-rank edge and no-core SCC witnesses; price routing and determinant."
+}
