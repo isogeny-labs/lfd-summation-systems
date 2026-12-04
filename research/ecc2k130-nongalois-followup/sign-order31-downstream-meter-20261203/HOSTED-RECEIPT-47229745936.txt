@@ -1,0 +1,42 @@
+Workflow https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/47229745936
+Job 144693453851, sparse gate step 34, tested PR head 3874bc5cc8d10b3f8245c941009fdceb0b9f57f8 (commit-filtered workflow query).
+Selected log lines:
+2026-12-03T23:45:04.9633571Z [36;1mset -euo pipefail[0m
+2026-12-03T23:45:04.9634266Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-order31-downstream-meter-20261203/sparse_bc_controls.rs[0m
+2026-12-03T23:45:04.9635078Z [36;1mtest "$(git hash-object "$src")" = 084c7db4bea54dffce6ecd32aa278647a091cd27[0m
+2026-12-03T23:45:04.9635622Z [36;1msha256sum "$src"[0m
+2026-12-03T23:45:04.9635966Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-03T23:45:04.9636728Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/ecc2k130-sparse-bc-controls"[0m
+2026-12-03T23:45:04.9637689Z [36;1mtimeout 90s "$RUNNER_TEMP/ecc2k130-sparse-bc-controls" --nocapture --test-threads=1[0m
+2026-12-03T23:45:04.9690508Z shell: /usr/bin/bash -e {0}
+2026-12-03T23:45:04.9690835Z env:
+2026-12-03T23:45:04.9691185Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T23:45:04.9691833Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T23:45:04.9692583Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T23:45:04.9693086Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T23:45:04.9693596Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T23:45:04.9694112Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T23:45:04.9694521Z ##[endgroup]
+2026-12-03T23:45:04.9786156Z 4787a3d06c02237b9565b24dd7ae1d53d513f8009ed648c433c9478a0e4380b7  research/ecc2k130-nongalois-followup/sign-order31-downstream-meter-20261203/sparse_bc_controls.rs
+2026-12-03T23:45:04.9890497Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-03T23:45:04.9891001Z binary: rustc
+2026-12-03T23:45:04.9891532Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-03T23:45:04.9892297Z commit-date: 2025-09-14
+2026-12-03T23:45:04.9892880Z host: x86_64-unknown-linux-gnu
+2026-12-03T23:45:04.9893372Z release: 1.90.0
+2026-12-03T23:45:04.9893824Z LLVM version: 20.1.8
+2026-12-03T23:45:05.2454206Z 
+2026-12-03T23:45:05.2454625Z running 3 tests
+2026-12-03T23:45:05.2455392Z test accumulation_carries_and_checked_refusal ... ok
+2026-12-03T23:45:05.2457121Z test boundaries_and_setup_reversal ... ok
+2026-12-03T23:45:05.3355065Z test exhaustive_two_words_four_arms ... ok
+2026-12-03T23:45:05.3355385Z 
+2026-12-03T23:45:05.3355689Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+2026-12-03T23:45:05.3356110Z 
+2026-12-03T23:45:05.3387086Z ##[group]Run set -euo pipefail
+2026-12-03T23:45:05.3387348Z [36;1mset -euo pipefail[0m
+Separate later failure:
+2026-12-03T23:45:13.8721532Z [36;1mpython scripts/check_publication_artifacts.py[0m
+2026-12-03T23:45:32.0114247Z   File "/home/runner/work/lfd-summation-systems/lfd-summation-systems/scripts/check_publication_artifacts.py", line 118, in <module>
+2026-12-03T23:45:32.0115269Z   File "/home/runner/work/lfd-summation-systems/lfd-summation-systems/scripts/check_publication_artifacts.py", line 105, in main
+2026-12-03T23:45:32.0116562Z AttributeError: 'NoneType' object has no attribute 'group'

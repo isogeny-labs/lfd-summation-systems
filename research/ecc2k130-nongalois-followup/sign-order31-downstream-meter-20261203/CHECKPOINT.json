@@ -1,0 +1,200 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "date": "2026-12-03",
+  "tracking_pr": 379,
+  "branch": "research/ecc2k130-downstream-meter-20261203",
+  "base": "d47a95e54850b5c2c04ee7b7427d73faf231fd30",
+  "predecessor": 376,
+  "prior_closures": [
+    84,
+    159,
+    176
+  ],
+  "report_commit": "42e0d361027d0b4c1122aba265caf2d59e116528",
+  "report_blob": "2a9f7c1cf531bfc6400568e39c9e3ec4cf5e1fd8",
+  "source_blobs": {
+    "actual_carry": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "archived_meter": "aa4e5416593e6d3f8519ecb9d03f32980cef79e8",
+    "previous_checkpoint": "51d3d27825078351e5395c161c7ecd9f2a41f15e"
+  },
+  "standing": "written schedule-specific negative result, self-reviewed, proposal standing",
+  "limits": {
+    "states": 200000,
+    "edges_per_array": 2000000,
+    "graph_visits": 20000000,
+    "polynomial_pairs": 20000000,
+    "seconds": 90
+  },
+  "archived_row": {
+    "k": 3,
+    "zero_mask": 0,
+    "subset": 7,
+    "n": 137241,
+    "c": 1080,
+    "q": 234448,
+    "count_only": 19580832,
+    "w1": 158960,
+    "w2": 5846938
+  },
+  "result": {
+    "condition": "replacement fold followed by separate one-unit candidate traversal and one-unit modular accumulator update per W1 term",
+    "minimum_active_edges": 6,
+    "optimistic_a_zero_work": 20035994,
+    "lower_bound": 20036024,
+    "excess": 36024,
+    "scope": "excludes only specified schedule, conditional on qualified partial replacement meter; actual a not known",
+    "complete_alternative_meter": false
+  },
+  "validation": {
+    "new_executed_tests": 0,
+    "method": "coordinator source inspection and manual integer arithmetic",
+    "independent_review": false,
+    "seed_manifest": [],
+    "frozen_execution": false,
+    "prior_ci_failure": "publication guard; unresolved as separate issue"
+  },
+  "runtime": {
+    "model": "GPT-6.2",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1,
+    "paid_compute": false
+  },
+  "next": "Retrieve source-bound shared-index hosted receipt; resolve failures; then certify actual producer endpoint labels and orientation, account for setup and complete parity/determinant meter; independent review before frozen admission.",
+  "remaining": [
+    "signed numerator",
+    "precisions 4-6",
+    "full symmetric lift",
+    "frozen Weil match",
+    "target action",
+    "evaluatable map",
+    "relation yield",
+    "complete transfer cost"
+  ],
+  "owner": "bounded writer released on final tracking update; retain draft",
+  "weighted_bc_alternative": {
+    "standing": "three source-bound hosted small controls passed; no complete meter",
+    "report_commit": "e3905775aa3f00c0b7f4930339922f4c4edf9364",
+    "report_blob": "e6b6c5b09b0bbc542c694d87454c7828801c6bd0",
+    "code_commit": "fb39e237d53011b228c7fa682755af87969644a8",
+    "code_blob": "c30e9e42944e5c2f8653754bdb61f88679a3ed0a",
+    "normalization": "BC = 2*(b*c mod4) mod8",
+    "word_units_by_weight": [
+      0,
+      4,
+      1,
+      5
+    ],
+    "largest_row_residual_before_consumers": "281926-5a",
+    "planned_matrix_pairs": 65536,
+    "planned_tests": 3,
+    "executed_tests": 3,
+    "seed_manifest": [],
+    "rust": "1.90.0",
+    "compile_command": "rustc --test -O -C overflow-checks=yes -D warnings weighted_bc_controls.rs -o /tmp/weighted_bc_controls",
+    "run_command": "timeout 90s /tmp/weighted_bc_controls --test-threads=1",
+    "local_blocker": "rustc unavailable; git ls-remote DNS Could not resolve host: github.com",
+    "review": "self-review only",
+    "qualification": {
+      "gate_commit": "6f8da12308efc7292cc6f58eea81af6dc421eacf",
+      "workflow": 47208736279,
+      "status": "weighted gate passed 3/3; overall CI failed publication guard line 105",
+      "prior_workflow": 47198605824,
+      "prior_job": 144583628390,
+      "prior_disposition": "weighted gate absent; publication artifact guard failed",
+      "executed_weighted_tests": 3,
+      "job": 144620210715,
+      "source_head": "c55e468e08eb8a38bbf12168bf8c57bb46a762ce",
+      "source_sha256": "8772ea2bd943ddb4b87017eccde4c7784b65264ef1c34f5cc6e41e6dd6221929",
+      "receipt_blob": "89b262ca2ae8884fb41ab56a484dc120fae296fd",
+      "receipt_commit": "f4e1524e7e8d99fced651f4e3027f2e8f55decdb"
+    }
+  },
+  "sparse_word_screen": {
+    "standing": "written conditional schedule, self-reviewed only",
+    "report_commit": "9e1a1de23debd3c3c356cdd903748a1d7cbd5252",
+    "report_blob": "06d5ec09a3175cb56a041a267ba136ce2b59e872",
+    "consumer": "S_j=(4*(b1+b3)+2*b2)*ell+2*b1*hcount+2*b3*tcount",
+    "dense_comparison": "D_j=width*(5*b1+2*b2+6*b3)",
+    "setup_and_complete_meter": "not included; must separately charge",
+    "seed_manifest": [],
+    "executed_tests": 3,
+    "setup_screen": {
+      "formula": "w*(2+I1+2*I3)+ell+I1*hcount+I3*tcount",
+      "scope": "conditional subtotal only; no sparse code execution",
+      "report_commit": "b6799d926b45a6b1852fb615eaa77b91e1b1c955",
+      "report_blob": "df6111aeeca4452016a8c06e05770c45e570fdd9"
+    },
+    "implementation": {
+      "standing": "source-bound hosted small controls passed; proposal; no production meter",
+      "source_blob": "084c7db4bea54dffce6ecd32aa278647a091cd27",
+      "source_commit": "6ec4cbadd618a949a67d44f8218c3ff3a4a6b64e",
+      "gate_commit": "b7c22c7cdc8afd43d3d0fc77e74b779e47cde2d7",
+      "report_commit": "3c8e4091faa57a6be0884fce3049eb1c3b192ad7",
+      "report_blob": "b728df40964f7ec5ea233e6271f5e2d51afbdbaf",
+      "planned_tests": 3,
+      "executed_tests": 3,
+      "exhaustive_panels": 65536,
+      "boundary_panels": 20,
+      "carry_cases": 64,
+      "seed_manifest": [],
+      "rust": "1.90.0",
+      "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test sparse_bc_controls.rs -o sparse_bc_controls && timeout 90s ./sparse_bc_controls --nocapture --test-threads=1",
+      "exclusions": [
+        "common packing",
+        "incoming arm discovery and routing",
+        "allocation/storage",
+        "output",
+        "BNC",
+        "determinant"
+      ],
+      "deduction": "single weight-two arm: dense=2w, sparse setup+consumer=2w+3ell; sparse never strictly wins under this subtotal",
+      "review": "coordinator only",
+      "local_blocker": "rustc and gh absent; git ls-remote DNS error exit 128",
+      "receipt": {
+        "workflow": 47229745936,
+        "job": 144693453851,
+        "step": 34,
+        "source_head": "3874bc5cc8d10b3f8245c941009fdceb0b9f57f8",
+        "source_sha256": "4787a3d06c02237b9565b24dd7ae1d53d513f8009ed648c433c9478a0e4380b7",
+        "passed": 3,
+        "failed": 0,
+        "path": "HOSTED-RECEIPT-47229745936.txt",
+        "blob": "4ce70a7af857c3db9f6d350f79ce72f947941469",
+        "job_disposition": "sparse step succeeded; later publication guard line 105 failed; overall run in progress at inspection"
+      }
+    }
+  },
+  "shared_index": {
+    "standing": "written conditional interface and hand counterexample only",
+    "report_blob": "987b05b7ea370a9b8b7a3540a8839c12d07eaa13",
+    "condition": "identical injective endpoint-pair coordinates or verified bijection; masked tail and matching lifetime",
+    "identity": "2W+4P mod8 = two planes (W_low, W_high XOR P)",
+    "negative": "parity-only swap of two distinct destinations changes output from (4,0) to (0,4)",
+    "executed_tests": 0,
+    "implementation": {
+      "standing": "standalone prepared, uncompiled and unexecuted; coordinator inspection only",
+      "source_commit": "7d6f0c5f6d7a9f0c3afa534ce2bde98b92626a7c",
+      "source_blob": "bd540214ca710a982c6ac619b5c87e1058a9aea4",
+      "gate_commit": "c80476250e098f84ff2932eeec12a60b336fdcc3",
+      "report_commit": "6271f25824633b915bf8c0552dc72d36239d8dcb",
+      "report_blob": "583e7f8d07cb478c6a280269ae13628a9b287fd2",
+      "planned_tests": 3,
+      "executed_tests": 0,
+      "deterministic_matrix_pairs": 4096,
+      "widths": [
+        0,
+        1,
+        63,
+        64,
+        65,
+        129
+      ],
+      "seed_manifest": [],
+      "validation": "all shape, alias, ordered labels and tail checks precede mutation; no production provenance or meter",
+      "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test shared_index_controls.rs; timeout 90s executable --nocapture --test-threads=1",
+      "local_blocker": "rustc and gh absent; git ls-remote DNS Could not resolve host: github.com",
+      "frozen_execution": false
+    }
+  }
+}
