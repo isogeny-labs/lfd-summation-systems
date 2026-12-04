@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released on publication; draft required",
-  "next": "Independent review of guard/store ledger, then small later-budget-error boundary qualification; preserve seven archived capacity negatives. No frozen execution.",
+  "next": "Recover source-bound hosted later-budget test receipt, preserve all failures and nonvacuity counts, independent review; no frozen target execution.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -170,5 +170,43 @@
     "new_tests": 0,
     "independent_review": false,
     "source": "BUDGET-BOUNDARY-AUDIT.md"
+  },
+  "later_budget_controls": {
+    "pr": 411,
+    "base": "402134f0121491c4acf204ddc71c0a04ab4922e1",
+    "tracking_commit": "b3e53ad4342129758703683c0e38cabdefa5ff8a",
+    "script_commit": "5c74e48162251e5381c83dd132f0f78fca3258fd",
+    "script_blob": "79095f7e28a5b5a5c0bcff00c2f78c0092ee8275",
+    "workflow_commit": "f0ab27ef55c32ed3cbd4ca5a179608f61274b280",
+    "workflow_blob": "6688dd9aab6f6b5c0d61c7c410153845e580e712",
+    "report": "LATER-BUDGET-CONTROLS.md",
+    "report_blob": "3c0280be4498d1692eb4032dab20fc9bf9637b0e",
+    "controls": [
+      "single-word store",
+      "later guard",
+      "vertex fold",
+      "multiword store"
+    ],
+    "max_states": 128,
+    "fixtures": 64,
+    "max_stopped_projections": 256,
+    "seed_manifest": [],
+    "timeout_seconds": 90,
+    "compiled": false,
+    "executed": false,
+    "review": false,
+    "status": "prepared; no new executable receipt",
+    "checks": [
+      "source and prior script pinned",
+      "unique meter insertion anchor and CI insertion anchor",
+      "remote script readback"
+    ],
+    "blockers": [
+      "rustc/rustup/gh absent; git DNS failed",
+      "independent review",
+      "official index validation",
+      "live KB/atlas and session index unavailable"
+    ],
+    "command": "bash research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/verify-later-budget.sh"
   }
 }
