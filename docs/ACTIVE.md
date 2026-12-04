@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: audit refusal continuation cost and scope (GPT-6.2, started 2026-12-04, branch research/ecc2k130-refusal-continuation-audit-20261204; successor to merged #400; PR #402; bounded writer released; written conditional count-only capacity-refusal continuation; seven negatives retained; review and executable qualification pending; no frozen execution)
+
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: qualify tail storage layout independently (GPT-6.2, started 2026-12-04, branch research/ecc2k130-tail-layout-control-20261204; successor to merged #398; PR #400; bounded writer released; 3 hosted tests passed, 49 fit/15 capacity refusals; archived k=3 panel: 7/106 arm-only and mixed capacity failures; scratch refusal not production rollback; seven mandatory regression keys recorded; whole-function retry conditionally exceeds cap by 878393 before second capture on largest row; complete meter and independent review pending; no frozen execution)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: archive production-boundary receipt and audit metadata cost (GPT-6.2, started 2026-12-04, branch research/ecc2k130-production-boundary-receipt-20261204; successor to merged #396; PR #398; bounded writer released; 1/1 hosted test, 64 fixtures; written tail-layout guard; full cost and review pending; no frozen execution)

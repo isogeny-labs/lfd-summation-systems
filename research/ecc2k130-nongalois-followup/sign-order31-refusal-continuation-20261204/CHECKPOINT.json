@@ -1,0 +1,171 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 402,
+  "tracking_commit": "74f30dc72cb238bf724234782503697542936144",
+  "source_main": "21f123be25a40da049bb3d63e649afa4ce54f8df",
+  "predecessor_pr": 400,
+  "predecessor_merge": "9cc489ebe92841a575cb29768d9f3db8ff3ebd74",
+  "source_blobs": {
+    "actual_carry": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "archive": "f95cb4ac531a7ea3187a6acf80a522a6f12284bf",
+    "prior_checkpoint": "3ec972d903159410450fa86f743edbdabd4bf8f6"
+  },
+  "evidence": [
+    "REPORT.md"
+  ],
+  "status": "conditional written absorbing capacity-refusal diagnostic continuation; no production or full fallback qualification",
+  "archived_metadata_rows": [
+    {
+      "key": [
+        3,
+        0,
+        7
+      ],
+      "n": 137241,
+      "e": 1994229,
+      "p": 89251,
+      "q": 234448,
+      "c": 1080,
+      "W": 19580832,
+      "extra_store_upper": 179582,
+      "remaining_for_other_overhead": 239586,
+      "arm_margin": 1581279,
+      "mixed_margin": 1580199
+    },
+    {
+      "key": [
+        3,
+        8,
+        4
+      ],
+      "n": 45,
+      "e": 466,
+      "p": 155,
+      "q": 164,
+      "c": 12,
+      "W": 3875,
+      "extra_store_upper": 322,
+      "remaining_for_other_overhead": 19995803,
+      "arm_margin": -8,
+      "mixed_margin": -20
+    },
+    {
+      "key": [
+        3,
+        9,
+        4
+      ],
+      "n": 45,
+      "e": 466,
+      "p": 155,
+      "q": 164,
+      "c": 12,
+      "W": 3875,
+      "extra_store_upper": 322,
+      "remaining_for_other_overhead": 19995803,
+      "arm_margin": -8,
+      "mixed_margin": -20
+    },
+    {
+      "key": [
+        3,
+        10,
+        4
+      ],
+      "n": 45,
+      "e": 466,
+      "p": 155,
+      "q": 164,
+      "c": 12,
+      "W": 3875,
+      "extra_store_upper": 322,
+      "remaining_for_other_overhead": 19995803,
+      "arm_margin": -8,
+      "mixed_margin": -20
+    },
+    {
+      "key": [
+        3,
+        11,
+        4
+      ],
+      "n": 45,
+      "e": 466,
+      "p": 155,
+      "q": 164,
+      "c": 12,
+      "W": 3875,
+      "extra_store_upper": 322,
+      "remaining_for_other_overhead": 19995803,
+      "arm_margin": -8,
+      "mixed_margin": -20
+    },
+    {
+      "key": [
+        3,
+        11,
+        5
+      ],
+      "n": 45,
+      "e": 466,
+      "p": 155,
+      "q": 164,
+      "c": 12,
+      "W": 3875,
+      "extra_store_upper": 322,
+      "remaining_for_other_overhead": 19995803,
+      "arm_margin": -8,
+      "mixed_margin": -20
+    },
+    {
+      "key": [
+        3,
+        11,
+        6
+      ],
+      "n": 57,
+      "e": 747,
+      "p": 241,
+      "q": 266,
+      "c": 15,
+      "W": 5969,
+      "extra_store_upper": 497,
+      "remaining_for_other_overhead": 19993534,
+      "arm_margin": -1,
+      "mixed_margin": -16
+    },
+    {
+      "key": [
+        3,
+        11,
+        7
+      ],
+      "n": 57,
+      "e": 747,
+      "p": 241,
+      "q": 266,
+      "c": 15,
+      "W": 5969,
+      "extra_store_upper": 497,
+      "remaining_for_other_overhead": 19993534,
+      "arm_margin": -1,
+      "mixed_margin": -16
+    }
+  ],
+  "cap": 20000000,
+  "seed_manifest": [],
+  "toolchain": "Rust 1.90.0",
+  "new_tests_executed": 0,
+  "frozen_execution": false,
+  "paid_compute": false,
+  "independent_review": false,
+  "runtime": {
+    "model": "GPT-6.2 family",
+    "effort": "unknown",
+    "agent_cap": "unknown",
+    "peak": 1
+  },
+  "disposition": "open",
+  "ownership": "bounded writer released",
+  "next": "Independent review; separate matched deterministic capacity refusal continuation control with cumulative ledger and diagnostic-versus-full outcome; seven regression keys remain negative for unchanged layout; complete downstream meter before separately admitted frozen execution."
+}
