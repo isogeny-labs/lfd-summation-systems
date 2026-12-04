@@ -1,0 +1,39 @@
+{
+  "lead": "LFD-ECC2K130-NONGALOIS-COVER",
+  "tracking_pr": 400,
+  "tracking_commit": "13a65d2eee278953eaedb866d7865fc9148b0483",
+  "source_main": "7702125b435df2dfbe67700a894fd2d6e256644c",
+  "predecessors": [
+    398,
+    396,
+    176,
+    159,
+    84
+  ],
+  "status": "written chronological replay proof; synthetic Rust controls uncompiled",
+  "evidence": [
+    "REPORT.md",
+    "tail_layout.rs"
+  ],
+  "source_blobs": {
+    "actual_carry": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "prior_boundary": "1917aa23c1b69d5a3f53fc486ac1bcd427780fcb"
+  },
+  "tests_executed": 0,
+  "deterministic_patterns": 729,
+  "seed_manifest": [],
+  "toolchain": "Rust 1.90.0",
+  "cap": 20000000,
+  "runtime": {
+    "model": "GPT-6.2 family",
+    "effort": "unknown",
+    "cap": "unknown",
+    "peak": 1
+  },
+  "frozen_execution": false,
+  "paid_compute": false,
+  "independent_review": false,
+  "disposition": "open",
+  "ownership": "bounded writer released",
+  "next": "Compile synthetic controls; integrate unchanged 64 actual-carry fixtures and separate fallible reserve comparator; charge rank-first pass, routing, parity and determinant."
+}
