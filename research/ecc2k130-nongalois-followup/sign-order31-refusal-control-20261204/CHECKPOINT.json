@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released on publication; draft required",
-  "next": "Independent review of determinant perturbation boundary and generic negative controls; direct mod8 small controls only under an admissible source-proven interface with complete disjoint ledger. Preserve seven old-layout negatives. No frozen execution.",
+  "next": "Independent review of determinant image theorem; source-proven parity-core and baseline determinant interface with complete disjoint ledger required before target discrepancy check or executable qualification. Preserve seven old-layout negatives; no frozen execution.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -482,6 +482,30 @@
     "scope": "written proof and conditional cost screen",
     "runtime": {
       "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    }
+  },
+  "determinant_image_audit": {
+    "pr": 433,
+    "source_main": "cb664b7f7958fd224d8788bc1309da512748f13d",
+    "tracking_commit": "3cd1c105bea2d4c38d79e897b4ee52dd83d06208",
+    "report_commit": "88539f0fa0666840c5dbe6c8a97578b9014febe1",
+    "report": "DETERMINANT-IMAGE-AUDIT.md",
+    "report_blob": "ea0e8edbf8ade60e8918f9022faad14bcdc3ef28",
+    "prior_checkpoint": "49138a854d3ac202935e64ee7526e16a8654ae30",
+    "core_excursion_blob": "edcbed41ab707937ba1fb0494b41dc48094dd3f8",
+    "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "finding": "For full matrix perturbations over F2, image of tr(adj(xI-A0)Delta) is (P/m)*polynomials degree <deg m; rank deg m; allowed arm image only a subspace. Conditional target discrepancy divisibility gate; no frozen matching or lower-cost algorithm.",
+    "controls": "identity, zero, nilpotent Jordan parity cores; written hand controls",
+    "review": false,
+    "coordinator_reaudit": true,
+    "tests": 0,
+    "seeds": [],
+    "scope": "proposal; exact written lemma under fixed core/support/deficits, no actual frozen perturbation realization",
+    "runtime": {
+      "model": "GPT-6.2",
       "effort": "unknown",
       "agent_cap": "unknown",
       "peak": 1
