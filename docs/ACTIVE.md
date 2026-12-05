@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
-- [ ] LFD-ECC2K130-JACOBIAN: qualify target receipt recovery boundary (GPT-6.2, started 2026-12-05, branch research/jacobian-target-receipt-boundary-20261205; successor to merged #429; PR #432; bounded writer active; deterministic prefix parser and source-binding preflight; no target execution)
+- [ ] LFD-ECC2K130-JACOBIAN: qualify target receipt recovery boundary (GPT-6.2, started 2026-12-05, branch research/jacobian-target-receipt-boundary-20261205; successor to merged #429; PR #432; bounded writer released; hosted 11/11 tests, byte-prefix and status controls, downloaded ZIP SHA256/7 CRCs verified; receipt 349e68003cf0bb11e92a9e5c527cbf5d89bd2ed7; next actual hash-bound producer/consumer driver, external kill qualification and phase meters; no target execution; independent review and realization open)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: determinant provenance obstruction (GPT-6.2, started 2026-12-05, branch research/ecc2k130-determinant-provenance-20261205; recovery of merged tracking-only #430; PR #431; bounded writer released; written determinant-level coefficient perturbation proof and conditional dense initialization exclusion; independent review and full ledger pending; no frozen execution)
 
