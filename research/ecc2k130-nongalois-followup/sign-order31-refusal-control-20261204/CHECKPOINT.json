@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released on publication; draft required",
-  "next": "Require disjoint complete ledger before implementing alternative capture; account for encoding, decoding, index and consumer operations; retain all seven old-layout regression refusals; no frozen admission.",
+  "next": "Review source recovery/packing fusion and memory lifetime; require full disjoint ledger before scratch implementation. Preserve seven negatives.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -276,5 +276,31 @@
     "tests": 0,
     "review": false,
     "seed_manifest": []
+  },
+  "disjoint_edge_index_audit": {
+    "pr": 419,
+    "tracking_only_predecessor": 418,
+    "source_main": "fbb13f2e4d15a7830561eb38247110b3ceb61fe2",
+    "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "report": "EDGE-INDEX-CAPTURE-LEDGER.md",
+    "prior_checkpoint": "5c75bec90a6a68726059b0405ece36ea492e9c2f",
+    "archive_blob": "f95cb4ac531a7ea3187a6acf80a522a6f12284bf",
+    "capacity": "p_prefix+q_prefix<=visited_edges<=e; separate core list; written only",
+    "largest": {
+      "W": 19580832,
+      "n": 137241,
+      "c": 1080,
+      "p": 89251,
+      "q": 234448,
+      "e": 1994229,
+      "optimistic": 19995546,
+      "headroom": 4454,
+      "one_extra_per_arm": 20084797,
+      "deficit": 84797
+    },
+    "tests": 0,
+    "review": false,
+    "seed_manifest": [],
+    "scope": "conditional schedule only"
   }
 }
