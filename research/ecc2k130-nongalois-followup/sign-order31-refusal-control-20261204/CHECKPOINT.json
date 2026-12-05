@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released after actual matched control preparation; draft required",
-  "next": "source-proven producer-owned metadata contract, lifetime handoff and fully priced small integration; no frozen admission",
+  "next": "Scratch integrate private producer-owned handoff and split append/admission meter on unchanged 64 fixtures <=128 states; exact and one-below preflight, earlier/later projection refusal, independent raw-label and baseline oracle; complete memory/routing/determinant accounting before frozen admission.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -766,5 +766,53 @@
       "agent_cap": "unknown",
       "peak": 1
     }
+  },
+  "producer_contract_audit": {
+    "pr": 437,
+    "prior_head": "1fdbc2d7450b6623d3eff337aa7cf090a7851f39",
+    "ownership_commit": "0bbc691dee36a280abafe50def52dbd11624b2b9",
+    "report": "CORE-BLOCK-BOUND-AUDIT.md",
+    "report_commit": "fd667cbbe82060a5c59e3494cce11265247e0487",
+    "report_blob": "a7aa7ad9f6328dd31b6d8abddfe3bcf8290b0ea0",
+    "prior_checkpoint_blob": "047e5b8a51b549a873dc18036e31d1bb9a66f45c",
+    "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "boundary_control_blob": "1917aa23c1b69d5a3f53fc486ac1bcd427780fcb",
+    "finding": "Successful trusted DFS producer gives compact raw IDs and positive sizes; final increasing scan with charged core append and successful terminal-offset boundary gives exact ordered complete core list. Sealed consuming state can avoid literal redundant validation; no arbitrary-array relaxation. Rank-zero still needs membership; negative sizes lose old cardinality. Split c append charge from atomic (8+m)c+2 delayed charge; refusal is local no-mutation, not projection rollback.",
+    "ledger": {
+      "c": 1080,
+      "append": 1080,
+      "delayed": [
+        9722,
+        10802
+      ],
+      "total": [
+        10802,
+        11882
+      ],
+      "residual": [
+        3372,
+        2292
+      ],
+      "scope": "conditional optimistic logical events, no production qualification"
+    },
+    "checks": [
+      "pinned source and caller trust precondition",
+      "DFS assignment and ordered core-list induction",
+      "two abstract hand counterexamples",
+      "split charge arithmetic"
+    ],
+    "tests": 0,
+    "seed_manifest": [],
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Scratch integrate private producer-owned handoff and split append/admission meter on unchanged 64 fixtures <=128 states; exact and one-below preflight, earlier/later projection refusal, independent raw-label and baseline oracle; complete memory/routing/determinant accounting before frozen admission."
   }
 }
