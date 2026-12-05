@@ -883,6 +883,96 @@ mod target_driver {
         streamed_receipts::compare(C,A,&h,&b,&det_h(),&db,&mut out).expect("target producer censored or failed");
     }
 
+    // Bounded phase meter: preserve the existing receipt bytes and sync
+    // boundaries. Never buffer a large integer record for instrumentation.
+    struct TargetMeter {
+        receipt: Synced, phases: Synced, prefix: Vec<u8>,
+        bytes: usize, start: std::time::Instant,
+    }
+    impl TargetMeter {
+        fn open(receipt: &Path, phases: &Path) -> std::io::Result<Self> {
+            Ok(Self {
+                receipt: Synced(File::create_new(receipt)?),
+                phases: Synced(File::create_new(phases)?),
+                prefix: Vec::with_capacity(80), bytes: 0,
+                start: std::time::Instant::now(),
+            })
+        }
+    }
+    impl Write for TargetMeter {
+        fn write(&mut self, data: &[u8]) -> std::io::Result<usize> {
+            let n = self.receipt.write(data)?;
+            self.bytes = self.bytes.checked_add(n).ok_or_else(||
+                std::io::Error::other("record byte count overflow"))?;
+            let k = n.min(80 - self.prefix.len());
+            self.prefix.extend_from_slice(&data[..k]);
+            Ok(n)
+        }
+        fn flush(&mut self) -> std::io::Result<()> {
+            self.receipt.flush()?;
+            if self.bytes != 0 {
+                let p = &self.prefix;
+                let tag = if p.starts_with(b"BEGIN ") {"BEGIN"}
+                    else if p.starts_with(b"PHASE gram") {"GRAM_START"}
+                    else if p.starts_with(b"PHASE bareiss") {"BAREISS_START"}
+                    else if p.starts_with(b"PHASE column ") {"COLUMN_START"}
+                    else if p.starts_with(b"COLUMN ") {"COLUMN_COMMIT"}
+                    else if p.starts_with(b"COMPLETE ") {"COMPLETE"}
+                    else if p.starts_with(b"STOP ") {"STOP"}
+                    else {"OTHER"};
+                writeln!(self.phases, "{} {} {}", self.start.elapsed().as_nanos(), tag, self.bytes)?;
+                self.phases.flush()?;
+                self.bytes = 0; self.prefix.clear();
+            }
+            Ok(())
+        }
+    }
+
+    #[test]
+    #[ignore="matched metered writer qualification in isolated outer harness"]
+    fn matched_metered_writer() {
+        let root=std::path::PathBuf::from(std::env::var_os("JACOBIAN_METER_ROOT").expect("control root"));
+        let h=matrix("2,0 1,0\n1,0 2,0",2);
+        let b=matrix("-1,-1 0,1\n0,1 -1,-1",2);
+        let mut baseline=Vec::new();
+        let expected=streamed_receipts::compare(C,A,&h,&b,&3.into(),&R::small(1,2),&mut baseline).unwrap();
+        let rp=root.join("receipt.txt"); let pp=root.join("phases.txt");
+        let mut meter=TargetMeter::open(&rp,&pp).unwrap();
+        let actual=streamed_receipts::compare(C,A,&h,&b,&3.into(),&R::small(1,2),&mut meter).unwrap();
+        drop(meter);
+        assert_eq!(actual,expected);
+        assert_eq!(std::fs::read(&rp).unwrap(),baseline);
+        let events=std::fs::read_to_string(&pp).unwrap();
+        let tags=["BEGIN","GRAM_START","BAREISS_START","COLUMN_START","COLUMN_COMMIT","COLUMN_START","COLUMN_COMMIT","COMPLETE"];
+        let mut last=0u128;
+        let rows:Vec<_>=events.lines().collect();
+        assert_eq!(rows.len(),tags.len());
+        assert_eq!(baseline.split_inclusive(|b| *b==b'\n').count(),tags.len());
+        for ((event,tag),record) in rows.iter().zip(tags).zip(baseline.split_inclusive(|b| *b==b'\n')) {
+            let parts:Vec<_>=event.split_whitespace().collect();
+            assert_eq!(parts.len(),3);
+            let t=parts[0].parse::<u128>().unwrap();
+            assert!(t>=last);last=t;
+            assert_eq!(parts[1],tag);
+            assert_eq!(parts[2].parse::<usize>().unwrap(),record.len());
+        }
+        let p=receipt_recovery::recover(&baseline,2,CORE,ACCUMULATOR,&3.into(),&7.into(),Some(0)).unwrap();
+        assert_eq!(p.outcome,receipt_recovery::Outcome::Qualified);
+        assert!(TargetMeter::open(&rp,&pp).is_err());
+        println!("METER_CONTROL records={} receipt_bytes={}",rows.len(),baseline.len());
+    }
+
+    #[test]
+    #[ignore="actual target arm; requires reviewed sequential resource-capped harness"]
+    fn target_metered_producer() {
+        let (arm,h,b,db)=inputs();
+        let path=std::env::var("JACOBIAN_RAW_RECEIPT").expect("new receipt path");
+        let phases=std::env::var("JACOBIAN_PHASE_RECEIPT").expect("new phase path");
+        let mut out=TargetMeter::open(Path::new(&path),Path::new(&phases)).expect("create new outputs");
+        println!("BOUND arm={arm} H={H_SHA} CRT={CRT_SHA} PLU={PLU_SHA}");
+        streamed_receipts::compare(C,A,&h,&b,&det_h(),&db,&mut out).expect("target producer censored or failed");
+    }
+
     #[test]
     #[ignore="requires outer harness-owned process status and immutable run manifest"]
     fn target_consumer(){
