@@ -343,7 +343,7 @@ mod streamed_receipts {
     impl From<io::Error> for Cause { fn from(e:io::Error)->Self { Self::Output(e) } }
 
     #[derive(Debug)]
-    struct Stop { phase:&'static str, completed:usize, cause:Cause, stop_flushed:bool }
+    pub(super) struct Stop { phase:&'static str, completed:usize, cause:Cause, stop_flushed:bool }
 
     fn line(out:&mut impl Write, s:&str)->io::Result<()> {
         out.write_all(s.as_bytes())?;
@@ -362,7 +362,7 @@ mod streamed_receipts {
     // One newline-terminated column receipt is emitted only AFTER all checks
     // and prospective accumulator updates pass. No prefix is a full result.
     // The caller must bind the input hashes, arm and actual resource status.
-    fn compare(c:Core,acc:Core,h:&[Vec<R>],b:&[Vec<R>],det_h:&BigInt,det_b:&R,
+    pub(super) fn compare(c:Core,acc:Core,h:&[Vec<R>],b:&[Vec<R>],det_h:&BigInt,det_b:&R,
                out:&mut impl Write)->Result<Degrees,Stop> {
         let mut phase="input";
         let mut completed=0usize;
@@ -523,16 +523,16 @@ mod streamed_receipts {
 mod receipt_recovery {
     use super::*;
     #[derive(Debug, PartialEq, Eq)]
-    enum Terminal { None, Stop, Complete }
+    pub(super) enum Terminal { None, Stop, Complete }
     #[derive(Debug, PartialEq, Eq)]
-    enum Outcome { Qualified, CensoredOrInterrupted, Unqualified }
+    pub(super) enum Outcome { Qualified, CensoredOrInterrupted, Unqualified }
     #[derive(Debug, PartialEq, Eq)]
-    struct Prefix {
-        columns: usize,
-        terminal: Terminal,
-        torn_bytes: usize,
-        degrees: Degrees,
-        outcome: Outcome,
+    pub(super) struct Prefix {
+        pub(super) columns: usize,
+        pub(super) terminal: Terminal,
+        pub(super) torn_bytes: usize,
+        pub(super) degrees: Degrees,
+        pub(super) outcome: Outcome,
     }
     // Canonical decimal syntax and bounded integer sizes. For preparse memory,
     // a b-bit integer cannot have more than b+1 decimal characters (loose).
@@ -566,7 +566,7 @@ mod receipt_recovery {
     // det_h/det_b_norm and caps must come from a separately hash-bound
     // manifest, never be inferred from the receipt. Status is the external
     // harness status; None is missing, not success. 137 is not proof of OOM.
-    fn recover(bytes:&[u8],n:usize,core:u64,acc:u64,det_h:&BigInt,
+    pub(super) fn recover(bytes:&[u8],n:usize,core:u64,acc:u64,det_h:&BigInt,
                det_b_norm:&BigInt,status:Option<i32>)->Option<Prefix>{
         if n==0 || n>130 || core==0 || core>131072 || acc==0 || acc>8388608 ||
            !det_h.is_positive() || det_h.is_even() || !det_b_norm.is_positive() ||
@@ -694,5 +694,208 @@ mod receipt_recovery {
         assert_eq!(p.outcome,Outcome::Unqualified);
         assert!(parse(stop.replace("completed=1","completed=2").as_bytes(),Some(101)).is_none());
         assert!(parse(stop.replace("phase=accumulator","phase=gram").as_bytes(),Some(101)).is_none());
+    }
+}
+
+
+// Target binding and roundtrip qualification. Actual arms stay ignored until
+// a separately pinned outer harness is reviewed and qualified.
+#[cfg(test)]
+mod target_driver {
+    use super::*;
+    use super::{streamed_receipts,receipt_recovery};
+    use std::io::{Read,Write};
+    use std::fs::File;
+    use std::path::Path;
+    use std::process::{Command,Stdio};
+    const N:usize=130;
+    const H_LEN:usize=4_052_012;
+    const H_SHA:&str="e01ecb571710b79dff8ee11033ad5c3218b5aaebe0b24c3131ed4b3655f6a452";
+    const CRT:&str=include_str!("../../2026-12-04-jacobian-target-crt-matrices.txt");
+    const CRT_SHA:&str="87eff42c9aa6bc29a4f36cc7a2286c96e1cdd805c7654eff33c4a874f2537d15";
+    const PLU:&str=include_str!("../../2026-12-04-jacobian-target-plu-factors.txt");
+    const PLU_SHA:&str="c8a9cf17b4c9173ca9fa64f8fd91b1bc8b97ae17c160149f7b13d24f246a637c";
+    const DA:&str="1826810132817146320283646397473940843417905818580108376198717025313460983975843229792688945194161664341";
+    const DB:&str="447632519998707651612495212668709692403621222072085821978415754625652504215533269829739796613431340362";
+    const DN:&str="2920245383972073559019557230577022090162608611592944685441534038916470347740298232149643240849491847139171290934607139996453097634763857628614529482969612870705300306458122485726964531091013144690562114927";
+    // 130 * 11 * ceil(131072 log10(2)) + 4 * ceil(8388608 log10(2))
+    // plus signs, spaces and bounded headers fits 72 MiB.
+    const RECEIPT_MAX:usize=72*1024*1024;
+    const C:Core=Core{limit:CORE};
+    const A:Core=Core{limit:ACCUMULATOR};
+    type Matrix=Vec<Vec<R>>;
+
+    // Hash the exact bytes subsequently parsed, not a second opening of a path.
+    // GNU sha256sum is part of the proposed pinned Ubuntu harness.
+    fn digest(bytes:&[u8])->String {
+        let mut child=Command::new("sha256sum").stdin(Stdio::piped())
+            .stdout(Stdio::piped()).spawn().expect("sha256sum");
+        child.stdin.take().unwrap().write_all(bytes).expect("hash input");
+        let out=child.wait_with_output().expect("hash output");
+        assert!(out.status.success());
+        let s=String::from_utf8(out.stdout).unwrap();
+        let h=s.split_whitespace().next().unwrap();
+        assert_eq!(h.len(),64);
+        h.to_owned()
+    }
+    fn bounded(path:&Path,max:usize)->Vec<u8>{
+        let f=File::open(path).expect("open bounded input");
+        assert!(f.metadata().unwrap().is_file());
+        let mut bytes=Vec::new();
+        f.take((max+1) as u64).read_to_end(&mut bytes).expect("read bounded input");
+        assert!(bytes.len()<=max,"input size limit");
+        bytes
+    }
+    fn integer(s:&str)->BigInt{
+        let d=s.strip_prefix('-').unwrap_or(s);
+        assert!(!d.is_empty() && d.len()<=121 && d.bytes().all(|x|x.is_ascii_digit()));
+        assert!(d=="0" || !d.starts_with('0'));
+        assert_ne!(s,"-0");
+        let x=s.parse::<BigInt>().unwrap();
+        assert!(x.bits()<=400);
+        x
+    }
+    fn matrix(s:&str,n:usize)->Matrix{
+        let m:Matrix=s.lines().map(|line|line.split_whitespace().map(|cell|{
+            let (a,b)=cell.split_once(',').expect("coefficient pair");
+            R{a:integer(a),b:integer(b)}
+        }).collect()).collect();
+        assert_eq!(m.len(),n);
+        assert!(m.iter().all(|row|row.len()==n));
+        m
+    }
+    fn bit(x:&BigInt)->u8 {u8::from(x.is_odd())}
+    fn binary(l:&[&str])->Vec<Vec<u8>>{
+        assert_eq!(l.len(),N);
+        l.iter().map(|s|{
+            assert_eq!(s.len(),N);
+            s.bytes().map(|b|{assert!(b==b'0'||b==b'1');b-b'0'}).collect()
+        }).collect()
+    }
+    fn det_h()->BigInt{38531015900842053623u128.into()}
+    fn det_b(arm:&str)->R{
+        match arm {
+            "direct"=>R{a:integer(DA),b:integer(DB)},
+            "plu"=>R::one(),
+            _=>panic!("unknown arm")
+        }
+    }
+    fn bound_inputs(h_bytes:&[u8],arm:&str)->(Matrix,Matrix,R){
+        assert_eq!(h_bytes.len(),H_LEN);
+        assert_eq!(digest(h_bytes),H_SHA);
+        assert_eq!(digest(CRT.as_bytes()),CRT_SHA);
+        assert_eq!(digest(PLU.as_bytes()),PLU_SHA);
+        let h=matrix(std::str::from_utf8(h_bytes).unwrap(),N);
+        let l:Vec<_>=CRT.lines().collect();
+        assert_eq!(l.len(),394);
+        assert_eq!((l[0],l[131],l[262]),("H(alpha=0)","H(alpha=1)","C=H(alpha=1)^-1"));
+        let h0=binary(&l[1..131]);let h1=binary(&l[132..262]);let inv=binary(&l[263..393]);
+        for i in 0..N {for j in 0..N{
+            assert_eq!(C.conj(&h[i][j]).unwrap(),h[j][i]);
+            assert_eq!(bit(&h[i][j].a),h0[i][j]);
+            assert_eq!(bit(&(&h[i][j].a+&h[i][j].b)),h1[i][j]);
+            assert_eq!(h0[i][j],h1[j][i]);
+            assert_eq!((0..N).fold(0u8,|v,k|v^(h1[i][k]&inv[k][j])),u8::from(i==j));
+        }}
+        let b=match arm{
+            "direct"=>(0..N).map(|i|(0..N).map(|j|{
+                let d=i64::from(i==j);
+                R::small(-d,i64::from(inv[i][j])-d)
+            }).collect()).collect::<Matrix>(),
+            "plu"=>{
+                let l:Vec<_>=PLU.lines().collect();
+                assert_eq!(l.len(),399);assert_eq!(l[266],"U pairs (a,b)");
+                matrix(&l[267..397].join("\n"),N)
+            },
+            _=>panic!("unknown arm"),
+        };
+        for i in 0..N {for j in 0..N{
+            let z=&b[i][j];
+            assert!(&z.a.abs()+2u32*&z.b.abs()<=BigInt::from(476));
+            assert_eq!(bit(&z.a),u8::from(i==j));
+            assert_eq!(bit(&(&z.a+&z.b)),inv[i][j]);
+        }}
+        let db=det_b(arm);
+        let nb=C.norm(&db).unwrap();
+        assert_eq!(nb,if arm=="direct"{DN.parse::<BigInt>().unwrap()}else{BigInt::one()});
+        (h,b,db)
+    }
+    // Flush means sync the current file data, not a proof of directory-entry
+    // durability or atomic whole-line write. Recovery still checks newlines.
+    struct Synced(File);
+    impl Write for Synced {
+        fn write(&mut self,b:&[u8])->std::io::Result<usize>{self.0.write(b)}
+        fn flush(&mut self)->std::io::Result<()>{self.0.flush()?;self.0.sync_data()}
+    }
+    fn inputs()->(String,Matrix,Matrix,R){
+        let arm=std::env::var("JACOBIAN_ARM").expect("arm");
+        let path=std::env::var("JACOBIAN_H_MATRIX").expect("H path");
+        let bytes=bounded(Path::new(&path),H_LEN);
+        let (h,b,db)=bound_inputs(&bytes,&arm);
+        (arm,h,b,db)
+    }
+    #[test]
+    fn matched_driver_roundtrip(){
+        assert_eq!(digest(b"abc"),"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+        assert_eq!(digest(CRT.as_bytes()),CRT_SHA);
+        assert_eq!(digest(PLU.as_bytes()),PLU_SHA);
+        assert_eq!(C.norm(&det_b("direct")).unwrap(),DN.parse::<BigInt>().unwrap());
+        assert_eq!(C.norm(&det_b("plu")).unwrap(),BigInt::one());
+        let h=matrix("2,0 1,0\n1,0 2,0",2);
+        let b=matrix("-1,-1 0,1\n0,1 -1,-1",2);
+        let mut log=Vec::new();
+        let d=streamed_receipts::compare(C,A,&h,&b,&3.into(),&R::small(1,2),&mut log).unwrap();
+        let p=receipt_recovery::recover(&log,2,CORE,ACCUMULATOR,&3.into(),&7.into(),Some(0)).unwrap();
+        assert_eq!(p.outcome,receipt_recovery::Outcome::Qualified);
+        assert_eq!(p.degrees,d);
+        assert_eq!(p.columns,2);
+        assert_eq!(p.torn_bytes,0);
+        assert!(receipt_recovery::recover(&log,2,CORE,ACCUMULATOR,&3.into(),&1.into(),Some(0)).is_none());
+        let p=receipt_recovery::recover(&log,2,CORE,ACCUMULATOR,&3.into(),&7.into(),None).unwrap();
+        assert_ne!(p.outcome,receipt_recovery::Outcome::Qualified);
+        let mut log=Vec::new();
+        let h=matrix("7,0 2,4\n-2,-4 5,0",2);
+        let b=matrix("1,0 0,0\n0,0 1,0",2);
+        let d=streamed_receipts::compare(C,A,&h,&b,&7.into(),&R::one(),&mut log).unwrap();
+        let p=receipt_recovery::recover(&log,2,CORE,ACCUMULATOR,&7.into(),&1.into(),Some(0)).unwrap();
+        assert_eq!(p.outcome,receipt_recovery::Outcome::Qualified);
+        assert_eq!(p.degrees,d);
+        for s in ["01,0","-0,0","1,+2","1,0 0,0"]{
+            assert!(std::panic::catch_unwind(||matrix(s,1)).is_err());
+        }
+    }
+
+    #[test]
+    #[ignore="requires hash-bound reconstructed H and reviewed outer harness"]
+    fn target_binding_only(){
+        let (arm,h,b,db)=inputs();
+        assert_eq!(h.len(),N);assert_eq!(b.len(),N);
+        println!("BOUND arm={arm} det_h={} det_b_norm={}",det_h(),C.norm(&db).unwrap());
+    }
+
+    #[test]
+    #[ignore="actual target arm; requires reviewed sequential resource-capped harness"]
+    fn target_producer(){
+        let (arm,h,b,db)=inputs();
+        let path=std::env::var("JACOBIAN_RAW_RECEIPT").expect("new receipt path");
+        let mut out=Synced(File::create_new(path).expect("create new receipt"));
+        println!("BOUND arm={arm} H={H_SHA} CRT={CRT_SHA} PLU={PLU_SHA}");
+        streamed_receipts::compare(C,A,&h,&b,&det_h(),&db,&mut out).expect("target producer censored or failed");
+    }
+
+    #[test]
+    #[ignore="requires outer harness-owned process status and immutable run manifest"]
+    fn target_consumer(){
+        let (arm,_h,_b,db)=inputs();
+        let path=std::env::var("JACOBIAN_RAW_RECEIPT").expect("receipt path");
+        let bytes=bounded(Path::new(&path),RECEIPT_MAX);
+        let status=std::env::var("JACOBIAN_PRODUCER_STATUS").ok().map(|s|s.parse::<i32>().expect("external status"));
+        let p=receipt_recovery::recover(&bytes,N,CORE,ACCUMULATOR,&det_h(),&C.norm(&db).unwrap(),status)
+            .expect("invalid scalar receipt");
+        println!("RECOVERY arm={arm} sha256={} status={status:?} columns={} torn={} terminal={:?} outcome={:?} product_bits={}/{}/{}",
+            digest(&bytes),p.columns,p.torn_bytes,p.terminal,p.outcome,p.degrees.raw.bits(),
+            p.degrees.coordinate.bits(),p.degrees.original.bits());
+        // A valid partial recovery is not a completed scientific result.
+        assert_eq!(p.outcome,receipt_recovery::Outcome::Qualified,"not a qualified full frame");
     }
 }
