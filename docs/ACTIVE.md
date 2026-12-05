@@ -16,7 +16,9 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: complete exact H determinant replay (GPT-6.2, started 2026-12-05, branch research/jacobian-hermitian-det-replay-20261205; successor to externally merged #423; bounded writer active; frozen source on main, hosted replay and receipt pending)
+- [ ] LFD-ECC2K130-JACOBIAN: recover pinned exact H determinant replay (GPT-6.2, started 2026-12-05, branch research/jacobian-hermitian-det-replay-recovery-20261205; successor to externally merged #424; bounded writer active)
+
+- [ ] LFD-ECC2K130-JACOBIAN: complete exact H determinant replay (GPT-6.2, started 2026-12-05, branch research/jacobian-hermitian-det-replay-20261205; successor to externally merged #423; PR #424; externally merged tracking-only; superseded; frozen source on main, hosted replay and receipt pending)
 
 - [ ] LFD-ECC2K130-JACOBIAN: independent exact Hermitian determinant certificate (GPT-6.2, started 2026-12-05, branch research/jacobian-hermitian-det-certificate-20261205; successor to merged #422; bounded writer superseded by this continuation; PR #423 merged externally; hash-bound H and exact determinant certificate, no frame execution)
 
