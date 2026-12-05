@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released on publication; draft required",
-  "next": "Require complete source-proven consumer interface and disjoint selection/recovery ledger including lifetime; no separate all-arm selection pass under the optimistic #419 ledger. Qualify any surviving genuinely different schedule against direct mod8 small controls, including same-support different-weight, zero-opposite-parity and seven old-layout negatives. No frozen execution.",
+  "next": "Independent review of determinant perturbation boundary and generic negative controls; direct mod8 small controls only under an admissible source-proven interface with complete disjoint ledger. Preserve seven old-layout negatives. No frozen execution.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -450,6 +450,36 @@
     "seed_manifest": [],
     "review": false,
     "scope": "written local algebra and conditional disjoint cost screen; no production qualification",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    }
+  },
+  "determinant_provenance_audit": {
+    "pr": 431,
+    "tracking_only_predecessor": 430,
+    "source_main": "90674052dcff047cf61605e15c5cec58c33928e5",
+    "tracking_commit": "5d801fc4ecbea6e13caaf7b3273784d3f2b19748",
+    "report_commit": "fd8c815852721d3508de170fcf8be291b507fa74",
+    "report": "DETERMINANT-PROVENANCE-AUDIT.md",
+    "report_blob": "cdd4d3460fd1e5d95a2839bb7ad0f5f5a12f8ea9",
+    "prior_checkpoint": "6568df1d6551d6cb2389a206d1176f682c904a58",
+    "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "core_excursion_blob": "edcbed41ab707937ba1fb0494b41dc48094dd3f8",
+    "finding": "difference mod8 = 4t^2 tr(adj(I-t A0) Delta); local BC relevance not sufficient; full SCC or parity reachability not sufficient",
+    "controls": "four generic hand controls including matched variants; no frozen realizability claim",
+    "cost": {
+      "residual": 4454,
+      "all_arm_selection_deficit": 84797,
+      "dense_pair_init": 1166400,
+      "dense_pair_init_deficit": 1161946
+    },
+    "tests": 0,
+    "review": false,
+    "seeds": [],
+    "scope": "written proof and conditional cost screen",
     "runtime": {
       "model": "GPT-6.2 family",
       "effort": "unknown",
