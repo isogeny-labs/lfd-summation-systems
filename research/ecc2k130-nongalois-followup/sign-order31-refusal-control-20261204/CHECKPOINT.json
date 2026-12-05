@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released on publication; draft required",
-  "next": "Independent full charge ledger audit and cheaper capture representation feasibility; preserve seven negative keys and frozen cap; no frozen admission.",
+  "next": "Require disjoint complete ledger before implementing alternative capture; account for encoding, decoding, index and consumer operations; retain all seven old-layout regression refusals; no frozen admission.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -255,5 +255,26 @@
     "review": false,
     "scope": "scratch diagnostic only",
     "ci": "separate publication guard failure"
+  },
+  "one_word_capture_audit": {
+    "pr": 417,
+    "report": "ONE-WORD-CAPTURE-AUDIT.md",
+    "report_blob": "d223f2d847038d6def751fd28f9438fd12b8db2a",
+    "report_commit": "f3bb8a61432a87eec1e0e365bed4b46cb2c036be",
+    "base": "cad4406097b33b225ccb0bc4d5eb3b55cacdfc32",
+    "key": [
+      3,
+      0,
+      7
+    ],
+    "optimistic_total": 19995942,
+    "residual": 4058,
+    "disjoint_index_subtotal": 8640,
+    "composed_total": 20004582,
+    "deficit": 4582,
+    "scope": "conditional exclusion of explicit schedule only; hypothetical format not implemented or qualified",
+    "tests": 0,
+    "review": false,
+    "seed_manifest": []
   }
 }
