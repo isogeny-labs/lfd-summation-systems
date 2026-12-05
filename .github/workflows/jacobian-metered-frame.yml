@@ -17,6 +17,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - name: Record monotonic job-step origin
+        shell: bash
+        run: awk '{print int($1)}' /proc/uptime > "$RUNNER_TEMP/jacobian-job-origin"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
       - name: Qualify pinned metered writer and input binding
@@ -46,7 +49,7 @@ jobs:
           cat "$out/reconstruct-build.log"
           test "$s" = 0
           s=0
-          (ulimit -v 524288; timeout 120s "$out/reconstruct" "$hi" "$hc" "$out") > "$out/reconstruct.log" 2>&1 || s=$?
+          (ulimit -v 524288; timeout --signal=KILL 120s "$out/reconstruct" "$hi" "$hc" "$out") > "$out/reconstruct.log" 2>&1 || s=$?
           echo "$s" > "$out/reconstruct.status"
           cat "$out/reconstruct.log"
           test "$s" = 0
@@ -64,7 +67,7 @@ jobs:
           sha256sum "${bins[0]}" > "$out/binary.sha256"
           run_binding() {
             local arm="$1" file="$2" tag="$3" s=0
-            (ulimit -v 524288; export JACOBIAN_ARM="$arm" JACOBIAN_H_MATRIX="$file"; timeout 120s /usr/bin/time -v "${bins[0]}" --ignored --exact target_driver::target_binding_only --test-threads=1 --nocapture) > "$out/$tag.log" 2>&1 || s=$?
+            (ulimit -v 524288; export JACOBIAN_ARM="$arm" JACOBIAN_H_MATRIX="$file"; timeout --signal=KILL 120s /usr/bin/time -v "${bins[0]}" --ignored --exact target_driver::target_binding_only --test-threads=1 --nocapture) > "$out/$tag.log" 2>&1 || s=$?
             echo "$s" > "$out/$tag.status"
             cat "$out/$tag.log"
           }
@@ -84,22 +87,95 @@ jobs:
           grep -F e01ecb571710b79dff8ee11033ad5c3218b5aaebe0b24c3131ed4b3655f6a452 "$out/mutated.log"
           ! grep -F 'BOUND arm=' "$out/mutated.log"
           s=0
-          (ulimit -v 524288; timeout 120s "${bins[0]}" --test-threads=1 --nocapture) > "$out/regression.log" 2>&1 || s=$?
+          (ulimit -v 524288; timeout --signal=KILL 120s "${bins[0]}" --test-threads=1 --nocapture) > "$out/regression.log" 2>&1 || s=$?
           echo "$s" > "$out/regression.status"
           cat "$out/regression.log"
           test "$s" = 0
           mkdir "$out/meter-control"
           s=0
-          (ulimit -v 524288; export JACOBIAN_METER_ROOT="$out/meter-control"; timeout 120s "${bins[0]}" --ignored --exact target_driver::matched_metered_writer --test-threads=1 --nocapture) > "$out/meter.log" 2>&1 || s=$?
+          (ulimit -v 524288; export JACOBIAN_METER_ROOT="$out/meter-control"; timeout --signal=KILL 120s "${bins[0]}" --ignored --exact target_driver::matched_metered_writer --test-threads=1 --nocapture) > "$out/meter.log" 2>&1 || s=$?
           echo "$s" > "$out/meter.status"
           cat "$out/meter.log"
           test "$s" = 0
           grep -F 'METER_CONTROL records=8' "$out/meter.log"
+          # Deterministic wrapper and acceptance controls; no target arithmetic.
+          # SIGKILL can also kill time(1); missing telemetry is never imputed.
+          timeout --version > "$out/timeout-version.txt"
+          s=0
+          timeout --signal=KILL 1s /usr/bin/time -v -o "$out/kill-control.time" bash -c 'trap "" TERM; sleep 5; echo unexpected_completion' > "$out/kill-control.log" 2>&1 || s=$?
+          echo "$s" > "$out/kill-control.status"
+          test "$s" = 137
+          ! grep -F unexpected_completion "$out/kill-control.log"
+          if [ -s "$out/kill-control.time" ]; then echo present; else echo absent; fi > "$out/kill-control.telemetry"
+          pair_admitted() {
+            # Integer uptime readings can understate elapsed time by <1s.
+            # 480s for four invocations, 180s for startup/receipt custody,
+            # and 1s rounding margin, all within the existing 900s job cap.
+            local elapsed="$1"
+            [[ "$elapsed" =~ ^[0-9]+$ ]] && [ "$elapsed" -le 239 ]
+          }
+          selected_test_ok() {
+            local log="$1"
+            [ "$(grep -Ec '^test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; [0-9]+ filtered out; finished in ' "$log")" = 1 ]
+          }
+          qualified_arm() {
+            local dir="$1" arm="$2" digest
+            [ -s "$dir/receipt.txt" ] || return 1
+            [ "$(cat "$dir/producer.status")" = 0 ] || return 1
+            [ "$(cat "$dir/consumer.status")" = 0 ] || return 1
+            selected_test_ok "$dir/producer.log" || return 1
+            selected_test_ok "$dir/consumer.log" || return 1
+            [ "$(grep -Fc "BOUND arm=$arm H=e01ecb571710b79dff8ee11033ad5c3218b5aaebe0b24c3131ed4b3655f6a452 CRT=87eff42c9aa6bc29a4f36cc7a2286c96e1cdd805c7654eff33c4a874f2537d15 PLU=c8a9cf17b4c9173ca9fa64f8fd91b1bc8b97ae17c160149f7b13d24f246a637c" "$dir/producer.log")" = 1 ] || return 1
+            digest="$(sha256sum "$dir/receipt.txt")" || return 1
+            digest="${digest%% *}"
+            [ "$(grep -Ec "RECOVERY arm=$arm sha256=$digest status=Some\\(0\\) columns=130 torn=0 terminal=Complete outcome=Qualified product_bits=[0-9]+/[0-9]+/[0-9]+$" "$dir/consumer.log")" = 1 ]
+          }
+          pair_admitted 0
+          pair_admitted 239
+          ! pair_admitted 240
+          ! pair_admitted -1
+          ! pair_admitted invalid
+          fixture="$out/acceptance-control"
+          mkdir "$fixture"
+          printf 'synthetic acceptance fixture, not target evidence\n' > "$fixture/receipt.txt"
+          digest="$(sha256sum "$fixture/receipt.txt")"
+          digest="${digest%% *}"
+          summary='test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s'
+          printf '%s\n' 'test target_driver::target_metered_producer ... BOUND arm=direct H=e01ecb571710b79dff8ee11033ad5c3218b5aaebe0b24c3131ed4b3655f6a452 CRT=87eff42c9aa6bc29a4f36cc7a2286c96e1cdd805c7654eff33c4a874f2537d15 PLU=c8a9cf17b4c9173ca9fa64f8fd91b1bc8b97ae17c160149f7b13d24f246a637c' "$summary" > "$fixture/producer.log"
+          printf '%s\n' "test target_driver::target_consumer ... RECOVERY arm=direct sha256=$digest status=Some(0) columns=130 torn=0 terminal=Complete outcome=Qualified product_bits=1/1/1" "$summary" > "$fixture/consumer.log"
+          printf '0\n' > "$fixture/producer.status"
+          printf '0\n' > "$fixture/consumer.status"
+          qualified_arm "$fixture" direct
+          ! qualified_arm "$fixture" plu
+          cp "$fixture/consumer.log" "$fixture/consumer.good"
+          for mutation in 'columns=130|columns=129' 'torn=0|torn=1' 'terminal=Complete|terminal=None' 'outcome=Qualified|outcome=Unqualified' '1 passed|0 passed' 'status=Some(0)|status=Some(137)' "$digest|0000"; do
+            sed "s|${mutation%%|*}|${mutation#*|}|" "$fixture/consumer.good" > "$fixture/consumer.log"
+            ! qualified_arm "$fixture" direct
+          done
+          cp "$fixture/consumer.good" "$fixture/consumer.log"
+          printf '137\n' > "$fixture/producer.status"
+          ! qualified_arm "$fixture" direct
+          printf '0\n' > "$fixture/producer.status"
+          mv "$fixture/receipt.txt" "$fixture/receipt.saved"
+          ! qualified_arm "$fixture" direct
+          mv "$fixture/receipt.saved" "$fixture/receipt.txt"
+          # Completion acceptance does not depend on availability of time(1) output.
+          test ! -e "$fixture/producer.time"
+          qualified_arm "$fixture" direct
+          echo 'PASS deadline boundaries and receipt acceptance controls' > "$out/admission-controls.txt"
           # Actual experiments are never enabled by the push qualification.
           printf '%s\n' "${{ github.event_name }}" > "$out/trigger.txt"
           if [ "${{ github.event_name }}" != workflow_dispatch ] || [ "${{ inputs.reviewed_target }}" != true ]; then
             echo 'qualification_only' > "$out/disposition.txt"
             exit 0
+          fi
+          origin="$(cat "$RUNNER_TEMP/jacobian-job-origin")"
+          now="$(awk '{print int($1)}' /proc/uptime)"
+          elapsed="$((now-origin))"
+          printf 'origin=%s now=%s elapsed=%s job_cap=900 paired_allowance=480 custody_reserve=180 rounding_margin=1\n' "$origin" "$now" "$elapsed" > "$out/admission.txt"
+          if ! pair_admitted "$elapsed"; then
+            echo 'NOT_ADMITTED insufficient remaining paired budget' > "$out/disposition.txt"
+            exit 1
           fi
           # Do not parallelize timing. Each producer and its independent
           # scalar consumer has its own unchanged 120s / 512 MiB cap.
@@ -110,12 +186,12 @@ jobs:
             export JACOBIAN_ARM="$arm" JACOBIAN_H_MATRIX="$h"
             export JACOBIAN_RAW_RECEIPT="$dir/receipt.txt" JACOBIAN_PHASE_RECEIPT="$dir/phases.txt"
             s=0
-            (ulimit -v 524288; timeout 120s /usr/bin/time -v -o "$dir/producer.time" "${bins[0]}" --ignored --exact target_driver::target_metered_producer --test-threads=1 --nocapture) > "$dir/producer.log" 2>&1 || s=$?
+            (ulimit -v 524288; timeout --signal=KILL 120s /usr/bin/time -v -o "$dir/producer.time" "${bins[0]}" --ignored --exact target_driver::target_metered_producer --test-threads=1 --nocapture) > "$dir/producer.log" 2>&1 || s=$?
             echo "$s" > "$dir/producer.status"
             export JACOBIAN_PRODUCER_STATUS="$s"
             c=0
             if [ -f "$JACOBIAN_RAW_RECEIPT" ]; then
-              (ulimit -v 524288; timeout 120s /usr/bin/time -v -o "$dir/consumer.time" "${bins[0]}" --ignored --exact target_driver::target_consumer --test-threads=1 --nocapture) > "$dir/consumer.log" 2>&1 || c=$?
+              (ulimit -v 524288; timeout --signal=KILL 120s /usr/bin/time -v -o "$dir/consumer.time" "${bins[0]}" --ignored --exact target_driver::target_consumer --test-threads=1 --nocapture) > "$dir/consumer.log" 2>&1 || c=$?
             else
               c=125
               echo 'missing receipt' > "$dir/consumer.log"
@@ -127,10 +203,16 @@ jobs:
           done
           echo 'target_attempted_inspect_statuses' > "$out/disposition.txt"
           # A censored or invalid arm must not pass the full-frame gate.
-          test "$(cat "$out/target-direct/producer.status")" = 0
-          test "$(cat "$out/target-direct/consumer.status")" = 0
-          test "$(cat "$out/target-plu/producer.status")" = 0
-          test "$(cat "$out/target-plu/consumer.status")" = 0
+          for arm in direct plu; do
+            if qualified_arm "$out/target-$arm" "$arm"; then
+              echo qualified > "$out/target-$arm/acceptance.txt"
+            else
+              echo unqualified > "$out/target-$arm/acceptance.txt"
+            fi
+          done
+          test "$(cat "$out/target-direct/acceptance.txt")" = qualified
+          test "$(cat "$out/target-plu/acceptance.txt")" = qualified
+          echo 'both_arms_qualified' > "$out/disposition.txt"
       - name: Preserve receipts including failure and censor
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
