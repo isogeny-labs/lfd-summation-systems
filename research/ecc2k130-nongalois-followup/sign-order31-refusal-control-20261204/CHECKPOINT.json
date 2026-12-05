@@ -86,8 +86,8 @@
     "peak": 1
   },
   "disposition": "open",
-  "ownership": "bounded writer released at completed publication; draft required",
-  "next": "Obtain source-bound hosted receipt for #437 generic controls (two tests, 5335 deterministic fixtures prepared); then independent review, matched actual delayed-index panel and complete disjoint ledger; no frozen evaluation. Preserve seven archived negative keys.",
+  "ownership": "bounded writer released after receipt and source-audit publication; draft required",
+  "next": "Match the existing 64 small actual delayed-index graph fixtures (128-state cap), distinguish atomic preflight from incremental censoring, compare packed IDs/sizes and certificate against raw-label oracle; complete ledger and independent review before any frozen evaluation.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -621,5 +621,40 @@
       "actual delayed-index integration and complete ledger",
       "live KB/atlas and official index validation"
     ]
+  },
+  "core_block_bound_receipt": {
+    "pr": 437,
+    "source_head": "6968dabd598f0c712b9efe09ea4add03bbaa75d8",
+    "ownership_commit": "511f990e898aa1ad0e5a059fb20ce817fcc77a6a",
+    "receipt_commit": "d7801f98b430f7c96a9b122c447979f2fc1ffbc1",
+    "receipt": "HOSTED-CORE-BLOCK-RECEIPT-47531254483.txt",
+    "receipt_blob": "cc1d46e38e26f40a42ca63d58570fbff72110563",
+    "report_commit": "f6986c72ebab9d2b79ad600f63583e93a7846ae9",
+    "report_blob": "b19ffe6ac1f52f2cb53f9fb113cbf1f05450b28b",
+    "run": 47531254483,
+    "job": 145708771355,
+    "step": 42,
+    "source_blob": "6aa20e63e081a68b497ed306179e42102bd23745",
+    "source_sha256_runner": "1cea4c300df20aecd151be7e4929138b5289cfeb8dbc635e5b32510c27b14aae",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "fixtures": 5335,
+    "toolchain": "Rust 1.90.0 (1159e78c4)",
+    "compiled": true,
+    "executed": true,
+    "overall_ci": "failure at step 47: check_publication_artifacts.py:105 AttributeError, missing page-count regex match",
+    "actual_index_source_blob": "06d50693803d68b981740245db9a75f7dfd3368e",
+    "interface_gap": "all-or-nothing packed-index preflight versus generic scratch per-item refusal; generic execution does not establish packed mutation integrity or rollback",
+    "seed_manifest": [],
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    }
   }
 }
