@@ -1,0 +1,53 @@
+name: Jacobian external termination controls
+on:
+  push:
+    paths:
+      - '.github/workflows/jacobian-external-termination.yml'
+permissions:
+  contents: read
+jobs:
+  matched:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Run matched external SIGKILL controls only
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-external-termination"
+          mkdir -p "$out"
+          crate=docs/session-logs/2026-12-05-jacobian-frame-ring
+          test "$(git hash-object "$crate/src/lib.rs")" = cd76627b958902712a3a7b87fc6c599651e8876b
+          test "$(git hash-object "$crate/Cargo.lock")" = 89e181e5d6589a3a95dbb77cd5baec8c8967b148
+          git rev-parse HEAD > "$out/head.txt"
+          sha256sum "$crate/Cargo.toml" "$crate/Cargo.lock" "$crate/src/lib.rs" > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          cargo +1.85.1 --version >> "$out/toolchain.txt"
+          cd "$crate"
+          s=0
+          cargo +1.85.1 test --release --locked --lib --no-run > "$out/build.log" 2>&1 || s=$?
+          echo "$s" > "$out/build.status"
+          cat "$out/build.log"
+          test "$s" = 0
+          mapfile -t bins < <(find target/release/deps -maxdepth 1 -type f -executable -name 'jacobian_frame_ring_controls-*')
+          test "${#bins[@]}" = 1
+          sha256sum "${bins[0]}" > "$out/binary.sha256"
+          s=0
+          (ulimit -v 524288; timeout 120s "${bins[0]}" --test-threads=1 --nocapture) > "$out/regression.log" 2>&1 || s=$?
+          echo "$s" > "$out/regression.status"
+          cat "$out/regression.log"
+          test "$s" = 0
+          s=0
+          (ulimit -v 524288; export JACOBIAN_TERMINATION_ROOT="$out"; timeout 120s "${bins[0]}" --ignored --exact termination_controls::parent --test-threads=1 --nocapture) > "$out/termination.log" 2>&1 || s=$?
+          echo "$s" > "$out/termination.status"
+          cat "$out/termination.log"
+          test "$(grep -c 'EXTERNAL_CONTROL mode=' "$out/termination.log")" = 4
+          test "$s" = 0
+      - name: Preserve logs and every partial receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-external-termination
+          path: ${{ runner.temp }}/jacobian-external-termination/
