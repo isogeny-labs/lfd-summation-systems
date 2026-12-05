@@ -211,7 +211,7 @@ mod tests {
     fn independent_bareiss_controls() {
         let k=vec![vec![z(3),z(2)],vec![z(2),z(3)]];
         let (mut a,d)=C.bareiss(&k).unwrap();
-        assert_eq!(d,vec![3.into(),5.into()]);
+        assert_eq!(d,vec![BigInt::from(3),BigInt::from(5)]);
         let v=C.column(&a,&d,1).unwrap();
         assert_eq!(v,vec![z(-2),z(3)]);
         C.verify_column(&k,&d,1,&v).unwrap();
@@ -233,5 +233,98 @@ mod tests {
         let x=BigInt::one()<<131_072usize;
         assert!(matches!(C.check(x.clone(),"control"),Err(Error::Cap{..})));
         assert_eq!(acc.check(x.clone(),"control").unwrap(),x);
+    }
+}
+
+#[derive(Debug, PartialEq, Eq)]
+struct Degrees { raw: BigInt, coordinate: BigInt, original: BigInt }
+impl Core {
+    fn matvec(self, m:&[Vec<R>], v:&[R]) -> Res<Vec<R>> {
+        if m.iter().any(|row|row.len()!=v.len()) { return Err(Error::Certificate); }
+        m.iter().map(|row| {
+            let mut sum=R::zero();
+            for (a,b) in row.iter().zip(v) { sum=self.add(&sum,&self.mul(a,b)?)?; }
+            Ok(sum)
+        }).collect()
+    }
+    fn inner(self, x:&[R], y:&[R]) -> Res<R> {
+        if x.len()!=y.len() { return Err(Error::Certificate); }
+        let mut sum=R::zero();
+        for (a,b) in x.iter().zip(y) { sum=self.add(&sum,&self.mul(&self.conj(a)?,b)?)?; }
+        Ok(sum)
+    }
+    // Supplied determinants must be independently certified by caller.
+    // This implementation does NOT yet have the target parser/custody or runtime meter.
+    fn compare_frame(self,h:&[Vec<R>],b:&[Vec<R>],det_h:&BigInt,det_b:&R) -> Res<Degrees> {
+        let n=h.len();
+        if n==0 || b.len()!=n || h.iter().chain(b).any(|row|row.len()!=n) ||
+            !det_h.is_positive() || det_h.is_even() { return Err(Error::Certificate); }
+        for i in 0..n { for j in 0..n {
+            if self.conj(&h[i][j])?!=h[j][i] { return Err(Error::Certificate); }
+        }}
+        let norm_b=self.norm(det_b)?;
+        if !norm_b.is_positive() || norm_b.is_even() { return Err(Error::Certificate); }
+        let cols=(0..n).map(|j|(0..n).map(|i|b[i][j].clone()).collect::<Vec<_>>()).collect::<Vec<_>>();
+        let mut k=vec![vec![R::zero();n];n];
+        for j in 0..n {
+            let hb=self.matvec(h,&cols[j])?;
+            for i in 0..n { k[i][j]=self.inner(&cols[i],&hb)?; }
+        }
+        for i in 0..n { for j in 0..n {
+            if !k[i][j].b.is_even() || k[i][j].a.is_odd()!=(i==j) { return Err(Error::Certificate); }
+        }}
+        let (a,d)=self.bareiss(&k)?;
+        if d[n-1]!=self.mul_i(det_h,&norm_b)? { return Err(Error::Certificate); }
+        let acc=Core{limit:ACCUMULATOR};
+        let mut out=Degrees{raw:BigInt::one(),coordinate:BigInt::one(),original:BigInt::one()};
+        let mut norm_det_z_num=norm_b.clone();
+        let mut norm_det_z_den=BigInt::one();
+        for j in 0..n {
+            let prev=if j==0 {BigInt::one()} else {d[j-1].clone()};
+            let v=self.column(&a,&d,j)?;
+            self.verify_column(&k,&d,j,&v)?;
+            let raw=self.mul_i(&prev,&d[j])?;
+            let (w,ng)=self.primitive(&v)?;
+            if !ng.is_positive() || ng.is_even() { return Err(Error::Certificate); }
+            let coord=self.exact_i(&raw,&ng)?;
+            let bw=self.matvec(b,&w)?;
+            let h_g=self.content(&bw)?;
+            self.exact_ring(det_b,&h_g)?;
+            let (z,nh)=self.primitive(&bw)?;
+            if !nh.is_positive() || nh.is_even() ||
+               (norm_b.is_one() && !nh.is_one()) { return Err(Error::Certificate); }
+            let orig=self.exact_i(&coord,&nh)?;
+            if self.inner(&z,&self.matvec(h,&z)?)? != (R{a:orig.clone(),b:BigInt::zero()}) { return Err(Error::Certificate); }
+            out.raw=acc.mul_i(&out.raw,&raw)?;
+            out.coordinate=acc.mul_i(&out.coordinate,&coord)?;
+            out.original=acc.mul_i(&out.original,&orig)?;
+            norm_det_z_num=acc.mul_i(&norm_det_z_num,&self.mul_i(&prev,&prev)?)?;
+            norm_det_z_den=acc.mul_i(&norm_det_z_den,&self.mul_i(&ng,&nh)?)?;
+        }
+        let norm_det_z=acc.exact_i(&norm_det_z_num,&norm_det_z_den)?;
+        if acc.mul_i(det_h,&norm_det_z)?!=out.original { return Err(Error::Certificate); }
+        Ok(out)
+    }
+}
+#[cfg(test)]
+mod frame_controls {
+    use super::*;
+    const C:Core=Core{limit:CORE};
+    fn z(a:i64)->R {R::small(a,0)}
+    fn id()->Vec<Vec<R>> {vec![vec![z(1),z(0)],vec![z(0),z(1)]]}
+    #[test]
+    fn all_three_degrees() {
+        assert_eq!(C.compare_frame(&id(),&id(),&1.into(),&z(1)).unwrap(),
+            Degrees{raw:1.into(),coordinate:1.into(),original:1.into()});
+        let h=vec![vec![z(3),z(0)],vec![z(0),z(5)]];
+        assert_eq!(C.compare_frame(&h,&id(),&15.into(),&z(1)).unwrap(),
+            Degrees{raw:135.into(),coordinate:15.into(),original:15.into()});
+        let h=vec![vec![z(2),z(1)],vec![z(1),z(2)]];
+        let beta=R::small(-1,-1);let alpha=R::small(0,1);
+        let b=vec![vec![beta.clone(),alpha.clone()],vec![alpha,beta]];
+        let det_b=R::small(1,2);
+        assert_eq!(C.compare_frame(&h,&b,&3.into(),&det_b).unwrap(),
+            Degrees{raw:525.into(),coordinate:525.into(),original:75.into()});
+        assert_eq!(C.compare_frame(&h,&b,&3.into(),&z(1)),Err(Error::Certificate));
     }
 }
