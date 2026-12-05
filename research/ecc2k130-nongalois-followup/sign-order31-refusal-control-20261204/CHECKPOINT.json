@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released on publication; draft required",
-  "next": "Recover source-bound hosted later-budget test receipt, preserve all failures and nonvacuity counts, independent review; no frozen target execution.",
+  "next": "Independent full charge ledger audit and cheaper capture representation feasibility; preserve seven negative keys and frozen cap; no frozen admission.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -192,10 +192,10 @@
     "max_stopped_projections": 256,
     "seed_manifest": [],
     "timeout_seconds": 90,
-    "compiled": false,
-    "executed": false,
+    "compiled": true,
+    "executed": true,
     "review": false,
-    "status": "prepared; no new executable receipt",
+    "status": "two source-bound same-panel hosted passes; review pending",
     "checks": [
       "source and prior script pinned",
       "unique meter insertion anchor and CI insertion anchor",
@@ -208,5 +208,52 @@
       "live KB/atlas and session index unavailable"
     ],
     "command": "bash research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/verify-later-budget.sh"
+  },
+  "later_budget_receipt": {
+    "pr": 416,
+    "tracking_commit": "373d76a8c14d6259afe609bbff138c6eddfaafbb",
+    "runs": [
+      47448503407,
+      47454994170
+    ],
+    "jobs": [
+      145458336645,
+      145474576232
+    ],
+    "source_heads": [
+      "216840bed6df3d49fb489236ef1a897e48f0e396",
+      "c5f8269ccf913c53e83834d369d2fea6b79dd55f"
+    ],
+    "step": 41,
+    "cancelled_runs": [
+      47447594120,
+      47447929243
+    ],
+    "tests_per_run": 1,
+    "fixtures": 64,
+    "witnesses": [
+      64,
+      58,
+      64,
+      51
+    ],
+    "stopped_per_run": 237,
+    "missing_by_category": [
+      0,
+      6,
+      0,
+      13
+    ],
+    "script_blob": "79095f7e28a5b5a5c0bcff00c2f78c0092ee8275",
+    "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "script_sha256_runner": "34aaa50dcb05a645e44108756f3ebdf35fb64969590a99e2409ccd3c6d9c7ca7",
+    "source_sha256_runner": "b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090",
+    "evidence": [
+      "LATER-BUDGET-RECEIPT-AUDIT.md",
+      "HOSTED-LATER-BUDGET-RECEIPTS.txt"
+    ],
+    "review": false,
+    "scope": "scratch diagnostic only",
+    "ci": "separate publication guard failure"
   }
 }
