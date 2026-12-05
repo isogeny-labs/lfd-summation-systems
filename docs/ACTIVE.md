@@ -16,9 +16,9 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: publish disjoint edge-index capacity and ledger (GPT-6.2, started 2026-12-04, branch research/ecc2k130-edge-index-ledger-results-20261204; PR #419; bounded writer released; written edge-index tail capacity proof and conditional full-row ledger; 4454 residual before encoding, one extra unit/arm exceeds cap by 84797; review and full meter pending)
+- [ ] LFD-ECC2K130-JACOBIAN: qualify exact frame arithmetic bounds (GPT-6.2, started 2026-12-04, branch research/jacobian-frame-arithmetic-preflight-20261204; successor to merged #415; PR #420; written 131072-bit core and 8388608-bit accumulator bounds plus independent streaming column checks; archive hashes rechecked; next pinned Rust backend and matched controls then capped three-outcome comparison; independent review and realization open; bounded writer released)
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: audit disjoint capture ledger (GPT-6.2, started 2026-12-04, branch research/ecc2k130-capture-ledger-20261204; PR #418 tracking-only merged; bounded writer released; successor to merged #417; written analysis only)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: audit disjoint capture ledger (GPT-6.2, started 2026-12-04, branch research/ecc2k130-capture-ledger-20261204; bounded writer active; successor to merged #417; written analysis only)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: audit cheaper capture representation (GPT-6.2, started 2026-12-04, branch research/ecc2k130-capture-representation-audit-20261204; PR #417; bounded writer released; conditional one-word capture plus disjoint delayed index exceeds cap by 4582; independent review and complete ledger pending; no frozen execution)
 
