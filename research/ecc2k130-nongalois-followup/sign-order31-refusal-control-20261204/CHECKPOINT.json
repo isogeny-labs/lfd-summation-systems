@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released after actual matched control preparation; draft required",
-  "next": "Verify source-hash-bound hosted actual_core_bound_controls:: receipt for both prepared tests and 64 matched fixtures; preserve failure/censor outcomes, then qualify actual producer lifetime and complete disjoint ledger and obtain independent review before frozen evaluation.",
+  "next": "source-proven producer-owned metadata contract, lifetime handoff and fully priced small integration; no frozen admission",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -691,6 +691,77 @@
     "standing": "proposal",
     "runtime": {
       "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    }
+  },
+  "actual_core_bound_receipt": {
+    "pr": 437,
+    "source_head": "5b73729458a51839ab82e64dc9d329cce9ea419c",
+    "ownership_commit": "f1f15589d47fdad8095073ee9868e18cc04f60c3",
+    "receipt": "HOSTED-ACTUAL-CORE-BOUND-RECEIPT-47548565584.txt",
+    "receipt_commit": "1f9f5e12ca290ebe212c9f24d7664c1394e99865",
+    "receipt_blob": "a16b7fbc6895d3b75f1387481e620dbe85b580ac",
+    "report_blob": "904946e21ed932b6c2c8d0cb9cee87a67121bac4",
+    "report_commit": "984c1485f288ede4cd95122dbe98fc02bdc1530d",
+    "run": 47548565584,
+    "job": 145762810572,
+    "step": 43,
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "filtered": 12,
+    "fixtures": 64,
+    "k_histogram": {
+      "1": 20,
+      "2": 12,
+      "3": 16,
+      "4": 16
+    },
+    "orientation": [
+      35,
+      31
+    ],
+    "toolchain": "Rust 1.90.0",
+    "source_blobs": [
+      "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+      "57b3508134c169e46df1025219ca54494407bf61"
+    ],
+    "source_sha256_runner": [
+      "b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090",
+      "e2348bd104dc02634f6e26ae23bdb63ce3c2998aab244bb2afba41e3d04d07a9"
+    ],
+    "overall_ci": "failed step 48 unrelated publication page-count regex AttributeError",
+    "preflight_exclusion": {
+      "archive_blob": "f95cb4ac531a7ea3187a6acf80a522a6f12284bf",
+      "key": [
+        3,
+        0,
+        7
+      ],
+      "n": 137241,
+      "cyclic_vertices": 19500,
+      "c": 1080,
+      "scc_lower": 117741,
+      "extra_min": 119900,
+      "residual": [
+        3372,
+        2292
+      ],
+      "deficits": [
+        116528,
+        117608
+      ],
+      "scope": "conditional separately priced literal validation passes only"
+    },
+    "next": "source-proven producer-owned metadata contract, lifetime handoff and fully priced small integration; no frozen admission",
+    "independent_review": false,
+    "seed_manifest": [],
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2",
       "effort": "unknown",
       "agent_cap": "unknown",
       "peak": 1
