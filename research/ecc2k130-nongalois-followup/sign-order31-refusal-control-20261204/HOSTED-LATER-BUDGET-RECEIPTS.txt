@@ -1,0 +1,63 @@
+Run 47448503407; job 145458336645; checkout 216840bed6df3d49fb489236ef1a897e48f0e396; step 41. Selected log lines (ANSI stripped).
+2026-12-05T00:13:00.4880663Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +216840bed6df3d49fb489236ef1a897e48f0e396:refs/remotes/origin/main
+2026-12-05T00:13:02.2878790Z  * [new ref]         216840bed6df3d49fb489236ef1a897e48f0e396 -> origin/main
+2026-12-05T00:13:02.2951081Z 216840bed6df3d49fb489236ef1a897e48f0e396
+2026-12-05T00:13:02.9984981Z 216840bed6df3d49fb489236ef1a897e48f0e396
+2026-12-05T00:15:13.5732479Z env:
+2026-12-05T00:15:13.5732687Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T00:15:13.5733015Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-05T00:15:13.5733325Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T00:15:13.5733592Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T00:15:13.5733857Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T00:15:13.5734127Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-05T00:15:13.5734353Z ##[endgroup]
+2026-12-05T00:15:13.5806195Z b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090  research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+2026-12-05T00:15:13.5807443Z 34aaa50dcb05a645e44108756f3ebdf35fb64969590a99e2409ccd3c6d9c7ca7  research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/verify-later-budget.sh
+2026-12-05T00:15:13.5965642Z unique scratch rewrite anchors 8
+2026-12-05T00:15:13.6084067Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-05T00:15:13.6084489Z binary: rustc
+2026-12-05T00:15:13.6084750Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-05T00:15:13.6085045Z commit-date: 2025-09-14
+2026-12-05T00:15:13.6085271Z host: x86_64-unknown-linux-gnu
+2026-12-05T00:15:13.6085485Z release: 1.90.0
+2026-12-05T00:15:13.6085675Z LLVM version: 20.1.8
+2026-12-05T00:15:15.0526879Z 
+2026-12-05T00:15:15.0527404Z running 1 test
+2026-12-05T00:15:15.0564760Z test diagnostic_refusal::later_budget_boundaries ... later_budget single_store/later_guard/fold/multi_store=[64, 58, 64, 51] multiword_store=51
+2026-12-05T00:15:15.0565189Z ok
+2026-12-05T00:15:15.0565275Z 
+2026-12-05T00:15:15.0565538Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+2026-12-05T00:15:15.0565858Z 
+2026-12-05T00:15:35.1768512Z ##[error]Process completed with exit code 1.
+
+Run 47454994170; job 145474576232; checkout c5f8269ccf913c53e83834d369d2fea6b79dd55f; step 41. Selected log lines (ANSI stripped).
+2026-12-05T00:52:36.9503532Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c5f8269ccf913c53e83834d369d2fea6b79dd55f:refs/remotes/origin/main
+2026-12-05T00:52:38.4067509Z  * [new ref]         c5f8269ccf913c53e83834d369d2fea6b79dd55f -> origin/main
+2026-12-05T00:52:38.4167293Z c5f8269ccf913c53e83834d369d2fea6b79dd55f
+2026-12-05T00:52:39.2176303Z c5f8269ccf913c53e83834d369d2fea6b79dd55f
+2026-12-05T00:54:34.5937659Z env:
+2026-12-05T00:54:34.5937825Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T00:54:34.5938099Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-05T00:54:34.5938354Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T00:54:34.5938585Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T00:54:34.5938814Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T00:54:34.5939043Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-05T00:54:34.5939237Z ##[endgroup]
+2026-12-05T00:54:34.6035116Z b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090  research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+2026-12-05T00:54:34.6036115Z 34aaa50dcb05a645e44108756f3ebdf35fb64969590a99e2409ccd3c6d9c7ca7  research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/verify-later-budget.sh
+2026-12-05T00:54:34.6203677Z unique scratch rewrite anchors 8
+2026-12-05T00:54:34.6340564Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-05T00:54:34.6340954Z binary: rustc
+2026-12-05T00:54:34.6341201Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-05T00:54:34.6341501Z commit-date: 2025-09-14
+2026-12-05T00:54:34.6341723Z host: x86_64-unknown-linux-gnu
+2026-12-05T00:54:34.6341948Z release: 1.90.0
+2026-12-05T00:54:34.6342291Z LLVM version: 20.1.8
+2026-12-05T00:54:36.0417840Z 
+2026-12-05T00:54:36.0418426Z running 1 test
+2026-12-05T00:54:36.0451901Z test diagnostic_refusal::later_budget_boundaries ... later_budget single_store/later_guard/fold/multi_store=[64, 58, 64, 51] multiword_store=51
+2026-12-05T00:54:36.0453606Z ok
+2026-12-05T00:54:36.0453711Z 
+2026-12-05T00:54:36.0453936Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+2026-12-05T00:54:36.0454244Z 
+2026-12-05T00:54:50.5352305Z ##[error]Process completed with exit code 1.
