@@ -386,6 +386,19 @@ jobs:
           cat "$old" "$control" > "$RUNNER_TEMP/actual-core-bound.rs"
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$RUNNER_TEMP/actual-core-bound.rs" -o "$RUNNER_TEMP/actual-core-bound"
           timeout 90s "$RUNNER_TEMP/actual-core-bound" actual_core_bound_controls:: --nocapture --test-threads=1
+      - name: ECC2K producer-owned handoff split admission (no frozen graphs)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          old=research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+          control=research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/producer_handoff_controls.rs
+          test "$(git hash-object "$old")" = df32250cdd61f35ebabcba9c7a8e55bdcb90f512
+          test "$(git hash-object "$control")" = 70c47c76dfbd253e5268f9a2c868ec3fd65cbeab
+          sha256sum "$old" "$control"
+          rustc +1.90.0 --version --verbose
+          cat "$old" "$control" > "$RUNNER_TEMP/producer-handoff.rs"
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$RUNNER_TEMP/producer-handoff.rs" -o "$RUNNER_TEMP/producer-handoff"
+          timeout 90s "$RUNNER_TEMP/producer-handoff" producer_handoff_controls:: --nocapture --test-threads=1
       - name: ECC2K matched replacement fold small controls (no frozen graphs)
         timeout-minutes: 3
         run: |

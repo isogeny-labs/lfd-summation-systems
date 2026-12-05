@@ -86,8 +86,8 @@
     "peak": 1
   },
   "disposition": "open",
-  "ownership": "bounded writer released after actual matched control preparation; draft required",
-  "next": "Scratch integrate private producer-owned handoff and split append/admission meter on unchanged 64 fixtures <=128 states; exact and one-below preflight, earlier/later projection refusal, independent raw-label and baseline oracle; complete memory/routing/determinant accounting before frozen admission.",
+  "ownership": "bounded writer released after scratch producer handoff preparation; draft required",
+  "next": "Recover exact source-hash-pinned hosted receipt for private producer handoff; resolve compile/test failures, then account finish-buffer lifetime, actual allocation/guard/routing/determinant/output before any frozen execution. Independent review pending.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -814,5 +814,44 @@
       "peak": 1
     },
     "next": "Scratch integrate private producer-owned handoff and split append/admission meter on unchanged 64 fixtures <=128 states; exact and one-below preflight, earlier/later projection refusal, independent raw-label and baseline oracle; complete memory/routing/determinant accounting before frozen admission."
+  },
+  "producer_handoff_controls": {
+    "pr": 437,
+    "prior_head": "6a4ca62c5c91ebf6a830b27c146807aa6abfd5cd",
+    "ownership_commit": "553a64a3a32bda3bc2cdc10f2f4a0e160363d766",
+    "source": "producer_handoff_controls.rs",
+    "source_blob": "70c47c76dfbd253e5268f9a2c868ec3fd65cbeab",
+    "parent_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "fixtures": 64,
+    "max_states": 128,
+    "models": [
+      1,
+      2
+    ],
+    "seed_manifest": [],
+    "tests_prepared": 1,
+    "tests_verified": 0,
+    "compiled": false,
+    "executed": false,
+    "toolchain": "Rust 1.90.0",
+    "checks": [
+      "nine unique transformation anchors",
+      "static source review",
+      "hash-pinned hosted command"
+    ],
+    "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test concatenated source; timeout 90s binary producer_handoff_controls:: --nocapture --test-threads=1",
+    "ledger": "c earlier append + (8+m)c+2 delayed; exact and refusal controls prepared",
+    "scope": "scratch only; oracle unpriced, finish lifetime overlap and full ledger unqualified",
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Recover exact source-hash-pinned hosted receipt for private producer handoff; resolve compile/test failures, then account finish-buffer lifetime, actual allocation/guard/routing/determinant/output before any frozen execution. Independent review pending."
   }
 }
