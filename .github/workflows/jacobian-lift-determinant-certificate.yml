@@ -1,0 +1,67 @@
+name: Jacobian archived lift determinant certificate
+on:
+  push:
+    paths:
+      - 'docs/session-logs/2026-12-05-jacobian-frame-ring/tests/target_input_certificate.rs'
+      - '.github/workflows/jacobian-lift-determinant-certificate.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Verify archived inputs and qualify determinant certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-lift-determinants"
+          mkdir -p "$out"
+          base=docs/session-logs
+          crate="$base/2026-12-05-jacobian-frame-ring"
+          crt="$base/2026-12-04-jacobian-target-crt-matrices.txt"
+          plu="$base/2026-12-04-jacobian-target-plu-factors.txt"
+          test "$(git hash-object "$crate/tests/target_input_certificate.rs")" = 541f1af8f7bef64cc76e51915d55fdda1ad8593b
+          test "$(git hash-object "$crate/Cargo.lock")" = 89e181e5d6589a3a95dbb77cd5baec8c8967b148
+          test "$(git hash-object "$crate/src/lib.rs")" = e021b5b0a0560bfe4c15afb2a447c35f95810e1e
+          printf '%s  %s\n' 87eff42c9aa6bc29a4f36cc7a2286c96e1cdd805c7654eff33c4a874f2537d15 "$crt" c8a9cf17b4c9173ca9fa64f8fd91b1bc8b97ae17c160149f7b13d24f246a637c "$plu" > "$out/archive.sha256"
+          sha256sum -c "$out/archive.sha256"
+          git rev-parse HEAD > "$out/head.txt"
+          sha256sum "$crate/Cargo.toml" "$crate/Cargo.lock" "$crate/src/lib.rs" "$crate/tests/target_input_certificate.rs" > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          cargo +1.85.1 --version >> "$out/toolchain.txt"
+          cd "$crate"
+          set +e
+          cargo +1.85.1 test --release --locked --test target_input_certificate --no-run > "$out/build.log" 2>&1
+          status=$?
+          set -e
+          cat "$out/build.log"
+          echo "$status" > "$out/build.status"
+          test "$status" = 0
+          mapfile -t bins < <(find target/release/deps -maxdepth 1 -type f -executable -name 'target_input_certificate-*')
+          test "${#bins[@]}" = 1
+          sha256sum "${bins[0]}" > "$out/binary.sha256"
+          run_one() {
+            local name=$1 status
+            set +e
+            (ulimit -v 524288; timeout 120s /usr/bin/time -v "${bins[0]}" --exact "$name" --test-threads=1 --nocapture) > "$out/$name.log" 2>&1
+            status=$?
+            set -e
+            cat "$out/$name.log"
+            echo "$status" > "$out/$name.status"
+          }
+          run_one matched_determinant_controls
+          test "$(cat "$out/matched_determinant_controls.status")" = 0
+          run_one direct_target_determinant
+          run_one plu_target_determinant
+          test "$(cat "$out/direct_target_determinant.status")" = 0
+          test "$(cat "$out/plu_target_determinant.status")" = 0
+      - name: Preserve receipts including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-lift-determinant-certificate
+          path: ${{ runner.temp }}/jacobian-lift-determinants/
