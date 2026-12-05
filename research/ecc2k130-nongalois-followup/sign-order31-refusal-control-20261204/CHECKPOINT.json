@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released on publication; draft required",
-  "next": "Review source recovery/packing fusion and memory lifetime; require full disjoint ledger before scratch implementation. Preserve seven negatives.",
+  "next": "Require explicit early rank-map lifetime and priced four-or-fewer-unit producer/consumer schedule plus complete downstream ledger or rigorous exclusion. Preserve seven negatives; no frozen execution.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -302,5 +302,33 @@
     "review": false,
     "seed_manifest": [],
     "scope": "conditional schedule only"
+  },
+  "source_recovery_audit": {
+    "pr": 421,
+    "tracking_commit": "7c6c1fbb93457b2dfc114512e80593e6ea99186f",
+    "source_main": "8b448e2ac28d107d493368ea6d14c03324c021af",
+    "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "archive_blob": "f95cb4ac531a7ea3187a6acf80a522a6f12284bf",
+    "prior_checkpoint": "de39c8b4bc7eeb3b1460dab887fa58a57dff7446",
+    "report": "SOURCE-RECOVERY-AUDIT.md",
+    "report_blob": "4c38750d4647113360c3acf5d4a873ebd21143bf",
+    "report_commit": "cc83b95d072b30930461b8df36fd0a27bc004612",
+    "global_fixed_width_bits": {
+      "raw_endpoints_and_lane": 38,
+      "ranked_endpoint_and_lane": 36
+    },
+    "archived_key": [
+      3,
+      0,
+      7
+    ],
+    "archived_ranked_bits": 31,
+    "five_separate_charges_total": 20027087,
+    "deficit": 27087,
+    "four_unit_headroom": 62164,
+    "tests": 0,
+    "review": false,
+    "seed_manifest": [],
+    "scope": "conditional representation and schedule only"
   }
 }
