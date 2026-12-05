@@ -363,6 +363,16 @@ jobs:
       - name: ECC2K later diagnostic budget boundaries (small controls only)
         timeout-minutes: 3
         run: bash research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/verify-later-budget.sh
+      - name: Generic core-block certificate and partial-stop controls (no frozen graphs)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/core_block_bound_controls.rs
+          test "$(git hash-object "$src")" = 6aa20e63e081a68b497ed306179e42102bd23745
+          sha256sum "$src"
+          rustc +1.90.0 --version --verbose
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/core-block-bound-controls"
+          timeout 90s "$RUNNER_TEMP/core-block-bound-controls" --nocapture --test-threads=1
       - name: ECC2K matched replacement fold small controls (no frozen graphs)
         timeout-minutes: 3
         run: |
