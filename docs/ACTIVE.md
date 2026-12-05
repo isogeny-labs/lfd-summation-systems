@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: coefficient provenance and consumer boundary audit (GPT-6.2, started 2026-12-05, branch research/ecc2k130-coefficient-provenance-20261205; PR #428; successor to merged #426; bounded writer released; six-case local coefficient classification and opposite-parity relevance proof, conditional all-arm selection deficit 84797; independent review and full ledger pending; no frozen execution)
+
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: audit nonliteral weighted consumer prerequisites (GPT-6.2, started 2026-12-04, branch research/ecc2k130-nonliteral-consumer-audit-20261204; PR #426; bounded writer released; successor to merged #421; weighted lane-only payload ambiguity, 32-bit field width on archived row; written proof only; independent review and full ledger pending; no frozen execution)
 
 - [ ] LFD-ECC2K130-JACOBIAN: recover pinned exact H determinant replay (GPT-6.2, started 2026-12-05, branch research/jacobian-hermitian-det-replay-recovery-20261205; successor to externally merged #424; PR #425; externally merged; hosted receipt successor; superseded)
