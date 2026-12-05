@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: SCC-resolved determinant image screen (GPT-6.2, started 2026-12-05, branch research/ecc2k130-scc-image-screen-20261205; successor to merged #433; PR #435; bounded writer active; written qualification only, no frozen execution)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: SCC-resolved determinant image screen (GPT-6.2, started 2026-12-05, branch research/ecc2k130-scc-image-screen-20261205; successor to merged #433; PR #435; bounded writer released; written active-SCC correction-image and multiplicity screens; source-bound core-block histogram collection, complete ledger and independent review pending; no frozen execution)
 - [ ] LFD-ECC2K130-JACOBIAN: qualify target receipt recovery boundary (GPT-6.2, started 2026-12-05, branch research/jacobian-target-receipt-boundary-20261205; successor to merged #429; PR #432; bounded writer released; hosted 11/11 tests, byte-prefix and status controls, downloaded ZIP SHA256/7 CRCs verified; receipt 349e68003cf0bb11e92a9e5c527cbf5d89bd2ed7; next actual hash-bound producer/consumer driver, external kill qualification and phase meters; no target execution; independent review and realization open)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: determinant boundary review and exact generic controls (GPT-6.2, started 2026-12-05, branch research/ecc2k130-determinant-boundary-review-20261205; successor to merged #431; PR #433; bounded writer released; written determinant-image rank/minimal-polynomial discrepancy gate; independent review, interface and ledger pending; no frozen execution)
