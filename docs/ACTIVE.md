@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: audit cheaper capture representation (GPT-6.2, started 2026-12-04, branch research/ecc2k130-capture-representation-audit-20261204; PR #417; bounded writer released; conditional one-word capture plus disjoint delayed index exceeds cap by 4582; independent review and complete ledger pending; no frozen execution)
+
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: archive later diagnostic budget receipt (GPT-6.2, started 2026-12-04, branch research/ecc2k130-later-budget-receipt-20261204; PR #416; bounded writer released; two same-panel hosted passes, 64/58/64/51 witnesses; separate CI guard failed; complete meter and independent review pending; no frozen execution)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: qualify later diagnostic budget stops (GPT-6.2, started 2026-12-04, branch research/ecc2k130-later-budget-controls-20261204; PR #411; bounded writer released; successor to merged #410; four later-budget stop categories prepared on 64 matched fixtures; source and workflow pinned, uncompiled/unexecuted; independent review and complete downstream accounting pending; no frozen execution)
