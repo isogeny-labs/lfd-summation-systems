@@ -144,7 +144,7 @@ jobs:
           printf 'synthetic acceptance fixture, not target evidence\n' > "$fixture/receipt.txt"
           digest="$(sha256sum "$fixture/receipt.txt")"
           digest="${digest%% *}"
-          summary='test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s'
+          summary='test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s'
           printf '%s\n' 'test target_driver::target_metered_producer ... BOUND arm=direct H=e01ecb571710b79dff8ee11033ad5c3218b5aaebe0b24c3131ed4b3655f6a452 CRT=87eff42c9aa6bc29a4f36cc7a2286c96e1cdd805c7654eff33c4a874f2537d15 PLU=c8a9cf17b4c9173ca9fa64f8fd91b1bc8b97ae17c160149f7b13d24f246a637c' "$summary" > "$fixture/producer.log"
           printf '%s\n' "test target_driver::target_consumer ... RECOVERY arm=direct sha256=$digest status=Some(0) columns=130 torn=0 terminal=Complete outcome=Qualified product_bits=1/1/1" "$summary" > "$fixture/consumer.log"
           printf '0\n' > "$fixture/producer.status"
@@ -214,6 +214,10 @@ jobs:
             else
               echo unqualified > "$out/target-$arm/acceptance.txt"
             fi
+          done
+          for arm in direct plu; do
+            dir="$out/target-$arm"
+            (cd "$dir"; find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
           done
           test "$(cat "$out/target-direct/acceptance.txt")" = qualified
           test "$(cat "$out/target-plu/acceptance.txt")" = qualified
