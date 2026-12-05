@@ -88,6 +88,7 @@ fn certify(m:&Mat,verbose:bool)->(BigInt,BigInt) {
     let(mut a,mut b)=(BigInt::zero(),BigInt::zero());
     let mut p=2_147_483_647u64;
     let mut count=0usize;
+    let mut residues=Vec::new();
     // All products in the field routines fit u64 since p < 2^31.
     while &modulus*&modulus<=&bound*16 {
         while !(prime(p)&&pow(p-7,(p-1)/2,p)==p-1) {p-=2;assert!(p>1_000_000_000);}
@@ -95,12 +96,17 @@ fn certify(m:&Mat,verbose:bool)->(BigInt,BigInt) {
         crt_step(&mut a,&modulus,ra,p);crt_step(&mut b,&modulus,rb,p);
         modulus*=p;
         count+=1;assert!(count<=256);
+        residues.push((p,ra,rb));
         if verbose {println!("residue {count} p={p} a={ra} b={rb}");}
         p-=2;
     }
     assert!(&modulus*&modulus>&bound*16);
-    if &a*2>&modulus {a-=&modulus;}
-    if &b*2>&modulus {b-=&modulus;}
+    if &a+&a>modulus {a-=&modulus;}
+    if &b+&b>modulus {b-=&modulus;}
+    for (p,ra,rb) in residues {
+        assert_eq!(a.mod_floor(&BigInt::from(p)),BigInt::from(ra));
+        assert_eq!(b.mod_floor(&BigInt::from(p)),BigInt::from(rb));
+    }
     assert!(norm(&a,&b)<=bound);
     if verbose {
         println!("hadamard_norm_bound={bound}");
@@ -127,7 +133,7 @@ fn inputs()->(Mat,Mat) {
         assert_eq!(hc,u8::from(i==j));
     }}
     let direct=(0..N).map(|i|(0..N).map(|j|{
-        let delta=i64::from(i==j);(-delta,i64::from(c[i][j])-delta)
+        let delta=(if i==j {1i64}else{0});(-delta,i64::from(c[i][j])-delta)
     }).collect()).collect::<Mat>();
     let l:Vec<_>=PLU.lines().collect();
     assert_eq!(l.len(),399);assert_eq!(l[266],"U pairs (a,b)");
@@ -141,7 +147,7 @@ fn inputs()->(Mat,Mat) {
     for b in [&direct,&u] {for i in 0..N {for j in 0..N {
         let (a,t)=b[i][j];
         assert!(a.unsigned_abs()+2*t.unsigned_abs()<=476);
-        assert_eq!(a.rem_euclid(2),i64::from(i==j));
+        assert_eq!(a.rem_euclid(2),(if i==j {1i64}else{0}));
         assert_eq!((a+t).rem_euclid(2),i64::from(c[i][j]));
     }}}
     (direct,u)
@@ -165,7 +171,7 @@ fn direct_target_determinant() {
     let (direct,_)=inputs();
     let (a,b)=certify(&direct,true);
     assert!(!norm(&a,&b).is_zero());
-    assert_eq!(norm(&a,&b).mod_floor(&2.into()),1.into());
+    assert_eq!(norm(&a,&b).mod_floor(&BigInt::from(2)),BigInt::one());
 }
 #[test]
 fn plu_target_determinant() {
