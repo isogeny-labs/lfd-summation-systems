@@ -514,3 +514,185 @@ mod streamed_receipts {
         match e.cause {Cause::Output(err)=>assert_eq!(err.kind(),io::ErrorKind::BrokenPipe),_=>panic!("wrong failure type")}
     }
 }
+
+
+// Receipt consumer, deliberately independent of producer state and arithmetic.
+// A prefix is evidence of reported scalar checks, not a vector/Bezout proof.
+// Use only dedicated raw receipt bytes, never a mixed cargo test stdout log.
+#[cfg(test)]
+mod receipt_recovery {
+    use super::*;
+    #[derive(Debug, PartialEq, Eq)]
+    enum Terminal { None, Stop, Complete }
+    #[derive(Debug, PartialEq, Eq)]
+    enum Outcome { Qualified, CensoredOrInterrupted, Unqualified }
+    #[derive(Debug, PartialEq, Eq)]
+    struct Prefix {
+        columns: usize,
+        terminal: Terminal,
+        torn_bytes: usize,
+        degrees: Degrees,
+        outcome: Outcome,
+    }
+    // Canonical decimal syntax and bounded integer sizes. For preparse memory,
+    // a b-bit integer cannot have more than b+1 decimal characters (loose).
+    fn integer(s:&str, bits:u64)->Option<BigInt> {
+        let digits=s.strip_prefix('-').unwrap_or(s);
+        if digits.is_empty() || digits.len() as u64 > bits+1 ||
+            !digits.bytes().all(|b|b.is_ascii_digit()) ||
+            (digits.len()>1 && digits.starts_with('0')) || s=="-0" { return None; }
+        let x=s.parse::<BigInt>().ok()?;
+        if x.bits()>bits {return None}
+        Some(x)
+    }
+    fn fields<'a>(line:&'a str, tag:&str, keys:&[&str])->Option<Vec<&'a str>> {
+        let mut it=line.split(' ');
+        if it.next()?!=tag {return None}
+        let v=keys.iter().map(|k| {
+            let (a,b)=it.next()?.split_once('=')?;
+            if a!=*k || b.is_empty() {return None} Some(b)
+        }).collect::<Option<Vec<_>>>()?;
+        if it.next().is_some(){return None}
+        Some(v)
+    }
+    fn multiply(a:&BigInt,b:&BigInt,cap:u64)->Option<BigInt>{
+        if a.bits().saturating_add(b.bits())>cap.saturating_add(1){return None}
+        let p=a*b;
+        if p.bits()>cap {return None}
+        Some(p)
+    }
+    fn norm(a:&BigInt,b:&BigInt)->BigInt {a*a-a*b+2*b*b}
+
+    // det_h/det_b_norm and caps must come from a separately hash-bound
+    // manifest, never be inferred from the receipt. Status is the external
+    // harness status; None is missing, not success. 137 is not proof of OOM.
+    fn recover(bytes:&[u8],n:usize,core:u64,acc:u64,det_h:&BigInt,
+               det_b_norm:&BigInt,status:Option<i32>)->Option<Prefix>{
+        if n==0 || n>130 || core==0 || core>131072 || acc==0 || acc>8388608 ||
+           !det_h.is_positive() || det_h.is_even() || !det_b_norm.is_positive() ||
+           det_b_norm.is_even() {return None}
+        let end=bytes.iter().rposition(|b|*b==b'\n').map_or(0,|i|i+1);
+        let torn_bytes=bytes.len()-end;
+        let data=std::str::from_utf8(&bytes[..end]).ok()?;
+        let mut count=0usize;
+        let mut stage=0u8; // 0 begin, 1 input, 2 gram, 3 bareiss/ready, 4 column
+        let mut terminal=Terminal::None;
+        let mut totals=Degrees{raw:1.into(),coordinate:1.into(),original:1.into()};
+        let mut prev=BigInt::one();
+        let mut num=det_b_norm.clone();
+        let mut den=BigInt::one();
+        for line in data.split_terminator('\n'){
+            if terminal!=Terminal::None {return None}
+            if stage==0 {
+                if fields(line,"BEGIN",&["n","core","accumulator"])? !=
+                    vec![n.to_string(),core.to_string(),acc.to_string()] {return None}
+                stage=1;
+            } else if line=="PHASE gram" && stage==1 {stage=2;}
+            else if line=="PHASE bareiss" && stage==2 {stage=3;}
+            else if line.starts_with("PHASE column ") && stage==3 && count<n {
+                if line!=format!("PHASE column j={}",count+1){return None}
+                stage=4;
+            } else if line.starts_with("COLUMN ") && stage==4 && count<n {
+                let f=fields(line,"COLUMN",&["j","prev","delta","g_a","g_b","ng","h_a","h_b","nh","raw","coordinate","original"])?;
+                if f[0]!= (count+1).to_string(){return None}
+                let x=f[1..].iter().map(|s|integer(s,core)).collect::<Option<Vec<_>>>()?;
+                let (p,d,ga,gb,ng,ha,hb,nh,raw,coord,orig)=(&x[0],&x[1],&x[2],&x[3],&x[4],&x[5],&x[6],&x[7],&x[8],&x[9],&x[10]);
+                if p!=&prev || [d,ng,nh,raw,coord,orig].iter().any(|v|!v.is_positive()||v.is_even()) ||
+                    norm(ga,gb)!=*ng || norm(ha,hb)!=*nh ||
+                    p*d!=*raw || coord*ng!=*raw || orig*nh!=*coord ||
+                    det_b_norm % nh != BigInt::zero() {return None}
+                totals.raw=multiply(&totals.raw,raw,acc)?;
+                totals.coordinate=multiply(&totals.coordinate,coord,acc)?;
+                totals.original=multiply(&totals.original,orig,acc)?;
+                num=multiply(&num,&multiply(p,p,core)?,acc)?;
+                den=multiply(&den,&multiply(ng,nh,core)?,acc)?;
+                prev=d.clone();count+=1;stage=3;
+            } else if line.starts_with("COMPLETE ") && stage==3 && count==n {
+                let f=fields(line,"COMPLETE",&["n","raw","coordinate","original","norm_det_z"])?;
+                if f[0]!=n.to_string() || prev!=det_h*det_b_norm {return None}
+                let x=f[1..].iter().map(|s|integer(s,acc)).collect::<Option<Vec<_>>>()?;
+                if x[0]!=totals.raw || x[1]!=totals.coordinate || x[2]!=totals.original ||
+                    !x[3].is_positive() || multiply(&x[3],&den,acc)?!=num ||
+                    multiply(det_h,&x[3],acc)?!=totals.original {return None}
+                terminal=Terminal::Complete;
+            } else if let Some(rest)=line.strip_prefix("STOP phase="){
+                let (phase,rest)=rest.split_once(" completed=")?;
+                let (c,cause)=rest.split_once(" cause=")?;
+                if c!=count.to_string() {return None}
+                let valid_phase=match stage {
+                    1=>phase=="input",
+                    2=>phase=="gram",
+                    3 if count==n=>phase=="global-determinant",
+                    3 if count==0=>phase=="bareiss",
+                    4=>matches!(phase,"column"|"coordinate-content"|"original-content"|"original-norm"|"accumulator"),
+                    _=>false,
+                };
+                if !valid_phase || !cause.starts_with("Arithmetic(") || !cause.ends_with(')'){return None}
+                terminal=Terminal::Stop;
+            } else {return None}
+        }
+        // A complete line is not enough: no trailing bytes, all n columns,
+        // terminal/global checks and known successful status are necessary.
+        // An external kill may leave all n columns without a COMPLETE record.
+        let outcome=if terminal==Terminal::Complete && torn_bytes==0 && status==Some(0) {
+            Outcome::Qualified
+        } else if terminal==Terminal::None && matches!(status,Some(124)|Some(137)|Some(143)|None) {
+            Outcome::CensoredOrInterrupted
+        } else {Outcome::Unqualified};
+        Some(Prefix{columns:count,terminal,torn_bytes,degrees:totals,outcome})
+    }
+    const FIX:&str=concat!(
+        "BEGIN n=2 core=131072 accumulator=8388608\n",
+        "PHASE gram\nPHASE bareiss\nPHASE column j=1\n",
+        "COLUMN j=1 prev=1 delta=5 g_a=1 g_b=0 ng=1 h_a=1 h_b=0 nh=1 raw=5 coordinate=5 original=5\n",
+        "PHASE column j=2\n",
+        "COLUMN j=2 prev=5 delta=21 g_a=-1 g_b=0 ng=1 h_a=1 h_b=2 nh=7 raw=105 coordinate=105 original=15\n",
+        "COMPLETE n=2 raw=525 coordinate=525 original=75 norm_det_z=25\n");
+    fn parse(s:&[u8],status:Option<i32>)->Option<Prefix>{
+        recover(s,2,131072,8388608,&3.into(),&7.into(),status)
+    }
+    #[test]
+    fn recovery_every_byte_boundary_and_status(){
+        let b=FIX.as_bytes();
+        for i in 0..b.len(){
+            let p=parse(&b[..i],Some(124)).unwrap();
+            assert_ne!(p.outcome,Outcome::Qualified);
+            let end=b[..i].iter().rposition(|x|*x==b'\n').map_or(0,|j|j+1);
+            assert_eq!(p.torn_bytes,i-end);
+            assert_eq!(p.columns,std::str::from_utf8(&b[..end]).unwrap().lines().filter(|s|s.starts_with("COLUMN ")).count());
+        }
+        let p=parse(b,Some(0)).unwrap();
+        assert_eq!(p.outcome,Outcome::Qualified);
+        assert_eq!(p.degrees,Degrees{raw:525.into(),coordinate:525.into(),original:75.into()});
+        for s in [None,Some(124),Some(137),Some(143),Some(101)]{
+            assert_ne!(parse(b,s).unwrap().outcome,Outcome::Qualified);
+        }
+        let tail=format!("{}X",FIX);
+        assert_ne!(parse(tail.as_bytes(),Some(0)).unwrap().outcome,Outcome::Qualified);
+    }
+    #[test]
+    fn recovery_rejects_corrupted_complete_records(){
+        for (old,new) in [("j=2 prev=5","j=1 prev=5"),("delta=21","delta=23"),
+            ("h_b=2 nh=7","h_b=3 nh=7"),("original=15\n","original=16\n"),
+            ("norm_det_z=25","norm_det_z=24"),("PHASE gram\n","PHASE bareiss\n"),
+            ("prev=5","prev=05"),("raw=525","raw=526")]{
+            assert!(parse(FIX.replace(old,new).as_bytes(),Some(0)).is_none(),"{old}");
+        }
+        let extra=format!("{}PHASE gram\n",FIX);
+        assert!(parse(extra.as_bytes(),Some(0)).is_none());
+        let prefix=FIX.split("COMPLETE").next().unwrap();
+        assert_eq!(parse(prefix.as_bytes(),Some(124)).unwrap().columns,2);
+        assert_ne!(parse(prefix.as_bytes(),Some(0)).unwrap().outcome,Outcome::Qualified);
+    }
+    #[test]
+    fn recovery_internal_stop_is_not_success(){
+        let prefix=FIX.split("COLUMN j=2").next().unwrap();
+        let stop=format!("{}STOP phase=accumulator completed=1 cause=Arithmetic(Cap {{ stage: \"integer multiply\", bits: 8, limit: 7 }})\n",prefix);
+        let p=parse(stop.as_bytes(),Some(101)).unwrap();
+        assert_eq!(p.columns,1);
+        assert_eq!(p.terminal,Terminal::Stop);
+        assert_eq!(p.outcome,Outcome::Unqualified);
+        assert!(parse(stop.replace("completed=1","completed=2").as_bytes(),Some(101)).is_none());
+        assert!(parse(stop.replace("phase=accumulator","phase=gram").as_bytes(),Some(101)).is_none());
+    }
+}
