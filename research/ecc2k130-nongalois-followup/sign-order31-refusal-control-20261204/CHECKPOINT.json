@@ -913,5 +913,71 @@
       "peak": 1
     },
     "next": "Qualify explicit consumer lifetime and phase-by-phase capacity ledger, compare retained finish vs bounded fresh core list with separate allocation/refusal accounting, no frozen admission."
+  },
+  "phase_capacity_audit": {
+    "pr": 437,
+    "prior_head": "eb598530578e6325e20e7af2887ae59abc141e4a",
+    "ownership_commit": "5fc42cb2ae9de523dcf039ca81add5d6ea1b0e0a",
+    "report": "CORE-BLOCK-BOUND-AUDIT.md",
+    "report_commit": "ff319d8224a96ebbf2c993dea10ff768312707a1",
+    "report_blob": "b5085da2b46033094c85818f269362aaedbe58b7",
+    "prior_checkpoint_blob": "4c0b9c52e6b811ebfb041d087902ee9ea471f17b",
+    "source_blobs": [
+      "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+      "70c47c76dfbd253e5268f9a2c868ec3fd65cbeab",
+      "f95cb4ac531a7ea3187a6acf80a522a6f12284bf"
+    ],
+    "archived_scenario": {
+      "key": [
+        3,
+        0,
+        7
+      ],
+      "n": 137241,
+      "c": 1080,
+      "assumption": "archived capacities recur, V=n; C=c for exact-capacity comparison; x86_64 stable projection Vec payload only",
+      "graph_bytes": 20143933,
+      "common_final": 23001318,
+      "forward_upper": 21581879,
+      "reverse_lower": 23138559,
+      "reverse_upper": 23171327,
+      "retained_final": 24099246,
+      "fresh_final": 23009958,
+      "count_fold_after_release": 22477030,
+      "fresh_peak_equal_baseline": true,
+      "retained_peak_penalty_range": [
+        927919,
+        960687
+      ],
+      "final_phase_saving": 1089288,
+      "sufficient_no_peak_increase_capacity": 17155,
+      "upper_bound_only_capacity": 21251,
+      "conditional_capacity_guard": 32767,
+      "guard_min_phase_saving": 835792
+    },
+    "finding": "Fresh list reserved after finish drop avoids overlapping F; exact-capacity archived scenario fresh and baseline share projection payload peak, retained scenario adds bounded peak penalty. No RSS or universal allocator guarantee. Reserve/guard/release costs and refusal charged separately; no unmetered retry.",
+    "residual_formula": [
+      "3372-U",
+      "2292-U"
+    ],
+    "checks": [
+      "pinned source and archive row read",
+      "symbolic live-vector envelope",
+      "exact integer arithmetic",
+      "hand endpoint and oversizing controls"
+    ],
+    "tests": 0,
+    "seed_manifest": [],
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Matched fresh/reuse Rust controls on unchanged 64 small fixtures <=128 states, explicit capacity receipts and injected allocation/capacity refusal, exact/one-below budget, no assumption of allocator exactness, full ledger and independent review before frozen admission."
   }
 }
