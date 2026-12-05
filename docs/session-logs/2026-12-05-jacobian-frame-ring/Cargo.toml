@@ -6,7 +6,7 @@ rust-version = "1.85.1"
 publish = false
 
 [dependencies]
-num-bigint = "=0.4.6"
-num-integer = "=0.1.46"
+num-bigint = "=0.4.8"
+num-integer = "=0.1.47"
 num-traits = "=0.2.19"
-autocfg = "=1.4.0"
+autocfg = "=1.5.1"
