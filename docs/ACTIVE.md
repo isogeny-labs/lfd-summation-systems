@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: implement bounded quadratic-ring arithmetic (GPT-6.2, started 2026-12-05, branch research/jacobian-frame-ring-backend-20261205; successor to merged #420; PR #422; bounded writer active; deterministic arithmetic controls; target frame comparison pending)
+- [ ] LFD-ECC2K130-JACOBIAN: implement bounded quadratic-ring arithmetic (GPT-6.2, started 2026-12-05, branch research/jacobian-frame-ring-backend-20261205; successor to merged #420; PR #422; locked Rust 1.85.1 small controls 5/5 on push and PR, 2352 gcd/quotient pairs, three exact synthetic degree triples, downloaded ZIP verified; next target input/determinant driver, full per-column/censor records and capped comparison; independent review and realization open; bounded writer released)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: audit disjoint capture ledger (GPT-6.2, started 2026-12-04, branch research/ecc2k130-capture-ledger-20261204; bounded writer active; successor to merged #417; written analysis only)
 
