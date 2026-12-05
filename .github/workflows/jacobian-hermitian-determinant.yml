@@ -1,0 +1,73 @@
+name: Jacobian exact Hermitian determinant certificate
+on:
+  push:
+    paths:
+      - 'docs/session-logs/2026-12-05-jacobian-frame-ring/tests/hermitian_determinant.rs'
+      - '.github/workflows/jacobian-hermitian-determinant.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Reproduce hash-bound H and certify
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-hermitian-determinant"
+          mkdir -p "$out"
+          base=docs/session-logs
+          crate="$base/2026-12-05-jacobian-frame-ring"
+          hs="$base/2026-12-04-jacobian-target-exact-h-v2.rs"
+          hi=experiments/ecc2k130-weil-factor/explicit_ppav.json
+          hc="$base/2026-12-04-jacobian-target-crt-matrices.txt"
+          test "$(git hash-object "$crate/tests/hermitian_determinant.rs")" = be5f9c5d39851626e5d36930cb6d8df487fb3e3d
+          test "$(git hash-object "$crate/Cargo.lock")" = 89e181e5d6589a3a95dbb77cd5baec8c8967b148
+          test "$(git hash-object "$crate/src/lib.rs")" = e021b5b0a0560bfe4c15afb2a447c35f95810e1e
+          printf '%s  %s\n' d8110933dfadbbe06967d02db921117e63a96f915e8d22ddadcc406c5151a5a1 "$hs" 6b91b86d53c2d197027cbd35a88a2c9911b2d44917707680298e83dcbc47b483 "$hi" 87eff42c9aa6bc29a4f36cc7a2286c96e1cdd805c7654eff33c4a874f2537d15 "$hc" > "$out/archive.sha256"
+          sha256sum -c "$out/archive.sha256"
+          git rev-parse HEAD > "$out/head.txt"
+          sha256sum "$crate/Cargo.toml" "$crate/Cargo.lock" "$crate/src/lib.rs" "$crate/tests/hermitian_determinant.rs" > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          cargo +1.85.1 --version >> "$out/toolchain.txt"
+          status=0
+          rustc +1.85.1 --edition=2021 -D warnings -C overflow-checks=yes -C opt-level=2 "$hs" -o "$out/reconstruct" > "$out/reconstruct-build.log" 2>&1 || status=$?
+          echo "$status" > "$out/reconstruct-build.status"
+          cat "$out/reconstruct-build.log"
+          test "$status" = 0
+          status=0
+          (ulimit -v 524288; timeout 120s "$out/reconstruct" "$hi" "$hc" "$out") > "$out/reconstruct.log" 2>&1 || status=$?
+          echo "$status" > "$out/reconstruct.status"
+          cat "$out/reconstruct.log"
+          test "$status" = 0
+          printf '%s  %s\n' e01ecb571710b79dff8ee11033ad5c3218b5aaebe0b24c3131ed4b3655f6a452 "$out/exact-h-v2-matrix.txt" 4ab7dd31504657e5ad4f180a96dbd9e5838d4cfaeb9c7fe7fccde26b988b94a4 "$out/exact-h-v2-principal.txt" > "$out/matrices.sha256"
+          sha256sum -c "$out/matrices.sha256"
+          export JACOBIAN_H_MATRIX="$out/exact-h-v2-matrix.txt"
+          cd "$crate"
+          status=0
+          cargo +1.85.1 test --release --locked --test hermitian_determinant --no-run > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          mapfile -t bins < <(find target/release/deps -maxdepth 1 -type f -executable -name 'hermitian_determinant-*')
+          test "${#bins[@]}" = 1
+          sha256sum "${bins[0]}" > "$out/binary.sha256"
+          run_one() {
+            local name=$1 status=0
+            (ulimit -v 524288; timeout 120s /usr/bin/time -v "${bins[0]}" --exact "$name" --test-threads=1 --nocapture) > "$out/$name.log" 2>&1 || status=$?
+            echo "$status" > "$out/$name.status"
+            cat "$out/$name.log"
+          }
+          run_one matched_hermitian_controls
+          test "$(cat "$out/matched_hermitian_controls.status")" = 0
+          run_one exact_target_h_determinant
+          test "$(cat "$out/exact_target_h_determinant.status")" = 0
+      - name: Preserve receipts including censored failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-hermitian-determinant
+          path: ${{ runner.temp }}/jacobian-hermitian-determinant/
