@@ -86,8 +86,8 @@
     "peak": 1
   },
   "disposition": "open",
-  "ownership": "bounded writer released on publication; draft required",
-  "next": "Review #433/#435 and core-block prefix invariant independently; add matched deterministic Rust controls for exact K and censor at partial prefix, then qualify separate max meter. No frozen target or execution until qualified baseline and full ledger. Preserve seven old-layout negatives.",
+  "ownership": "bounded writer released at completed publication; draft required",
+  "next": "Obtain source-bound hosted receipt for #437 generic controls (two tests, 5335 deterministic fixtures prepared); then independent review, matched actual delayed-index panel and complete disjoint ledger; no frozen evaluation. Preserve seven archived negative keys.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -577,5 +577,49 @@
       "agent_cap": "unknown",
       "peak": 1
     }
+  },
+  "core_block_bound_controls": {
+    "pr": 437,
+    "prior_head": "d8fa730c83226aa8466fe49d42e499eaebac1924",
+    "ownership_commit": "301d78d22a831acde972f2e91a1951edbb4e3a40",
+    "source": "core_block_bound_controls.rs",
+    "source_commit": "ce831bcf2f0dd3e9faf8b4b2bbeedee6777f9736",
+    "source_blob": "6aa20e63e081a68b497ed306179e42102bd23745",
+    "workflow_commit": "54b9d737f2504925990473cadf66e87deb68775e",
+    "workflow_blob": "2c3dc85daee94e455c993ca72476038a6adb2e02",
+    "report_commit": "7c71389c657856b52e9c4210a7af9a432df4c97c",
+    "report_blob": "899515a0a7ceaa7e4e15c61c6b3dc0a55f41c472",
+    "prior_control_blob": "06d50693803d68b981740245db9a75f7dfd3368e",
+    "fixture_count_prepared": 5335,
+    "max_generic_vertices": 6,
+    "event_ledgers": [
+      1,
+      2
+    ],
+    "stop_cases": "proper prefixes by either abstract cap, setup refusal and output refusal",
+    "tests_prepared": 2,
+    "tests_verified": 0,
+    "compiled": false,
+    "executed": false,
+    "seed_manifest": [],
+    "toolchain": "Rust 1.90.0",
+    "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test core_block_bound_controls.rs; timeout 90s <binary> --nocapture --test-threads=1",
+    "scope": "generic test-only recurrence, not 64 actual graph fixtures or production integration",
+    "frozen_execution": false,
+    "paid_compute": false,
+    "independent_review": false,
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "blockers": [
+      "local compiler unavailable; git DNS failed",
+      "hosted receipt pending",
+      "independent review",
+      "actual delayed-index integration and complete ledger",
+      "live KB/atlas and official index validation"
+    ]
   }
 }
