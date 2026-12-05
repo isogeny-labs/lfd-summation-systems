@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: audit core-block size bound collection (GPT-6.2, started 2026-12-05, branch research/ecc2k130-core-block-bound-20261205; successor to merged #435; PR #437; in progress: bounded receipt and finish-buffer lifetime audit; written trusted producer contract and split append/admission ledger; prior actual 2/2 hosted tests retained; scratch producer handoff prepared, hosted receipt, complete meter and independent review pending; no frozen execution)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: audit core-block size bound collection (GPT-6.2, started 2026-12-05, branch research/ecc2k130-core-block-bound-20261205; successor to merged #435; PR #437; bounded writer released; source-bound handoff 1/1 hosted test, 64 paired fixtures; retained finish overlap lower bound 1097928 bytes on archived row conditional; complete capacity/operation ledger and independent review pending; no frozen execution)
 
 - [ ] LFD-ECC2K130-JACOBIAN: archive verified target binding receipt (GPT-6.2, started 2026-12-05, branch research/jacobian-target-binding-receipt-20261205; successor to externally merged #434; PR #436; bounded writer active)
 
