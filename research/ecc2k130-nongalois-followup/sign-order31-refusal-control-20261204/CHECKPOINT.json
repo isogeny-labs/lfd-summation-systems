@@ -86,8 +86,8 @@
     "peak": 1
   },
   "disposition": "open",
-  "ownership": "bounded writer released after scratch producer handoff preparation; draft required",
-  "next": "Recover exact source-hash-pinned hosted receipt for private producer handoff; resolve compile/test failures, then account finish-buffer lifetime, actual allocation/guard/routing/determinant/output before any frozen execution. Independent review pending.",
+  "ownership": "bounded writer released at iteration closeout; retain draft",
+  "next": "Qualify explicit consumer lifetime and phase-by-phase capacity ledger, compare retained finish vs bounded fresh core list with separate allocation/refusal accounting, no frozen admission.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -853,5 +853,65 @@
       "peak": 1
     },
     "next": "Recover exact source-hash-pinned hosted receipt for private producer handoff; resolve compile/test failures, then account finish-buffer lifetime, actual allocation/guard/routing/determinant/output before any frozen execution. Independent review pending."
+  },
+  "producer_handoff_receipt": {
+    "pr": 437,
+    "source_head": "ace2d71336070a02999c975957380a6d8fbffa1c",
+    "ownership_commit": "9e96e87ef6b9e5ccb0e1df2eb4f8ee57022186c8",
+    "receipt": "HOSTED-PRODUCER-HANDOFF-RECEIPT-47572330174.txt",
+    "receipt_blob": "af187acf0c13a76af42ea4c1f484db6c4fc710dc",
+    "receipt_commit": "8410dfe577e655836bd49e5e9f842d120c629900",
+    "report_blob": "ca985703d6e5cbf23b8d666aecd67601b5869992",
+    "report_commit": "15bc78b9fed2638fcb6f0a2951025eb960e97d02",
+    "run": 47572330174,
+    "job": 145837859906,
+    "step": 44,
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "filtered": 12,
+    "fixtures": 64,
+    "model_rows": 128,
+    "k_histogram": {
+      "1": 20,
+      "2": 12,
+      "3": 16,
+      "4": 16
+    },
+    "paired_ledger_check": true,
+    "toolchain": "Rust 1.90.0 x86_64",
+    "source_blobs": [
+      "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+      "70c47c76dfbd253e5268f9a2c868ec3fd65cbeab"
+    ],
+    "source_sha256_runner": [
+      "b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090",
+      "c8751bf551bd96c62fe4db3bedf9c93dd50107d0e748948fba3f8bb126e5836f"
+    ],
+    "overall_ci": "failed separately: publication page-count regex AttributeError; other check job failed",
+    "lifetime_audit": {
+      "n": 137241,
+      "c": 1080,
+      "usize_bytes": 8,
+      "retained_payload_lower_bound": 1097928,
+      "logical_core_bytes": 8640,
+      "scope": "conditional phase overlap only, not global peak or measured frozen capacity; test-only clone/oracle excluded from proposed production ledger",
+      "ignored_fields": "not explicitly dropped before fold; returned receipt scalar only"
+    },
+    "residual": [
+      3372,
+      2292
+    ],
+    "seed_manifest": [],
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Qualify explicit consumer lifetime and phase-by-phase capacity ledger, compare retained finish vs bounded fresh core list with separate allocation/refusal accounting, no frozen admission."
   }
 }
