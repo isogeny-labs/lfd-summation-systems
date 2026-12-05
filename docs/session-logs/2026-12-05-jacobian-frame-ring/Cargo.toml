@@ -1,0 +1,12 @@
+[package]
+name = "jacobian-frame-ring-controls"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85.1"
+publish = false
+
+[dependencies]
+num-bigint = "=0.4.6"
+num-integer = "=0.1.46"
+num-traits = "=0.2.19"
+autocfg = "=1.4.0"
