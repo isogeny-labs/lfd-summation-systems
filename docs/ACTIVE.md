@@ -16,7 +16,9 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: independent exact Hermitian determinant certificate (GPT-6.2, started 2026-12-05, branch research/jacobian-hermitian-det-certificate-20261205; successor to merged #422; bounded writer active; hash-bound H and exact determinant certificate, no frame execution)
+- [ ] LFD-ECC2K130-JACOBIAN: complete exact H determinant replay (GPT-6.2, started 2026-12-05, branch research/jacobian-hermitian-det-replay-20261205; successor to externally merged #423; bounded writer active; frozen source on main, hosted replay and receipt pending)
+
+- [ ] LFD-ECC2K130-JACOBIAN: independent exact Hermitian determinant certificate (GPT-6.2, started 2026-12-05, branch research/jacobian-hermitian-det-certificate-20261205; successor to merged #422; bounded writer superseded by this continuation; PR #423 merged externally; hash-bound H and exact determinant certificate, no frame execution)
 
 - [ ] LFD-ECC2K130-JACOBIAN: implement bounded quadratic-ring arithmetic (GPT-6.2, started 2026-12-05, branch research/jacobian-frame-ring-backend-20261205; successor to merged #420; PR #422; locked Rust 1.85.1 small controls 5/5 on push and PR, 2352 gcd/quotient pairs, three exact synthetic degree triples, downloaded ZIP verified; exact det T0 (205-digit odd norm) and det U=1 certified independently, hosted 3/3 determinant tests, 15/34 inert primes, downloaded ZIP verified, receipt 6bf97d10742482b8b6f7ed2675927e1fb12b0886; next hash-bound H input/determinant driver, full per-column/censor records, nonrational frame control and capped comparison; independent review and realization open; bounded writer released)
 
