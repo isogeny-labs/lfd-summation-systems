@@ -328,3 +328,189 @@ mod frame_controls {
         assert_eq!(C.compare_frame(&h,&b,&3.into(),&z(1)),Err(Error::Certificate));
     }
 }
+
+
+// Append-only receipt candidate. The qualified aggregate comparator above is
+// intentionally unchanged and is used as a matched control.
+#[cfg(test)]
+mod streamed_receipts {
+    use super::*;
+    use std::io::{self, Write};
+
+    #[derive(Debug)]
+    enum Cause { Arithmetic(Error), Output(io::Error) }
+    impl From<Error> for Cause { fn from(e:Error)->Self { Self::Arithmetic(e) } }
+    impl From<io::Error> for Cause { fn from(e:io::Error)->Self { Self::Output(e) } }
+
+    #[derive(Debug)]
+    struct Stop { phase:&'static str, completed:usize, cause:Cause, stop_flushed:bool }
+
+    fn line(out:&mut impl Write, s:&str)->io::Result<()> {
+        out.write_all(s.as_bytes())?;
+        out.write_all(b"\n")?;
+        out.flush()
+    }
+    fn normalize(c:Core,v:&[R])->Res<(Vec<R>,R,BigInt)> {
+        let g=c.content(v)?;
+        let w=v.iter().map(|x|c.exact_ring(x,&g)).collect::<Res<Vec<_>>>()?;
+        if c.norm(&c.content(&w)?)? != BigInt::one() { return Err(Error::Certificate); }
+        let ng=c.norm(&g)?;
+        if !ng.is_positive() || ng.is_even() { return Err(Error::Certificate); }
+        Ok((w,g,ng))
+    }
+
+    // One newline-terminated column receipt is emitted only AFTER all checks
+    // and prospective accumulator updates pass. No prefix is a full result.
+    // The caller must bind the input hashes, arm and actual resource status.
+    fn compare(c:Core,acc:Core,h:&[Vec<R>],b:&[Vec<R>],det_h:&BigInt,det_b:&R,
+               out:&mut impl Write)->Result<Degrees,Stop> {
+        let mut phase="input";
+        let mut completed=0usize;
+        let run=(|| -> Result<Degrees,Cause> {
+            let n=h.len();
+            line(out,&format!("BEGIN n={} core={} accumulator={}",n,c.limit,acc.limit))?;
+            if n==0 || b.len()!=n || h.iter().chain(b).any(|r|r.len()!=n) ||
+                !det_h.is_positive() || det_h.is_even() { return Err(Error::Certificate.into()); }
+            for i in 0..n { for j in 0..n {
+                if c.conj(&h[i][j])?!=h[j][i] {return Err(Error::Certificate.into());}
+            }}
+            let nb=c.norm(det_b)?;
+            if !nb.is_positive() || nb.is_even() {return Err(Error::Certificate.into());}
+            phase="gram";
+            line(out,"PHASE gram")?;
+            let cols=(0..n).map(|j|(0..n).map(|i|b[i][j].clone()).collect::<Vec<_>>()).collect::<Vec<_>>();
+            let mut k=vec![vec![R::zero();n];n];
+            for j in 0..n {
+                let hb=c.matvec(h,&cols[j])?;
+                for i in 0..n { k[i][j]=c.inner(&cols[i],&hb)?; }
+            }
+            for i in 0..n {for j in 0..n {
+                if !k[i][j].b.is_even() || k[i][j].a.is_odd()!=(i==j) {
+                    return Err(Error::Certificate.into());
+                }
+            }}
+            phase="bareiss";
+            line(out,"PHASE bareiss")?;
+            let (a,d)=c.bareiss(&k)?;
+            if d[n-1]!=c.mul_i(det_h,&nb)? {return Err(Error::Certificate.into());}
+            let mut totals=Degrees{raw:BigInt::one(),coordinate:BigInt::one(),original:BigInt::one()};
+            let mut num=nb.clone();
+            let mut den=BigInt::one();
+            for j in 0..n {
+                phase="column";
+                line(out,&format!("PHASE column j={}",j+1))?;
+                let prev=if j==0 {BigInt::one()} else {d[j-1].clone()};
+                let v=c.column(&a,&d,j)?;
+                c.verify_column(&k,&d,j,&v)?;
+                let raw=c.mul_i(&prev,&d[j])?;
+                phase="coordinate-content";
+                let (w,g,ng)=normalize(c,&v)?;
+                let coord=c.exact_i(&raw,&ng)?;
+                phase="original-content";
+                let bw=c.matvec(b,&w)?;
+                let (z,hg,nh)=normalize(c,&bw)?;
+                c.exact_ring(det_b,&hg)?;
+                if nb.is_one() && !nh.is_one() {return Err(Error::Certificate.into());}
+                let orig=c.exact_i(&coord,&nh)?;
+                phase="original-norm";
+                if c.inner(&z,&c.matvec(h,&z)?)? != (R{a:orig.clone(),b:BigInt::zero()}) {
+                    return Err(Error::Certificate.into());
+                }
+                phase="accumulator";
+                let next=Degrees{raw:acc.mul_i(&totals.raw,&raw)?,
+                    coordinate:acc.mul_i(&totals.coordinate,&coord)?,
+                    original:acc.mul_i(&totals.original,&orig)?};
+                let next_num=acc.mul_i(&num,&c.mul_i(&prev,&prev)?)?;
+                let next_den=acc.mul_i(&den,&c.mul_i(&ng,&nh)?)?;
+                phase="column-output";
+                line(out,&format!("COLUMN j={} prev={} delta={} g_a={} g_b={} ng={} h_a={} h_b={} nh={} raw={} coordinate={} original={}",
+                    j+1,prev,d[j],g.a,g.b,ng,hg.a,hg.b,nh,raw,coord,orig))?;
+                totals=next;num=next_num;den=next_den;completed+=1;
+            }
+            phase="global-determinant";
+            let nz=acc.exact_i(&num,&den)?;
+            if acc.mul_i(det_h,&nz)?!=totals.original {return Err(Error::Certificate.into());}
+            phase="terminal-output";
+            line(out,&format!("COMPLETE n={} raw={} coordinate={} original={} norm_det_z={}",
+                n,totals.raw,totals.coordinate,totals.original,nz))?;
+            Ok(totals)
+        })();
+        match run {
+            Ok(v)=>Ok(v),
+            Err(cause)=>{
+                // After an output failure the stream may have a torn line;
+                // do not append a misleading STOP onto that partial record.
+                let stop_flushed=if matches!(&cause,Cause::Output(_)) {false} else {
+                    line(out,&format!("STOP phase={} completed={} cause={:?}",phase,completed,cause)).is_ok()
+                };
+                Err(Stop{phase,completed,cause,stop_flushed})
+            }
+        }
+    }
+
+    const C:Core=Core{limit:CORE};
+    const A:Core=Core{limit:ACCUMULATOR};
+    fn z(a:i64)->R {R::small(a,0)}
+    fn id()->Vec<Vec<R>> {vec![vec![z(1),z(0)],vec![z(0),z(1)]]}
+
+    #[test]
+    fn streamed_nonrational_and_matched_products() {
+        // Frozen #407: gamma=1+2 alpha, norm seven, conjugate=-gamma.
+        let h=vec![vec![z(7),R::small(2,4)],vec![R::small(-2,-4),z(5)]];
+        let b=id();
+        let mut log=Vec::new();
+        let got=compare(C,A,&h,&b,&7.into(),&z(1),&mut log).unwrap();
+        assert_eq!(got,Degrees{raw:343.into(),coordinate:49.into(),original:49.into()});
+        assert_eq!(got,C.compare_frame(&h,&b,&7.into(),&z(1)).unwrap());
+        let log=String::from_utf8(log).unwrap();
+        assert_eq!(log.lines().filter(|l|l.starts_with("COLUMN ")).count(),2);
+        assert!(log.lines().any(|l|l.starts_with("COLUMN j=2 ") &&
+            l.contains(" ng=7 ") && l.ends_with("raw=49 coordinate=7 original=7")));
+        assert!(log.ends_with("COMPLETE n=2 raw=343 coordinate=49 original=49 norm_det_z=7\n"));
+        println!("{}",log);
+        // Frozen #415 direct-lift fixture, not an actual target.
+        let h=vec![vec![z(2),z(1)],vec![z(1),z(2)]];
+        let b=vec![vec![R::small(-1,-1),R::small(0,1)],vec![R::small(0,1),R::small(-1,-1)]];
+        let mut log=Vec::new();
+        let got=compare(C,A,&h,&b,&3.into(),&R::small(1,2),&mut log).unwrap();
+        assert_eq!(got,Degrees{raw:525.into(),coordinate:525.into(),original:75.into()});
+        assert_eq!(got,C.compare_frame(&h,&b,&3.into(),&R::small(1,2)).unwrap());
+        println!("{}",String::from_utf8(log).unwrap());
+    }
+
+    #[test]
+    fn streamed_cap_preserves_only_committed_prefix() {
+        let h=vec![vec![z(3),z(0)],vec![z(0),z(5)]];
+        let mut log=Vec::new();
+        // First degree 3 fits; second prospective raw product 135 does not.
+        let e=compare(C,Core{limit:7},&h,&id(),&15.into(),&z(1),&mut log).unwrap_err();
+        assert_eq!(e.completed,1);assert_eq!(e.phase,"accumulator");
+        assert!(matches!(e.cause,Cause::Arithmetic(Error::Cap{..})));
+        assert!(e.stop_flushed);
+        let log=String::from_utf8(log).unwrap();
+        assert_eq!(log.lines().filter(|l|l.starts_with("COLUMN ")).count(),1);
+        assert!(!log.contains("COMPLETE "));
+        assert!(log.contains("STOP phase=accumulator completed=1 cause=Arithmetic(Cap"));
+        println!("{}",log);
+        let mut log=Vec::new();
+        let e=compare(C,A,&h,&id(),&13.into(),&z(1),&mut log).unwrap_err();
+        assert_eq!(e.completed,0);assert_eq!(e.phase,"bareiss");
+        assert!(matches!(e.cause,Cause::Arithmetic(Error::Certificate)));
+        assert!(e.stop_flushed);
+    }
+
+    #[test]
+    fn streamed_output_failure_is_not_scientific_failure() {
+        struct NoOutput;
+        impl Write for NoOutput {
+            fn write(&mut self,_:&[u8])->io::Result<usize> {
+                Err(io::Error::new(io::ErrorKind::BrokenPipe,"matched output failure"))
+            }
+            fn flush(&mut self)->io::Result<()> {Ok(())}
+        }
+        let e=compare(C,A,&id(),&id(),&1.into(),&z(1),&mut NoOutput).unwrap_err();
+        assert_eq!(e.completed,0);
+        assert!(!e.stop_flushed);
+        match e.cause {Cause::Output(err)=>assert_eq!(err.kind(),io::ErrorKind::BrokenPipe),_=>panic!("wrong failure type")}
+    }
+}
