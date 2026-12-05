@@ -1,0 +1,47 @@
+Source-bound hosted log excerpt (retrieved 2026-12-05)
+Lead LFD-ECC2K130-NONGALOIS-COVER
+PR437 source head 6968dabd598f0c712b9efe09ea4add03bbaa75d8
+Run 47531254483 (returned by exact commit workflow query), job 145708771355, step 42 success
+https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/47531254483/job/145708771355
+ANSI formatting removed; environment lines omitted; original timestamps preserved.
+
+2026-12-05T14:36:50.7418730Z src=research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/core_block_bound_controls.rs
+2026-12-05T14:36:50.7419372Z test "$(git hash-object "$src")" = 6aa20e63e081a68b497ed306179e42102bd23745
+2026-12-05T14:36:50.7419747Z sha256sum "$src"
+2026-12-05T14:36:50.7419986Z rustc +1.90.0 --version --verbose
+2026-12-05T14:36:50.7420536Z rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/core-block-bound-controls"
+2026-12-05T14:36:50.7421209Z timeout 90s "$RUNNER_TEMP/core-block-bound-controls" --nocapture --test-threads=1
+2026-12-05T14:36:50.7446297Z shell: /usr/bin/bash -e {0}
+2026-12-05T14:36:50.7446541Z env:
+2026-12-05T14:36:50.7449005Z ##[endgroup]
+2026-12-05T14:36:50.7516468Z 1cea4c300df20aecd151be7e4929138b5289cfeb8dbc635e5b32510c27b14aae  research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/core_block_bound_controls.rs
+2026-12-05T14:36:50.7617321Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-05T14:36:50.7617785Z binary: rustc
+2026-12-05T14:36:50.7618105Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-05T14:36:50.7618501Z commit-date: 2025-09-14
+2026-12-05T14:36:50.7618889Z host: x86_64-unknown-linux-gnu
+2026-12-05T14:36:50.7619294Z release: 1.90.0
+2026-12-05T14:36:50.7619679Z LLVM version: 20.1.8
+2026-12-05T14:36:50.9976906Z 
+2026-12-05T14:36:50.9977406Z running 2 tests
+2026-12-05T14:36:51.0012907Z test exhaustive_small_labels_and_every_stop ... ok
+2026-12-05T14:36:51.0013638Z test interleaved_original_components_and_censored_lower_bound ... ok
+2026-12-05T14:36:51.0013930Z 
+2026-12-05T14:36:51.0014393Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-05T14:36:51.0014895Z 
+2026-12-05T14:36:51.0045380Z ##[group]Run set -euo pipefail
+2026-12-05T14:36:51.0045828Z set -euo pipefail
+2026-12-05T14:36:51.0046590Z src=research/ecc2k130-nongalois-followup/sign-order31-scc-controls-20261203/replacement_fold_controls.rs
+2026-12-05T14:36:51.0047613Z test "$(git hash-object "$src")" = a8c89da456a1b3552606e8fd3622099e1068f007
+2026-12-05T14:36:51.0048241Z sha256sum "$src"
+
+Separate step 47 failure (job and aggregate workflow failed):
+2026-12-05T14:37:08.4177978Z Traceback (most recent call last):
+2026-12-05T14:37:08.4186956Z   File "/home/runner/work/lfd-summation-systems/lfd-summation-systems/scripts/check_publication_artifacts.py", line 118, in <module>
+2026-12-05T14:37:08.4187593Z     main()
+2026-12-05T14:37:08.4188109Z   File "/home/runner/work/lfd-summation-systems/lfd-summation-systems/scripts/check_publication_artifacts.py", line 105, in main
+2026-12-05T14:37:08.4188788Z     check('submission sheet page count', re.search(r'\((\d+) pages\)', sheet).group(1) ==
+2026-12-05T14:37:08.4189229Z                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05T14:37:08.4189820Z AttributeError: 'NoneType' object has no attribute 'group'
+2026-12-05T14:37:08.4346197Z ##[error]Process completed with exit code 1.
+2026-12-05T14:37:08.4516653Z Post job cleanup.
