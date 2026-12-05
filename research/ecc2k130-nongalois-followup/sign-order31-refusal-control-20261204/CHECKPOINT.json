@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released on publication; draft required",
-  "next": "Review source recovery/packing fusion and memory lifetime; require full disjoint ledger before scratch implementation. Preserve seven negatives.",
+  "next": "Require explicitly disjoint cost model for non-dense rank representation and nonliteral weighted consumer, or justified replacement of count-only stages with separately qualified meter. Do not implement excluded schedules; preserve seven negatives; no frozen execution.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -302,5 +302,74 @@
     "review": false,
     "seed_manifest": [],
     "scope": "conditional schedule only"
+  },
+  "source_recovery_audit": {
+    "pr": 421,
+    "tracking_commit": "7c6c1fbb93457b2dfc114512e80593e6ea99186f",
+    "source_main": "8b448e2ac28d107d493368ea6d14c03324c021af",
+    "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "archive_blob": "f95cb4ac531a7ea3187a6acf80a522a6f12284bf",
+    "prior_checkpoint": "de39c8b4bc7eeb3b1460dab887fa58a57dff7446",
+    "report": "SOURCE-RECOVERY-AUDIT.md",
+    "report_blob": "4c38750d4647113360c3acf5d4a873ebd21143bf",
+    "report_commit": "cc83b95d072b30930461b8df36fd0a27bc004612",
+    "global_fixed_width_bits": {
+      "raw_endpoints_and_lane": 38,
+      "ranked_endpoint_and_lane": 36
+    },
+    "archived_key": [
+      3,
+      0,
+      7
+    ],
+    "archived_ranked_bits": 31,
+    "five_separate_charges_total": 20027087,
+    "deficit": 27087,
+    "four_unit_headroom": 62164,
+    "tests": 0,
+    "review": false,
+    "seed_manifest": [],
+    "scope": "conditional representation and schedule only"
+  },
+  "rank_lifetime_composed_audit": {
+    "pr": 421,
+    "tracking_commit": "c6ab36f1c3ecac98eec79445457f601b9672baaa",
+    "report_commit": "337797fb651b4fb51ff4f4e802ac09c2480e88aa",
+    "report_blob": "dbf4cd31383689efb9907ebe7a522b926e947853",
+    "report": "RANK-LIFETIME-COMPOSED-AUDIT.md",
+    "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "archive_blob": "f95cb4ac531a7ea3187a6acf80a522a6f12284bf",
+    "prior_checkpoint": "24672a0ec61863eaf57831ff4d64aae796928358",
+    "archived_key": [
+      3,
+      0,
+      7
+    ],
+    "W": 19580832,
+    "n": 137241,
+    "p": 89251,
+    "W1": 158960,
+    "headroom": 419168,
+    "three_per_arm_headroom": 151415,
+    "conditional_totals": [
+      20075077,
+      20007545,
+      20055535
+    ],
+    "deficits": [
+      75077,
+      7545,
+      55535
+    ],
+    "tests": 0,
+    "review": false,
+    "seed_manifest": [],
+    "scope": "conditional additive schedules with baseline count-only prefix, no claim of universal lower bound",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    }
   }
 }
