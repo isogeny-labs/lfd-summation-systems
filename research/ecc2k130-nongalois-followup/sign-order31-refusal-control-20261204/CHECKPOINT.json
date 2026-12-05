@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released on publication; draft required",
-  "next": "Independent review of #433/#435; determine source-bound core-per-original-SCC size-bound collection in existing core branch and disjoint cost, then matched small block-image controls. No frozen target or execution until qualified baseline and complete ledger. Preserve seven old-layout negatives.",
+  "next": "Review #433/#435 and core-block prefix invariant independently; add matched deterministic Rust controls for exact K and censor at partial prefix, then qualify separate max meter. No frozen target or execution until qualified baseline and full ledger. Preserve seven old-layout negatives.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -524,6 +524,49 @@
     "controls": "four generic hand controls, no frozen realizability",
     "tests": 0,
     "review": false,
+    "seed_manifest": [],
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    }
+  },
+  "core_block_bound_audit": {
+    "pr": 437,
+    "source_main": "170ffadac37c4aa2e85b8030ddc46937e8601491",
+    "tracking_commit": "f926a194b4fb2b3d46aaee5bed4e98aa7446b0c7",
+    "report_commit": "5907447ac5a960e9e9ff5395c7f0c821f4832289",
+    "report": "CORE-BLOCK-BOUND-AUDIT.md",
+    "report_blob": "3f530c3235e59af68fed1ebc23cab8bfc014dc5d",
+    "prior_checkpoint": "a624f5125373e6ec2d323846457e74a99dfe7ded",
+    "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "finding": "Exact maximum core cardinality across original SCCs is the maximum prefix count already obtained by the conditional 9c delayed index pass; scalar supplement c+2 or 2c+2, no new histogram; incomplete pass censored.",
+    "archived_key": [
+      3,
+      0,
+      7
+    ],
+    "optimistic_prior": 19995546,
+    "c": 1080,
+    "supplement": [
+      1082,
+      2162
+    ],
+    "totals": [
+      19996628,
+      19997708
+    ],
+    "residuals": [
+      3372,
+      2292
+    ],
+    "actual_frozen_K": null,
+    "tests": 0,
+    "independent_review": false,
     "seed_manifest": [],
     "frozen_execution": false,
     "paid_compute": false,
