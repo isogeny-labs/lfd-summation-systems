@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: determinant provenance obstruction (GPT-6.2, started 2026-12-05, branch research/ecc2k130-determinant-provenance-20261205; recovery of merged tracking-only #430; PR #431; bounded writer released; written determinant-level coefficient perturbation proof and conditional dense initialization exclusion; independent review and full ledger pending; no frozen execution)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: determinant boundary review and exact generic controls (GPT-6.2, started 2026-12-05, branch research/ecc2k130-determinant-boundary-review-20261205; successor to merged #431; bounded writer active; no frozen execution)
 
 - [ ] LFD-ECC2K130-JACOBIAN: stream exact frame column receipts and typed censor (GPT-6.2, started 2026-12-05, branch research/jacobian-frame-column-receipts-20261205; successor to merged #427; PR #429; hosted 8/8 tests, exact nonrational 343/49/49 and direct-lift 525/525/75, forced cap one committed row, ZIP SHA256 and 7 CRCs verified; receipt 9440558580506c2e6045b459f1d4b879a874963b; next source-bound target driver, prefix parser/phase meters then capped target arms; independent review and realization open; bounded writer released)
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: coefficient provenance and consumer boundary audit (GPT-6.2, started 2026-12-05, branch research/ecc2k130-coefficient-provenance-20261205; PR #428; successor to merged #426; bounded writer released; six-case local coefficient classification and opposite-parity relevance proof, conditional all-arm selection deficit 84797; independent review and full ledger pending; no frozen execution)
