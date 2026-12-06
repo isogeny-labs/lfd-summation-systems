@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released upon evidence publication; retain draft",
-  "next": "Qualify exact source-pinned hosted small parity Rust controls; separate diagnostic meter before frozen admission.",
+  "next": "Separate diagnostic accounting contract and multivariate scratch controls before frozen admission.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -1292,5 +1292,49 @@
       "peak": 1
     },
     "next": "Recover exact source-hash-pinned hosted receipt; verify 18 rows and four signed counts plus test status, then qualify separate diagnostic meter. No frozen admission."
+  },
+  "parity_small_receipt": {
+    "pr": 456,
+    "predecessor": 454,
+    "source_main": "bb4a53187f8081db65e8537633c8ba625635b6b6",
+    "tracking_commit": "e70f8bed0534273a7191ebbf7d3475a071baf010",
+    "source_blob": "9aeb4518cf9f64d3d3f87b0fa4be9e858775c78c",
+    "source_sha256_runner": "ee1647920f8eb90c89c7e977f08c86309086dd847160bc6cae2f9656a8a1f4eb",
+    "runs": [
+      47619203573,
+      47619232701
+    ],
+    "jobs": [
+      145986292380,
+      145990222404
+    ],
+    "step": 46,
+    "tests_passed_per_run": 3,
+    "failed": 0,
+    "carry_rows_per_run": 18,
+    "signed_counts": [
+      1,
+      -1,
+      4,
+      -1
+    ],
+    "matched_rows": 22,
+    "maximum_toy_scc": 2,
+    "receipt": "HOSTED-PARITY-SMALL-RECEIPTS.txt",
+    "report": "PARITY-SMALL-RECEIPT-AUDIT.md",
+    "toolchain": "Rust 1.90.0",
+    "seed_manifest": [],
+    "frozen_execution": false,
+    "paid_compute": false,
+    "independent_review": false,
+    "overall_ci": "Python jobs failed later AttributeError; no overall pass",
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Separate diagnostic accounting contract and multivariate scratch controls before frozen admission."
   }
 }

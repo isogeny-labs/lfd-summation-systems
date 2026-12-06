@@ -1,0 +1,107 @@
+GitHub Actions run 47619203573 job 145986292380 step 46
+2026-12-06T06:45:12.2974609Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/parity_small_controls.rs[0m
+2026-12-06T06:45:12.2975286Z [36;1mtest "$(git hash-object "$src")" = 9aeb4518cf9f64d3d3f87b0fa4be9e858775c78c[0m
+2026-12-06T06:45:12.2975680Z [36;1msha256sum "$src"[0m
+2026-12-06T06:45:12.2975928Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-06T06:45:12.2976457Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/parity-small"[0m
+2026-12-06T06:45:12.2977255Z [36;1mtimeout 90s "$RUNNER_TEMP/parity-small" --nocapture --test-threads=1[0m
+2026-12-06T06:45:12.3019607Z shell: /usr/bin/bash -e {0}
+2026-12-06T06:45:12.3019867Z env:
+2026-12-06T06:45:12.3020154Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T06:45:12.3020652Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-06T06:45:12.3021113Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T06:45:12.3021515Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T06:45:12.3021928Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T06:45:12.3022336Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-06T06:45:12.3022677Z ##[endgroup]
+2026-12-06T06:45:12.3121515Z ee1647920f8eb90c89c7e977f08c86309086dd847160bc6cae2f9656a8a1f4eb  research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/parity_small_controls.rs
+2026-12-06T06:45:12.3243133Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-06T06:45:12.3243660Z binary: rustc
+2026-12-06T06:45:12.3244023Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-06T06:45:12.3244584Z commit-date: 2025-09-14
+2026-12-06T06:45:12.3245007Z host: x86_64-unknown-linux-gnu
+2026-12-06T06:45:12.3245604Z release: 1.90.0
+2026-12-06T06:45:12.3246187Z LLVM version: 20.1.8
+2026-12-06T06:45:12.7708774Z 
+2026-12-06T06:45:12.7709502Z running 3 tests
+2026-12-06T06:45:12.7710366Z test free_and_dependent ... ok
+2026-12-06T06:45:12.7711171Z test matched_carry_scc ... support=0,scale=1,n=0,k=0,det=0x1
+2026-12-06T06:45:12.7711747Z support=0,scale=2,n=0,k=0,det=0x1
+2026-12-06T06:45:12.7712116Z support=0,scale=4,n=0,k=0,det=0x1
+2026-12-06T06:45:12.7712391Z support=1,scale=1,n=1,k=1,det=0x3
+2026-12-06T06:45:12.7712864Z support=1,scale=2,n=1,k=1,det=0x3
+2026-12-06T06:45:12.7713296Z support=1,scale=4,n=1,k=1,det=0x3
+2026-12-06T06:45:12.7713711Z support=2,scale=1,n=2,k=1,det=0x5
+2026-12-06T06:45:12.7714131Z support=2,scale=2,n=3,k=1,det=0x5
+2026-12-06T06:45:12.7714539Z support=2,scale=4,n=5,k=1,det=0x5
+2026-12-06T06:45:12.7714949Z support=3,scale=1,n=3,k=1,det=0xf
+2026-12-06T06:45:12.7715357Z support=3,scale=2,n=5,k=1,det=0xf
+2026-12-06T06:45:12.7715779Z support=3,scale=4,n=9,k=1,det=0xf
+2026-12-06T06:45:12.7716187Z support=4,scale=1,n=2,k=1,det=0x5
+2026-12-06T06:45:12.7716606Z support=4,scale=2,n=3,k=1,det=0x5
+2026-12-06T06:45:12.7717010Z support=4,scale=4,n=5,k=1,det=0x5
+2026-12-06T06:45:12.7717424Z support=5,scale=1,n=4,k=2,det=0x1b
+2026-12-06T06:45:12.7717845Z support=5,scale=2,n=7,k=2,det=0x1b
+2026-12-06T06:45:12.7718288Z support=5,scale=4,n=13,k=2,det=0x1b
+2026-12-06T06:45:12.7718717Z ok
+2026-12-06T06:45:12.7719363Z test matched_signed_euler ... m=1,counts=[2, 0, 1, 0],signed=1
+2026-12-06T06:45:12.7720024Z m=2,counts=[2, 2, 1, 0],signed=-1
+2026-12-06T06:45:12.7720464Z m=3,counts=[2, 0, 1, 3],signed=4
+2026-12-06T06:45:12.7720876Z m=4,counts=[2, 2, 1, 0],signed=-1
+2026-12-06T06:45:12.7721267Z ok
+2026-12-06T06:45:12.7721442Z 
+2026-12-06T06:45:12.7721887Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+GitHub Actions run 47619232701 job 145990222404 step 46
+2026-12-06T06:59:59.0126843Z [36;1msrc=research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/parity_small_controls.rs[0m
+2026-12-06T06:59:59.0127191Z [36;1mtest "$(git hash-object "$src")" = 9aeb4518cf9f64d3d3f87b0fa4be9e858775c78c[0m
+2026-12-06T06:59:59.0127406Z [36;1msha256sum "$src"[0m
+2026-12-06T06:59:59.0127540Z [36;1mrustc +1.90.0 --version --verbose[0m
+2026-12-06T06:59:59.0127816Z [36;1mrustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/parity-small"[0m
+2026-12-06T06:59:59.0128144Z [36;1mtimeout 90s "$RUNNER_TEMP/parity-small" --nocapture --test-threads=1[0m
+2026-12-06T06:59:59.0161754Z shell: /usr/bin/bash -e {0}
+2026-12-06T06:59:59.0161882Z env:
+2026-12-06T06:59:59.0162025Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T06:59:59.0162276Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-06T06:59:59.0162499Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T06:59:59.0162699Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T06:59:59.0162896Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T06:59:59.0163098Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-06T06:59:59.0163369Z ##[endgroup]
+2026-12-06T06:59:59.0237460Z ee1647920f8eb90c89c7e977f08c86309086dd847160bc6cae2f9656a8a1f4eb  research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/parity_small_controls.rs
+2026-12-06T06:59:59.0331678Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-06T06:59:59.0331838Z binary: rustc
+2026-12-06T06:59:59.0331981Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-06T06:59:59.0332183Z commit-date: 2025-09-14
+2026-12-06T06:59:59.0332344Z host: x86_64-unknown-linux-gnu
+2026-12-06T06:59:59.0332476Z release: 1.90.0
+2026-12-06T06:59:59.0332609Z LLVM version: 20.1.8
+2026-12-06T06:59:59.3295458Z 
+2026-12-06T06:59:59.3295940Z running 3 tests
+2026-12-06T06:59:59.3296231Z test free_and_dependent ... ok
+2026-12-06T06:59:59.3296690Z test matched_carry_scc ... support=0,scale=1,n=0,k=0,det=0x1
+2026-12-06T06:59:59.3297027Z support=0,scale=2,n=0,k=0,det=0x1
+2026-12-06T06:59:59.3297250Z support=0,scale=4,n=0,k=0,det=0x1
+2026-12-06T06:59:59.3297469Z support=1,scale=1,n=1,k=1,det=0x3
+2026-12-06T06:59:59.3297699Z support=1,scale=2,n=1,k=1,det=0x3
+2026-12-06T06:59:59.3297905Z support=1,scale=4,n=1,k=1,det=0x3
+2026-12-06T06:59:59.3298110Z support=2,scale=1,n=2,k=1,det=0x5
+2026-12-06T06:59:59.3298322Z support=2,scale=2,n=3,k=1,det=0x5
+2026-12-06T06:59:59.3298529Z support=2,scale=4,n=5,k=1,det=0x5
+2026-12-06T06:59:59.3298737Z support=3,scale=1,n=3,k=1,det=0xf
+2026-12-06T06:59:59.3298943Z support=3,scale=2,n=5,k=1,det=0xf
+2026-12-06T06:59:59.3299149Z support=3,scale=4,n=9,k=1,det=0xf
+2026-12-06T06:59:59.3299358Z support=4,scale=1,n=2,k=1,det=0x5
+2026-12-06T06:59:59.3299569Z support=4,scale=2,n=3,k=1,det=0x5
+2026-12-06T06:59:59.3299775Z support=4,scale=4,n=5,k=1,det=0x5
+2026-12-06T06:59:59.3299984Z support=5,scale=1,n=4,k=2,det=0x1b
+2026-12-06T06:59:59.3300202Z support=5,scale=2,n=7,k=2,det=0x1b
+2026-12-06T06:59:59.3303257Z support=5,scale=4,n=13,k=2,det=0x1b
+2026-12-06T06:59:59.3303460Z ok
+2026-12-06T06:59:59.3303957Z test matched_signed_euler ... m=1,counts=[2, 0, 1, 0],signed=1
+2026-12-06T06:59:59.3304189Z m=2,counts=[2, 2, 1, 0],signed=-1
+2026-12-06T06:59:59.3304328Z m=3,counts=[2, 0, 1, 3],signed=4
+2026-12-06T06:59:59.3304456Z m=4,counts=[2, 2, 1, 0],signed=-1
+2026-12-06T06:59:59.3306243Z ok
+2026-12-06T06:59:59.3306335Z 
+2026-12-06T06:59:59.3306487Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
