@@ -153,6 +153,30 @@ fn determinant(n: usize, rows: &[u16;MAX]) -> u32 {
     }
     dp[(1usize<<n)-1]
 }
+// Block product uses the implicit traversal's partition. The dense full
+// determinant and hand expectation remain independent of that partition.
+fn block_product(g: &ResultRow) -> u32 {
+    let mut seen=0u16;
+    let mut product=1u32;
+    for root in 0..g.n {
+        if seen&bit(root)!=0 { continue; }
+        let members=g.partition[root];
+        assert_ne!(members,0);
+        seen |= members;
+        let ids: Vec<usize>=(0..g.n).filter(|&i| members&bit(i)!=0).collect();
+        let mut local=[0u16;MAX];
+        for (i,&u) in ids.iter().enumerate() {
+            for (j,&v) in ids.iter().enumerate() {
+                if g.forward[u]&bit(v)!=0 { local[i] |= bit(j); }
+            }
+        }
+        let block=determinant(ids.len(),&local);
+        let mut result=0;
+        for j in 0..=ids.len() { if block&(1u32<<j)!=0 { result ^= product<<j; } }
+        product=result;
+    }
+    product
+}
 fn multiply(a: &[Point], b: &[Point]) -> Vec<Point> {
     // Only used to prepare tiny fixed test inputs, not a qualified meter.
     let mut out=Vec::new();
@@ -183,6 +207,7 @@ fn matched_six() {
             for j in 0..n { assert_eq!(row&bit(j)!=0,got.reverse[j]&bit(i)!=0); }
         }
         assert_eq!(determinant(n,&a),poly);
+        assert_eq!(block_product(&got),poly);
         let m=got.meter;
         assert_eq!(m.slots,slots); assert_eq!(slots,2*n*s.len());
         assert_eq!(m.edges,2*a.iter().map(|r|r.count_ones() as usize).sum::<usize>());
@@ -196,6 +221,7 @@ fn matched_six() {
 fn boundaries() {
     assert_eq!(hull([0,0],[u64::MAX,0]),Err(Stop::Overflow));
     assert_eq!(hull([0,0],[4,4]),Err(Stop::HullCap));
+    assert_eq!(hull([0,0],[u64::MAX-1,1]),Err(Stop::Overflow));
     assert_eq!(run(&[[1,1],[1,1]],100).unwrap_err().0,Stop::Noncanonical);
     let s=[[0,0],[1,1],[3,3]];
     let v=vertices(&s).unwrap();
