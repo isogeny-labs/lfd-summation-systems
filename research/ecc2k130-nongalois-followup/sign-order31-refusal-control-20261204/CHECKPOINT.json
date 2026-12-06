@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released at iteration closeout; retain draft",
-  "next": "Qualify explicit consumer lifetime and phase-by-phase capacity ledger, compare retained finish vs bounded fresh core list with separate allocation/refusal accounting, no frozen admission.",
+  "next": "Recover source-hash-pinned fresh-list hosted receipt; compare stable phase payload and charged refusals; qualify full downstream ledger and independent review before any frozen admission.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -979,5 +979,50 @@
       "peak": 1
     },
     "next": "Matched fresh/reuse Rust controls on unchanged 64 small fixtures <=128 states, explicit capacity receipts and injected allocation/capacity refusal, exact/one-below budget, no assumption of allocator exactness, full ledger and independent review before frozen admission."
+  },
+  "fresh_list_controls": {
+    "pr": 440,
+    "prior_head": "26d57b5a52f53ec4e54c650991d26607337da637",
+    "ownership_commit": "3b764faf65cd5c8302b373a6153125e4048ea137",
+    "recovery": {
+      "frozen_parent": 437,
+      "merged": "c6011496c115244be3dd005125f183c6b252999a",
+      "closed_unmerged_tracking": 439
+    },
+    "source": "fresh_list_controls.rs",
+    "source_blob": "c9e2bdf7668dbb393e8163e121ec7604089d3c6d",
+    "parent_blobs": [
+      "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+      "70c47c76dfbd253e5268f9a2c868ec3fd65cbeab"
+    ],
+    "fixtures": 64,
+    "models": [
+      1,
+      2
+    ],
+    "max_states": 128,
+    "seed_manifest": [],
+    "tests_prepared": 1,
+    "tests_verified": 0,
+    "compiled": false,
+    "executed": false,
+    "toolchain": "Rust 1.90.0",
+    "ledger": "retained U=3, fresh U=4 scratch: guard plus two releases, fresh also attempt; not full allocator or production meter",
+    "checks": [
+      "nine transformation anchors verified",
+      "ProjectionStop stage and fallible reserve source inspected",
+      "same-source oracle preserved"
+    ],
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Recover source-hash-pinned fresh-list hosted receipt; compare stable phase payload and charged refusals; qualify full downstream ledger and independent review before any frozen admission."
   }
 }
