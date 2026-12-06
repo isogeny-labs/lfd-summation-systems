@@ -1336,5 +1336,238 @@
       "peak": 1
     },
     "next": "Separate diagnostic accounting contract and multivariate scratch controls before frozen admission."
+  },
+  "parity_multivariate_meter": {
+    "pr": 458,
+    "predecessor": 456,
+    "source_main": "913cf9dc543554540f1cd008dffe4a9b6eb2e34d",
+    "tracking_commit": "023218a1b551058a65a2148cea881e9843c5b1c8",
+    "report": "PARITY-MULTIVARIATE-METER.md",
+    "report_commit": "a6c50566d8c1c99125888094e152b93e26c3f45f",
+    "report_blob": "75b8c8b3c7bba9b6347f427975eb559946db7b6b",
+    "prior_checkpoint": "e40526e3efc0cce5fd5df4dae19e3b16cdbb9f21",
+    "scope": "written scratch resource proposal; no frozen admission or numeric cap change",
+    "controls": {
+      "fixtures": 6,
+      "N": [
+        0,
+        1,
+        1,
+        9,
+        4,
+        16
+      ],
+      "S": [
+        0,
+        1,
+        1,
+        2,
+        4,
+        3
+      ],
+      "K": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "candidate_slots": [
+        0,
+        2,
+        2,
+        36,
+        32,
+        96
+      ],
+      "correlated_boundary": [
+        95,
+        96
+      ],
+      "executed": false
+    },
+    "seed_manifest": [],
+    "new_tests_executed": 0,
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Implement deterministic Rust scratch reference with independent dense adjacency/SCC/determinant oracle; verify meter and cap/refusal/overflow controls before any frozen admission."
+  },
+  "parity_multivariate_scratch": {
+    "pr": 458,
+    "tracking_commit": "0cecc8d8069f83abd01c706f7ad34c52859ea617",
+    "source": "parity_multivariate_scratch.rs",
+    "source_commit": "e1ce158495635abf89dfc9c6098862f5ad086fe2",
+    "source_blob": "28b40a36c1a6333e7a4e1d780bfb3b7e0b15c02d",
+    "report": "PARITY-MULTIVARIATE-SCRATCH.md",
+    "report_blob": "9d9bea3b1b2a2fede040460064672ae00e5b88dd",
+    "report_commit": "7fe350d5b7905b4b3ff8926a7fb638b7ccccd76f",
+    "previous_checkpoint_blob": "ecdcff543ef25276ae12ce6fed464ccb68967c95",
+    "scope": "two-coordinate scratch only, fixed hull <=16; partial logical graph meter, no production resource claim",
+    "fixtures": 6,
+    "determinant_expected_bitmasks": [
+      1,
+      3,
+      3,
+      5,
+      17,
+      27
+    ],
+    "candidate_slots": [
+      0,
+      2,
+      2,
+      36,
+      32,
+      96
+    ],
+    "seed_manifest": [],
+    "tests_prepared": 2,
+    "tests_executed": 0,
+    "compiled": false,
+    "toolchain": "Rust 1.90.0",
+    "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test parity_multivariate_scratch.rs -o /tmp/parity_multivariate_scratch; timeout 90s /tmp/parity_multivariate_scratch --nocapture --test-threads=1",
+    "checks": [
+      "source readback and hand determinant algebra",
+      "static control review"
+    ],
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Independent scratch source review and explicit admission; execute hash-bound Rust 1.90.0 two-test replay with pinned caps, archive receipt. Extend metering to support, arithmetic, allocation, initialization and output, verify against independently enumerated hulls; no frozen row admission."
+  },
+  "parity_multivariate_admission_audit": {
+    "pr": 458,
+    "previous_head": "83ac3000d7a2c3cee7cae9e8eee077e32cce3c00",
+    "tracking_commit": "ba8d709b834ac28b51a49972e0f245c476bf956d",
+    "source_blob": "28b40a36c1a6333e7a4e1d780bfb3b7e0b15c02d",
+    "report": "PARITY-MULTIVARIATE-ADMISSION-AUDIT.md",
+    "report_blob": "a173b7f0f586fd95ee2cf3feefa0d6ef96739cda",
+    "report_commit": "07987403f5182cf160e46a00824709f5644615c0",
+    "previous_checkpoint_blob": "0567d03a559e9840ff212dfda15eb79d6b347aa8",
+    "scope": "fixed two-test static call-site envelope only; no admission",
+    "bounds": {
+      "run_calls": 15,
+      "slots": 524,
+      "neighbor_calls": 525,
+      "coordinate_candidate_iterations": 1050,
+      "lookup_tuple_comparisons": 8400,
+      "lookup_coordinate_comparisons": 16800,
+      "vertex_visits": 142,
+      "stack_pushes": 190,
+      "stack_pops": 190,
+      "frame_initializations": 3040,
+      "dense_support_checks": 996,
+      "dense_coordinate_tests": 1992,
+      "floyd_row_checks": 355,
+      "partition_pair_checks": 355,
+      "full_det_column_visits": 1053221,
+      "full_det_initialized_elements": 66069,
+      "peak_single_dp_payload_bytes": 262144,
+      "conditional_block_det_column_visits_max": 93
+    },
+    "tests_executed": 0,
+    "seed_manifest": [],
+    "independent_review": false,
+    "scratch_admitted": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Obtain independent review and explicit fixed replay admission, run source-bound Rust 1.90.0 tests under actual limits, recover receipt; independent hull enumeration before generalizing meter."
+  },
+  "parity_hull_literal_controls": {
+    "pr": 458,
+    "previous_head": "cbb38c7c1a6b7b366c8ac20f05f8f97b363d503a",
+    "tracking_commit": "cbbc7ede82822cb16c2abbb2687e0a9853253170",
+    "original_source_blob": "28b40a36c1a6333e7a4e1d780bfb3b7e0b15c02d",
+    "source": "parity_hull_literal_controls.rs",
+    "source_blob": "10efe373d1419cff8b8dd19af6de3f34379cf051",
+    "source_commit": "b23b79be835eb0fcc2e27601aefb9cec61191026",
+    "report": "PARITY-HULL-LITERAL-CONTROLS.md",
+    "report_blob": "25c1ec5891776a06de59cef1e5c79f4804f23d79",
+    "report_commit": "3ef146ee962401fd17a8f1dcf30c3ddae6a360fb",
+    "previous_checkpoint_blob": "2f6e99608f51a5e22ecce78cdf3b6d0058e39cdd",
+    "literal_lists": 9,
+    "matched_rectangles": 3,
+    "expected": {
+      "vertices": 6,
+      "k": 1,
+      "edges_both_passes": 12,
+      "slots": 36,
+      "refusal_slots": 35,
+      "determinant_bits": 15
+    },
+    "static_additional_bounds": {
+      "slots": 213,
+      "full_det_column_visits": 1134,
+      "full_det_dp_elements": 192
+    },
+    "tests_prepared": 1,
+    "tests_executed": 0,
+    "seed_manifest": [],
+    "review": false,
+    "scratch_admitted": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Obtain independent review and admission for original two-test pinned replay; separately admit concatenated source and run independent_hull_literals; archive receipts before generalizing meter."
+  },
+  "parity_face_orbit_gate": {
+    "pr": 458,
+    "previous_head": "15e6abe36e1c0830a0d807e61a3108bcd165920a",
+    "tracking_commit": "b0736576b25e3f112023140b6a8b4f551430c1ab",
+    "report": "PARITY-FACE-ORBIT-GATE.md",
+    "report_commit": "284869db5f3da603aba16415449f01550d332bc9",
+    "report_blob": "f50b4b0f8e9193151eaab4712e183762002b39de",
+    "prior_checkpoint_blob": "4a94b69b9c386ddd3bdb393f735aedc0aa2471de",
+    "scope": "written exact face/odd-residue orbit factorization and conditional degree-five order-31 exclusion; no frozen row counts",
+    "finding": "Only cyclic vertices in convex hull and odd saturation of support-difference lattice contribute; each face/orbit block determinant is F(T^m) with deg F <= minimum layer count. If 31 does not divide m and min count < 5, primitive order-31 factor absent; m divisible by 31 needs F(1) or empty layer certificate.",
+    "controls": [
+      "diagonal 16->4 integer points, actual determinant 27",
+      "2-primary middle point excluded, determinant 5",
+      "H={0,31}: six length-five orbits with layer count one, no order-31 factor despite max SCC=5",
+      "abstract directed 31-cycle counterexample"
+    ],
+    "seed_manifest": [],
+    "tests_executed": 0,
+    "independent_review": false,
+    "scratch_admitted": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Obtain independent review and admission for original and separate literal scratch replays; qualify face/orbit gate with deterministic Rust 1.90.0 small matched controls and separate enumeration/certificate meter; no frozen row admission."
   }
 }

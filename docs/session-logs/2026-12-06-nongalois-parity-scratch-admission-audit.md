@@ -1,0 +1,3 @@
+# Fixed multivariate parity scratch static admission audit
+
+Lead LFD-ECC2K130-NONGALOIS-COVER, PR #458. Report 07987403f5182cf160e46a00824709f5644615c0 blob a173b7f0f586fd95ee2cf3feefa0d6ef96739cda. Static fixed two-test call-site ledger: 15 run calls, 524 capped graph slots, 525 neighbor calls, 1,053,221 full determinant column-loop visits, 262,144-byte peak single DP payload. These are not measurements or admission; slot cap does not cover oracle, allocation or initialization. No Rust execution, independent review, paid/frozen execution or standing change. Next independent review and actual scratch admission, pinned Rust replay and receipt; no frozen row. GPT-6.2 family, effort/cap unknown, peak one. Bounded writer released upon publication.
