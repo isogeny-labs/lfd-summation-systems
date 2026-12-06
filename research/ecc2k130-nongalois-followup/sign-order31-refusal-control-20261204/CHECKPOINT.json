@@ -1336,5 +1336,69 @@
       "peak": 1
     },
     "next": "Separate diagnostic accounting contract and multivariate scratch controls before frozen admission."
+  },
+  "parity_multivariate_meter": {
+    "pr": 458,
+    "predecessor": 456,
+    "source_main": "913cf9dc543554540f1cd008dffe4a9b6eb2e34d",
+    "tracking_commit": "023218a1b551058a65a2148cea881e9843c5b1c8",
+    "report": "PARITY-MULTIVARIATE-METER.md",
+    "report_commit": "a6c50566d8c1c99125888094e152b93e26c3f45f",
+    "report_blob": "75b8c8b3c7bba9b6347f427975eb559946db7b6b",
+    "prior_checkpoint": "e40526e3efc0cce5fd5df4dae19e3b16cdbb9f21",
+    "scope": "written scratch resource proposal; no frozen admission or numeric cap change",
+    "controls": {
+      "fixtures": 6,
+      "N": [
+        0,
+        1,
+        1,
+        9,
+        4,
+        16
+      ],
+      "S": [
+        0,
+        1,
+        1,
+        2,
+        4,
+        3
+      ],
+      "K": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "candidate_slots": [
+        0,
+        2,
+        2,
+        36,
+        32,
+        96
+      ],
+      "correlated_boundary": [
+        95,
+        96
+      ],
+      "executed": false
+    },
+    "seed_manifest": [],
+    "new_tests_executed": 0,
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Implement deterministic Rust scratch reference with independent dense adjacency/SCC/determinant oracle; verify meter and cap/refusal/overflow controls before any frozen admission."
   }
 }
