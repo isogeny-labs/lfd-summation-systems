@@ -1450,5 +1450,50 @@
       "peak": 1
     },
     "next": "Independent scratch source review and explicit admission; execute hash-bound Rust 1.90.0 two-test replay with pinned caps, archive receipt. Extend metering to support, arithmetic, allocation, initialization and output, verify against independently enumerated hulls; no frozen row admission."
+  },
+  "parity_multivariate_admission_audit": {
+    "pr": 458,
+    "previous_head": "83ac3000d7a2c3cee7cae9e8eee077e32cce3c00",
+    "tracking_commit": "ba8d709b834ac28b51a49972e0f245c476bf956d",
+    "source_blob": "28b40a36c1a6333e7a4e1d780bfb3b7e0b15c02d",
+    "report": "PARITY-MULTIVARIATE-ADMISSION-AUDIT.md",
+    "report_blob": "a173b7f0f586fd95ee2cf3feefa0d6ef96739cda",
+    "report_commit": "07987403f5182cf160e46a00824709f5644615c0",
+    "previous_checkpoint_blob": "0567d03a559e9840ff212dfda15eb79d6b347aa8",
+    "scope": "fixed two-test static call-site envelope only; no admission",
+    "bounds": {
+      "run_calls": 15,
+      "slots": 524,
+      "neighbor_calls": 525,
+      "coordinate_candidate_iterations": 1050,
+      "lookup_tuple_comparisons": 8400,
+      "lookup_coordinate_comparisons": 16800,
+      "vertex_visits": 142,
+      "stack_pushes": 190,
+      "stack_pops": 190,
+      "frame_initializations": 3040,
+      "dense_support_checks": 996,
+      "dense_coordinate_tests": 1992,
+      "floyd_row_checks": 355,
+      "partition_pair_checks": 355,
+      "full_det_column_visits": 1053221,
+      "full_det_initialized_elements": 66069,
+      "peak_single_dp_payload_bytes": 262144,
+      "conditional_block_det_column_visits_max": 93
+    },
+    "tests_executed": 0,
+    "seed_manifest": [],
+    "independent_review": false,
+    "scratch_admitted": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Obtain independent review and explicit fixed replay admission, run source-bound Rust 1.90.0 tests under actual limits, recover receipt; independent hull enumeration before generalizing meter."
   }
 }
