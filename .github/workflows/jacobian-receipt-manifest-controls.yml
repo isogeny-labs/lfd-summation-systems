@@ -2,7 +2,7 @@ name: Jacobian receipt and manifest controls
 on:
   push:
     branches:
-      - research/jacobian-receipt-manifest-qualification-20261206
+      - research/jacobian-receipt-manifest-controls-20261206
     paths:
       - '.github/workflows/jacobian-receipt-manifest-controls.yml'
 permissions:
