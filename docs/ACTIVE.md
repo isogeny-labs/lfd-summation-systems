@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: separate frame witness checker (GPT-6.2, started 2026-12-06, branch research/jacobian-frame-witness-checker-20261206; successor to merged #455; PR #457; separate checker and four deterministic controls prepared, uncompiled/unexecuted; bounded writer released; pinned replay, wire bounds, independent review and target execution pending)
+- [ ] LFD-ECC2K130-JACOBIAN: separate frame witness checker (GPT-6.2, started 2026-12-06, branch research/jacobian-frame-witness-checker-20261206; successor to merged #455; PR #457; separate checker and four deterministic controls prepared, uncompiled/unexecuted; bounded writer active: pinned checker qualification 2026-12-06; pinned replay, wire bounds, independent review and target execution pending)
 
 - [ ] LFD-ECC2K130-JACOBIAN: audit exact frame witness certificate (GPT-6.2, started 2026-12-06, branch research/jacobian-frame-certificate-audit-20261206; successor to merged #453; PR #455; written exact prefix/Bezout witness, two scalar false positives, nonrational positive; target execution, witness replay qualification and independent review pending; bounded writer released)
 
