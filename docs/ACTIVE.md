@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: diagnose multi-step qualification pin failure (GPT-6.2, started 2026-12-06, branch research/jacobian-multistep-pin-diagnostic-20261206; successor to merged #463; bounded writer active)
+- [ ] LFD-ECC2K130-JACOBIAN: diagnose multi-step qualification pin failure (GPT-6.2, started 2026-12-06, branch research/jacobian-multistep-pin-diagnostic-20261206; successor to merged #463; PR #464; 38-character pin transcription corrected, unchanged Rust inputs; hosted 10/10, two ZIP SHA256 and 11 CRCs verified; actual input digest binding and independent review/target dispatch pending; bounded writer released)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: publish parity orbit count certificate (GPT-6.2, started 2026-12-06, branch research/ecc2k130-parity-orbit-certificate-results-20261206; successor to frozen tracking #460; PR #462; written quotient count certificate, six hand controls, independent review and scratch admission pending; bounded writer released)
 
