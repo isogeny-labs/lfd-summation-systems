@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released upon evidence publication; retain draft",
-  "next": "Source-pin all four normalized affine row manifests E,C,D,Y; qualify small matched Rust parity SCC determinants and signed product against independent counts or archived parity numerator; separately price parity-only diagnostic, no frozen execution before admission. Mod4 lift remains open.",
+  "next": "Implement small matched parity determinant/SCC/scaling and independent signed Euler counts; price separate diagnostic and no frozen admission.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -1191,5 +1191,42 @@
       "peak": 1
     },
     "next": "Source-pin all four normalized affine row manifests E,C,D,Y; qualify small matched Rust parity SCC determinants and signed product against independent counts or archived parity numerator; separately price parity-only diagnostic, no frozen execution before admission. Mod4 lift remains open."
+  },
+  "parity_manifest_audit": {
+    "pr": 451,
+    "base": "fccc1be4ca605850655731e4278340a8f7cb0e0d",
+    "tracking_commit": "972ba0de64babaa58017d9af0d7a0bedea380bcd",
+    "report": "PARITY-MANIFEST-AUDIT.md",
+    "report_commit": "77d43e0f4fa05d5e69dba0afd8e6ccfa244d23e4",
+    "report_blob": "66d20d9940ac188d9d6c9d83ea9a94eadf39e636",
+    "predecessor": 447,
+    "tracking_only": [
+      449,
+      450
+    ],
+    "rows": {
+      "original": 200,
+      "retained": 84,
+      "positive": 42,
+      "negative": 42
+    },
+    "source_blobs": [
+      "d6c314cc54aa142d94ae8144a444b3a308f970c8",
+      "96732e6a298c389ae3d6e06f7ee40c83dee7bd47",
+      "df32250cdd61f35ebabcba9c7a8e55bdcb90f512"
+    ],
+    "tests_executed": 0,
+    "seed_manifest": [],
+    "frozen_execution": false,
+    "paid_compute": false,
+    "independent_review": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Implement small matched parity determinant/SCC/scaling and independent signed Euler counts; price separate diagnostic and no frozen admission."
   }
 }

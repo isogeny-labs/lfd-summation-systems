@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: parity row cancellation evidence recovery (GPT-6.2, started 2026-12-05, branch research/ecc2k130-parity-cancel-results-20261205; supersedes frozen tracking #449/#450; PR #451; bounded writer released; 200 to 84 rows and 100 to 42 positive by exact pairing; small Rust controls, review and diagnostic meter pending; no frozen execution)
+
 - [ ] LFD-ECC2K130-JACOBIAN: normalization norm and ramification control (GPT-6.2, started 2026-12-05, branch research/jacobian-normalization-norm-control-20261205; successor to merged #446; PR #448; normalized Gauss degree 18 and total different 72, cusp slope negative, necessary target canonical degree 258; hand proof only; independent review and target execution pending; bounded writer released)
 
 - [ ] LFD-ECC2K130-JACOBIAN: proper pullback degree control and certificate audit (GPT-6.2, started 2026-12-05, branch research/jacobian-pullback-degree-controls-20261205; successor to merged #445; PR #446; exact frozen surface pullback one component, stabilizer 9, degrees 15/3, degree 10, normalization genus 19, delta 27; hand proof only; target execution and independent review pending; bounded writer released)
