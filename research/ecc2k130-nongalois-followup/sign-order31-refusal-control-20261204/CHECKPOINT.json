@@ -1078,5 +1078,65 @@
       "peak": 1
     },
     "next": "Consumer-specific minimal operation and memory ledger vs residual, or schedule-specific exclusion. Preserve frozen contracts; no frozen execution before complete admission and review."
+  },
+  "consumer_ledger": {
+    "pr": 444,
+    "source_main": "007a5e50d283bf152ad702e58fb7559a436cdd7a",
+    "predecessor_pr": 443,
+    "tracking_commit": "1efce7b1c4db18071ed7bce3e4ac2ed4c68089b2",
+    "report": "DETERMINANT-CONSUMER-LEDGER.md",
+    "report_blob": "2d2a9481856767c64ffda3d53211e92d01d7c0dd",
+    "report_commit": "0ceb9737bec8decb1a6eb9beea7680f5ff021db5",
+    "prior_checkpoint_blob": "c865df2eb3cfc536df95a1bb2e82571689e24f4d",
+    "source_blobs": [
+      "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+      "7b529c44fa149e43cf3627a37d5a632d0aaf21b1",
+      "f95cb4ac531a7ea3187a6acf80a522a6f12284bf"
+    ],
+    "archived_key": [
+      3,
+      0,
+      7
+    ],
+    "c": 1080,
+    "cap": 20000000,
+    "conditional_residual": [
+      3368,
+      2288
+    ],
+    "init_plus_product_min": 583740,
+    "deficit": [
+      580372,
+      581452
+    ],
+    "product_only_necessary_K_min": [
+      1077,
+      1078
+    ],
+    "dense_init_only_necessary_K_max": [
+      48,
+      35
+    ],
+    "actual_K": null,
+    "scope": "conditional literal scalar initialization and padded schoolbook binary product tree, not universal lower bound",
+    "checks": [
+      "source and checkpoint readback",
+      "telescoping proof and independent largest-block incompatibility proof",
+      "four hand partitions and monomial counterexample",
+      "exact metadata arithmetic"
+    ],
+    "tests_executed": 0,
+    "seed_manifest": [],
+    "frozen_execution": false,
+    "paid_compute": false,
+    "independent_review": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Derive source-bound parity target equivalence and price a certified K and factor-degree test without determinant materialization; otherwise record precise missing interface. Full weighted ledger and review pending."
   }
 }
