@@ -1261,5 +1261,36 @@
       "peak": 1
     },
     "next": "Qualify exact source-pinned hosted small parity Rust controls; separate diagnostic meter before frozen admission."
+  },
+  "parity_small_ci": {
+    "pr": 454,
+    "predecessor": 452,
+    "base": "bae1829c67d6dbf2c74b12f32ddb03a96d9571cb",
+    "tracking_commit": "ed5fe2143c0d3b468fa120f199abb71e44b5d6d4",
+    "source_blob": "9aeb4518cf9f64d3d3f87b0fa4be9e858775c78c",
+    "workflow_blob": "32766dabd4c2c4e6901502a1bbbaec8a299fb87e",
+    "workflow_commit": "5533a6d27fa424bd43516524210df7d641153d31",
+    "report": "PARITY-SMALL-CI.md",
+    "report_commit": "997de85dc9395cb52121b65c5c869135a7557b20",
+    "report_blob": "73b2210da89776c8255f266b2d2222725e84bf81",
+    "run": 47618923662,
+    "job": 145985374057,
+    "step": 46,
+    "status": "pending when checked",
+    "toolchain": "Rust 1.90.0",
+    "tests_prepared": 3,
+    "tests_verified": 0,
+    "seed_manifest": [],
+    "frozen_execution": false,
+    "paid_compute": false,
+    "independent_review": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Recover exact source-hash-pinned hosted receipt; verify 18 rows and four signed counts plus test status, then qualify separate diagnostic meter. No frozen admission."
   }
 }
