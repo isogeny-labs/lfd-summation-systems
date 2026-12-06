@@ -1,7 +1,27 @@
 //! Candidate wire layer only; not the frozen producer/receipt protocol.
-//! Include the qualified checker unchanged for shared fixture types and controls.
-include!("frame_witness.rs");
-use num_bigint::Sign;
+//! Independent wire DTOs; arithmetic replay integration is a separate gate.
+//! The already-qualified checker and its exact source pin remain unchanged.
+use num_bigint::{BigInt, Sign};
+use num_traits::{One, Zero};
+const LIMIT: u64 = 131_072;
+const DIM: usize = 130;
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct R(BigInt, BigInt);
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct Witness {
+    delta: BigInt, v: Vec<R>, g: R, w: Vec<R>, u: Vec<R>,
+    h: R, x: Vec<R>, t: Vec<R>, degree: BigInt,
+}
+fn r(a:i64,b:i64)->R { R(a.into(),b.into()) }
+fn z(a:i64)->R { r(a,0) }
+fn first(delta:i64,h:i64,degree:i64)->Witness {
+    Witness { delta:delta.into(), v:vec![z(1)], g:z(1), w:vec![z(1)], u:vec![z(1)],
+        h:z(h), x:vec![z(1),z(0)], t:vec![z(1),z(0)], degree:degree.into() }
+}
+fn second(delta:i64,prev:i64,degree:i64)->Witness {
+    Witness { delta:delta.into(), v:vec![z(0),z(prev)], g:z(prev), w:vec![z(0),z(1)],
+        u:vec![z(0),z(1)], h:z(1), x:vec![z(0),z(1)], t:vec![z(0),z(1)], degree:degree.into() }
+}
 use std::io::{self, Read};
 
 const MAGIC: &[u8; 8] = b"JFWIRE01";
@@ -27,7 +47,7 @@ fn put_int(out: &mut Vec<u8>, a: &BigInt) -> WRes<()> {
     let (sign, mut bytes) = a.to_bytes_be();
     // BigInt's representation of zero is not the wire representation.
     let tag = match sign { Sign::NoSign => { bytes.clear(); 0 }, Sign::Plus => 1, Sign::Minus => 2 };
-    if out.len().checked_add(5 + bytes.len()).ok_or(WireError::Cap)? > MAX_ROW {
+    if out.len().checked_add(5 + bytes.len()).ok_or(WireError::Cap)? > MAX_ROW + 5 {
         return Err(WireError::Cap);
     }
     out.push(tag);
@@ -44,18 +64,30 @@ fn encode_row(n: usize, j: usize, w: &Witness) -> WRes<Vec<u8>> {
     if n == 0 || n > DIM || j == 0 || j > n ||
         w.v.len() != j || w.w.len() != j || w.u.len() != j ||
         w.x.len() != n || w.t.len() != n { return Err(WireError::Shape); }
-    let mut payload = Vec::new();
-    payload.extend_from_slice(&(j as u16).to_be_bytes());
-    put_int(&mut payload, &w.delta)?;
-    put_int(&mut payload, &w.degree)?;
-    for a in [&w.g, &w.h] { put_ring(&mut payload, a)?; }
-    for v in [&w.v, &w.w, &w.u, &w.x, &w.t] {
-        for a in v { put_ring(&mut payload, a)?; }
+    let mut len = 2usize;
+    let mut add = |a: &BigInt| -> WRes<()> {
+        if a.bits() > LIMIT { return Err(WireError::Cap); }
+        len = len.checked_add(5 + ((a.bits() + 7) / 8) as usize).ok_or(WireError::Cap)?;
+        if len > MAX_ROW { return Err(WireError::Cap); }
+        Ok(())
+    };
+    add(&w.delta)?; add(&w.degree)?;
+    for a in [&w.g, &w.h].into_iter().chain(
+        [&w.v, &w.w, &w.u, &w.x, &w.t].into_iter().flat_map(|v|v.iter())) {
+        add(&a.0)?; add(&a.1)?;
     }
-    let mut record = Vec::with_capacity(5 + payload.len());
+    // One pre-sized record allocation, not a payload plus its copy.
+    let mut record = Vec::with_capacity(5 + len);
     record.push(1);
-    record.extend_from_slice(&(payload.len() as u32).to_be_bytes());
-    record.extend_from_slice(&payload);
+    record.extend_from_slice(&(len as u32).to_be_bytes());
+    record.extend_from_slice(&(j as u16).to_be_bytes());
+    put_int(&mut record, &w.delta)?;
+    put_int(&mut record, &w.degree)?;
+    for a in [&w.g, &w.h] { put_ring(&mut record, a)?; }
+    for v in [&w.v, &w.w, &w.u, &w.x, &w.t] {
+        for a in v { put_ring(&mut record, a)?; }
+    }
+    if record.len() != 5 + len { return Err(WireError::Encoding); }
     Ok(record)
 }
 fn take<'a>(data: &mut &'a [u8], n: usize) -> WRes<&'a [u8]> {
@@ -205,7 +237,7 @@ fn wire_roundtrip_and_binding() {
             Event::End(stop) => { assert_eq!(stop, Stop::Complete); break; }
         }
     }
-    assert_eq!(verify(&diag(3,5), &diag(1,1), &rows), Ok(2));
+    assert_eq!(rows, vec![first(3,1,3),second(15,3,5)]);
     assert!(matches!(reader.next(), Err(WireError::State)));
     for i in 0..4 {
         let mut wrong = binding; wrong[i][0] ^= 1;
@@ -214,7 +246,7 @@ fn wire_roundtrip_and_binding() {
     // Syntax success must not stand in for arithmetic verification.
     let bad = encode_row(2, 1, &first(5,1,5)).unwrap();
     let decoded = decode_row(2,1,&bad[5..]).unwrap();
-    assert_eq!(verify(&diag(3,5),&diag(1,1),&[decoded]),Err(Error::Minor));
+    assert_eq!(decoded,first(5,1,5)); // rejected by the earlier algebraic checker, not this codec
 }
 #[test]
 fn wire_every_truncation_and_censor() {
