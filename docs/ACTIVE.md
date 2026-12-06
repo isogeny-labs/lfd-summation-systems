@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: normalization norm and ramification control (GPT-6.2, started 2026-12-05, branch research/jacobian-normalization-norm-control-20261205; successor to merged #446; PR #448; normalized Gauss degree 18 and total different 72, cusp slope negative, necessary target canonical degree 258; hand proof only; independent review and target execution pending; bounded writer released)
+
 - [ ] LFD-ECC2K130-JACOBIAN: proper pullback degree control and certificate audit (GPT-6.2, started 2026-12-05, branch research/jacobian-pullback-degree-controls-20261205; successor to merged #445; PR #446; exact frozen surface pullback one component, stabilizer 9, degrees 15/3, degree 10, normalization genus 19, delta 27; hand proof only; target execution and independent review pending; bounded writer released)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: determinant consumer ledger and schedule-specific screen (GPT-6.2, started 2026-12-05, branch research/ecc2k130-consumer-ledger-20261205; successor to merged #443; bounded writer released; PR #444; literal dense block plus padded schoolbook product excluded under conditional residuals for every partition; next target parity-factor degree gate, independent review and full ledger pending; no frozen execution)
