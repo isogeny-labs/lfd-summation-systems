@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: source-pin parity affine row manifests and small controls (GPT-6.2, started 2026-12-05, branch research/ecc2k130-parity-manifest-20261205; successor to merged #447; bounded writer in progress; no frozen execution)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: source-pin parity affine row manifests and small controls (GPT-6.2, started 2026-12-05, branch research/ecc2k130-parity-manifest-20261205; successor to merged #447; PR #449; bounded writer in progress; no frozen execution)
 
 - [ ] LFD-ECC2K130-JACOBIAN: proper pullback degree control and certificate audit (GPT-6.2, started 2026-12-05, branch research/jacobian-pullback-degree-controls-20261205; successor to merged #445; PR #446; exact frozen surface pullback one component, stabilizer 9, degrees 15/3, degree 10, normalization genus 19, delta 27; hand proof only; target execution and independent review pending; bounded writer released)
 
