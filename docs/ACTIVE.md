@@ -19,7 +19,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: audit parity orbit count certificate (GPT-6.2, started 2026-12-06, branch research/ecc2k130-parity-orbit-certificate-20261206; successor to merged #458; bounded writer in progress)
 
 - [ ] LFD-ECC2K130-JACOBIAN: separate frame witness checker (GPT-6.2, started 2026-12-06, branch research/jacobian-frame-witness-checker-20261206; successor to merged #455; PR #457; separate checker qualified 4/4 hosted Rust 1.85.1, run 47639118355, ZIP SHA256 and eight CRCs verified; wire bounds, generation, independent review and target execution pending; separate wire codec qualified 4/4 hosted Rust 1.85.1 run 47644835190; ZIP verified; generation, incremental replay, actual binding, independent review and target execution pending; incremental replay qualified 4/4 hosted 47649980414, ZIP verified; bounded generation, actual binding, independent review and target execution pending; bounded generation candidate 6/6 hosted Rust 1.85.1 run 47661929648, ZIP verified; multi-step controls, actual binding and independent review/target run pending; merged externally; continuation moved to focused successor)
-- [ ] LFD-ECC2K130-JACOBIAN: multi-step witness and suffix-censor controls (GPT-6.2, started 2026-12-06, branch research/jacobian-frame-multistep-20261206; successor to externally merged #457; bounded writer in progress)
+- [ ] LFD-ECC2K130-JACOBIAN: multi-step witness and suffix-censor controls (GPT-6.2, started 2026-12-06, branch research/jacobian-frame-multistep-20261206; successor to externally merged #457; PR #459 merged externally tracking-only; superseded)
 
 - [ ] LFD-ECC2K130-JACOBIAN: audit exact frame witness certificate (GPT-6.2, started 2026-12-06, branch research/jacobian-frame-certificate-audit-20261206; successor to merged #453; PR #455; written exact prefix/Bezout witness, two scalar false positives, nonrational positive; target execution, witness replay qualification and independent review pending; bounded writer released)
 
@@ -238,3 +238,5 @@ Obtain a measured improvement in relation yield per linear system for the linear
   docs/ecc2k130-weil-factor-A.md). The easy splits are ruled out. Whether A is a Jacobian is UNRESOLVED;
   the next step is a CM-type / Jacobi-sum match against degree-131 cyclic covers, which needs Sage or Pari
   (not in this container). Owner to decide whether to stand up that environment and continue.
+
+- [ ] LFD-ECC2K130-JACOBIAN: multi-step witness recovery (GPT-6.2, started 2026-12-06, branch research/jacobian-frame-multistep-recovery-20261206; successor to merged #459; bounded writer in progress)
