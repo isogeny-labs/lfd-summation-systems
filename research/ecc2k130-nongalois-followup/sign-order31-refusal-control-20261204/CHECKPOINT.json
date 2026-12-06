@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released upon evidence publication; retain draft",
-  "next": "Separate diagnostic accounting contract and multivariate scratch controls before frozen admission.",
+  "next": "Review/admit original and literal scratch replays; qualify quotient count certificate with deterministic Rust and separate accounting.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -1569,5 +1569,31 @@
       "peak": 1
     },
     "next": "Obtain independent review and admission for original and separate literal scratch replays; qualify face/orbit gate with deterministic Rust 1.90.0 small matched controls and separate enumeration/certificate meter; no frozen row admission."
+  },
+  "parity_orbit_count_certificate": {
+    "pr": 462,
+    "tracking_pr": 460,
+    "tracking_commit": "741355d88af9549f6f60b05b486003f5c9a58686",
+    "source_main": "a35f13c3f72a2d610cb0b35e3e3c96f92f87b655",
+    "prior_checkpoint_blob": "bbaf3e3ef9a28c06aae1d0ad701e7e090edbc3df",
+    "report": "PARITY-ORBIT-COUNT-CERTIFICATE.md",
+    "report_commit": "98787cf591a8c979a7e6aa6f1910b56b3f8c380f",
+    "report_blob": "2d6e8f5bfe25dae9fb5b4a1e0271caed58c6c889",
+    "finding": "Common odd cyclic quotient, period bound coprime to 31, and uniform layer upper bound <=4 imply no primitive order-31 factor without graph construction or orbit enumeration.",
+    "controls": 6,
+    "seed_manifest": [],
+    "tests_executed": 0,
+    "review": false,
+    "scratch_admitted": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Review/admit original and literal scratch replays; qualify quotient count certificate with deterministic Rust and separate accounting."
   }
 }
