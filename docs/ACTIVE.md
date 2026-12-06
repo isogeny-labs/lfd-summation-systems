@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: audit noncircular global membership and degree certificates (GPT-6.2, started 2026-12-05, branch research/jacobian-global-membership-audit-20261205; successor to merged #448; PR #453; exact cross norm and noncircular degrees (15,3), pole degree 90, older 271 gate already passed; hand proof only; target execution and independent review pending; bounded writer released)
+
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: matched parity small controls (GPT-6.2, started 2026-12-06, branch research/ecc2k130-parity-small-controls-20261206; successor to merged #451; PR #452; bounded writer released; three small Rust tests prepared, uncompiled, hosted qualification and separate diagnostic meter pending; deterministic scratch only, no frozen execution)
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: parity row cancellation evidence recovery (GPT-6.2, started 2026-12-05, branch research/ecc2k130-parity-cancel-results-20261205; supersedes frozen tracking #449/#450; PR #451; bounded writer released; 200 to 84 rows and 100 to 42 positive by exact pairing; small Rust controls, review and diagnostic meter pending; no frozen execution)
 
