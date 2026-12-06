@@ -412,6 +412,16 @@ jobs:
           cat "$old" "$control" > "$RUNNER_TEMP/fresh-list.rs"
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$RUNNER_TEMP/fresh-list.rs" -o "$RUNNER_TEMP/fresh-list"
           timeout 90s "$RUNNER_TEMP/fresh-list" fresh_list_controls:: --nocapture --test-threads=1
+      - name: ECC2K matched unpowered carry and signed Euler parity controls (no frozen graphs)
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          src=research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/parity_small_controls.rs
+          test "$(git hash-object "$src")" = 9aeb4518cf9f64d3d3f87b0fa4be9e858775c78c
+          sha256sum "$src"
+          rustc +1.90.0 --version --verbose
+          rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/parity-small"
+          timeout 90s "$RUNNER_TEMP/parity-small" --nocapture --test-threads=1
       - name: ECC2K matched replacement fold small controls (no frozen graphs)
         timeout-minutes: 3
         run: |
