@@ -86,8 +86,8 @@
     "peak": 1
   },
   "disposition": "open",
-  "ownership": "bounded writer released at iteration closeout; retain draft",
-  "next": "Recover source-hash-pinned fresh-list hosted receipt; compare stable phase payload and charged refusals; qualify full downstream ledger and independent review before any frozen admission.",
+  "ownership": "bounded writer released upon evidence publication; retain draft",
+  "next": "Source-pin all four normalized affine row manifests E,C,D,Y; qualify small matched Rust parity SCC determinants and signed product against independent counts or archived parity numerator; separately price parity-only diagnostic, no frozen execution before admission. Mod4 lift remains open.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -1138,5 +1138,58 @@
       "peak": 1
     },
     "next": "Derive source-bound parity target equivalence and price a certified K and factor-degree test without determinant materialization; otherwise record precise missing interface. Full weighted ledger and review pending."
+  },
+  "parity_target_gate": {
+    "pr": 447,
+    "source_main": "be3649a7533b3323cffbb8f5a8538c9503ce7fc6",
+    "predecessor_pr": 444,
+    "tracking_commit": "c34107923a076468ceaed934608b5b232dc56767",
+    "report": "PARITY-TARGET-GATE.md",
+    "report_blob": "54cc2d37441fd542e0c53bf627b22cc7c3fc7ec9",
+    "report_commit": "58c0087cba36f3bd32b8f51aa01bea742d9fc158",
+    "prior_checkpoint_blob": "12a4dee4a6d4be8732878b18a476a69279e1120c",
+    "source_blobs": [
+      "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+      "d35628cb26fe1211be34c8c9e1f2c10fd8e0890a",
+      "97c763d1b788707c3f261f8621848e4a14f831cb",
+      "96732e6a298c389ae3d6e06f7ee40c83dee7bd47"
+    ],
+    "finding": "row det(I-TM) mod2 equals unpowered scaled carry determinant for frozen restriction/lift convention; parity SCC degree bound 395 on archived full Y row; signed relative Q is rational product of row parity determinants and infinity factor (1-T^4)^(-1), not any one row; proof conditional on frozen affine normalization and count identity",
+    "archived_key": [
+      3,
+      0,
+      7
+    ],
+    "core_count": 1080,
+    "odd_cyclic_vertices": 395,
+    "odd_cyclic_edges": 2272,
+    "actual_max_parity_scc": null,
+    "primitive_factor_degree": 5,
+    "new_target_exclusion": false,
+    "conditional_weighted_residual": [
+      3368,
+      2288
+    ],
+    "cap": 20000000,
+    "checks": [
+      "pinned source and predecessor readback",
+      "cycle permutation and hull proof",
+      "integral Euler ghost precision argument",
+      "signed infinity count algebra",
+      "four groups of hand controls"
+    ],
+    "tests_executed": 0,
+    "seed_manifest": [],
+    "frozen_execution": false,
+    "paid_compute": false,
+    "independent_review": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Source-pin all four normalized affine row manifests E,C,D,Y; qualify small matched Rust parity SCC determinants and signed product against independent counts or archived parity numerator; separately price parity-only diagnostic, no frozen execution before admission. Mod4 lift remains open."
   }
 }
