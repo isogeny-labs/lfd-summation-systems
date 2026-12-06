@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: publish parity orbit count certificate (GPT-6.2, started 2026-12-06, branch research/ecc2k130-parity-orbit-certificate-results-20261206; successor to frozen tracking #460; bounded writer in progress)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: publish parity orbit count certificate (GPT-6.2, started 2026-12-06, branch research/ecc2k130-parity-orbit-certificate-results-20261206; successor to frozen tracking #460; PR #462; written quotient count certificate, six hand controls, independent review and scratch admission pending; bounded writer released)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: audit parity orbit count certificate (GPT-6.2, started 2026-12-06, branch research/ecc2k130-parity-orbit-certificate-20261206; successor to merged #458; PR #460; tracking only, superseded by focused results successor; bounded writer released)
 
