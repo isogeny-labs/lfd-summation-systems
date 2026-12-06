@@ -1,0 +1,160 @@
+Source: https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/47589212922 (job 145891462340, step 45); exact selected step log lines, ANSI color codes removed.
+2026-12-06T00:45:49.1899532Z control=research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/fresh_list_controls.rs
+2026-12-06T00:45:49.1900208Z test "$(git hash-object "$old")" = df32250cdd61f35ebabcba9c7a8e55bdcb90f512
+2026-12-06T00:45:49.1900752Z test "$(git hash-object "$control")" = c9e2bdf7668dbb393e8163e121ec7604089d3c6d
+2026-12-06T00:45:49.1901164Z sha256sum "$old" "$control"
+2026-12-06T00:45:49.1901442Z rustc +1.90.0 --version --verbose
+2026-12-06T00:45:49.1901776Z cat "$old" "$control" > "$RUNNER_TEMP/fresh-list.rs"
+2026-12-06T00:45:49.1902480Z rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$RUNNER_TEMP/fresh-list.rs" -o "$RUNNER_TEMP/fresh-list"
+2026-12-06T00:45:49.1903659Z timeout 90s "$RUNNER_TEMP/fresh-list" fresh_list_controls:: --nocapture --test-threads=1
+2026-12-06T00:45:49.1945505Z shell: /usr/bin/bash -e {0}
+2026-12-06T00:45:49.1945746Z env:
+2026-12-06T00:45:49.1946003Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T00:45:49.1946442Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-06T00:45:49.1947011Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T00:45:49.1947383Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T00:45:49.1947759Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T00:45:49.1948135Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-06T00:45:49.1948448Z ##[endgroup]
+2026-12-06T00:45:49.2058228Z b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090  research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+2026-12-06T00:45:49.2060648Z cb0e4cdc735eec997d59bedc07ccfb14e96d8241d37ae2c9292759a440996ea2  research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/fresh_list_controls.rs
+2026-12-06T00:45:49.2175988Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-06T00:45:49.2176372Z binary: rustc
+2026-12-06T00:45:49.2176727Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-06T00:45:49.2177128Z commit-date: 2025-09-14
+2026-12-06T00:45:49.2177471Z host: x86_64-unknown-linux-gnu
+2026-12-06T00:45:49.2177737Z release: 1.90.0
+2026-12-06T00:45:49.2178011Z LLVM version: 20.1.8
+2026-12-06T00:45:50.9748340Z 
+2026-12-06T00:45:50.9748811Z running 1 test
+2026-12-06T00:45:50.9750540Z test fresh_list_controls::matched_fresh_retained_capacity_and_refusals ... fixture=0 m=1 core=1 retained_cap=1 fresh_cap=1 retained_final=82 fresh_final=82 fresh_endpoint=75 used=35
+2026-12-06T00:45:50.9751893Z fixture=0 m=2 core=1 retained_cap=1 fresh_cap=1 retained_final=82 fresh_final=82 fresh_endpoint=75 used=36
+2026-12-06T00:45:50.9752799Z fixture=1 m=1 core=1 retained_cap=1 fresh_cap=1 retained_final=82 fresh_final=82 fresh_endpoint=75 used=35
+2026-12-06T00:45:50.9753921Z fixture=1 m=2 core=1 retained_cap=1 fresh_cap=1 retained_final=82 fresh_final=82 fresh_endpoint=75 used=36
+2026-12-06T00:45:50.9754751Z fixture=2 m=1 core=2 retained_cap=5 fresh_cap=2 retained_final=336 fresh_final=312 fresh_endpoint=301 used=243
+2026-12-06T00:45:50.9755606Z fixture=2 m=2 core=2 retained_cap=5 fresh_cap=2 retained_final=336 fresh_final=312 fresh_endpoint=301 used=245
+2026-12-06T00:45:50.9756464Z fixture=3 m=1 core=1 retained_cap=1 fresh_cap=1 retained_final=82 fresh_final=82 fresh_endpoint=75 used=35
+2026-12-06T00:45:50.9757449Z fixture=3 m=2 core=1 retained_cap=1 fresh_cap=1 retained_final=82 fresh_final=82 fresh_endpoint=75 used=36
+2026-12-06T00:45:50.9758194Z fixture=4 m=1 core=3 retained_cap=9 fresh_cap=3 retained_final=516 fresh_final=468 fresh_endpoint=453 used=256
+2026-12-06T00:45:50.9759297Z fixture=4 m=2 core=3 retained_cap=9 fresh_cap=3 retained_final=516 fresh_final=468 fresh_endpoint=453 used=259
+2026-12-06T00:45:50.9760262Z fixture=5 m=1 core=2 retained_cap=5 fresh_cap=2 retained_final=336 fresh_final=312 fresh_endpoint=301 used=243
+2026-12-06T00:45:50.9761108Z fixture=5 m=2 core=2 retained_cap=5 fresh_cap=2 retained_final=336 fresh_final=312 fresh_endpoint=301 used=245
+2026-12-06T00:45:50.9761859Z fixture=6 m=1 core=3 retained_cap=9 fresh_cap=3 retained_final=626 fresh_final=578 fresh_endpoint=563 used=418
+2026-12-06T00:45:50.9762695Z fixture=6 m=2 core=3 retained_cap=9 fresh_cap=3 retained_final=626 fresh_final=578 fresh_endpoint=563 used=421
+2026-12-06T00:45:50.9763649Z fixture=7 m=1 core=1 retained_cap=1 fresh_cap=1 retained_final=82 fresh_final=82 fresh_endpoint=75 used=35
+2026-12-06T00:45:50.9764489Z fixture=7 m=2 core=1 retained_cap=1 fresh_cap=1 retained_final=82 fresh_final=82 fresh_endpoint=75 used=36
+2026-12-06T00:45:50.9765410Z fixture=8 m=1 core=4 retained_cap=13 fresh_cap=4 retained_final=808 fresh_final=736 fresh_endpoint=717 used=453
+2026-12-06T00:45:50.9766145Z fixture=8 m=2 core=4 retained_cap=13 fresh_cap=4 retained_final=808 fresh_final=736 fresh_endpoint=717 used=457
+2026-12-06T00:45:50.9766970Z fixture=9 m=1 core=3 retained_cap=9 fresh_cap=3 retained_final=516 fresh_final=468 fresh_endpoint=453 used=256
+2026-12-06T00:45:50.9767637Z fixture=9 m=2 core=3 retained_cap=9 fresh_cap=3 retained_final=516 fresh_final=468 fresh_endpoint=453 used=259
+2026-12-06T00:45:50.9768641Z fixture=10 m=1 core=4 retained_cap=13 fresh_cap=4 retained_final=1033 fresh_final=961 fresh_endpoint=942 used=689
+2026-12-06T00:45:50.9769448Z fixture=10 m=2 core=4 retained_cap=13 fresh_cap=4 retained_final=1033 fresh_final=961 fresh_endpoint=942 used=693
+2026-12-06T00:45:50.9770230Z fixture=11 m=1 core=2 retained_cap=5 fresh_cap=2 retained_final=336 fresh_final=312 fresh_endpoint=301 used=243
+2026-12-06T00:45:50.9770905Z fixture=11 m=2 core=2 retained_cap=5 fresh_cap=2 retained_final=336 fresh_final=312 fresh_endpoint=301 used=245
+2026-12-06T00:45:50.9771580Z fixture=12 m=1 core=4 retained_cap=13 fresh_cap=4 retained_final=1033 fresh_final=961 fresh_endpoint=942 used=689
+2026-12-06T00:45:50.9772386Z fixture=12 m=2 core=4 retained_cap=13 fresh_cap=4 retained_final=1033 fresh_final=961 fresh_endpoint=942 used=693
+2026-12-06T00:45:50.9773279Z fixture=13 m=1 core=3 retained_cap=9 fresh_cap=3 retained_final=626 fresh_final=578 fresh_endpoint=563 used=418
+2026-12-06T00:45:50.9774285Z fixture=13 m=2 core=3 retained_cap=9 fresh_cap=3 retained_final=626 fresh_final=578 fresh_endpoint=563 used=421
+2026-12-06T00:45:50.9775080Z fixture=14 m=1 core=4 retained_cap=13 fresh_cap=4 retained_final=1078 fresh_final=1006 fresh_endpoint=987 used=711
+2026-12-06T00:45:50.9775853Z fixture=14 m=2 core=4 retained_cap=13 fresh_cap=4 retained_final=1078 fresh_final=1006 fresh_endpoint=987 used=715
+2026-12-06T00:45:50.9776559Z fixture=15 m=1 core=1 retained_cap=1 fresh_cap=1 retained_final=82 fresh_final=82 fresh_endpoint=75 used=35
+2026-12-06T00:45:50.9777329Z fixture=15 m=2 core=1 retained_cap=1 fresh_cap=1 retained_final=82 fresh_final=82 fresh_endpoint=75 used=36
+2026-12-06T00:45:50.9778099Z fixture=16 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=894 fresh_final=798 fresh_endpoint=775 used=332
+2026-12-06T00:45:50.9778772Z fixture=16 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=894 fresh_final=798 fresh_endpoint=775 used=337
+2026-12-06T00:45:50.9779456Z fixture=17 m=1 core=4 retained_cap=13 fresh_cap=4 retained_final=808 fresh_final=736 fresh_endpoint=717 used=453
+2026-12-06T00:45:50.9780252Z fixture=17 m=2 core=4 retained_cap=13 fresh_cap=4 retained_final=808 fresh_final=736 fresh_endpoint=717 used=457
+2026-12-06T00:45:50.9780941Z fixture=18 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1467 fresh_final=1371 fresh_endpoint=1348 used=969
+2026-12-06T00:45:50.9782890Z fixture=18 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1467 fresh_final=1371 fresh_endpoint=1348 used=974
+2026-12-06T00:45:50.9784855Z fixture=19 m=1 core=3 retained_cap=9 fresh_cap=3 retained_final=516 fresh_final=468 fresh_endpoint=453 used=256
+2026-12-06T00:45:50.9786238Z fixture=19 m=2 core=3 retained_cap=9 fresh_cap=3 retained_final=516 fresh_final=468 fresh_endpoint=453 used=259
+2026-12-06T00:45:50.9787583Z fixture=20 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1020 fresh_final=924 fresh_endpoint=901 used=442
+2026-12-06T00:45:50.9788898Z fixture=20 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1020 fresh_final=924 fresh_endpoint=901 used=447
+2026-12-06T00:45:50.9790231Z fixture=21 m=1 core=4 retained_cap=13 fresh_cap=4 retained_final=1033 fresh_final=961 fresh_endpoint=942 used=689
+2026-12-06T00:45:50.9791560Z fixture=21 m=2 core=4 retained_cap=13 fresh_cap=4 retained_final=1033 fresh_final=961 fresh_endpoint=942 used=693
+2026-12-06T00:45:50.9792885Z fixture=22 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1458 fresh_final=1362 fresh_endpoint=1339 used=978
+2026-12-06T00:45:50.9794351Z fixture=22 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1458 fresh_final=1362 fresh_endpoint=1339 used=983
+2026-12-06T00:45:50.9795602Z fixture=23 m=1 core=2 retained_cap=5 fresh_cap=2 retained_final=336 fresh_final=312 fresh_endpoint=301 used=243
+2026-12-06T00:45:50.9796826Z fixture=23 m=2 core=2 retained_cap=5 fresh_cap=2 retained_final=336 fresh_final=312 fresh_endpoint=301 used=245
+2026-12-06T00:45:50.9798064Z fixture=24 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1467 fresh_final=1371 fresh_endpoint=1348 used=969
+2026-12-06T00:45:50.9799725Z fixture=24 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1467 fresh_final=1371 fresh_endpoint=1348 used=974
+2026-12-06T00:45:50.9801285Z fixture=25 m=1 core=4 retained_cap=13 fresh_cap=4 retained_final=1033 fresh_final=961 fresh_endpoint=942 used=689
+2026-12-06T00:45:50.9802739Z fixture=25 m=2 core=4 retained_cap=13 fresh_cap=4 retained_final=1033 fresh_final=961 fresh_endpoint=942 used=693
+2026-12-06T00:45:50.9805079Z fixture=26 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1440 fresh_final=1344 fresh_endpoint=1321 used=956
+2026-12-06T00:45:50.9807082Z fixture=26 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1440 fresh_final=1344 fresh_endpoint=1321 used=961
+2026-12-06T00:45:50.9808471Z fixture=27 m=1 core=3 retained_cap=9 fresh_cap=3 retained_final=626 fresh_final=578 fresh_endpoint=563 used=418
+2026-12-06T00:45:50.9809267Z fixture=27 m=2 core=3 retained_cap=9 fresh_cap=3 retained_final=626 fresh_final=578 fresh_endpoint=563 used=421
+2026-12-06T00:45:50.9810600Z fixture=28 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1458 fresh_final=1362 fresh_endpoint=1339 used=978
+2026-12-06T00:45:50.9811888Z fixture=28 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1458 fresh_final=1362 fresh_endpoint=1339 used=983
+2026-12-06T00:45:50.9812927Z fixture=29 m=1 core=4 retained_cap=13 fresh_cap=4 retained_final=1078 fresh_final=1006 fresh_endpoint=987 used=711
+2026-12-06T00:45:50.9814201Z fixture=29 m=2 core=4 retained_cap=13 fresh_cap=4 retained_final=1078 fresh_final=1006 fresh_endpoint=987 used=715
+2026-12-06T00:45:50.9815807Z fixture=30 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1602 fresh_final=1506 fresh_endpoint=1483 used=1126
+2026-12-06T00:45:50.9817444Z fixture=30 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1602 fresh_final=1506 fresh_endpoint=1483 used=1131
+2026-12-06T00:45:50.9818435Z fixture=31 m=1 core=1 retained_cap=1 fresh_cap=1 retained_final=82 fresh_final=82 fresh_endpoint=75 used=35
+2026-12-06T00:45:50.9819405Z fixture=31 m=2 core=1 retained_cap=1 fresh_cap=1 retained_final=82 fresh_final=82 fresh_endpoint=75 used=36
+2026-12-06T00:45:50.9820371Z fixture=32 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1262 fresh_final=1142 fresh_endpoint=1115 used=679
+2026-12-06T00:45:50.9821413Z fixture=32 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1262 fresh_final=1142 fresh_endpoint=1115 used=685
+2026-12-06T00:45:50.9822601Z fixture=33 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=894 fresh_final=798 fresh_endpoint=775 used=332
+2026-12-06T00:45:50.9823865Z fixture=33 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=894 fresh_final=798 fresh_endpoint=775 used=337
+2026-12-06T00:45:50.9824595Z fixture=34 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1838 fresh_final=1718 fresh_endpoint=1691 used=1189
+2026-12-06T00:45:50.9834067Z fixture=34 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1838 fresh_final=1718 fresh_endpoint=1691 used=1195
+2026-12-06T00:45:50.9835014Z fixture=35 m=1 core=4 retained_cap=13 fresh_cap=4 retained_final=808 fresh_final=736 fresh_endpoint=717 used=453
+2026-12-06T00:45:50.9835777Z fixture=35 m=2 core=4 retained_cap=13 fresh_cap=4 retained_final=808 fresh_final=736 fresh_endpoint=717 used=457
+2026-12-06T00:45:50.9836472Z fixture=36 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1856 fresh_final=1736 fresh_endpoint=1709 used=1209
+2026-12-06T00:45:50.9837426Z fixture=36 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1856 fresh_final=1736 fresh_endpoint=1709 used=1215
+2026-12-06T00:45:50.9838382Z fixture=37 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1467 fresh_final=1371 fresh_endpoint=1348 used=969
+2026-12-06T00:45:50.9839182Z fixture=37 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1467 fresh_final=1371 fresh_endpoint=1348 used=974
+2026-12-06T00:45:50.9839888Z fixture=38 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1946 fresh_final=1826 fresh_endpoint=1799 used=1313
+2026-12-06T00:45:50.9840780Z fixture=38 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1946 fresh_final=1826 fresh_endpoint=1799 used=1319
+2026-12-06T00:45:50.9841674Z fixture=39 m=1 core=3 retained_cap=9 fresh_cap=3 retained_final=516 fresh_final=468 fresh_endpoint=453 used=256
+2026-12-06T00:45:50.9842343Z fixture=39 m=2 core=3 retained_cap=9 fresh_cap=3 retained_final=516 fresh_final=468 fresh_endpoint=453 used=259
+2026-12-06T00:45:50.9843595Z fixture=40 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1856 fresh_final=1736 fresh_endpoint=1709 used=1209
+2026-12-06T00:45:50.9844942Z fixture=40 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1856 fresh_final=1736 fresh_endpoint=1709 used=1215
+2026-12-06T00:45:50.9846074Z fixture=41 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1020 fresh_final=924 fresh_endpoint=901 used=442
+2026-12-06T00:45:50.9846773Z fixture=41 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1020 fresh_final=924 fresh_endpoint=901 used=447
+2026-12-06T00:45:50.9847887Z fixture=42 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1847 fresh_final=1727 fresh_endpoint=1700 used=1220
+2026-12-06T00:45:50.9850451Z fixture=42 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1847 fresh_final=1727 fresh_endpoint=1700 used=1226
+2026-12-06T00:45:50.9851678Z fixture=43 m=1 core=4 retained_cap=13 fresh_cap=4 retained_final=1033 fresh_final=961 fresh_endpoint=942 used=689
+2026-12-06T00:45:50.9853154Z fixture=43 m=2 core=4 retained_cap=13 fresh_cap=4 retained_final=1033 fresh_final=961 fresh_endpoint=942 used=693
+2026-12-06T00:45:50.9855578Z fixture=44 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1910 fresh_final=1790 fresh_endpoint=1763 used=1183
+2026-12-06T00:45:50.9857627Z fixture=44 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1910 fresh_final=1790 fresh_endpoint=1763 used=1189
+2026-12-06T00:45:50.9859346Z fixture=45 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1458 fresh_final=1362 fresh_endpoint=1339 used=978
+2026-12-06T00:45:50.9861052Z fixture=45 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1458 fresh_final=1362 fresh_endpoint=1339 used=983
+2026-12-06T00:45:50.9863517Z fixture=46 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1991 fresh_final=1871 fresh_endpoint=1844 used=1328
+2026-12-06T00:45:50.9865646Z fixture=46 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1991 fresh_final=1871 fresh_endpoint=1844 used=1334
+2026-12-06T00:45:50.9866626Z fixture=47 m=1 core=2 retained_cap=5 fresh_cap=2 retained_final=336 fresh_final=312 fresh_endpoint=301 used=243
+2026-12-06T00:45:50.9867468Z fixture=47 m=2 core=2 retained_cap=5 fresh_cap=2 retained_final=336 fresh_final=312 fresh_endpoint=301 used=245
+2026-12-06T00:45:50.9868657Z fixture=48 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1838 fresh_final=1718 fresh_endpoint=1691 used=1189
+2026-12-06T00:45:50.9870711Z fixture=48 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1838 fresh_final=1718 fresh_endpoint=1691 used=1195
+2026-12-06T00:45:50.9872417Z fixture=49 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1467 fresh_final=1371 fresh_endpoint=1348 used=969
+2026-12-06T00:45:50.9874366Z fixture=49 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1467 fresh_final=1371 fresh_endpoint=1348 used=974
+2026-12-06T00:45:50.9876373Z fixture=50 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1820 fresh_final=1700 fresh_endpoint=1673 used=1113
+2026-12-06T00:45:50.9878305Z fixture=50 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1820 fresh_final=1700 fresh_endpoint=1673 used=1119
+2026-12-06T00:45:50.9879552Z fixture=51 m=1 core=4 retained_cap=13 fresh_cap=4 retained_final=1033 fresh_final=961 fresh_endpoint=942 used=689
+2026-12-06T00:45:50.9880820Z fixture=51 m=2 core=4 retained_cap=13 fresh_cap=4 retained_final=1033 fresh_final=961 fresh_endpoint=942 used=693
+2026-12-06T00:45:50.9883195Z fixture=52 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1847 fresh_final=1727 fresh_endpoint=1700 used=1220
+2026-12-06T00:45:50.9885185Z fixture=52 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1847 fresh_final=1727 fresh_endpoint=1700 used=1226
+2026-12-06T00:45:50.9886803Z fixture=53 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1440 fresh_final=1344 fresh_endpoint=1321 used=956
+2026-12-06T00:45:50.9888509Z fixture=53 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1440 fresh_final=1344 fresh_endpoint=1321 used=961
+2026-12-06T00:45:50.9890650Z fixture=54 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1874 fresh_final=1754 fresh_endpoint=1727 used=1274
+2026-12-06T00:45:50.9892670Z fixture=54 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1874 fresh_final=1754 fresh_endpoint=1727 used=1280
+2026-12-06T00:45:50.9893691Z fixture=55 m=1 core=3 retained_cap=9 fresh_cap=3 retained_final=626 fresh_final=578 fresh_endpoint=563 used=418
+2026-12-06T00:45:50.9894560Z fixture=55 m=2 core=3 retained_cap=9 fresh_cap=3 retained_final=626 fresh_final=578 fresh_endpoint=563 used=421
+2026-12-06T00:45:50.9896774Z fixture=56 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1946 fresh_final=1826 fresh_endpoint=1799 used=1313
+2026-12-06T00:45:50.9898862Z fixture=56 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1946 fresh_final=1826 fresh_endpoint=1799 used=1319
+2026-12-06T00:45:50.9900611Z fixture=57 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1458 fresh_final=1362 fresh_endpoint=1339 used=978
+2026-12-06T00:45:50.9902121Z fixture=57 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1458 fresh_final=1362 fresh_endpoint=1339 used=983
+2026-12-06T00:45:50.9904643Z fixture=58 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1874 fresh_final=1754 fresh_endpoint=1727 used=1274
+2026-12-06T00:45:50.9906630Z fixture=58 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1874 fresh_final=1754 fresh_endpoint=1727 used=1280
+2026-12-06T00:45:50.9907921Z fixture=59 m=1 core=4 retained_cap=13 fresh_cap=4 retained_final=1078 fresh_final=1006 fresh_endpoint=987 used=711
+2026-12-06T00:45:50.9909232Z fixture=59 m=2 core=4 retained_cap=13 fresh_cap=4 retained_final=1078 fresh_final=1006 fresh_endpoint=987 used=715
+2026-12-06T00:45:50.9911575Z fixture=60 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=1991 fresh_final=1871 fresh_endpoint=1844 used=1328
+2026-12-06T00:45:50.9913977Z fixture=60 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=1991 fresh_final=1871 fresh_endpoint=1844 used=1334
+2026-12-06T00:45:50.9915766Z fixture=61 m=1 core=5 retained_cap=17 fresh_cap=5 retained_final=1602 fresh_final=1506 fresh_endpoint=1483 used=1126
+2026-12-06T00:45:50.9917706Z fixture=61 m=2 core=5 retained_cap=17 fresh_cap=5 retained_final=1602 fresh_final=1506 fresh_endpoint=1483 used=1131
+2026-12-06T00:45:50.9920414Z fixture=62 m=1 core=6 retained_cap=21 fresh_cap=6 retained_final=2054 fresh_final=1934 fresh_endpoint=1907 used=1354
+2026-12-06T00:45:50.9922334Z fixture=62 m=2 core=6 retained_cap=21 fresh_cap=6 retained_final=2054 fresh_final=1934 fresh_endpoint=1907 used=1360
+2026-12-06T00:45:50.9926611Z fixture=63 m=1 core=6 retained_cap=45 fresh_cap=6 retained_final=2531 fresh_final=2219 fresh_endpoint=2216 used=3385
+2026-12-06T00:45:50.9930477Z fixture=63 m=2 core=6 retained_cap=45 fresh_cap=6 retained_final=2531 fresh_final=2219 fresh_endpoint=2216 used=3391
+2026-12-06T00:45:50.9933324Z ok
+2026-12-06T00:45:50.9933485Z 
+2026-12-06T00:45:50.9933760Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.02s

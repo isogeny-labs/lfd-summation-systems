@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: archive fresh-list capacity receipt and audit phase admission (GPT-6.2, started 2026-12-05, branch research/ecc2k130-fresh-list-receipt-20261205; successor to merged #440; bounded writer active; no frozen execution)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: archive fresh-list capacity receipt and audit phase admission (GPT-6.2, started 2026-12-05, branch research/ecc2k130-fresh-list-receipt-20261205; successor to merged #440; PR #443; bounded writer released; hosted 1/1 passed, 64 matched fixtures; 58 fresh smaller, all 64 above reverse endpoint; full consumer ledger and independent review pending; no frozen execution)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: audit core-block size bound collection (GPT-6.2, started 2026-12-05, branch research/ecc2k130-core-block-bound-20261205; successor to merged #435; PR #437; bounded writer superseded by fresh-list successor; source-bound handoff 1/1 hosted test, 64 paired fixtures; conditional phase envelope: fresh exact-capacity list shares baseline projection payload peak; reuse peak penalty 927919..960687 B under archived-capacity/V=n scenario; fresh/refusal controls pending; complete capacity/operation ledger and independent review pending; no frozen execution) 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: fresh versus retained core-list controls (GPT-6.2, started 2026-12-05, branch research/ecc2k130-fresh-list-main-20261205; successor to merged #437 and closed tracking #439; PR #440; bounded writer superseded by receipt successor; fresh/retained small Rust control prepared, hosted gate pending; independent review and full ledger pending; no frozen execution)
