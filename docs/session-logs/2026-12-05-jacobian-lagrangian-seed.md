@@ -1,0 +1,38 @@
+# LFD-ECC2K130-JACOBIAN — explicit nonzero theta seed from a product Lagrangian
+2026-12-05. Conditional written construction for the fixed-form principal quotient. No target frame execution, new numerical diagonal degrees or realization verdict.
+
+## Source custody and scope
+Default main 170ffadac37c4aa2e85b8030ddc46937e8601491; AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615, goal_brief 3a3e94b050f1960a7ea721aea729f582f8885dfd, canonical main blob c4b6ba6c441cb5e81d9e8f25e2be10e09cfffb07 read. Scoped docs and session-logs AGENTS returned 404. #165/#168/#173 predecessors reconciled; current #438 open draft at e31c097719e8c71efeba76164d4d59ab09ac6689, writer released (ACTIVE ab1b7dba4ef088c501175b51a2170e6c15ee058f); claimed same branch c42195764ea1fc6549997e1d92c5fd3935df4ab9 before substantive analysis. No newer same-lead PR found. Reviews empty. Read arbitrary odd deck proof blob 17f86a787d02e8f0692058ff22a020b2947a8caf, recovered factorized checkpoint 359527ba702e746e7e0804adcb06804b6c24e37c and binary projector bd58115e87ec97147052029b7b2d2713a394b1a5. Exact lead search of research-kb and crypto-autoresearcher returned empty; live dedicated KB/atlas interfaces unavailable. No exhaustive novelty claim. Independent corrected-harness review remains absent; target dispatch not attempted. This is the missing deterministic nonzero projected seed obligation from the previous proof, not a substitute for the target comparison.
+
+## 1. Product Lagrangian seed (written proof)
+Work over an algebraic closure k of characteristic two. Inherit the prior conditional model X=E^130, L=psi^*Theta=external product O(d_i[P]), P the nonzero 2-torsion point, d_i odd; K=ker psi is maximal isotropic for the polarization pairing on G=product E[d_i]. Put D=product d_i=|K|=h^0(L). For each i choose any cyclic subgroup C_i of exact order d_i (trivial for d_i=1). C=product C_i is maximal isotropic: each cyclic subgroup is isotropic by alternation and has size d_i; the product pairing is perfect and |G|=D^2.
+
+Define the rational function on the i-th elliptic factor
+    q_i(z)=product over unordered pairs {T,-T} in C_i minus {0} of (x(z-P)-x(T)).
+The empty product is 1. All pairs have two distinct points because the order is odd. On the Weierstrass E, the divisor of x(z-P)-x(T) is [P+T]+[P-T]-2[P] for nonzero odd-order T (not 2-torsion, hence unramified under x). Consequently
+    div(q_i)+d_i[P]=sum_{T in C_i}[P+T].
+This gives a nonzero section of O(d_i[P]) with exactly that effective zero divisor, including d_i=1. The tensor q=product q_i is nonzero.
+
+For R in C_i, the canonical lift A_R of the previous checkpoint acts on sections by translation with the normalized multiplier. The zero divisor of A_R q_i is the translate by -R of the zero divisor of q_i as a section; it equals that divisor. Thus A_R q_i=c_R q_i for a nonzero constant. Also q_i(-z)=q_i(z), since P=-P and x is inversion invariant, so the inversion operator I fixes q_i. The already proved I A_R I=A_R^-1 forces c_R=c_R^-1; in characteristic two c_R=1. Hence q is fixed by every canonical lift for C. This avoids an eigenbasis construction or a trial of D arbitrary seeds. It does not give a polynomial-time method to compute q when d_i is huge; its literal product length is sum_i (d_i-1)/2.
+
+## 2. Exact nonvanishing after quotient averaging
+Write B=K intersect C. Because K and C are isotropic, their respective canonical lifts are group representations; across the two groups the commutator is the polarization pairing e (choose convention e(c,r) by A_c A_r=e(c,r) A_r A_c). For r in K,
+    A_c(A_r q)=e(c,r) A_r q  for all c in C.
+Thus A_r q is a nonzero simultaneous eigenvector for C. Two r,s in K have the same character exactly when r-s belongs to C^perp=C, equivalently r-s in B. Vectors for distinct characters are independent: since C has odd order, its commuting action is semisimple over k, or use the character idempotents. This applies to any odd composite d_i, not merely prime order.
+
+For any set of coset representatives R of K/B, A_(r+b)q=A_r q because b fixes q and the K action is a representation. In characteristic two |B|=1 as a scalar. Hence
+    Pi_K q=sum_(r in K) A_r q=sum_(r in R) A_r q != 0.
+The last sum consists of exactly |K/B| nonzero vectors in distinct simultaneous character spaces, so none cancel. By the previous rank-one descent proof this is a generator of the pulled-back principal theta line. This is a deterministic geometric seed certificate, independent of whether a particular coordinate value is zero. It neither assumes theta(0) nonzero nor searches an exponentially large basis. The number of terms equals |K|/|K intersect C| and may still be huge. No efficient C selection, torsion-field arithmetic, representative enumeration, regular-chart evaluation, or arithmetic descent is implied. In particular, q and its projection may not be written over F2, and this does not revive the retracted kernel-field lower bound. This argument also works for a nonmaximal isotropic K; only the rank-one conclusion then fails.
+
+## 3. Matched exact written controls
+* K=C: B=K and the quotient sum has one term q; inversion and divisor arguments show it is fixed, with no cancellation.
+* K transverse to C: B=0 and every summand has a distinct character; the certificate remains valid but gives no summand reduction.
+* In the archived nonprincipal dimension-two control d=(3,15), K={(cU,U):U in E[3]}, choose C_1=<cU0>, C_2 any cyclic order-15 group with 3-primary subgroup <U0>, for U0 nonzero of order three. Then B={(cU,U):U in <U0>} has order 3, since c is invertible on E[3] and the intersection is exact. The projected seed is a nonzero sum of three distinct character vectors rather than nine terms. The invariant space still has rank five, not one, as in the frozen factorized proof. This is a matched algebraic control, not a computed toy evaluation or replacement for its existing tests.
+* Wrong seed negative: choose any nontrivial character chi of B when B is nontrivial. A vector transforming by chi under B is annihilated by the B average (sum chi(b)=0), hence by Pi_K. In the transverse case no such B exists. This explains why an arbitrary basis seed can fail and why the explicit C-invariant choice matters. Nonisotropic K is outside the group representation premise; do not average it as if it were a deck group.
+* d_i=1: q_i=1, empty C_i, contributes no nontrivial characters. For a factor of degree three the single pair gives q_i=x(z-P)-x(T) and its zero divisor as section is exactly the three translated points.
+
+## Open threads
+Obtain independent review of the corrected harness and authorized sequential target execution under unchanged 120s/512 MiB invocation, 900s outer caps; preserve complete/censored receipts. Then qualify arbitrary-order multipliers and the C-invariant seed and coset sum on frozen d=3/15 control, with full prior checks retained. On any actual odd frame, determine K intersect C before asserting a reduction; a transverse outcome is a valid negative efficiency result. Actual target degrees, geometric evaluation, twist descent, independent scientific review and general genus-130 Jacobian realization remain open. No standing promotion.
+
+## Run report
+Model GPT-6.2; exact build, effort, session and concurrency cap not exposed; one coordinator, zero delegated workers. Written divisor, inversion, perfect-pairing, character separation, coset nonvanishing and matched positive/negative controls performed. No new Rust execution, randomized experiment, target computation, paid compute or aggregate CI pass. Used isolated existing connector branch rather than local worktree. Keep draft, release writer after durable checkpoint.

@@ -883,6 +883,96 @@ mod target_driver {
         streamed_receipts::compare(C,A,&h,&b,&det_h(),&db,&mut out).expect("target producer censored or failed");
     }
 
+    // Bounded phase meter: preserve the existing receipt bytes and sync
+    // boundaries. Never buffer a large integer record for instrumentation.
+    struct TargetMeter {
+        receipt: Synced, phases: Synced, prefix: Vec<u8>,
+        bytes: usize, start: std::time::Instant,
+    }
+    impl TargetMeter {
+        fn open(receipt: &Path, phases: &Path) -> std::io::Result<Self> {
+            Ok(Self {
+                receipt: Synced(File::create_new(receipt)?),
+                phases: Synced(File::create_new(phases)?),
+                prefix: Vec::with_capacity(80), bytes: 0,
+                start: std::time::Instant::now(),
+            })
+        }
+    }
+    impl Write for TargetMeter {
+        fn write(&mut self, data: &[u8]) -> std::io::Result<usize> {
+            let n = self.receipt.write(data)?;
+            self.bytes = self.bytes.checked_add(n).ok_or_else(||
+                std::io::Error::other("record byte count overflow"))?;
+            let k = n.min(80 - self.prefix.len());
+            self.prefix.extend_from_slice(&data[..k]);
+            Ok(n)
+        }
+        fn flush(&mut self) -> std::io::Result<()> {
+            self.receipt.flush()?;
+            if self.bytes != 0 {
+                let p = &self.prefix;
+                let tag = if p.starts_with(b"BEGIN ") {"BEGIN"}
+                    else if p.starts_with(b"PHASE gram") {"GRAM_START"}
+                    else if p.starts_with(b"PHASE bareiss") {"BAREISS_START"}
+                    else if p.starts_with(b"PHASE column ") {"COLUMN_START"}
+                    else if p.starts_with(b"COLUMN ") {"COLUMN_COMMIT"}
+                    else if p.starts_with(b"COMPLETE ") {"COMPLETE"}
+                    else if p.starts_with(b"STOP ") {"STOP"}
+                    else {"OTHER"};
+                writeln!(self.phases, "{} {} {}", self.start.elapsed().as_nanos(), tag, self.bytes)?;
+                self.phases.flush()?;
+                self.bytes = 0; self.prefix.clear();
+            }
+            Ok(())
+        }
+    }
+
+    #[test]
+    #[ignore="matched metered writer qualification in isolated outer harness"]
+    fn matched_metered_writer() {
+        let root=std::path::PathBuf::from(std::env::var_os("JACOBIAN_METER_ROOT").expect("control root"));
+        let h=matrix("2,0 1,0\n1,0 2,0",2);
+        let b=matrix("-1,-1 0,1\n0,1 -1,-1",2);
+        let mut baseline=Vec::new();
+        let expected=streamed_receipts::compare(C,A,&h,&b,&3.into(),&R::small(1,2),&mut baseline).unwrap();
+        let rp=root.join("receipt.txt"); let pp=root.join("phases.txt");
+        let mut meter=TargetMeter::open(&rp,&pp).unwrap();
+        let actual=streamed_receipts::compare(C,A,&h,&b,&3.into(),&R::small(1,2),&mut meter).unwrap();
+        drop(meter);
+        assert_eq!(actual,expected);
+        assert_eq!(std::fs::read(&rp).unwrap(),baseline);
+        let events=std::fs::read_to_string(&pp).unwrap();
+        let tags=["BEGIN","GRAM_START","BAREISS_START","COLUMN_START","COLUMN_COMMIT","COLUMN_START","COLUMN_COMMIT","COMPLETE"];
+        let mut last=0u128;
+        let rows:Vec<_>=events.lines().collect();
+        assert_eq!(rows.len(),tags.len());
+        assert_eq!(baseline.split_inclusive(|b| *b==b'\n').count(),tags.len());
+        for ((event,tag),record) in rows.iter().zip(tags).zip(baseline.split_inclusive(|b| *b==b'\n')) {
+            let parts:Vec<_>=event.split_whitespace().collect();
+            assert_eq!(parts.len(),3);
+            let t=parts[0].parse::<u128>().unwrap();
+            assert!(t>=last);last=t;
+            assert_eq!(parts[1],tag);
+            assert_eq!(parts[2].parse::<usize>().unwrap(),record.len());
+        }
+        let p=receipt_recovery::recover(&baseline,2,CORE,ACCUMULATOR,&3.into(),&7.into(),Some(0)).unwrap();
+        assert_eq!(p.outcome,receipt_recovery::Outcome::Qualified);
+        assert!(TargetMeter::open(&rp,&pp).is_err());
+        println!("METER_CONTROL records={} receipt_bytes={}",rows.len(),baseline.len());
+    }
+
+    #[test]
+    #[ignore="actual target arm; requires reviewed sequential resource-capped harness"]
+    fn target_metered_producer() {
+        let (arm,h,b,db)=inputs();
+        let path=std::env::var("JACOBIAN_RAW_RECEIPT").expect("new receipt path");
+        let phases=std::env::var("JACOBIAN_PHASE_RECEIPT").expect("new phase path");
+        let mut out=TargetMeter::open(Path::new(&path),Path::new(&phases)).expect("create new outputs");
+        println!("BOUND arm={arm} H={H_SHA} CRT={CRT_SHA} PLU={PLU_SHA}");
+        streamed_receipts::compare(C,A,&h,&b,&det_h(),&db,&mut out).expect("target producer censored or failed");
+    }
+
     #[test]
     #[ignore="requires outer harness-owned process status and immutable run manifest"]
     fn target_consumer(){
@@ -897,5 +987,176 @@ mod target_driver {
             p.degrees.coordinate.bits(),p.degrees.original.bits());
         // A valid partial recovery is not a completed scientific result.
         assert_eq!(p.outcome,receipt_recovery::Outcome::Qualified,"not a qualified full frame");
+    }
+}
+
+
+// Matched external process-kill controls only. The existing producer and
+// consumer are unmodified; the actual target arms remain ignored.
+#[cfg(all(test,unix))]
+mod termination_controls {
+    use super::*;
+    use std::fs::{self,File};
+    use std::io::{self,Write};
+    use std::os::unix::process::ExitStatusExt;
+    use std::path::{Path,PathBuf};
+    use std::process::{Child,Command,ExitStatus,Stdio};
+    use std::time::{Duration,Instant};
+    use std::thread;
+
+    struct Meter {
+        receipt:File, events:File, ready:PathBuf, mode:String,
+        line:Vec<u8>, start:Instant,
+    }
+    impl Meter {
+        fn event(&mut self,tag:&str)->io::Result<()> {
+            writeln!(self.events,"{} {}",self.start.elapsed().as_nanos(),tag)?;
+            self.events.sync_data()
+        }
+        fn park(&mut self)->io::Result<()> {
+            // Parent observes this only after receipt and meter data sync.
+            File::create_new(&self.ready)?.sync_all()?;
+            loop {thread::park();}
+        }
+    }
+    impl Write for Meter {
+        fn write(&mut self,bytes:&[u8])->io::Result<usize> {
+            if self.mode=="torn" && bytes==b"PHASE column j=2" {
+                self.receipt.write_all(&bytes[..8])?;
+                self.receipt.sync_data()?;
+                self.event("INJECTED_TORN_SUFFIX")?;
+                self.park()?;
+            }
+            self.receipt.write_all(bytes)?;
+            self.line.extend_from_slice(bytes);
+            Ok(bytes.len())
+        }
+        fn flush(&mut self)->io::Result<()> {
+            self.receipt.sync_data()?;
+            let line=std::mem::take(&mut self.line);
+            let tag=if line.starts_with(b"COLUMN ") {"COLUMN"}
+                else if line.starts_with(b"COMPLETE ") {"COMPLETE"}
+                else if line.starts_with(b"BEGIN ") {"BEGIN"}
+                else if line==b"PHASE gram\n" {"GRAM"}
+                else if line==b"PHASE bareiss\n" {"BAREISS"}
+                else if line==b"PHASE column j=1\n" {"COLUMN_1_START"}
+                else if line==b"PHASE column j=2\n" {"COLUMN_2_START"}
+                else {"OTHER"};
+            self.event(tag)?;
+            if (self.mode=="first" && tag=="COLUMN") ||
+                (self.mode=="terminal" && tag=="COMPLETE") {
+                self.park()?;
+            }
+            Ok(())
+        }
+    }
+    #[test]
+    #[ignore="spawned only by matched external termination parent"]
+    fn child() {
+        let root=PathBuf::from(std::env::var_os("JACOBIAN_KILL_CHILD_ROOT").expect("child root"));
+        let mode=std::env::var("JACOBIAN_KILL_MODE").expect("child mode");
+        assert!(matches!(mode.as_str(),"complete"|"first"|"torn"|"terminal"));
+        let mut out=Meter {
+            receipt:File::create_new(root.join("receipt.txt")).unwrap(),
+            events:File::create_new(root.join("phases.txt")).unwrap(),
+            ready:root.join("ready"),mode,line:Vec::new(),start:Instant::now(),
+        };
+        let h=vec![vec![R::small(2,0),R::small(1,0)],vec![R::small(1,0),R::small(2,0)]];
+        let b=vec![vec![R::small(-1,-1),R::small(0,1)],vec![R::small(0,1),R::small(-1,-1)]];
+        let d=streamed_receipts::compare(Core{limit:CORE},Core{limit:ACCUMULATOR},
+            &h,&b,&3.into(),&R::small(1,2),&mut out).unwrap();
+        assert_eq!(d,Degrees{raw:525.into(),coordinate:525.into(),original:75.into()});
+    }
+    struct Guard(Child);
+    impl Drop for Guard {
+        fn drop(&mut self) {
+            if !matches!(self.0.try_wait(),Ok(Some(_))) {
+                let _=self.0.kill();
+                let _=self.0.wait();
+            }
+        }
+    }
+    fn run_child(root:&Path,mode:&str)->ExitStatus {
+        fs::create_dir(root).unwrap();
+        let mut child=Guard(Command::new(std::env::current_exe().unwrap())
+            .args(["--ignored","--exact","termination_controls::child","--test-threads=1","--nocapture"])
+            .env("JACOBIAN_KILL_CHILD_ROOT",root)
+            .env("JACOBIAN_KILL_MODE",mode)
+            .stdin(Stdio::null())
+            .stdout(File::create_new(root.join("child.stdout")).unwrap())
+            .stderr(File::create_new(root.join("child.stderr")).unwrap())
+            .spawn().unwrap());
+        let start=Instant::now();
+        let status=loop {
+            if let Some(s)=child.0.try_wait().unwrap() {
+                assert_eq!(mode,"complete","child exited before handshake");
+                break s;
+            }
+            if mode!="complete" && root.join("ready").is_file() {
+                child.0.kill().unwrap();
+                break child.0.wait().unwrap();
+            }
+            assert!(start.elapsed()<Duration::from_secs(10),"handshake deadline");
+            thread::sleep(Duration::from_millis(5));
+        };
+        let code=status.code().unwrap_or_else(||128+status.signal().unwrap());
+        fs::write(root.join("process.status"),format!("{code}\n")).unwrap();
+        status
+    }
+    #[test]
+    #[ignore="requires isolated outer 120s/512MiB qualification harness"]
+    fn parent() {
+        let root=PathBuf::from(std::env::var_os("JACOBIAN_TERMINATION_ROOT").expect("control output root"));
+        let mut baseline=Vec::new();
+        for mode in ["complete","first","torn","terminal"] {
+            let dir=root.join(mode);
+            let status=run_child(&dir,mode);
+            let code=status.code().unwrap_or_else(||128+status.signal().unwrap());
+            let bytes=fs::read(dir.join("receipt.txt")).unwrap();
+            let p=receipt_recovery::recover(&bytes,2,CORE,ACCUMULATOR,&3.into(),&7.into(),Some(code)).unwrap();
+            let events=fs::read_to_string(dir.join("phases.txt")).unwrap();
+            let mut last=0u128;
+            let tags:Vec<_>=events.lines().map(|line|{
+                let (t,tag)=line.split_once(' ').unwrap();
+                let t=t.parse::<u128>().unwrap();
+                assert!(t>=last);last=t;tag
+            }).collect();
+            let expected=["BEGIN","GRAM","BAREISS","COLUMN_1_START","COLUMN","COLUMN_2_START","COLUMN","COMPLETE"];
+            if mode=="complete" {
+                assert_eq!(code,0);
+                assert_eq!(p.outcome,receipt_recovery::Outcome::Qualified);
+                assert_eq!(p.degrees,Degrees{raw:525.into(),coordinate:525.into(),original:75.into()});
+                assert_eq!(tags,expected);
+                baseline=bytes.clone();
+            } else {
+                assert_eq!(status.signal(),Some(9));
+                assert_eq!(code,137);
+                assert_ne!(p.outcome,receipt_recovery::Outcome::Qualified);
+                assert!(baseline.starts_with(&bytes));
+                match mode {
+                    "first"=>{
+                        assert_eq!((p.columns,p.torn_bytes),(1,0));
+                        assert_eq!(p.terminal,receipt_recovery::Terminal::None);
+                        assert_eq!(tags,&expected[..5]);
+                    },
+                    "torn"=>{
+                        assert_eq!((p.columns,p.torn_bytes),(1,8));
+                        assert_eq!(p.terminal,receipt_recovery::Terminal::None);
+                        assert_eq!(&tags[..5],&expected[..5]);
+                        assert_eq!(tags.len(),6);
+                        assert_eq!(tags[5],"INJECTED_TORN_SUFFIX");
+                    },
+                    "terminal"=>{
+                        assert_eq!((p.columns,p.torn_bytes),(2,0));
+                        assert_eq!(p.terminal,receipt_recovery::Terminal::Complete);
+                        assert_eq!(bytes,baseline);
+                        assert_eq!(tags,expected);
+                    },
+                    _=>unreachable!(),
+                }
+            }
+            println!("EXTERNAL_CONTROL mode={mode} code={code} signal={:?} columns={} torn={} terminal={:?} outcome={:?}",
+                status.signal(),p.columns,p.torn_bytes,p.terminal,p.outcome);
+        }
     }
 }
