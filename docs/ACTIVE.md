@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: audit target input custody and binding-only replay (GPT-6.2, started 2026-12-06, branch research/jacobian-target-custody-audit-20261206; successor to merged #467; bounded writer in progress)
+
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: source-bound scratch replay audit (GPT-6.2, started 2026-12-06, branch research/ecc2k130-parity-replay-audit-20261206; successor to merged #465; PR #468; exact 24-call expected quotient prefix ledger; independent review and scratch admission pending; no frozen execution; bounded writer released)
 
 - [ ] LFD-ECC2K130-JACOBIAN: authenticate witness input custody (GPT-6.2, started 2026-12-06, branch research/jacobian-witness-input-custody-20261206; successor to externally closed #464; PR #466; exact same-residue unimodular lift substitution gives degree products 15 versus 7935; written proof and custody contract; Rust adapter/actual digest replay and independent review pending; bounded writer released)
