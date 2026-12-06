@@ -1,0 +1,3 @@
+# Nongalois matched parity small controls
+
+Lead LFD-ECC2K130-NONGALOIS-COVER only, #452 successor to merged #451. [Report](../../research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/PARITY-SMALL-CONTROLS.md), [checkpoint](../../research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/CHECKPOINT.json). Source blob 9aeb4518cf9f64d3d3f87b0fa4be9e858775c78c; three prepared Rust tests, 18 carry rows, four signed extension counts, no execution, no frozen admission. Next source-pinned hosted qualification and separate diagnostic meter. No paid execution, standing change or independent review. GPT-6.2 family, effort/build/cap unknown, peak one. Bounded writer released on tracking update.
