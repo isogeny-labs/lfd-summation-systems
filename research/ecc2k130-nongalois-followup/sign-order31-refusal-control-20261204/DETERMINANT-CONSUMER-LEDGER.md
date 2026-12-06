@@ -1,0 +1,39 @@
+# Determinant consumer: partition-independent conditional schedule exclusion
+
+Lead LFD-ECC2K130-NONGALOIS-COVER only. Main 007a5e50d283bf152ad702e58fb7559a436cdd7a (merged #443, final head 8ebe760849c18f6dcce17f405d5e93a327cac1a0); tracking #444 1efce7b1c4db18071ed7bce3e4ac2ed4c68089b2, association 60721d886092e1264b399f42d3633b59ab4af8c4. Root AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615; three scoped research instruction paths 404. #84/#159/#162/#176/#178/#443 merged; exact-lead open search empty at startup and existing bounded writers released. Session docs/session-logs/2026-12-05-nongalois-fresh-list-receipt.md read on main, session index unavailable. Org code search returned repository records rather than a live research-KB/atlas result. No absence/novelty conclusion.
+
+## Frozen source boundary and accounting premise
+
+Prior #435 SCC-IMAGE-SCREEN.md establishes determinant factorization into original graph SCC core blocks under its orientation and fixed-support hypotheses. Pinned actual_carry.rs blob df32250cdd61f35ebabcba9c7a8e55bdcb90f512, lines 1190–1340, reads original IDs and coefficient in final scan but retains scalar arm lane counts and projected destinations, not full per-block parity matrices. #443 report 7b529c44fa149e43cf3627a37d5a632d0aaf21b1 and checkpoint c865df2eb3cfc536df95a1bb2e82571689e24f4d provide conditional fresh-list residuals R1=3368, R2=2288, after the proposed append/index/capture/guard/release ledger. #410 BUDGET-BOUNDARY-AUDIT.md records archived (3,0,7), c=1080, p=89251, q=234448, n=137241 (census blob f95cb4ac531a7ea3187a6acf80a522a6f12284bf). Neither residual nor K=max original SCC core-block size is a measured production consumer value. Assume that same optimistic additive prefix completes and that new consumer charges are disjoint. We do not credit a replacement of the count-only prefix.
+
+## Concrete schedule, not a universal lower bound
+
+Let the nonempty original-SCC core block sizes be d_i>=1, sum d_i=c. Their monic characteristic polynomials P_i(x)=det(xI-A_i) have exact degrees d_i even when their constant coefficients vanish. Keep singleton and zero blocks; do not substitute the degree of det(I-tA_i), which may drop. Consider a literal consumer that (i) zero-initializes a separate dense scalar matrix of d_i^2 entries for every block, at one logical unit per entry, then (ii) multiplies all monic P_i by any binary product tree, doing at least one new charge per ordered pair of nonleading coefficients in each ordinary padded schoolbook multiply. In particular this schedule does not skip zero coefficients, represent monomials by exponents, use word-parallel convolution, or fuse charged initialization with already charged operations. Grant free routing, determinant computation within each block, leading-term work, all other coefficient accumulations, allocator internals, and final output. These concessions can only weaken the obstruction for this specified schedule.
+
+Write S2=sum d_i^2. Initialization costs S2. At a product node with input degrees a,b, the stipulated nonleading pair loop costs ab. Since (a+b)^2-a^2-b^2=2ab, the sum telescopes over the tree to
+
+    W_product = (c^2-S2)/2 = sum_{i<j} d_i*d_j.
+
+The formula is independent of tree shape; balancing or streaming alone cannot reduce this pair count. The composed lower bound is
+
+    W_init+W_product >= (c^2+S2)/2 >= c(c+1)/2.
+
+The last inequality uses d_i^2>=d_i, equality in the relaxed ledger for all singleton blocks. On archived c=1080, the lower bound is 583740 logical units, exceeding R1/R2 by 580372/581452, respectively. This excludes the literal dense-block initialization + padded schoolbook product on *every* possible partition, without measuring K or computing any determinant. It strengthens the prior global dense-fill exclusion only for this specific alternative schedule; bit packing, sparse or special-factor algorithms and a different prefix are outside the premise. No frozen row executed.
+
+## Even granting free initialization: near-monolithic necessary condition
+
+Because S2<=K*c, product alone needs >= c(c-K)/2. R1 implies c-K<=6, R2 implies c-K<=4. Write r=c-K, so the pairs crossing a largest leaf and the other leaves alone cost K*r=(c-r)r. For 0<=r<=6 (or <=4) this is increasing. In model 1, r=4 already costs 4304>3368, so r<=3 and K>=1077. In model 2, r=3 costs 3231>2288, so r<=2 and K>=1078. These are necessary, not sufficient, and are for the literal product alone (free local determinants and setup). Conversely initialization alone needs at least K^2+c-K=c+K(K-1), so K<=48 in model 1 (48*47=2256,49*48=2352) and K<=35 in model 2 (35*34=1190,36*35=1260). No overlap. This independent incompatibility check does not assume actual block counts.
+
+## Phase storage and controls
+
+For the chosen scalar schedule, using one byte per coefficient/entry, a sequential dense block phase has at least K^2 logical payload bytes (not all blocks necessarily live). A separate explicit padded coefficient output is c+1 bytes. At a root multiplication with two nonempty children of degrees a,b and a distinct output, the two input vectors and output require >=(a+1)+(b+1)+(c+1)=2c+3 bytes simultaneously, or 2163 bytes here, ignoring capacity slack. This is a schedule-specific stable payload bound, not an RSS or global peak estimate; if there is only one block there is no root multiplication. Do not add independent phase peaks or assume the allocation overlaps the earlier projection. A streaming, in-place or packed alternative needs its own accounting. A candidate that charges a separate final emission would also pay c+1 units; we do not need to impose that extra charge or charge a root output write twice.
+
+Hand controls (no new scientific computation): c=4, [4] gives S2=16, pair=0; [1,1,1,1] gives S2=4, pair=6, sum=10; [2,2] gives S2=8,pair=4,sum=12; [1,1,2] gives S2=6,pair=5,sum=11, either (1*1)+(2*2) or (1*2)+(1*3). Over F2 the zero block of size two has P=x^2, not polynomial 1 in this reversal. A monomial-aware multiply can avoid the stipulated pair loop; this is an explicit scope counterexample to any universal lower-bound interpretation. Empty core handled separately (constant determinant, no product tree).
+
+## Next discriminating step
+
+Do not implement this excluded schedule. Instead assess the target-only parity-factor degree gate of #435: derive a source-bound equivalence between the frozen target's reversed padded parity polynomial and the original-SCC parity core polynomial (including noncore determinant factor and orientation), and price *only* a certified K and the factor-degree comparison, without materializing any determinant product. If the target polynomial is unavailable or equality cannot be established, record that gap rather than treating an arbitrary target as the parity core. The actual K on the archived row remains unknown; the 64 small-graph controls do not substitute. Complete weighted consumer, memory/cost ledger and independent review remain open. All seven prior capacity negatives and 20M cap, #84/#159/#176 and prior sign-lifting obligations preserved. No target action/map/yield or transfer-cost result.
+
+## Run report
+
+GPT-6.2 family; exact serving build, effort, run hash, session ID and concurrency cap not exposed; peak one coordinator; no delegation controls or independent review. Connected isolated branch, not local worktree. Checked live canonical PRs, latest main and checkpoint, source lines, prior SCC screen, archived integer metadata from #410/#443, telescoping and inequality proof and four hand partitions. No new Rust executable tests, randomized experiments (seed manifest=[]), timing, paid compute, frozen execution or scientific standing change. Prior hosted 1/1 small fresh-list test and separate aggregate CI failure preserved. Live KB/atlas and official workspace validator outstanding. Release bounded writer after evidence publication, keep draft. Disposition open.
