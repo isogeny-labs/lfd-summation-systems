@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released upon evidence publication; retain draft",
-  "next": "Review/admit original and literal scratch replays; qualify quotient count certificate with deterministic Rust and separate accounting.",
+  "next": "Obtain independent review and admit original and literal replays; separately admit exact quotient scratch source, compile Rust 1.90.0 and archive receipts, then price discovery and full meter. No frozen-row execution.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -1595,5 +1595,51 @@
       "peak": 1
     },
     "next": "Review/admit original and literal scratch replays; qualify quotient count certificate with deterministic Rust and separate accounting."
+  },
+  "parity_quotient_certificate_scratch": {
+    "pr": 465,
+    "predecessor_pr": 462,
+    "tracking_commit": "d8e07c37c993e52e66a87bcadc942b9cc100996e",
+    "source": "parity_quotient_certificate_scratch.rs",
+    "source_commit": "61559fd39be19f6ac00aef8f2a527f8d91a8950a",
+    "source_blob": "3c4d23fcf3e3d7892806e33fc9a605723615c216",
+    "report": "PARITY-QUOTIENT-CERTIFICATE-SCRATCH.md",
+    "report_blob": "f59dd5faef1f26d2443fefe388c5c5549c51d37e",
+    "report_commit": "bb77c349d9a9767e676809845e8286db88b88bb9",
+    "prior_checkpoint_blob": "b7a9a94fffe44b0c9769b28330335b34169383db",
+    "tests_prepared": 2,
+    "tests_executed": 0,
+    "seed_manifest": [],
+    "fixed_manifest": {
+      "calls": 24,
+      "literal_points": 88,
+      "expected_rectangle_counters": [
+        3,
+        6,
+        1,
+        2,
+        3
+      ],
+      "componentwise_one_below_refusals": 5,
+      "static_event_upper_bounds": [
+        192,
+        384,
+        6144,
+        48,
+        3048
+      ]
+    },
+    "review": false,
+    "scratch_admitted": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Obtain independent review and admit original and literal replays; separately admit exact quotient scratch source, compile Rust 1.90.0 and archive receipts, then price discovery and full meter. No frozen-row execution."
   }
 }
