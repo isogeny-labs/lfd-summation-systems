@@ -444,7 +444,3 @@ fn binding_and_arithmetic_cap_fail_closed() {
     let s=stream(&binding,&[first(3,1,3),w]);
     assert_eq!(replay(s.as_slice(),&h,&b,&binding,MAX_STREAM),Report{verified:1,outcome:Err(ReplayError::Arithmetic(Error::Cap))});
 }
-
-// Separate producer candidate; the existing replay predicates are unchanged.
-#[path = "support/frame_witness_generator.rs"]
-mod generator;
