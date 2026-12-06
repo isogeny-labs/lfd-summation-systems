@@ -1538,5 +1538,36 @@
       "peak": 1
     },
     "next": "Obtain independent review and admission for original two-test pinned replay; separately admit concatenated source and run independent_hull_literals; archive receipts before generalizing meter."
+  },
+  "parity_face_orbit_gate": {
+    "pr": 458,
+    "previous_head": "15e6abe36e1c0830a0d807e61a3108bcd165920a",
+    "tracking_commit": "b0736576b25e3f112023140b6a8b4f551430c1ab",
+    "report": "PARITY-FACE-ORBIT-GATE.md",
+    "report_commit": "284869db5f3da603aba16415449f01550d332bc9",
+    "report_blob": "f50b4b0f8e9193151eaab4712e183762002b39de",
+    "prior_checkpoint_blob": "4a94b69b9c386ddd3bdb393f735aedc0aa2471de",
+    "scope": "written exact face/odd-residue orbit factorization and conditional degree-five order-31 exclusion; no frozen row counts",
+    "finding": "Only cyclic vertices in convex hull and odd saturation of support-difference lattice contribute; each face/orbit block determinant is F(T^m) with deg F <= minimum layer count. If 31 does not divide m and min count < 5, primitive order-31 factor absent; m divisible by 31 needs F(1) or empty layer certificate.",
+    "controls": [
+      "diagonal 16->4 integer points, actual determinant 27",
+      "2-primary middle point excluded, determinant 5",
+      "H={0,31}: six length-five orbits with layer count one, no order-31 factor despite max SCC=5",
+      "abstract directed 31-cycle counterexample"
+    ],
+    "seed_manifest": [],
+    "tests_executed": 0,
+    "independent_review": false,
+    "scratch_admitted": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Obtain independent review and admission for original and separate literal scratch replays; qualify face/orbit gate with deterministic Rust 1.90.0 small matched controls and separate enumeration/certificate meter; no frozen row admission."
   }
 }
