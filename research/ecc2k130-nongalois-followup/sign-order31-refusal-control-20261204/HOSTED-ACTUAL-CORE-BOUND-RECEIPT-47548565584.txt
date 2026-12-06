@@ -1,0 +1,167 @@
+Source head 5b73729458a51839ab82e64dc9d329cce9ea419c; run 47548565584; job 145762810572; step 43 success; aggregate failure at step 48.
+Original log excerpt, ANSI escapes stripped; no timing inference.
+2026-12-05T17:35:57.5029625Z control=research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/actual_core_bound_controls.rs
+2026-12-05T17:35:57.5029985Z test "$(git hash-object "$old")" = df32250cdd61f35ebabcba9c7a8e55bdcb90f512
+2026-12-05T17:35:57.5030264Z test "$(git hash-object "$control")" = 57b3508134c169e46df1025219ca54494407bf61
+2026-12-05T17:35:57.5030475Z sha256sum "$old" "$control"
+2026-12-05T17:35:57.5030625Z rustc +1.90.0 --version --verbose
+2026-12-05T17:35:57.5030810Z cat "$old" "$control" > "$RUNNER_TEMP/actual-core-bound.rs"
+2026-12-05T17:35:57.5031207Z rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$RUNNER_TEMP/actual-core-bound.rs" -o "$RUNNER_TEMP/actual-core-bound"
+2026-12-05T17:35:57.5031764Z timeout 90s "$RUNNER_TEMP/actual-core-bound" actual_core_bound_controls:: --nocapture --test-threads=1
+2026-12-05T17:35:57.5064756Z shell: /usr/bin/bash -e {0}
+2026-12-05T17:35:57.5064890Z env:
+2026-12-05T17:35:57.5065030Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T17:35:57.5065257Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-05T17:35:57.5065481Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T17:35:57.5065684Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T17:35:57.5065881Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T17:35:57.5066081Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-05T17:35:57.5066255Z ##[endgroup]
+2026-12-05T17:35:57.5148874Z b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090  research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+2026-12-05T17:35:57.5239965Z e2348bd104dc02634f6e26ae23bdb63ce3c2998aab244bb2afba41e3d04d07a9  research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/actual_core_bound_controls.rs
+2026-12-05T17:35:57.5240440Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-05T17:35:57.5240581Z binary: rustc
+2026-12-05T17:35:57.5240721Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-05T17:35:57.5240888Z commit-date: 2025-09-14
+2026-12-05T17:35:57.5241019Z host: x86_64-unknown-linux-gnu
+2026-12-05T17:35:57.5241148Z release: 1.90.0
+2026-12-05T17:35:57.5241342Z LLVM version: 20.1.8
+2026-12-05T17:35:58.7609666Z 
+2026-12-05T17:35:58.7610117Z running 2 tests
+2026-12-05T17:35:58.7610675Z test actual_core_bound_controls::actual_forward_paths_and_orientation ... certified_test_k=1 core_count=1 modeled_base=9
+2026-12-05T17:35:58.7611219Z fixture=0 asymmetric_bc=false asymmetric_bnc=false oracle_visits=10
+2026-12-05T17:35:58.7611576Z certified_test_k=1 core_count=1 modeled_base=9
+2026-12-05T17:35:58.7611907Z fixture=1 asymmetric_bc=false asymmetric_bnc=false oracle_visits=10
+2026-12-05T17:35:58.7612229Z certified_test_k=1 core_count=2 modeled_base=18
+2026-12-05T17:35:58.7612548Z fixture=2 asymmetric_bc=false asymmetric_bnc=false oracle_visits=272
+2026-12-05T17:35:58.7612876Z certified_test_k=1 core_count=1 modeled_base=9
+2026-12-05T17:35:58.7613188Z fixture=3 asymmetric_bc=false asymmetric_bnc=false oracle_visits=10
+2026-12-05T17:35:58.7613507Z certified_test_k=1 core_count=3 modeled_base=27
+2026-12-05T17:35:58.7613827Z fixture=4 asymmetric_bc=false asymmetric_bnc=false oracle_visits=869
+2026-12-05T17:35:58.7614149Z certified_test_k=1 core_count=2 modeled_base=18
+2026-12-05T17:35:58.7614460Z fixture=5 asymmetric_bc=false asymmetric_bnc=false oracle_visits=272
+2026-12-05T17:35:58.7614778Z certified_test_k=1 core_count=3 modeled_base=27
+2026-12-05T17:35:58.7615089Z fixture=6 asymmetric_bc=false asymmetric_bnc=false oracle_visits=979
+2026-12-05T17:35:58.7615678Z certified_test_k=1 core_count=1 modeled_base=9
+2026-12-05T17:35:58.7615990Z fixture=7 asymmetric_bc=false asymmetric_bnc=false oracle_visits=10
+2026-12-05T17:35:58.7616329Z certified_test_k=2 core_count=4 modeled_base=36
+2026-12-05T17:35:58.7616651Z fixture=8 asymmetric_bc=false asymmetric_bnc=false oracle_visits=2424
+2026-12-05T17:35:58.7616974Z certified_test_k=1 core_count=3 modeled_base=27
+2026-12-05T17:35:58.7617283Z fixture=9 asymmetric_bc=false asymmetric_bnc=false oracle_visits=869
+2026-12-05T17:35:58.7617603Z certified_test_k=2 core_count=4 modeled_base=36
+2026-12-05T17:35:58.7617913Z fixture=10 asymmetric_bc=true asymmetric_bnc=true oracle_visits=2644
+2026-12-05T17:35:58.7618231Z certified_test_k=1 core_count=2 modeled_base=18
+2026-12-05T17:35:58.7618544Z fixture=11 asymmetric_bc=false asymmetric_bnc=false oracle_visits=272
+2026-12-05T17:35:58.7618971Z certified_test_k=2 core_count=4 modeled_base=36
+2026-12-05T17:35:58.7619282Z fixture=12 asymmetric_bc=true asymmetric_bnc=true oracle_visits=2644
+2026-12-05T17:35:58.7619602Z certified_test_k=1 core_count=3 modeled_base=27
+2026-12-05T17:35:58.7620095Z fixture=13 asymmetric_bc=false asymmetric_bnc=false oracle_visits=979
+2026-12-05T17:35:58.7620422Z certified_test_k=2 core_count=4 modeled_base=36
+2026-12-05T17:35:58.7620743Z fixture=14 asymmetric_bc=false asymmetric_bnc=false oracle_visits=2698
+2026-12-05T17:35:58.7621067Z certified_test_k=1 core_count=1 modeled_base=9
+2026-12-05T17:35:58.7621376Z fixture=15 asymmetric_bc=false asymmetric_bnc=false oracle_visits=10
+2026-12-05T17:35:58.7621695Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7622011Z fixture=16 asymmetric_bc=false asymmetric_bnc=false oracle_visits=5055
+2026-12-05T17:35:58.7622340Z certified_test_k=2 core_count=4 modeled_base=36
+2026-12-05T17:35:58.7622656Z fixture=17 asymmetric_bc=false asymmetric_bnc=false oracle_visits=2424
+2026-12-05T17:35:58.7622981Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7623292Z fixture=18 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5604
+2026-12-05T17:35:58.7623618Z certified_test_k=1 core_count=3 modeled_base=27
+2026-12-05T17:35:58.7623934Z fixture=19 asymmetric_bc=false asymmetric_bnc=false oracle_visits=869
+2026-12-05T17:35:58.7624253Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7624568Z fixture=20 asymmetric_bc=true asymmetric_bnc=false oracle_visits=5151
+2026-12-05T17:35:58.7624890Z certified_test_k=2 core_count=4 modeled_base=36
+2026-12-05T17:35:58.7625201Z fixture=21 asymmetric_bc=true asymmetric_bnc=true oracle_visits=2644
+2026-12-05T17:35:58.7625545Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7625858Z fixture=22 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5738
+2026-12-05T17:35:58.7626176Z certified_test_k=1 core_count=2 modeled_base=18
+2026-12-05T17:35:58.7626490Z fixture=23 asymmetric_bc=false asymmetric_bnc=false oracle_visits=272
+2026-12-05T17:35:58.7626812Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7627127Z fixture=24 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5604
+2026-12-05T17:35:58.7627452Z certified_test_k=2 core_count=4 modeled_base=36
+2026-12-05T17:35:58.7627762Z fixture=25 asymmetric_bc=true asymmetric_bnc=true oracle_visits=2644
+2026-12-05T17:35:58.7628086Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7628407Z fixture=26 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5639
+2026-12-05T17:35:58.7628727Z certified_test_k=1 core_count=3 modeled_base=27
+2026-12-05T17:35:58.7629779Z fixture=27 asymmetric_bc=false asymmetric_bnc=false oracle_visits=979
+2026-12-05T17:35:58.7630103Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7630308Z fixture=28 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5738
+2026-12-05T17:35:58.7630513Z certified_test_k=2 core_count=4 modeled_base=36
+2026-12-05T17:35:58.7630718Z fixture=29 asymmetric_bc=false asymmetric_bnc=false oracle_visits=2698
+2026-12-05T17:35:58.7630929Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7631238Z fixture=30 asymmetric_bc=true asymmetric_bnc=false oracle_visits=5941
+2026-12-05T17:35:58.7631468Z certified_test_k=1 core_count=1 modeled_base=9
+2026-12-05T17:35:58.7631677Z fixture=31 asymmetric_bc=false asymmetric_bnc=false oracle_visits=10
+2026-12-05T17:35:58.7631932Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7632259Z fixture=32 asymmetric_bc=false asymmetric_bnc=true oracle_visits=9570
+2026-12-05T17:35:58.7632583Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7632898Z fixture=33 asymmetric_bc=false asymmetric_bnc=false oracle_visits=5055
+2026-12-05T17:35:58.7633220Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7633552Z fixture=34 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10082
+2026-12-05T17:35:58.7633780Z certified_test_k=2 core_count=4 modeled_base=36
+2026-12-05T17:35:58.7633983Z fixture=35 asymmetric_bc=false asymmetric_bnc=false oracle_visits=2424
+2026-12-05T17:35:58.7634196Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7634483Z fixture=36 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10138
+2026-12-05T17:35:58.7634689Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7634892Z fixture=37 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5604
+2026-12-05T17:35:58.7635097Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7635297Z fixture=38 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10392
+2026-12-05T17:35:58.7635504Z certified_test_k=1 core_count=3 modeled_base=27
+2026-12-05T17:35:58.7635703Z fixture=39 asymmetric_bc=false asymmetric_bnc=false oracle_visits=869
+2026-12-05T17:35:58.7635909Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7636109Z fixture=40 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10138
+2026-12-05T17:35:58.7636312Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7636514Z fixture=41 asymmetric_bc=true asymmetric_bnc=false oracle_visits=5151
+2026-12-05T17:35:58.7636725Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7636930Z fixture=42 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10342
+2026-12-05T17:35:58.7637136Z certified_test_k=2 core_count=4 modeled_base=36
+2026-12-05T17:35:58.7637336Z fixture=43 asymmetric_bc=true asymmetric_bnc=true oracle_visits=2644
+2026-12-05T17:35:58.7637543Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7637743Z fixture=44 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10456
+2026-12-05T17:35:58.7637950Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7638151Z fixture=45 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5738
+2026-12-05T17:35:58.7638358Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7638563Z fixture=46 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10517
+2026-12-05T17:35:58.7638899Z certified_test_k=1 core_count=2 modeled_base=18
+2026-12-05T17:35:58.7639173Z fixture=47 asymmetric_bc=false asymmetric_bnc=false oracle_visits=272
+2026-12-05T17:35:58.7639387Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7639586Z fixture=48 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10082
+2026-12-05T17:35:58.7639792Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7639990Z fixture=49 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5604
+2026-12-05T17:35:58.7640196Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7640399Z fixture=50 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10220
+2026-12-05T17:35:58.7640606Z certified_test_k=2 core_count=4 modeled_base=36
+2026-12-05T17:35:58.7640804Z fixture=51 asymmetric_bc=true asymmetric_bnc=true oracle_visits=2644
+2026-12-05T17:35:58.7641010Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7641210Z fixture=52 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10342
+2026-12-05T17:35:58.7641416Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7641708Z fixture=53 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5639
+2026-12-05T17:35:58.7641918Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7642117Z fixture=54 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10390
+2026-12-05T17:35:58.7642327Z certified_test_k=1 core_count=3 modeled_base=27
+2026-12-05T17:35:58.7642526Z fixture=55 asymmetric_bc=false asymmetric_bnc=false oracle_visits=979
+2026-12-05T17:35:58.7642732Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7642931Z fixture=56 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10392
+2026-12-05T17:35:58.7643136Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7643336Z fixture=57 asymmetric_bc=true asymmetric_bnc=true oracle_visits=5738
+2026-12-05T17:35:58.7643542Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7643742Z fixture=58 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10390
+2026-12-05T17:35:58.7643947Z certified_test_k=2 core_count=4 modeled_base=36
+2026-12-05T17:35:58.7644157Z fixture=59 asymmetric_bc=false asymmetric_bnc=false oracle_visits=2698
+2026-12-05T17:35:58.7644447Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7644647Z fixture=60 asymmetric_bc=true asymmetric_bnc=true oracle_visits=10517
+2026-12-05T17:35:58.7644853Z certified_test_k=3 core_count=5 modeled_base=45
+2026-12-05T17:35:58.7645054Z fixture=61 asymmetric_bc=true asymmetric_bnc=false oracle_visits=5941
+2026-12-05T17:35:58.7645260Z certified_test_k=4 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7645461Z fixture=62 asymmetric_bc=true asymmetric_bnc=false oracle_visits=10700
+2026-12-05T17:35:58.7645670Z certified_test_k=1 core_count=6 modeled_base=54
+2026-12-05T17:35:58.7645878Z fixture=63 asymmetric_bc=false asymmetric_bnc=false oracle_visits=94026
+2026-12-05T17:35:58.7646094Z asymmetric_bc_rows=35 asymmetric_bnc_rows=31
+2026-12-05T17:35:58.7646245Z ok
+2026-12-05T17:35:58.7646404Z test actual_core_bound_controls::packing_membership_and_budget ... ok
+2026-12-05T17:35:58.7646553Z 
+2026-12-05T17:35:58.7646695Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+Separate publication guard failure:
+2026-12-05T17:36:17.3547457Z     check('submission sheet page count', re.search(r'\((\d+) pages\)', sheet).group(1) ==
+2026-12-05T17:36:17.3547931Z AttributeError: 'NoneType' object has no attribute 'group'
