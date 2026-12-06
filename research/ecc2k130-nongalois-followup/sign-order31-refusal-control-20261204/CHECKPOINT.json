@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released upon evidence publication; retain draft",
-  "next": "Obtain independent review and admit original and literal replays; separately admit exact quotient scratch source, compile Rust 1.90.0 and archive receipts, then price discovery and full meter. No frozen-row execution.",
+  "next": "Obtain independent review and separate admission for pinned original, literal and quotient replays; archive exact receipts; separately qualify all refusal-prefix counters before broader meter work.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -1641,5 +1641,34 @@
       "peak": 1
     },
     "next": "Obtain independent review and admit original and literal replays; separately admit exact quotient scratch source, compile Rust 1.90.0 and archive receipts, then price discovery and full meter. No frozen-row execution."
+  },
+  "replay_audit": {
+    "pr": 468,
+    "tracking_head": "af99536ff5d83abfcf1162ae104a0e30636b7f8d",
+    "source_blobs": {
+      "original": "28b40a36c1a6333e7a4e1d780bfb3b7e0b15c02d",
+      "literal": "10efe373d1419cff8b8dd19af6de3f34379cf051",
+      "quotient": "3c4d23fcf3e3d7892806e33fc9a605723615c216"
+    },
+    "report": "PARITY-SOURCE-BOUND-REPLAY-AUDIT.md",
+    "expected_calls": 24,
+    "expected_counters": [
+      45,
+      85,
+      13,
+      23,
+      66
+    ],
+    "conservative_admission_counters": [
+      192,
+      384,
+      6144,
+      48,
+      3048
+    ],
+    "status": "static expectations only; full refusal prefixes not asserted by existing source",
+    "executed": 0,
+    "independent_review": false,
+    "admission": false
   }
 }
