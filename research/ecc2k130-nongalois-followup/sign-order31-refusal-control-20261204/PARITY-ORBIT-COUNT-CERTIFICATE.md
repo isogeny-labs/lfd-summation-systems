@@ -1,0 +1,22 @@
+# Graph-free cyclic quotient count certificate
+Lead LFD-ECC2K130-NONGALOIS-COVER; PR462, recovery of frozen tracking PR460, successor to merged PR458 (merge 6fa25c1319c2b2fb6036190a6d1d45ddbed32ba7). Prior proof blob f50b4b0f8e9193151eaab4712e183762002b39de; prior checkpoint bbaf3e3ef9a28c06aae1d0ad701e7e090edbc3df. Written mathematics only.
+
+Let H be a nonempty finite canonical integer support with box widths w_i=u_i-l_i+1. Choose a0 in H. An integer row h and odd q>1 certify a quotient if q divides h dot (a-a0) for EVERY a in H. For r(c)=h dot (c-a0) mod q, each carry edge 2b=c+a has r(c)=2r(b). Thus residue orbits partition cyclic contributions, even when h is not surjective. No Smith normal form, face construction or adjacency enumeration is needed for this coarser quotient.
+
+For coordinate j, fix every other coordinate. The congruence in c_j either has no solutions or one residue class modulo q/g_j, where g_j=gcd(h_j,q), gcd(0,q)=q. An interval of w_j integers contains at most ceil(w_j/(q/g_j)) points in that class. Thus every residue layer has cardinality at most U=min_j [ceil(w_j/(q/g_j))*product_{i!=j}w_i]. This overcounts all box points, including noncyclic and other faces. Negative coordinates and nonprimitive h are covered. Zero support has determinant 1; dimension zero has at most one vertex.
+
+If 2^k=1 mod q and 31 does not divide positive k, every orbit length m divides k. By PR458 the block determinant is F(T^m), deg F<=U. If U<=4, no block can contain a primitive order-31 factor. This is a simultaneous sufficient exclusion without enumerating any orbit, not a necessary condition. Failed quotient, period or width checks are inconclusive. For preselected h,k, a candidate modulus is gcd(G,2^k-1), G the gcd of all absolute dot differences (zero when all vanish). q=1 gives no nontrivial quotient. Bound k and discovery cost; no claim of useful h or q on a frozen row.
+
+## Hand controls (not executed)
+1. H={0,31}, h=1,q=31,k=5, w=32,U=2: passes despite SCC size five.
+2. H={(0,0),(7,0),(0,1)},h=(1,0),q=7,k=3, widths (8,2), U=4: passes, invariant under translation and axis swap.
+3. H={(0,0),(7,0),(1,1)}, same h,q,k and widths: quotient invalid, last difference 1 mod7. Must refuse.
+4. H={0,35},h=1,q=7,k=3,w=36,U=6: inconclusive, not a positive witness.
+5. H={0,2147483647},h=1,q=2147483647,k=31,U=2: period gate fails. The orbit of 1 has length31 since 31 is prime and doubling is not identity. Interior carry vertices map uniquely by inverse doubling modulo q; the resulting 31-cycle contributes 1+T^31. Actual mathematical counterexample to dropping the period gate; no graph enumerated.
+6. H={0,3},h=3,q=9,k=6,w=4,g=3,U=2. Using q rather than q/g would incorrectly report one: residue zero contains both 0 and 3.
+
+## Meter and refusal
+For supplied h,q,k, common-residue scan |H|d dot terms, widths at most 2|H|d extrema comparisons; d gcds and d ceiling divisions. Prefix/suffix products or capped-at-five multiplication of positive factors avoid overflow in product bounds; widened checked coordinate differences, modular arithmetic, gcd iterations, allocations, input validation and output must be separately accounted. Modular repeated squaring at most 2*(floor(log2 k)+1) modular multiplies, not bit complexity. A budget stop or incomplete scan cannot certify exclusion. No new cap adopted, no frozen-row admission.
+
+## Run report
+Live #84/#159/#162/#176/#178 and #458 merged; root AGENTS, ACTIVE, prior checkpoint and session fetched, scoped AGENTS 404. KB search returned wrong-repository matches; live KB/atlas unverified. PR460 became ready before result commit; recovery PR462. Parent main a35f13c3f72a2d610cb0b35e3e3c96f92f87b655, tracking 741355d88af9549f6f60b05b486003f5c9a58686. Connected branch only; normalized commit read omitted tree SHA so atomic tree route unavailable. Hand proof/six controls only, zero executable tests, independent review or admission. No seeds, paid/frozen computation, timing, cap/standing change. GPT-6.2 family, exact build/effort/cap unknown, peak one. Preserve 84 retained/42 positive rows, seven negative regressions and 20M weighted cap; #84/#159/#176 conclusions unchanged. Open lift, Weil, target action, evaluatable map, relation yield and cost. Next review/admit original and literal scratch replays; qualify quotient count certificate in deterministic Rust 1.90.0 with separate resource/refusal accounting before frozen rows.
