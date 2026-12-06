@@ -1,0 +1,68 @@
+name: Jacobian receipt and manifest controls
+on:
+  push:
+    branches:
+      - research/jacobian-receipt-manifest-qualification-20261206
+    paths:
+      - '.github/workflows/jacobian-receipt-manifest-controls.yml'
+permissions:
+  contents: read
+jobs:
+  binding:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Binding-only exact receipt and manifest replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-receipt-manifest"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/head.txt"
+          check_pin() {
+            local path="$1" expected="$2" actual tree
+            actual="$(git hash-object "$path")"
+            tree="$(git rev-parse "HEAD:$path")"
+            printf '%s expected=%s worktree=%s tree=%s\n' "$path" "$expected" "$actual" "$tree" | tee -a "$out/pins.txt"
+            test "${#expected}" = 40
+            test "$tree" = "$expected"
+            test "$actual" = "$expected"
+          }
+          check_pin 'docs/session-logs/2026-12-05-jacobian-frame-ring/Cargo.toml' '8269ab07c2dcde44c861a1fab80af98f353c40c4'
+          check_pin 'docs/session-logs/2026-12-05-jacobian-frame-ring/Cargo.lock' '89e181e5d6589a3a95dbb77cd5baec8c8967b148'
+          check_pin 'docs/session-logs/2026-12-05-jacobian-frame-ring/src/lib.rs' 'd310a94c22cf7c105c5f660e37a0a031d47523f3'
+          check_pin 'docs/session-logs/2026-12-05-jacobian-frame-ring/tests/frame_target_receipt_manifest.rs' '68e21e3a1f124fbad8884795224d9bbca49458f9'
+          check_pin 'docs/session-logs/2026-12-05-jacobian-hermitian-determinant-receipt.md' '5b96e0fc0a818204befa71134bac89a2a70210f6'
+          check_pin 'docs/session-logs/2026-12-05-jacobian-lift-determinants.md' '00b4c3fd2dca69ac720c0a84e19124e675e4f663'
+          check_pin 'docs/session-logs/2026-12-06-jacobian-target-receipt-provenance.md' '93b96a53f92218020fccac4a412e3f2484defa13'
+          sha256sum 'docs/session-logs/2026-12-05-jacobian-frame-ring/Cargo.toml' 'docs/session-logs/2026-12-05-jacobian-frame-ring/Cargo.lock' 'docs/session-logs/2026-12-05-jacobian-frame-ring/src/lib.rs' 'docs/session-logs/2026-12-05-jacobian-frame-ring/tests/frame_target_receipt_manifest.rs' 'docs/session-logs/2026-12-05-jacobian-hermitian-determinant-receipt.md' 'docs/session-logs/2026-12-05-jacobian-lift-determinants.md' 'docs/session-logs/2026-12-06-jacobian-target-receipt-provenance.md' > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          cargo +1.85.1 --version >> "$out/toolchain.txt"
+          sha256sum --version >> "$out/toolchain.txt"
+          sha256sum "$(command -v sha256sum)" >> "$out/toolchain.txt"
+          cd docs/session-logs/2026-12-05-jacobian-frame-ring/
+          s=0
+          cargo +1.85.1 test --release --locked --test frame_target_receipt_manifest --no-run > "$out/build.log" 2>&1 || s=$?
+          echo "$s" > "$out/build.status"
+          cat "$out/build.log"
+          test "$s" = 0
+          mapfile -t bins < <(find target/release/deps -maxdepth 1 -type f -executable -name 'frame_target_receipt_manifest-*')
+          test "${#bins[@]}" = 1
+          sha256sum "${bins[0]}" > "$out/binary.sha256"
+          s=0
+          (ulimit -v 524288; timeout 120s /usr/bin/time -v "${bins[0]}" --test-threads=1 --nocapture) > "$out/controls.log" 2>&1 || s=$?
+          echo "$s" > "$out/controls.status"
+          cat "$out/controls.log"
+          test "$s" = 0
+          grep -F 'test result: ok. 4 passed; 0 failed; 0 ignored' "$out/controls.log"
+          cd "$GITHUB_WORKSPACE"
+          sha256sum -c "$out/inputs.sha256"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-receipt-manifest-controls
+          path: ${{ runner.temp }}/jacobian-receipt-manifest/
