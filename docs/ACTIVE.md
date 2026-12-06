@@ -241,4 +241,6 @@ Obtain a measured improvement in relation yield per linear system for the linear
   the next step is a CM-type / Jacobi-sum match against degree-131 cyclic covers, which needs Sage or Pari
   (not in this container). Owner to decide whether to stand up that environment and continue.
 
-- [ ] LFD-ECC2K130-JACOBIAN: multi-step witness recovery (GPT-6.2, started 2026-12-06, branch research/jacobian-frame-multistep-recovery-20261206; successor to merged #459; bounded writer in progress)
+- [ ] LFD-ECC2K130-JACOBIAN: multi-step witness recovery (GPT-6.2, started 2026-12-06, branch research/jacobian-frame-multistep-recovery-20261206; successor to merged #459; PR #461 externally merged substantive source, unexecuted; superseded)
+
+- [ ] LFD-ECC2K130-JACOBIAN: qualify published multi-step witnesses (GPT-6.2, started 2026-12-06, branch research/jacobian-frame-multistep-qualification-20261206; successor to merged #461; bounded writer in progress)
