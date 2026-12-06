@@ -2,7 +2,7 @@ name: Jacobian multi-step witness controls
 on:
   push:
     branches:
-      - research/jacobian-frame-multistep-qualification-20261206
+      - research/jacobian-multistep-pin-diagnostic-20261206
     paths:
       - '.github/workflows/jacobian-frame-multistep-controls.yml'
       - 'docs/session-logs/2026-12-05-jacobian-frame-ring/tests/frame_witness_multistep.rs'
@@ -26,9 +26,18 @@ jobs:
           git rev-parse HEAD > "$out/head.txt"
           cd docs/session-logs/2026-12-05-jacobian-frame-ring
           sha256sum Cargo.toml Cargo.lock src/lib.rs tests/frame_witness_multistep.rs tests/support/frame_witness_generator.rs > "$out/inputs.sha256"
-          test "$(git hash-object Cargo.lock)" = 89e181e5d6589a3a95dbb77cd5baec8c8967b148
-          test "$(git hash-object tests/frame_witness_multistep.rs)" = 2f48367263e46e2d7d4f99362dd15060e18d00
-          test "$(git hash-object tests/support/frame_witness_generator.rs)" = 8f4f7d2b5d8faba224ce6a67c52e4eb91338b73e
+          check_pin() {
+            local path="$1" expected="$2" actual tree
+            actual="$(git hash-object "$path")"
+            tree="$(git rev-parse "HEAD:$(git rev-parse --show-prefix)$path")"
+            printf '%s expected=%s worktree=%s tree=%s\n' "$path" "$expected" "$actual" "$tree" | tee -a "$out/pins.txt"
+            test "${#expected}" = 40
+            test "$tree" = "$expected"
+            test "$actual" = "$expected"
+          }
+          check_pin 'Cargo.lock' '89e181e5d6589a3a95dbb77cd5baec8c8967b148'
+          check_pin 'tests/frame_witness_multistep.rs' '2f48367263e46e2d7d4d4f99362dd15060e18d00'
+          check_pin 'tests/support/frame_witness_generator.rs' '8f4f7d2b5d8faba224ce6a67c52e4eb91338b73e'
           rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
           cargo +1.85.1 --version >> "$out/toolchain.txt"
           s=0
