@@ -1,0 +1,52 @@
+name: Jacobian independent witness controls
+on:
+  push:
+    branches:
+      - research/jacobian-frame-witness-checker-20261206
+    paths:
+      - '.github/workflows/jacobian-frame-witness-controls.yml'
+      - 'docs/session-logs/2026-12-05-jacobian-frame-ring/tests/frame_witness.rs'
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Build and qualify independent small witnesses only
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-frame-witness"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/head.txt"
+          cd docs/session-logs/2026-12-05-jacobian-frame-ring
+          sha256sum Cargo.toml Cargo.lock src/lib.rs tests/frame_witness.rs > "$out/inputs.sha256"
+          test "$(git hash-object Cargo.lock)" = 89e181e5d6589a3a95dbb77cd5baec8c8967b148
+          test "$(git hash-object tests/frame_witness.rs)" = cb8950aa23c695e75da91802ad1bed3a9847e553
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          cargo +1.85.1 --version >> "$out/toolchain.txt"
+          s=0
+          cargo +1.85.1 test --release --locked --test frame_witness --no-run > "$out/build.log" 2>&1 || s=$?
+          echo "$s" > "$out/build.status"
+          cat "$out/build.log"
+          test "$s" = 0
+          sha256sum -c "$out/inputs.sha256"
+          mapfile -t bins < <(find target/release/deps -maxdepth 1 -type f -executable -name 'frame_witness-*')
+          test "${#bins[@]}" = 1
+          sha256sum "${bins[0]}" > "$out/binary.sha256"
+          s=0
+          (ulimit -v 524288; timeout 120s /usr/bin/time -v "${bins[0]}" --test-threads=1 --nocapture) > "$out/controls.log" 2>&1 || s=$?
+          echo "$s" > "$out/controls.status"
+          cat "$out/controls.log"
+          test "$s" = 0
+          grep -F 'test result: ok. 4 passed; 0 failed; 0 ignored' "$out/controls.log"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-frame-witness-controls
+          path: ${{ runner.temp }}/jacobian-frame-witness/
