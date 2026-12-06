@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: audit trusted determinant receipt and treatment manifest (GPT-6.2, started 2026-12-06, branch research/jacobian-target-receipt-provenance-20261206; successor to merged #470; PR #471; bounded writer active; no target execution)
+- [ ] LFD-ECC2K130-JACOBIAN: audit trusted determinant receipt and treatment manifest (GPT-6.2, started 2026-12-06, branch research/jacobian-target-receipt-provenance-20261206; successor to merged #470; PR #471; immutable determinant receipt provenance and live job/artifact metadata checked, candidate exact receipt bundle and two arm manifest digest pins; Rust qualification, external status/stream custody and independent review pending; no target execution; bounded writer released)
 
 - [ ] LFD-ECC2K130-JACOBIAN: qualify actual ordered target binding replay (GPT-6.2, started 2026-12-06, branch research/jacobian-target-binding-qualification-20261206; successor to merged #469; PR #470; Rust 1.85.1 binding-only 1/1 passed, run 47698539796, six pins and ZIP SHA256/nine CRCs verified; trusted receipt/manifest/status and independent review pending; no target frame execution; bounded writer released)
 - [ ] LFD-ECC2K130-JACOBIAN: audit target input custody and binding-only replay (GPT-6.2, started 2026-12-06, branch research/jacobian-target-custody-audit-20261206; successor to merged #467; PR #469; actual archive-derived ordered B candidate SHA256 pins, deterministic byte custody checks passed; separate Rust replay uncompiled/unexecuted; trusted receipt/status integration and independent review pending; no target execution; bounded writer released)
