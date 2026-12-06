@@ -1495,5 +1495,48 @@
       "peak": 1
     },
     "next": "Obtain independent review and explicit fixed replay admission, run source-bound Rust 1.90.0 tests under actual limits, recover receipt; independent hull enumeration before generalizing meter."
+  },
+  "parity_hull_literal_controls": {
+    "pr": 458,
+    "previous_head": "cbb38c7c1a6b7b366c8ac20f05f8f97b363d503a",
+    "tracking_commit": "cbbc7ede82822cb16c2abbb2687e0a9853253170",
+    "original_source_blob": "28b40a36c1a6333e7a4e1d780bfb3b7e0b15c02d",
+    "source": "parity_hull_literal_controls.rs",
+    "source_blob": "10efe373d1419cff8b8dd19af6de3f34379cf051",
+    "source_commit": "b23b79be835eb0fcc2e27601aefb9cec61191026",
+    "report": "PARITY-HULL-LITERAL-CONTROLS.md",
+    "report_blob": "25c1ec5891776a06de59cef1e5c79f4804f23d79",
+    "report_commit": "3ef146ee962401fd17a8f1dcf30c3ddae6a360fb",
+    "previous_checkpoint_blob": "2f6e99608f51a5e22ecce78cdf3b6d0058e39cdd",
+    "literal_lists": 9,
+    "matched_rectangles": 3,
+    "expected": {
+      "vertices": 6,
+      "k": 1,
+      "edges_both_passes": 12,
+      "slots": 36,
+      "refusal_slots": 35,
+      "determinant_bits": 15
+    },
+    "static_additional_bounds": {
+      "slots": 213,
+      "full_det_column_visits": 1134,
+      "full_det_dp_elements": 192
+    },
+    "tests_prepared": 1,
+    "tests_executed": 0,
+    "seed_manifest": [],
+    "review": false,
+    "scratch_admitted": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Obtain independent review and admission for original two-test pinned replay; separately admit concatenated source and run independent_hull_literals; archive receipts before generalizing meter."
   }
 }
