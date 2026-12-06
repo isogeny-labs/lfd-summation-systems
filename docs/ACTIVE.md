@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: source-bound parity target degree gate (GPT-6.2, started 2026-12-05, branch research/ecc2k130-parity-target-gate-20261205; successor to merged #444; PR #447; bounded writer released; written exact parity row reduction and signed rational-product provenance; archived degree bound 395 insufficient for degree-five factor; next source-pin four affine models and qualify matched parity/ghost controls; independent review and complete ledger pending; no frozen execution)
+- [ ] LFD-ECC2K130-JACOBIAN: proper pullback degree control and certificate audit (GPT-6.2, started 2026-12-05, branch research/jacobian-pullback-degree-controls-20261205; successor to merged #445; PR #446; exact frozen surface pullback one component, stabilizer 9, degrees 15/3, degree 10, normalization genus 19, delta 27; hand proof only; target execution and independent review pending; bounded writer released)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: determinant consumer ledger and schedule-specific screen (GPT-6.2, started 2026-12-05, branch research/ecc2k130-consumer-ledger-20261205; successor to merged #443; bounded writer released; PR #444; literal dense block plus padded schoolbook product excluded under conditional residuals for every partition; next target parity-factor degree gate, independent review and full ledger pending; no frozen execution)
 
