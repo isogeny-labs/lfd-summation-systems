@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: authenticate witness input custody (GPT-6.2, started 2026-12-06, branch research/jacobian-witness-input-custody-20261206; successor to externally closed #464; bounded writer active)
+- [ ] LFD-ECC2K130-JACOBIAN: authenticate witness input custody (GPT-6.2, started 2026-12-06, branch research/jacobian-witness-input-custody-20261206; successor to externally closed #464; PR #466; bounded writer active)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: deterministic quotient certificate qualification controls (GPT-6.2, started 2026-12-06, branch research/ecc2k130-parity-certificate-controls-20261206; successor to merged #462; PR #465; two deterministic Rust tests prepared, unexecuted; independent review, scratch admission and full meter pending; no frozen execution; bounded writer released)
 
