@@ -1,0 +1,3 @@
+# 2026-12-06 — LFD-ECC2K130-NONGALOIS-COVER
+
+PR #462 recovered frozen tracker #460, successor to merged #458. Report commit 98787cf591a8c979a7e6aa6f1910b56b3f8c380f, blob 2d6e8f5bfe25dae9fb5b4a1e0271caed58c6c889; checkpoint commit 53b2023d0f1541b9f0420050a9e6b92f503c3339. Written uniform layer bound and period certificate, six hand controls including actual symbolic 31-cycle counterexample. No executable tests, scratch admission or independent review, no frozen/paid computation or change to cap/standing. Exact runtime effort/cap unknown, peak one. Next review/admit prior replays, deterministic Rust qualification and separate meter. Writer released. All prior closures and open obligations preserved.
