@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released upon evidence publication; retain draft",
-  "next": "Implement small matched parity determinant/SCC/scaling and independent signed Euler counts; price separate diagnostic and no frozen admission.",
+  "next": "Qualify exact source-pinned hosted small parity Rust controls; separate diagnostic meter before frozen admission.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -1228,5 +1228,38 @@
       "peak": 1
     },
     "next": "Implement small matched parity determinant/SCC/scaling and independent signed Euler counts; price separate diagnostic and no frozen admission."
+  },
+  "parity_small_controls": {
+    "pr": 452,
+    "predecessor": 451,
+    "source": "parity_small_controls.rs",
+    "source_blob": "9aeb4518cf9f64d3d3f87b0fa4be9e858775c78c",
+    "source_commit": "e00bf558369823a6fd84620949cb9cca5dd2861b",
+    "report": "PARITY-SMALL-CONTROLS.md",
+    "report_blob": "bf14849a58f19873c1b0c18f7ed8bd583ecad202",
+    "previous_checkpoint_blob": "ac2bb95f1f0fea6239d074e4995fc57d93b51cc9",
+    "seed_manifest": [],
+    "supports": 6,
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "max_states": 13,
+    "tests_prepared": 3,
+    "tests_executed": 0,
+    "compiled": false,
+    "toolchain": "Rust 1.90.0",
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Qualify exact source-pinned hosted small parity Rust controls; separate diagnostic meter before frozen admission."
   }
 }
