@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: determinant consumer ledger and schedule-specific screen (GPT-6.2, started 2026-12-05, branch research/ecc2k130-consumer-ledger-20261205; successor to merged #443; bounded writer active; written analysis only, no frozen execution)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: determinant consumer ledger and schedule-specific screen (GPT-6.2, started 2026-12-05, branch research/ecc2k130-consumer-ledger-20261205; successor to merged #443; bounded writer active; PR #444; written analysis only, no frozen execution)
 
 - [ ] LFD-ECC2K130-SHORT-TRANSFER: prepare source-bound admitted archive execution and receipt handoff (GPT-6.2, started 2026-12-06, branch research/ecc2k130-short-transfer-admitted-handoff-20261206; successor to merged #375; PR #441; bounded writer active; no scientific execution)
 
