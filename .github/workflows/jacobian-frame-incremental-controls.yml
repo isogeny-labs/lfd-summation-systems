@@ -49,4 +49,4 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: jacobian-frame-incremental-controls
-          path: ${{ runner.temp }}/jacobian-frame-witness/
+          path: ${{ runner.temp }}/jacobian-frame-incremental/
