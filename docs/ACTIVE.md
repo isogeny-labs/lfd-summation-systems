@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: qualify pinned receipt and manifest framing (GPT-6.2, started 2026-12-06, branch research/jacobian-receipt-manifest-controls-20261206; successor to merged #471; bounded writer active; no target execution)
+- [ ] LFD-ECC2K130-JACOBIAN: qualify pinned receipt and manifest framing (GPT-6.2, started 2026-12-06, branch research/jacobian-receipt-manifest-controls-20261206; successor to merged #471; PR #472; bounded writer active; no target execution)
 
 - [ ] LFD-ECC2K130-JACOBIAN: audit trusted determinant receipt and treatment manifest (GPT-6.2, started 2026-12-06, branch research/jacobian-target-receipt-provenance-20261206; successor to merged #470; PR #471; immutable determinant receipt provenance and live job/artifact metadata checked, candidate exact receipt bundle and two arm manifest digest pins; Rust qualification, external status/stream custody and independent review pending; no target execution; bounded writer released)
 
