@@ -1400,5 +1400,55 @@
       "peak": 1
     },
     "next": "Implement deterministic Rust scratch reference with independent dense adjacency/SCC/determinant oracle; verify meter and cap/refusal/overflow controls before any frozen admission."
+  },
+  "parity_multivariate_scratch": {
+    "pr": 458,
+    "tracking_commit": "0cecc8d8069f83abd01c706f7ad34c52859ea617",
+    "source": "parity_multivariate_scratch.rs",
+    "source_commit": "e1ce158495635abf89dfc9c6098862f5ad086fe2",
+    "source_blob": "28b40a36c1a6333e7a4e1d780bfb3b7e0b15c02d",
+    "report": "PARITY-MULTIVARIATE-SCRATCH.md",
+    "report_blob": "9d9bea3b1b2a2fede040460064672ae00e5b88dd",
+    "report_commit": "7fe350d5b7905b4b3ff8926a7fb638b7ccccd76f",
+    "previous_checkpoint_blob": "ecdcff543ef25276ae12ce6fed464ccb68967c95",
+    "scope": "two-coordinate scratch only, fixed hull <=16; partial logical graph meter, no production resource claim",
+    "fixtures": 6,
+    "determinant_expected_bitmasks": [
+      1,
+      3,
+      3,
+      5,
+      17,
+      27
+    ],
+    "candidate_slots": [
+      0,
+      2,
+      2,
+      36,
+      32,
+      96
+    ],
+    "seed_manifest": [],
+    "tests_prepared": 2,
+    "tests_executed": 0,
+    "compiled": false,
+    "toolchain": "Rust 1.90.0",
+    "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test parity_multivariate_scratch.rs -o /tmp/parity_multivariate_scratch; timeout 90s /tmp/parity_multivariate_scratch --nocapture --test-threads=1",
+    "checks": [
+      "source readback and hand determinant algebra",
+      "static control review"
+    ],
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Independent scratch source review and explicit admission; execute hash-bound Rust 1.90.0 two-test replay with pinned caps, archive receipt. Extend metering to support, arithmetic, allocation, initialization and output, verify against independently enumerated hulls; no frozen row admission."
   }
 }
