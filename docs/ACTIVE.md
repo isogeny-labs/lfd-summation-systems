@@ -16,6 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: qualify actual ordered target binding replay (GPT-6.2, started 2026-12-06, branch research/jacobian-target-binding-qualification-20261206; successor to merged #469; bounded writer active; binding-only, no target frame execution)
 - [ ] LFD-ECC2K130-JACOBIAN: audit target input custody and binding-only replay (GPT-6.2, started 2026-12-06, branch research/jacobian-target-custody-audit-20261206; successor to merged #467; PR #469; actual archive-derived ordered B candidate SHA256 pins, deterministic byte custody checks passed; separate Rust replay uncompiled/unexecuted; trusted receipt/status integration and independent review pending; no target execution; bounded writer released)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: source-bound scratch replay audit (GPT-6.2, started 2026-12-06, branch research/ecc2k130-parity-replay-audit-20261206; successor to merged #465; PR #468; exact 24-call expected quotient prefix ledger; independent review and scratch admission pending; no frozen execution; bounded writer released)
