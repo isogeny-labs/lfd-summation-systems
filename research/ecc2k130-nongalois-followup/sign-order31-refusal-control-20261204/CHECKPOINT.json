@@ -86,8 +86,8 @@
     "peak": 1
   },
   "disposition": "open",
-  "ownership": "bounded writer released on publication; draft required",
-  "next": "Independent review of #433/#435; determine source-bound core-per-original-SCC size-bound collection in existing core branch and disjoint cost, then matched small block-image controls. No frozen target or execution until qualified baseline and complete ledger. Preserve seven old-layout negatives.",
+  "ownership": "bounded writer released at iteration closeout; retain draft",
+  "next": "Qualify explicit consumer lifetime and phase-by-phase capacity ledger, compare retained finish vs bounded fresh core list with separate allocation/refusal accounting, no frozen admission.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -534,5 +534,450 @@
       "agent_cap": "unknown",
       "peak": 1
     }
+  },
+  "core_block_bound_audit": {
+    "pr": 437,
+    "source_main": "170ffadac37c4aa2e85b8030ddc46937e8601491",
+    "tracking_commit": "f926a194b4fb2b3d46aaee5bed4e98aa7446b0c7",
+    "report_commit": "5907447ac5a960e9e9ff5395c7f0c821f4832289",
+    "report": "CORE-BLOCK-BOUND-AUDIT.md",
+    "report_blob": "3f530c3235e59af68fed1ebc23cab8bfc014dc5d",
+    "prior_checkpoint": "a624f5125373e6ec2d323846457e74a99dfe7ded",
+    "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "finding": "Exact maximum core cardinality across original SCCs is the maximum prefix count already obtained by the conditional 9c delayed index pass; scalar supplement c+2 or 2c+2, no new histogram; incomplete pass censored.",
+    "archived_key": [
+      3,
+      0,
+      7
+    ],
+    "optimistic_prior": 19995546,
+    "c": 1080,
+    "supplement": [
+      1082,
+      2162
+    ],
+    "totals": [
+      19996628,
+      19997708
+    ],
+    "residuals": [
+      3372,
+      2292
+    ],
+    "actual_frozen_K": null,
+    "tests": 0,
+    "independent_review": false,
+    "seed_manifest": [],
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    }
+  },
+  "core_block_bound_controls": {
+    "pr": 437,
+    "prior_head": "d8fa730c83226aa8466fe49d42e499eaebac1924",
+    "ownership_commit": "301d78d22a831acde972f2e91a1951edbb4e3a40",
+    "source": "core_block_bound_controls.rs",
+    "source_commit": "ce831bcf2f0dd3e9faf8b4b2bbeedee6777f9736",
+    "source_blob": "6aa20e63e081a68b497ed306179e42102bd23745",
+    "workflow_commit": "54b9d737f2504925990473cadf66e87deb68775e",
+    "workflow_blob": "2c3dc85daee94e455c993ca72476038a6adb2e02",
+    "report_commit": "7c71389c657856b52e9c4210a7af9a432df4c97c",
+    "report_blob": "899515a0a7ceaa7e4e15c61c6b3dc0a55f41c472",
+    "prior_control_blob": "06d50693803d68b981740245db9a75f7dfd3368e",
+    "fixture_count_prepared": 5335,
+    "max_generic_vertices": 6,
+    "event_ledgers": [
+      1,
+      2
+    ],
+    "stop_cases": "proper prefixes by either abstract cap, setup refusal and output refusal",
+    "tests_prepared": 2,
+    "tests_verified": 0,
+    "compiled": false,
+    "executed": false,
+    "seed_manifest": [],
+    "toolchain": "Rust 1.90.0",
+    "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test core_block_bound_controls.rs; timeout 90s <binary> --nocapture --test-threads=1",
+    "scope": "generic test-only recurrence, not 64 actual graph fixtures or production integration",
+    "frozen_execution": false,
+    "paid_compute": false,
+    "independent_review": false,
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "blockers": [
+      "local compiler unavailable; git DNS failed",
+      "hosted receipt pending",
+      "independent review",
+      "actual delayed-index integration and complete ledger",
+      "live KB/atlas and official index validation"
+    ]
+  },
+  "core_block_bound_receipt": {
+    "pr": 437,
+    "source_head": "6968dabd598f0c712b9efe09ea4add03bbaa75d8",
+    "ownership_commit": "511f990e898aa1ad0e5a059fb20ce817fcc77a6a",
+    "receipt_commit": "d7801f98b430f7c96a9b122c447979f2fc1ffbc1",
+    "receipt": "HOSTED-CORE-BLOCK-RECEIPT-47531254483.txt",
+    "receipt_blob": "cc1d46e38e26f40a42ca63d58570fbff72110563",
+    "report_commit": "f6986c72ebab9d2b79ad600f63583e93a7846ae9",
+    "report_blob": "b19ffe6ac1f52f2cb53f9fb113cbf1f05450b28b",
+    "run": 47531254483,
+    "job": 145708771355,
+    "step": 42,
+    "source_blob": "6aa20e63e081a68b497ed306179e42102bd23745",
+    "source_sha256_runner": "1cea4c300df20aecd151be7e4929138b5289cfeb8dbc635e5b32510c27b14aae",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "fixtures": 5335,
+    "toolchain": "Rust 1.90.0 (1159e78c4)",
+    "compiled": true,
+    "executed": true,
+    "overall_ci": "failure at step 47: check_publication_artifacts.py:105 AttributeError, missing page-count regex match",
+    "actual_index_source_blob": "06d50693803d68b981740245db9a75f7dfd3368e",
+    "interface_gap": "all-or-nothing packed-index preflight versus generic scratch per-item refusal; generic execution does not establish packed mutation integrity or rollback",
+    "seed_manifest": [],
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    }
+  },
+  "actual_core_bound_controls": {
+    "pr": 437,
+    "prior_head": "f6d9336ad9c546fb7a9d38ef3f81c8352014cba1",
+    "ownership_commit": "430c47302873bb0c4aeed3fedc92f364ba81f3cd",
+    "source": "actual_core_bound_controls.rs",
+    "source_blob": "57b3508134c169e46df1025219ca54494407bf61",
+    "source_commit": "e4591571ff4846712e2d0a406174e694ffd331e4",
+    "base_control_blob": "06d50693803d68b981740245db9a75f7dfd3368e",
+    "actual_carry_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "workflow_blob": "deec54e6da302768ef4c69f9699810978719d4c9",
+    "workflow_commit": "ff64cc0ca169530594ad40b561179883d39b25eb",
+    "report_blob": "fedc5669e20b551edf8c97e509cb843054091a48",
+    "report_commit": "de16dd6c70069d53232ec7c9131aa0862ac8ceb7",
+    "fixtures": 64,
+    "max_states": 128,
+    "seed_manifest": [],
+    "tests_prepared": 2,
+    "tests_verified": 0,
+    "compiled": false,
+    "executed": false,
+    "toolchain": "Rust 1.90.0",
+    "command": "CI: concatenate hash-pinned actual_carry.rs and actual_core_bound_controls.rs; rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test; timeout 90s binary actual_core_bound_controls:: --nocapture --test-threads=1",
+    "ledgers": [
+      10,
+      11
+    ],
+    "fixed_units": 2,
+    "scope": "test-only atomic preflight; preflight scans/oracle unpriced; not production qualification",
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    }
+  },
+  "actual_core_bound_receipt": {
+    "pr": 437,
+    "source_head": "5b73729458a51839ab82e64dc9d329cce9ea419c",
+    "ownership_commit": "f1f15589d47fdad8095073ee9868e18cc04f60c3",
+    "receipt": "HOSTED-ACTUAL-CORE-BOUND-RECEIPT-47548565584.txt",
+    "receipt_commit": "1f9f5e12ca290ebe212c9f24d7664c1394e99865",
+    "receipt_blob": "a16b7fbc6895d3b75f1387481e620dbe85b580ac",
+    "report_blob": "904946e21ed932b6c2c8d0cb9cee87a67121bac4",
+    "report_commit": "984c1485f288ede4cd95122dbe98fc02bdc1530d",
+    "run": 47548565584,
+    "job": 145762810572,
+    "step": 43,
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "filtered": 12,
+    "fixtures": 64,
+    "k_histogram": {
+      "1": 20,
+      "2": 12,
+      "3": 16,
+      "4": 16
+    },
+    "orientation": [
+      35,
+      31
+    ],
+    "toolchain": "Rust 1.90.0",
+    "source_blobs": [
+      "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+      "57b3508134c169e46df1025219ca54494407bf61"
+    ],
+    "source_sha256_runner": [
+      "b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090",
+      "e2348bd104dc02634f6e26ae23bdb63ce3c2998aab244bb2afba41e3d04d07a9"
+    ],
+    "overall_ci": "failed step 48 unrelated publication page-count regex AttributeError",
+    "preflight_exclusion": {
+      "archive_blob": "f95cb4ac531a7ea3187a6acf80a522a6f12284bf",
+      "key": [
+        3,
+        0,
+        7
+      ],
+      "n": 137241,
+      "cyclic_vertices": 19500,
+      "c": 1080,
+      "scc_lower": 117741,
+      "extra_min": 119900,
+      "residual": [
+        3372,
+        2292
+      ],
+      "deficits": [
+        116528,
+        117608
+      ],
+      "scope": "conditional separately priced literal validation passes only"
+    },
+    "next": "source-proven producer-owned metadata contract, lifetime handoff and fully priced small integration; no frozen admission",
+    "independent_review": false,
+    "seed_manifest": [],
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    }
+  },
+  "producer_contract_audit": {
+    "pr": 437,
+    "prior_head": "1fdbc2d7450b6623d3eff337aa7cf090a7851f39",
+    "ownership_commit": "0bbc691dee36a280abafe50def52dbd11624b2b9",
+    "report": "CORE-BLOCK-BOUND-AUDIT.md",
+    "report_commit": "fd667cbbe82060a5c59e3494cce11265247e0487",
+    "report_blob": "a7aa7ad9f6328dd31b6d8abddfe3bcf8290b0ea0",
+    "prior_checkpoint_blob": "047e5b8a51b549a873dc18036e31d1bb9a66f45c",
+    "source_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "boundary_control_blob": "1917aa23c1b69d5a3f53fc486ac1bcd427780fcb",
+    "finding": "Successful trusted DFS producer gives compact raw IDs and positive sizes; final increasing scan with charged core append and successful terminal-offset boundary gives exact ordered complete core list. Sealed consuming state can avoid literal redundant validation; no arbitrary-array relaxation. Rank-zero still needs membership; negative sizes lose old cardinality. Split c append charge from atomic (8+m)c+2 delayed charge; refusal is local no-mutation, not projection rollback.",
+    "ledger": {
+      "c": 1080,
+      "append": 1080,
+      "delayed": [
+        9722,
+        10802
+      ],
+      "total": [
+        10802,
+        11882
+      ],
+      "residual": [
+        3372,
+        2292
+      ],
+      "scope": "conditional optimistic logical events, no production qualification"
+    },
+    "checks": [
+      "pinned source and caller trust precondition",
+      "DFS assignment and ordered core-list induction",
+      "two abstract hand counterexamples",
+      "split charge arithmetic"
+    ],
+    "tests": 0,
+    "seed_manifest": [],
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Scratch integrate private producer-owned handoff and split append/admission meter on unchanged 64 fixtures <=128 states; exact and one-below preflight, earlier/later projection refusal, independent raw-label and baseline oracle; complete memory/routing/determinant accounting before frozen admission."
+  },
+  "producer_handoff_controls": {
+    "pr": 437,
+    "prior_head": "6a4ca62c5c91ebf6a830b27c146807aa6abfd5cd",
+    "ownership_commit": "553a64a3a32bda3bc2cdc10f2f4a0e160363d766",
+    "source": "producer_handoff_controls.rs",
+    "source_blob": "70c47c76dfbd253e5268f9a2c868ec3fd65cbeab",
+    "parent_blob": "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+    "fixtures": 64,
+    "max_states": 128,
+    "models": [
+      1,
+      2
+    ],
+    "seed_manifest": [],
+    "tests_prepared": 1,
+    "tests_verified": 0,
+    "compiled": false,
+    "executed": false,
+    "toolchain": "Rust 1.90.0",
+    "checks": [
+      "nine unique transformation anchors",
+      "static source review",
+      "hash-pinned hosted command"
+    ],
+    "command": "rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test concatenated source; timeout 90s binary producer_handoff_controls:: --nocapture --test-threads=1",
+    "ledger": "c earlier append + (8+m)c+2 delayed; exact and refusal controls prepared",
+    "scope": "scratch only; oracle unpriced, finish lifetime overlap and full ledger unqualified",
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Recover exact source-hash-pinned hosted receipt for private producer handoff; resolve compile/test failures, then account finish-buffer lifetime, actual allocation/guard/routing/determinant/output before any frozen execution. Independent review pending."
+  },
+  "producer_handoff_receipt": {
+    "pr": 437,
+    "source_head": "ace2d71336070a02999c975957380a6d8fbffa1c",
+    "ownership_commit": "9e96e87ef6b9e5ccb0e1df2eb4f8ee57022186c8",
+    "receipt": "HOSTED-PRODUCER-HANDOFF-RECEIPT-47572330174.txt",
+    "receipt_blob": "af187acf0c13a76af42ea4c1f484db6c4fc710dc",
+    "receipt_commit": "8410dfe577e655836bd49e5e9f842d120c629900",
+    "report_blob": "ca985703d6e5cbf23b8d666aecd67601b5869992",
+    "report_commit": "15bc78b9fed2638fcb6f0a2951025eb960e97d02",
+    "run": 47572330174,
+    "job": 145837859906,
+    "step": 44,
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "filtered": 12,
+    "fixtures": 64,
+    "model_rows": 128,
+    "k_histogram": {
+      "1": 20,
+      "2": 12,
+      "3": 16,
+      "4": 16
+    },
+    "paired_ledger_check": true,
+    "toolchain": "Rust 1.90.0 x86_64",
+    "source_blobs": [
+      "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+      "70c47c76dfbd253e5268f9a2c868ec3fd65cbeab"
+    ],
+    "source_sha256_runner": [
+      "b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090",
+      "c8751bf551bd96c62fe4db3bedf9c93dd50107d0e748948fba3f8bb126e5836f"
+    ],
+    "overall_ci": "failed separately: publication page-count regex AttributeError; other check job failed",
+    "lifetime_audit": {
+      "n": 137241,
+      "c": 1080,
+      "usize_bytes": 8,
+      "retained_payload_lower_bound": 1097928,
+      "logical_core_bytes": 8640,
+      "scope": "conditional phase overlap only, not global peak or measured frozen capacity; test-only clone/oracle excluded from proposed production ledger",
+      "ignored_fields": "not explicitly dropped before fold; returned receipt scalar only"
+    },
+    "residual": [
+      3372,
+      2292
+    ],
+    "seed_manifest": [],
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Qualify explicit consumer lifetime and phase-by-phase capacity ledger, compare retained finish vs bounded fresh core list with separate allocation/refusal accounting, no frozen admission."
+  },
+  "phase_capacity_audit": {
+    "pr": 437,
+    "prior_head": "eb598530578e6325e20e7af2887ae59abc141e4a",
+    "ownership_commit": "5fc42cb2ae9de523dcf039ca81add5d6ea1b0e0a",
+    "report": "CORE-BLOCK-BOUND-AUDIT.md",
+    "report_commit": "ff319d8224a96ebbf2c993dea10ff768312707a1",
+    "report_blob": "b5085da2b46033094c85818f269362aaedbe58b7",
+    "prior_checkpoint_blob": "4c0b9c52e6b811ebfb041d087902ee9ea471f17b",
+    "source_blobs": [
+      "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+      "70c47c76dfbd253e5268f9a2c868ec3fd65cbeab",
+      "f95cb4ac531a7ea3187a6acf80a522a6f12284bf"
+    ],
+    "archived_scenario": {
+      "key": [
+        3,
+        0,
+        7
+      ],
+      "n": 137241,
+      "c": 1080,
+      "assumption": "archived capacities recur, V=n; C=c for exact-capacity comparison; x86_64 stable projection Vec payload only",
+      "graph_bytes": 20143933,
+      "common_final": 23001318,
+      "forward_upper": 21581879,
+      "reverse_lower": 23138559,
+      "reverse_upper": 23171327,
+      "retained_final": 24099246,
+      "fresh_final": 23009958,
+      "count_fold_after_release": 22477030,
+      "fresh_peak_equal_baseline": true,
+      "retained_peak_penalty_range": [
+        927919,
+        960687
+      ],
+      "final_phase_saving": 1089288,
+      "sufficient_no_peak_increase_capacity": 17155,
+      "upper_bound_only_capacity": 21251,
+      "conditional_capacity_guard": 32767,
+      "guard_min_phase_saving": 835792
+    },
+    "finding": "Fresh list reserved after finish drop avoids overlapping F; exact-capacity archived scenario fresh and baseline share projection payload peak, retained scenario adds bounded peak penalty. No RSS or universal allocator guarantee. Reserve/guard/release costs and refusal charged separately; no unmetered retry.",
+    "residual_formula": [
+      "3372-U",
+      "2292-U"
+    ],
+    "checks": [
+      "pinned source and archive row read",
+      "symbolic live-vector envelope",
+      "exact integer arithmetic",
+      "hand endpoint and oversizing controls"
+    ],
+    "tests": 0,
+    "seed_manifest": [],
+    "independent_review": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Matched fresh/reuse Rust controls on unchanged 64 small fixtures <=128 states, explicit capacity receipts and injected allocation/capacity refusal, exact/one-below budget, no assumption of allocator exactness, full ledger and independent review before frozen admission."
   }
 }

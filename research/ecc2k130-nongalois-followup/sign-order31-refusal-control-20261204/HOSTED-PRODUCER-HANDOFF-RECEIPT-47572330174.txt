@@ -1,0 +1,154 @@
+Source PR #437 head ace2d71336070a02999c975957380a6d8fbffa1c
+GitHub Actions run 47572330174 job 145837859906 step 44 (success); overall Python self-tests job failed separately.
+Selected original log lines (ANSI stripped; environment and shell metadata omitted):
+2026-12-05T21:40:47.0337523Z control=research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/producer_handoff_controls.rs
+2026-12-05T21:40:47.0337879Z test "$(git hash-object "$old")" = df32250cdd61f35ebabcba9c7a8e55bdcb90f512
+2026-12-05T21:40:47.0338163Z test "$(git hash-object "$control")" = 70c47c76dfbd253e5268f9a2c868ec3fd65cbeab
+2026-12-05T21:40:47.0338380Z sha256sum "$old" "$control"
+2026-12-05T21:40:47.0338529Z rustc +1.90.0 --version --verbose
+2026-12-05T21:40:47.0338713Z cat "$old" "$control" > "$RUNNER_TEMP/producer-handoff.rs"
+2026-12-05T21:40:47.0339236Z rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$RUNNER_TEMP/producer-handoff.rs" -o "$RUNNER_TEMP/producer-handoff"
+2026-12-05T21:40:47.0339700Z timeout 90s "$RUNNER_TEMP/producer-handoff" producer_handoff_controls:: --nocapture --test-threads=1
+2026-12-05T21:40:47.0462394Z b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090  research/ecc2k130-nongalois-followup/sign-order31-actual-carry-fold-20261203/actual_carry.rs
+2026-12-05T21:40:47.0463420Z c8751bf551bd96c62fe4db3bedf9c93dd50107d0e748948fba3f8bb126e5836f  research/ecc2k130-nongalois-followup/sign-order31-refusal-control-20261204/producer_handoff_controls.rs
+2026-12-05T21:40:47.0559698Z rustc 1.90.0 (1159e78c4 2025-09-14)
+2026-12-05T21:40:47.0559996Z binary: rustc
+2026-12-05T21:40:47.0560208Z commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+2026-12-05T21:40:47.0560462Z commit-date: 2025-09-14
+2026-12-05T21:40:47.0560659Z host: x86_64-unknown-linux-gnu
+2026-12-05T21:40:47.0560868Z release: 1.90.0
+2026-12-05T21:40:47.0561034Z LLVM version: 20.1.8
+2026-12-05T21:40:48.2353000Z 
+2026-12-05T21:40:48.2353513Z running 1 test
+2026-12-05T21:40:48.2359993Z test producer_handoff_controls::actual_producer_split_and_refusal ... fixture=0 m=1 core=1 K=1 append=1 delayed=11 used=31
+2026-12-05T21:40:48.2360478Z fixture=0 m=2 core=1 K=1 append=1 delayed=12 used=32
+2026-12-05T21:40:48.2361106Z fixture=1 m=1 core=1 K=1 append=1 delayed=11 used=31
+2026-12-05T21:40:48.2361414Z fixture=1 m=2 core=1 K=1 append=1 delayed=12 used=32
+2026-12-05T21:40:48.2361686Z fixture=2 m=1 core=2 K=1 append=2 delayed=20 used=239
+2026-12-05T21:40:48.2361960Z fixture=2 m=2 core=2 K=1 append=2 delayed=22 used=241
+2026-12-05T21:40:48.2362232Z fixture=3 m=1 core=1 K=1 append=1 delayed=11 used=31
+2026-12-05T21:40:48.2362495Z fixture=3 m=2 core=1 K=1 append=1 delayed=12 used=32
+2026-12-05T21:40:48.2362712Z fixture=4 m=1 core=3 K=1 append=3 delayed=29 used=252
+2026-12-05T21:40:48.2362889Z fixture=4 m=2 core=3 K=1 append=3 delayed=32 used=255
+2026-12-05T21:40:48.2363065Z fixture=5 m=1 core=2 K=1 append=2 delayed=20 used=239
+2026-12-05T21:40:48.2363241Z fixture=5 m=2 core=2 K=1 append=2 delayed=22 used=241
+2026-12-05T21:40:48.2363415Z fixture=6 m=1 core=3 K=1 append=3 delayed=29 used=414
+2026-12-05T21:40:48.2363593Z fixture=6 m=2 core=3 K=1 append=3 delayed=32 used=417
+2026-12-05T21:40:48.2363771Z fixture=7 m=1 core=1 K=1 append=1 delayed=11 used=31
+2026-12-05T21:40:48.2364126Z fixture=7 m=2 core=1 K=1 append=1 delayed=12 used=32
+2026-12-05T21:40:48.2364297Z fixture=8 m=1 core=4 K=2 append=4 delayed=38 used=449
+2026-12-05T21:40:48.2364470Z fixture=8 m=2 core=4 K=2 append=4 delayed=42 used=453
+2026-12-05T21:40:48.2364645Z fixture=9 m=1 core=3 K=1 append=3 delayed=29 used=252
+2026-12-05T21:40:48.2364820Z fixture=9 m=2 core=3 K=1 append=3 delayed=32 used=255
+2026-12-05T21:40:48.2364997Z fixture=10 m=1 core=4 K=2 append=4 delayed=38 used=685
+2026-12-05T21:40:48.2365178Z fixture=10 m=2 core=4 K=2 append=4 delayed=42 used=689
+2026-12-05T21:40:48.2365358Z fixture=11 m=1 core=2 K=1 append=2 delayed=20 used=239
+2026-12-05T21:40:48.2365536Z fixture=11 m=2 core=2 K=1 append=2 delayed=22 used=241
+2026-12-05T21:40:48.2365712Z fixture=12 m=1 core=4 K=2 append=4 delayed=38 used=685
+2026-12-05T21:40:48.2369808Z fixture=12 m=2 core=4 K=2 append=4 delayed=42 used=689
+2026-12-05T21:40:48.2379548Z fixture=13 m=1 core=3 K=1 append=3 delayed=29 used=414
+2026-12-05T21:40:48.2379834Z fixture=13 m=2 core=3 K=1 append=3 delayed=32 used=417
+2026-12-05T21:40:48.2380102Z fixture=14 m=1 core=4 K=2 append=4 delayed=38 used=707
+2026-12-05T21:40:48.2380371Z fixture=14 m=2 core=4 K=2 append=4 delayed=42 used=711
+2026-12-05T21:40:48.2380643Z fixture=15 m=1 core=1 K=1 append=1 delayed=11 used=31
+2026-12-05T21:40:48.2380906Z fixture=15 m=2 core=1 K=1 append=1 delayed=12 used=32
+2026-12-05T21:40:48.2381174Z fixture=16 m=1 core=5 K=3 append=5 delayed=47 used=328
+2026-12-05T21:40:48.2381443Z fixture=16 m=2 core=5 K=3 append=5 delayed=52 used=333
+2026-12-05T21:40:48.2381712Z fixture=17 m=1 core=4 K=2 append=4 delayed=38 used=449
+2026-12-05T21:40:48.2381981Z fixture=17 m=2 core=4 K=2 append=4 delayed=42 used=453
+2026-12-05T21:40:48.2382253Z fixture=18 m=1 core=5 K=3 append=5 delayed=47 used=965
+2026-12-05T21:40:48.2382521Z fixture=18 m=2 core=5 K=3 append=5 delayed=52 used=970
+2026-12-05T21:40:48.2382789Z fixture=19 m=1 core=3 K=1 append=3 delayed=29 used=252
+2026-12-05T21:40:48.2383072Z fixture=19 m=2 core=3 K=1 append=3 delayed=32 used=255
+2026-12-05T21:40:48.2383350Z fixture=20 m=1 core=5 K=3 append=5 delayed=47 used=438
+2026-12-05T21:40:48.2383632Z fixture=20 m=2 core=5 K=3 append=5 delayed=52 used=443
+2026-12-05T21:40:48.2383908Z fixture=21 m=1 core=4 K=2 append=4 delayed=38 used=685
+2026-12-05T21:40:48.2384178Z fixture=21 m=2 core=4 K=2 append=4 delayed=42 used=689
+2026-12-05T21:40:48.2384449Z fixture=22 m=1 core=5 K=3 append=5 delayed=47 used=974
+2026-12-05T21:40:48.2384718Z fixture=22 m=2 core=5 K=3 append=5 delayed=52 used=979
+2026-12-05T21:40:48.2384994Z fixture=23 m=1 core=2 K=1 append=2 delayed=20 used=239
+2026-12-05T21:40:48.2385265Z fixture=23 m=2 core=2 K=1 append=2 delayed=22 used=241
+2026-12-05T21:40:48.2385537Z fixture=24 m=1 core=5 K=3 append=5 delayed=47 used=965
+2026-12-05T21:40:48.2385816Z fixture=24 m=2 core=5 K=3 append=5 delayed=52 used=970
+2026-12-05T21:40:48.2386088Z fixture=25 m=1 core=4 K=2 append=4 delayed=38 used=685
+2026-12-05T21:40:48.2386510Z fixture=25 m=2 core=4 K=2 append=4 delayed=42 used=689
+2026-12-05T21:40:48.2386787Z fixture=26 m=1 core=5 K=3 append=5 delayed=47 used=952
+2026-12-05T21:40:48.2387059Z fixture=26 m=2 core=5 K=3 append=5 delayed=52 used=957
+2026-12-05T21:40:48.2387328Z fixture=27 m=1 core=3 K=1 append=3 delayed=29 used=414
+2026-12-05T21:40:48.2387597Z fixture=27 m=2 core=3 K=1 append=3 delayed=32 used=417
+2026-12-05T21:40:48.2387870Z fixture=28 m=1 core=5 K=3 append=5 delayed=47 used=974
+2026-12-05T21:40:48.2388138Z fixture=28 m=2 core=5 K=3 append=5 delayed=52 used=979
+2026-12-05T21:40:48.2388410Z fixture=29 m=1 core=4 K=2 append=4 delayed=38 used=707
+2026-12-05T21:40:48.2388681Z fixture=29 m=2 core=4 K=2 append=4 delayed=42 used=711
+2026-12-05T21:40:48.2388961Z fixture=30 m=1 core=5 K=3 append=5 delayed=47 used=1122
+2026-12-05T21:40:48.2389432Z fixture=30 m=2 core=5 K=3 append=5 delayed=52 used=1127
+2026-12-05T21:40:48.2389710Z fixture=31 m=1 core=1 K=1 append=1 delayed=11 used=31
+2026-12-05T21:40:48.2389992Z fixture=31 m=2 core=1 K=1 append=1 delayed=12 used=32
+2026-12-05T21:40:48.2390373Z fixture=32 m=1 core=6 K=4 append=6 delayed=56 used=675
+2026-12-05T21:40:48.2390650Z fixture=32 m=2 core=6 K=4 append=6 delayed=62 used=681
+2026-12-05T21:40:48.2390919Z fixture=33 m=1 core=5 K=3 append=5 delayed=47 used=328
+2026-12-05T21:40:48.2391191Z fixture=33 m=2 core=5 K=3 append=5 delayed=52 used=333
+2026-12-05T21:40:48.2391460Z fixture=34 m=1 core=6 K=4 append=6 delayed=56 used=1185
+2026-12-05T21:40:48.2391737Z fixture=34 m=2 core=6 K=4 append=6 delayed=62 used=1191
+2026-12-05T21:40:48.2392019Z fixture=35 m=1 core=4 K=2 append=4 delayed=38 used=449
+2026-12-05T21:40:48.2392295Z fixture=35 m=2 core=4 K=2 append=4 delayed=42 used=453
+2026-12-05T21:40:48.2392584Z fixture=36 m=1 core=6 K=4 append=6 delayed=56 used=1205
+2026-12-05T21:40:48.2392877Z fixture=36 m=2 core=6 K=4 append=6 delayed=62 used=1211
+2026-12-05T21:40:48.2393158Z fixture=37 m=1 core=5 K=3 append=5 delayed=47 used=965
+2026-12-05T21:40:48.2393440Z fixture=37 m=2 core=5 K=3 append=5 delayed=52 used=970
+2026-12-05T21:40:48.2393721Z fixture=38 m=1 core=6 K=4 append=6 delayed=56 used=1309
+2026-12-05T21:40:48.2394004Z fixture=38 m=2 core=6 K=4 append=6 delayed=62 used=1315
+2026-12-05T21:40:48.2394286Z fixture=39 m=1 core=3 K=1 append=3 delayed=29 used=252
+2026-12-05T21:40:48.2394556Z fixture=39 m=2 core=3 K=1 append=3 delayed=32 used=255
+2026-12-05T21:40:48.2394829Z fixture=40 m=1 core=6 K=4 append=6 delayed=56 used=1205
+2026-12-05T21:40:48.2395104Z fixture=40 m=2 core=6 K=4 append=6 delayed=62 used=1211
+2026-12-05T21:40:48.2395378Z fixture=41 m=1 core=5 K=3 append=5 delayed=47 used=438
+2026-12-05T21:40:48.2395652Z fixture=41 m=2 core=5 K=3 append=5 delayed=52 used=443
+2026-12-05T21:40:48.2395925Z fixture=42 m=1 core=6 K=4 append=6 delayed=56 used=1216
+2026-12-05T21:40:48.2396204Z fixture=42 m=2 core=6 K=4 append=6 delayed=62 used=1222
+2026-12-05T21:40:48.2396477Z fixture=43 m=1 core=4 K=2 append=4 delayed=38 used=685
+2026-12-05T21:40:48.2396758Z fixture=43 m=2 core=4 K=2 append=4 delayed=42 used=689
+2026-12-05T21:40:48.2397036Z fixture=44 m=1 core=6 K=4 append=6 delayed=56 used=1179
+2026-12-05T21:40:48.2397312Z fixture=44 m=2 core=6 K=4 append=6 delayed=62 used=1185
+2026-12-05T21:40:48.2397591Z fixture=45 m=1 core=5 K=3 append=5 delayed=47 used=974
+2026-12-05T21:40:48.2397865Z fixture=45 m=2 core=5 K=3 append=5 delayed=52 used=979
+2026-12-05T21:40:48.2398146Z fixture=46 m=1 core=6 K=4 append=6 delayed=56 used=1324
+2026-12-05T21:40:48.2398427Z fixture=46 m=2 core=6 K=4 append=6 delayed=62 used=1330
+2026-12-05T21:40:48.2398710Z fixture=47 m=1 core=2 K=1 append=2 delayed=20 used=239
+2026-12-05T21:40:48.2398991Z fixture=47 m=2 core=2 K=1 append=2 delayed=22 used=241
+2026-12-05T21:40:48.2399396Z fixture=48 m=1 core=6 K=4 append=6 delayed=56 used=1185
+2026-12-05T21:40:48.2399678Z fixture=48 m=2 core=6 K=4 append=6 delayed=62 used=1191
+2026-12-05T21:40:48.2399978Z fixture=49 m=1 core=5 K=3 append=5 delayed=47 used=965
+2026-12-05T21:40:48.2400624Z fixture=49 m=2 core=5 K=3 append=5 delayed=52 used=970
+2026-12-05T21:40:48.2401533Z fixture=50 m=1 core=6 K=4 append=6 delayed=56 used=1109
+2026-12-05T21:40:48.2402277Z fixture=50 m=2 core=6 K=4 append=6 delayed=62 used=1115
+2026-12-05T21:40:48.2402840Z fixture=51 m=1 core=4 K=2 append=4 delayed=38 used=685
+2026-12-05T21:40:48.2403308Z fixture=51 m=2 core=4 K=2 append=4 delayed=42 used=689
+2026-12-05T21:40:48.2404233Z fixture=52 m=1 core=6 K=4 append=6 delayed=56 used=1216
+2026-12-05T21:40:48.2405017Z fixture=52 m=2 core=6 K=4 append=6 delayed=62 used=1222
+2026-12-05T21:40:48.2405803Z fixture=53 m=1 core=5 K=3 append=5 delayed=47 used=952
+2026-12-05T21:40:48.2406370Z fixture=53 m=2 core=5 K=3 append=5 delayed=52 used=957
+2026-12-05T21:40:48.2407447Z fixture=54 m=1 core=6 K=4 append=6 delayed=56 used=1270
+2026-12-05T21:40:48.2408135Z fixture=54 m=2 core=6 K=4 append=6 delayed=62 used=1276
+2026-12-05T21:40:48.2408529Z fixture=55 m=1 core=3 K=1 append=3 delayed=29 used=414
+2026-12-05T21:40:48.2408857Z fixture=55 m=2 core=3 K=1 append=3 delayed=32 used=417
+2026-12-05T21:40:48.2410198Z fixture=56 m=1 core=6 K=4 append=6 delayed=56 used=1309
+2026-12-05T21:40:48.2410855Z fixture=56 m=2 core=6 K=4 append=6 delayed=62 used=1315
+2026-12-05T21:40:48.2411645Z fixture=57 m=1 core=5 K=3 append=5 delayed=47 used=974
+2026-12-05T21:40:48.2412243Z fixture=57 m=2 core=5 K=3 append=5 delayed=52 used=979
+2026-12-05T21:40:48.2413325Z fixture=58 m=1 core=6 K=4 append=6 delayed=56 used=1270
+2026-12-05T21:40:48.2414014Z fixture=58 m=2 core=6 K=4 append=6 delayed=62 used=1276
+2026-12-05T21:40:48.2414601Z fixture=59 m=1 core=4 K=2 append=4 delayed=38 used=707
+2026-12-05T21:40:48.2415080Z fixture=59 m=2 core=4 K=2 append=4 delayed=42 used=711
+2026-12-05T21:40:48.2416228Z fixture=60 m=1 core=6 K=4 append=6 delayed=56 used=1324
+2026-12-05T21:40:48.2417026Z fixture=60 m=2 core=6 K=4 append=6 delayed=62 used=1330
+2026-12-05T21:40:48.2417886Z fixture=61 m=1 core=5 K=3 append=5 delayed=47 used=1122
+2026-12-05T21:40:48.2418545Z fixture=61 m=2 core=5 K=3 append=5 delayed=52 used=1127
+2026-12-05T21:40:48.2419853Z fixture=62 m=1 core=6 K=4 append=6 delayed=56 used=1350
+2026-12-05T21:40:48.2420672Z fixture=62 m=2 core=6 K=4 append=6 delayed=62 used=1356
+2026-12-05T21:40:48.2422596Z fixture=63 m=1 core=6 K=1 append=6 delayed=56 used=3381
+2026-12-05T21:40:48.2424026Z fixture=63 m=2 core=6 K=1 append=6 delayed=62 used=3387
+2026-12-05T21:40:48.2426128Z ok
+2026-12-05T21:40:48.2426284Z 
+2026-12-05T21:40:48.2426488Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.01s
+Separate failure: 2026-12-05T21:41:00.5426859Z AttributeError: 'NoneType' object has no attribute 'group'

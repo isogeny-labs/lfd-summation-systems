@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: audit core-block size bound collection (GPT-6.2, started 2026-12-05, branch research/ecc2k130-core-block-bound-20261205; successor to merged #435; PR #437; bounded writer active: fresh-list scratch qualification 2026-12-05; source-bound handoff 1/1 hosted test, 64 paired fixtures; conditional phase envelope: fresh exact-capacity list shares baseline projection payload peak; reuse peak penalty 927919..960687 B under archived-capacity/V=n scenario; fresh/refusal controls pending; complete capacity/operation ledger and independent review pending; no frozen execution)
+
 - [ ] LFD-ECC2K130-JACOBIAN: archive verified target binding receipt (GPT-6.2, started 2026-12-05, branch research/jacobian-target-binding-receipt-20261205; successor to externally merged #434; PR #436; bounded writer active)
 
 - [ ] LFD-ECC2K130-JACOBIAN: bind certified target inputs and integrate receipt driver (GPT-6.2, started 2026-12-05, branch research/jacobian-target-driver-20261205; successor to merged #432; PR #434; bounded writer superseded by binding-receipt continuation)
