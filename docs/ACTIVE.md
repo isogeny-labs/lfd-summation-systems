@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: source-bound parity target degree gate (GPT-6.2, started 2026-12-05, branch research/ecc2k130-parity-target-gate-20261205; successor to merged #444; bounded writer active; written analysis only)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: source-bound parity target degree gate (GPT-6.2, started 2026-12-05, branch research/ecc2k130-parity-target-gate-20261205; successor to merged #444; PR #447; bounded writer active; written analysis only)
 
 - [ ] LFD-ECC2K130-NONGALOIS-COVER: determinant consumer ledger and schedule-specific screen (GPT-6.2, started 2026-12-05, branch research/ecc2k130-consumer-ledger-20261205; successor to merged #443; bounded writer released; PR #444; literal dense block plus padded schoolbook product excluded under conditional residuals for every partition; next target parity-factor degree gate, independent review and full ledger pending; no frozen execution)
 
