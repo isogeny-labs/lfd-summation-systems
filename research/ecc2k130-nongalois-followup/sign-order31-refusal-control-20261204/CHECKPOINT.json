@@ -1024,5 +1024,59 @@
       "peak": 1
     },
     "next": "Recover source-hash-pinned fresh-list hosted receipt; compare stable phase payload and charged refusals; qualify full downstream ledger and independent review before any frozen admission."
+  },
+  "fresh_list_receipt": {
+    "pr": 443,
+    "predecessor_pr": 440,
+    "source_head": "0026babae6aac8608c4f6626ec75a96f18e66262",
+    "ownership_commit": "f68d36977a674f6df038265b6fe584af5bb5a16e",
+    "receipt": "HOSTED-FRESH-LIST-RECEIPT-47589212922.txt",
+    "run": 47589212922,
+    "job": 145891462340,
+    "step": 45,
+    "toolchain": "Rust 1.90.0",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "filtered": 12,
+    "fixtures": 64,
+    "model_rows": 128,
+    "paired_model_difference_c": true,
+    "source_blobs": [
+      "df32250cdd61f35ebabcba9c7a8e55bdcb90f512",
+      "c9e2bdf7668dbb393e8163e121ec7604089d3c6d"
+    ],
+    "source_sha256_runner": [
+      "b6a9a6c17fe44faabbd5b3b207dce09efafa27de718efeb8fc0b873b79cac090",
+      "cb0e4cdc735eec997d59bedc07ccfb14e96d8241d37ae2c9292759a440996ea2"
+    ],
+    "fresh_exact": 64,
+    "fresh_smaller": 58,
+    "fresh_equal": 6,
+    "final_payload_savings_bytes": [
+      0,
+      312
+    ],
+    "fresh_final_minus_reverse_endpoint_bytes": [
+      3,
+      27
+    ],
+    "endpoint_sufficient_inequality_witnesses": 0,
+    "conditional_residual": [
+      3368,
+      2288
+    ],
+    "overall_ci": "Python job failed separately; Lean status not established as passing",
+    "seed_manifest": [],
+    "frozen_execution": false,
+    "paid_compute": false,
+    "independent_review": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Consumer-specific minimal operation and memory ledger vs residual, or schedule-specific exclusion. Preserve frozen contracts; no frozen execution before complete admission and review."
   }
 }
