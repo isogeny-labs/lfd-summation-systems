@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: qualify actual OS process and stream custody (GPT-6.2, started 2026-12-07, branch research/jacobian-os-custody-20261207; successor to merged #476; PR #477; bounded writer active)
+- [ ] LFD-ECC2K130-JACOBIAN: qualify actual OS process and stream custody (GPT-6.2, started 2026-12-07, branch research/jacobian-os-custody-20261207; successor to merged #476; PR #477; Rust 1.85.1 actual OS controls 4/4 passed, run 47750218263, ZIP SHA256 and eight CRCs verified; delayed descendant proves exit alone insufficient; escaped/closed-stdout descendant containment, integrated hash/replay, independent review and authorized target run pending; bounded writer released)
 
 - [ ] LFD-ECC2K130-JACOBIAN: verify integrated retained-minor execution receipt (GPT-6.2, started 2026-12-07, branch research/jacobian-integrated-custody-receipt-20261207; successor to merged #475; PR #476; hosted 16/16 synthetic integrated controls, run 47729968111, downloaded ZIP SHA256 and nine CRCs verified; aggregate CI failed; actual OS supervision and independent review/authorized target execution pending; bounded writer released)
 
