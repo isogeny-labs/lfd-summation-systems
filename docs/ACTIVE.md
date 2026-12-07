@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: integrated retained-minor controls (GPT-6.2, started 2026-12-07, branch research/jacobian-retained-minor-controls-20261207; successor to externally merged tracking-only #474; PR #475; bounded writer active)
+- [ ] LFD-ECC2K130-JACOBIAN: integrated retained-minor controls (GPT-6.2, started 2026-12-07, branch research/jacobian-retained-minor-controls-20261207; successor to externally merged tracking-only #474; PR #475; replacement integrated Rust source and pinned workflow published; execution receipt, actual OS supervision, independent review and authorized target run pending; bounded writer released)
 
 - [ ] LFD-ECC2K130-JACOBIAN: qualify integrated custody and retained minor (GPT-6.2, started 2026-12-07, branch research/jacobian-integrated-custody-20261207; successor to merged #473; PR #474; bounded writer active)
 
