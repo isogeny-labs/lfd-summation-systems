@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: review genus-130 cycle kernel and norm constraints (GPT-6.2, started 2026-12-07, branch research/jacobian-cycle-kernel-review-20261207; successor to merged #488; bounded writer active)
+- [ ] LFD-ECC2K130-JACOBIAN: review genus-130 cycle kernel and norm constraints (GPT-6.2, started 2026-12-07, branch research/jacobian-cycle-kernel-review-20261207; successor to merged #488; PR #489; bounded writer active)
 
 - [ ] LFD-ECC2K130-JACOBIAN: review norm ceiling and low-degree cycle arithmetic (GPT-6.2, started 2026-12-07, branch research/jacobian-cycle-prime-degree-audit-20261207; successor to merged #487; PR #488; written prime-support proof 859a10dc66a4b8441452307a849d82ef0790f49c; D<260 excludes residue degrees 26/65/130 and primes <=31 except 19; genus-130 kernel prime powers individually 1 mod131, exceptional ell divides M only if M=ell^2; independent review, actual global cycle, authorized containment and replay pending; bounded writer released; no target dispatch)
 
