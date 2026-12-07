@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: audit local norm congruence for rational cycle certificate (GPT-6.2, started 2026-12-07, branch research/jacobian-cycle-local-norm-20261207; successor to merged #485; PR #486; written local norm proof ca33d91c96003318eca8aab6c63847818420a2ba; norm odd for D<260, even norm forces D=260 or >=466, mod 131 and 7 checks; genus-130 normalization isogeny degree equals norm; independent review, complete target cycle and actual containment/replay pending; no target dispatch; bounded writer released)
+
 - [ ] LFD-ECC2K130-JACOBIAN: record sharpened rational cycle trace certificate (GPT-6.2, started 2026-12-07, branch research/jacobian-positive-trace-checkpoint-20261207; successor to externally merged substantive #483; PR #484; written rational cycle degree gap 130 or >=233, quadratic branch >=2015, full theorem exceptions checked; independent review and authorized containment pending; no target dispatch; bounded writer released)
 - [ ] LFD-ECC2K130-JACOBIAN: review rational cycle trace and equality certificate (GPT-6.2, started 2026-12-07, branch research/jacobian-trace-review-20261207; successor to merged #484; PR #485; written Frobenius orbit gap D<260 forces single geometrically integral F2 curve, multiplicity one; 131-divisible orbit >=262; proof f5199204d22aa6fa0e1508715f91d62a39be62e6, canonical updated; external review, actual containment and target cycle degree pending; bounded writer released)
 
