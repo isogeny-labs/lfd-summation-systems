@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: reconcile missing parent custody checkpoint (GPT-6.2, started 2026-12-06, branch research/jacobian-parent-custody-recovery-20261206; successor to merged #472; bounded writer in progress; recover reported #473 artifacts before any new target execution)
+- [ ] LFD-ECC2K130-JACOBIAN: reconcile missing parent custody checkpoint (GPT-6.2, started 2026-12-06, branch research/jacobian-parent-custody-recovery-20261206; successor to merged #472; PR #473; prior reported head/run unavailable, written terminal-minor integration audit published, original custody recovery and integrated Rust controls pending; independent review and realization open; no target execution; bounded writer released)
 
 - [ ] LFD-ECC2K130-JACOBIAN: qualify pinned receipt and manifest framing (GPT-6.2, started 2026-12-06, branch research/jacobian-receipt-manifest-controls-20261206; successor to merged #471; PR #472; pinned Rust 1.85.1 receipt/manifest 4/4 controls passed, run 47710938502, seven source pins and downloaded ZIP SHA256/nine CRCs verified; external stream/status custody and independent review pending; no target execution; bounded writer released)
 
