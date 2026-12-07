@@ -87,7 +87,7 @@
   },
   "disposition": "open",
   "ownership": "bounded writer released upon evidence publication; retain draft",
-  "next": "Obtain independent review and separate admission for pinned original, literal and quotient replays; archive exact receipts; separately qualify all refusal-prefix counters before broader meter work.",
+  "next": "Obtain independent review and separate admission for pinned original, literal and quotient replays in order; archive receipts; then separately review/admit the append-only fixed rectangle prefix-word fragment and execute its exact single test. No frozen-row execution.",
   "ci_successor": {
     "pr": 406,
     "source_main": "f525e11ff26f0a74408934fd29f1011529f1c289",
@@ -1670,5 +1670,91 @@
     "executed": 0,
     "independent_review": false,
     "admission": false
+  },
+  "prefix_word_controls": {
+    "pr": 482,
+    "predecessor_pr": 468,
+    "tracking_head": "0ee1dba7a7e6e66e8481e59930eebf513d08bf14",
+    "source_main": "8ebd00f4086cffb871f55377a95c0b81a39ef44b",
+    "prior_checkpoint_blob": "498965db2eb29cbe8fe77cad4e55d252d72cb7bb",
+    "original_source_blob": "3c4d23fcf3e3d7892806e33fc9a605723615c216",
+    "fragment": "parity_quotient_prefix_word_controls.rs",
+    "fragment_blob": "92e1d7b70ff58e388037ba3cbfe846a74f674767",
+    "fragment_commit": "3d7be8c105774afc4b2d2015ec5603b6bfb0b13e",
+    "report": "PARITY-PREFIX-WORD-CONTROLS.md",
+    "report_blob": "6615baa9735dfce04632d93c8c598ffbbaf3a7fe",
+    "tests_prepared": 1,
+    "tests_executed": 0,
+    "compiled": false,
+    "seed_manifest": [],
+    "fixed_manifest": {
+      "support": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "h": [
+        1,
+        0
+      ],
+      "q": 7,
+      "k": 3,
+      "word": [
+        "POWER",
+        "POWER",
+        "POWER",
+        "ROW",
+        "DOT",
+        "DOT",
+        "ROW",
+        "DOT",
+        "DOT",
+        "ROW",
+        "DOT",
+        "DOT",
+        "GCD",
+        "WIDTH",
+        "WIDTH"
+      ],
+      "single_lane_refusals": 15,
+      "full_cap_successes": 1,
+      "mixed_lane_refusals": 2,
+      "expected_calls": 18,
+      "expected_counters": [
+        28,
+        45,
+        3,
+        3,
+        47
+      ],
+      "conservative_event_envelope": [
+        144,
+        288,
+        4608,
+        36,
+        2286
+      ]
+    },
+    "independent_review": false,
+    "scratch_admitted": false,
+    "frozen_execution": false,
+    "paid_compute": false,
+    "standing": "proposal",
+    "runtime": {
+      "model": "GPT-6.2 family",
+      "effort": "unknown",
+      "agent_cap": "unknown",
+      "peak": 1
+    },
+    "next": "Obtain independent review and separate admission for pinned original, literal and quotient replays in order; archive receipts; then separately review/admit the append-only fixed rectangle prefix-word fragment and execute its exact single test. No frozen-row execution."
   }
 }
