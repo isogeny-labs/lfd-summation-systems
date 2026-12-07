@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: review norm ceiling and low-degree cycle arithmetic (GPT-6.2, started 2026-12-07, branch research/jacobian-cycle-prime-degree-audit-20261207; successor to merged #487; PR #488; written prime-support proof 859a10dc66a4b8441452307a849d82ef0790f49c; D<260 excludes residue degrees 26/65/130 and primes <=31 except 19; genus-130 kernel prime powers individually 1 mod131, exceptional ell divides M only if M=ell^2; independent review, actual global cycle, authorized containment and replay pending; bounded writer released; no target dispatch)
+
 - [ ] LFD-ECC2K130-JACOBIAN: review local norm and genus-130 cycle certificate (GPT-6.2, started 2026-12-07, branch research/jacobian-cycle-norm-review-20261207; successor to merged #486; PR #487; strict norm ceiling M<2^121 for D<260, genus-130 normalization rational kernel trivial and differential injective; written proof b1799850baac478a5dd991d968261897d4f16875; independent review, target cycle and actual authorized containment/replay pending; no target dispatch; bounded writer released)
 
 - [ ] LFD-ECC2K130-JACOBIAN: audit local norm congruence for rational cycle certificate (GPT-6.2, started 2026-12-07, branch research/jacobian-cycle-local-norm-20261207; successor to merged #485; PR #486; written local norm proof ca33d91c96003318eca8aab6c63847818420a2ba; norm odd for D<260, even norm forces D=260 or >=466, mod 131 and 7 checks; genus-130 normalization isogeny degree equals norm; independent review, complete target cycle and actual containment/replay pending; no target dispatch; bounded writer released)
