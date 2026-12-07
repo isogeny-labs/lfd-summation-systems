@@ -1,0 +1,55 @@
+name: Jacobian actual OS custody controls
+on:
+  push:
+    branches:
+      - research/jacobian-os-custody-20261207
+    paths:
+      - '.github/workflows/jacobian-os-custody-controls.yml'
+      - 'docs/session-logs/2026-12-05-jacobian-frame-ring/tests/frame_os_custody.rs'
+permissions:
+  contents: read
+jobs:
+  custody:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Build and run bounded OS controls (not target)
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-os-custody"
+          mkdir -p "$out"
+          src='docs/session-logs/2026-12-05-jacobian-frame-ring/tests/frame_os_custody.rs'
+          git rev-parse HEAD > "$out/head.txt"
+          sha256sum "$src" > "$out/inputs.sha256"
+          test "$(git hash-object "$src")" = 'c8a097b038d3c9ba601abcba8ab5d10b28820319'
+          test "$(git rev-parse "HEAD:$src")" = 'c8a097b038d3c9ba601abcba8ab5d10b28820319'
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          uname -a >> "$out/toolchain.txt"
+          sha256sum /bin/sh "$(command -v sleep)" >> "$out/toolchain.txt"
+          s=0
+          rustc +1.85.1 --edition=2021 --test -O "$src" -o "$out/controls" > "$out/build.log" 2>&1 || s=$?
+          echo "$s" > "$out/build.status"
+          cat "$out/build.log"
+          test "$s" = 0
+          sha256sum -c "$out/inputs.sha256"
+          sha256sum "$out/controls" > "$out/binary.sha256"
+          s=0
+          (ulimit -v 524288; timeout 120s /usr/bin/time -v "$out/controls" --test-threads=1 --nocapture) > "$out/controls.log" 2>&1 || s=$?
+          echo "$s" > "$out/controls.status"
+          cat "$out/controls.log"
+          test "$s" = 0
+          grep -F 'test result: ok. 4 passed; 0 failed; 0 ignored' "$out/controls.log"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-os-custody-controls
+          path: |
+            ${{ runner.temp }}/jacobian-os-custody/*.txt
+            ${{ runner.temp }}/jacobian-os-custody/*.sha256
+            ${{ runner.temp }}/jacobian-os-custody/*.log
+            ${{ runner.temp }}/jacobian-os-custody/*.status
