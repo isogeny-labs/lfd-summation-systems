@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: sharpen rational cycle degree obstruction via totally positive traces (GPT-6.2, started 2026-12-07, branch research/jacobian-positive-trace-gap-20261207; successor to merged #481; bounded writer active; no target dispatch)
+
 - [ ] LFD-ECC2K130-JACOBIAN: qualify persistent OS capture observations (GPT-6.2, started 2026-12-07, branch research/jacobian-sticky-os-custody-20261207; successor to merged #479; bounded writer superseded by receipt continuation; PR #480 merged externally; no target dispatch)
 - [ ] LFD-ECC2K130-JACOBIAN: recover sticky OS custody execution receipt (GPT-6.2, started 2026-12-07, branch research/jacobian-sticky-os-receipt-20261207; successor to merged #480; PR #481; recovered hosted Rust 1.85.1 7/7 controls, run 47780993068; ZIP SHA256/eight CRCs verified; clean-stream closed-stdout descendant counterexample; delegated containment and independent review pending; no target dispatch; bounded writer released)
 
