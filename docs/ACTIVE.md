@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
-- [ ] LFD-ECC2K130-JACOBIAN: audit degree-260 higher-genus quotient and descent (GPT-6.2, started 2026-12-07, branch research/jacobian-degree260-genus-20261207; successor to merged #492; bounded writer active; no target dispatch)
+- [ ] LFD-ECC2K130-JACOBIAN: audit degree-260 higher-genus quotient and descent (GPT-6.2, started 2026-12-07, branch research/jacobian-degree260-genus-20261207; successor to merged #492; PR #493; bounded writer active; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: audit sub-260 Hermitian classification and global cycle certificate (GPT-6.2, started 2026-12-07, branch research/jacobian-hermitian-proof-audit-20261207; successor to merged #491; PR #492; boundary proof 91bcc31ae1921200cacdb7d6d19eade93f10241e: D=260 forces T=2; D=261 impossible; complete rational single cycle of D=260 and genus-130 normalization implies polarized realization via ordinary F/V kernels; independent review, target cycle/degree/genus and authorized containment/replay pending; bounded writer released; no target dispatch)
 
