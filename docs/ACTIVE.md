@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: qualify capture-to-replay gate (GPT-6.2, started 2026-12-07, branch research/jacobian-capture-gate-20261207; successor to merged #478; PR #479; hosted Rust 1.85.1 19/19 synthetic integrated tests, run 47772750172, six source pins and ZIP SHA256/ten CRCs verified; sticky timeout/loss gate and exact-cap matched controls qualified; real OS sticky observation, delegated containment, independent review and target run pending; bounded writer released)
+
 - [ ] LFD-ECC2K130-JACOBIAN: audit descendant containment and finalized stream boundary (GPT-6.2, started 2026-12-07, branch research/jacobian-containment-boundary-20261207; successor to merged #477; PR #478; deductive exact-cap suffix-loss composition counterexample and conditional cgroup boundary; local delegation read-only, no Rust/target execution; next explicit EOF/overflow gate qualification on authorized delegated runner, independent review pending; bounded writer released)
 
 - [ ] LFD-ECC2K130-JACOBIAN: qualify actual OS process and stream custody (GPT-6.2, started 2026-12-07, branch research/jacobian-os-custody-20261207; successor to merged #476; PR #477; Rust 1.85.1 actual OS controls 4/4 passed, run 47750218263, ZIP SHA256 and eight CRCs verified; delayed descendant proves exit alone insufficient; escaped/closed-stdout descendant containment, integrated hash/replay, independent review and authorized target run pending; bounded writer released)
