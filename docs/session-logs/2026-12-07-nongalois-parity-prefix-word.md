@@ -1,0 +1,3 @@
+# LFD-ECC2K130-NONGALOIS-COVER prefix-word controls
+
+PR #482 successor to merged #468. Fixed rectangle first-hit prefix lemma and separate deterministic Rust fragment prepared: 15 single-lane refusal positions, one full-cap success, two mixed-lane refusals, expected aggregate [28,45,3,3,47]. Fragment blob 92e1d7b70ff58e388037ba3cbfe846a74f674767; report blob 6615baa9735dfce04632d93c8c598ffbbaf3a7fe; checkpoint blob 67837caaa2e2b6b1c7d1c13b3fae8d97ed3cb229. Zero executable tests, no independent review/admission, no frozen execution or change in standing. Next review/admit prior three replays in order and separately admit concatenation for exact prefix test. Bounded preparation writer released at final evidence publication.
