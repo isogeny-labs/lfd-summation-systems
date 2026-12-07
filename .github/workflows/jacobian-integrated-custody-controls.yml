@@ -1,0 +1,67 @@
+name: Jacobian integrated retained-minor controls
+on:
+  push:
+    branches:
+      - research/jacobian-retained-minor-controls-20261207
+    paths:
+      - '.github/workflows/jacobian-integrated-custody-controls.yml'
+      - 'docs/session-logs/2026-12-05-jacobian-frame-ring/tests/frame_integrated_custody.rs'
+      - 'docs/session-logs/2026-12-05-jacobian-frame-ring/tests/support/frame_witness_generator.rs'
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Build and qualify independent small witnesses only
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-integrated-custody"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/head.txt"
+          cd docs/session-logs/2026-12-05-jacobian-frame-ring
+          sha256sum Cargo.toml Cargo.lock src/lib.rs tests/frame_integrated_custody.rs tests/support/frame_witness_generator.rs > "$out/inputs.sha256"
+          check_pin() {
+            local path="$1" expected="$2" actual tree
+            actual="$(git hash-object "$path")"
+            tree="$(git rev-parse "HEAD:$(git rev-parse --show-prefix)$path")"
+            printf '%s expected=%s worktree=%s tree=%s\n' "$path" "$expected" "$actual" "$tree" | tee -a "$out/pins.txt"
+            test "${#expected}" = 40
+            test "$tree" = "$expected"
+            test "$actual" = "$expected"
+          }
+          check_pin 'Cargo.toml' '8269ab07c2dcde44c861a1fab80af98f353c40c4'
+          check_pin 'src/lib.rs' 'd310a94c22cf7c105c5f660e37a0a031d47523f3'
+          check_pin 'Cargo.lock' '89e181e5d6589a3a95dbb77cd5baec8c8967b148'
+          check_pin 'tests/frame_integrated_custody.rs' '8aa73545488ab197efdf437423350518733e4b58'
+          check_pin 'tests/support/frame_witness_generator.rs' '8f4f7d2b5d8faba224ce6a67c52e4eb91338b73e'
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          cargo +1.85.1 --version >> "$out/toolchain.txt"
+          sha256sum --version >> "$out/toolchain.txt"
+          sha256sum "$(command -v sha256sum)" >> "$out/toolchain.txt"
+          s=0
+          cargo +1.85.1 test --release --locked --test frame_integrated_custody --no-run > "$out/build.log" 2>&1 || s=$?
+          echo "$s" > "$out/build.status"
+          cat "$out/build.log"
+          test "$s" = 0
+          sha256sum -c "$out/inputs.sha256"
+          mapfile -t bins < <(find target/release/deps -maxdepth 1 -type f -executable -name 'frame_integrated_custody-*')
+          test "${#bins[@]}" = 1
+          sha256sum "${bins[0]}" > "$out/binary.sha256"
+          s=0
+          (ulimit -v 524288; timeout 120s /usr/bin/time -v "${bins[0]}" --test-threads=1 --nocapture) > "$out/controls.log" 2>&1 || s=$?
+          echo "$s" > "$out/controls.status"
+          cat "$out/controls.log"
+          test "$s" = 0
+          grep -F 'test result: ok. 16 passed; 0 failed; 0 ignored' "$out/controls.log"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-integrated-custody-controls
+          path: ${{ runner.temp }}/jacobian-integrated-custody/
