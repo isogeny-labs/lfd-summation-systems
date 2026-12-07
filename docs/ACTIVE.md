@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: prepare exact mixed-cap prefix-word controls (GPT-6.2, started 2026-12-07, branch research/ecc2k130-parity-prefix-word-20261207; successor to merged #468; bounded writer active; preparation only, no scratch dispatch)
+
 - [ ] LFD-ECC2K130-JACOBIAN: qualify persistent OS capture observations (GPT-6.2, started 2026-12-07, branch research/jacobian-sticky-os-custody-20261207; successor to merged #479; bounded writer active; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: qualify capture-to-replay gate (GPT-6.2, started 2026-12-07, branch research/jacobian-capture-gate-20261207; successor to merged #478; PR #479; hosted Rust 1.85.1 19/19 synthetic integrated tests, run 47772750172, six source pins and ZIP SHA256/ten CRCs verified; sticky timeout/loss gate and exact-cap matched controls qualified; real OS sticky observation, delegated containment, independent review and target run pending; bounded writer released)
