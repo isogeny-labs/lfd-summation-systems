@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: review fixed cyclotomic-field cycle branch (GPT-6.2, started 2026-12-07, branch research/jacobian-cycle-fixed-root-lattice-20261207; successor to merged #489; bounded writer active)
+- [ ] LFD-ECC2K130-JACOBIAN: review fixed cyclotomic-field cycle branch (GPT-6.2, started 2026-12-07, branch research/jacobian-cycle-fixed-root-lattice-20261207; successor to merged #489; PR #490; bounded writer active)
 
 - [ ] LFD-ECC2K130-JACOBIAN: review genus-130 cycle kernel and norm constraints (GPT-6.2, started 2026-12-07, branch research/jacobian-cycle-kernel-review-20261207; successor to merged #488; PR #489; written relative ramification bound 97cb39380dae22adcae5c9af98fda8cd3a042a94; T outside real cyclotomic subfield: M<2^72 when D<260, M<2^33 at D=233; fixed branch D even and M square; independent review, complete target cycle and authorized containment/replay pending; no target dispatch; bounded writer released)
 
