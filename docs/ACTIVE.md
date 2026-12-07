@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: record sharpened rational cycle trace certificate (GPT-6.2, started 2026-12-07, branch research/jacobian-positive-trace-checkpoint-20261207; successor to externally merged substantive #483; bounded writer active; no target dispatch)
+- [ ] LFD-ECC2K130-JACOBIAN: record sharpened rational cycle trace certificate (GPT-6.2, started 2026-12-07, branch research/jacobian-positive-trace-checkpoint-20261207; successor to externally merged substantive #483; PR #484; written rational cycle degree gap 130 or >=233, quadratic branch >=2015, full theorem exceptions checked; independent review and authorized containment pending; no target dispatch; bounded writer released)
 
 - [ ] LFD-ECC2K130-JACOBIAN: sharpen rational cycle degree obstruction via totally positive traces (GPT-6.2, started 2026-12-07, branch research/jacobian-positive-trace-gap-20261207; successor to merged #481; PR #483 externally merged substantive proof; writer superseded by checkpoint continuation; no target dispatch)
 
