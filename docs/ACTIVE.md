@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-NONGALOIS-COVER: prepare exact mixed-cap prefix-word controls (GPT-6.2, started 2026-12-07, branch research/ecc2k130-parity-prefix-word-20261207; successor to merged #468; bounded writer active; preparation only, no scratch dispatch)
+- [ ] LFD-ECC2K130-NONGALOIS-COVER: prepare exact mixed-cap prefix-word controls (GPT-6.2, started 2026-12-07, branch research/ecc2k130-parity-prefix-word-20261207; successor to merged #468; PR #482; bounded writer active; preparation only, no scratch dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: qualify persistent OS capture observations (GPT-6.2, started 2026-12-07, branch research/jacobian-sticky-os-custody-20261207; successor to merged #479; bounded writer active; no target dispatch)
 
