@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: review nonfixed-field Hermitian circulant obstruction (GPT-6.2, started 2026-12-07, branch research/jacobian-hermitian-cycle-review-20261207; successor to merged #490; bounded writer active; no target dispatch)
+
 - [ ] LFD-ECC2K130-JACOBIAN: review fixed cyclotomic-field cycle branch (GPT-6.2, started 2026-12-07, branch research/jacobian-cycle-fixed-root-lattice-20261207; successor to merged #489; PR #490; written fixed-field classification 93c57cf638d9508661cd17b366cb6769001087ca: D<260 forces T=1 or D=258 and T=2+zeta^k+zeta^-k, M=1; actual rational cycle in second branch gives polarized Jacobian via integral unit square root; independent review, target cycle and authorized containment/replay pending; no target dispatch; bounded writer released)
 
 - [ ] LFD-ECC2K130-JACOBIAN: review genus-130 cycle kernel and norm constraints (GPT-6.2, started 2026-12-07, branch research/jacobian-cycle-kernel-review-20261207; successor to merged #488; PR #489; written relative ramification bound 97cb39380dae22adcae5c9af98fda8cd3a042a94; T outside real cyclotomic subfield: M<2^72 when D<260, M<2^33 at D=233; fixed branch D even and M square; independent review, complete target cycle and authorized containment/replay pending; no target dispatch; bounded writer released)
