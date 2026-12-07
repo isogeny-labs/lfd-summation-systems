@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: audit descendant containment and finalized stream boundary (GPT-6.2, started 2026-12-07, branch research/jacobian-containment-boundary-20261207; successor to merged #477; bounded writer in progress)
+- [ ] LFD-ECC2K130-JACOBIAN: audit descendant containment and finalized stream boundary (GPT-6.2, started 2026-12-07, branch research/jacobian-containment-boundary-20261207; successor to merged #477; PR #478; deductive exact-cap suffix-loss composition counterexample and conditional cgroup boundary; local delegation read-only, no Rust/target execution; next explicit EOF/overflow gate qualification on authorized delegated runner, independent review pending; bounded writer released)
 
 - [ ] LFD-ECC2K130-JACOBIAN: qualify actual OS process and stream custody (GPT-6.2, started 2026-12-07, branch research/jacobian-os-custody-20261207; successor to merged #476; PR #477; Rust 1.85.1 actual OS controls 4/4 passed, run 47750218263, ZIP SHA256 and eight CRCs verified; delayed descendant proves exit alone insufficient; escaped/closed-stdout descendant containment, integrated hash/replay, independent review and authorized target run pending; bounded writer released)
 
