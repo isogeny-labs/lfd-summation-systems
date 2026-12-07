@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: qualify integrated custody and retained minor (GPT-6.2, started 2026-12-07, branch research/jacobian-integrated-custody-20261207; successor to merged #473; bounded writer active)
+- [ ] LFD-ECC2K130-JACOBIAN: qualify integrated custody and retained minor (GPT-6.2, started 2026-12-07, branch research/jacobian-integrated-custody-20261207; successor to merged #473; PR #474; bounded writer active)
 
 - [ ] LFD-ECC2K130-JACOBIAN: reconcile missing parent custody checkpoint (GPT-6.2, started 2026-12-06, branch research/jacobian-parent-custody-recovery-20261206; successor to merged #472; PR #473; prior reported head/run unavailable, written terminal-minor integration audit published, original custody recovery and integrated Rust controls pending; independent review and realization open; no target execution; bounded writer released)
 
