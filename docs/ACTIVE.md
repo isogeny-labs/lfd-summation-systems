@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: audit Prym base-polynomial constraints (GPT-6.2, started 2026-12-07, branch research/jacobian-prym-base-polynomial-gate-20261208; successor to merged #499; bounded written proof only; no target dispatch)
+
 - [ ] LFD-ECC2K130-JACOBIAN: complete degree-260 conjugate component descent (GPT-6.2, started 2026-12-07, branch research/jacobian-degree260-orbit-descent-20261208; successor to frozen #498; PR #499; proof 33cf47713f0e1e3c644edcc551f4e5453e785fc9; conjugate-pair descent gap closed conditionally by canonical twist exclusion; all complete rational cycles D<=260 certify realization except possibly single integral Prym g=260/261; independent review, actual cycle, general Prym base and authorized containment/replay pending; bounded writer released; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: audit base-independent Prym Weil constraints (GPT-6.2, started 2026-12-07, branch research/jacobian-prym-base-obstruction-20261208; successor to merged #497; superseded by orbit-descent successor; writer released; written proof only; no target dispatch)
