@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: audit candidate Prym character and class-field constraints (GPT-6.2, started 2026-12-07, branch research/jacobian-prym-character-audit-20261207; successor to merged #495; bounded writer active; no target dispatch)
+
 - [ ] LFD-ECC2K130-JACOBIAN: audit prescribed Prym zeta closed-place constraints (GPT-6.2, started 2026-12-07, branch research/jacobian-prym-closed-place-audit-20261207; successor to merged #494; PR #495; written proof a46d7ac5f3f7feb170db5e430e442ccf1653a2cb: exact split/inert closed-place recursion and extension-fiber bound exclude five hypothetical Prym base isogeny types; both configurations and general realization open; independent review, actual global cycle and authorized containment/replay pending; bounded writer released; no target dispatch)
 - [ ] LFD-ECC2K130-JACOBIAN: audit degree-260 complementary Frobenius module (GPT-6.2, started 2026-12-07, branch research/jacobian-degree260-complement-20261207; successor to merged #493; PR #494; written proof 713c55803e081ec2661398fa9b9b6af5228697cf: higher-genus single rational D=260 cycle forces ordinary nonhyperelliptic Prym double cover of genus 260/130 with one rational simple wild branch or 261/131 etale; independent review, actual cycle, containment/replay pending; bounded writer released; no target dispatch)
 
