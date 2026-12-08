@@ -16,7 +16,9 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: audit ramified Prym low-gonality boundary (GPT-6.2, started 2026-12-08, branch research/jacobian-prym-ramified-pencil-20261208; successor to merged #505; bounded writer in progress; no target dispatch)
+- [ ] LFD-ECC2K130-JACOBIAN: ramified bigonal exclusion (GPT-6.2, started 2026-12-08, branch research/jacobian-prym-bigonal-recovery-20261208; successor to merged tracking-only #506; bounded writer in progress; no target dispatch)
+
+- [ ] LFD-ECC2K130-JACOBIAN: audit ramified Prym low-gonality boundary (GPT-6.2, started 2026-12-08, branch research/jacobian-prym-ramified-pencil-20261208; successor to merged #505; PR #506 externally merged tracking-only; superseded by bigonal recovery; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: audit characteristic-two trigonal Prym realization certificate (GPT-6.2, started 2026-12-08, branch research/jacobian-prym-trigonal-certificate-20261208; successor to merged #504; PR #505; proof 9a0874372be96c9d68e3d45c32b47990a9ea80d6; etale Prym base gonality <=3 suffices for polarized realization, non-Jacobian exception needs gonality >=4; ramified/general realization open, independent review and global cycle/authorized containment-replay pending; bounded writer released; no target dispatch)
 - [ ] LFD-ECC2K130-JACOBIAN: audit extension-field automorphism rigidity of virtual Prym base (GPT-6.2, started 2026-12-07, branch research/jacobian-prym-extension-rigidity-20261208; successor to merged #503; PR #504; proof 7418a72c34ced8a2de67960393d68ca12ffa7478; conditional geometric Aut(Q)=1 and Aut(C)=C2; independent review, actual global cycle and authorized containment/replay pending; general realization and both Prym cases open; bounded writer released; no target dispatch)
