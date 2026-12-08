@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: certify Prym character uniqueness and finite trace gate (GPT-6.2, started 2026-12-07, branch research/jacobian-prym-character-results-20261207; successor to tracking-only merged #496; bounded writer active; no target dispatch)
+- [ ] LFD-ECC2K130-JACOBIAN: certify Prym character uniqueness and finite trace gate (GPT-6.2, started 2026-12-07, branch research/jacobian-prym-character-results-20261207; successor to tracking-only merged #496; PR #497; proof 07ba05e0660d635a1a7f8ccc599409f824d49302; unique class-field characters up to constant twist and exact 130-trace gate; candidate elliptic quotient character; actual Q, independent review, global cycle and containment/replay pending; bounded writer released; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: audit candidate Prym character and class-field constraints (GPT-6.2, started 2026-12-07, branch research/jacobian-prym-character-audit-20261207; successor to merged #495; tracking-only #496 externally merged; superseded by results successor; writer released; no target dispatch)
 
