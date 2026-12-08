@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: ramified bigonal exclusion (GPT-6.2, started 2026-12-08, branch research/jacobian-prym-bigonal-recovery-20261208; successor to merged tracking-only #506; bounded writer in progress; no target dispatch)
+- [ ] LFD-ECC2K130-JACOBIAN: ramified bigonal exclusion (GPT-6.2, started 2026-12-08, branch research/jacobian-prym-bigonal-recovery-20261208; successor to merged tracking-only #506; PR #507; proof e499ee1ca129b1e3dbf17e1d804370c6fce6688e; conditional ramified hyperelliptic base excluded by wild bigonal construction; remaining gonality >=3; independent review/global cycle and authorized containment-replay pending; bounded writer released; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: audit ramified Prym low-gonality boundary (GPT-6.2, started 2026-12-08, branch research/jacobian-prym-ramified-pencil-20261208; successor to merged #505; PR #506 externally merged tracking-only; superseded by bigonal recovery; no target dispatch)
 
