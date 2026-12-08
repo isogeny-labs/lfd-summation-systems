@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
+- [ ] LFD-ECC2K130-JACOBIAN: audit surviving virtual Prym base (GPT-6.2, started 2026-12-07, branch research/jacobian-prym-virtual-base-screen-20261208; successor to merged #500; bounded writer active; exact arithmetic only; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: audit Prym base-polynomial constraints (GPT-6.2, started 2026-12-07, branch research/jacobian-prym-base-polynomial-gate-20261208; successor to merged #499; PR #500; proof 762ca46e45254821770dcf451e004c1c5cacdc6b; full inert/split integrality automatic under mod-2 Weil condition, all degrees >=20 positive, finite 1..19 screen; general realization and both Prym branches open; independent review, global cycle and authorized containment/replay pending; bounded writer released; no target dispatch)
 
