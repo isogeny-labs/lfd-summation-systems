@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: reducedness and Abel incidence audit (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-incidence-reducedness-20261209; successor to merged #516; bounded writer in progress; written geometry only; no target dispatch)
+- [ ] LFD-ECC2K130-JACOBIAN: reducedness and Abel incidence audit (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-incidence-reducedness-20261209; successor to merged #516; PR #517; bounded writer in progress; written geometry only; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: evaluation incidence multiplicities (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-evaluation-incidence-20261209; successor to merged #515; PR #516; proof b3a00030f1a888a91c6bbd177e156bf975cf4aa2; conditional norm-polynomial trace conormal and exact simple-zero criterion; next rule out incidence supported on trace equality or corank >=2; independent review/global cycle/authorized containment-replay pending; bounded writer released; written proof only; no target dispatch)
 
