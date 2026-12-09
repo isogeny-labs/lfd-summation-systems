@@ -16,7 +16,9 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: audit doubled theta fiber (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-doubled-theta-20261209; successor to merged #510; PR #511; bounded writer in progress; no target dispatch)
+- [ ] LFD-ECC2K130-JACOBIAN: certify branch-point twist interpolation (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-branch-twist-20261209; successor to externally closed tracking-only #511; bounded writer in progress; no target dispatch)
+
+- [ ] LFD-ECC2K130-JACOBIAN: audit doubled theta fiber (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-doubled-theta-20261209; successor to merged #510; PR #511; tracking-only externally closed; superseded by focused proof successor; no target dispatch; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: audit fixed theta incidence (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-theta-incidence-20261209; successor to merged #509; PR #510; proof d21882b8df0b167056a378ca2e357e47ca7d12e7; conditional W stable, Segre >=86, shared theta only if doubled; next char-2 doubled-theta fiber and transversality; independent review, global cycle and authorized containment/replay pending; bounded writer released; no target dispatch)
 
