@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: residual theta series audit (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-residual-series-20261209; successor to externally merged #518; recover canonical checkpoint and audit residual-series geometry; bounded writer in progress; written proof only; no target dispatch)
+
 - [ ] LFD-ECC2K130-JACOBIAN: polynomial interpolation incidence audit (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-incidence-polynomial-20261209; successor to externally merged tracking-only #517; bounded writer in progress; written proof only; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: reducedness and Abel incidence audit (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-incidence-reducedness-20261209; successor to merged #516; PR #517; tracking-only externally merged; superseded by polynomial incidence audit; writer released; written geometry only; no target dispatch)
