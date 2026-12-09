@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: audit fixed theta incidence (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-theta-incidence-20261209; successor to merged #509; bounded writer in progress; no target dispatch)
+- [ ] LFD-ECC2K130-JACOBIAN: audit fixed theta incidence (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-theta-incidence-20261209; successor to merged #509; PR #510; bounded writer in progress; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: even Prym theta fixed singularity audit (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-even-theta-20261209; successor to merged #508; PR #509; proof aa46f3628ce1162942c37f7f6b31fa0089ba527e; fixed singular scheme exact, dimension >=128, transverse normal cross rank <=2; next shared component/transversality for W; independent review, global cycle and authorized containment/replay pending; bounded writer released; no target dispatch)
 
