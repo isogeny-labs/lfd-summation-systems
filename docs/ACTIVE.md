@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: evaluation incidence multiplicities (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-evaluation-incidence-20261209; successor to merged #515; writer in progress; written geometry only; no target dispatch)
+- [ ] LFD-ECC2K130-JACOBIAN: evaluation incidence multiplicities (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-evaluation-incidence-20261209; successor to merged #515; PR #516; writer in progress; written geometry only; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: Abel-curve theta incidence certificate (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-abel-slice-20261209; successor to externally review-frozen tracking-only #514; PR #515; proof df228c3a47bb0d2475b1d46765c87054f39cecc1; conditional general Abel slice degree-260 evaluation determinant supported on ordinary smooth theta, h0(WL)=1 or 2; old interpolation family contained in singular ordinary theta; next simple zero or forced multiplicities; independent review/global cycle/authorized containment-replay pending; bounded writer released; written proof only; no target dispatch)
 
