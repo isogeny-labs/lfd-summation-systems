@@ -1,0 +1,35 @@
+# LFD-ECC2K130-JACOBIAN: rational parity pullback small-field fiber gate
+
+2026-12-08 UTC. Conditional written necessary conditions, not a construction or nonexistence proof.
+
+## Run report / preflight
+
+Live main 41ad97ccf866407941241bcf9eba9f5645183a52; root AGENTS blob 16dce767a08cc83c1157f1f9f2465051ba118615; scoped docs/AGENTS.md and docs/session-logs/AGENTS.md returned 404. Read goal_brief.py, canonical note on main and #508 head cd1e0b2eedb8aaceca0041e75ae0d0424d526ffb, connected parity report blob 6f3343bd518bad6af9f8f8b7bc2457225bce00b0 and #495 report blob 057f106bd198ea2a14e765c6ef42ad4c92c02c11. #165/#168/#173 merged; open same-lead search returned #508, writer explicitly released. Reused draft #508 and recorded tracking commit f8a84c63d7a5d572ea8f0990dabe6660356c4c9d. Workspace AGENTS read and #432 draft inspected. Live workspace search located jacobian-recovery.md; dedicated research-KB/atlas service and agent/effort overrides not exposed. Model GPT-6.2, exact served build, effort, provider session ID and concurrency cap unknown; peak one coordinator, no delegated workers. Written symbolic proof and hand controls only, no new scientific computation, random inputs, target dispatch, timed experiments or aggregate CI. No frozen contracts changed.
+
+## Proposition
+
+Assume the rational pullback alternative of #508 connected parity report: f:Q->P1 is a rational separable cubic pencil, B->P1 is a rational quadratic Artin–Schreier parity cover with a unique rational branch t0 of different 2, and C is the normalization of Q times_P1 B. At t0 the Q fiber is P+2R, with P and R distinct rational points, and the geometric quadratic local field at R agrees with B. Assume #494 and #495, in particular N_C(n)-N_Q(n)=delta_n with (delta_1,delta_2,delta_3)=(-1,-3,5). Then exactly three small-field profiles remain as necessary conditions. Let t+ and t- denote the other two rational points of P1, split and inert respectively in B. Let u be the unique degree-two closed place on P1. The table uses geometric fiber type together with residue behavior.
+
+| case | fiber t+ | fiber t- | fiber u over F4 | R in C/Q over F2 | N_Q(1), N_Q(2) | allowed N_Q(3) |
+|---|---|---|---|---|---|---|
+| I | irreducible cubic | irreducible cubic | rational 2+1 ramified | inert | 2,6 | 14 or 20 |
+| II | one triple point | one triple point | three distinct rational | inert | 4,10 | 10 or 16 |
+| III | irreducible cubic | rational 2+1 ramified | three distinct rational | split | 4,10 | 10,16 or 22 |
+
+In all cases N_C(2)=2N_Q(1)-1, the #495 quadratic-extension bound is attained exactly, and every degree-two closed place of Q is inert in C/Q. No case is claimed geometrically realizable.
+
+## Proof
+
+The pencil and parity cover descend as in #508; t0 and P are rational and the residual double point R is also rational (the geometric residual support is unique). Since B has genus zero and a rational branch point, it is P1 over F2. Over F2 it has three points: one lies above t0, two above exactly one of the other two rational t values. Over F4 both t+ and t- split, accounting for four points of B in addition to the branch point. B has exactly five F4 points, so both conjugate points of degree two are inert. The branch P contributes zero to delta_n; R is geometrically unramified in C/Q and has two rational lifts over F4, giving contribution +1 to delta_2. At all other fibers C/Q is the base change of an etale quadratic cover, and rational points contribute +1 at split t, -1 at inert t. This also holds if f is ramified there: etale base change is normal over the smooth source.
+
+Let a,b be the numbers of F4 points of Q above t+,t- respectively, and k the number above either geometric point of u (equal by Frobenius). Then -3=1+a+b-2k, so 2k=4+a+b. Since a,b>=0 and k<=3, a+b is either 0 or 2. Exhaust the cubic fiber partitions: distinct points have residue pattern 3, 2+1, or 1+1+1, giving (N1,N2,N3) per rational fiber (0,0,3),(1,3,1),(3,3,3); a ramified double plus simple point gives (2,2,2); a triple point gives (1,1,1). The multiplicities and degrees sum to 3; ramified supports of unequal multiplicity are rational. Consequently in the permitted range a,b<=2 the F2 counts equal the F4 counts. Let epsilon=-1 for R inert and +1 for R split. The delta_1 equation is -1=epsilon+a-b. If a+b=0 this forces epsilon=-1,k=2. If a+b=2 the possibilities (a,b)=(1,1),(0,2) yield epsilon=-1,+1 respectively; (2,0) would require epsilon=-3, impossible. The F4 fiber k=2 is necessarily rational double plus simple (a degree-three divisor cannot have exactly two rational support points otherwise), while k=3 means three distinct rational points. Thus the three rows follow and Q1=2+a+b, Q2=2+a+b+2k=6+2(a+b), so Q2=2Q1+2. Substitution of delta_2=-3 gives the equality on C. For any degree-two closed place of Q split in C, its four F4 lifts would be disjoint from the already counted lifts of rational Q points, contradicting equality. Equivalently the #495 recursion yields S2=0.
+
+For n=3 the two degree-three closed places of P1 consist of one split and one inert in B: B(F8)=9, the branch contributes one, the split rational t+ contributes two, and the remaining six lifts require exactly one split degree-three place. Let x,y in {0,1,2,3} be the F8 points of Q per geometric t above these split and inert degree-three places. In cases I/II, the difference contributed to delta_3 by rational t fibers (including R) is -1, hence 5=-1+3(x-y), so x-y=2 and (x,y)=(2,0),(3,1). The rational-t contribution to Q3 is 8 in case I and 4 in case II. In case III it is 7 and the rational-t delta_3 contribution is +1+3-2=2; x-y=1, with (1,0),(2,1),(3,2). Adding 3(x+y) gives the displayed Q3 sets. No assumption on the integral Weil polynomial of Q was used beyond the inherited delta values.
+
+## Exact hand controls and scope
+
+Positive formal controls I: (a,b,k,epsilon)=(0,0,2,-1), II=(1,1,3,-1), III=(0,2,3,+1) give delta1=-1 and delta2=-3; (2,0,3,-3) is a negative control rejected at R. A rational 1+2 unramified fiber gives N2=3 and cannot occur at t+ or t- in any row. For n=3 choose (x,y)=(2,0),(3,1),(1,0) respectively to obtain delta3=5. These are matched numerical fiber profiles, not actual curves. In case I the ramified u contributes four F4 points with no rational points over F2; in cases II/III it contributes six. Equality C2=3 or 7 matches the exact rational-lift count. The three profiles satisfy the inherited low-degree positivity gate; they do not yield an obstruction to the entire rational pullback branch. No independent reviewer, Rust test, target geometry or aggregate CI executed. General realization remains open.
+
+## Open threads
+
+Next: check higher-degree fiber patterns against the prescribed anti-invariant traces and the discriminant quadratic resolvent of the cubic pencil, or seek a geometric obstruction to the remaining three profiles. Independent review of #508 and earlier incidence/polarization proofs, actual global theta-dual cycle and authorized containment/replay remain open. No standing change, no merge requested.

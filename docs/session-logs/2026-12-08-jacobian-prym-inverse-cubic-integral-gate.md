@@ -1,0 +1,29 @@
+# LFD-ECC2K130-JACOBIAN: integral point-count gate for inverse cubics
+
+2026-12-08 UTC. Conditional written negative result; not an exclusion of the original rational parity pullback or the general Jacobian locus.
+
+## Preflight and run report
+
+Main 41ad97ccf866407941241bcf9eba9f5645183a52; root AGENTS blob 16dce767a08cc83c1157f1f9f2465051ba118615, goal_brief.py 3a3e94b050f1960a7ea721aea729f582f8885dfd; scoped docs/AGENTS.md and docs/session-logs/AGENTS.md returned 404. #165/#168/#173 merged; sole matching open draft #508 at 5346fa2a9fe15ca83b2a65e48cd0f2946319b8d5, prior writer released. Read live canonical blob edb9010953152ec683c12eaba0d6b08cf7268b63, fiber gate 9dc6fe52594dc6570a1826509e39d822c12184ce, mod-3 proof 892a9acaced2f8735e2e5e49e2cfbe2b8a31af76 and inverse cubic proof a6629be917cd6d405e9ad1ec2d479b238f9a6c27. Acquired same-lead ownership in ACTIVE-only commit a5ebedbb655c0272c482157d0f4e5c22e2ec7687. Workspace #432 open draft ae0a77fc32cfc4ba567667dd9eacf29bc67b5c32; workspace AGENTS and index read. Research-kb README 5fe9157330e77dd0cecf18aa7a2b8a2b2d8e761f accessible, no dedicated KB/atlas or agent controls exposed; standalone lead-atlas and attempted docs/jacobian-recovery.md lookup returned 404. Earlier theta custody not promoted. GPT-6.2; exact build, effort, provider session ID and concurrency cap unknown; peak one coordinator, zero delegates. Written arithmetic and permutation controls only; no Rust execution, random trial, target dispatch, actual target curve, independent review or aggregate CI. No frozen-contract changes.
+
+## Proposition
+
+Assume the preceding conditional fiber and inverse cubic certificates. In case I, **every** geometrically connected separable genus-130 cubic X over F2 with discriminant cover H' over the specified P1 (not just the two constructed via residue lifting) has
+
+    (N_X(1), N_X(2)) in {(2,8),(5,11)}.
+
+In particular X has exactly three degree-two closed points, whereas the target A has virtual (N_A(1),N_A(2))=(2,2) and zero degree-two points. Neither conditional inverse cubic can have J(X) isogenous to A over F2, much less realize its principal polarization. In case III the preceding genus bound already excludes genus-130 inverse cubics with this H'. This closes only the inverse cubic realization subroute with the specified discriminant cover; Q itself and the general realization remain open.
+
+## Proof
+
+The prior genus identity g(X)=129+r and no stable order-three line over F2 imply r>=1, with r=1 for genus 130. The sole totally ramified value is rational and inert in H': conjugation of its tame C3 inertia by arithmetic Frobenius acts as squaring, hence its sign is odd. Case I has precisely two inert rational values t0,t-; the third t+ is split, and the unique degree-two place u is ramified in H'. The total value must be one of t0,t-. At that value the single geometric point is necessarily rational, contributing (1,1) to N_X(1),N_X(2). At the other inert rational value there is no total ramification and H' is unramified. Inertia must be trivial: the only nontrivial allowable inertia in S3 is C2 or C3, with C2 ramifying the sign cover and C3 giving total ramification. Thus the odd Frobenius permutes the three sheets as a transposition, giving (1,3) points over F2,F4. At t+ inertia is again trivial, and even Frobenius is either identity or a 3-cycle; it contributes (3,3) or (0,0) respectively. At u, sign ramification implies C2 inertia; its orbits on the three sheets have lengths 2 and 1. These two orbits have distinct sizes, so residue Frobenius over F4 preserves both: each of the two geometric values over u contributes exactly two F4 points and no F2 points. This remains true for wild transposition inertia, since the claim is about its orbits and not its different exponent. All F4 points of X lie above these five F4 values of P1, so summing gives exactly (2,8) or (5,11). Both yield (N_X(2)-N_X(1))/2=3. Target values follow from inherited exact traces 1 and 3: 3-1=2, 5-3=2. The mismatch at n=2 alone disproves integral numerator equality. Both formal pairs are congruent to (2,2) modulo 3, so this is genuinely stronger than that gate. The argument assumes no global existence of H' or X and uses no guessed Frobenius at t+.
+
+The elementary split-type fact is the sign character of S3 acting on three sheets (the analogous number-field statement appears in Lemma 4.1, https://doi.org/10.1017/fms.2019.18); the orbit derivation above works in characteristic two and includes ramified u.
+
+## Exact written matched controls
+
+For total at t0 with t+ a 3-cycle: (1,1)+(1,3)+(0,0)+(0,4)=(2,8). Swapping t0 and t- leaves the result unchanged. For t+ identity: (1,1)+(1,3)+(3,3)+(0,4)=(5,11). The mod-3 control accepts both pairs, whereas integral target N2=2 rejects both. Even dropping the degree-two ramified fiber, the two inert rational values alone give N2>=4. Negative control for the inference: a hypothetical discriminant with only one inert rational value need not have the additional transposition contribution, so this argument does not rule out arbitrary trigonal target curves. These are local formal controls, not actual curve models, executable tests or independent verification.
+
+## Open threads
+
+Do not repeat inverse cubic construction with this same specified H'. The original rational parity pullback cases I and III are still unresolved: their cubic Q has discriminant H, not H'. Next examine the cyclic etale triple cover of H arising from Q's S3 closure (H has genus 131), using its rational 3-torsion line and the exact twisted standard Artin L-function rather than identifying H with H'. Alternatively examine tetragonal Prym transport or an independent review of prior incidence/polarization certificates. General realization, actual global theta-dual cycle and authorized containment/replay remain open. Standing unchanged; no merge requested.
