@@ -20,7 +20,7 @@ Write N_m=#H(F_(2^m)), T_m=#H^tw(F_(2^m)). For even m, T_m=N_m; for odd m, T_m=2
 
 ### 2. Explicit deficit bounds from existing profiles and one new degree-six equation
 
-Case I: N_1=5, N_2=7, and N_3=14. Indeed the two degree-three H types from the trace filter are (R,S) or (S,I), with R ramified, S split, I inert. The latter has only two H lifts at degree three, not three: in this row N_3=5+3*2=11; in the former row N_3=5+3*3=14. Use the uniform lower bound N_3>=11. Therefore D_1=5, D_2=3, D_3>=11.
+Case I: N_1=5, N_2=7, and N_3 is either 14 or 11. The two degree-three H types from the trace filter are (R,S) or (S,I), with R ramified, S split, I inert. The latter has only two H lifts at degree three, not three: in this row N_3=5+3*2=11; in the former row N_3=5+3*3=14. Use the uniform lower bound N_3>=11. Therefore D_1=5, D_2=3, D_3>=11.
 
 Case III: N_1=4, N_2=8. The degree-three types (I,S), (R,I), (S,R) respectively give N_3=10,7,13. Therefore D_1=4,D_2=2,D_3>=7, and D_3>=10 outside (R,I).
 
