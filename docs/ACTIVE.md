@@ -16,9 +16,9 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: Abel-curve theta incidence certificate (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-abel-slice-20261209; successor to externally review-frozen tracking-only #514; PR #515; bounded writer in progress; written proof only; no target dispatch)
+- [ ] LFD-ECC2K130-JACOBIAN: Abel-curve theta incidence certificate (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-abel-slice-20261209; successor to externally review-frozen tracking-only #514; PR #515; proof df228c3a47bb0d2475b1d46765c87054f39cecc1; conditional general Abel slice degree-260 evaluation determinant supported on ordinary smooth theta, h0(WL)=1 or 2; old interpolation family contained in singular ordinary theta; next simple zero or forced multiplicities; independent review/global cycle/authorized containment-replay pending; bounded writer released; written proof only; no target dispatch)
 
-- [ ] LFD-ECC2K130-JACOBIAN: theta transversality and cross-rank audit (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-theta-transversality-20261209; successor to merged #513; bounded writer in progress; written proof only; no target dispatch)
+- [ ] LFD-ECC2K130-JACOBIAN: theta transversality and cross-rank audit (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-theta-transversality-20261209; successor to merged #513; PR #514 externally merged tracking only; superseded by #515; writer released; written proof only; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: generic effective theta-twist interpolation (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-rank-constraint-20261209; successor to merged #512; PR #513; proof 2a92209f9aa3f7df4b9387093727de4ee63b585b; conditional all-p-rank effective avoiding twist, no shared theta component; transversality, independent review, global cycle and authorized containment/replay pending; bounded writer released; no target dispatch)
 
