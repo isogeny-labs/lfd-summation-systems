@@ -16,7 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: independent polarization gluing review (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-gluing-review-20261209; successor to merged #520; bounded writer in progress; written proof audit only; no target dispatch)
+- [ ] LFD-ECC2K130-JACOBIAN: independent polarization gluing review (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-gluing-review-20261209; successor to merged #520; PR #521; bounded writer in progress; written proof audit only; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: audit transverse Prym cup-product rank (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-cup-product-20261209; PR #520; successor to merged #519; proof 18e90d3e3f6dd242eb8709974851759a12459abd; geometric cup-product cross rank <=2 automatic, retire circular discriminator; next independent polarization invariant; independent review/global cycle/authorized containment-replay pending; bounded writer released; written proof only; no target dispatch)
 
