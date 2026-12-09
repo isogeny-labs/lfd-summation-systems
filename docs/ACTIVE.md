@@ -16,7 +16,9 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
-- [ ] LFD-ECC2K130-JACOBIAN: polynomial interpolation incidence audit (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-incidence-polynomial-20261209; successor to externally merged tracking-only #517; bounded writer in progress; written proof only; no target dispatch)
+- [ ] LFD-ECC2K130-JACOBIAN: residual theta series audit (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-residual-series-20261209; PR #519; successor to externally merged #518; recover canonical checkpoint and audit residual-series geometry; proof 24ae8e3be7bb36925364d3e335ad89fa04ea68d2; conditional residual-series separability and e>=d when d>=3 and R0 absent from E, transverse point then exists; other branches open; independent review/global cycle/authorized containment-replay pending; bounded writer released; written proof only; no target dispatch)
+
+- [ ] LFD-ECC2K130-JACOBIAN: polynomial interpolation incidence audit (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-incidence-polynomial-20261209; successor to externally merged tracking-only #517; PR #518 merged with proof cc0870d5999f30cb4bfbb728663dd4f59854f865; canonical checkpoint recovered in #519; superseded writer released; written proof only; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: reducedness and Abel incidence audit (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-incidence-reducedness-20261209; successor to merged #516; PR #517; tracking-only externally merged; superseded by polynomial incidence audit; writer released; written geometry only; no target dispatch)
 
