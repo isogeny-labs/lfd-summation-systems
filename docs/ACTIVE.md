@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: generic effective theta-twist interpolation (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-rank-constraint-20261209; successor to merged #512; PR #513; proof 2a92209f9aa3f7df4b9387093727de4ee63b585b; conditional all-p-rank effective avoiding twist, no shared theta component; transversality, independent review, global cycle and authorized containment/replay pending; bounded writer released; no target dispatch)
+
 - [ ] LFD-ECC2K130-JACOBIAN: certify branch-point twist interpolation (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-branch-twist-20261209; successor to externally closed tracking-only #511; PR #512; proof 4db6130160fe12170887a66d647cf43a4ecbd89e; conditional p-rank(H)>=88 rules out shared theta component; transversality and lower p-rank open; independent review/global cycle/authorized containment-replay pending; bounded writer released; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: audit doubled theta fiber (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-doubled-theta-20261209; successor to merged #510; PR #511; tracking-only externally closed; superseded by focused proof successor; no target dispatch)
