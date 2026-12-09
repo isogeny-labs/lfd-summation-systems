@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] LFD-ECC2K130-JACOBIAN: Abel-curve theta incidence certificate (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-abel-slice-20261209; successor to externally review-frozen tracking-only #514; bounded writer in progress; written proof only; no target dispatch)
+
 - [ ] LFD-ECC2K130-JACOBIAN: theta transversality and cross-rank audit (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-theta-transversality-20261209; successor to merged #513; bounded writer in progress; written proof only; no target dispatch)
 
 - [ ] LFD-ECC2K130-JACOBIAN: generic effective theta-twist interpolation (GPT-6.2, started 2026-12-09, branch research/jacobian-prym-rank-constraint-20261209; successor to merged #512; PR #513; proof 2a92209f9aa3f7df4b9387093727de4ee63b585b; conditional all-p-rank effective avoiding twist, no shared theta component; transversality, independent review, global cycle and authorized containment/replay pending; bounded writer released; no target dispatch)
