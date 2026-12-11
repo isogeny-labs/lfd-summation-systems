@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
+- [ ] Power degree lower bounds for nested singleton systems (Codex, started 2026-12-11, branch research/power-singleton-growth-20261211)
 
 - [x] Logarithmic degree lower bounds for nested singleton systems (Codex, started 2026-12-11, branch research/logarithmic-singleton-growth-20261211)
 
