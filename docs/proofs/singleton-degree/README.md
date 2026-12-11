@@ -53,3 +53,7 @@ The [near fifth-root proof](fifth-root.md) uses lines in affine three-space with
 The [near fourth-root proof](cyclic.md) uses a cyclic orbit of projective lines and a graph of forbidden products spanning neighboring blocks. It replaces the finite-grid weight selection by a cyclic binary constraint space. Its claimed lower bound is of order at least the fourth root of n divided by the fourth root of log n. The proof awaits independent review.
 
     python3 verify_cyclic.py | diff - cyclic-checks.txt
+
+The [near cube-root proof](cube-root.md) bounds the displacement of core endpoints under the first-letter reductions. The resulting logarithmic block width gives a claimed lower bound of order at least the cube root of n divided by the cube root of log n along a nested subsequence. Independent review of the proof and its predecessors is pending.
+
+    python3 verify_cube.py | diff - cube-checks.txt
