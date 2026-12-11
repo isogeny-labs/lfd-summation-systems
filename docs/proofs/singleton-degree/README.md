@@ -33,3 +33,7 @@ The [weighted placement theorem](placement.md) gives a sharp threshold for a com
     python3 verify_deletion.py | diff - deletion-checks.txt
 
 The last command checks the attaching map and can take several minutes.
+
+The [logarithmic growth proof](growth.md) combines the exponential radius with a binary incidence construction and finite-field descent. It replaces the common Vandermonde trace proof. The incidence, descent and transfer arguments await mathematical review.
+
+    python3 verify_growth.py | diff - growth-checks.txt
