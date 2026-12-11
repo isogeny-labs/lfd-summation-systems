@@ -61,3 +61,7 @@ The [near cube-root proof](cube-root.md) bounds the displacement of core endpoin
 The [abundance manuscript](abundance.md) proves a Poisson approximation of mean one for the number of extra unordered zeros in a random balanced trace-hyperplane completion of a singleton seed of sublinear dimension. Together with the near cube-root construction it gives a count of at least 2^(n²/4 − O(n^1.96)) embedded hard singleton spaces at each sufficiently late step. This conditional sampling model differs from uniform sampling of all balanced subspaces. Independent mathematical review remains pending.
 
     python3 verify_abundance.py | diff - abundance-checks.txt
+
+The [uniform completion theorem](uniform.md) bounds the total variation distance to Poisson(1) by O(2^(-d)) for d remaining dimensions. The proof uses inversion restricted to direct sums of contained planes. For each fixed positive d a scaled subfield gives a family without convergence to Poisson(1). This is a conditional sampling result and awaits independent review.
+
+    python3 verify_uniform.py | diff - uniform-checks.txt
