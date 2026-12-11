@@ -41,3 +41,7 @@ The [logarithmic growth proof](growth.md) combines the exponential radius with a
 The [power lower bound](polynomial.md) replaces the local table argument by a projection per first letter. Its explicit exponent is 1/24675 on a nested tower. The proof relies on the preceding incidence and balancing results and awaits review.
 
     python3 verify_polynomial.py | diff - polynomial-checks.txt
+
+The [single-direction manuscript](one-axis.md) obtains a lower bound of order at least the sixth root of the field degree divided by the five-sixths power of its logarithm. It uses overlapping deletion sets and a filtration by covered length. The mathematical proof awaits independent review.
+
+    python3 verify_axis.py | diff - axis-checks.txt
