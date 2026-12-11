@@ -65,3 +65,7 @@ The [abundance manuscript](abundance.md) proves a Poisson approximation of mean 
 The [uniform completion theorem](uniform.md) bounds the total variation distance to Poisson(1) by O(2^(-d)) for d remaining dimensions. The proof uses inversion restricted to direct sums of contained planes. For each fixed positive d a scaled subfield gives a family without convergence to Poisson(1). This is a conditional sampling result and awaits independent review.
 
     python3 verify_uniform.py | diff - uniform-checks.txt
+
+The [many-target manuscript](many.md) constructs a common obstruction for singleton systems on a fixed binary curve. It gives a count asymptotic to 2^(n/2)/e distinct singleton coordinates on each selected space, with half admitting rational lifts. The proof combines a joint Poisson estimate with concentration over candidate roots and depends on the previous degree arguments. Independent review remains pending.
+
+    python3 verify_many.py | diff - many-checks.txt
