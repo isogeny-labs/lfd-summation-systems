@@ -57,3 +57,7 @@ The [near fourth-root proof](cyclic.md) uses a cyclic orbit of projective lines 
 The [near cube-root proof](cube-root.md) bounds the displacement of core endpoints under the first-letter reductions. The resulting logarithmic block width gives a claimed lower bound of order at least the cube root of n divided by the cube root of log n along a nested subsequence. Independent review of the proof and its predecessors is pending.
 
     python3 verify_cube.py | diff - cube-checks.txt
+
+The [abundance manuscript](abundance.md) proves a Poisson approximation of mean one for the number of extra unordered zeros in a random balanced trace-hyperplane completion of a singleton seed of sublinear dimension. Together with the near cube-root construction it gives a count of at least 2^(n²/4 − O(n^1.96)) embedded hard singleton spaces at each sufficiently late step. This conditional sampling model differs from uniform sampling of all balanced subspaces. Independent mathematical review remains pending.
+
+    python3 verify_abundance.py | diff - abundance-checks.txt
