@@ -73,3 +73,7 @@ The [many-target manuscript](many.md) constructs a common obstruction for single
 The [distinct-summand manuscript](distinct.md) obtains an empirical Poisson histogram over eligible coordinates, with asymptotically 2^n/(4e) coordinates giving a single unordered off-diagonal pair with rational lifts and no other zeros. The common degree argument uses translation above arbitrary input pairs and applies also to eligible empty systems. Independent review of this proof and the preceding manuscripts is pending.
 
     python3 verify_distinct.py | diff - distinct-checks.txt
+
+The [trace dichotomy](all.md) gives a uniform solution-coordinate span bound of (4+o(1)) n/log₂ n and removes the earlier degree exceptions on selected spaces. It handles all nonzero b,c simultaneously, with a linear refutation for trace one. Independent review of the degree argument and its predecessors is pending.
+
+    python3 verify_all.py | diff - all-checks.txt
