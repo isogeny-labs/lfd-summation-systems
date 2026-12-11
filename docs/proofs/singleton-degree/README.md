@@ -37,3 +37,7 @@ The last command checks the attaching map and can take several minutes.
 The [logarithmic growth proof](growth.md) combines the exponential radius with a binary incidence construction and finite-field descent. It replaces the common Vandermonde trace proof. The incidence, descent and transfer arguments await mathematical review.
 
     python3 verify_growth.py | diff - growth-checks.txt
+
+The [power lower bound](polynomial.md) replaces the local table argument by a projection per first letter. Its explicit exponent is 1/24675 on a nested tower. The proof relies on the preceding incidence and balancing results and awaits review.
+
+    python3 verify_polynomial.py | diff - polynomial-checks.txt
