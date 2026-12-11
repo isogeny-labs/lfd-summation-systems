@@ -69,3 +69,7 @@ The [uniform completion theorem](uniform.md) bounds the total variation distance
 The [many-target manuscript](many.md) constructs a common obstruction for singleton systems on a fixed binary curve. It gives a count asymptotic to 2^(n/2)/e distinct singleton coordinates on each selected space, with half admitting rational lifts. The proof combines a joint Poisson estimate with concentration over candidate roots and depends on the previous degree arguments. Independent review remains pending.
 
     python3 verify_many.py | diff - many-checks.txt
+
+The [distinct-summand manuscript](distinct.md) obtains an empirical Poisson histogram over eligible coordinates, with asymptotically 2^n/(4e) coordinates giving a single unordered off-diagonal pair with rational lifts and no other zeros. The common degree argument uses translation above arbitrary input pairs and applies also to eligible empty systems. Independent review of this proof and the preceding manuscripts is pending.
+
+    python3 verify_distinct.py | diff - distinct-checks.txt
