@@ -49,3 +49,7 @@ The [single-direction manuscript](one-axis.md) obtains a lower bound of order at
 The [near fifth-root proof](fifth-root.md) uses lines in affine three-space with slopes from 128 parabolas and a restriction argument that accounts for the homological degree. Its claim is an iterative degree lower bound of order at least the fifth root of n divided by the fifth root of log n. The proof awaits independent review.
 
     python3 verify_fifth.py | diff - fifth-checks.txt
+
+The [near fourth-root proof](cyclic.md) uses a cyclic orbit of projective lines and a graph of forbidden products spanning neighboring blocks. It replaces the finite-grid weight selection by a cyclic binary constraint space. Its claimed lower bound is of order at least the fourth root of n divided by the fourth root of log n. The proof awaits independent review.
+
+    python3 verify_cyclic.py | diff - cyclic-checks.txt

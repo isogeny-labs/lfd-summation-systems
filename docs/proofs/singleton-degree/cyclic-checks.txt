@@ -1,0 +1,14 @@
+caps checked 255
+q 2 sites 15 rank 11 kernel 4 max lines through outside point 2
+q 4 sites 85 rank 61 kernel 24 max lines through outside point 2
+q 8 sites 585 rank 401 kernel 184 max lines through outside point 2
+q 16 sites 4369 rank 2801 kernel 1568 max lines through outside point 2
+pair contractions accepted 298 rejected 71 pivot exclusions 306 max hits 6 max loss 6
+field degree 30 binary constraint rank 8 retained 22
+field degree 45 binary constraint rank 12 retained 33
+degree 1 erased [] shifts (0, 1) terms [30, 8] ranks [8] homology [22, 0]
+degree 2 erased [] shifts (0, 1) terms [405, 240, 36] ranks [204, 36] homology [201, 0, 0]
+degree 3 erased [] shifts (0, 1) terms [3250, 3240, 1080, 120] ranks [2280, 960, 120] homology [970, 0, 0, 0]
+degree 3 erased [0, 16] shifts (-1, 0, 1) terms [2312, 2704, 1008, 120] ranks [1816, 888, 120] homology [496, 0, 0, 0]
+degree 3 erased [0, 1, 2, 15, 16, 17] shifts (-1, 0, 1) terms [1340, 1936, 864, 120] ranks [1192, 744, 120] homology [148, 0, 0, 0]
+degree 3 erased [0, 1, 2, 3, 15, 16, 17, 18] shifts (-1, 0, 1) terms [978, 1600, 792, 120] ranks [908, 672, 120] homology [70, 20, 0, 0]
