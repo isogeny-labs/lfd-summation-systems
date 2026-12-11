@@ -1,5 +1,7 @@
 # LFD-ECC2K130-JACOBIAN — small-prime conductor certificate for a geometric label
 
+**Correction (2026-12-11 UTC):** the elliptic q-Frobenius scalar is -1 modulo 263, not 110 (110 is the different Weil-factor alpha C scalar). The original signed and x-only tests below are superseded by [the corrected rational twist certificate](2026-12-11-jacobian-twist-conductor-correction.md). Preserve the historical text for audit; do not execute the old predicate.
+
 Written conditional certificate, 2026-12-11 UTC. No evaluated candidate, target execution or Jacobian verdict.
 
 ## Custody and scope
