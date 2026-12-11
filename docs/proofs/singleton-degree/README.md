@@ -77,3 +77,7 @@ The [distinct-summand manuscript](distinct.md) obtains an empirical Poisson hist
 The [trace dichotomy](all.md) gives a uniform solution-coordinate span bound of (4+o(1)) n/log₂ n and removes the earlier degree exceptions on selected spaces. It handles all nonzero b,c simultaneously, with a linear refutation for trace one. Independent review of the degree argument and its predecessors is pending.
 
     python3 verify_all.py | diff - all-checks.txt
+
+The [all-translates manuscript](translates.md) extends the degree bound to all nonzero coefficients and both affine offsets by choosing spaces on which trace is nonzero. The twisted cubic over the final field leaves just the affine trace relation through the cap. The construction can preserve a prescribed untranslated singleton. The degree argument and its predecessors await independent review.
+
+    python3 verify_translates.py | diff - translates-checks.txt
