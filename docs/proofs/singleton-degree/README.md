@@ -15,3 +15,9 @@ The [fixed-coefficient sequel](fixed.md) treats a prescribed curve and target ov
     python3 verify_fixed.py | diff - fixed-checks.txt
 
 This finite check exercises the scalar enlargement and the exceptional diagonal-root condition.
+
+The [quantitative supplement](quantitative.md) bounds the local table radius in advance and uses weighted trace conditions to obtain a lower bound proportional to log n divided by log log n along a nested sequence.
+
+    python3 verify_quantitative.py | diff - quantitative-checks.txt
+
+This check includes an undersized grid with nonzero homology as a negative control. Both small weighted complexes are outside the sufficient size bounds. The quantitative argument is a written research draft awaiting review.
