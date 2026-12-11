@@ -1,0 +1,48 @@
+name: Jacobian small trace control replay
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-small-trace-replay.yml'
+permissions:
+  contents: read
+jobs:
+  small-trace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Frozen deterministic toy checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-small-trace"
+          mkdir -p "$out"
+          src=docs/session-logs/2026-12-11-jacobian-small-trace-replay.rs
+          git rev-parse HEAD > "$out/head.txt"
+          git hash-object "$src" | tee "$out/source-blob.txt"
+          test "$(git hash-object "$src")" = "515141272bca102da2c1bee92f430799e3f26d38"
+          sha256sum "$src" > "$out/source.sha256"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          status=0
+          timeout 120s rustc +1.85.1 --edition=2021 -O "$src" -o "$RUNNER_TEMP/small-trace-replay" > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$RUNNER_TEMP/small-trace-replay" > "$out/binary.sha256"
+          status=0
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/small-trace-replay") > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          sha256sum -c "$out/source.sha256"
+          test "$status" = 0
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-small-trace-replay
+          path: ${{ runner.temp }}/jacobian-small-trace/
+          if-no-files-found: error
