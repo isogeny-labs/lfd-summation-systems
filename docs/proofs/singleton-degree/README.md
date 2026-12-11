@@ -45,3 +45,7 @@ The [power lower bound](polynomial.md) replaces the local table argument by a pr
 The [single-direction manuscript](one-axis.md) obtains a lower bound of order at least the sixth root of the field degree divided by the five-sixths power of its logarithm. It uses overlapping deletion sets and a filtration by covered length. The mathematical proof awaits independent review.
 
     python3 verify_axis.py | diff - axis-checks.txt
+
+The [near fifth-root proof](fifth-root.md) uses lines in affine three-space with slopes from 128 parabolas and a restriction argument that accounts for the homological degree. Its claim is an iterative degree lower bound of order at least the fifth root of n divided by the fifth root of log n. The proof awaits independent review.
+
+    python3 verify_fifth.py | diff - fifth-checks.txt
