@@ -16,6 +16,8 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [ ] Quantitative singleton degree growth (Codex, started 2026-12-11, branch research/quantitative-singleton-growth-20261211)
+
 - [ ] Fixed coefficients in singleton degree lower bounds (Codex, started 2026-12-11, branch research/fixed-singleton-coefficients-20261211)
 
 - [ ] Effective degree bounds for singleton binary summation systems (Codex, started 2026-12-11, branch research/singleton-degree-effective-20261211)
