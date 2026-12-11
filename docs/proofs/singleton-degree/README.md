@@ -21,3 +21,7 @@ The [quantitative supplement](quantitative.md) bounds the local table radius in 
     python3 verify_quantitative.py | diff - quantitative-checks.txt
 
 This check includes an undersized grid with nonzero homology as a negative control. Both small weighted complexes are outside the sufficient size bounds. The quantitative argument is a written research draft awaiting review.
+
+The [local radius refinement](local.md) uses several Frobenius depths and gives an exponential bound on the local table radius. The trace grid is a separate issue. Check the arithmetic with
+
+    python3 verify_local.py | diff - local-checks.txt
