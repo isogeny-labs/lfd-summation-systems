@@ -25,3 +25,11 @@ This check includes an undersized grid with nonzero homology as a negative contr
 The [local radius refinement](local.md) uses several Frobenius depths and gives an exponential bound on the local table radius. The trace grid is a separate issue. Check the arithmetic with
 
     python3 verify_local.py | diff - local-checks.txt
+
+The [weighted placement theorem](placement.md) gives a sharp threshold for a common Vandermonde matrix. It rules out one approach to lowering the cost of the trace grid. A [sparse counterexample](trace-generic.md) tests a separate proposed elimination criterion.
+
+    python3 verify_placement.py | diff - placement-checks.txt
+    python3 verify_star.py | diff - star-checks.txt
+    python3 verify_deletion.py | diff - deletion-checks.txt
+
+The last command checks the attaching map and can take several minutes.
