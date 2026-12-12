@@ -145,3 +145,41 @@ $$
  \tag{8}
 $$
 Indeed the mass on every compact subinterval of $(a,A)$ tends to zero along a further extraction as in *Widths*. The phase is already fixed in the limit. We keep all integer indices to allow $a<h$. At $(a,A)=(h,H)$ equality holds by (2). If $h$ were missing from the support, closedness would allow a smaller $a$ with $A=H$ unchanged. The positive maximizing term on the left would strictly increase. If $H$ were missing from the support, one could increase $A$ with $a=h$ unchanged, strictly decreasing the sum on the right. Both contradict (8). Thus both endpoints belong to the support and have the asserted infinite local measure by *Simultaneous height spectrum*. $\square$
+
+# Arithmetic examples and scope
+
+The phase minimum can equal a single prescribed root in an abstract continued fraction example. More strongly, one growth construction suffices to approach the largest scalar constant for each base along a sequence of exponents. We describe implications of arithmetic hypotheses only.
+
+Take $L=1$ and suppose that the convergent denominators eventually satisfy
+$$
+ Q'\ge Q^{Q+1},\qquad \operatorname{dist}(\ln Q,\mathbb Z)\to0,
+ \tag{9}
+$$
+where $Q'$ is the successor of $Q$. These properties are possible for an abstract irrational. Given the current and previous denominators $Q,Q_-$, choose a large integer $k$ with $e^k>2Q^{Q+1}$ and take the next partial quotient to be the nearest integer to $(e^k-Q_-)/Q$. Then $|Q'-e^k|\le Q/2$, so $\ln Q'-k\to0$ and the growth inequality holds. As in *Widths*, $U>Q'Q^{1-1/p}$ gives both tests (1) for each fixed $p$ in range, with all late denominators in $\mathcal A$.
+
+For an integer $n$ choose $p=1/(n\ell)$ whenever this is admissible. Since
+$$
+ t_Q=\log_b\lambda_0-n\ln(h/m_0)-n\ln Q\pmod1,
+$$
+the phase set consists of the single class $\log_b\lambda_0-n\ln(h/m_0)$. Here the denominator limit precedes any variation of $n$. By choosing $h$ this class can be any phase. To keep one $h$ as $n$ varies, fix $\ln(h/m_0)$ irrational. Take a maximizing pair $(\ell_*,t_*)$ for $D_0$ on $I_b$ times the circle, and let $\tau_*$ correspond to $\ell_*$. For large $n$ take $\tau_n=\max(\tau_*,n^{-1/2})$, $\ell_n=(\ln b)/(3-2\tau_n)$ and $p_n=1/(n\ell_n)$. Then $p_n\le\tau_n\le1/54$ eventually and $\ell_n\to\ell_*$. With fixed $\lambda_0$, the singleton phases approach $t_*$ on a subsequence by density of irrational rotations in $n$. Thus by (5) the optimal normalized widths tend along this subsequence to the scalar maximum in *Widths*, conditionally on (9). The section geometry and $m_0$ are fixed here. This density concerns a freely chosen sequence of exponents. It is unrelated to equidistribution of any admissible block orbit.
+
+We do not know that either actual optimizer has this arithmetic type. The formula concerns an entire interval and allows the optimizing first shifts to depend on the parameters. For two individual suppressed heights without the intervening gap, see *A universal ratio bound for suppressed heights*. Under the divergence in (1), independent uniform first shifts almost surely have no suppressed heights by *Exact positive heights*. For the original recursion the shifts are both zero. The vanishing error in *Dual sums* transfers the limsup at that pair, and the present assertions about sets of second shifts do not settle its membership.
+
+## Reproducibility
+
+With Python 3.10 or later and assertions enabled, run
+
+    python3 verify_interval_width.py | diff - interval-width-checks.txt
+    python3 verify_phase_capacity.py | diff - phase-capacity-checks.txt
+
+The first comparison certifies the bounds on $D_0$ used to choose $B_b$. The second bounds $e^{-\ell_b^+}=b^{-27/80}$ by integer powers and uses six positive terms of the series for $2\operatorname{arctanh}(1/3)$ as a lower bound on $\ln2$. Integer square roots give lower bounds for the two parity sums at each base. It also checks the tail inequality and 7,656 pairs of margins on finite alternating arrangements. The compactness, measure and limiting placement arguments rely on the proofs above. The smallness threshold for $p$ is existential.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ and the approximation parameter $U$ are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
