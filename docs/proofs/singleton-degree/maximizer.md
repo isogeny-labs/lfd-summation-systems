@@ -116,3 +116,79 @@ $$
  4(i+1)^2 2^{3i} 2^{-0.30\cdot2^i}.
 $$
 This follows from $q,x<1$, $x\ge0.30$ and the displayed factors. The majorant decreases by a factor greater than two per step, with first term below $2^{-260}$. Adding $[-10^{-45},10^{-45}]$ therefore covers the omitted tails. The Hessian tests use 150 boxes of side $0.002$ for each of four functions. The remaining tests use the indicated centers and boxes directly.
+
+# The first correction at large multiplier
+
+Use $A=\sqrt2\varphi(w_0)$ and $p=1-\Phi(w_0)$ at fixed finite standardized offset $w_0$. Let $M$ denote the maximum limiting scaled gap for the adjustable towers of *Attainable* at multiplier $\beta$. Set $T=\beta A/p$, $t=\ln T$, and define
+$$
+ J(q)=\frac{1}{2q}-1+\ln(2q),\qquad
+ \delta(q,x)=\tfrac12\ln\!\frac{J(q)}{2\pi}+\ln Z(q)-\ln x .
+$$
+Use stars for evaluation at the maximizer $z_*=(q_*,x_*)$. In a neighborhood of this point $J$ and $J'$ are positive since $q_*>1/2$.
+
+**Theorem.** In the iterated limit of *Large Pool*,
+$$
+ \frac{\beta M}{p}
+ =C_*+\frac{K}{t}+\frac{K\ln t}{2t^2}+O(t^{-2}),\qquad
+ K=J_* H_*=-\frac{J_*q_*^2}{2}G_{qq}(z_*).
+ \tag{5}
+$$
+In particular
+$$
+ 0.0024194297118996745<K<0.0024194297118996747.
+$$
+Every maximizing unrestricted breakpoint is eventually finite with positive Poisson mean and satisfies
+$$
+ \|(q,x)-z_*\|=O(t^{-1}),\qquad
+ m=\frac{t-\tfrac12\ln t+\delta_*}{J_*}+O(1),\qquad
+ \lambda=\frac{m}{2q_*}+O(1). \tag{6}
+$$
+
+
+## The constraint from the integer cutoff
+
+By *Large Pool*, maximizing the scaled gap $\beta M/p$ reduces to the scaled losses at unrestricted breakpoints $s_m=\sum_{j=0}^m2^j\pi_j$ for Poisson masses $\pi_j$ of mean $\lambda$, including $m=\infty$. The maximum is attained by *Attainable* and the breakpoint lemma. The escape analysis of *Large Pool* and uniqueness above show that all maximizers among the breakpoints have $m,\lambda\to\infty$ and $(q,x)\to z_*$. Indeed every sequence has a subsequence with these parameters converging to a maximizing pair. A sequence staying outside any fixed neighborhood would contradict this. We henceforth use a closed neighborhood of $z_*$ where the partial group is six and $J,J'$ are bounded below by positive constants.
+
+With $\lambda=m/(2q)$, the exact relation $x=T s_m/2^m=T\pi_m Z_m(q)$ and Stirling's formula give
+$$
+ \ln x=t-mJ(q)-\tfrac12\ln(2\pi m)+\ln Z(q)+O(m^{-1}).
+ \tag{7}
+$$
+The estimate is uniform by the expansion of $Z_m$ in Section 1. For feasible points in this neighborhood it implies $m\asymp t$, then $m=t/J(q)+O(\ln t)$, and finally
+$$
+ mJ(q)=t-\tfrac12\ln t+\delta(q,x)+O((\ln t)/t).
+ \tag{8}
+$$
+Thus $1/m=J(q)/t+J(q)\ln t/(2t^2)+O(t^{-2})$. By (1), with $B_1(q,x)=J(q)H(q,x)$ we have uniformly there
+$$
+ G_m(q,x)=G(q,x)+\left(\frac1t+\frac{\ln t}{2t^2}\right)B_1(q,x)+O(t^{-2}). \tag{9}
+$$
+All required derivatives of the smooth branch are bounded on a sufficiently small closed neighborhood by the exponential tails in Section 2.
+
+## A feasible lower bound and localization
+
+Choose $m$ nearest to $(t-\tfrac12\ln t+\delta_*)/J_*$. At $q=q_*$ the exact log ratio $\ln(T\pi_m Z_m(q)/x_*)$ is bounded independently of $t$ by (7). At $q=q_*\pm c/t$ its change is $\mp cJ'_*/J_*+o(1)$ for any fixed $c$. This follows by subtracting (7) at the two parameters, using the formula for the logarithm even before enforcing the target $x_*$. Choosing $c$ sufficiently large gives opposite signs. Continuity supplies a feasible $q=q_*+O(t^{-1})$ with $x=x_*$ and exactly this integer $m$. The mean and phase are free in the adjustable construction at each fixed $T$, so this point is admissible.
+
+The gradient of $G$ vanishes at $z_*$. Hence the lower bound obtained from (9) at this point is the right side of (5) up to $O(t^{-2})$. For any maximizing breakpoint put $u=\|(q,x)-z_*\|$. By (4) the leading value is at most $C_*-u^2/2$, and $B_1(q,x)=K+O(u)$. Comparing with the lower bound gives
+$$
+ u^2/2\le O(u/t)+O(t^{-2}).
+$$
+This forces $u=O(t^{-1})$, proving (5) and then (6) by (8). In particular integer rounding need not be neglected to obtain the displayed logarithmic term. Stationarity gives the stated formula for $K$ from (1). Its interval follows by evaluating that formula on the coordinate box around $z_c$, bounding $\ln(2q)$ by the alternating series for $\ln(1+y)$ at $y=2q-1\in(0,1)$ through orders 40 and 41. $\square$
+
+# Scope and verification
+
+The assertion concerns the optimum after taking a critical limit **at each fixed multiplier**. It does not justify growing the multiplier with the field degree. For each fixed $T$ and each selected finite breakpoint, take the corresponding $\lambda$ and $\theta=\log_2(s_m A/p)$ on the adjustable towers of *Attainable*. The positive means allowed by the original recursion form a geometric progression, so the continuous adjustment in (7) is unavailable there. No matching correction is claimed for that recursion.
+
+For either trace class these settings have $B/\sqrt k\to\beta$, $k\sim n/a$, $a\to\infty$, $a\le\lfloor n^{0.03}\rfloor$ and target mask parameter $d=0$. By *Critical* the limiting gap is for typical independent selected tuples, in mean absolute error for $\sqrt k(d_B-d_*)$ where $d_B,d_*$ are the pooled and unrestricted optima. The common seed gives at least $2^{n^2/4-O(n^{1.96})}$ accepted choices of space, all extending the preceding member and preserving the prescribed unrestricted orbit. A fraction tending to one of ordered tuples have distinct members and satisfy the profile to vanishing scaled error. Every sibling may serve as next parent. No bound for an arbitrary exceptional tuple follows.
+
+Each sibling retains the degree conclusions of *Conditioned*. After target specialization intersect the permitted label pairs with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$ for arbitrary offsets and nonzero coefficients $b_*,c$. An empty intersection gives the unit through degree $2(a+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on the compatible labels, with iterative Boolean degree $\Omega((n/\log n)^{1/3})$ for a reduced basis for every binary basis and monomial order. Sampling itself uses the fixed curve and zero offsets.
+
+## Reproducible checks
+
+With Python 3.10 or newer and assertions enabled, run in the directory containing the checker for *Large Pool*.
+
+    python3 verify_maximizer.py | diff - maximizer-checks.txt
+
+The certificate uses integer endpoints and rational input constants throughout. The final four output lines are separate floating-point illustrations for $t=100,1000,10000,100000$. They round the proposed cutoff, bisect in $q$ for the target $x$, and compare the resulting normalized loss to (5) after multiplying the residual by $t^2$. The log probability uses Stirling through $1/(12m)$ and the finite ratio comparison uses 161 initial weights and 54 replacement groups. These checks concern feasible choices and do not certify exact finite maximizers.
+
+The bounded term after multiplying the error by $t^2$ could depend on the fractional part of the predicted cutoff. We do not identify it here. This proof and the underlying manuscripts await independent review.

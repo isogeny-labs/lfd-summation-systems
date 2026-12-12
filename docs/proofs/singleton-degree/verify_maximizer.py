@@ -187,9 +187,48 @@ def stationary():
     print("0.0024194297118996745 < K < 0.0024194297118996747")
 
 
+def finite_checks():
+    # Illustrations at rounded cutoffs, separate from the proof certificate.
+    from math import log, pi
+    from verify_large_pool import local
+
+    a, b = .5652701122979951, .31041853324881436
+    optimum, kappa = .21750762258588542, .0024194297118996746
+
+    def rate(q):
+        return 1/(2*q)-1+log(2*q)
+
+    j = rate(a)
+    offset = .5*log(j/(2*pi))-log((1-a)*b)
+    for t in (100, 1000, 10000, 100000):
+        m = round((t-.5*log(t)+offset)/j)
+
+        def log_ratio(q):
+            weight = z = 1.
+            for i in range(160):
+                weight *= q*(1-i/m)
+                z += weight
+            return t-m*rate(q)-.5*log(2*pi*m)-1/(12*m)+log(z/b)
+
+        lo, hi = a-.1/t, a+.1/t
+        assert log_ratio(lo) > 0 > log_ratio(hi)
+        for _ in range(60):
+            mid = (lo+hi)/2
+            if log_ratio(mid) > 0:
+                lo = mid
+            else:
+                hi = mid
+        gain = local(mid, b, m)
+        residual = (gain-optimum-kappa/t)*t*t-kappa*log(t)/2
+        assert abs(residual) < .1
+        print("log multiplier", t, "rounded cutoff", m,
+              "scaled residual", format(residual, ".4f"))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
     curvature()
     stationary()
     cover()
+    finite_checks()
