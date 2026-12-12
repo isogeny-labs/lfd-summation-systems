@@ -1,4 +1,4 @@
-# Derivative jumps of the two density remainders
+# The corrected densities
 
 Let $R_b$ be the Lipschitz function in (2) of *Expansions*. Define
 $$
@@ -144,3 +144,52 @@ locally, since the other levels are strictly below and the conditional density f
 Above $c$ the product vanishes. For $z=c-\epsilon$ its interval has ends $l=t_0-\epsilon/\alpha+O(\epsilon^2)$ and $r=t_0+\epsilon/\gamma+O(\epsilon^2)$. Factoring out $\sqrt{(t-l)(r-t)}$ gives an analytic multiplier with limiting value $8\sqrt{\alpha\gamma}/(t_0\ln b\sqrt{K_1K_2})$ including the measure. The integral of this square root is $\pi(r-l)^2/8$. After rescaling the interval the power series converges, giving (4) as a one-sided quadratic with analytic factor. Its second derivative has right-minus-left jump (3) with $B=1$. This also recovers the earlier sign at M67.
 
 The isolated events account for every potential loss of equality of one-sided derivatives in (1). Additional transverse switches on independent levels do not give another jump, by the fixed-domain argument. With the following certified bounds this proves the theorem. $\square$
+
+# Reproducible enclosures
+
+Use Python 3.10 or newer with assertions enabled, in the directory containing the earlier scripts.
+
+    python3 verify_constants.py | diff - constants-checks.txt
+    python3 verify_expansions.py | diff - expansions-checks.txt
+    python3 verify_corners.py | diff - corners-checks.txt
+
+The checker uses the directed arithmetic and exponential tail bounds of *Density*, the residual derivatives of *Modulus* and the rate, logarithm, square root and $\pi$ enclosures of *Comparison* and *Distribution*. The printed centers are checked by interval inclusion. All absolute jump errors below one give relative widths at most $2/9774<10^{-3}$.
+
+## Multiple ties
+
+Use $x$ at the exact fill. By the grid tests of *Modulus*, a tied lower point is below $0.3085$ and a tied upper point above $0.317$. Start with $0.535\le q\le0.595$ and either $0.278\le x\le0.3085$ or $0.317\le x\le0.345$. Intersect the translated interval with the vertical range of $\mathcal B$. Retain an index $h$ only if the residual after $h$ groups can be zero at $x$. At $y$, retain only prices $j$ allowed by both residual signs. The two prices must have overlapping ranges above the cutoff $a$. For a rectangle centered at $P$ the range test uses the value there plus the interval gradient on the rectangle dotted with the displacement box.
+
+Discard impossible cases and stop on boxes wholly inside the certified neighborhoods for the same fill and orientation. Otherwise halve both coordinates. The total count including parents is 674. The neighborhoods have both radii $10^{-4}$ about the five rational centers in the checker. In each, the opposite grid point has a single strictly partial group. The exact fill is a graph $x=X(q)$ with $X'=-\partial_q R_h/\partial_x R_h$ in residual notation. It meets the box over an interval by monotonicity. Along it the derivative of the difference between $P_1$ and $P_3$ has fixed sign and magnitude above $0.01$. Thus there is at most one zero per neighborhood.
+
+Write $\eta=10^{-15}$. At the center abscissa bracket the fill with vertical radius $10^{-20}$. The absolute height difference there is less than $\eta$ times the certified lower derivative magnitude. On horizontal radius $\eta$ the fill remains bracketed within vertical radius $5\eta$, proving existence by the intermediate value theorem. These boxes enclose all three gradients, certify nonzero denominators and distinct cut velocities in (2), and exclude any further translated point. Only shifts of magnitude at most three can stay in $\mathcal B$ by $1.07^4\cdot0.278>0.345$.
+
+## Peak pairs
+
+Take the six possible cell pairs of *Expansions*. For each price pair combine its cells into the following enclosing ranges in thousandths.
+
+| Event | $1000q$ | $1000s$ | Rate ratio |
+|:--|:--|:--|--:|
+| M57 | $[554,556]$ | $[578,579]$ | 2 |
+| M67 | $[554,555]$ | $[577,579]$ | 2 |
+| M58 | $[542,543]$ | $[586,588]$ | 4 |
+
+The vertical maximum heights have $q$ and $s$ derivatives respectively above $0.005$ and below $-0.005$ throughout the listed ranges. The rate relation makes $s$ strictly increasing in $q$. Hence their difference is strictly increasing with derivative above $0.005$ on a connected interval, giving uniqueness. At the center $q$ enclose $s$ to radius $10^{-22}$ and both vertical maximizers to radius $10^{-20}$ by the rate and derivative signs. The height difference has magnitude below $0.005\eta$. Over horizontal radius $\eta$ for $q$, use $100\eta$ for $s$ and $1000\eta$ for both maximizers. These brackets remain in the specified cells and imply existence and the enclosures in (3). Strict partiality and the absence of a competing translate at either point are checked directly. The independent M67 enclosures contain both tighter intervals from *Comparison* and *Regularity*.
+
+## Other-level weights
+
+Other rates are the finitely many possible geometric multiples in *Constants*. For pairs omit the two contributing rates. Enclose every remaining root in the strip by 40 bisections at each endpoint of the target rate interval. For rows inside the corresponding support, all other factors are one with strict margins except for the following two cases.
+
+| Event | Law | Other rate | Strict probability bounds |
+|:--|--:|:--|:--|
+| L8 | 4 | $t/4$ | $(0.1972387,0.1972389)$ |
+| U5 | 2 | $t/2$ | $(0.5963035,0.5963037)$ |
+
+Here $t=I(2q_0)$. Both partial factors have only price five above the threshold. All exclusions use the upper bound by the value plus the square of the vertical derivative, from strong concavity. The price-five interval endpoints $l,r$ are bracketed by sign tests to radius $10^{-9}$. If $Q$ is the other horizontal coordinate, the probability is $1-\ln(r/l)/\ln(2Q)$, strictly between zero and one. This accounts for the full phase weight without double counting. The checker also revisits all three partial intervals of *Constants* to check simplicity at each of the six outer ends.
+
+# Scope
+
+These statements concern the original recursion under the iterated limit of *Distribution*. First take the field limit for every fixed multiplier $\beta$. Then sample $\ln(\beta A/p)=\lambda_0 b^N U$ with density $1/(u\ln b)$ on $[1,b]$ for $U$ and take $N\to\infty$. Only then consider one-sided derivatives. There is no density estimate at finite $N$ or simultaneous growth theorem for multiplier and field degree. The adjustable recursion has a point mass at $C_*$ in its corresponding limit.
+
+At fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A proportion tending to one of ordered tuples have distinct members and vanishing error. These results do not describe the distribution of exceptional choices. Each step has at least $2^{n^2/4-O(n^{1.96})}$ accepted choices. Each sibling extends its parent, contains the common seed, preserves the prescribed unrestricted solution orbit and may be the next parent. The regime is $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+The degree statements of *Conditioned* apply to every sibling for arbitrary offsets and nonzero $b_*,c$. Intersect the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection gives the unit by degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are exactly the pullbacks of affine forms vanishing on compatible labels, and the iterative Boolean degree for a reduced basis is $\Omega((n/\log n)^{1/3})$ in every binary basis and monomial order. The proof and its dependencies await independent mathematical review.
