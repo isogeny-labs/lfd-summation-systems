@@ -153,3 +153,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Critical pool sizes and the recovery criterion](critical.md) describes all limiting gaps for typical selected pools when B/√k tends to a positive finite constant. It identifies the scaled reference masses and the exact condition on the capacity of the highest-value tied group. Independent review is pending.
 
     python3 verify_critical.py | diff - critical-checks.txt
+
+[Attainable critical profiles and worst-case gaps](attainable.md) distinguishes the geometric progression of positive limiting variances under the exact field recursion from the full range possible with adjustable digit lengths. It gives sharp bounds in the small-pool regime of the critical profile and realizes closed sets of limiting gaps. Independent review is pending.
+
+    python3 verify_attainable.py | diff - attainable-checks.txt
