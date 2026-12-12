@@ -137,3 +137,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Strict information tails and geometric total variation](tails.md) gives the strict and weak tail corrections using a conditional binomial distribution. It transfers the strict tail and the finer entropy estimates to families whose summed cutoff weights vanish. Review the endpoint convention, the random centering and the cutoff weights. Independent review is pending.
 
     python3 verify_tails.py | diff - tails-checks.txt
+
+[Optimal rounding and the geometric total variation gap](rounding.md) compares unrestricted empirical sampling with the selected geometric samples at bounded standardized thresholds. It includes the scalar optimization, a shifted cutoff, the gap for slowly growing mask counts and a tied group on attainable trace-only settings. Independent review is pending.
+
+    python3 verify_rounding.py | diff - rounding-checks.txt
