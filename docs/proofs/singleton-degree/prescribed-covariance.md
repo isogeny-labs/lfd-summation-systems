@@ -30,3 +30,147 @@ $$
 has derivative of magnitude $\gg Md$. This follows from $g'/f'=\sigma+O(\epsilon)$, $f'\asymp\Lambda$ and $\epsilon(|p|+h)\ll\epsilon d+\epsilon h$. Its second and third derivatives are $O(Md)$ by the lift bounds and $h\epsilon\ll d$. Two integrations by parts, keeping the second boundary term, thus give $|c_{p,h}(s)|\ll(Md)^{-2}$. Integration over the unit square preserves this bound. The tail sums absolutely to $O(M^{-2})$. The coefficient in $\xi$ is continuous in $\eta$ by dominated convergence since the first-phase endpoints give only finitely many crossing locations in the scale chart per block. Hence Fourier inversion holds for every $\eta$.
 
 The retained sums are uniformly bounded for fixed $T$ since $|\mathcal P_h|=O_T(1)$ and each coefficient is bounded by the mean. Replacing both factors in each product therefore costs $O_T(1/(\epsilon M^2))=o_T(1)$ in total. For $\epsilon h\le\delta$ there is at most one retained integer, so the squared or mixed product has no dependence on $\eta$. Subtract the average conditional covariance to remove all diagonal products and use the high frequency bounds of *Critical covariance* for the two tails. The scaled covariance of the conditional means is $O(1/\Lambda)$ by that paper. This proves (1). $\square$
+
+# Cancellation on a strip
+
+The following estimate will serve twice. Fix a rectangle $\mathcal B$ in $(x,y)$ with $x$ bounded away from zero and consider
+$$
+ \mathcal L_\epsilon=\{(\epsilon h,p-\sigma h):h,p\in\mathbb Z\}.
+$$
+Suppose $\sigma$ is irrational. For fixed real $a$ and real $\beta$ in a compact set avoiding zero,
+$$
+ \epsilon\sum_{\mathcal L_\epsilon\cap\mathcal B}
+ W(x,y)e\left(\frac{\beta(y+a)}{\epsilon x}+l(x,y)\right)=o(1) \tag{2}
+$$
+uniformly over arbitrary affine $l$ and uniformly bounded equicontinuous weights $W$ on $\mathcal B$. Rectangle edges may be open or closed.
+
+**Proof.** Unweighted rectangle counts times $\epsilon$ converge to area. Indeed for a fixed $y$ interval count the translates $p-\sigma h$ using the equidistribution of the irrational rotation, first on intervals of $h$ by differences of initial sums. The periodic counting function is Riemann integrable with integral equal to that interval's length. This also gives convergence for bounded sets with boundary of area zero by approximation with rectangles. We can reduce (2) to the unweighted assertion on fixed subrectangles by a finite partition.
+
+By Dirichlet approximation there is a primitive lattice vector
+$$
+ (\epsilon d,m-\sigma d)=\lambda(u,v),\qquad
+ d\ge1,\quad u^2+v^2=1,\quad \epsilon\le\lambda\ll\sqrt\epsilon.
+$$
+Use denominators up to $\lfloor\epsilon^{-1/2}\rfloor$ and divide out a common factor. Lines of lattice points in this direction have spacing $\epsilon/\lambda$ by the covolume and primitivity. There are $O(\lambda/\epsilon)$ lines meeting the rectangle. On each, the points are spaced by $\lambda$. Put $L=1/\lambda$. We need a bound $o(L)$ on the sum along each line apart from an arbitrarily small discarded area.
+
+Here are the derivative tests we use on integer intervals of length $O(L)$. A phase with absolute second derivative comparable to $b$ has sum $O(L\sqrt b+1/\sqrt b)$ by the second derivative test of *Shrinking lower tail*, unchanged for negative curvature by conjugation. If the absolute third derivative is comparable to $b$, $b\to0$ and $L^3 b\to\infty$, the sum is $o(L)$. To see this let $H=\lfloor b^{-1/3}\rfloor=o(L)$ and average $H$ integer shifts of the summand extended by zero. Cauchy–Schwarz over the enlarged support and expansion of the square bound the squared sum divided by $L^2$ by a constant times
+$$
+ \frac1H+\frac1H\sum_{j=1}^H
+ \left(\sqrt{jb}+\frac1{L\sqrt{jb}}\right)=o(1).
+$$
+Indeed the difference phases have absolute second derivative comparable to $jb$ on each overlap because the third derivative has constant sign. Neither test restricts an affine term.
+
+Pass to a subsequence where $(u,v)$ converges. Along the unit direction, the first three derivatives of $(y+a)/x$ are
+$$
+ R/x^2,\qquad -2uR/x^3,\qquad 6u^2R/x^4,
+ \qquad R=vx-u(y+a).
+$$
+The quantity $R$ is constant on each line. If the limiting $u$ is positive, discard lines with $|R|<\zeta$ for fixed $\zeta>0$. Eventually the discarded points lie within the corresponding fixed strip of width $4\zeta$ around the limiting line, with normalized count $O(\zeta)+o(1)$. Elsewhere the third derivative in integer step units is comparable to $\lambda^3/\epsilon$ in absolute value. This tends to zero and its product with $L^3$ tends to infinity. The third derivative test applies uniformly, then we let $\zeta\downarrow0$.
+
+If $u\to0$, then $|R|$ is bounded below on the rectangle. The absolute second derivative in step units is comparable to
+$$
+ b=\lambda^2 u/\epsilon=d\lambda\to0,\qquad L^2b=d/\lambda\to\infty .
+$$
+Here $\lambda^2/\epsilon$ is bounded. The second derivative test gives $o(L)$ without discarding any lines. Summing over lines proves (2) along each extracted subsequence, hence in general. $\square$
+
+**Rational variant.** If $\sigma=P/Q$ in lowest terms, there are finitely many levels $y=m/Q$ in the rectangle. On each, $h$ belongs to one residue class modulo $Q$. For $y+a\ne0$ the second derivative of the phase along this progression has magnitude comparable to $\epsilon$ for fixed $Q,m,a$, so its contribution to (2) vanishes by the second derivative test and step approximation of the weight. For $y=-a$ the reciprocal phase disappears entirely. When $l$ is constant the sum on that level after removing $e(l)$ is a Riemann sum with limit given by integration in $x$ divided by $Q$, with error $o(1)$ uniform for the same weight families.
+
+# The conditional covariance
+
+Write $w=f(u)$, $Y(w)=g(f^{-1}(w))$ for the unshifted local lifts. Let $h_l(u)=b^l\rho_l(u)$ for the two active levels $i,j$, $V_l=h_l'(u_b)$ and $\sigma=V_j/V_i$. The constants used below, with derivatives at $u_b$, are
+$$
+ \begin{aligned}
+ K&=h_j''-\sigma h_i'',& A&=K/V_i^2,&
+ B&=(h_j'''-\sigma h_i'''-3 A V_i h_i'')/V_i^3,\\
+ D&=V_i/K,& B_0&=2\omega_b^2/K,&
+ \omega_b&=1/(u_b\ln b).
+ \end{aligned}
+$$
+Let $w_*=f(u_*)$ be the **exact** local center $Y'(w_*)=\sigma$. By the lift formula in *Shrinking lower tail*, $f,g$ are $\Lambda h_i,\Lambda h_j$ plus terms of order $O(\ln\Lambda)$ with any fixed number of derivatives, up to additive constants. Since $K>0$, the center exists uniquely near $u_b$ and $u_*-u_b=O(\ln\Lambda/\Lambda)$. Differentiating $Y(f(u))=g(u)$ gives
+$$
+ \Lambda Y''(w_*)=A+O(\ln\Lambda/\Lambda),\qquad
+ \Lambda^2 Y'''(w_*)=B+O(\ln\Lambda/\Lambda). \tag{3}
+$$
+On a fixed small $u$ neighborhood $Y''\asymp1/\Lambda$ and $Y^{(j)}=O(\Lambda^{1-j})$ for each fixed $j\ge2$.
+
+For the section $P_s(z)$ of *Critical covariance*, recall
+$$
+ H_s(x,z)=\int_{P_s(z)} e(x(\sigma v-w'))\,dv\,dw'.
+$$
+This vanishes outside $-s/\gamma\le z\le s/\alpha$. We compare the exact mass
+$a_s=\epsilon^{-3}\Pr_U(X_{\eta,\xi}(U)\le L_b+s\epsilon)$
+under the prescribed translation to the two-shift calculation. The probability inside this definition uses density $1/(u\ln b)$ on $[1,b]$.
+
+**Theorem 1.** Let $\mathcal V_{st}$ be the scaled two-shift covariance of *Critical covariance*, equivalently up to $o(1)$ the expression
+$$
+ \begin{cases}
+ E_{st}+C_\infty(s,t) & \sigma\ \text{irrational},\\
+ E_{st}+C_Q(s,t)+R_\mu(s,t) & \sigma=P/Q\ \text{in lowest terms}.
+ \end{cases}
+$$
+Use the same exceptional term $E_{st}$ including the common cutoff and logarithm there. In the compact critical regime of Section 1, uniformly in $\eta$ and thresholds,
+$$
+ \mu\operatorname{Cov}_{\xi}(a_s,a_t\mid\eta)=
+ \mathcal V_{st}+
+ \begin{cases}
+ 0 & \sigma\ \text{irrational},\\
+ \mathcal I_\mu(s,t;\eta+w_*) & \sigma=P/Q
+ \end{cases}
+ +o(1). \tag{4}
+$$
+The reflected pairs contribute the following absolutely convergent function of a circle argument $\theta$,
+$$
+ \begin{aligned}
+ \mathcal I_\mu(s,t;\theta)
+ &=\frac{B_0}{Q}\operatorname{Re}
+   \sum_{\substack{k\ne0\\Qk\ \mathrm{even}}} e(k\theta)J_k(s,t;\mu),\\
+ J_k(s,t;\mu)
+ &=\int_0^\infty e\left(-\frac{\mu B k^3}{24 A^3 x^2}\right)
+ H_s\left(x,-\frac{Dk}{2x}\right)
+ \overline{H_t\left(x,\frac{Dk}{2x}\right)}\,\frac{dx}{x}.
+ \end{aligned} \tag{5}
+$$
+This term averages to zero in $\eta$. The exact phase in (4) is invariant modulo one under integer changes of lift. Approximating $w_*$ only to order $O(\ln\Lambda)$ would not suffice.
+
+## Calculation of the phase
+
+Use $x=\epsilon h$, $y=p-\sigma h$ and $q=p+k$ in (1). On $\delta\le x\le T$ only bounded $y,k$ occur. If $w(a)$ solves $Y'(w(a))=a$ locally, define
+$$
+ L(a)=Y(w(a))-a w(a).
+$$
+The joint stationary-phase approximation on the strip gives
+$$
+ c_{p,h}(s)=\frac{\omega_b\,e(hL(p/h)+1/8)}{\sqrt{K h\mu}}
+       \left(H_s(x,Dy/x)+o(1)\right).
+$$
+In fact $p/h=\sigma+O_{\delta,T}(\epsilon)$ throughout and $h\mu\to\infty$. The stationary point is in a fixed extended chart in $z$, at $Dy/x+O_{\delta,T}(\epsilon\ln(2/\epsilon))$, by (3) and the lift slopes. The Lipschitz zero extension in Section 2 of *Critical covariance* applies through collapsing sections. We retain the complex amplitude and phase before taking the mixed product. The uniform errors give $o(1)$ after summation in (1), since $\sum_{\delta/\epsilon<h\le T/\epsilon}1/h=O_{\delta,T}(1)$.
+
+Now $L'=-w(a)$, $L''=-1/Y''$ and $L'''=Y'''/(Y'')^3$ at $w(a)$, with $L^{(4)}=O(\Lambda)$ by the same inverse function bounds. By (3),
+$$
+ \begin{aligned}
+ h\left(L(p/h)-L(q/h)\right)
+ ={}& k w_*+\frac{\mu k(2y+k)}{2A\epsilon x}\\
+ &+\frac{\mu B}{6A^3x^2}\left(y^3-(y+k)^3\right)+o(1).
+ \end{aligned} \tag{6}
+$$
+The fourth-order error is $O_{\delta,T}(\Lambda/h^3)=O_{\delta,T}(\epsilon)$ and replacing the second and third derivatives by their leading terms costs $O_{\delta,T}(\ln\Lambda/h)=o(1)$. The first derivative was kept exact.
+
+For each $k\ne0$, remove the constant $e(k(\eta+w_*))$. The remaining leading summand including the covariance factor, before taking real parts, is $\epsilon B_0$ times
+$$
+ \frac{H_s(x,Dy/x)\overline{H_t(x,D(y+k)/x)}}{x}
+ e\left(\frac{\mu B(y^3-(y+k)^3)}{6A^3x^2}\right)
+ e\left(\frac{\mu k(y+k/2)}{A\epsilon x}\right).
+$$
+Only the last factor oscillates rapidly. The others form a bounded equicontinuous family on the compact strip. We can sum over an entire fixed rectangle in $x,y$ since the product vanishes outside the retained band for sufficiently large $C$. In particular the two supports are disjoint for $x\le\delta$ by decreasing $\delta$ if needed. For irrational $\sigma$ apply (2), with no restriction on its approximation quality. For rational $\sigma$ the only surviving level is $y=-k/2$, possible exactly when $Qk$ is even. It puts $p,q$ on opposite sides of $\sigma h$ at equal distances. The Riemann sum on that level gives (5) up to the cutoff $T$. This proves (4) upon taking $T\to\infty$, using (1) and the next bounds. $\square$
+
+## Size and nontriviality of the correction
+
+Put $r=\max(s,t)$ and $Z=1/\max(\alpha,\gamma)$. The two sections in (5) have opposite scale arguments, so the product can be nonzero only for $x\ge D|k|/(2rZ)$. Each transform has modulus at most $1/(\pi^2\sigma x^2)$ by the two interval integrals. Consequently
+$$
+ |J_k|\le\frac{(2rZ/D)^4}{4\pi^4\sigma^2 |k|^4},\qquad
+ |\mathcal I_\mu|\le\frac{r^4}{Q}\,
+ \frac{2B_0(2Z/D)^4}{3^5\sigma^2}. \tag{7}
+$$
+Here we used $\pi>3$ and $\sum_{k\ge1}k^{-4}\le4/3$. These bounds give continuity, uniform convergence and an explicit tail estimate by $\sum_{k>n}k^{-4}\le1/(3n^3)$. Symmetry follows by interchanging the thresholds and replacing $k$ by $-k$.
+
+The correction can depend genuinely on the first translation. Fix $s=t>0$ and an allowed positive $k$. The coefficient $J_k(s,s;\mu)$ is entire in $\mu$ by substitution $v=1/x^2$, which gives the Fourier transform of an integrable density on a bounded interval evaluated at $\mu Bk^3/(24A^3)$. Here $B\ne0$ by the checks below. For all sufficiently large $x$ each of the four interval lengths multiplied by its frequency is affine in $x$ with nonzero slope. The product of transforms therefore has only isolated zeros on that tail. By uniqueness of Fourier transforms the entire function is not identically zero. Its real zeros are isolated, and $J_{-k}(s,s;\mu)=\overline{J_k(s,s;\mu)}$. Thus, conditional on rationality, for each fixed $s$ the diagonal correction is nonconstant in $\theta$ outside a discrete exceptional set of positive $\mu$, using even just $k=2$. One may prescribe $\eta=\theta-w_*$ on each block. This shows why uniform agreement with the two-shift formula needs qualification in the rational case.
