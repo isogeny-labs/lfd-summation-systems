@@ -1,8 +1,10 @@
-# Attainable critical profiles and worst-case gaps
+# Optimizing the limiting allocation
 
-## Optimizing the limiting allocation
-
-Fix $\beta>0$ and $w_0\in\mathbb R$. Use the notation of *Critical*, with $p=1-\Phi(w_0)$, $A=\sqrt2\varphi(w_0)$ and $r=p/A$. First allow all finite parameters $\lambda\ge0$ and $\theta\in\mathbb R$, before imposing the field and nesting constraints. Put
+Fix $\beta>0$ and $w_0\in\mathbb R$. Use the notation of *Critical*, with $p=1-\Phi(w_0)$, $A=\sqrt2\varphi(w_0)$ and $r=p/A$. First allow all finite parameters $\lambda\ge0$ and $\theta\in\mathbb R$, before imposing the field and nesting constraints. For clarity, at $j\ge0$ write $h_j=2^{\theta-j}$, $\pi_j=\Pr(\operatorname{Pois}(\lambda)=j)$, $C_j=A\pi_j/h_j$ and $C'_j=(1-e^{-\beta h_j})C_j$. The profile is $\Gamma=V(C)-V(C')$ with
+$$
+ V(C)=\max\left\{\sum_j h_j y_j:0\le y_j\le C_j,\ \sum_j y_j\le p\right\}.
+$$
+Put
 $$
  M=\sup_{\lambda,\theta}\Gamma(\lambda,\theta),\qquad
  g_\beta(x)=
@@ -130,3 +132,58 @@ $$
 which gives the claimed weak exponent since $1-3\ln144>-16$.
 
 For any fixed positive integer $l$, $\|lb/c_0\|=\|2lb\ln2\|\ge (2lb)^{-16}$ eventually. The geometric sum at frequency $l$, divided by $b^{18}$, is therefore $O_l(b^{-2})$. Weyl's criterion for these finite arrays gives convergence of their empirical measures to uniform measure on the circle. Equivalently, test trigonometric polynomials first and use uniform approximation for continuous functions. Every interval of a fixed finite equal partition eventually receives a point, proving the gap claim. $\square$
+
+## Choosing the actual settings
+
+Take $T=\operatorname{Tr}$, so $d=0$, and prescribe the repeated bit $\tau+\operatorname{Tr}A_2$. For any nonempty shift list this gives a rank-one condition by trace invariance, attainable since absolute trace is surjective. By (1) of *Window* the number of nonzero rational target coordinates is $L=2^{n-2}+O(2^{n/2})$. In particular $\ell=n-2+o(1)$, independently of the shift set. Take any independent input coefficient list of length $a+1$ starting with one.
+
+Let $H_*,V_*$ be the exact one-shift mean and variance of information. By *Window*, $H_*\sim a$ and $V_*\sim 2a^2$. For the choices just made take
+$$
+ k_*=(n-2)/H_*,\qquad
+ k_0=\left\lfloor k_*-w_0\sqrt{k_*V_*}/H_*+1/2\right\rfloor.
+$$
+Then $k_0\sim n/a$ and $(\ell-k_0 H_*)/\sqrt{k_0V_*}\to w_0$. This remains true uniformly under integer changes of size $O(b^{19})=o(\sqrt{k_0})$ because $a\asymp\log n$.
+
+For a fixed desired $\theta$ take $x$ in $[0,b)$ representing
+$$
+ n-2+\tfrac12\log_2 k_0-k_0 c_0-\theta\pmod b.
+$$
+Choose $1\le j\le b^{18}$ such that $(x+jb)/c_0$ is within $g_b$ of an integer $h$, using the lemma after translation by $x/c_0$. Then $0\le h=O(b^{19})$. With $k=k_0+h$ the error in the desired phase modulo $b$ is bounded by
+$$
+ c_0 g_b+|\ell-(n-2)|+\tfrac12\log_2(1+h/k_0)=o(1).
+$$
+Since $\theta$ is fixed the centered representative converges to it. The choice $k\sim n/a$ preserves (2) and eventually fits among the $n/f$ distinct shifts. Take shifts $0,\ldots,k-1$ and $B$ nearest to $\beta\sqrt k$. For an escaping sequence the same proof works with desired phase $b/4$ and $a=4u$. The centered representative then tends to positive infinity.
+
+# Limiting gaps and nested choices
+
+*Critical* gives
+$$
+ \mathbb E|X_k-\Gamma(\lambda_k,\theta_k)|\to0.
+ \tag{3}
+$$
+For the original recursion $\mathcal L_\tau$ is closed, contains zero and has no positive finite accumulation point. Hence decay at infinity and the positive example at $\lambda=0$ give an attained maximum on $\mathcal L_\tau\times\mathbb R$. Fix the maximizing $\lambda$ and vary $\theta$ continuously from a maximizer towards positive infinity. This covers every positive value up to the maximum, even though the set of variances is disconnected. The escaping phase construction realizes zero. The same argument works with the adjustable recursion. Conversely any convergent subsequence of gaps in mean absolute error has a further subsequence of parameters either converging to a finite pair or escaping. In the first case (2) imposes the stated restriction when applicable. In the second case the gap tends to zero. This proves the claims about intervals and maxima.
+
+Let $K$ be a nonempty closed subset of the appropriate compact interval. Take a sequence $v_i$ in $K$ with cluster set $K$, for instance by concatenating finite $1/j$-nets in $K$ for $j=1,2,\ldots$. For each fixed $v_i$ assign a finite maximizing or intermediate pair as above, or the escaping construction for zero. A direct switch to arbitrarily large parameter values at consecutive steps need not meet the approximation tolerances. Use the following schedule.
+
+For fixed $i$, the recipe for $v_i$ works at **every** sufficiently large preceding degree $t$ on the corresponding recursion. Choose a threshold $t_i$ above which $|\Gamma(\lambda_k,\theta_k)-v_i|$, $|w-w_0|$, $|B/\sqrt k-\beta|$ and $|ka/n-1|$ are below $1/i$, the mask and shift bounds hold, and $a\ge i$. Start above $t_1$. Use the $i$th recipe for at least one step and repeat it until the previous degree for the next step has reached $t_{i+1}$. Every block is finite by growth of the degree. All steps, including the repetitions, are included. The resulting deterministic profile has cluster set $K$, since repetitions introduce no new cluster points and the errors vanish. Equation (3) applies to this full sequence. It gives exactly $K$ as the set of subsequential limits in mean absolute error.
+
+## Siblings and scope
+
+Use the single-space selection of *Occupancy*, including the earlier properties of *Geometric* and preservation of the prescribed unrestricted solution orbit. Its probability is $e^{-1/2}+o(1)$ under uniform completion of the common seed. This gives $N_{\mathcal S}\ge 2^{n^2/4-O(n^{1.96})}$ accepted spaces by the graph count of *Critical*. Draw each sibling independently from this conditional distribution. Every member extends the previous space and preserves the orbit. By (3), Markov's inequality and the repetition bound $\binom B2/N_{\mathcal S}=o(1)$, a fraction $1-o(1)$ of ordered tuples have distinct members and satisfy the profile to vanishing scaled error. At each step any member of a chosen such tuple may serve as the next parent. Thus the same cluster sets can be obtained by actual nested choices of tuples. We make no almost sure assertion on an infinite sequence of random draws.
+
+Each sibling has the *Conditioned* degree dichotomy for arbitrary offsets and nonzero coefficients $b_*,c$. Intersect the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. Emptiness gives the unit by degree $2(a+1)+1$. Otherwise the affine consequences through cap $D$ are exactly the pullbacks of affine forms vanishing on the compatible labels, and the iterative Boolean degree for a reduced basis is $\Omega((n/\log n)^{1/3})$ in every binary basis and monomial order. This follows from the checked seed and cap conditions and the argument in *Conditioned*, Section 5. Sampling itself uses zero offsets and the fixed curve. $\square$
+
+The bounds concern typical independent pools for a prescribed setting. Exceptional tuples could behave differently. We give no effective threshold for the scheduling argument or complexity estimate for finding accepted spaces. For $\beta>r$ the maxima remain variational quantities. The preceding mathematical arguments and this extension await independent review.
+
+# Reproducible checks
+
+With Python 3.10 or newer and assertions enabled, run in this directory with the checker from *Critical* alongside.
+
+    python3 verify_attainable.py | diff - attainable-checks.txt
+
+* For $1\le m\le40$ expand the integral numerator with integer coefficients, check denominator clearing using fractions and compare the value with both integral bounds at 130-digit precision.
+* For 112 parameter choices use integer field degrees to test the incidence width, divisibility and gap conditions and compare $\lfloor n/a\rfloor 2^{-\nu a-\delta}$ with the limiting formula. This uses the leading variance scale.
+* At the original step $t=192$ and adjustable step $t=16$, $\xi=119$, try both trace classes, three offsets and three phases. The arithmetic example uses $\ell=n-2$, $H_*=b/2+c_0$, $V_*=b^2/2$ as model inputs. With 450-digit arithmetic and only the first 2,048 candidates the largest phase discrepancy is below $0.00045$.
+* After normalizing $A=1$ compare 7,560 greedy allocation pairs with the proposed bounds using 96 groups. The checks include equality at $\lambda=0$, $h_0=1/r$ for $\beta\le r$ and examples on both sides of $\beta=r$.
+
+The computations illustrate the estimates. They neither construct the finite-field samples nor certify the infinite optimization numerically.
