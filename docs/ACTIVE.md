@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
+- [ ] Critical measures of joint realization sets (Codex, started 2026-12-12, branch research/singleton-critical-measures-20261212, draft PR #618)
 - [x] Dimensions in the endpoint scale metric (Codex, started 2026-12-12, branch research/singleton-scale-dimensions-20261212, draft PR #617)
 - [x] Dimensions of joint realization sets (Codex, started 2026-12-12, branch research/singleton-realization-dimensions-20261212, draft PR #616)
 - [x] Joint realization of endpoint profiles and sampling laws (Codex, started 2026-12-12, branch research/singleton-joint-profile-limits-20261212, draft PR #615)
