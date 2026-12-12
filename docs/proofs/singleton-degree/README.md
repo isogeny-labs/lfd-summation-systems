@@ -117,3 +117,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Second-order bounds on the marked shift transition](window.md) gives an information-content calculation, the optimal unrestricted empirical profile, and quantitative sufficient bounds on actual spaces. The unrestricted profile is a universal obstruction for the geometric samples. Its attainability on those spaces remains open here. Independent review is pending.
 
     python3 verify_window.py | diff - window-checks.txt
+
+[Geometric attainment of the Gaussian profile](geometric.md) applies the comparison of Window to prescribed settings on a common binary space. It addresses duplicate planes and matched lists with separate internal directness. The argument covers prescribed families in the stated size range and awaits independent review.
+
+    python3 verify_geometric.py | diff - geometric-checks.txt
