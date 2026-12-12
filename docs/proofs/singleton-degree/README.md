@@ -85,3 +85,7 @@ The [all-translates manuscript](translates.md) extends the degree bound to all n
 The [ordered singleton manuscript](ordered.md) gives empirical Poisson laws over rational coordinates and over ordered pairs of distinct cosets. Each typical pair of distinct cosets on the selected spaces gives about 2^n/(2e) rational coordinates with a single ordered solution. Its degree application relies on the preceding all-translates proof. Independent review is pending.
 
     python3 verify_ordered.py | diff - ordered-checks.txt
+
+The [two-space manuscript](two-spaces.md) treats ordered solutions on two distinct unshifted linear spaces. It derives an empirical Poisson law by counting independent lists in both coordinate projections. The degree argument uses the common directions from [Translates](translates.md) and a simultaneous span estimate. These arguments await independent review.
+
+    python3 verify_two.py | diff - two-checks.txt

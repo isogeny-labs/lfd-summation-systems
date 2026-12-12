@@ -15,6 +15,8 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
+- [x] Ordered singleton solutions on two unshifted binary spaces (Codex, started 2026-12-12, branch research/singleton-two-spaces-20261212, draft PR #525)
+
 - [x] Binary S3 iterative degree and ordered singleton research series (Codex, started 2026-12-11, branch research/singleton-ordered-cosets-20261211, draft PR #524, independent mathematical review pending)
 
 
