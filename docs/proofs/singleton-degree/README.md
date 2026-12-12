@@ -313,3 +313,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Exceptional fixed translations of the sharp lower tail](exceptional-translations.md) classifies uniform convergence for irrational slope, determines the Hausdorff dimensions of exact positive growth levels and proves the original lower limit for both arithmetic types. It treats the critical approximation exponent and zero-growth failures separately. Independent review is pending.
 
     python3 verify_exceptional_translations.py | diff - exceptional-translations-checks.txt
+
+[Hausdorff measures of exceptional translations](translation-gauges.md) gives local zero-infinity laws for positive and infinite normalized excess by continued fraction sums. Infinite measure persists at the exact growth exponent and under countably many simultaneous prescriptions. Examples distinguish critical and iterated logarithmic gauges. Independent review is pending.
+
+    python3 verify_translation_gauges.py | diff - translation-gauges-checks.txt

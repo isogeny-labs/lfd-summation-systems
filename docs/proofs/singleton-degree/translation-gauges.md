@@ -82,3 +82,102 @@ $$
  \big||I\cap B_j|-m_j|I|\big|\le 2m_j/q_j
 $$
 by removing full periods and bounding the remainder by one period's mass and expected mass. Thus for $i<j$ the absolute covariance of the indicators is at most $2m_j q_i/q_j$, using the at most $q_i$ components of $B_i$. Convergent denominators at least double every two steps, so $\sum_{i<j}q_i\ll q_j$. On any finite consecutive range the count of visits has variance at most a constant times its mean. For any fixed starting index, the probability of no visit up to index $J$ tends to zero by Chebyshev's inequality as $J\to\infty$. Intersect over all starting indices. This proof uses no randomness of the translations.
+
+# The local zero-infinity laws
+
+**Theorem.** For irrational $\sigma$ and any nonempty open arc $I$,
+$$
+ \begin{aligned}
+ \mathcal H^g(E_+\cap I)=\infty
+   &\quad\Longleftrightarrow\quad S(C)=\infty\ \text{for some }C>0,\\
+ \mathcal H^g(E_\infty\cap I)=\infty
+   &\quad\Longleftrightarrow\quad S(C)=\infty\ \text{for every }C>0.
+ \end{aligned} \tag{2}
+$$
+In each remaining case the measure is zero. Each infinite conclusion persists if we require
+$$
+ \ell(\xi)=\limsup_N\frac{\log^+ A_N(\xi)}{\ln R}=\beta ,
+$$
+and persists for the intersection of countably many such requirements with the same gauge and $p$, provided their respective divergence conditions hold. In particular $s$ and the prescribed first translation sequence may vary from one requirement to the next. Membership is for the same $\xi$, with the witnessing subsequences allowed to differ.
+
+**Proof.** The zero directions follow from Section 1. Write $B=b^{1/(3-2\tau)}$ and choose an index $n$ with $u_n\le C$. For a fixed $k>0$ round $k q_n^{1/p}$ down to the nearest prescribed block, so
+$$
+ (k/B)q_n^{1/p}<R\le k q_n^{1/p},\qquad
+ R|\sigma-m_n/q_n|\le k C^{1/p}.
+$$
+By the positive rectangle in *Exceptional fixed translations*, there are constants $c_0,c_1,c_2>0$ such that whenever $k C^{1/p}\le c_0$, the correction to $A_N$ is at least $c_1 R^\tau/q_n$ on every arc of radius $c_2/R$ around the translated grid of denominator $q_n$. To see that this is the selected direction, $q_n=O(R^p)$ and the determinant with the primitive step of *Dual sums* is $O(q_n/\sqrt R)=o(1)$, so it vanishes by integrality. The grid centers modulo one are
+$$
+ (m_n/q_n)\eta_N-\mathcal A_N(m_n/q_n)+j/q_n,\qquad 0\le j<q_n ,
+$$
+where $\mathcal A_N$ is the exact stationary action denoted by $L$ in *Dual sums*. Thus on these arcs
+$$
+ \frac{A_N-V}{R^\beta}\ \ge\ c_1(k/B)^p-O(R^{-\beta-1/10000}).
+ \tag{3}
+$$
+For a fixed $k$ the corresponding interval lengths are comparable to $q_n^{-1/p}$. The associated block indices tend to infinity.
+
+If $S(C)=\infty$ for one $C$, choose a sufficiently small fixed $k$ in (3). The enlarged grids have full limsup measure by Section 2. The original grid limsup is contained in $E_+$ by (3). For $E_\infty$ first prescribe an integer $h\ge1$, then choose $k$ so large that $c_1(k/B)^p>2h$, then $C$ sufficiently small that $k C^{1/p}\le c_0$. Divergence for every $C>0$ gives full measure for the enlarged limsup for each $h$. Membership in all the corresponding original limsups forces unbounded excess after normalization. Apply the countable transfer lemma to this list of sequences, combining lists for countably many prescriptions if desired.
+
+Finally membership in either set implies $\ell\ge\beta$, including trivially when $\beta=0$. For each $j\ge1$ the set $\{\ell\ge\beta+1/j\}$ has dimension strictly below $p$ or is empty by the covering bound of *Exceptional fixed translations*, which permits any prescribed first sequence. Such sets have zero $\mathcal H^g$ measure since $g(r)\ll r^p$. Removing them for all $j$ and all the prescriptions preserves the infinite measure. $\square$
+
+For $\beta=0$, $E_+$ is the set where convergence to $V$ fails because the negative deviations tend uniformly to zero. The theorem then includes failures with zero polynomial growth exponent. For positive $\beta$, the logarithmic slope $\ell=\beta$ alone need not force a positive normalized excess, since a subpower factor can tend to zero. The sets in (2) specify the strength of recurrence.
+
+## The exact level without an excess requirement
+
+For irrational $\sigma$ the unconstrained level $\{\ell=\beta\}$, whenever nonempty, has infinite $\mathcal H^g$ measure on every open arc for all the gauges in this paper. For $\beta=0$ this follows from full Lebesgue measure and $g(r)/r\to\infty$. For $0<\beta<\tau$, *Exceptional fixed translations* gives nonemptiness precisely for irrationality exponent $\mu\ge1/p$. In this case choose reduced fractions with denominators $d_j\to\infty$ and errors $e_j$ such that $\ln(1/e_j)/\ln d_j\to\mu$. Set
+$$
+ Y_j=\min\left(\frac{1}{e_j\ln d_j},
+        \ d_j^{1/p}L(d_j^{1/p})^{2/p}/\ln d_j\right)
+$$
+and round down to blocks. Then $\ln R_j/\ln d_j\to1/p$ by slow variation and $R_j e_j\to0$. As $p<\tau$, the determinant argument again forces the directions. Inner arcs of length $l_j=2c_2/R_j$ give
+$A_{N_j}\gg R_j^\tau/d_j=R_j^{\beta+o(1)}$. Moreover
+$$
+ d_j g(l_j)\gg d_j R_j^{-p} L(d_j^{1/p})
+   \ge (\ln d_j)^p/L(d_j^{1/p})\longrightarrow\infty ,
+$$
+up to a fixed factor, since $R_j/(2c_2)\le d_j^{1/p}$ eventually. The enlarged grids cover the whole circle eventually. The transfer lemma and removal of the higher levels prove the assertion. Thus the gauge conclusions for the unconstrained level and for the sets in (2) can differ.
+
+# Critical powers and logarithmic refinements
+
+For $L=1$, (2) gives infinite local $\mathcal H^p$ measure for $E_+$ exactly when $\liminf_n u_n<\infty$, and for $E_\infty$ exactly when $\liminf_n u_n=0$. Otherwise the corresponding set is empty, by the necessary condition in Section 1. Any logarithmic thinning $L(x)=(\ln x)^{-\alpha}$ with $\alpha>0$ instead gives zero for both sets. In fact
+$$
+ \frac{q_n^{1/p-1}}{q_{n+1}+q_n}<u_n^{1/p}
+       <\frac{q_n^{1/p-1}}{q_{n+1}}
+$$
+by the convergent bounds. Along the indices qualifying for any fixed $C$, the next denominator is therefore at least a fixed positive multiple of $q_n^{1/p-1}$ for large $n$. Since $1/p-1>1$, the logarithms grow at least geometrically along this subsequence.
+
+For $L(x)=(\ln\ln x)^{-\alpha}$, $\alpha>0$, the series in (2) are equivalent for convergence to sums of $(\ln\ln q_n)^{-\alpha}$ over the same indices. They converge for $\alpha>1$ by the preceding geometric growth. The following examples show sharpness and different borderlines for the two sets. They are constructions of abstract irrational slopes for the arithmetic criteria, with no assertion that either optimizer realizes them.
+
+Put $a=1/p-1$. After a finite prefix prescribe continued fraction partial quotients
+$$
+ a_{n+1}=\lfloor q_n^{a-1} f_n\rfloor,\qquad 1\le f_n\le n .
+$$
+Then $q_{n+1}\sim q_n^a f_n$ and $u_n\sim f_n^{-p}$. Also $\ln\ln q_n=n\ln a+O(1)$. The recurrence for $\ln q_n$ is multiplication by $a$ plus $O(\ln n)$, giving an upper bound $O(a^n)$ by summation, and $\ln q_{n+1}\ge a\ln q_n-\ln 2$ gives the matching lower bound after a sufficiently large prefix. Thus all these examples have irrationality exponent $1/p$ by the convergent bounds and Legendre's theorem.
+
+* With $f_n=n$, both sets have infinite local gauge measure exactly for $0<\alpha\le1$ among the iterated logarithmic gauges.
+* With $f_n=1$, $E_+$ has the same transition while $E_\infty$ is empty.
+* For any $0<\theta<1$, use $f_n=n$ on indices $n=\lfloor j^{1/\theta}\rfloor$ and one otherwise. The $E_+$ transition is still at one. For every sufficiently small fixed $C$ the qualifying tail for $E_\infty$ consists precisely of the sparse indices, giving the series $\sum_j j^{-\alpha/\theta}$ up to constant factors. Thus $E_\infty$ has infinite local measure precisely for $0<\alpha\le\theta$ in this family of gauges. Taking powers of two instead as the sparse indices gives zero for every $\alpha>0$ while the unthinned $\mathcal H^p$ measure remains locally infinite.
+
+For the third example with $\theta<\alpha\le1$, the difference $E_+\setminus E_\infty$ has infinite local gauge measure, even on $\ell=\beta$. This follows by removing the null set from the infinite one.
+
+# Rational slopes, original shifts and reproducibility
+
+For rational slope the denominator is eventually fixed, as in *Exceptional fixed translations*. For each positive excess threshold $h R^\beta$ only a bounded number of arcs of radius $O_h(R^{-1+2p})$ is needed per block. These have summable $g$ cost since $g(r)\ll r^p$, $p>0$ and $R$ grows geometrically. Thus both sets have zero measure for all the present gauges. This does not prove emptiness.
+
+The zero shifts of the original recursion have lower limit $V$ for $A_N$ in both arithmetic cases by *Exceptional fixed translations*. The absolute vanishing error in *Dual sums* makes the same normalized excess tests valid there as for the phase model evaluated at zero. Neither zero nor infinite Hausdorff gauge measure for a translation set decides membership of that particular point. The criteria do not identify the arithmetic type of the actual optimizers or require equidistribution on the prescribed orbit. The case $p=0$ is outside this gauge theorem.
+
+With Python 3.10 or later and assertions enabled, run
+
+    python3 verify_exceptional_translations.py |
+        diff - exceptional-translations-checks.txt
+    python3 verify_translation_gauges.py | diff - translation-gauges-checks.txt
+
+The new checker verifies the exponent cancellation for the block cover, tests the periodic discrepancy and covariance bounds on 702 rational grids, and checks nine synthetic continued fraction steps. These are arithmetic checks. The full measure and intersection statements follow from the proofs above.
+
+The outer scale is sampled logarithmically inside each block. Only the exceptional sets vary the second translation, with a single value reused across blocks. The local symbols $\tau,\beta$ and the denominator $d$ are independent of the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
