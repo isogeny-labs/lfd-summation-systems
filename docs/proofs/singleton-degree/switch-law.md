@@ -152,7 +152,7 @@ This converges with the indicated derivatives by analyticity of $L$. The multipl
 
 # The number and location of switches
 
-Take any exceptional $p$ in $J_j$. It lies in (6) for large $j$. Its maximizing offsets have $w=O(\varepsilon_p^2)$ by *Switching*. Stationarity at one of them implies $a_j(p)=O(1)$: the regular derivative changes by $O(|w|)$ from its value at zero, and the fractional term contributes $O(\varepsilon_p\sqrt{|w|})$ by (8). Thus along any sequence of such exceptions we can take a convergent subsequence of slopes and of the scaled least and greatest maximizers.
+Take any exceptional $p$ in $J_j$. It lies in (6) for large $j$. Its maximizing offsets have $w=O(\varepsilon_p^2)$ by *Switching*. The regular derivative changes by $O(|w|)$ from its value at zero, and the fractional term contributes $O(\varepsilon_p\sqrt{|w|})$ by (8). Stationarity at one maximizer therefore gives $a_j(p)=O(1)$. Thus along any sequence of such exceptions we can take a convergent subsequence of slopes and of the scaled least and greatest maximizers.
 
 Both limit points are global maximizers of $\Phi_a$. Indeed for each fixed competitor $x$ the argument in (10) is eventually feasible in $I$, so the maximizing inequalities pass to the limit for every real $x$. The two limit points cannot coincide. Otherwise their common limit is nonzero with strictly negative second derivative by Section 1. On a fixed small interval around that point (10) then gives strict concavity for large $j$, ruling out the two distinct maximizing arguments. Thus $a=a_*$ and the two limiting points are precisely (1). As this applies along every subsequence, all exceptional slopes tend to $a_*$, and all maximizing arguments in rescaled coordinates eventually lie in two disjoint small neighborhoods of the points (1). On each neighborhood the second derivatives are strictly negative by the same argument. There are exactly two maximizers, one on each side. The first formula in (5) follows, and the second follows by division of the offset difference by $\ell_p$, since the two objective values agree.
 
@@ -169,3 +169,31 @@ $$
  \tag{11}
 $$
 Indeed at $p_j$ the slope is $(a_*+o(1))\varepsilon_{p_j}^2<0$. By (9) moving right by a sufficiently large constant times $p_j^2\varepsilon_{p_j}^2$ makes it positive. This remains inside the window because $\gamma'<2\ell_0$ and the original localization bound uses $\gamma>\gamma'$. Strict monotonicity and the mean value theorem give (11). In particular the zero of the slope at the breakpoint occurs strictly after the actual change of global maximizer.
+
+# Generic separation in the aspect ratio
+
+**Theorem.** For Lebesgue almost every $r>1$, condition (3) holds with $M=2$ at all sufficiently large indices. In fact, the set of aspects for which the conclusion (5) with exact multiplicities fails infinitely often has Hausdorff dimension zero.
+
+**Proof.** Let $R_i(r)=Z_i(r)/Y(r)$. Both functions are real analytic on $(1,\infty)$. The maximum occurs at a unique $x_0\in(r,1+r)$ with $f''(x_0)<0$, so its location and height are analytic locally in $r$ by the implicit function theorem. The three breakpoint values are positive analytic functions there, all below the maximum.
+
+Neither ratio is constant. For large $r$ the stationary equation gives
+$$
+ \sqrt{x_0-r}=\sqrt{x_0}-\sqrt{x_0-1}
+             =1/(\sqrt{x_0}+\sqrt{x_0-1}).
+$$
+Thus $x_0-r=O(1/r)$. On $[r,x_0]$ the nonnegative derivative is $O(r^{-1/2})$, so $m-f(r)=O(r^{-3/2})$. Direct expansion gives $m\sim(3/2)\sqrt r$ and $m-f(1+r)\to1$. Consequently $Y\sim1/m$, $Z_2/Y\to0$ and $Z_1/Y\to\infty$ since $f(1)=1$. This proves the required nonconstancy. Remove the discrete zero sets of $R_i'$ and cover the remainder by countably many compact subintervals on which both absolute derivatives are bounded below by positive constants.
+
+On any such compact subinterval use one fixed cutoff fraction $\theta$ for $\widehat p_j$ and one fixed offset interval $I$. To justify this, the analytic expansion of $W_0(v)/\sqrt v$ at zero has locally uniform radii and derivative bounds in $r$ by the analytic inverse at the peak. Indeed the signed square root of the logarithmic deficit in the local displacement is analytic jointly with the aspect and has nonzero displacement derivative. The inverse difference at the two signs gives the claimed analytic factor. Compactness gives a common small deficit cutoff, and $Y$ is bounded above and away from zero. Thus one can fix $\theta$ as in *Switching*, reducing it if necessary. The limiting offset problem is independent of $r$ after normalization. The two strict derivative signs at the endpoints of $I$ and the strictly negative limiting curvature persist for the finite sums uniformly by the same geometric majorants as in Section 3. This also holds on slightly enlarged exponent ranges with $p\asymp1/j$ near the center. Differentiation of the retained terms in $r$ and in $p$ at fixed offset, including one offset derivative, costs at most polynomial factors in $n$ times the geometric weights. Implicit differentiation therefore gives
+$$
+ |\partial_r\widehat y_j(p,r)|+|\partial_p\widehat y_j(p,r)|=O(1).
+$$
+The center equation $Y(r)/p-j\ell_p=\widehat y_j(p,r)$ has $r$ derivative $O(j)$ and its $p$ derivative is negative with magnitude comparable to $j^2$. Hence $|\widehat p_j'(r)|=O(1/j)$ uniformly there.
+
+For each $i$ the function tested against integers in (3) is exactly
+$$
+ T_{i,j}(r)=(R_i(r)-1)
+   \left(j+\widehat y_j(\widehat p_j,r)/\ell_{\widehat p_j}\right).
+$$
+Its derivative is $jR_i'(r)+O(1)$. It is therefore strictly monotone for large $j$, with derivative magnitude comparable to $j$ and range of length $O(j)$. The inverse image of all intervals of radius $j^{-M}$ around integers is covered by $O(j)$ intervals of length $O(j^{-M-1})$. The total length is summable at $M=2$. The first Borel–Cantelli lemma proves the almost-everywhere assertion without any independence assumption.
+
+For each $s_0>0$ choose a positive integer $M$ with $(M+1)s_0>2$. The sum over the same covering intervals of the $s_0$ powers of their lengths is then finite. The limsup of the bad sets is Hausdorff $s_0$-null by tail covers. Outside it the deterministic theorem applies eventually. Taking the countable union of compact subintervals and restoring the countable critical sets leaves the possible failures Hausdorff $s_0$-null for every $s_0>0$. This proves the theorem. $\square$
