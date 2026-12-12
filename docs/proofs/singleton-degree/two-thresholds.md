@@ -111,7 +111,7 @@ The constants and the lower bound on $N$ for this implication are uniform over a
 
 We detail the applicability of the earlier scalar estimates. On our compact neighborhood the three levels and their pairwise distances are bounded away from zero. The peak is nondegenerate and stays away from the breakpoints. By inversion in the signed square root of the logarithmic deficit, $F_p(v)=\sqrt v\,V_0(pv,r)$ for small positive $pv$, with $V_0(0,r)=1$ and uniform analytic bounds. On compact positive deficit ranges both endpoints have spatial slopes bounded away from zero, and their first inverse derivatives and aspect derivatives are continuous and bounded including at the breakpoints. For large deficits $v$ the width and its first two deficit derivatives and first aspect derivative are $O(e^{2v})$ uniformly. This follows from the smaller endpoint $(m_f e^{-v})^{2/3}$ and, for the larger endpoint, the integral of $(3/4)(u-s'-t')^{-1/2}$ over $[0,1]\times[0,r]$ giving $f(u)$ for $u>1+r$. There $f(u)\asymp u^{-1/2}$ at large $u$, $-f'(u)\asymp u^{-3/2}$, $f''(u)=O(u^{-5/2})$ and $\partial_r f(u)=O(u^{-1/2})$.
 
-These are the bounds used in *Resonant switches*, Section 2. They give uniform geometric tails for values and for first derivatives in spacing and interior offset, with the weights absorbing polynomial factors and the extra $e^{2v}$. Thus the strict limiting branch gap and negative spacing derivative near the unique limiting maximizing pair persist as in *Maximum width over all phases*. The reduction of Section 2 here holds uniformly, all maximizing offsets tend to $y_2$ and $\partial_r B_p(s)=O(1)$ at fixed $p,s\in I$ with $p$ small, where only $s$ is restricted to $I$. Indeed the normalized peak formula also controls the aspect derivative and $p^{-1/2}\ll\sqrt u$ when $pu$ is bounded below. The inverse in $G_p$ has uniformly bounded derivatives on the needed compact positive input range.
+These are the bounds used in *Resonant switches*, Section 2. They give uniform geometric tails for values and for first derivatives in spacing and interior offset, with the weights absorbing polynomial factors and the extra $e^{2v}$. Thus the strict limiting branch gap and negative spacing derivative near the unique limiting maximizing pair persist as in *Maximum width over all phases*. The reduction of Section 2 here holds uniformly, all maximizing offsets tend to $y_2$ and $\partial_r B_p(s)=O(1)$ at each fixed small $p$ and fixed offset $s\in I$. Indeed the normalized peak formula also controls the aspect derivative and $p^{-1/2}\ll\sqrt u$ when $pu$ is bounded below. The inverse in $G_p$ has uniformly bounded derivatives on the needed compact positive input range.
 
 When $p\asymp j^{-1}$ cut the sum after $\lfloor\theta j\rfloor$ for a fixed sufficiently small $\theta>0$. The retained terms use only the peak formula. Derivatives of any fixed order in $p,s,r$ cost polynomial factors in the index times $e^{-l\ell_0}$. The discarded value and first offset derivative are exponentially small in $j$. In particular
 $$
@@ -173,3 +173,78 @@ $$
  B^0_w(p,0)=\epsilon^2(a(r_j)+\kappa Y h+o(1)).
  \tag{8}
 $$
+
+## Global comparison and stability
+
+Put $g_+(u)=(u_+)^{3/2}$. The exact sum equals
+$$
+ S^0+\frac{p e^{-j\ell_p}}{k(0)}g_+(w)L_c(\sqrt{p w_+})
+     -\frac{p e^{-n\ell_p}}{k(0)}g_+(\Delta-w)L_2(\sqrt{p(\Delta-w)_+}).
+$$
+Both factors $L_i$ are analytic near zero and start at $f(v)^{3/2}/|f'(v)|^{5/2}$ for $v=c,r_j$ respectively. This is the local inverse calculation of *Coincident breakpoints*, Section 3, applied at the two separate terms. Each true endpoint increases relative to its continuation on the active side. The increasing endpoint is subtracted in the width. The ratio $p e^{-j\ell_p}/\epsilon$ tends to $e^{y_2}$, while $p e^{-n\ell_p}/\epsilon$ diverges uniformly since $d$ is bounded below. Passing the increment through $G_p$ multiplies it by the mean of $G_p'$ along the input segment, bounded above and away from zero.
+
+Relative to $B^0(p,0)$ the full objective on the offset neighborhood is at most
+$$
+ C\epsilon^2|w|-c_3 w^2+C\epsilon |w|^{3/2}
+$$
+for some $c_3>0$, by (8), negative regular curvature and omission of the negative correction. At $w=\Delta=O(\epsilon^2)$ the negative term vanishes and the relative value is at least $-C'\epsilon^4$. Every maximizing offset is in the neighborhood by uniform localization. These estimates force $|w|=O(\epsilon^2)$ even for offsets within $o(\epsilon^4)$ of the maximum in value, since such offsets must also approach $y_2$ by uniform convergence.
+
+Keep the exponent interval and coordinate of (7) fixed at the tuned center when perturbing the aspect. For $B>4\ell_0$ and $|r-r_j|\le e^{-Bj}$ the change of the full objective throughout $I$ is $O(e^{-Bj})=o(\epsilon^4)$ by the aspect derivative bound. Thus each perturbed maximizing offset is within the preceding error of the tuned maximum in value. The change in the true $z_j$ is $O(j e^{-Bj})$ so the interval stays in $J_j(r)$. Moreover the new normalization satisfies
+$$
+ X(r)\varepsilon_p(r)^2/(X(r_j)\epsilon^2)\to1
+$$
+by smooth dependence and the $O(j e^{-Bj})$ change in $Y/p$ due to the perturbation.
+
+For bounded $v=w/\epsilon^2$ subtract $B^0(p,0)$ and divide by $\epsilon^4$. At the tuned aspect we obtain
+$$
+ (a(r_j)+\kappa Y h)v-\kappa v^2/2 +A g_+(v)+o(1)
+ -C_j(p,v)\frac{p e^{-n\ell_p}}{\epsilon}
+             g_+(\Delta/\epsilon^2-v).
+ \tag{9}
+$$
+Here $C_j$ stays bounded above and away from zero and the additive error tends uniformly to zero. This follows by integrating (8) with the regular curvature estimate and using that the mean derivative of $G_p$ tends to $G_0'(S_0(y_2))$ there. The final term is kept exact.
+
+Along any sequence, take a subsequence on which $r_j$ and $\lambda$ converge. Read coefficients in the next limit at their limiting arguments. By the diverging penalty any limit of scaled maximizing offsets satisfies $v\ge dh$, including for perturbed maximizers by the value comparison. Comparing to $\max(v',\Delta/\epsilon^2)$ for each feasible limiting competitor $v'$ proves optimality on that half-line, since these competitors have zero penalty. Put $u=v/X$ and divide by $\kappa X^2$. The resulting objective and constraint are
+$$
+ \phi_{\alpha+Y\lambda/X}(u),\qquad u\ge b+d\lambda/X.
+ \tag{10}
+$$
+Indeed $A=\kappa\sqrt X$ and $a/(\kappa X)=\alpha-Yb/d$.
+
+At $\lambda=0$ the two candidates in (10) are the boundary and $b+L$. The derivative of the interior value minus the boundary value is
+$$
+ (YL-d\phi_\alpha'(b))/X>0 .
+$$
+By *Full spectrum*, Section 3, for $\gamma>0$ sufficiently small the only candidates are the continuing boundary and the stationary maximum. Their strict derivative and curvature signs and the strict value derivative persist uniformly by compactness. The two candidates stay in the interiors of fixed disjoint small closed neighborhoods of $b,b+L$, and only the left wins for $\lambda<0$, only the right for $\lambda>0$.
+
+By the subsequence comparison, for all sufficiently large $N$ every perturbed global maximizer lies in one of these neighborhoods in coordinate $w/(X(r_j)\epsilon^2)$. At the parameter endpoints only the corresponding side occurs. Projecting the compact graph of maximizers restricted to each neighborhood onto $[-\gamma,\gamma]$ gives two nonempty closed sets covering the interval. They intersect by connectedness. At every such crossing the parameter tends to zero as $N\to\infty$, since no other limiting parameter admits both sides. The extreme maximizing points in the scaled coordinate therefore approach $b,b+L$. Their phase distance is exactly the difference of their offsets divided by $\ell_p$, by equality of objective values and the shortness of $I$. They realize the diameter. The normalization comparison proves $\mathcal D\to L$ at all these crossings, uniformly by the subsequence argument. This proves (4), without assuming uniqueness of the crossing or of a maximum within either region. $\square$
+
+# Measure and category on the whole aspect range
+
+## Lower bound and category
+
+For fixed $P,L,\eta$ as above, choose a maximal $N^{-2}$-separated subfamily of the centers in (4), finite by boundedness. Intervals of radius $(C+1)/N^2$ about them cover all seeds from (3). There are therefore at least
+$$
+ \frac{c_1}{16c_2(C+1)}|P|N^2
+$$
+selected centers. They lie within $C/N^2$ of the middle half of $P$. For large $N$ the closed intervals of length $e^{-2BN}$ centered there are inside $P$ and have the prescribed switch property by (4) since $j\le2N$. This is exactly the spacing lemma in *A gauge test*, Section 3, with constants independent of the parent $P$ and an onset allowed to depend on it. Above $r_0$ that paper proves the same lemma.
+
+Choose targets $L_m$ dense in every tail in $(0,27/16)$ and use switch tolerance $1/m$ with index at least $m$. In any regular compact interval $P_0$ from either range let $E_m$ be the aspects realizing this requirement. If $t/g(t)$ is nondecreasing near zero and $\sum j g(e^{-j})$ diverges, the weighted construction of *A gauge test*, Sections 1 and 4, gives infinite Hausdorff $g$-measure to $\bigcap_m E_m$. Its only geometric inputs are the families just obtained, with inverse square spacing, exponentially small lengths and at least $a_m|P|N^2$ members for each fixed parent and all sufficiently large $N$. In particular it permits the onset in (1) to depend on $V$. Any member of the intersection attains every target limit by subsequences, including both endpoints. Indeed $j\ge m$ forces $p\to0$ at each fixed aspect. The universal upper bound of *Full spectrum*, Section 2, rules out other limits. Every nonempty open $U$ contains a regular compact subinterval on one side of $r_0$, which suffices for this lower bound.
+
+For each $m$ the interior in $U$ of the set satisfying the same switch requirement is dense in $U$, by applying the interval construction inside any open subinterval away from $r_0$. Use the common $I$ from the limiting scalar problem and restrict to small positive $p$. The Baire intersection of these open dense sets lies in $\mathcal F\cap U$ by the same subsequence argument.
+
+## Upper bound and general gauges
+
+We spell out why the cover of *Logarithmic Hausdorff measure*, Section 3, is available below $r_0$. Use the same finite-sum center $\widehat p_j$, defined by $z_j(p)=\widehat s_j(p)$ where the maximizing offset $\widehat s_j$ uses the cutoff of (5). On compact regular intervals,
+$$
+ T_{i,j}=\frac{Z_i-Y}{\widehat p_j\ell_{\widehat p_j}}
+     =(Z_i/Y-1)(j+\widehat s_j(\widehat p_j)/\ell_{\widehat p_j}),\qquad
+ T_{i,j}'=j(Z_i/Y)'+O(1).
+$$
+The retained mixed derivatives are bounded and the truncated curvature stays negative, so the first derivatives of $\widehat s_j$ are bounded. The center equation has $p$ derivative of order $j^2$ in magnitude and aspect derivative $O(j)$, giving $\widehat p_j'=O(1/j)$. This proves the displayed estimates without an ordering condition.
+
+For each fixed aspect other than $r_0$, *Switching*, Sections 3–4, puts every sufficiently small exceptional exponent in a window $J_j$ with $|p-\widehat p_j|\ll j^{-2}e^{-\gamma' j}$ for some $\gamma'>0$ and every maximizing offset within $O(\varepsilon_p^2)$ of $z_j(p)$. If both tests $\|T_{i,j}\|\ge e^{-\tau j}$ hold for $0<\tau<\min(\gamma',\ell_0,\theta\ell_0/2)$, then throughout $|w|\le e^{-2\tau j}$ at that exponent the deficits stay at distance $\gg j^{-1}e^{-\tau j}$ from both increasing breakpoints. The parameter change costs only $O(e^{-\gamma' j})$ in each quotient. After continuation of the far endpoint the cost from inverse second derivatives is at most a polynomial in $j$ times $e^{\tau j/2}$ on compact positive deficit ranges. The tail beyond $\theta j$ absorbs it by the bound with weights $e^{-l\ell_0/2}$ from (5). Thus the same regular curvature and rescaled objective in *Generic law*, Sections 3–4, apply. The limiting diameter along these exceptional exponents is $27/16$. Neither the sign of $Z_i-Y$ nor its ordering relative to the other increasing level enters this argument.
+
+Hence a full-spectrum aspect in these compact intervals must fail one of the tests infinitely often for some $\tau=1/k$, $k$ a positive integer. The derivative bounds and monotonicity cover each failing set by $O(j)$ intervals of length $O(e^{-\tau j}/j)$. When $\sum jg(e^{-j})$ converges, so does $\sum jg(e^{-\tau j/2})$ by dyadic grouping as in *A gauge test*, Section 1. The tail covers give zero measure. The argument above $r_0$ is the same as in that paper. Countably many compact intervals suffice after omitting the countable critical sets and $r_0$, which cost zero for every gauge in the theorem. Taking $g(t)=t^s$ for each $0<s\le1$ proves the dimension assertion.
+
+Finally $g_*\le g$ and $g_*(s)\le g_*(t)\le(t/s)g_*(s)$ for $0<s<t$, by splitting the infimum at $s$. Thus $g_*$ is continuous and either zero near zero or a positive gauge satisfying the ratio condition. On the line $\mathcal H^{g_*}\le\mathcal H^g\le2\mathcal H^{g_*}$ by splitting interval hulls of diameter $t$ into at most $2t/u$ pieces of length at most $u$ and taking the infimum with summable errors. This includes the zero case. Applying both estimates with $g_*$ proves (2). $\square$
