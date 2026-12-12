@@ -110,3 +110,43 @@ $$
  A_i+1/2\ge -27\epsilon/(512v_i)-2\epsilon v_i\ge-5\epsilon .
 $$
 The entire sequence lies in $\mathcal B$. The bracketed local maxima must be the actual ones by uniqueness within each piece. Therefore $E=0$, proving uniqueness. $\square$
+
+# Truncation with a finite terminal tie
+
+Use superscript $(n)$ for the finite tuning of *Uniform threshold* with the first $n$ weights, **including** its negative maximizer. It solves a different equation at the last stage. For $0\le i\le n-1$ put
+$$
+ d_i=\frac1{256}\,32^{-(n-1-i)} .
+$$
+Then
+$$
+ \begin{aligned}
+ |A_i^{(n)}-A_i|&\le d_i,& |v_i^{(n)}-v_i|&\le6d_i,\\
+ |\log(P_i^{(n)}/P_i)|&\le4d_i,& |\log(y_i^{(n)}/y_i)|&\le15d_i,\\
+ |\log(b_i^{(n)}/b_i)|&\le8d_i &&(i\ge1).
+ \end{aligned}\tag{5}
+$$
+For $\Delta_i=y_i-y_{i+1}$ we have $|\log(\Delta_i^{(n)}/\Delta_i)|\le15d_{i+1}$ for $0\le i\le n-2$. Logs are natural.
+
+**Proof.** The first $n$ slopes with indices $0,\ldots,n-1$ in the two problems have the same box center. Thus the maximum discrepancy on these coordinates is at most $1/256$. For $i\le n-2$ the maps agree as functions on the prefixes through $i+1$. The fixed point equations imply
+$$
+ \max_{0\le j\le i}|A_j^{(n)}-A_j|
+ \le \frac1{32}\max_{0\le j\le i+1}|A_j^{(n)}-A_j|.
+$$
+Iteration proves the slope bound. The normalized position bound follows from the derivative estimate $6$ of *Uniform threshold* applied to the prefix through $i$. In particular the log error in $v_i$ is at most $7d_i$. For $j\le i$ each $\log q_j$ and $\log t_j$ changes by at most $3d_j$ at fixed weights. Hence the product log error is bounded by $3\sum_{j=1}^i d_j\le(96/31)d_i$. The same sum doubled controls the log error in $b_i$ by (2). The position formula gives the claimed $15d_i$. The normalized gap $v_i-t_{i+1}^2 v_{i+1}$ has log error at most $14d_{i+1}$ by the same finite derivative bounds and only uses the prefix through $i+1$. Adding $8d_i$ suffices. $\square$
+
+There is also convergence of the derivatives of the objectives on the whole nonnegative half-line. For $n\ge2$,
+$$
+ \sup_{y\ge0}|(F^{(n)})'(y)-F'(y)|\le 4\sqrt{d_0}.
+ \tag{6}
+$$
+Indeed the square root modulus and (5) bound each change in a weighted square root for $1\le i<n$ by
+$$
+ W_i\sqrt{b_i}\sqrt{e^{8d_i}-1}
+ \le \tfrac98\,2^{-15(i-1)}\sqrt{d_i}.
+$$
+Here $e^{8d_i}-1\le9d_i$. Since $d_i=32^i d_0$, **the first such term uses $d_1$**. We sharpen the first-contact estimate using (2). In $\log q_i$ the coefficient of the change in $A_{i-1}$ has magnitude at most $3$, and that of the change in $A_i$ is at most $\epsilon$. Hence for $1\le i<n$
+$$
+ |\log(b_i^{(n)}/b_i)|\le
+ 2\sum_{j=1}^i(3d_{j-1}+\epsilon d_j)<7d_{i-1}.
+$$
+Thus we may use $\tfrac98\,2^{-15(i-1)}\sqrt{d_{i-1}}$ for each change. The two tails from $i=n$ onward sum to at most $(3/4)2^{-15(n-1)}/(1-2^{-15})$ by (3), also valid at the finite terminal index by its box estimates. Adding the slope error $d_0$ and multiplying the square root bounds by $3/2$ gives (6). The objectives themselves converge uniformly on each compact interval, since at one fixed point above all the contacts, for example $y=1$, their values differ by at most $d_0$.
