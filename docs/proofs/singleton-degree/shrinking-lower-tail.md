@@ -1,10 +1,18 @@
 # Sampling one phase at crossings of the other
 
-Use *Distribution* with $b=2,4$, $\Lambda=\lambda_0 b^N$ and the minimizing scale $u_b$. Denote the two active levels by $i$ and $j=i-1$, with $i=8$ for ratio two and $i=5$ for ratio four. For $l=i,j$ let $\psi_l$ be a local real lift of the minimizing phase at level $l$. These lifts are smooth near $u_b$ by the two transverse ties of *Minima*. Write
+The limiting law has a cubic lower tail. We prove in (4) that its local volume formula still describes one logarithmic block for gaps tending to zero more slowly than $\Lambda^{-1/3}$. Both active phases move with the same scale. The key is to count visits to a short interval in one phase at the successive crossings of the other.
+
+Use *Distribution* with $b=2,4$, $\Lambda=\lambda_0 b^N$ and the minimizing scale $u_b$. Denote the two active levels by $i$ and $j=i-1$, with $i=8$ for ratio two and $i=5$ for ratio four. Write $\rho_l$ for the root above one of $I(\rho_l)=u b^{-l}$, where $I(r)=1-r+r\ln r$. For $l=i,j$ let $\psi_l$ be a local real lift of the minimizing phase at level $l$. These lifts are smooth near $u_b$ by the two transverse ties of *Minima*. Write
 $$
  f_l(u)=\phi_l(u)-\psi_l(u)+\xi_l
 $$
-where $\phi_l$ is the lift of *Quantitative outer-scale convergence* and $\xi_l$ is any real constant. The original deterministic model takes $\xi_i=\xi_j=0$.
+where $\xi_l$ is any real constant. The lift from *Quantitative outer-scale convergence* is
+$$
+ \phi_l=\lambda_l\rho_l+
+ \frac{-\tfrac12\ln(2\pi\lambda_l\rho_l)-\ln(1-\rho_l/2)}{\ln\rho_l},
+ \qquad\lambda_l=\Lambda b^l .
+$$
+Thus $\phi_l-\lambda_l\rho_l=O(\ln\Lambda)$ with two derivatives on a fixed small neighborhood. The original deterministic model takes $\xi_i=\xi_j=0$.
 
 **Crossing lemma.** There is a fixed neighborhood of $u_b$ where the following holds for all large $\Lambda$. Fix any real $t$ and let $u_k$ solve $f_i(u_k)=k+t$. For any $M$ consecutive such integers in the neighborhood and any phase arc $J$ of length at most $C\epsilon$, $0<\epsilon<1$,
 $$
@@ -158,3 +166,74 @@ $$
  \epsilon\int_I\omega(u)|J(u)|\,du.
 $$
 Integrate in $v$ over a bounded set, sum the pieces and substitute $du=\epsilon\,dz$. Replacing $\omega(u)$ by $\omega(u_b)$ costs $O(\epsilon^4)$, giving the desired volume with factor $\epsilon^3\omega(u_b)$. The two radii now prove (4). $\square$
+
+# The conditional law and the minimum
+
+Put $W_l=1/A_l+1/B_l$. The section at $z$ of $\mathcal K$ has side lengths $W_i(1-\alpha z)$ and $W_j(1+\gamma z)$ for $-1/\gamma\le z\le1/\alpha$. Hence
+$$
+ \begin{aligned}
+ c_b&=\omega(u_b)\operatorname{vol}(\mathcal K)
+ =\frac{W_iW_j}{u_b\ln b}
+   \frac{(\alpha+\gamma)^3}{6\alpha^2\gamma^2},\\
+ \Pr(X(U)\le L_b+\epsilon)&=c_b\epsilon^3+
+ O(\epsilon^4+\epsilon^2\Lambda^{-1/3}+\epsilon\Lambda^{-2/3}).
+ \end{aligned} \tag{5}
+$$
+The coefficient agrees with *Distribution*, (4). The integral uses the substitution $s=(z+1/\gamma)/(1/\alpha+1/\gamma)$ and $\int_0^1 s(1-s)\,ds=1/6$.
+
+For $\epsilon\to0$ and $\Lambda^{1/3}\epsilon\to\infty$, the probability is asymptotic to $c_b\epsilon^3$. Dividing (4) by (5), the law of $Z_\epsilon(U)$ conditional on the lower event differs from normalized volume on $\mathcal K$ by
+$$
+ O\left(\epsilon+\frac1{\Lambda^{1/3}\epsilon}\right)
+$$
+uniformly on boxes. In particular the limiting law can be sampled by first taking $s$ with density $6s(1-s)$ on $[0,1]$ and setting $z=-1/\gamma+s(1/\alpha+1/\gamma)$. Given $z$, take independent uniform coordinates on
+$$
+ \left[-\frac{1-\alpha z}{B_i},\frac{1-\alpha z}{A_i}\right],
+ \qquad
+ \left[-\frac{1+\gamma z}{B_j},\frac{1+\gamma z}{A_j}\right].
+$$
+Independence here is conditional in the limiting law. At any finite scale both phases remain deterministic functions of $U$.
+
+**Corollary.** For some fixed $C_1,C_2>0$ and all sufficiently large admissible $\Lambda$,
+$$
+ L_b-C_1\frac{(\ln\Lambda)^2}{\Lambda}
+ \le\min_{1\le u\le b}F_b(\Lambda u)\le L_b+C_2\Lambda^{-1/3}. \tag{6}
+$$
+The shifted phase model has the same upper bound and lower bound $L_b$.
+
+**Proof.** The phase model dominates $E_b$, and uniform Poisson approximation gives the lower bound in (6). For the upper bound put $\epsilon=C_2\Lambda^{-1/3}$ in (5). After multiplication by $\Lambda$ the main term is $c_b C_2^3$ and the error is $O(C_2^4\Lambda^{-1/3}+C_2^2+C_2)$ with a constant independent of $C_2$. Choose $C_2$ large first, then $\Lambda$ sufficiently large. The lower event has positive probability, proving the claim. Continuity is given by *Recursion* and the clipped phase construction of *Distribution*. $\square$
+
+For any fixed $a>0$ the probability at $\epsilon=a\Lambda^{-1/3}$ is $O_a(\Lambda^{-1})$, by monotonicity for $a<1$. For all sufficiently large fixed $a$ it is also $\gg_a\Lambda^{-1}$. This gives neither a relative asymptotic at fixed $a$ nor a sharp exponent for the minimum. In the shifted phase model one can choose the two offsets anew for each $\Lambda$ to hit both ties at $u_b$ exactly. This rules out a uniform positive separation from $L_b$ across all such shifts. It does not decide the behavior of the unshifted orbit or the sign of the finite correction in (6).
+
+# Reproduction
+
+Use Python 3.10 or newer with assertions enabled from the directory containing the preceding checkers.
+
+    python3 verify_minima.py | diff - minima-checks.txt
+    python3 verify_distribution.py | diff - distribution-checks.txt
+    python3 verify_outer_rate.py | diff - outer-rate-checks.txt
+    python3 verify_shrinking_lower_tail.py | diff - shrinking-lower-tail-checks.txt
+
+The last checker uses the rational centers and coordinate radii $10^{-14}$ of *Minima*, the scale radii $10^{-13}$ there, and the outward integer intervals in units of $2^{-240}$ from *Maximizer*. At the two ties it checks the partial groups, signs of the two phase slopes and agreement of their reciprocal sums with *Distribution*. It repeats the exclusion of the other points of the tied grids by the neighborhood tests of *Minima*. The global uniqueness proof and the exterior cover for the inactive levels use the first two checkers.
+
+For scale within $10^{-8}$ of the rational scale center, the adjacent exterior rates lie outside $[I(1.07),I(1.20)]$. Both active roots lie within $10^{-8}$ of their rational centers by monotonicity. These tests use the alternating rate bounds of degrees 39 and 40. For $r=\rho_i$, $s=\rho_j$, the coefficient of $1/\Lambda$ in $Y''$ is
+$$
+ \mathcal C=\frac{(\ln r)^2}{u\ln s}
+ \left(\frac{1/r-1+\ln r}{(\ln r)^2}
+       -\frac{1/s-1+\ln s}{(\ln s)^2}\right).
+$$
+Substituting the wider boxes and evaluating logarithms by the certified series in *Switches* gives the following strict enclosures. The volume uses the narrower boxes and the expression $W_iW_j\alpha\gamma(1/\alpha+1/\gamma)^3/6$.
+
+| $b$ | $\mathcal C$ on the scale box | $c_b$ |
+|---:|:---:|:---:|
+| 2 | $(0.000326,0.000330)$ | $(16060732499,16060732503)$ |
+| 4 | $(0.000141,0.000144)$ | $(5575412509,5575412511)$ |
+
+These are checks of local numerical inputs. They do not give an explicit first block for (6).
+
+# Scope
+
+The probability in (4) samples only the outer scale, logarithmically. As in *Recursion*, $\Lambda U=\ln(\beta A/p)$ and $F_b=\beta M_\tau/p$ at that argument. Take the field limit for each fixed multiplier first. No uniform transfer to simultaneous growth of the multiplier and field degree is proved. The adjustable construction of *Attainable* permits continuous means and has a different outer limit concentrated at $C_*$.
+
+At fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets has vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The lower tail above does not describe exceptional selected tuples. Each step has at least $2^{n^2/4-O(n^{1.96})}$ choices and every sibling extends its parent, contains the common seed, preserves the prescribed unrestricted solution orbit and can serve as the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For arbitrary offsets and nonzero $b_*,c$, the degree conclusions of *Conditioned* apply to each sibling. Intersect the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection gives the unit by degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are exactly the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review remains pending.
