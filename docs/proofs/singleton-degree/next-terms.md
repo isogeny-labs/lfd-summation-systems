@@ -9,6 +9,15 @@ $$
      +\frac52 E'(0)\delta^{3/2}+O(\delta^2). \tag{1}
 $$
 
+The new coefficients satisfy
+$$
+ \begin{aligned}
+ 558253.60 &< A''(c) < 558253.68,\\
+ -88146465540.58 &< \tfrac52 E'(0)<-88146465540.54 .
+ \end{aligned} \tag{3}
+$$
+Thus the normalized modulus approaches its limit from above. The argument gives existence of a common small-distance range, without a numerical lower bound on its length.
+
 ## Excluding the rest of the support
 
 Maximizers exist by continuity and compactness. By *Regularity* the tails satisfy $p_2=2p_4$ near $c$ since $c>z^\dagger$. Differentiating $p_4(c-t)=A(c-t)+t^{3/2}E(t)$ for $t>0$ gives
@@ -41,4 +50,43 @@ At $c$ all terms removed in *Corners* and *Expansions* other than the leading sq
 $$
  T_4'(c-t)-T_4'(c)=-\tfrac{15}4 E'(0)\sqrt t+O(t),
 $$
-and the corresponding leading coefficient doubles for $T_2$. Thus $E'(0)\ne0$ would rule out every Hölder exponent above one half for both derivatives. The sign and nonvanishing estimates for the two new coefficients in (1) remain to be certified.
+and the corresponding leading coefficient doubles for $T_2$. By (3) this term is nonzero. Consequently the global $C^{1,1/2}$ conclusion of *Corners* is sharp for both functions, even locally at $c$.
+
+# The next contact coefficient
+
+Use the analytic equality curve $x=X(q)$ and its restricted value $M(q)=F_6(q,X(q))$ from *Regularity*. Put $u=q-q_c$ and write
+$$
+ M(q_c+u)=c+m_2u^2+m_3u^3+m_4u^4+O(u^5),\qquad m_2<0.
+$$
+Let $Q$ invert $v=\operatorname{sgn}(u)\sqrt{c-M(q)}$ near zero. Then $Q(v)=q_c+dv+ev^2+\ell v^3+O(v^4)$, where comparing powers through four in $c-M(Q(v))=v^2$ gives
+$$
+ d=(-m_2)^{-1/2},\qquad
+ e=\frac{m_3d^2}{-2m_2},\qquad
+ \ell=\frac{m_2e^2+3m_3d^2e+m_4d^4}{-2m_2d}.
+$$
+
+Put $I(r)=1-r+r\ln r$ and $w(q,x)=1/(xI(2q)\ln 2)$. Evaluate $w$ and the price derivatives below at $(q,X(q))$. For $j=6,7$ write $u_j=1/F_{j,x}$ and let $x_j$ solve $F_j(q,x_j)=M(q)-s$ near $X$. The vertical slopes are positive at contact. By implicit differentiation
+$$
+ x_j=X-u_j s-\tfrac12 F_{j,xx}u_j^3s^2+O(s^3).
+$$
+Integrating the weight from $X$ to $x_j$ gives $-wu_j s+D_j s^2+O(s^3)$ with
+$$
+ D_j=-\tfrac12 wu_j^2(F_{j,xx}u_j+1/X),
+$$
+since $w_x=-w/X$. Thus for the extra vertical integral $sB(q,s)$ from $x_7$ to $x_6$,
+$$
+ \begin{aligned}
+ B(q,0)&=w(u_7-u_6)=b_0+b_1u+b_2u^2+O(u^3),\\
+ b_s&=B_s(q_c,0)=(D_6-D_7)(q_c).
+ \end{aligned}
+$$
+In the fixed-interval formula of *Regularity*,
+$$
+ E(t)=\int_{-1}^1 (1-y^2) B(Q(\sqrt t\,y),t(1-y^2))Q'(\sqrt t\,y)\,dy,
+$$
+the coefficient of $v^2$ in $B(Q(v),0)Q'(v)$ is $3\ell b_0+3de b_1+d^3 b_2$. The linear term integrates to zero by oddness. Integrating $y^2(1-y^2)$ and $(1-y^2)^2$ gives
+$$
+ E(0)=\tfrac43 d b_0,\qquad
+ E'(0)=\tfrac4{15}(3\ell b_0+3de b_1+d^3 b_2)+\tfrac{16}{15}d b_s. \tag{4}
+$$
+This requires the fourth-order restriction of the common value and only the second-order restriction of each reciprocal slope.
