@@ -141,3 +141,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Optimal rounding and the geometric total variation gap](rounding.md) compares unrestricted empirical sampling with the selected geometric samples at bounded standardized thresholds. It includes the scalar optimization, a shifted cutoff, the gap for slowly growing mask counts and a tied group on attainable trace-only settings. Independent review is pending.
 
     python3 verify_rounding.py | diff - rounding-checks.txt
+
+[Optimal subsampling from pooled geometric spaces](pooling.md) studies the choice of L distinct indexed observations from B complete lists on independent extensions of a common seed. It derives the cutoff profile for typical pools under a vanishing weight condition, and the threshold for recovering unrestricted accuracy when a grows slowly. Independent review is pending.
+
+    python3 verify_pooling.py | diff - pooling-checks.txt

@@ -142,3 +142,63 @@ $$
  \mathbb E|d_B-Q(J>z)|\le O_c(\eta(z)/\sqrt k)+e^{-\Omega(k)} . \tag{7}
 $$
 The particular selection implementing the upper bound of (4) satisfies the same estimate since the lower bound applies to every selection.
+
+# Simultaneous selection and comparison with unrestricted rounding
+
+Since $\eta(z)\ge2^{-b/4}$, the family condition implies $\log_2 D=O(a)=o(k)$ uniformly. Sum (7) over the settings after multiplication by their respective $\sqrt k$. The expected sum is $O_c(\sum\eta(z))+D e^{-\Omega(k_{\min})}=o(1)$ where $k_{\min}$ is the smallest shift count. Thus the maximum scaled absolute error converges to zero in mean. Applying Markov's inequality at the square root of the expected sum gives simultaneous deterministic error bounds tending to zero with probability $1-o(1)$, with the case of expectation zero immediate.
+
+## The number of lists
+
+Whenever $\eta(z_0)=o(1)$ as well, *Rounding* gives $d_*=Q(J>z_0)+o(k^{-1/2})$. Thus with probability $1-o(1)$
+$$
+ d_B-d_*=Q(J>z)-Q(J>z_0)+o(k^{-1/2}).
+$$
+In particular at $B=\lceil\sqrt k\rceil$, $z-z_0=O(k^{-1/2})$. The two cutoff weights differ by at most a multiplicative factor $2^{|z-z_0|/2}$ in either direction, by the distance inequality. If one vanishes asymptotically, both do, and (5) bounds the mass between these thresholds by $o(k^{-1/2})$.
+
+For the general gap formula write $v_R$ for the variance of the one-shift information remainder in *Periodic*. The one-shift information equals $(\log_2 e)/2+bN+R$ where $N$ is the sum of the counts and $R$ counts occurrences at equal marks plus the sum of the individual log-factorials. If $a=o(\log k)$, then
+$$
+ k v_R/b^2\longrightarrow\infty
+$$
+because $v_R\sim 1/s$ in class zero and $v_R\sim 1/(2s^2)$ in class one, while $s=k^{o(1)}$. This divergence suffices for the following argument. By *Tails*, (7), $\eta(t)=o(1)$ uniformly in real $t$. As in *Rounding*, Section 4, the fractional part of $(J-t)/b$ becomes uniform on the circle. Indeed each fixed nonzero Fourier coefficient tends to zero in modulus by *Periodic*, Section 5, independently of $t$. The bounded sawtooth in the strict-tail formula of *Tails* is continuous except at one point of zero uniform measure. Its expectation consequently tends to zero uniformly in $t$.
+
+Apply *Tails*, (1), at $z$ and $z_0$. The periodic terms are $o(k^{-1/2})$, and the skewness terms differ by $O(k^{-1/2}\log k/\sigma_J)=o(k^{-1/2})$ since the derivative of $(x^2-1)\varphi(x)$ is bounded. Taylor expansion of the normal tails about $w$ gives
+$$
+ Q(J>z)-Q(J>z_0)
+ =\varphi(w)\frac{z_0-z}{\sigma_J}
+ +O((\log k)^2/\sigma_J^2)+o(k^{-1/2}).
+$$
+The quadratic error is $o(k^{-1/2})$ and $z_0-z=\log_2(\sqrt k/B)$, giving the theorem. This is a signed difference of tails. If $B>\sqrt k$ by at most a constant factor, the negative leading term is itself $o(k^{-1/2})$, consistent with $d_B\ge d_*$.
+
+Since $\sigma_J\sim a\sqrt{2k}$ and $\varphi(w)$ stays bounded above and away from zero, the scaled gap tends to zero in probability exactly when $\log_2(\sqrt k/B)=o(a)$ for the stated range $1\le B\le\lceil\sqrt k\rceil$. If the condition fails, some subsequence has the scaled leading term bounded below by a positive constant, so convergence to zero in probability fails. The following three regimes illustrate the threshold.
+
+- For fixed $\epsilon>0$, $B\le k^{1/2-\epsilon}$ gives a scaled gap tending to infinity when $a=o(\log k)$.
+- For fixed $\gamma>0$ and $B\sim\sqrt k\,2^{-\gamma a}$ the scaled gap is $\gamma\varphi(w)/\sqrt2+o(1)$ in probability.
+- Even $B=\lceil\sqrt k\,2^{-\sqrt a}\rceil$ recovers the optimum to the stated accuracy in this regime.
+
+These assertions concern a prescribed sequence of pool sizes. The last two examples use $a=o(\log k)$ so the unrounded pool sizes diverge.
+
+## Abundance and inheritance
+
+At each step take $\mathcal S$ to be the intersection of the earlier high-probability conditions of *Geometric* with preservation of the prescribed unrestricted solution orbit. The family above satisfies $\log_2 D=o(a\sqrt k)$, so these conditions hold together on a fraction $e^{-1/2}+o(1)$ of completions. One may include further conditions as long as the retained fraction is bounded below independently of the step. The proof conditions each individual draw first, so no lower bound independent of $B$ is needed for the probability that $B$ unconditioned draws all pass.
+
+Let $N_{\mathcal S}$ be the number of accepted spaces. Counting graphs in the quotient by a seed of dimension $r_0=O(n^{0.96})$ gives
+$$
+ N_{\mathcal S}\ge c\,2^{m(m-r_0)}\ge 2^{n^2/4-O(n^{1.96})}.
+$$
+Independent conditional draws are uniform on this set. Coincidence of any two spaces has probability at most $\binom B2/N_{\mathcal S}=o(1)$. Hence at least $(1-o(1))N_{\mathcal S}^B$ ordered tuples of distinct spaces have the simultaneous property. Every member contains the preceding space and preserves the prescribed orbit. Any one member can serve as the parent at the next step. This does not require a single subsequent space to contain all the siblings.
+
+The degree dichotomy of *Conditioned* holds individually for every member. For arbitrary offsets and nonzero coefficients $b_*,c'$, specialize the target and intersect the allowed input labels with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives a unit through degree $2(a+1)+1$. Otherwise the earlier affine consequence description through the cap and iterative Boolean degree lower bound $\Omega((n/\log n)^{1/3})$ for a reduced basis apply in every binary basis and monomial order. Sampling uses zero offsets on the fixed curve. $\square$
+
+## Limitations
+
+The upper bound permits inspecting outcomes before choosing indices. It gives no cost estimate for producing the full lists. The lower bound follows from the missing mass of a typical pool and allows exceptional choices of spaces to behave differently. When $\eta(z)$ stays positive, neither the budget argument nor the bounds on occupancy in this paper give the same precision in general. The proof and the preceding geometric and degree arguments await independent review.
+
+# Reproducible checks
+
+Run `python3 verify_pooling.py | diff - pooling-checks.txt` from the manuscript directory with Python 3.10 or newer and assertions enabled.
+
+- Use four reference laws proportional to $(1,2,3,4)$, $(1,1,1,17)$, $(1,1,9,9)$ and $(1,1,1,1)$ with $B=1,2,3$ and $L=1,2,3,4$. The exact rule matches exhaustive maximization over 1,034,216 indexed choices across 4,568 capacity vectors, including 642 positive ties at the last slot. The ceiling budget holds in 2,793 cases, including 1,839 in which at least one request exceeds availability. The script verifies the bounds and feasible construction by integer arithmetic.
+- In the field of order 64 with modulus `0x43`, take $A_2=0$, $b_0=1$, input and target coefficient lists $(1,16)$ and $(1,2)$, shifts zero and one under squaring, and the binary seed spanned by $1,32$. Of the 15 three-dimensional completions, 11 have precisely the orbit of $(1,32)$ at target 41. For these completions all 97 single-atom conditional variance identities for averages of two independent lists hold exactly by rational arithmetic.
+- Test every ordered pair of accepted completions, including repetitions, in each of the eight populated cells. Over 73,810 indexed choices the exact selection rule agrees with enumeration to tolerance $10^{-12}$ in units of $L$ times the overlap. In 517 of the 968 pair and cell tests the chosen sample has strictly greater overlap than either individual list.
+
+The field example tests conditioning and the finite optimization. It does not establish a limiting fraction of pools with a strict improvement.
