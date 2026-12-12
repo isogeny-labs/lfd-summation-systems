@@ -44,7 +44,7 @@ $$
 $$
 Indeed the old contact in the new coordinate is at $9/(16s_i)$, and its value and first derivative in the old coordinate at zero are $-s_i q_i^3$ and $3q_i/2$. Subtracting this affine part gives exactly $-t_i^3 T_{s_i}$. The other fractional terms transform by homogeneity. In particular (3) holds on the entire real line.
 
-For analytic continuation near $s_i=0$ and bounded $v$, the numerator in (2) after removing its constant and linear terms starts at order $s_i^2$. Thus $T_s$ extends analytically with $T_0(v)=v^2/2$. The other contribution to $U_i$ extends at $t_i=0$ since $U_{i-1}(v)=v^2 V_{i-1}(v)$ near zero, giving $t_i v^2 V_{i-1}(t_i^2 v)$. One can also reconstruct the locations directly from the successive slopes via
+For analytic continuation near $s_i=0$ and bounded $v$, the numerator in (2) after removing its constant and linear terms starts at order $s_i^2$. Thus $T_s$ extends analytically with $T_0(v)=v^2/2$. The other contribution to $U_i$ extends at $t_i=0$ since $U_{i-1}(v)=v^2 Z_{i-1}(v)$ near zero, giving $t_i v^2 Z_{i-1}(t_i^2 v)$. One can also reconstruct the locations directly from the successive slopes via
 $$
  q_i=\frac{-A_{i-1}}{3/2-4s_i A_i/3},\qquad
  b_i=P_{i-1}^2 s_i q_i^2 .
@@ -75,7 +75,7 @@ For $i<k$ let $v_i$ solve $J_i'(v_i)=0$ near one, and solve $J_k'(v)=0$ near eac
 $$
  V_i=J_i(v_i),\qquad V_-=J_k(l),
 $$
-using $V_i$ henceforth for critical values. At (5) the first $k$ values vanish and $V_k=V_-=729/8192$.
+where the symbols denote critical values. At (5) the first $k$ values vanish and $V_k=V_-=729/8192$.
 
 For positive $s$ small enough each $v_i$ lies above all remaining contacts at its scale, since the largest is $s_{i+1}q_{i+1}^2$ when $i<k$. Each $v_i$ for $i>0$ is below the most recently removed contact $9/(16s_i)$. Hence the positive positions $P_i^2v_i$ lie in exactly the desired pieces, and the recursion identifies all the local maxima. Put
 $$
@@ -178,3 +178,37 @@ $$
  \frac{27}{16H^2},\qquad \frac1{K^2},\qquad 1 .
 $$
 Thus the three spacings required by the phase analysis coexist at a single tuning in this independent model. In the phase problem one would have to realize the tuning with the original mesh and control the remaining terms of that objective.
+
+# Certified examples and scope
+
+Use Python 3.10 or later with assertions enabled in the proof directory.
+
+    python3 verify_global_multiplicity.py | diff - global-multiplicity-checks.txt
+    python3 verify_nested_ties.py | diff - nested-ties-checks.txt
+
+The second checker certifies existence for six specific weight vectors without relying on an unspecified threshold. For each example it takes the closed box of slopes of radius $1/1024$ in each coordinate about (5), and brackets the stationary positions within $1/64$ of their respective centers. On each face it verifies the two endpoint derivative signs and strictly negative curvature throughout each required position interval. It repeats these derivative and curvature checks on the whole slope box, giving continuous critical point functions there by uniqueness and implicit inversion. The contact inequalities checked there put the brackets strictly inside the required pieces.
+
+All computations enclose the exact quantities by dyadic intervals with outward rounding to multiples of $2^{-320}$ and integer square roots for the radicals. To evaluate (2) without cancellation, for $w=\sqrt{1-16sv/9}>0$ the checker uses
+$$
+ T_s(v)=\frac{4v^2(w+1/2)}{3(1+w)^2},\qquad
+ T_s'(v)=\frac{2v}{1+w},\qquad T_s''(v)=1/w .
+$$
+Taylor bounds about the position centers enclose the critical values. The checker verifies that the corresponding residual $E_i$ is negative on the lower face of coordinate $A_i$ and positive on the upper one, 46 strict signs in total. By the Poincaré–Miranda theorem there is a common zero in each box. Equivalently, project $A-E(A)$ onto the box coordinatewise and use Brouwer's fixed point theorem. The strict signs exclude a fixed point on the boundary, so a fixed point gives $E=0$. The count then makes the tie global. These finite checks certify existence, while the analytic argument gives uniqueness for sufficiently large minimum weight.
+
+## Scope
+
+This is a result about freely adjustable contacts in a scalar model. It gives no proof that a given rectangle, or any rectangle in the original phase problem, realizes these parameters. The global bounds in *Global phase multiplicity* apply to that problem, but their sharpness on the mesh remains open. We make no claim about the number of exceptional exponents in a mesh window or about full spectrum for the square. No aspect or arithmetic type is assigned to either actual optimizer. No equidistribution is assumed on an admissible block orbit. The contact count $k$ here is independent of the dimension parameter used below.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Write $\mathcal M(r,p)$ for the set of maximizing phases. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at any exceptional exponent. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
