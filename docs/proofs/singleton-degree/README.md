@@ -451,3 +451,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Joint realization of endpoint profiles and sampling laws](joint-profile-limits.md) characterizes possible pairs of point limit sets and sampling limits by internal chain transitivity and a connected family of invariant laws. It distinguishes profiles missed by every invariant law from sets that cannot occur. The result is for the bounded independent model. Independent review is pending.
 
     python3 verify_joint_profile_limits.py | diff - joint-profile-limits-checks.txt
+
+[Dimensions of joint realization sets](realization-dimensions.md) gives exact Hausdorff, packing and box dimensions for ambient sequences realizing a joint prescription on a finite alphabet. One compact subset attains both entropy bounds. These are dimensions in the common-prefix metric on weights. Independent review is pending.
+
+    python3 verify_realization_dimensions.py | diff - realization-dimensions-checks.txt
