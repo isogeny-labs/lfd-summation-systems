@@ -369,3 +369,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Switching of the maximizing phase in base two](phase-switches.md) proves that every fixed nondegenerate central rectangle has infinitely many exceptional exponents tending to zero with multiple global maximizing phases. It bounds their separation and confines all exceptional exponents to exponentially short intervals. Independent review is pending.
 
     python3 verify_phase_switches.py | diff - phase-switches-checks.txt
+
+[Generic law of the base-two switches](switch-law.md) proves that outside an aspect set of Hausdorff dimension zero, every sufficiently large index gives exactly one exceptional exponent with exactly two maximizing phases. It determines their asymptotic separation and the shift from the zero of the slope. Independent review is pending.
+
+    python3 verify_switch_law.py | diff - switch-law-checks.txt

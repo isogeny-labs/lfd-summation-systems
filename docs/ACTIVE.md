@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
+- [x] Generic law of the base-two switches (Codex, started 2026-12-12, branch research/singleton-switch-law-20261212, draft PR #596)
 - [x] Switching of the maximizing phase in base two (Codex, started 2026-12-12, branch research/singleton-phase-switches-20261212, draft PR #595)
 - [x] Maximum width over all phases (Codex, started 2026-12-12, branch research/singleton-phase-maximum-20261212, draft PR #594)
 - [x] Minimum width over all phases (Codex, started 2026-12-12, branch research/singleton-phase-minimum-20261212, draft PR #593)
