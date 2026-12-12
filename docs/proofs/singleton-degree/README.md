@@ -289,3 +289,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [One-shift covariance by Vinogradov mean values](vinogradov-covariance.md) gives a degree-uniform congruence proof and samples translated polynomial sums on short lattice intervals. Scaled one-shift and two-shift covariance agree up to o(1) for μ tending to infinity with log μ at most 0.1 H^(5/4)/(log H)^(1/4), H = log(1/ε). Independent review is pending.
 
     python3 verify_vinogradov_covariance.py | diff - vinogradov-covariance-checks.txt
+
+[One-shift covariance by bilinear sums](bilinear-covariance.md) uses product shifts and a range of Taylor coefficients to prove scaled covariance agreement when μ tends to infinity and log μ = o(H^(3/2)), H = log(1/ε). Both slope cases and the bounded critical transition are included. Independent review is pending.
+
+    python3 verify_bilinear_covariance.py | diff - bilinear-covariance-checks.txt

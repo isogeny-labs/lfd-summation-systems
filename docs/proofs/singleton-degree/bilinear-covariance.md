@@ -171,3 +171,50 @@ $$
  =o(1/\lambda).
 $$
 All bounds are uniform for the retained lines at fixed rectangle, $l$ and $\zeta$. The rectangle meets $O(1+\lambda/\epsilon)$ lines. Multiplication by $\epsilon$ after summing gives $o(1)$, and we then let $\zeta\downarrow0$ in the irrational case. This establishes (7) and hence (6). $\square$
+
+# Critical transition and limits of the estimate
+
+For any fixed $\mu_0>0$, on $\mu\ge\mu_0$ and $\ln\mu=o(H^{3/2})$ the full expansion is
+$$
+ \mu\operatorname{Cov}_\xi(a_s,a_t\mid\eta)-E_{st}
+ =
+ \begin{cases}
+ C_\infty(s,t)+o(1)&\sigma\ \text{irrational},\\
+ C_Q(s,t)+R_\mu(s,t)+\mathcal I_\mu(s,t;\eta+w_*)+o(1)
+   &\sigma\ \text{rational}.
+ \end{cases} \tag{10}
+$$
+Here $E_{st}$ is the exceptional logarithmic term of *Critical covariance*, with its common threshold cutoff. The continuum, rational finite part and critical Fresnel terms are (1), (3) and Section 1 of that paper. The reflected rational term is (5) of *Critical covariance with one prescribed translation*, with exact center $w_*=w(\sigma)$. On bounded positive ranges this follows from that paper. On sequences with $\mu\to\infty$ apply (6) together with the two-shift expansion and the uniform bound $\mathcal I_\mu=O(1/(Q\mu))$ from *One-shift covariance at growing scales*. Together the two cases give (10) by subsequence extraction, uniformly under any upper envelope $\ln\mu\le g(H)$ with $g(H)=o(H^{3/2})$. Both critical corrections vanish as $\mu\to\infty$.
+
+For $\ln\mu$ comparable to $H^{3/2}$, the degree used in (9) is comparable to $\sqrt H$. The exponent $H/(40960000k^2)$ then stays bounded. The proof no longer gives $o(1)$ by absolute summation over the base points. This is a limitation of the estimate. We have no example of failure there. For arbitrary growth, the earlier $\Delta_{st}=O(1)$ bound and the mean square criterion in *One-shift covariance at growing scales* remain valid.
+
+# Reproducible checks and interpretation
+
+From the proof directory with Python 3.10 or newer and assertions enabled, run
+
+    python3 verify_vinogradov_covariance.py |
+        diff - vinogradov-covariance-checks.txt
+    python3 verify_bilinear_covariance.py |
+        diff - bilinear-covariance-checks.txt
+
+The second checker computes the signed power sum distribution exactly and tests (1) including the intermediate Jensen bound. It uses all coefficient vectors with entries $0,1/4,1/2,3/4$ in degrees 1 through $k$. The constant phase is immaterial. Fourth roots of unity allow integer counts and exact rational arithmetic.
+
+| $Y$ | moment index | degree | central count | coefficient vectors |
+|---:|---:|---:|---:|---:|
+| 4 | 1 | 2 | 4 | 16 |
+| 3 | 2 | 2 | 15 | 16 |
+| 3 | 1 | 3 | 3 | 64 |
+
+It also checks the coefficient interval with four values of $r$ and 52 rational values of $\theta$ from $0.49$ to 1. The exact margin before absorbing lower-order costs is
+$$
+ 1/15000-1/(5\cdot2^{16})=7817/122880000>1/20000.
+$$
+The analytic estimates justify arbitrary increasing degree in the stated regime. The sample checks do not specify an effective first block.
+
+We do not determine either optimizer's arithmetic type. The translations are shared across thresholds and the uniform translations may be held fixed across blocks. These are marginal probability statements, separate from logarithmic sampling of $U$ inside each block. We assume no equidistribution on the admissible block orbit and draw no conclusion about typical behavior at zero second shift.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The variance over translations gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
