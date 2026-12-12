@@ -147,3 +147,30 @@ where $dy$ denotes length in height and the positive part is that of a signed me
 At equality, $\mu$ is exactly $\rho_t$ above $H$. Every open interval there has positive mass since some central peak is above its upper endpoint for any bounded interval and the corresponding continuous profile crosses it. Below $h$, (10) gives a positive multiple of Lebesgue measure on every compact subinterval. Both boundary heights belong to the support by closedness in $(0,\infty)$. The assumed suppression excludes the interior, proving (8) and the claim. $\square$
 
 **Maximizing sequences.** Assume the two arithmetic tests of *Exact supremum of suppressed interval widths* and its sufficiently small $p$ hypothesis. Every sequence attaining the maximal open interval starting at $h$ satisfies the theorem. Indeed choose a minimizing phase in $\mathcal K$ there. Its root equality is exactly $s_H=a$ and the phase has the required divergence. Thus the maximal open interval exhausts all suppressed heights for each attaining sequence. For the general rigidity theorem, neither smallness beyond the original exponent range nor the summability test is needed once the missing interval and saturation on a divergent phase are given.
+
+## Scope of the stability estimates
+
+Equations (9) and (10) control additional suppressed heights even if $\Delta>0$. On every fixed compact interval above $H$, $\rho_t$ dominates a positive multiple of length. For example, choose a single central profile with peak above the upper endpoint and use its finite Lipschitz bound on one branch. Thus within this compact interval the outer Lebesgue measure of all suppressed heights is $O(\Delta)$. Indeed they lie outside the closed support of $\mu$, where the entire central mass counts toward (9). The same conclusion on compact intervals below $h$ follows from (10). The constants in the lower estimate here can deteriorate as $v\uparrow h$.
+
+The general theorem fixes a phase and a sequence, and its identification of the upper law holds near that phase up to finite weight. It need not describe averages over all other phases. The lower bound identifies the support below the interval without asserting uniqueness of that lower distribution.
+
+For the maximizing application the tests over convergents are divergence of $\sum_{Q:U^{-p}\le z}w_Q$ for every $z>0$ and convergence of $\sum_{Q:P_Q>h/2} Qg(l_Q\min(1,U^{-\alpha}))$, with $P_Q$ the peak of $M_Q$. For $L=1$ and abstract continued fractions whose next denominator is at least $Q^{Q+1}$ eventually, both tests hold by *Exact supremum of suppressed interval widths*. This illustration does not assign an arithmetic type to either optimizer. Under the divergence hypothesis almost every sequence of independent uniform first shifts has no suppressed heights by *Exact positive heights*. Neither this almost sure statement nor (8) determines membership for a particular second shift. The original recursion keeps both shifts zero and shares the normalized limsup at that pair by *Dual sums*. No equidistribution of its prescribed orbit is used.
+
+## Reproducibility
+
+With Python 3.10 or later and assertions enabled, run
+
+    python3 verify_phase_capacity.py | diff - phase-capacity-checks.txt
+    python3 verify_gap_rigidity.py | diff - gap-rigidity-checks.txt
+
+The second checker tests the finite comparison, the exterior multiplicity bound and the equality partition on a nine-cell circle. Its 171,700 triples include 63 saturated cases with at least two active inner sets. Zero-margin boundary cells model the limiting partition. It checks the two-crossing estimate under 2,800 choices of piecewise linear paths, height bins and deletions. These finite models test the counting and length inequalities. The analytic and limiting arguments rely on the proofs.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ and the approximation parameter $U$ are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.

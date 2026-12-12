@@ -345,3 +345,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Exact supremum of suppressed interval widths](phase-capacity.md) proves that for sufficiently small p under both arithmetic tests, the maximum normalized width equals the minimum scalar root over phases of divergent weight. One sequence attains the open interval and both endpoints survive for every attaining sequence. The smallness threshold is existential. Independent review is pending.
 
     python3 verify_phase_capacity.py | diff - phase-capacity-checks.txt
+
+[Rigidity outside a maximal suppressed interval](gap-rigidity.md) proves that for every sequence attaining the maximal open interval under the hypotheses of the preceding paper, all other positive heights have infinite local gauge measure. It also gives total variation and lower density estimates at a divergent phase. Independent review is pending.
+
+    python3 verify_gap_rigidity.py | diff - gap-rigidity-checks.txt
