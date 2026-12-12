@@ -317,3 +317,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Hausdorff measures of exceptional translations](translation-gauges.md) gives local zero-infinity laws for positive and infinite normalized excess by continued fraction sums. Infinite measure persists at the exact growth exponent and under countably many simultaneous prescriptions. Examples distinguish critical and iterated logarithmic gauges. Independent review is pending.
 
     python3 verify_translation_gauges.py | diff - translation-gauges-checks.txt
+
+[Finite positive excess for fixed translations](finite-excess.md) proves the local gauge law for a finite, strictly positive limsup, including when unbounded excess also has infinite measure. It permits countably many prescribed first shift sequences and all positive thresholds with the same second shift. Independent review is pending.
+
+    python3 verify_finite_excess.py | diff - finite-excess-checks.txt

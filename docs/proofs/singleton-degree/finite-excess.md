@@ -125,3 +125,26 @@ $$
  Y_N(s,\eta,\xi)=\mathcal C_N(s,\eta,\xi)+O_j(R^{-\beta-1/10000}).
 $$
 Here $\mathcal C_N$ is zero outside the band and otherwise $R^p/d$ times the section integral at the same scaled point and signed phase for all $s$ in the range. Its kernel is nonnegative and the sections of the dilated tetrahedra are nested. Thus $\mathcal C_N$ is nondecreasing in $s$. The lower bound at $1/j$ and the upper bound at $j$ apply throughout the range up to vanishing errors, with the lower bound witnessed on a common subsequence for this range and sequence. Exhausting the positive half-line proves (1). $\square$
+
+# Consequences, limits and checks
+
+For every requirement in (1) the growth exponent of *Exceptional fixed translations* is exactly $\ell=\beta$. For $\beta>0$ this follows from the finite upper bound and the subsequential positive lower bound after division by $R^\beta$. At $\beta=0$ the masses are eventually bounded and have lower limit $c_b s^3$ by the common subsequence there. Thus for $\beta=0$ this gives bounded nonconvergence for all the specified requirements. The proof gives bounds on the limsup, not a prescribed exact real value.
+
+For the unthinned gauge $g(r)=r^p$, the criterion is $\liminf_Q u(Q)<\infty$. If it fails, even positive normalized excess is impossible by the necessary condition in *Gauges*. If $\liminf_Q u(Q)=0$, both the finite positive and infinite normalized excess sets for a single requirement have infinite local $\mathcal H^p$ measure. With general $L$ the same coexistence holds whenever $S(C)$ diverges for every positive $C$. The two disjoint sets can therefore have identical zero-infinity behavior for many gauges.
+
+For rational $\sigma$, positive normalized excess already has zero $\mathcal H^g$ measure for these gauges by the fixed denominator cover of *Gauges*. This gives no general nonemptiness conclusion for the finite positive subset. For the original recursion, the sharp expansion at zero shifts gives the same normalized limsup as in the phase model at zero shifts, since the error is $O(R^{-\beta-1/10000})$. Its lower limit before subtracting and rescaling is $c_b s^3$ in both arithmetic cases. No individual membership at zero follows from a measure classification alone. We do not determine the arithmetic type of either optimizer or assume equidistribution of the prescribed orbit.
+
+With Python 3.10 or later and assertions enabled, run
+
+    python3 verify_translation_gauges.py | diff - translation-gauges-checks.txt
+    python3 verify_finite_excess.py | diff - finite-excess-checks.txt
+
+The new checker verifies the exponents in Section 1, packing constants and interval losses on 715 rational periodic examples, including 585 with positive overlap. For $a=1/p\ge54$ the endpoint summability margin $1-3/(a-1)$ and the later tail margin $(a-1)(a-2)-a$ are increasing, with endpoint values $50/53$ and $2702$. The examples verify arithmetic. The infinite construction gives the simultaneous assertion.
+
+The outer scale is sampled logarithmically inside each block. The exceptional sets are for one second translation held fixed over the entire progression. The local letters $\tau,\beta,d$ are unrelated to the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
