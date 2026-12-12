@@ -1,6 +1,6 @@
 # Fixed frequencies at the critical scale
 
-Use *Finite part of the two-phase variance* with the same uniform translations $\eta,\xi$ across blocks and thresholds. For $s>0$ put
+Use *Finite part of the two-phase variance* (abbreviated *Finite part*) with the same uniform translations $\eta,\xi$ across blocks and thresholds. For $s>0$ put
 $$
  a_s=\epsilon^{-3}\Pr_U(X_{\eta,\xi}(U)\le L_b+s\epsilon),\qquad
  S_s(z)=W_iW_j[s-\alpha z]_+[s+\gamma z]_+ .
@@ -29,7 +29,7 @@ $$
 $$
 uniformly on the chart. The error tends to zero, and the common factor $e(\phi(u_b))$ cancels in the product. This proves the lemma. $\square$
 
-At rational slope $P/Q$ the resulting candidate correction to a stationary-phase calculation for the full covariance is
+At rational slope $P/Q$ the resulting correction to a stationary-phase calculation for the full covariance is
 $$
  R_\tau(s,t)=2\omega_b^2\sum_{k\ge1}
  \left(\tau\operatorname{Re}\big(J_s(kQ\tau)\overline{J_t(kQ\tau)}\big)
@@ -140,3 +140,130 @@ $$
 Here $Q\epsilon\to0$, and $Q\to\infty$ along occurrences by irrationality. This proves (1) after $\delta\downarrow0$ and $T\to\infty$.
 
 For rational $\sigma$, eventually the selected direction is $\sigma$ itself. Write $m=Qp-Ph$. On $m=0$ subtract the constant $G_{st}(0)$ for $x\le1$ before summing on mesh $Q\epsilon$. The removed harmonic sum gives $E_{st}$ and the Euler term. The remaining integrand is $O(x)$ at zero after division by $x$. Each $m\ne0$ determines one residue class of $h$ modulo $Q$, and contributes only for $x\ge D|m|/(Q\max_{z\in I_r}|z|)$. There are finitely many classes counted with their $m$ on a bounded strip and $O_Q(1+x)$ terms at large $x$, each $O(x^{-4})$. The Riemann sums thus give (3) with uniform tails as in (4), using joint continuity away from the fixed cutoff at 1. This also proves continuity of the integral formulas. $\square$
+
+# Evaluation and positivity
+
+For $s>0$ and $z\in I_s$ let $P_s^*(y,z)$ be the density of $\sigma v-w$ under ordinary area on $P_s(z)$, extended by zero. This is the convolution of the indicators of $\sigma V_s$ and $-W_s$ divided by $\sigma$. Parseval on the real line and symmetry of the real part give
+$$
+ C_\infty(s,t)=\frac{\omega_b^2}{V_i}
+ \iint P_s^*(y,z)P_t^*(y,z)\,dy\,dz. \tag{5}
+$$
+In particular the kernel is strictly positive definite on every finite list of distinct positive thresholds. For any nonzero real combination, take the largest threshold with nonzero coefficient. On a positive-length strip near the right end of its scale interval only that term survives, with nonzero density on an open set. Equation (5) also gives positive entries since the two sections have overlapping interior near $z=y=0$.
+
+## A finite formula
+
+Restrict to $I_{\min(s,t)}$ and form four intervals
+$$
+ \sigma V_s,\quad -W_s,\quad -\sigma V_t,\quad W_t
+$$
+with ordered endpoints $a_{j,0}(z),a_{j,1}(z)$ for $1\le j\le4$. Let $L_\delta(z)=-\sum_j a_{j,\delta_j}(z)$ for $\delta\in\{0,1\}^4$. Then
+$$
+ C_\infty(s,t)=\frac{\omega_b^2}{6V_i\sigma^2}
+ \sum_\delta(-1)^{|\delta|}
+ \int_{I_{\min(s,t)}}[L_\delta(z)]_+^3\,dz. \tag{6}
+$$
+Indeed the inner product in (5) is the convolution of these four interval indicators at zero divided by $\sigma^2$. Translate their lower ends to zero and use inclusion-exclusion on the upper constraints in the volume below a given sum. The unrestricted simplex volume is the fourth power of the positive part divided by $24$. Differentiation gives (6). Each $L_\delta$ is affine. With endpoint values $a,c$, its average positive cube is $([c]_+^4-[a]_+^4)/(4(c-a))$ for $a\ne c$ and $[a]_+^3$ otherwise. This eliminates oscillatory quadrature.
+
+## Rational slope
+
+For real coefficients $d_j$ at distinct thresholds $s_j$ the divergent part of (2) has rank one, proportional to $(\sum_j d_j S_{s_j}(0))^2$. On the subspace
+$$
+ \sum_j d_j s_j^2=0
+$$
+the finite kernel $C_Q+R_\tau$ is strictly positive definite. In fact, in the quadratic form the Euler term, the integral subtraction and the subtraction in $R_\tau$ all vanish. The remaining central terms are nonnegative integrals or sums of squared moduli, since each product then combines into a square. At $\tau=\infty$ the entire $R$ term is zero. The off-center term alone is strictly positive on all nonzero combinations. Take $m=1$ and let $s_*$ be the largest threshold carrying a nonzero coefficient. Just above $x=D\alpha/(Qs_*)$, only this threshold contributes at $z=D/(Qx)$. The two scaled lengths $x\sigma W_i(s_*-\alpha z)$ and $x W_j(s_*+\gamma z)$ are affine in $x$ with nonzero slopes there. Thus the interval transforms have only isolated zeros and give strictly positive squared integral.
+
+One should not require the rational finite part alone to be a covariance kernel on all thresholds. For $a>0$, dilation gives
+$$
+ \begin{aligned}
+ C_\infty(as,at)&=a^4C_\infty(s,t),\\
+ C_Q(as,at)&=a^4\left(C_Q(s,t)-B_0G_{st}(0)\ln(a)/Q\right),\\
+ R_\tau(as,at)&=a^4R_{a^2\tau}(s,t).
+ \end{aligned} \tag{7}
+$$
+Indeed $H_{as}(x,z)=a^2 H_s(ax,z/a)$ and $J_{as}(x)=a^3J_s(a^2 x)$. The cutoff in (3) changes from 1 to $a$ after substitution. Thus the rational finite diagonal is negative at sufficiently large dilations for each fixed $\tau>0$, including infinity. The full covariance retains its positive logarithm. At irrational slope the exceptional contribution is also positive semidefinite of rank at most one, now in the direction $(S_{s_j}(z_{P,Q}))_j$ which can vary between blocks.
+
+# Checks
+
+Run from the proof directory with Python 3.10 or later and assertions enabled.
+
+    python3 verify_averaged_variance.py | diff - averaged-variance-checks.txt
+    python3 verify_critical_covariance.py | diff - critical-covariance-checks.txt
+
+The second checker uses the certified root refinement of *Finite part* and outward interval arithmetic in units of $2^{-240}$. In (6) it uses the polynomial average $(a+c)(a^2+c^2)/4$ when both inputs are nonnegative. For overlapping endpoint enclosures of uncertain sign it bounds the average between zero and the larger upper bound for the positive cubes. The differences tested for symmetry, dilation and agreement with the independent diagonal formula (3) of *Finite part* contain zero with absolute endpoints below $10^{-10}$. The checker also certifies strict positivity of the two-by-two determinant at thresholds 1 and 2.
+
+| $b$ | $C_\infty(1,2)$ | $C_\infty(1,2)/(4C_\infty(1,1))$ |
+|---:|:---:|:---:|
+| 2 | $(6504518427802.685025,6504518427802.685028)$ | $(0.730751275278,0.730751275281)$ |
+| 4 | $(444207890281.131511,444207890281.131514)$ | $(0.734877710139,0.734877710142)$ |
+
+These are continuum quantities. They do not classify either optimizer or give the correlation of the full masses in blocks with a significant exceptional term.
+
+# Concentration of the total mass
+
+**Theorem 2.** For each fixed $s>0$, as $\epsilon\to0$ the actual normalized mass $a_s$ converges in probability over the two shifts to $c_b s^3$ if and only if $\mu\to\infty$. For $0<\mu_0\le\mu\le\mu_1<\infty$, there exist $\delta,p>0$ such that eventually
+$$
+ \Pr_{\eta,\xi}(|a_s-c_b s^3|>\delta)\ge p .
+$$
+At these critical scales Theorem 1 already rules out convergence in mean square. To rule out concentration in probability we give a separate argument, since rare high peaks could otherwise account for the second moment.
+
+**Reduction.** We may use $s=1$, replacing $\epsilon$ by $s\epsilon$ and multiplying the resulting normalized mass by $s^3$. Sufficiency follows from (10) of *Translated tail*, uniformly in the first shift. If $\mu\to0$ then the outer crossing union of *Translated minimum* has probability $O(\mu+\epsilon)$, so the mass vanishes with probability tending to one. It remains to treat compact positive ranges of $\mu$.
+
+**Rational case.** If a subsequence concentrated at $c_b$, take a further subsequence with $\mu\to\tau>0$. Since $a_1\ge0$ and $\mathbb E a_1\to c_b$, the identity
+$\mathbb E|a_1-c_b|=\mathbb E a_1+c_b-2\mathbb E\min(a_1,c_b)$
+would give convergence in $L^1$. All fixed nonconstant Fourier coefficients would tend to zero. But at $(p,h)=(kP,kQ)$ Section 1 gives limiting modulus $\omega_b|J_1(kQ\tau)|$, positive for every sufficiently large fixed $k$ by the nonzero leading stationary term. This contradiction gives the uniform assertion by subsequence extraction.
+
+## Isolated changes of slope for irrational velocity ratio
+
+Use $x=f(u)$ before adding $\eta$, $Y(x)=g(f^{-1}(x))$, $z(x)=(f^{-1}(x)-u_b)/\epsilon$. On a common chart containing $I_1$ we have
+$$
+ Y'=\sigma+O(\epsilon),\quad Y''\asymp1/\Lambda,\quad
+ z'\asymp 1/M,\qquad M=\Lambda\epsilon\asymp1/\epsilon .
+$$
+For $x=k-\eta$ with $z(x)\in I_1$ define a periodic summand by
+$$
+ H(\eta,\xi)=\frac{\omega_b}{V_i\mu}
+ \sum_k\int_{V_1(z(x))}
+ \mathbf1_{W_1(z(x))}
+ \left(\frac{\langle Y(x)+\xi+\sigma\epsilon v\rangle}{\epsilon}\right)\,dv ,
+ \tag{8}
+$$
+summing only over the indicated crossings. Brackets denote the signed representative on the circle. We have $\mathbb E|a_1-H|=O(\epsilon)$. Indeed the comparison (5) of *Translated tail* with dilations $1\pm C\epsilon$ holds here too. The errors used there are $O(1/\Lambda)$ in $z$, $O(\epsilon)$ in the scaled second offset and relative $O(\epsilon)$ in the integration weight. Averaging the two bounding sums over $\xi$ gives their section areas times $\epsilon$ in each summand. Averaging also over $\eta$ replaces the sum by an exact integral in $x$, with $dx/dz=M(V_i+O(\epsilon))$. The difference of the bounding expectations is $O(\epsilon)$ by the volume of the dilation shell, and (8) is sandwiched by the same bounds.
+
+Each summand is a periodic trapezoid, allowing a triangular peak, obtained by sliding one interval across another. Its four possible changes of slope are at
+$$
+ \xi=-Y(x)+\epsilon L_j(z(x))\pmod1,\qquad 1\le j\le4 ,
+$$
+where $L_j$ are the four affine differences of an endpoint of $W_1$ and $\sigma$ times an endpoint of $V_1$. Call these points knots. For the smallest difference $L_1$, the left edge, the slope jumps by $\omega_b/(V_i\mu\sigma\epsilon)$. On any fixed closed interior subinterval of $I_1$ this knot is separated from the other three of its own summand by at least $c\epsilon$, since both interval lengths there are bounded below.
+
+Choose a fixed positive-length closed subinterval inside $I_1$. On its $x$ interval $Y'$ has range of length comparable to $\epsilon$. As in *Translated minimum*, enlarge that range by $\epsilon$ at each end. There is at most one reduced fraction of denominator below $\kappa/\sqrt\epsilon$ there for small fixed $\kappa>0$. Restrict to the preimage $J$ of the first or last quarter of the original range, choosing one at distance at least $c_0\epsilon$ from this fraction if present. Then $|J|\asymp1/\epsilon$, and every fraction of denominator below the cutoff has distance at least $c_0\epsilon$ from $Y'(J)$, decreasing $c_0$ if necessary.
+
+We show that for some fixed $\rho>0$ the expected number over $\eta$ of left edges in $J$ with no other knot within $2\rho\epsilon$ is $\gg1/\epsilon$. For a different crossing $x+d$, $d$ a nonzero integer with $|d|\ll1/\epsilon$, proximity to its $j$-th knot requires
+$$
+ \left\|Y(x+d)-Y(x)-\epsilon(L_j(z(x+d))-L_1(z(x)))\right\|
+ \le 2\rho\epsilon . \tag{9}
+$$
+Use $\rho\le1$ and restrict to $x\in J$, $z(x+d)\in I_1$, an interval. An integer $p$ realizing (9) must satisfy $|p/d-\sigma|\le C\epsilon$. Thus for irrational $\sigma$ all possible $|d|$ tend uniformly to infinity. By curvature the expression inside the norm has derivative of constant sign and magnitude $\gg |d|/\Lambda$ for small $\epsilon$, since the affine corrections have derivative $O(\epsilon/M)=O(1/\Lambda)$. For fixed $p,d,j$ the set in (9) therefore has length $O(\rho\epsilon\Lambda/|d|)$.
+
+The sum of $1/|d|$ over possible $(p,d)$ is bounded uniformly. For $|d|\ge c_1/\epsilon$ there are $O(1)$ possible $p$ for each $d$, so this follows by harmonic summation. For $|d|<c_1/\epsilon$, the distance from $p/d$ to $Y'(J)$ is at most
+$$
+ C\left(\frac{|d|}{\Lambda}+\frac{\epsilon}{|d|}\right)<c_0\epsilon
+$$
+by (9), Taylor's theorem, small fixed $c_1$ and the uniform divergence of $|d|$. Thus the reduced denominator is at least $\kappa/\sqrt\epsilon$. The dyadic separation argument in the proof of (1), now with denominators up to $O(1/\epsilon)$, gives the claimed bound including multiples and both signs.
+
+Finally $\int_0^1\sum_k \mathbf1_E(k-\eta)\,d\eta=|E|$ for every measurable bounded $E$. Thus the expected number of left edges spoiled by (9) is $O(\rho\epsilon\Lambda)=O(\rho/\epsilon)$, against $|J|\gg1/\epsilon$ candidates. Choose $\rho$ small enough also to exclude the other knots of the same summand. This proves the isolation claim.
+
+For each $\eta$, the radius $\rho\epsilon$ intervals about these isolated knots are disjoint. On each interval $H$ is affine on either side of the knot and its slope changes by at least $c/\epsilon$. At least one half has absolute slope at least $c/(2\epsilon)$. For any fixed target value the portion of that half within $\delta$ of the target has length at most $4\delta\epsilon/c$. Choosing $\delta<c\rho/8$ leaves at least $\rho\epsilon/2$ of deviation per isolated knot. Taking expectations proves a positive uniform probability of deviation for $H$. The $L^1$ approximation transfers this to $a_1$ with half the tolerance. This proves Theorem 2. $\square$
+
+For comparison, mean square convergence to $c_b s^3$ holds exactly when $\mu\to\infty$ and $E_{ss}=o(\mu)$, by the mean estimate and Theorems 1 and 2. The logarithm can therefore matter for the stronger mode of convergence even though no extra condition on $\mu\to\infty$ enters the probability result.
+
+
+
+# Scope
+
+The translations are sampled once and held across blocks. We use only their marginal law in each block. The scale probability inside $a_s$ is a different experiment with logarithmic sampling of $U$. Prescribing the first translation leaves interference between frequencies with the same $h$. The exact averaging identity used to count isolated knots also relies on that translation. Neither the full covariance formula nor the critical necessity argument here asserts the corresponding statement for every prescribed first shift. We make no equidistribution assumption on an admissible block orbit and no claim that the zero shifts behave typically.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The variance over translations gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.

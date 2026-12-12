@@ -269,3 +269,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Finite part of the two-phase variance](averaged-variance.md) evaluates the constant left after the exceptional logarithm when Λε² tends to infinity. It gives a closed form at irrational slope, a harmonic finite part and lattice integral at rational slope, and enclosures covering both cases. The averaging over the first shift is essential to this proof. Independent review is pending.
 
     python3 verify_averaged_variance.py | diff - averaged-variance-checks.txt
+
+[Critical covariance of the translated lower tail](critical-covariance.md) gives joint second moments down to positive critical scales, a finite formula for the continuum kernel and a rational Fresnel correction. For two independent translations the total mass converges in probability to its volume prediction exactly when Λε² tends to infinity. The proof of necessity uses a separate isolation argument at irrational slope. Independent review is pending.
+
+    python3 verify_critical_covariance.py | diff - critical-covariance-checks.txt
