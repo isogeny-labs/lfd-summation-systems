@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
-- [ ] Positive gap profiles at exceptional exponents (Codex, started 2026-12-12, branch research/singleton-gap-profiles-20261212, draft PR #605)
+- [x] Positive gap profiles at exceptional exponents (Codex, started 2026-12-12, branch research/singleton-gap-profiles-20261212, draft PR #605)
 - [x] Sharp limsup at the coincident aspect (Codex, started 2026-12-12, branch research/singleton-coincident-limsup-20261212, draft PR #604)
 - [x] Full spectrum with two lower thresholds (Codex, started 2026-12-12, branch research/singleton-two-thresholds-20261212, draft PR #603)
 - [x] A gauge test for full-spectrum aspects (Codex, started 2026-12-12, branch research/singleton-spectrum-gauges-20261212, draft PR #602)

@@ -1,8 +1,14 @@
-At a near contact, a negative fractional term can constrain the maximizing offsets to a half-line. We first solve that constrained problem independently of the mesh.
+For each fixed rectangle, a positive limiting phase gap determines two limiting maximizing positions once the nearby breakpoint locations are fixed on the relevant scales. We derive the two positions, account for the extra curvature or lower boundary imposed by each contact, and give an exact criterion for reaching the largest gap.
 
 # Two tied maxima on a half-line
 
-Use $g_d,S(d),T(d),\Gamma(d)$ of *Sharp limsup at the coincident aspect*. For $d\ge0$, $K\ge1$ and a lower endpoint $b\in\mathbb R\cup\{-\infty\}$ consider
+For $d\ge0$ use the constants of *Sharp limsup at the coincident aspect*. With $v\ge\sqrt3$ the unique solution of $d=v(v^2-3)/(3v^2-1)$, put
+$$
+ g_d(u)=(u_+)^{3/2}-d((-u)_+)^{3/2},\quad
+ S(d)=\frac{3v}{3v^2-1},\quad T(d)=v S(d),\quad
+ \Gamma(d)=S(d)^2+T(d)^2 .
+$$
+For $d\ge0$, $K\ge1$ and a lower endpoint $b\in\mathbb R\cup\{-\infty\}$ consider
 $$
  a x-K x^2/2+g_d(x),\qquad x\ge b.
 $$
@@ -19,7 +25,7 @@ Put $H(u)=u-g_d'(u)$, $h=9/16$, $L_0=-S(d)^2$ and $R_0=T(d)^2$.
 $$
  g_d(B)-g_d(R)-g_d'(R)(B-R)=(R-B)^2/2. \tag{1}
 $$
-  For $B=-s^2<0$, $t=\sqrt R$ satisfies
+  For $B=-s^2<0$ take $s>0$. Then $t=\sqrt R$ satisfies
 $$
  t^4-t^3+2s^2(t^2-3t/2)+s^4+2ds^3=0.
 $$
@@ -120,7 +126,7 @@ $$
  U_{q,p}(x)&=\tfrac32\lambda_{q,p}\sqrt{(b_{q,p}-x)_+}.
  \end{aligned}\tag{6}
 $$
-In particular a divergent coefficient in this formula must retain the exact $J_p$ in (2).
+In particular to control the absolute error we retain in (2) the exact $J_p$.
 
 To prove (6), write $w=y-z$. Near each increasing breakpoint the increasing inverse endpoint equals its analytic continuation from $v>Z_q$ plus
 $$
@@ -128,7 +134,7 @@ $$
 $$
 Indeed on the active side substitute $q+(Z_q-v)u$ in the level equation, expand in $\sqrt{Z_q-v}$ and divide the difference from $f(q)$ by $Z_q-v$. The derivative in $u$ at zero parameter is $f'(q)>0$, the initial value is $f(q)/f'(q)$ and the first coefficient is $m_q$ times that value to the power $3/2$ divided by $f'(q)$. The analytic continuation has zero coefficient at this order. This gives the analytic factor and accounts for the doubled term at the square. The decreasing inverse at $Y$ has the analogous **positive** correction in $(v-Y)_+^{3/2}$ with coefficient $C_c$ by *Sharp limsup*, (9) and its proof.
 
-Subtract the following leading terms from $S_p(z+w)$ to form a regular part $V_p(w)$:
+Subtract the following leading terms from $S_p(z+w)$ to form a regular part $V_p(w)$ as follows.
 $$
  \frac{p e^{-j\ell_p}C_c}{k(0)}g_d(w)
  -\sum_{Z_q\ne Y}\frac{p e^{-n_q\ell_p} C_q}{k(0)}g_0(\delta_q-w).
@@ -196,4 +202,29 @@ But near such $x_*$ the limiting second derivative in the normalized variable is
 $$
  K=1,\qquad b\le -S(d)^2 . \tag{10}
 $$
-Necessity follows from (4) and strict decrease of the constrained gap after the unrestricted left endpoint. Sufficiency follows by the exclusion of collapse, the unrestricted formula and subsequence compactness. Equivalently, for each $Z_q<Y$ every finite accumulation point of $\delta_q/\rho$ must be at most $-S(d)^2$, and whenever $\delta_q/\rho\to+\infty$ along a subsequence one must have $p e^{-Z_q/p}/\sqrt{\delta_q}\to0$ there. This tests an actual exceptional sequence. The existence of sequences realizing the largest gap follows independently from *Sparse switches* as in *Sharp limsup*.
+Necessity follows from (4) and strict decrease of the constrained gap after the unrestricted left endpoint. Sufficiency follows by the exclusion of collapse, the unrestricted formula and subsequence compactness. Equivalently, for each $Z_q<Y$ every finite accumulation point of $\delta_q/\rho$ must be at most $-S(d)^2$, and whenever $\delta_q/\rho\to+\infty$ along a subsequence one must have $p e^{-Z_q/p}/\sqrt{\delta_q}\to0$ there. This tests an actual exceptional sequence. The existence of sequences realizing the largest gap follows independently from *Sparse exclusions for every rectangle* as in *Sharp limsup*.
+
+# Checks and scope
+
+Run with Python 3.10 or later and assertions enabled in the proof directory.
+
+    python3 verify_coincident_limsup.py | diff - coincident-limsup-checks.txt
+    python3 verify_gap_profiles.py | diff - gap-profiles-checks.txt
+
+The second checker tests 75 nonnegative active boundaries by choosing rational $\sqrt{1+4s}$, including the case $B=0$. It also generates 288 negative boundaries by choosing rational $s,t$ and solving the quartic for $d$. It checks the sign of the boundary derivative, right stationarity, value equality and scaling for four curvatures. For the derivative estimate it takes $b_{q,p}=m^2$ with $m$ a growing power of two and chooses $x$ making $\sqrt{m^2-x}$ rational. The exact error in replacing $U(x)-U(0)$ by $-\eta x$, with $\eta=3\lambda/(4m)$, has magnitude $\eta(\sqrt{m^2-x}-m)^2$. The 480 comparisons cover vanishing, constant and diverging curvature. These choices test identities in the model. They make no assertion about the occurrence of those parameters on an actual mesh.
+
+The results concern the scalar problem at $\tau=p$, $\beta=0$. They describe the geometry conditional on positive diameter and give (10) for the largest gap. There is no classification here of all vanishing gaps, of the realizable mesh limits for a specified aspect, or of exact multiplicity at a finite index. In particular the two limiting positions need not each represent a unique maximizing point before passage to the limit. The full-spectrum question for the square remains open here. No aspect or arithmetic type is assigned to either actual optimizer, and no equidistribution is assumed on an admissible block orbit.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at any exceptional exponent. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.

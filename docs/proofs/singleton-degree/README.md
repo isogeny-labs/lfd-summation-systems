@@ -405,3 +405,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Sharp limsup at the coincident aspect](coincident-limsup.md) proves the coincident rectangle is the unique finite aspect with a limiting upper phase diameter below 27/16. Its normalized limsup is between 1.387204086059 and 1.387204086060. Independent review is pending.
 
     python3 verify_coincident_limsup.py | diff - coincident-limsup-checks.txt
+
+[Positive gap profiles at exceptional exponents](gap-profiles.md) derives the two limiting maximizing positions at every positive limiting diameter after fixing the scaled breakpoint data. It gives a necessary and sufficient condition for an exceptional sequence to attain the largest gap. Independent review is pending.
+
+    python3 verify_gap_profiles.py | diff - gap-profiles-checks.txt
