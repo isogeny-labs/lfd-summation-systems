@@ -111,3 +111,95 @@ $$
  \Lambda\sqrt{\beta-u_1}+\mu\sqrt{\chi-u_1}=1/3+o(1).
 $$
 Since $u_1<0<u_3$, these squeeze $\Lambda\sqrt\beta$ to $1/3$. In particular $K\to\infty$.
+
+# Resolving the smaller gaps
+
+We require estimates valid when the change in the original derivative is much smaller than $p$. We derive them by integrating the curvature on the new scale.
+
+## A rescaling argument
+
+Let $(b,W)$ be either $(\beta,\Lambda)$ or, once $\mu\to\infty$ is established, $(\chi,\mu)$. Set $T=3W/(4\sqrt b)$. Consider any negative maximizing $l$ and positive maximizing $t<b$. For either choice we have $T\to\infty$, $T^2 b=9W^2/16\to\infty$ and
+$$
+ T^2 l\ge-9/16-o(1),\qquad 0<T^2t\le9/4+o(1).
+ \tag{6}
+$$
+Indeed, with $D=1$ and $d=0$, twice differentiating the decomposition used for (1) yields, almost everywhere on bounded $u$ intervals,
+$$
+ \Psi''(u)=-1+o(1)+(1+o(1))g''(u)
+ -\sum_{(s,w)\in\{(\chi,\mu),(\beta,\Lambda)\}}
+ (1+o(1))w g''(s-u).
+ \tag{7}
+$$
+Here $g''(v)=3/(4\sqrt v)$ on the positive axis and zero on the negative axis. The errors are uniform and each singular term has its own relative error. The regular part of the chain rule is $(G_p''(S_p)(S_p')^2+G_p'(S_p)V_p'')/\kappa=-1+o(1)$ by the regular bounds cited in Section 1, valid also on the negative side after full continuation. All singular terms are locally integrable and $\Psi'$ is absolutely continuous.
+
+On $0<u<t$ the selected negative term has magnitude at least $(1-o(1))T$. On $u<0$ the curvature is negative, with the same lower bound on its magnitude for $-T^{-2}<u<0$ since $T^2 b\to\infty$. Integrating between the stationary extrema gives
+$$
+ (1-o(1))T\min(-l,T^{-2})
+ \le(1+o(1))\tfrac32\sqrt t-(1-o(1))Tt
+ \le\frac{9/16+o(1)}{T}.
+$$
+The nonnegativity of the middle expression and the strict inequality $9/16<1$ prove (6).
+
+For $v=T^2u$ let $P_T(v)=T^3\Psi(v/T^2)$ and $v_t=T^2 t$. In $P_T''=\Psi''(v/T^2)/T$ the selected negative term becomes $-1+o(1)$ on every compact interval. The regular part is $O(1/T)$ and the positive term is $(1+o(1))g''(v)$. For the other contact $(s,w)$ its contribution is
+$$
+ -(1+o(1))w g''(T^2s-v).
+ \tag{8}
+$$
+In particular if $T^2s\to\infty$ and $3w/(4T\sqrt s)\to0$, this last term vanishes uniformly on compact sets. If $w\to0$ its integral over any such interval tends to zero uniformly in the contact location, by the square root modulus. In either case, integrating from the stationary position $v_t$, uniformly on compact sets we have
+$$
+ P_T'(v)=A_T-v+g'(v)+o(1),\qquad
+ A_T=v_t-g'(v_t).
+ \tag{9}
+$$
+All these estimates use the curvature before integration. They avoid multiplying the absolute error of (4) by $T$.
+
+**Consequence of (9).** In either case just described,
+$$
+ (T^2l,T^2 t)\longrightarrow(-27/64,81/64).
+ \tag{10}
+$$
+Indeed pass to limits $l_*\le0\le t_*$ by (6). The normalized differences $P_T(v)-P_T(0)$ converge uniformly on compact sets to
+$$
+ \Phi(v)=(t_*-g'(t_*))v-v^2/2+g(v).
+$$
+Every fixed real competitor is eventually admissible since its original offset tends to the interior optimum. Therefore $l_*,t_*$ both maximize $\Phi$ on the whole line. If $t_*=0$, the slope is zero and $\Phi$ strictly increases immediately to the right of zero. Hence the two maxima are distinct, and the unrestricted tie in *Positive gap profiles* with $d=0$ gives exactly (10). The argument applies to every convergent extraction.
+
+## The first inner scale
+
+Take $T=K$, $l=u_1$, $t=u_3$ and write $v_i=K^2 u_i$, $\xi=K^2\chi$. We also have
+$$
+ 0<v_2<\xi\le h+o(1).
+ \tag{11}
+$$
+In fact the derivative immediately after $u_2$ decreases strictly up to $\chi$ by (1), so $\Psi'(\chi)<0$. It must increase somewhere in $(\chi,u_3)$ to return to zero. By (7) a point of positive curvature there satisfies $(1-o(1))K\le(1+o(1))3/(4\sqrt u)$. This proves (11).
+
+If the contact at $\chi$ is weak along a subsequence, then $\mu\to0$ there, so (9) and (10) apply. Any cluster point of $v_2$ must also maximize the unrestricted limiting objective, by the same compact comparison. Neither maximum belongs to $[0,h]$, contradicting (11). Thus eventually both levels are strong and necessarily $1<r<r_0$, proving the claimed improved count by contradiction for every other aspect.
+
+Now $\mu\to\infty$. In (8) the other term at scale $K$ has location $\xi<v_3$. Integrating from $v_3$ gives, uniformly on fixed compact sets,
+$$
+ P_K'(v)=A_K-v+g'(v)+(1+o(1))\tfrac32\mu\sqrt{(\xi-v)_+}+o(1).
+ \tag{12}
+$$
+The relative estimate follows because the integrand of that term has one sign throughout, so the error is bounded by a vanishing fraction of its integral. The remaining absolute error tends to zero by the same argument as for (9). Since $v_1<0$ and $v_1,v_3$ are bounded, stationarity at $v_1$ implies $\xi-v_1=O(\mu^{-2})$. Thus $v_1,v_2,\xi\to0$.
+
+Pass to a limit $v_3\to t_*\ge0$. On the interval between $v_1$ and $v_3$ the extra derivative term in (12) is bounded and supported on a segment of length $O(\mu^{-2})$. Its integral there tends to zero. Consequently equality of the values at $v_1,v_3$ gives
+$$
+ 0=(t_*-g'(t_*))t_*-t_*^2/2+g(t_*)=(t_*^2-t_*^{3/2})/2 .
+$$
+If $t_*=0$, comparison with the fixed competitor $v=1$ by integration from $v_3>\xi$ would give $P_K(1)-P_K(v_3)\to1/2$, contradicting maximality. Therefore $v_3\to1$ and $A_K\to-1/2$. Equation (12) at $v_1$ and $v_2$ now gives
+$$
+ \mu\sqrt{\xi-v_1}\to1/3,\qquad \mu\sqrt{\xi-v_2}\to1/3 .
+$$
+Since $v_1<0<v_2$ we conclude $\mu^2\xi\to1/9$.
+
+## The second inner scale
+
+Now $H/K=3\mu/(4\sqrt{\xi})\sim9\mu^2/4\to\infty$. Apply (6)–(10) with $T=H$, $l=u_1$, $t=u_2$. The other contact at $\beta$ satisfies $H^2\beta\to\infty$ and $3\Lambda/(4H\sqrt\beta)=K/H\to0$. This gives the last pair in (3), completing the proof. $\square$
+
+Write $\Delta_i$ for the circular phase distance between the maximizers with successive positions $u_i,u_{i+1}$. On a sequence of four-way ties the three distances thus satisfy
+$$
+ \Delta_1\sim\frac{\rho}{\ell_p}\frac{27}{16H^2},\qquad
+ \Delta_2\sim\frac{\rho}{\ell_p K^2},\qquad
+ \Delta_3\sim\frac{\rho}{\ell_p}.
+$$
+Here $\ell_p=\ln(2)/(3-2p)$. These follow from equality of objective values, the short phase interval and $D=1$.
