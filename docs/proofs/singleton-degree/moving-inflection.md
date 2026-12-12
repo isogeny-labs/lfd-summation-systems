@@ -194,3 +194,27 @@ $$
  \end{aligned}
 $$
 By (7) the first fraction in the curvature equals $(-1+O_r(p))/D$. Also $G_p'(S)/J_p=1+O_r(p)$ and $S''=O_r(D)$ by (7) and (9). Hence the first term of the third derivative is $O_r(\omega)$. This proves (3) with no growth restriction on $D$. The limiting curvature changes sign at $h$ and the third derivative is bounded strictly below zero on the neighborhood. This gives existence and uniqueness of $h_p$ there and $|h_p-h|=O_r(p)$ by the mean value theorem.
+
+## The exact force at the lower boundary
+
+On the left of $\beta_p$ in the fixed neighborhood, $\Psi_p$ is strictly concave for sufficiently small $p$. In fact (3) of *Adaptive scaling*, divided by $D$ and evaluated at $x=u/D^2$, gives almost everywhere
+$$
+ \Psi_p''(u)\le O_r(1)-(1-o(1))\frac{3\Lambda}{4\sqrt{\beta_p-u}} .
+$$
+The other negative singularities can only lower the bound. Since $\Lambda\to\infty$ and the first derivative is absolutely continuous, strict concavity follows even across other lower contacts.
+
+Put $E=\widetilde S_p-S_p$ and take $u<\beta_p$ in the neighborhood. Differentiation in $y$ gives
+$$
+ -E'(y)=(1+o(1))\frac32\sum_{q\in\mathcal C_p}
+ \frac{p e^{-n_q\ell_p} C_q}{k(0)}\sqrt{\omega(\gamma_q-u)_+},
+ \qquad 0\le E(y)\ll_r \omega(-E'(y)).
+$$
+The relative estimate is uniform because each active displacement lies in $(0,2a_0\omega]$ and all derivative contributions have the same sign. At a contact the corresponding summand and its derivative vanish. The exact difference of outer derivatives is
+$$
+ \frac{\Psi_p'(u)-F_p'(u)}{N\omega}
+ =-G_p'(S_p(y))E'(y)
+ +\bigl(G_p'(S_p(y))-G_p'(\widetilde S_p(y))\bigr)\widetilde S_p'(y).
+$$
+The second term is $O_r(E(y))$, while $G_p'(S_p(y))/J_p\to1$ uniformly and $J_p\to J>0$. Since $N\omega^{3/2}=1/(\kappa\sqrt\rho)$, this proves (1) with precisely the weights $\lambda_{q,p}$. In particular the error is relative to the force itself even at arbitrarily small positive distances from the boundary.
+
+We can now apply the local lemma with $b=\beta_p$, $a=h_p$ and $c=3/(8h^{3/2})=8/9$. The localization of all maximizers comes from *Adaptive scaling* and exceptionality supplies at least two. This proves (4), including the single-contact formula and the exact count of offsets. Their equal objective values make the phase difference exactly the offset difference divided by $\ell_p$ modulo one. This distance is positive and less than $1/2$ for small $p$. Every maximizing phase arises from those offsets by *Switching*, proving the count and (5). $\square$
