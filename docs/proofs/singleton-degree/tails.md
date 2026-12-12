@@ -260,3 +260,14 @@ Since $\log_2 D=O(a)$, the family meets the size hypothesis of *Geometric*. Inte
 The degree dichotomy of *Conditioned* remains valid. For arbitrary offsets and nonzero coefficients $b_*,c$, specialize the target and intersect the allowed input labels with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection gives a unit through degree $2(a+1)+1$. Otherwise the prior affine consequence description through the cap and iterative Boolean degree lower bound $\Omega((n/\log n)^{1/3})$ for a reduced basis hold for every binary basis and monomial order. The sampling estimates use the fixed curve and zero offsets. $\square$
 
 The condition (3) characterizes vanishing of the particular bound $\eta$. It does not prove that the geometric estimates fail when $\eta$ stays positive. The strict-tail result still holds there, but geometric errors from atoms near the cutoff are not determined to smaller order. Independent review of the geometric and degree arguments remains pending.
+
+# Reproducible checks
+
+With Python 3.10 or newer and assertions enabled, run `python3 verify_tails.py | diff - tails-checks.txt` from the manuscript directory.
+
+- For odd $b$ from 3 through 33, 18,464 exact rational tests verify the positive-part difference and the cancellation of the Bernoulli polynomial correction with the triangular term. The tests cover both endpoint conventions.
+- With $a=1$ and one through three unrevealed shifts, enumerate all 84 and 4,368 states respectively in trace classes zero and one with $R=0$ at every shift. Their normalized masses grouped by total agree with the binomial law by rational arithmetic.
+- At 960 translated lattices the truncated geometric sum of the weights in (8) agrees numerically with the two half-line sums and satisfies their bound.
+- In trace class one take $a=16$ and $k=512,2048,8192$. Compare strict and weak tails at five shifts of each of five thresholds, including equality and displacements by a quarter bit. The calculation uses $kc_0+bN_{\rm tot}$, with $N_{\rm tot}\sim\operatorname{Pois}(k/2)$, in the direct tail sum and the residue, retaining the original information cumulants from the scalar series. This replacement affects each probability and the sawtooth expectation by at most $k/(2s^2)$ because they agree unless some mark repeats within a shift. The script sums weights relative to the mode through count $k$, checks the geometric tail, and adds $10^{-10}$ for numerical error as well as the repetition allowances. In all 150 comparisons the resulting discrepancies are below $1/k$.
+
+The last threshold is an empirical test of these finite examples. The asymptotic remainder claimed in (1) is $o(k^{-1/2})$. Numerical comparisons address the reference law only.
