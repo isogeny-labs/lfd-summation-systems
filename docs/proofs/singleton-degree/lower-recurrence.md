@@ -60,3 +60,51 @@ The denominator is nonzero by (2), and the right side is nonzero algebraic. The 
 Both alternatives are impossible. Taking successively larger $S$ and $K$ gives the last assertion. $\square$
 
 The second case actually excludes $R_N=0$ at **any** hit if a transition satisfying (1) exists, regardless of its separation from that hit. The argument in the first case uses boundedness over the whole infinite chain. Neither case provides an effective first missing interval.
+
+# A fixed neighborhood with sparse returns
+
+Write $X_N=\Lambda_N(M_N-L_b)$ and $Y_N=\Lambda_N R_N$. Use the constants $\kappa_b$ of *Finite lower edge*, with
+$$
+ 0.0016266355<\kappa_2<0.0016266358,\qquad
+ 0.0004624932<\kappa_4<0.0004624935 .
+$$
+The upper Banach density of a set $E$ of nonnegative indices is
+$$
+ \limsup_{H\to\infty}\sup_{a\ge0}
+ \frac{\#(E\cap[a,a+H))}{H}
+$$
+with integer $a,H$.
+
+**Theorem 2.** For the hit sets $X_N\le\kappa_b+\eta$ in the table, every sufficiently late hit satisfies $L<Y_N<U$. For each fixed positive integer $K$, there is eventually no chain of $m+1$ hits whose successive gaps are all at most $K$.
+
+| $b$ | $\eta$ | $L$ | $U$ | $m$ |
+|---:|---:|---:|---:|---:|
+| 2 | 0.00020 | 0.090 | 0.34 | 1 |
+| 4 | 0.00025 | 0.028 | 0.33 | 1 |
+| 2 | 0.00030 | 0.008 | 0.40 | 3 |
+| 4 | 0.00030 | 0.008 | 0.40 | 3 |
+
+Thus successive gaps tend to infinity in the first two rows if there are infinitely many hits. All four sets have zero upper Banach density.
+
+**Proof of the mismatch bounds.** We use the notation of *Finite lower edge*, (2), (6) and (7), writing $D_l$ for the affine height at level $l$ and $T_l$ for its quadratic time correction. The scalar $D_l$ differs from our linear form $D$. Recall
+$$
+ P_l(n)=p_l+d_ln,\qquad
+ D_i(n)=C_i+\alpha P_i(n),\qquad D_j(n)=C_j-\gamma P_j(n),
+$$
+where $\alpha,\gamma>0$ and $C_i+\alpha z_*=C_j-\gamma z_*=\kappa_b$. Write $a_l,c_l>0$ for the magnitudes of the rising and falling time slopes.
+
+For any sequence of hits tending to infinity, pass to a subsequence with convergent offsets, $Y_N$ and centered minimizing time $z=t-t_0$, all bounded. Use $n_i,n_j,Y,z$ for the limits. Then $P_l(n_l)=z$ for both levels. Writing $\delta=z-z_*$, the available excesses at threshold $\kappa_b+\eta$ are
+$$
+ e_i=\eta-\alpha\delta,\qquad e_j=\eta+\gamma\delta.
+$$
+They are nonnegative by the height bound. In the common time coordinate $v=\Lambda_N(t-t_0)$ the two interval centers are $Q_l=\Lambda_N P_l(n_l(N))+T_l(n_l(N))$. Their difference $Q_i-Q_j$ tends to $Y+T_i(n_i)-T_j(n_j)$. Each $v-Q_l$ lies between $-e_l/c_l+o(1)$ and $e_l/a_l+o(1)$ by the endpoint approximation in that paper. Subtracting in the order $(v-Q_j)-(v-Q_i)$ gives
+$$
+ T_j(n_j)-T_i(n_i)-\frac{e_j}{c_j}-\frac{e_i}{a_i}
+ \ \le Y\le\
+ T_j(n_j)-T_i(n_i)+\frac{e_j}{a_j}+\frac{e_i}{c_i}. \tag{3}
+$$
+The directed test below places this entire enclosure strictly inside $(L,U)$ for every $-\eta/\gamma\le\delta\le\eta/\alpha$. A violating sequence would have a limit outside that open interval, proving the eventual bounds.
+
+**Proof of sparsity.** For a fixed $K$, (1) holds for every late step in a chain. Hence $Y_N$ increases by at least a factor $b^2$ per step. In each row $b^{2m}L>U$, excluding $m$ steps. Every sufficiently late interval of $K$ indices therefore contains at most $m$ hits. Partitioning a long interval into pieces of length $K$ gives upper Banach density at most $m/K$, as the finite initial segment contributes zero in the limit. Let $K$ tend to infinity. $\square$
+
+More generally, whenever zero is excluded from the interval in (3) for every allowable $\delta$, compactness keeps $|Y_N|$ bounded above and bounded away from zero at late hits. The same argument gives zero upper Banach density with some finite chain bound. The numerical rows are sufficient choices. No optimality of these neighborhoods is claimed.
