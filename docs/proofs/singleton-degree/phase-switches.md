@@ -77,3 +77,99 @@ On a compact neighborhood of the sum values in (2), $G_p$ is smooth with positiv
 For large $j$, $z_j(p)$ is strictly decreasing from $+\infty$ to below $l$ on the small positive exponent range. Let $J_j$ be the closed interval on which $l\le z_j(p)\le r$. Its endpoints satisfy $p\sim Y/(j\ell_0)$. The intervals are disjoint since adjacent offsets at the same $p$ differ by $\ell_p>r-l$.
 
 On $J_j\times I$ the graph of the global maximizers over $I$ is compact by joint continuity and compactness of $I$. Its intersection with $y\le z_j(p)$ and its intersection with $y\ge z_j(p)$ have closed projections to $J_j$. The projections cover $J_j$ and each is nonempty, since at the left end all maximizers lie strictly to the left of the threshold and at the right end they all lie strictly to its right. Connectedness forces an intersection. At such a $p_j$ the forbidden-offset argument rules out equality, giving (3). This argument does not assume any continuous choice of maximizing offsets. $\square$
+
+# Exponentially small separation
+
+The small positive term in (4) also controls the distance between any two maximizers. Set
+$$
+ \varepsilon_p=p\exp(-Y/p).
+$$
+
+**Localization theorem.** For all sufficiently small $p$, if there is more than one maximizing offset, there is a unique index $j$ with $z_j(p)\in I$, and every maximizing offset is within $O(\varepsilon_p^2)$ of $z_j(p)$. The circular distance between any two maximizing phases is therefore
+$$
+ O\big(p^2\exp(-2Y/p)\big).
+ \tag{6}
+$$
+The constants here may depend on the fixed rectangle. The theorem does not presuppose that the maximizers lie on opposite sides.
+
+## An upper bound on curvature
+
+At every positive $v$ away from the finitely many breakpoint levels, an inverse branch $x=x_\pm(v)$ satisfies
+$$
+ x''(v)=\frac{f(x)}{f'(x)}-\frac{f''(x) f(x)^2}{f'(x)^3}.
+ \tag{7}
+$$
+For each fixed $\delta>0$ and $v\ge\delta$ away from these levels,
+$$
+ W_0''(v)\le C_\delta\left(\exp(2v)+
+                 \frac{\mathbf 1_{\{v>Y\}}}{\sqrt{|v-Y|}}\right).
+ \tag{8}
+$$
+To prove this, (5) handles large $v$, so consider a compact positive range. At $a$ and $b'$ the only unbounded contributions to $f''$ are negative and on the increasing branch. Consequently $-x_-''$ is bounded above there. At $c$ the unbounded part of $f''$ is positive and equals $(3/4)(x-c)^{-1/2}$ on the right. The decreasing branch has $f'$ bounded away from zero near $c$, and $x_+(v)-c\asymp v-Y$ on this side. This gives (8), including coincidences. All the singularities in (7) have locally integrable absolute value since the slopes at the breakpoints are nonzero. First derivatives are continuous across them and locally absolutely continuous, as follows by integrating separately up to each endpoint.
+
+Choose a small fixed $\delta>0$ with $2\delta<Y$ such that $W_0(v)/(k(0)\sqrt v)$ extends analytically to a neighborhood of $[0,2\delta]$. In $S_p$ take a partial sum $P_p$ over $n$ satisfying $p(r+n\ell_p)\le\delta$, using the fixed right end $r$ of $I$. Write $T_p=S_p-P_p$. Uniformly on $I$, $P_p$ tends in $C^2$ to
+$$
+ S_0(y)=\sum_{n\ge0}\exp(-n\ell_0)\sqrt{y+n\ell_0}.
+$$
+Indeed the terms present have the form $\exp(-n\ell_p)\sqrt{x}$ times a fixed analytic factor at $px$ with $x=y+n\ell_p\ge l>0$. Their first two derivatives admit a polynomial times a summable geometric majorant, and each fixed index is eventually present. The tail $T_p$ tends to zero in $C^1$ by the estimates of *Maximum width*.
+
+All terms of $T_p$ have $p(y+n\ell_p)\ge\delta/2$ once $p$ is small. Apply (8) to their second derivatives, each with factor $p^{3/2}\exp(-n\ell_p)/k(0)$. The exponential part sums to $o(1)$ uniformly. Each remaining positive contribution is bounded by
+$$
+ C p\exp(-n\ell_p)(y-z_n(p))^{-1/2}\quad\text{when }y>z_n(p).
+$$
+Fix $\rho>0$ with $r-l+\rho<\ell_0$. Contributions with $z_n(p)<l-\rho$ sum to $O(p)$ using the geometric bound. There is at most one threshold $z=z_j(p)$ in $[l-\rho,r]$, and for this term $p\exp(-j\ell_p)=\varepsilon_p\exp(z)$. Thresholds above $r$ do not contribute.
+
+Combining these facts with (2), for some $\kappa,C>0$ independent of small $p$,
+$$
+ B_p''(y)\le-\kappa+C\varepsilon_p
+               \frac{\mathbf 1_{\{y>z\}}}{\sqrt{|y-z|}}
+ \quad\text{almost everywhere on } I ,
+ \tag{9}
+$$
+omitting the second term if there is no such threshold. Indeed
+$$
+ G_p''(S_p)(S_p')^2+G_p'(S_p)P_p''
+ \ \longrightarrow\ \exp(-16\ell_0)(S_0^2)''
+$$
+uniformly, and this limiting function is strictly negative throughout $I$ by the off-diagonal calculation of *Minimum width*. The omitted derivative term is $G_p'(S_p)T_p''$, with the multiplier positive and uniformly bounded. The first derivative of $B_p$ is absolutely continuous on $I$ at each fixed small $p$ by (7) and the smooth summable far tail. Thus (9) can be integrated without adding a jump term.
+
+## Applying the estimate
+
+Take the least and greatest maximizing offsets $u<v$ and write $d=v-u$. Both derivatives vanish. Hence (9) requires a threshold $z<v$ and gives
+$$
+ 0\le-\kappa d+2C\varepsilon_p\sqrt d,
+ \qquad d\le (2C/\kappa)^2\varepsilon_p^2 .
+$$
+If $z<u$, the sharper bound on the integral by $d/\sqrt{u-z}$ gives $u-z\le(C/\kappa)^2\varepsilon_p^2$. If $u\le z<v$, the diameter already suffices. Thus every maximizing offset is within $O(\varepsilon_p^2)$ of $z$. As all maximizing offsets tend to $y_2$ in the interior of $I$, this forces $z\in I$ for sufficiently small $p$. The phase formula after (2) converts the offset separation to phase separation by division by $\ell_p$, since the maximizing values agree. This proves the theorem. $\square$
+
+# Locating the exceptional exponents
+
+Call $p$ exceptional if there are at least two global maximizing phases. Every sufficiently small exceptional exponent lies in some $J_j$ and every sufficiently large $j$ has at least one such exponent. Let
+$$
+ t=Y/\ell_0,\qquad u_0=y_2/\ell_0,\qquad
+ u_1=y_1/\ell_0,\qquad \lambda=2/3 ,
+$$
+where $y_1=-g_{-8}'(y_2)/f_{-8,yy}(\ell_0,y_2)$ in the notation of *Maximum width*. All exceptional $p$ in $J_j$ have
+$$
+ p=\frac{t}{j+u_0+\lambda t}
+     +\frac{(\lambda u_0-u_1)t^2}{(j+u_0+\lambda t)^3}
+     +O(j^{-4}).
+ \tag{10}
+$$
+Indeed (6) and the offset expansion in *Maximum width* yield $Y/p-j\ell_p=y_2+p y_1+O(p^2)$. Multiplying by $(1-\lambda p)/\ell_0$ gives
+$$
+ j=t/p-u_0-\lambda t+(\lambda u_0-u_1)p+O(p^2).
+$$
+Since $p\sim t/j$, inversion gives (10).
+
+## A common exponentially short window
+
+There exist $\gamma,C>0$ such that for every sufficiently large $j$ the exceptional exponents in $J_j$ lie within $C j^{-2}\exp(-\gamma j)$ of a single center determined by a finite sum, defined as follows. Use the analytic cutoff $\delta$ from Section 3. Fix $0<\theta<\delta/(2Y)$ and replace $S_p$ by the sum through $n=\lfloor\theta j\rfloor$ in (2), for the entire parameter interval $J_j$. Denote this objective by $\widehat B_{p,j}$. All retained arguments $p(y+n\ell_p)$ are below $\delta$ for large $j$, uniformly for $y\in I$ and $p\in J_j$. The truncated objectives converge uniformly in $C^2(I)$ to the limiting active branch by the argument for $P_p$. Their unique stationary points $\widehat y_j(p)$ are interior for large $j$ by the strict derivative signs at $l$ and $r$ and the strictly negative limiting curvature.
+
+Moreover $|\widehat y_j'(p)|=O(1)$ uniformly on $J_j$. In fact the retained terms and their mixed $p,y$ derivatives are bounded by a common geometric factor times a polynomial in $n$, by the analytic width factor and bounded $\ell_p'$. The fixed index cutoff within $J_j$ avoids any change of terms. The inverse in (2) also has bounded mixed derivatives on the compact sum range by its analytic inverse near $p=0$. Implicit differentiation of the stationarity equation proves the derivative estimate. Meanwhile $B_p-\widehat B_{p,j}=O(\exp(-\gamma j))$ in $C^1(I)$ for some $\gamma>0$ by the uniform geometric tails, decreasing $\gamma$ if needed. Strict negative curvature of the truncated branch puts each true maximizer within $O(\exp(-\gamma j))$ of $\widehat y_j(p)$.
+
+The center is the unique solution in $J_j$ of
+$$
+ z_j(p)=\widehat y_j(p).
+$$
+Indeed the difference has opposite signs at the endpoints and derivative $-Y/p^2-j\ell_p'-\widehat y_j'(p)$ bounded above by a negative constant times $j^2$. At each exceptional exponent the difference is $O(\exp(-\gamma j))$ by the localization theorem, reducing $\gamma$ further if necessary. This proves the asserted window by the mean value theorem. In particular the exceptional set has outer Lebesgue density zero at the origin by summing these lengths for $j$ at least a constant times the reciprocal of the tested radius.
