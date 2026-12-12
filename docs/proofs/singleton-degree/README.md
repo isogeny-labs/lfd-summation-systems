@@ -389,3 +389,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Full spectrum of phase diameters](diameter-spectrum.md) proves a sharp limiting upper bound of 27/16 for every fixed finite rectangle. Each aspect in a dense set of Hausdorff dimension zero above the coincident aspect realizes the entire interval from zero to 27/16 as subsequential limits. Independent review is pending.
 
     python3 verify_diameter_spectrum.py | diff - diameter-spectrum-checks.txt
+
+[Logarithmic Hausdorff measure of full-spectrum aspects](log-spectrum.md) proves that in every open interval above the coincident aspect the full-spectrum set has infinite logarithmic Hausdorff measure for positive exponents through two, including the endpoint, and zero measure above two. Independent review is pending.
+
+    python3 verify_log_spectrum.py | diff - log-spectrum-checks.txt

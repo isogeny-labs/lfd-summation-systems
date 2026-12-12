@@ -1,6 +1,6 @@
 # A counting criterion for a logarithmic measure lower bound
 
-For $s>0$ use the Hausdorff gauge $g_s(t)=(\log(1/t))^{-s}$ near zero, with $g_s(0)=0$. We first isolate the counting estimates needed to detect a set that is small even among sets of Hausdorff dimension zero.
+We show that the full-spectrum aspects above the coincident aspect have infinite local logarithmic Hausdorff measure up to and including exponent two, and zero measure above two. For $s>0$ use the Hausdorff gauge $g_s(t)=(\log(1/t))^{-s}$ near zero, with $g_s(0)=0$. We first isolate the counting estimates needed to detect a set that is small even among sets of Hausdorff dimension zero.
 
 **Lemma.** Let $P_0$ be a nondegenerate compact interval and $E_m$ a sequence of subsets of $P_0$. Suppose for each $m$ there are constants $a_m,B_m,C_m>0$ with the following property. In each nondegenerate closed interval $P\subset P_0$, for all sufficiently large integers $N$ depending on $P,m$, there are at least $a_m |P|N^2$ closed intervals of length $e^{-C_m N}$ contained in $P\cap E_m$. Their centers have mutual distances at least $N^{-6}$ and each interval of length $t$ contains at most $B_m(N^2 t+N)$ centers of this family. Then
 $$
@@ -158,7 +158,7 @@ $$
 $$
 In (8) evaluate the geometry at $r_j$. Keep this exponent interval and coordinate convention fixed as the aspect is perturbed. We show that any maximizing offset for the perturbed problem is within $o(\epsilon^4)$ of the unperturbed maximum **in objective value** at the same $p$.
 
-In fact at fixed $p,y\in I$ (with $y$ the offset and $p$ as in (8)), the aspect derivative of the branch is uniformly bounded. For small deficits the normalized peak formula gives the asserted summable derivative bounds. On compact positive deficit intervals the endpoints have bounded aspect derivatives by implicit differentiation, even at breakpoints since the original function is jointly $C^1$ with nonzero spatial slopes. At large $v$ the smaller endpoint is $(m_f e^{-v})^{2/3}$. For the larger one use
+At fixed offset $y\in I$ and fixed exponent $p$ as in (8), the aspect derivative of the branch is uniformly bounded. For small deficits the normalized peak formula gives the asserted summable derivative bounds. On compact positive deficit intervals the endpoints have bounded aspect derivatives by implicit differentiation, even at breakpoints since the original function is jointly $C^1$ with nonzero spatial slopes. At large $v$ the smaller endpoint is $(m_f e^{-v})^{2/3}$. For the larger one use
 $$
  f(x)=\tfrac34\int_0^1\int_0^r (x-s-t)^{-1/2}\,dt\,ds\qquad(x>c).
 $$
@@ -214,3 +214,33 @@ Now in any interval of length $2N^{-6}$ containing centers, evaluate all their t
 ## Completing (2)
 
 Choose a sequence $L_m$ in $(0,27/16)$ dense in every tail, for example successive repetitions of growing finite lists of rationals. Let $E_m$ consist of aspects in $P_0$ having an exceptional exponent in some $J_j$, $j\ge m$, with normalized diameter within $1/m$ of $L_m$. The preceding count with $N\ge m$ supplies the families in Section 1, with $C_m=2B$. Every aspect in the intersection realizes every limit in the closed interval by taking subsequences of targets and using $j\ge m$, which forces $p\to0$. The universal upper bound of *Full spectrum*, Section 2, rules out any other limit. Therefore $\bigcap_m E_m\subset\mathcal F\cap U$ when $P_0\subset U$. The lemma proves infinite measure even for $g_2$, completing (2). $\square$
+
+# Verification and interpretation
+
+## Reproduction
+
+Use Python 3.10 or later with assertions enabled in the proof directory.
+
+    python3 verify_sparse_switches.py | diff - sparse-switches-checks.txt
+    python3 verify_diameter_spectrum.py | diff - diameter-spectrum-checks.txt
+    python3 verify_log_spectrum.py | diff - log-spectrum-checks.txt
+
+The last checker uses exact rational arithmetic and base-two logarithms in the finite mass examples. This changes the gauge by a constant factor. It tests 45 nested grid configurations in which all earlier grids recur at finer scales, discarding 59,276 previously selected centers and selecting 183,918 centers over all the examples. It checks the mass and scale inequalities for 45 scenarios and 1,388 intermediate scales, representing very small lengths by their logarithms. It also checks greedy thinning of 16,680 perturbed model centers for $T_j(r)=jr+1/j$. The finite examples test the counting operations. The placement of actual switches and the infinite measure assertion use the analytic and measure arguments above.
+
+## Scope
+
+The gauge in (2) measures **aspects** of the scalar problem at $\tau=p$ and $\beta=0$. The critical exponent is two even though the usual Hausdorff dimension of $\mathcal F$ is zero by *Generic law*. Infinite local measure does not establish membership of a specified aspect. No arithmetic type or aspect is asserted for either actual optimizer, and the construction uses no distribution assumption on an admissible block orbit.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at the constructed switches. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
