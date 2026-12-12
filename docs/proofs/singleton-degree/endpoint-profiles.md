@@ -132,3 +132,29 @@ $$
  w_j=128+\lfloor(j+1)\alpha\rfloor-\lfloor j\alpha\rfloor .
 $$
 In every block of length $m$ the count of 129 differs from $m\alpha$ by at most one. The same holds in every bilateral limit since the alphabet is discrete. Hence each has irrational frequency of 129, impossible for a periodic sequence. No limiting profile has a nonzero dilation return.
+
+# Reproducible checks and scope
+
+Run from the proof directory with assertions enabled.
+
+    python3 verify_endpoint_profiles.py | diff - endpoint-profiles-checks.txt
+
+The checker proposes slopes from a finite problem, repeats a central block periodically, then certifies the resulting **bilateral** residual in (2), including the last-to-first tie. In the interval pass the recursion in *Uniform threshold* stops after twelve terms, strictly before the finite initialization. Its discarded history is enclosed using (1) of that paper with $\epsilon\le1/16384$, valid by passage from finite histories. For a trial point inside the bracket and derivative bound $e$, the distance to the stationary point is at most $5e$ by the curvature bound. The gain in value is between zero and $5e^2$ by monotonicity of the derivative. Thus $32/31$ times the maximum enclosed residual bounds the slope error by contraction. Applying the rational ratio formulas to the slope intervals encloses the inverse scale over a period.
+
+For the primitive words $(128)$, $(128,129)$ and $(128,128,129,256)$ the certified slope errors are below $2^{-120}$. For the first, $36866.4999118479\le 1/t\le36866.4999118480$. Separate rational fixtures verify the centered term against $T_s$ and its derivative before, at and beyond a contact, check the dilation factors for both, and test the indexing rule for isolated singular terms at four phases including both ends of a roof. These fixtures test algebra only. The infinite classification follows from the proof.
+
+The upper bound on the weights gives a compact alphabet and a bounded roof. We make no such compactness or classification claim for an unbounded sequence. Magnification time here concerns a deterministic function with independently placed contacts. No realization of the profiles on the original mesh follows. For the scalar phase problem at $\tau=p$, $\beta=0$ retain the bounds in *Global phase multiplicity and nested scales*. Full spectrum for the square and the number of exceptional exponents in a mesh window are separate questions. We assign no aspect or arithmetic type to the actual optimizers and assume no equidistribution on an admissible block orbit.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Write $\mathcal M(r,p)$ for the set of maximizing phases. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at any exceptional exponent. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
