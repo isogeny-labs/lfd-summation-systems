@@ -135,3 +135,120 @@ $$
  =\sqrt2\operatorname{Re}\left(e(1/8)(a+\mathrm i t)^{-1/2}\right)
 $$
 by the gamma integral with the principal square root. At $t>0$ it tends to $\sqrt2\,t^{-1/2}$, at $t<0$ to zero. Its absolute value is at most $\sqrt2\,|t|^{-1/2}$ off zero, locally integrable in the section variables. Fubini for $a>0$ and dominated convergence as $a\downarrow0$ now give (3), since the undamped integral with the section transform already converges absolutely. This calculation is an identity at each $\zeta$, so the uniform error above is unchanged. $\square$
+
+# The actual lower event
+
+Use $X(u)$ either for the phase model of *Distribution* with arbitrary prescribed shifts on all levels, or for $F_b(\Lambda u)$ of the original recursion with all shifts zero. Let $U$ have density $\omega$ on $[1,b]$. Use the two active levels $i,j=i-1$ of *Shrinking lower tail*, with $i=8,5$ for $b=2,4$ respectively. Recall the positive scale slope magnitudes $\alpha,\gamma$, the phase slope magnitudes $A_l,B_l$ and
+$$
+ \begin{aligned}
+ T_l(v)&=\max(A_l v,-B_l v),\qquad W_l=1/A_l+1/B_l,\\
+ \mathcal K&=\{(z,v,w):\alpha z+T_i(v)\le1,\ -\gamma z+T_j(w)\le1\},\\
+ c_b&=\omega_b\operatorname{vol}(\mathcal K)
+     =\omega_b W_i W_j\frac{(\alpha+\gamma)^3}{6\alpha^2\gamma^2}.
+ \end{aligned}
+$$
+Its section at zero is a rectangle. Write
+$$
+ [a,c]=[-1/B_i,1/A_i],\quad [d,f_0]=[-1/B_j,1/A_j].
+$$
+For a real $t$ let $t_+=\max(0,t)$.
+
+**Theorem 2.** Uniformly for $s$ in each compact subset of $(0,\infty)$ and for every choice of translations in the phase model, the normalized probability satisfies
+$$
+ \Lambda\Pr_U(X(U)\le L_b+s\Lambda^{-1/3})
+ = c_b s^3+
+ \begin{cases}
+ 0&\sigma\ \text{irrational},\\
+ Q^{-1}s^{3/2}J_b(\zeta/s)&\sigma=P_0/Q
+ \end{cases}
+ +o(1), \tag{4}
+$$
+where the original recursion uses (2) at zero shifts and
+$$
+ \begin{aligned}
+ J_b(t)&=\omega_b\sqrt{2/K}\int_a^c\int_d^{f_0}
+                 (w-\sigma v-t)_+^{-1/2}\,dw\,dv\\
+ &=\frac{4\omega_b}{3\sigma}\sqrt{2/K}
+ \big((f_0-\sigma a-t)_+^{3/2}-(f_0-\sigma c-t)_+^{3/2}\\
+ &\hspace{36mm}-(d-\sigma a-t)_+^{3/2}+(d-\sigma c-t)_+^{3/2}\big).
+ \end{aligned} \tag{5}
+$$
+In particular $J_b(t)>0$ exactly for $t<f_0-\sigma a$. It is continuous and tends to zero at both infinities.
+
+**Proof.** First take the test $\mathbf1_{s\mathcal K}$ in (3). For each fixed $s$ this is justified by smooth upper and lower approximations differing only in an arbitrarily thin boundary neighborhood. Their volume difference tends to zero. On the plane $z=0$ the boundary meets the plane only on the four section edges, so the planar area of that neighborhood also tends to zero. For any measurable planar set $E$ in a common bounded box and every $h>0$,
+$$
+ \int_E(w-\sigma v-\zeta)_+^{-1/2}\,dv\,dw
+ \ll\sqrt h+h^{-1/2}|E| .
+$$
+Indeed integrate in $w$ on the part where the positive argument is below $h$ and use the supremum bound elsewhere. This proves uniform negligibility of the boundary error even when $\zeta$ varies. The resulting section integral at $z=0$ scales as $s^{3/2}J_b(\zeta/s)$ by substitution. Integrating twice gives (5). Its support and strict positivity follow from the maximum of $w-\sigma v$ on the rectangle and positivity in its interior. The limit at negative infinity follows directly from the bounded rectangle. Uniformity in $s$ follows by bracketing with a finite mesh of dilations since the limiting expressions are uniformly continuous in $s$ on compact positive ranges, uniformly in $\zeta$. For this continuity first restrict $\zeta$ to a compact range and then use the vanishing tails.
+
+By the localization in *Shrinking lower tail*, the phase model is bounded below by $E_b(u)$, whose minimum $L_b$ occurs only at $u_b$, with a linear gap locally. The inactive levels have a uniform strict margin nearby. The two transverse ties then force the signed active offsets to be $O(\epsilon)$ on the lower event. For the original recursion one uses the same localization since
+$$
+ \sup_{1\le u\le b}|F_b(\Lambda u)-X_{\mathrm{phase},0}(u)|
+     \ll(\ln\Lambda)^2/\Lambda=o(\epsilon^2)
+$$
+by *Quantitative outer-scale convergence*. Thus for either observable the event lies in a common bounded set of scaled coordinates. On that set,
+$$
+ X(u)=L_b+\epsilon\max(\alpha z+T_i(v),-\gamma z+T_j(w))+O(\epsilon^2).
+$$
+These local arguments use only smallness of the threshold, so apply equally to $s<1$. Increase the bounded set to include all slightly enlarged dilations under consideration. The event is now bracketed by membership of $Z$ in $(s\pm C\epsilon)\mathcal K$ in the chart, with the respective signs. The uniform estimate for dilations and continuity above prove (4). $\square$
+
+## Consequences for the minimum and the unshifted sequence
+
+For every fixed $s>0$ the positive lower term $c_b s^3$ in (4) ensures a nonempty lower event on **every** sufficiently late block. The original recursion is bounded below by $L_b-O((\ln\Lambda)^2/\Lambda)$. Hence
+$$
+ \boxed{\min_{1\le u\le b}F_b(\Lambda u)-L_b=o(\Lambda^{-1/3}).} \tag{6}
+$$
+Indeed multiply by $\Lambda^{1/3}$ and let $s\downarrow0$ after taking the upper limit. The phase model satisfies the same upper estimate uniformly over all shifts, with exact lower bound $L_b$. This improves the big-oh bound of *Shrinking lower tail*. The positive lower bound at order $1/\Lambda$ of *Finite lower edge* for the original recursion is consistent with (6).
+
+At rational slope the correction in (4) cannot be dropped uniformly in prescribed shifts. They can be chosen on each block to set $\zeta=0$, or to realize any fixed real $\zeta$ eventually. For the original zero shifts, (5) gives a precise condition for a positive upper limit of the correction at fixed $s$. There must exist a subsequence on which $\zeta$ tends to a finite value strictly below $s(f_0-\sigma a)$. The existence of such a subsequence is not asserted.
+
+In fact for the original recursion the lower limit in (4) always equals $c_b s^3$. Only rational slope needs proof. Use $r=\rho_i(u_b)$, $q=\rho_j(u_b)$ and
+$$
+ a_*=b^j q-\sigma b^i r .
+$$
+From the lift formula of *Shrinking lower tail*,
+$$
+ L(\sigma)=\Lambda a_*+c_*+O((\ln\Lambda)^2/\Lambda)
+$$
+for a fixed $c_*$ after choosing consistent lifts. Indeed the $\ln\Lambda$ terms at $u_b$ cancel since $V_j=\sigma V_i$. Moving to the exact stationary point costs $O((\ln\Lambda)^2/\Lambda)$ by the displacement $O(\ln\Lambda/\Lambda)$ and the vanishing principal derivative there.
+
+The number $a_*$ is irrational by the rational logarithm argument in *Recurrence of microscopic lower events*. For clarity write $r=x^{P_0}$, $q=x^Q$ with $x>1$. Rational $a_*$ would make $x$ algebraic because $P_0<Q$. But $I(q)=b I(r)$ for $I(t)=1-t+t\ln t$, and strict convexity gives $q<1+b(r-1)$. Hence
+$$
+ 0<b(r-1)-(q-1)=(b P_0 r-Qq)\ln x.
+$$
+This would make $\ln x$ nonzero algebraic, contrary to Hermite–Lindemann. The admissible $\lambda_0$ is rational by *Attainable*, so $Q\lambda_0 a_*$ is irrational.
+
+If $\|Q L(\sigma)\|\to0$, the sequence $b^N Q\lambda_0 a_*$ modulo one would converge to $-Qc_*$ modulo one. A limit must be fixed by multiplication by $b$, hence rational modulo one. Once the signed errors from that limit stay below $1/(2b)$, each is multiplied by $b$ at the next step with no wrap. They must vanish identically on the tail, contradicting irrationality. Thus the distances stay bounded below on a subsequence. There $|\zeta|\to\infty$ and the correction vanishes, proving the lower limit claim.
+
+# Directed checks and limitations
+
+Run with Python 3.10 or later and assertions enabled.
+
+    python3 verify_shrinking_lower_tail.py |
+        diff - shrinking-lower-tail-checks.txt
+    python3 verify_cube_root_tail.py | diff - cube-root-tail-checks.txt
+
+The checker reuses the certified refinements of *Finite part of the two-phase variance*, with directed integer intervals in units of $2^{-240}$. It encloses square roots by integer square roots of the rescaled endpoints, rounding the upper value outwards. Strict Farey brackets exclude denominators through $10^{16}$ at either optimizer. The checker evaluates (5) at zero and bounds the full profile by
+$$
+ J_b(t)\le U_b=2\omega_b W_i\sqrt{2W_j/K}
+$$
+by integrating the kernel over an interval of length $W_j$ in $w$. Rounded outwards, the results are
+
+$$
+\begin{array}{c|rrr}
+ b & c_b & J_b(0) & U_b\\ \hline
+ 2 &(16060732501,16060732502)&(1087482,1087483)&(2087138,2087139)\\
+ 4 &(5575412510,5575412511)&(288075,288076)&(521581,521582)
+\end{array}
+$$
+
+Thus at $s=1$ the possible rational term is less than $2.088\cdot10^{-10}$ for both ratios. This does not bound the remainder or determine either optimizer's arithmetic type. No first block is certified. The estimates do not cover $s$ shrinking with the block or establish a fixed power improvement in (6).
+
+The probability in (4) samples the outer scale logarithmically inside a block. It imposes no law on the translations and assumes no equidistribution of the prescribed block orbit. It yields no assertion for exceptional tuples of selected spaces.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
