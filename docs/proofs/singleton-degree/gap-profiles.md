@@ -152,3 +152,48 @@ $$
  J_p e^z C_c\,\varepsilon_p/(\kappa k(0)\sqrt\rho)\ \longrightarrow\ 1.
 $$
 The other terms give exactly the indicated differences of $U_{q,p}$. This proves (6) without any separation hypothesis.
+
+## Selection of the two limiting positions
+
+For $Z_q>Y$ we have $\lambda_{q,p}=O_r(e^{(Y-Z_q)/p})\to0$. The square root modulus bounds the corresponding difference in (6) by $3\lambda_{q,p}\sqrt{|x|}/2$ even if a crossing occurs. For $Z_q<Y$ we have $\lambda_{q,p}\to\infty$. Terms from $\mathcal N$ vanish on fixed compact sets eventually. For $q\in\mathcal P$,
+$$
+ U_{q,p}'(x)=-\frac{3\lambda_{q,p}}{4\sqrt{b_{q,p}}}(1+o(1))
+$$
+uniformly on such sets. Thus (3) gives the extra quadratic curvature, with a relative error also valid in the divergent case.
+
+Suppose the diameters stay bounded away from zero. Pass to any further subsequence on which $\min E_p\to l$ and $\max E_p\to t$, so $l<t$. Both extreme offsets are stationary. Subtract (6) at the two points. All $U_{q,p}$ are nonincreasing and the terms outside their sum remain bounded. Therefore each individual drop is bounded. This rules out any infinite $\eta_q$. It also implies $l\ge b$, since for any $b_q>l$ with $q\in\mathcal B$ the square root drops by a strictly positive limiting amount multiplied by a divergent coefficient. This argument works also when several boundaries converge to the same point.
+
+On compact sets we now have
+$$
+ P_p(x)=a_p-Kx+g_d'(x)+\sum_{q\in\mathcal B} U_{q,p}(x)+o(1).
+ \tag{8}
+$$
+At the greatest maximizer the sum vanishes eventually since $t>b$. Hence $a_p\to a=Kt-g_d'(t)$. Integrate (8) on each compact interval containing zero. Up to an additive constant independent of $x$, the normalized value $B_p(z+\rho x)/(\kappa\rho^2)$ equals
+$$
+ a_p x-Kx^2/2+g_d(x)
+ -\sum_{q\in\mathcal B}\lambda_{q,p}(b_{q,p}-x)_+^{3/2}+o(1).
+ \tag{9}
+$$
+This is a uniform absolute error on that interval. For any fixed $x\ge b$ use competitors $x_p=\max(\{x\}\cup\{b_{q,p}:q\in\mathcal B\})$. They tend to $x$, incur zero penalty and satisfy $z+\rho x_p\in I$ eventually. Every cluster point of maximizing positions belongs to $[l,t]$, hence is feasible. At those maximizing positions the penalty can only decrease the objective. Comparing with $x_p$ and passing to the limit shows that every cluster point maximizes $a x-Kx^2/2+g_d(x)$ on $x\ge b$. In particular $l,t$ both maximize it.
+
+By the lemma $K^2b<h$, $l=L/K^2$, $t=R/K^2$ and $a=H(R)/K$. There are no other limiting positions. Both extremes are present, so compactness gives Hausdorff convergence. All the conclusions are independent of the further extraction. This proves (4)–(5) and both obstructions to positive diameter. $\square$
+
+## When the largest gap is attained
+
+There is a useful exclusion of collapse. If $K<\infty$ and $b<0$ (including $-\infty$), then (4)–(5) hold along the whole extracted sequence. To see this, suppose a further subsequence collapses to a single position $x_*$, meaning both extrema tend to $x_*$. The upper curvature estimate in *Sharp limsup* gives, almost everywhere between the original extreme offsets and for some fixed $M$,
+$$
+ B_p''(z+w)\le -\kappa+Mp+(A+Mp)\varepsilon_p g_0''(w),
+$$
+after discarding the nonpositive coincident term. Since the extremes are distinct and stationary, integration shows that the segment in the $x$ coordinate must meet
+$$
+ 0<x\le \frac{9(A+Mp)^2}{16X(\kappa-Mp)^2}.
+$$
+Consequently $x_*\in[0,h]$. For $b<0$ all finite boundaries are inactive near this point. By (8) and stationarity the slopes converge to $Kx_*-g_d'(x_*)$. Comparison in (9) as before implies $x_*$ maximizes the resulting constrained objective. At zero the slope would be zero and the function would increase just to the right. At a positive interior maximum one must have $x_*>h/K^2$ by the strict convexity and the inflection argument in the lemma.
+
+But near such $x_*$ the limiting second derivative in the normalized variable is strictly negative even as an **upper** bound for the actual normalized curvature. Indeed differentiate the decomposition (7) twice almost everywhere and apply the chain rule. The regular part contributes $-1+o(1)$ to $B_p''(z+\rho x)/\kappa$ by the proof of (6). The term at $Y$ contributes $3/(4\sqrt x)+o(1)$ uniformly near $x_*>0$. Each term in $\mathcal P$ contributes $-\eta_q+o(1)$ since $G_p'(S_p(z+\rho x))/J_p\to1$ uniformly. Terms with $Z_q>Y$ have nonpositive singular contribution and can be discarded even at close approaches. The resulting upper bound $-K+3/(4\sqrt x)+o(1)$ contradicts stationarity at both extremes by integration. This proves the exclusion.
+
+**Corollary.** For any exceptional sequence, $\mathcal D(r,p)\to\Gamma(d)$ if and only if on every extraction with the above extended limits,
+$$
+ K=1,\qquad b\le -S(d)^2 . \tag{10}
+$$
+Necessity follows from (4) and strict decrease of the constrained gap after the unrestricted left endpoint. Sufficiency follows by the exclusion of collapse, the unrestricted formula and subsequence compactness. Equivalently, for each $Z_q<Y$ every finite accumulation point of $\delta_q/\rho$ must be at most $-S(d)^2$, and whenever $\delta_q/\rho\to+\infty$ along a subsequence one must have $p e^{-Z_q/p}/\sqrt{\delta_q}\to0$ there. This tests an actual exceptional sequence. The existence of sequences realizing the largest gap follows independently from *Sparse switches* as in *Sharp limsup*.
