@@ -229,3 +229,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Quantitative outer-scale convergence](outer-rate.md) proves the sharp inverse square-root rate for joint probabilities of a scale interval and a threshold event. It separates a smaller uniform Poisson error from the oscillatory error of two deterministic phases. The ordinary Kolmogorov upper bound follows, while sharpness without the interval is open. Independent review is pending.
 
     python3 verify_outer_rate.py | diff - outer-rate-checks.txt
+
+[Resonance expansion of the cumulative error](resonance-series.md) proves a uniform asymptotic for the unconditioned cumulative error after multiplication by the square root of the outer scale. Finite Fresnel limits give a power saving at block edges. A compact orbit formula identifies the remaining cancellation question for the ordinary Kolmogorov lower bound. Independent review is pending.
+
+    python3 verify_resonance_series.py | diff - resonance-series-checks.txt
