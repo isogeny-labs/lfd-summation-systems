@@ -109,3 +109,63 @@ $$
 The derivative of $\ln\pi_m(\lambda)$ is $m/\lambda-1$. On $|\lambda-\lambda_0|\le K\ln m$ it tends uniformly to the nonzero number $\rho-1$. For fixed sufficiently large $K$ the intermediate value theorem therefore gives $\lambda$ in the interval with $T\pi_m=(1-q)x$ exactly.
 
 When $\rho=1$ take $m$ nearest to $(T/((1-q)x))^2/(2\pi)$ and $\lambda=m$. Stirling gives the required limit. When $q=0$ take $m=0$, $\lambda=\ln(T/x)$. These choices apply for all sufficiently large real $T$. For each such $T$ set $s=s_m$ and $\theta=\log_2(s/r)$. Both parameters are finite at this stage, so *Attainable* realizes them for either trace class on adjustable towers. This proves the lower bound and (1). $\square$
+
+# Enclosing the maximum
+
+We obtain
+$$
+ 0.2175<C_*<0.2176. \tag{4}
+$$
+The lower bound alone refutes $1/(2e)$ and excludes $q=0$ at any maximizer. In particular at maximizing breakpoints every sequence $T\to\infty$ has a subsequence with $\lambda\to\infty$, $m/(2\lambda)\to q\in(0,1)$ and $Ts_m/2^m\to x\in(0,\infty)$ with $G(q,x)=C_*$. Conversely the realization argument yields asymptotically maximizing choices for every maximizing pair.
+
+## A rational witness
+
+Take $q=113/200$, $x=31/100$. Charge the entire replacement budget at price $1/64$, allowing the five more valuable groups their excess above that price up to capacity. This upper bounds the replacement value even in the case of slack. Hence
+$$
+ G(q,x)\ge (1-q)x\left[
+ \sum_{i=0}^5 q^i(2^i-2^{-6})E(x2^i)
+ -\sum_{l=1}^5 q^{-l}(2^{-l}-2^{-6})(1-E(x2^{-l}))
+ \right],
+$$
+where $E(v)=\sum_{h=0}^{61}(-v)^h/h!$. Indeed $E(v)\le e^{-v}$ by Taylor's theorem for $v\ge0$, and omitted terms from the first sum are nonnegative before the polynomial substitution. The rational expression exceeds $2175/10000$ as checked in the function `lower`. This also shows why the group-zero example misses the maximum. A substantial share of missing budget has to move past the first replacement group.
+
+## Truncation and a finite cover
+
+The dyadic integral bound in (3) gives $\sum_{i\ge0} F(x2^i)\le2$. For any $N\ge1$ the part of $L$ at $i<N$ is at most $2^{N-1}x$. The rest is at most $2/(N+1)$ since the weights decrease and sum to one. Thus for $x\le 2^{-15}$ take $N=10$ to obtain $G<0.2$. For $x\ge4$ we have $G\le F(4)<0.1$. We need only the compact rectangle $[0,1]\times[2^{-15},4]$, extending $G(1,x)=0$.
+
+For general precision one may first use $2(1-q)$ at the right edge and the preceding small and large $x$ bounds. On a remaining rectangle $x\in[c,d]$, dropping $i\ge N$ with $c2^N\ge1$ changes $L$ by at most $F(c2^N)$ and $D$ by at most $e^{-c2^N}$. The replacement value is $1/2$-Lipschitz in $D$ and removing $l>J$ changes it by at most $2^{-J-1}$. The finite objectives are continuous, with the first replacement group sufficient near $q=0$. This justifies numerical approximation by truncation.
+
+For the specific upper bound in (4), the checker instead constructs one-sided bounds. In each box $[a,b]\times[c,d]$ it uses
+$$
+ \begin{aligned}
+ L^+ &=2^{-58}+\sum_{i:\ c2^i<64}
+          (1-a)b^i\, d2^i e^{-c2^i},\\
+ D^- &=\sum_{i:\ c2^i<64}(1-b)a^i e^{-d2^i},\\
+ C_l^- &=(1-b)b^{-l}(1-e^{-c2^{-l}})\qquad(1\le l\le12).
+ \end{aligned}
+$$
+The loss tail is at most $F(64)<2^{-58}$ by monotonicity and the unit weight sum. Set later replacement capacities to zero. Since $R$ is nondecreasing in every input,
+$$
+ G\le L^+-c R(D^-,C^-).
+$$
+This holds at the left edge as well, since $R\le D/2$. The upper endpoint $b$ of every box is positive.
+
+The implementation represents bounds as integers in units of $2^{-96}$ and rounds outwards. At each endpoint $y=c,d$ it starts with $z=y2^{-47}$ and the inequalities $1-z\le e^{-z}\le1/(1+z)$. After 35 squarings this encloses $e^{-y2^{-12}}$. Further squarings cover every needed power through $2^{21}$. All intermediate lower bounds are nonnegative. Starting with 17 dyadic strips in $x$, the checker accepts a box only when its rounded upper bound is strictly below $2176/10000$. Otherwise it splits both intervals in half and checks all four children. The completed cover, including parents, tests 275,381 boxes. It needs no floating-point optimizer or assumption of a unique maximum.
+
+# Scope and reproducible checks
+
+The outer limit uses the adjustable construction with either fixed trace class. The original recursion in *Attainable* restricts positive limiting means to a geometric progression. The upper bound applies there too. Realizing a prescribed mean for each $T$ was essential for our matching lower bound. We do not determine that recursion's full outer limit here.
+
+For each fixed $T$ the chosen $\lambda,\theta$ correspond to a prescribed setting with $B/\sqrt k\to rT$, $w\to w_0$, $k\sim n/a$, $a\to\infty$, $a\le\lfloor n^{0.03}\rfloor$ and $d=0$. In *Critical* the scaled excess $\sqrt k(d_B-d_*)$ of optimal pooled over unrestricted total variation distance converges in mean absolute error to the profile at these parameters. This holds for typical independent choices from the accepted spaces. The common seed, extension of the preceding space and prescribed unrestricted solution orbit are retained in each sibling. There are at least $2^{n^2/4-O(n^{1.96})}$ accepted spaces and a fraction tending to one of independent ordered tuples give distinct siblings with vanishing scaled approximation error. Each may be the next parent. No assertion is made for arbitrary exceptional tuples.
+
+The degree dichotomy of *Conditioned* continues in each sibling. Under arbitrary offsets and nonzero coefficients $b_*,c$, intersect the allowed label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection yields the unit through degree $2(a+1)+1$. Otherwise the affine consequences through the earlier cap are exactly the pullbacks of affine forms vanishing on the compatible labels, and the iterative Boolean degree lower bound for a reduced basis is $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. The sampling argument uses zero offsets and the fixed curve.
+
+With Python 3.10 or newer, assertions enabled and the checker of *Critical* in the same directory, run
+
+    python3 verify_large_pool.py | diff - large-pool-checks.txt
+
+* The first numerical check compares (2) with direct allocation for 24 groups, four Poisson means and five multipliers. It checks the convex chord bound at three interior budgets per interval. Among 480 breakpoints, 292 have positive slack and 178 have remaining budget strictly between zero and the total replacement capacity, up to the indicated tolerances.
+* A second comparison uses backward and forward Poisson ratios at $m=10^3,10^6$ for 12 choices of $(q,x)$ and compares them with their geometric limits using 161 initial weights and 54 replacement groups. These are finite numerical illustrations.
+* The final two checks implement (4) by exact fractions and directed integer bounds. They do not depend on the floating-point comparisons.
+
+This draft leaves uniqueness of the maximizing parameters, convergence rates and uniformity in a growing multiplier open. The argument relies on the preceding manuscripts and awaits independent mathematical review.
