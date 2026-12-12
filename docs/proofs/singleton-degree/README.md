@@ -125,3 +125,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Entropy in the marked Gaussian window](entropy.md) estimates empirical information by clipping the exact reference information at the logarithm of the sample size. For prescribed families of size o(√k), it derives additive o(1)-bit formulas for entropy and forward relative entropy. The Gaussian approximation concerns the normalized losses. Independent review is pending.
 
     python3 verify_entropy.py | diff - entropy-checks.txt
+
+[Skewness correction for entropy on selected spaces](skewness.md) gives an additive o(1)-bit expansion for entropy loss and forward relative entropy. It uses the first three reference cumulants and allows larger prescribed families. Review the integrated Fourier tail bound, the mass near the information cutoff and the trace-only examples where the uncorrected Gaussian prediction misses by order a. Independent review is pending.
+
+    python3 verify_skewness.py | diff - skewness-checks.txt
