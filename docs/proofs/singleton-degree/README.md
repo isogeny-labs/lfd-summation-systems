@@ -93,3 +93,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Affine trace restrictions](masks.md) treats a growing prescribed family of binary trace masks on one balanced space. The manuscript extends the affine consequence argument to simultaneous restrictions and obtains an empirical Poisson law when the allowed mask pairs exclude swapped orders. It depends on the earlier filtered-algebra proof and awaits independent review.
 
     python3 verify_masks.py | diff - masks-checks.txt
+
+[Marked solution counts](marked.md) studies the joint distribution of unordered off-diagonal solution counts by mask values. It derives a compound Poisson approximation for all ordered mask rules together and identifies the affine consequences of arbitrary Boolean restrictions through the cap. The degree argument relies on the earlier manuscripts and awaits independent review.
+
+    python3 verify_marked.py | diff - marked-checks.txt
