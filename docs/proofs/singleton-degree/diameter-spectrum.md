@@ -104,3 +104,105 @@ $$
 the multiplier of $S_p''$ is positive. Using its upper estimate gives (5) and the chain rule gives the asserted absolute continuity.
 
 At both extremes the objective values agree and the first derivatives vanish. Apply (2) in $w$ with $K=\kappa-o(1)$ and $C=(A+o(1))\varepsilon_p$. The offset diameter is at most $(27/16+o(1))X\varepsilon_p^2$. The phase diameter is exactly this offset diameter divided by $\ell_p$ since all maximizing values agree and $I$ is short. This proves (3). In fact along any sequence attaining $27/16$ the two extreme $w$ coordinates divided by $X\varepsilon_p^2$ tend to $-27/64,81/64$. Indeed the normalized minimum in (1) must approach its unique maximum, and outside $0<u<1$ it is at most $1/2$. $\square$
+
+# All ties between a boundary and an interior maximum
+
+Normalize the moving half-line problem of *Resonant switches* to
+$$
+ \phi_\alpha(u)=\alpha u-\tfrac12 u^2+g(u),\qquad u\ge b.
+$$
+We classify the pairs $(b,\alpha)$ for which the boundary and a distinct interior point both maximize. The interior point must be $t^2$ where
+$$
+ t>3/4,\qquad \alpha=t^2-3t/2 .
+ \tag{7}
+$$
+Indeed a negative interior maximum strictly beats all points further left by strict concavity on the negative axis. Zero cannot be an interior maximum since a zero derivative there leaves a positive right increment. On the positive axis the derivative at $u=v^2$ is $\alpha-v^2+3v/2$. Only the larger simple root can give a maximum. Write $L=t^2-b>0$. Equal values and $\phi_\alpha'(b)\le0$ are necessary.
+
+**Nonpositive boundary.** For $b\le0$ these two requirements are
+$$
+ L^2-3tL+2t^3=0,\qquad L-3t/2\le0 .
+$$
+The allowed parameters are exactly
+$$
+ 1\le t\le9/8,\qquad L=\tfrac t2(3-\sqrt{9-8t}),\qquad b=t^2-L .
+ \tag{8}
+$$
+The discriminant forces $t\le9/8$, the derivative selects the smaller root and $L\ge t^2$ then gives $t\ge1$ by squaring. The gap is strictly increasing from $1$ to $27/16$. The boundary derivative is strictly negative except at $t=9/8$.
+
+**Positive boundary.** For $b=s^2$, $0<s<t$, the value difference $\phi_\alpha(s^2)-\phi_\alpha(t^2)$ is
+$$
+ \tfrac12(t-s)^2\left(2s+t-(t+s)^2\right).
+$$
+With $v=t+s$, equality is equivalent to
+$$
+ 1<v<3/2,\quad s=v^2-v,\quad t=2v-v^2,\quad
+ L=v^2(3-2v).
+ \tag{9}
+$$
+Indeed $s>0$ and $s<t$ give the indicated range. There $t>3/4$ and the boundary derivative is $(t-s)(v-3/2)<0$. The gap decreases strictly from $1$ to $0$ in the endpoint limits.
+
+Conversely all the displayed parameters give exactly the two global maxima $b,t^2$. In both families $\alpha<0$. On a feasible negative interval the objective decreases from the boundary by the derivative condition and strict concavity. On the positive side the only interior maximum is the larger root in (7), and the objective tends to minus infinity at infinity. These observations and the equal values prove sufficiency.
+
+For every $0<L<27/16$ the selected pair therefore has $\phi_\alpha'(b)<0$ and $\phi_\alpha''(t^2)<0$. For fixed positive $X,Y,d$ vary the slope and the boundary together as
+$$
+ \alpha(\lambda)=\alpha+Y\lambda/X,\qquad b(\lambda)=b+d\lambda/X .
+ \tag{10}
+$$
+In a short closed interval about zero, the only candidates for a global maximum are the moving boundary and the continuation of the interior stationary maximum. Indeed the strict signs persist, with $\alpha(\lambda)<0$, so the preceding monotonicity argument applies. The interior value minus the boundary value has derivative at zero
+$$
+ \frac{Y L-d\phi_\alpha'(b)}{X}>0 .
+ \tag{11}
+$$
+This follows by stationarity at $t^2$ and holds also at $b=0$ since $g$ is continuously differentiable. Thus for small negative $\lambda$ only the boundary wins, for small positive $\lambda$ only the interior point wins, and throughout a sufficiently short interval the two candidates stay in disjoint neighborhoods of $b,t^2$.
+
+# Obtaining the gaps at a fixed aspect
+
+We prove a density assertion for each fixed $L\in(0,27/16)$, with the parameters $(b,\alpha)$ of Section 3. For any tolerance $\eta>0$ and any integer $m_0\ge1$, every nonempty open subinterval of $(r_0,\infty)$ contains an open interval of aspects such that each aspect there admits an exceptional exponent in some $J_j$, $j\ge m_0$, with $|\mathcal D-L|<\eta$. Here $J_j=\{p:z_j(p)\in I\}$ in the small exponent range. The same short $I$ may be fixed from the limiting branch throughout.
+
+## Changing the slope at coincidence
+
+On this aspect range $0<Z<Y<Z_1$. Put $d=Y-Z$. Choose $\rho$ in the prescribed open subinterval with $(Z/Y)'(\rho)\ne0$, possible by *Generic law*, Section 5. Work in a compact neighborhood of $\rho$ where the absolute derivative is bounded below. The uniform reduction and first derivative convergence of *Resonant switches*, Section 2, apply. Use the continuous target
+$$
+ a(r)=\kappa X\left(\alpha-\frac{Y b}{d}\right)
+ \tag{12}
+$$
+with the rectangle constants evaluated at $r$. It is bounded on this neighborhood.
+
+For every sufficiently large $j$ choose $j-n$ nearest to $(1-Z(\rho)/Y(\rho))(j+y_2/\ell_0)$ and solve $p\ell_p=d/(j-n)$ as a function of $r$. Then $z_j(p)=Z/p-n\ell_p$. As shown in *Resonant switches*, Section 3, the common offset passes through a fixed interval about $y_2$ within $O(1/j)$ of $\rho$. Indeed it is $\ell_p((j-n)/(1-Z/Y)-j)$, whose aspect derivative has fixed sign and size comparable to $j$. At the ends of this sweep $B_p'(z_j(p))-a(r)\varepsilon_p^2$ has opposite signs, since the second term tends uniformly to zero and $B_0'$ has opposite strict signs. Thus for aspects $r_j\to\rho$ and exponents $p_*\asymp j^{-1}$, putting $\epsilon=\varepsilon_{p_*}$ at $r_j$, we have
+$$
+ z_j(p_*)=Z/p_*-n\ell_{p_*}\to y_2,\qquad
+ B_{p_*}'(z_j(p_*))=a(r_j)\epsilon^2.
+ \tag{13}
+$$
+The desired tie need not occur at this coincidence.
+
+## The translated parameter window
+
+For the limiting formulas below take constants at $\rho$ and set $h_0=Xb/d$. At aspect $r_j$ write
+$$
+ p=p_*+h p_*^2\epsilon^2,\qquad h=h_0+\lambda,\qquad
+ w=y-z_j(p),\qquad \delta=Z/p-n\ell_p-z_j(p).
+$$
+Restrict $\lambda$ to a sufficiently short fixed closed interval $[-\gamma,\gamma]$ as in (10)–(11), so $h$ stays bounded. The $Z$ in $\delta$ is evaluated at $r_j$. We have $\varepsilon_p/\epsilon\to1$ and $\delta/\epsilon^2=dh+o(1)$ uniformly by direct differentiation.
+
+We detail why the transfer in *Resonant switches*, Section 4, still applies. Its estimates (5)–(9) use only coincidence, convergence to the limiting offset, a compact aspect neighborhood with positive level separations, and bounded $h$. In particular they allow a third threshold from $Z_1$ anywhere in the offset segment. Removing its fractional contribution and then restoring it changes the first offset derivative over displacement $w$ by an additional $O(P_k\sqrt{|w|})$, where $P_k=o(\epsilon)$ is the coefficient of that term. At $w=0$ the change of this contribution to the slope between $p_*$ and $p$ is $o(\epsilon^2)$. Its initial slope is included in (13). The regular mixed derivative at fixed $w=0$ is $(\kappa Y+o(1))/p^2$. The two coincident fractional terms have zero first derivatives at $(p_*,0)$. Thus the slope of the objective with just these two terms omitted, at $w=0$, is
+$$
+ (a(\rho)+\kappa Y h+o(1))\epsilon^2 .
+$$
+The proof of (11) there needs only boundedness of the coefficient of $\epsilon^2$. Relative to the value at zero of this modified objective, the full objective is bounded above by
+$C\epsilon^2|w|-c_1w^2+C\epsilon|w|^{3/2}$ with $c_1>0$, and the competitor $w=\delta$ has value at least $-C'\epsilon^4$. Uniform global localization first puts all maximizers in this neighborhood, so all have $w=O(\epsilon^2)$.
+
+With $x=w/\epsilon^2$ bounded, subtract the same reference and divide by $\epsilon^4$. Formula (12) there now reads
+$$
+ (a(\rho)+\kappa Y h)x-\kappa x^2/2+A g(x)+o(1)
+ - C_j(p,x)\frac{P_n}{\epsilon}\,g(\delta/\epsilon^2-x)
+$$
+where $P_n=p e^{-n\ell_p}/k(0)$ at $r_j$, $P_n/\epsilon\to\infty$, and $C_j$ is bounded above and away from zero. The additive error is uniform and the penalty is kept exact. Along any sequence with $\lambda\to\lambda_*$ every limiting maximizing $x$ satisfies $x\ge d(h_0+\lambda_*)$ by the diverging penalty. Comparing to $\max(x',\delta/\epsilon^2)$ for each feasible limiting competitor $x'$ shows that the limit maximizes the polynomial and fractional terms on this half-line.
+
+Finally put $x=Xu$ and divide by $\kappa X^2$. We have $A=\kappa\sqrt X$ and
+$$
+ \frac{a(\rho)+\kappa Y(h_0+\lambda_*)}{\kappa X}
+   =\alpha+Y\lambda_*/X,\qquad
+ d(h_0+\lambda_*)/X=b+d\lambda_*/X .
+$$
+Thus every limiting maximizing $u$ solves precisely (10) at $\lambda_*$. This translation of the parameter window permits both signs of $b$.
