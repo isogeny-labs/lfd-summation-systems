@@ -1,3 +1,5 @@
+Among all finite rectangle aspects, exactly one has a largest limiting normalized phase diameter below $27/16$. We prove this for the coincident aspect without excluding any switch indices. The proof starts with a sharp two-sided curvature inequality.
+
 # The two tangent remainders
 
 For $d\ge0$ put
@@ -224,3 +226,47 @@ $$
 The stability estimate and smooth dependence of (3) on $d$, with $C_p^2/K_p^2=X\varepsilon_p^2(1+O_r(p))$, give (8).
 
 For attainment, *Sparse exclusions for every rectangle*, Section 3, gives all but a bounded number of indices in each sufficiently large $[N,2N]$ with a unique exceptional exponent in their window and exactly two maximizing phases. Along these indices the normalized distance tends to $27/16$ if $r\ne r_0$, including $r=1$. At $r_0$ it tends to $S_*^2+T_*^2$ from the two-sided tie. Equation (6) at $d=d_*$ is precisely that tie with $S>0$ and $1<T<9/8$ by (3). Hence its value is $\Gamma(d_*)$. The corresponding exponents tend to zero since $Y/p=j\ell_p+O(1)$. This proves (7) and the attainment required in (8). The strict decrease from Section 1 rules out a subsequence with limit $27/16$ at $r_0$. $\square$
+
+# Verification and interpretation
+
+## Exact enclosures
+
+With $q=\sqrt{r_0}$ the equality $(1+q^2)^{3/2}=2+q^3$ yields
+$$
+ 3q^4-4q^3+3q^2-3=0,\qquad
+ d_*^2=\left(\frac{q^2+q-1}{1+q^2}\right)^5 .
+$$
+The second formula uses $\sqrt{1+q^2}=(2+q^3)/(1+q^2)$. The quartic is strictly increasing on $[1,2]$, since its derivative is $6q(2q^2-2q+1)$. The fraction in the second formula also increases there, with derivative numerator $4q+1-q^2>0$. The checker bisects the quartic for 144 steps and then compares the square of the first expression in (2) against the resulting rational interval for $d_*^2$. It verifies opposite signs at the ends of $[7/4,4]$ and accepts each of 80 further bisections only with a certified sign. Both $S,T$ decrease with $v$ in this range. Outward rounding in (2)–(3) gives the following bounds.
+
+| Quantity at $d_*$ | Lower bound | Upper bound |
+|:---|---:|---:|
+| $v$ | 2.211248058386 | 2.211248058387 |
+| Left limiting offset in (8) | $-0.235533797231$ | $-0.235533797230$ |
+| Right limiting offset in (8) | 1.151670288828 | 1.151670288829 |
+| Limsup in (7) | 1.387204086059 | 1.387204086060 |
+
+Run with Python 3.10 or later and assertions enabled in the proof directory.
+
+    python3 verify_coincident_switches.py | diff - coincident-switches-checks.txt
+    python3 verify_sparse_switches.py | diff - sparse-switches-checks.txt
+    python3 verify_coincident_limsup.py | diff - coincident-limsup-checks.txt
+
+The last checker also verifies 68 stationary ties and 4,488 stability inequalities. It takes $v=(1-z^2)/(2z)$ with rational $z$ to make $\sqrt{1+v^2}$ rational, and parametrizes $(\sqrt u,\sqrt{1-u})$ by rational points of the quarter circle. The tests check exact formulas. The curvature proof applies over the full sequence of exceptional exponents.
+
+## Scope
+
+The scalar theorem at $\tau=p$, $\beta=0$ excludes one explicit aspect from the full-spectrum set of *Full spectrum with two lower thresholds*. It determines the largest limit at every finite aspect. It does not determine all smaller limits, decide whether the square has full spectrum, or count all switches and maximizing phases at excluded indices. No aspect or arithmetic type is assigned to either actual optimizer. The estimates are for each fixed aspect, with no uniform onset as $r\to r_0$. No distribution assumption is made on an admissible block orbit.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at the constructed switches. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
