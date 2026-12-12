@@ -102,3 +102,50 @@ $$
 For the last bound use $Q'Q^{1-a_0}\gg_j1$ and $a_0\ge54$.
 
 Thus in any root interval, after dropping a finite initial segment of exclusions, the closed allowed set fills at least $99$ percent of the root and of every sufficiently late retained child for each window. The layered construction there with a schedule revisiting every window gives infinite local $\mathcal H^g$ measure on this allowed set in the intersection of the retained limsups. Membership forces $M_Q>w_j$ infinitely often for every $j$ and $M_Q\le h$ eventually. Only finitely many nonconvergent blocks can exceed $h$, and the error between the correction and the normalized excess vanishes. This proves sufficiency.
+
+# Concentrating the intermediate heights by a choice of shifts
+
+For fixed $h>0$ we now construct placements for which, for all large $Q$ with $U$ sufficiently large, the set
+$$
+ h-e<M_Q<h+e
+ \tag{4}
+$$
+lies in two intervals per period of scaled lengths $O(U^{-\alpha})$. Here $e$ is a sufficiently small fixed positive number which can be made arbitrarily small. The placements at different denominators are compatible since each block selects just one direction.
+
+For each contributing copy call the closed superlevel at $h+e$ its inner interval, and that at $h-e$ its outer interval. We arrange for a single connected inner union and short portions of the outer union extending beyond its two ends. All placement details below refer to scaled coordinates within one period.
+
+## Starting the connected interval
+
+Put $m(z)=\max_t J(z,t)$ and $m_0=m(0)>0$. Continuity near zero follows from the rectangle formula and the uniform decay in $t$. Choose a small number $c>0$ and take as the first copy in the construction the earliest geometric value $T_0$ satisfying
+$$
+ m_0 T_0^p\ge (1+c)h .
+$$
+It satisfies $m_0T_0^p<\lambda^p(1+c)h$ and lies in a fixed compact positive range. This value and its immediate predecessors are available for large $Q,U$ by Section 2. We take $1+c<\lambda^p$ and $e$ sufficiently small relative to $c$. For large $U$ all copies before $T_0/\lambda$ have peak below $h-e$, since their central peak is at most $(1+c)h/\lambda^p$ and their $z$ tends uniformly to zero.
+
+We specify why the predecessor's outer interval, if nonempty, can be hidden wholly inside the first inner interval. In the limit $c\downarrow0$, $0<e\le ch/4$, $U\to\infty$, a contributing predecessor has central peak tending to $h$: it is below $(1+c)h$ and its actual peak is at least $h-e$. Its outer interval length tends to zero by strict unimodality and continuity. In that case the first central peak tends to $\lambda^p h>h$, so its inner length stays bounded below. This compactness argument yields a sufficiently small fixed $c$, then allows all sufficiently small $e$ and sufficiently large $U$. We place any such predecessor inside the first inner interval. The first inner interval itself always has positive length bounded below for these fixed choices, since its actual peak is eventually at least $(1+c/2)h$. Denote this initial inner length by $L_0$.
+
+## Continuing through the nondegenerate sections
+
+Take $\delta>0$ small with $\delta<C$ so that all $T_0\le T\le\delta U$ have nondegenerate sections and
+$$
+ m(z)T^p\ge(1+c/2)h .
+$$
+This follows by taking $m(z)/m_0$ uniformly close to one for $|z|\le D\delta$. The copies in this range are consecutive in the geometric progression. Write $L_T$ for the inner length and $D_T$ for the outer length minus the inner length. Uniformly over this range and for sufficiently small $e$ there are constants $c_*,C_*>0$ independent of $e$ such that
+$$
+ c_* T^{-\alpha}\le L_T\le C_* T^{-\alpha},\qquad
+ \lim_{e\downarrow0}\ \sup T^\alpha D_T=0 .
+ \tag{5}
+$$
+For bounded $T$ use compactness and continuity of both endpoints away from a peak level. For large $T$, (1) gives the length at height $h\pm e$ after multiplication by $T^\alpha$ as $A(z)^2/(h\pm e)^2+O(T^{-2p})$. This proves (5) by first taking the large-$T$ cutoff high and then shrinking $e$. In particular we can require for all these copies
+$$
+ D_T\le \frac{c_*}{10}\lambda^{-2\alpha} T^{-\alpha}.
+ \tag{6}
+$$
+
+Place the next inner intervals by alternating the right and left ends, starting on the right. For a right addition, put the left endpoint of its inner interval at the current right endpoint of the inner union. This touches the union and extends it by its full length $L_T$. Its own outer extension on the left is at most $D_T<L_0$ by (5) and (6), so does not change the opposite end. The old outer extension on the right is bounded by $D_{T'}$ from the last copy placed on that side, or from $T_0$ if it has not yet been revisited. Since $T/T'\le\lambda^2$, (6) gives $D_{T'}\le L_T/10$. Thus the old extension is covered by the new inner interval, and the new extension is at most $D_T$. At a left addition interchange left and right. The inner intervals are closed, so no gaps at touching endpoints can contribute to (4).
+
+The whole union has bounded length since $\sum_{T\ge T_0}T^{-\alpha}$ over the geometric sequence is bounded. It fits without overlap with its translates for large $Q$. For $U$ sufficiently large there have been at least two additions, and the last two values of $T$ are comparable to $U$ by construction. Both outer extensions are then $O(U^{-\alpha})$. Finally for $T>\delta U$ all remaining outer lengths are $O(U^{-\alpha})$ by (2), even at degenerating sections. Place each remaining outer interval inside the original first inner interval. This proves the asserted cover of (4).
+
+## Summing the cover
+
+Suppose (3) fails for $\epsilon=\epsilon_0$. Take $0<e<\epsilon_0$ small enough for the construction. On denominators with $U$ above its fixed cutoff, use the constructed placements. For the other denominators choose translations arbitrarily. If $\xi\in E_\eta(h)$ then (4) holds for infinitely many $Q$. Indeed the limsup of the $M_Q$ is $h$ since $h>0$, each group is finite and positive levels eventually require convergents. All these $Q$ satisfy $P_Q>h-\epsilon_0$. The constructed cover uses at most $2Q$ arcs of lengths $O(d_Q)$ in the original variable per large-$U$ denominator. For bounded $U$ the superlevel cover in Section 1 of *Exact positive heights* costs $O(L(Q^{1/p}))=O(Q g(d_Q))$ per denominator since $d_Q\asymp l_Q$ there. Both costs are summable by the failed divergence test and slow variation. Hence $\mathcal H^g(E_\eta(h))=0$, completing the proof of the theorem. $\square$
