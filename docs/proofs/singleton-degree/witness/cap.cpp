@@ -7,7 +7,10 @@ int n,r,D;
 Row M;
 unordered_map<u,int> idx;
 void listmons(int start,int d,u a){
- if(!d){idx[a]=M.size();M.push_back(a);return;}
+ if(!d){
+  if(M.size()>=size_t(INT_MAX))throw runtime_error("too many columns");
+  idx[a]=static_cast<int>(M.size());M.push_back(a);return;
+ }
  for(int i=start;i<=n-d;++i) listmons(i+1,d-1,a|(1ULL<<i));
 }
 int main(int argc,char**argv){
@@ -20,8 +23,13 @@ int main(int argc,char**argv){
  vector<char> seen(cols);
  vector<Row> todo;
  for(int pass=0;;pass++){
-  size_t rows=rank+(pass?todo.size()*n:r*(cols-start));
-  if(rows*cols>50000000000ULL)throw runtime_error("matrix too big");
+  // Bound the matrix and M4RI's signed row index before multiplying.
+  const size_t limit=min<size_t>(INT_MAX,50000000000ULL/cols);
+  const size_t count=pass?todo.size():F.size();
+  const size_t width=pass?size_t(n):size_t(cols-start);
+  if(size_t(rank)>limit || (width && count>(limit-rank)/width))
+   throw runtime_error("matrix too big");
+  const int rows=static_cast<int>(rank+count*width);
   auto A=mzd_init(rows,cols);
   if(B){for(int i=0;i<rank;i++)mzd_copy_row(A,i,B,i);mzd_free(B);}
   int j=rank;
