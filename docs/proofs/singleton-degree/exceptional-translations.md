@@ -49,3 +49,64 @@ $$
  \ll R^{-(1-2p)\theta}d^{1-2\theta}\ll R^{p-\theta}.
 $$
 This is summable in $N$ because $R$ grows geometrically. Cover by all blocks after an arbitrary cutoff and let it increase, giving zero $\theta$-dimensional Hausdorff measure. Let $\theta\downarrow p$ and $\gamma\uparrow\beta$. For $\beta>\tau$ the set is empty by (1). The same calculation at $\gamma=0$ followed by a countable union over $h=1/j$ shows that the set where $A_N$ fails to converge to $V$ has dimension at most $\tau$. In particular almost every fixed second shift gives convergence.
+
+# Arbitrarily translated grids
+
+**Grid lemma.** Suppose $d_j\to\infty$ are positive integers, $R_j\to\infty$, and
+$$
+ \ln d_j/\ln R_j\longrightarrow p,\qquad 0\le p<1 .
+$$
+At stage $j$ take the full grid of spacing $1/d_j$ on the circle with any common translation, and arcs of radius $c/R_j$ around its points, for a fixed $c>0$. Their limsup contains an uncountable compact set supporting a probability measure $\nu$ with
+$$
+ \nu(I)\ll_\theta |I|^\theta
+ \quad\text{for every arc }I\text{ and every }0<\theta<p .
+ \tag{2}
+$$
+In particular it has dimension at least $p$. At $p=0$ only uncountability is claimed.
+
+**Proof.** Work inside a fixed closed interval of length $l_0<1/4$. Thin and relabel the sequence so that with $l_j=2c/R_j$,
+$$
+ d_j l_{j-1}\ge 16,\qquad
+ d_j l_j<1/10,\qquad
+ j+\sum_{i=0}^{j-1}|\ln l_i|=o(\ln d_j).
+$$
+For the last condition require at each step that the left side be at most $\ln d_j/j$. This is possible regardless of the translations. Each parent contains at least $M_j=\lfloor d_j l_{j-1}/2\rfloor$ whole closed arcs of length $l_j$ from the next grid, by counting points after trimming $l_j/2$ from both ends. Keep exactly $M_j$ per parent. They are separated by gaps exceeding $l_j$. The nested limit is compact and uncountable since every branch has at least two choices at every step. Give children equal conditional mass. The resulting product measure gives each stage $j$ interval mass $P_j^{-1}$ with $P_j=\prod_{i=1}^j M_i$.
+
+For $p>0$, $\ln P_j\ge\ln d_j+\ln l_{j-1}-\ln4=(p+o(1))\ln(1/l_j)$ as a lower bound. Hence $P_j^{-1}\ll_\theta l_j^\theta$ for each $\theta<p$ with the same measure. For $l_j\le |I|<l_{j-1}$ the arc meets at most $O(1+d_j|I|)$ children by the grid spacing. If $d_j|I|\le1$, use $P_j^{-1}\ll_\theta l_j^\theta$. Otherwise
+$$
+ \nu(I)\ll d_j|I|/P_j
+ \ll (|I|/l_{j-1})P_{j-1}^{-1}\ll_\theta |I|^\theta ,
+$$
+since $\theta<1$. This proves (2). In particular every set of Hausdorff dimension below $p$ is null for this measure, by covering with arbitrarily small total $\theta$ power for some $\theta<p$. $\square$
+
+# Irrational slopes and uniformity at the critical exponent
+
+Let $\sigma$ be irrational. For reduced $m/d$, $d>0$, put
+$$
+ E(m,d)=|\sigma-m/d|,\qquad
+ \mu=\limsup_{d\to\infty,\,(m,d)=1}\frac{\ln(1/E(m,d))}{\ln d},\qquad
+ \mathcal L=\liminf_{d\to\infty,\,(m,d)=1} d E(m,d)^\tau .
+$$
+The limits range over all reduced fractions. Here $\mu$ is the irrationality exponent, with $1/\infty=0$. Write $B=b^{1/(3-2\tau)}>1$ for the ratio of successive $R$ values. For any large real $Y$, choosing the last block with $R\le Y$ gives $Y/B<R\le Y$.
+
+A reduced fraction with $d=O(R^\tau)$ and $RE(m,d)\le C$ must be the selected direction on that block for all sufficiently large $R$. Indeed for any admissible selected pair $(m',d')$ the primitive step satisfies $d'\le\sqrt R$ and $|m'-\sigma d'|\le3/\sqrt R$. Consequently
+$$
+ |md'-m'd|\le Cdd'/R+3d/\sqrt R=o(1).
+$$
+This integer vanishes, giving equality by reduction. Also, every in-band direction has $d\to\infty$ along increasing blocks since no fixed fraction equals $\sigma$.
+
+**Theorem 1.** The following trichotomy holds for every prescribed first shift.
+
+* If $\mathcal L=\infty$, then $A_N\to V$ uniformly in $\xi$.
+* If $0<\mathcal L<\infty$, the masses are uniformly bounded for all late blocks but fail to converge uniformly to $V$.
+* If $\mathcal L=0$, then $\limsup_N\sup_\xi A_N(\xi)=\infty$.
+
+The bounds and the failures of uniformity are uniform in $\eta$. For $\mu<1/\tau$ the first case holds and for $\mu>1/\tau$ the last holds. At equality the stated test using $\mathcal L$ applies without any further hypothesis.
+
+**Proof.** In the band $R^\tau/d\le C^\tau/(d E(m,d)^\tau)$, giving the upper bounds by (1). In the finite $\mathcal L$ cases take fractions with $d\to\infty$ and $dE^\tau\to\mathcal L$. Fix $k>0$ sufficiently small that $k<C$ and $Dk<c$. Round $Y=k/E$ down to a block. Then $|z_0|\le c$ and
+$$
+ R^\tau/d\ge (k/B)^\tau/(d E^\tau).
+$$
+The lower bound stays positive, so the direction is forced by the determinant estimate. By choosing the second translation at a grid center on this block the correction is bounded below by a positive constant in the middle case and becomes arbitrarily large in the last. Finally, an upper bound on the approximation exponent strictly below $1/\tau$ eventually gives $dE^\tau\to\infty$, and approximations with exponents exceeding $1/\tau$ by a fixed positive margin along a subsequence give $\mathcal L=0$. $\square$
+
+At $\mu=1/\tau$ one may equivalently use the convergent denominators $q_n$ of $\sigma$. The three cases $\mathcal L=\infty$, $0<\mathcal L<\infty$, $\mathcal L=0$ correspond respectively to the limsup of $q_{n+1}/q_n^{1/\tau-1}$ being zero, finite positive, or infinite. Indeed any subsequence with bounded $dE^\tau$ has $E=O(d^{-1/\tau})<1/(2d^2)$ eventually and hence consists of convergents by Legendre's continued fraction theorem. For convergents one has $1/(q_n(q_{n+1}+q_n))< E<1/(q_n q_{n+1})$, which gives the classification.
