@@ -241,3 +241,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Microscopic upper tail of the original recursion](microscopic-edge.md) gives the second-order maximum, the lattice sum for gaps of order Λ⁻² and a relative estimate up to the limiting density. It also gives an orbit convergence criterion. The optimizer's arithmetic remains unknown. Independent review is pending.
 
     python3 verify_microscopic_edge.py | diff - microscopic-edge-checks.txt
+
+[Shrinking lower tail of the original recursion](shrinking-lower-tail.md) proves a uniform estimate on boxes for the two active phase offsets and the scale. For shrinking gaps much larger than Λ⁻¹ᐟ³ this yields the cubic tail with a relative error tending to zero. The block minimum has an upper bound of order Λ⁻¹ᐟ³ above the limiting endpoint. Sharpness is open. Independent review is pending.
+
+    python3 verify_shrinking_lower_tail.py | diff - shrinking-lower-tail-checks.txt
