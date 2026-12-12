@@ -149,3 +149,49 @@ $$
 by (9). Thus there is exactly one tie, the crossing is transverse, and (8) gives its claimed location. Outside these intervals a unique nearest integer wins by the same fixed separation. This proves the switch assertion and rules out skipped indices in the asymptotic range. Consecutive switch times have spacing tending to $j$.
 
 On any subsequence with a limiting phase modulo one, the limiting residual is given by (3) at that phase. Every phase occurs at arbitrarily large real $t$, proving the stated cluster interval. Away from a limiting half-integer the signed displacement $m-\psi$ is the nearest integer minus the phase, interpreted modulo one in $(-1/2,1/2)$. At a limiting half-integer the two possible limits are $-1/2$ and $1/2$. Each occurs at the exact ties and can also be approached from the respective side. For phases within the error in (8) of a half-integer the actual switch time decides the sign. Substitution in (6)–(7), with $u=-c(m-\psi+\eta)+o(1)$, gives all corresponding rescaled coordinate limits. $\square$
+
+## Excluding earlier switches for large indices
+
+For clarity, an index counts only when its group has positive mass. At $\lambda=0$ there is just one distinct positive breakpoint, labeled zero. With this convention no arbitrarily large index can also win at bounded $T$.
+
+For $0<T\le1$ the bound of *Attainable* is attained at $\lambda=0$ and $s=1$. In its Jensen argument the random variable has mean at most $r=p/A$. For $T<1$, the concave majorant is strictly concave near $r>\beta$ with a supporting tangent there meeting it only at $r$. Equality forces the variable to be constant $r$. At $T=1$ equality with the linear majorant of the original function requires support on $\{0,r\}$ and mean $r$, with the same conclusion. Thus the unrestricted value uses the entire unit of normalized Poisson mass at a single group, forcing $\lambda=0$.
+
+Fix $1\le T\le T_0<\infty$. The maximizing means stay bounded uniformly. Indeed the normalized gap $U-P_T$ is at least $e^{-T_0}$ at its maximum, and for any unrestricted maximizing allocation $(z_i)$ it is at most $\sum_i z_i e^{-Ts/2^i}$. The part with $s/2^i<\epsilon$ is at most $\epsilon$ by the budget $\sum_i2^iz_i\le s$. The part with $s/2^i>L$ is at most $e^{-L}$. In between, a bounded number of indices each contribute at most the largest Poisson mass, which tends to zero as $\lambda\to\infty$.
+
+With $\lambda$ bounded, $s_{m-1}\to e^\lambda$ uniformly by the Poisson series. Throughout $[s_{m-1},e^\lambda]$ all pooled caps fit for large $m$, since even the missing group-zero budget $\pi_0 e^{-Ts}$ has a uniform positive lower bound. Hence the pooled value increases at least at the rate $T\pi_0 e^{-Ts}$, whereas unrestricted slopes are at most $2^{-m}$. No distinct breakpoint $s_m$ for such $m$ can maximize there. This rules out additional switches at bounded multipliers.
+
+# Constants and verification
+
+The directed interval calculation gives
+$$
+ \begin{aligned}
+ 0.004927961417206026&< B <0.004927961417206027,\\
+ 0.00000006853599317649&< D <0.00000006853599317650,\\
+ -157.756247003084&<\eta<-157.756247003083 .
+ \end{aligned}
+$$
+The shift is given without reducing modulo one, since assigning the correct index requires the full shift.
+
+For the calculation use the coordinate box of *Maximizer*, Theorem (3), and its integer interval operations, exponential bounds and derivatives. For the normalizing series $Z=1/(1-q)$ we use
+$$
+ Z^{[1]}=-q^2Z^3,\qquad Z^{[2]}=2q^3Z^4+3q^4Z^5.
+$$
+These follow by summing the factorial powers since $b(i)=2\binom i3+3\binom i4$ for $i\ge0$. In the numerator include indices $-5$ through nine. The additional factors $a(i),b(i)$ and the first derivative in $q$ cost at most a polynomial in $i$. More explicitly each omitted term in $N^{[1]},N^{[2]}$ and the first derivatives of $N^{[1]}$ is bounded for $i\ge10$ by $4(i+1)^6 2^{3i}2^{-0.30\cdot2^i}$ from the exponential factors in *Maximizer*. The sum is below $10^{-45}$. Use the quotient rule in (1) for the derivatives of $H$.
+
+The checker uses Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$ with alternating bounds through 40 and 41 terms. Scale logarithm arguments by powers of two and sum $2\sum_{k=0}^{49}z^{2k+1}/(2k+1)$ with $z=(v-1)/(v+1)$ for $\ln v$. At $|z|<0.34$ the absolute remainder is below $2(0.34)^{101}/(101(1-0.34^2))<10^{-44}$. The series comparisons and constants use exact rational inputs and integer interval bounds.
+
+Run with Python 3.10 or newer and assertions enabled in the directory containing the preceding checkers.
+
+    python3 verify_switches.py | diff - switches-checks.txt
+
+The last three lines are separate 66-digit numerical comparisons. They test neighboring cutoffs $m,m+1$ at $m=10^7,10^{10},10^{13}$ and phases $m+1/4,m+1/2,m+3/4$. They solve (5) using Stirling through $-1/(360m^3)$ and optimize the second coordinate by iterating the stationarity equation with a fixed curvature estimate. They retain 301 normalization weights and numerator terms through index nine. They compare both values with (8) and the slope differences with (9). The checks require the predicted strict order at the quarter phases. No exact tie is presumed at the nominal half phase.
+
+# Scope
+
+These switches refer to the worst critical profile on adjustable towers. For each fixed real $T$ take the critical limit first, with pool size divided by $\sqrt k$ tending to $\beta=Tp/A$, and with standardized offset tending to $w_0$. The formulas do not assert a uniform limit for multipliers varying with the field degree. The continuous choice of $\lambda$ in (5) uses the adjustable construction of *Attainable*. The original recursion restricts positive limiting means to a geometric progression.
+
+For either fixed trace class take $k\sim n/a$, $a\to\infty$, $a\le\lfloor n^{0.03}\rfloor$ and target label parameter $d=0$. The scaled distance gap of *Critical* converges in mean absolute error to the prescribed profile for typical independent selected tuples. Each sibling extends the preceding space, contains the common seed and preserves the prescribed unrestricted solution orbit. At least $2^{n^2/4-O(n^{1.96})}$ accepted choices remain, with a fraction tending to one of ordered tuples distinct and satisfying the profile to vanishing scaled error. Any sibling may be the next parent. Arbitrary exceptional tuples need not follow this analysis.
+
+The degree dichotomy of *Conditioned* holds for every sibling. For arbitrary offsets and nonzero coefficients $b_*,c'$ intersect the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty set gives the unit through degree $2(a+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on the compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Sampling uses the fixed curve and zero offsets.
+
+The proof gives no explicit first index for the eventual switch law. It depends on the earlier mathematical arguments. Independent review is pending.
