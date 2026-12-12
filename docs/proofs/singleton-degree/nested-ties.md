@@ -135,3 +135,46 @@ Hence $v_i\to1$ and $A_i\to-1/2$ for all $i<k$. By (4) and (10) this forces $q_i
 At the final stage the negative maximizer $l$ lies in $(-1,0)$ eventually, since $F_k'(-1)=A_k-U_k'(-1)>0$ by (10) and convergence of $U_k'$. Take any convergent subsequence of $A_k,l,v_k$ with limits $A,L,R$. The limiting positions maximize $A v-v^2/2+g(v)$ on the line by compact convergence and comparison with each fixed competitor. They are distinct because $L\le0$ and $R\ge9/16$. The case $L=0$ would force $A=0$ by stationarity and contradict maximality just to the right. Hence $L=A<0$, $A=R-3\sqrt R/2$, and equality of the two values gives $A^2=R^2-R^{3/2}$. Substitution gives $\sqrt R=9/8$, so $A=L=-27/64$ and $R=81/64$. These limits hold without further extraction.
 
 This proves convergence of all the normalized data to (5). In particular each critical point must eventually be the local one used for (6), and those equations force the analytic branch. If there were other tunings for arbitrarily large minimum weight, a sequence of them would contradict this conclusion. This proves global uniqueness for the asserted range. $\square$
+
+# Locations, slopes and spacings
+
+Let $\epsilon=\max_i s_i$ and define $Q_0=1$, $Q_i=\prod_{j=1}^i(4s_j/9)$. For fixed $k$ the analytic branch gives
+$$
+ \begin{aligned}
+ P_i&=Q_i(1+O_k(\epsilon)),&
+ b_i&=\frac{s_i Q_{i-1}^2}{9}(1+O_k(\epsilon)),\\
+ y_i&=Q_i^2(1+O_k(\epsilon))\quad(0\le i<k),&
+ (y_-,y_k)&=Q_k^2\left((-27/64,81/64)+O_k(\epsilon)\right).
+ \end{aligned}\tag{11}
+$$
+In particular $y_i-y_{i+1}\sim Q_i^2$ for $0\le i<k$ and $y_k-y_-\sim27Q_k^2/16$. The relative errors in (11) follow by taking out the exact factors of $s_i$ in (1) and (4) before using analyticity.
+
+For a more precise slope law put $s_0=0$. Then
+$$
+ A_i=-\tfrac12+\frac{10s_i-s_{i+1}}{27}+O_k(\epsilon^2)\quad(0\le i<k),
+ \qquad
+ A_k=-\frac{27}{64}+\frac{381}{1024}s_k+O_k(\epsilon^2).
+ \tag{12}
+$$
+Indeed by (2) for bounded $v$,
+$$
+ U_i(v)=v^2/2+s_i C(v)+O_k(\epsilon^2),\qquad
+ C(v)=2v^2/9+4v^3/27 .
+$$
+The inherited quadratic gives the first term of $C$, since $t_i=4s_i/9+O_k(\epsilon^2)$ for $i\ge1$, and the Taylor expansion of $T_{s_i}$ gives the cubic. Stationarity removes first-order changes of position from the values. Hence (6) gives the coefficient $C(1)=10/27$ for the current parameter and $-1/27$ for the next one. For $i=k$ the coefficient is $(C(81/64)-C(-27/64))/(27/16)=381/1024$. In particular the original slope satisfies the relative correction
+$$
+ a=-1/2-s_1/27+O_k(s_1\epsilon).
+$$
+For this last refinement note that at $s_1=0$, the equation $E_0=0$ forces $A_0=-1/2$ independently of the other small parameters. Analyticity therefore factors $s_1$ out of the entire correction.
+
+## Two contacts
+
+Write $W_1=\Lambda$, $W_2=\mu$, $b_1=\beta$, $b_2=\chi$ in the notation of *Global phase multiplicity and nested scales*. Then
+$$
+ K=3\Lambda/(4\sqrt\beta)=1/P_1,\qquad H=3\mu/(4\sqrt\chi)=1/P_2 .
+$$
+The two contact limits $\Lambda^2\beta\to1/9$ and $\mu^2 K^2\chi\to1/9$ are just the limits of $q_i^2$. In increasing position order $(y_-,y_2,y_1,y_0)$ the successive gaps are asymptotic to
+$$
+ \frac{27}{16H^2},\qquad \frac1{K^2},\qquad 1 .
+$$
+Thus the three spacings required by the phase analysis coexist at a single tuning in this independent model. In the phase problem one would have to realize the tuning with the original mesh and control the remaining terms of that objective.
