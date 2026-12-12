@@ -209,3 +209,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Logarithmic terms in the limiting density expansions](expansions.md) rules out logarithms on the full support of either law. Each one-sided density is analytic in the square root of the distance. Subtracting the exact square-root terms of *Constants* leaves a globally Lipschitz remainder. Independent review is pending.
 
     python3 verify_expansions.py | diff - expansions-checks.txt
+
+[Derivative jumps of the two density remainders](corners.md) classifies four jumps for ratio two and six for ratio four. It derives the signed contributions of three-way grid ties and simultaneous vertical maxima. Subtracting the linear positive parts leaves a continuously differentiable remainder with half-Hölder derivative. Independent review is pending.
+
+    python3 verify_corners.py | diff - corners-checks.txt
