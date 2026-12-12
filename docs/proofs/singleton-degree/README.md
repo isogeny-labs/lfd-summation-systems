@@ -417,3 +417,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [The moving inflection and fine phase gap](moving-inflection.md) proves eventual multiplicity two and a relative gap formula at the adaptive inflection when higher levels stay separated. It allows multiple close lower contacts. Independent review is pending.
 
     python3 verify_moving_inflection.py | diff - moving-inflection-checks.txt
+
+[Three maximizing phases near the inflection](triple-inflection.md) bounds the eventual count by three at the adaptive inflection without higher-level separation, and describes the two possible degeneracies of a prospective triple. Sharpness is proved for the cubic model. Realization by the mesh remains open. Independent review is pending.
+
+    python3 verify_triple_inflection.py | diff - triple-inflection-checks.txt
