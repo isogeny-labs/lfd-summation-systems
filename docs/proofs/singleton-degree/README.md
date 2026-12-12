@@ -321,3 +321,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Finite positive excess for fixed translations](finite-excess.md) proves the local gauge law for a finite, strictly positive limsup, including when unbounded excess also has infinite measure. It permits countably many prescribed first shift sequences and all positive thresholds with the same second shift. Independent review is pending.
 
     python3 verify_finite_excess.py | diff - finite-excess-checks.txt
+
+[Exact positive heights of the normalized excess](exact-excess.md) gives a local measure criterion through the endpoint height under a lower bound on the approximation parameter, or almost surely for independent uniform first translations. Every prescription admits uncountable attainment below and at a positive finite endpoint. Independent review is pending.
+
+    python3 verify_exact_excess.py | diff - exact-excess-checks.txt
