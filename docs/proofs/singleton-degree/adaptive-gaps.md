@@ -47,3 +47,82 @@ $$
  \le \frac{9(1+\xi)^2}{16(1-\xi)D}.
 $$
 The coefficient $9/16<1$ first rules out $-x_-\ge D^{-2}$ and then gives the asserted lower bound. $\square$
+
+# The objective on the adaptive scale
+
+We recall the quantities that determine the normalization. With $g_d(u)=(u_+)^{3/2}-d((-u)_+)^{3/2}$ let
+$$
+ \begin{aligned}
+ c&=1+r,\quad f(t)=g_0(t)-g_0(t-1)-g_0(t-r)+g_0(t-c),\quad m_f=\max f,\\
+ Y&=\ln(m_f/f(c)),\quad Z_q=\ln(m_f/f(q))\quad(q\in\{1,r\}),\\
+ C_c&=f(c)^{3/2}/(-f'(c))^{5/2},\qquad C_q=m_q f(q)^{3/2}/f'(q)^{5/2},\qquad
+ d=\sum_{Z_q=Y}C_q/C_c .
+ \end{aligned}
+$$
+Index by distinct $q$, with $m_q=2$ for the square and one otherwise. This retains the negative term at the coincident aspect in $g_d$ itself. The width $W_0(v)$ at height $m_f e^{-v}$ has leading coefficient $k(0)$ in $\sqrt v$. Set
+$$
+ \begin{aligned}
+ \ell_p&=\ln(2)/(3-2p),\quad F_p(s)=W_0(ps)/(k(0)\sqrt p),\qquad F_0(s)=\sqrt{s_+},\\
+ S_p(y)&=\sum_{l\ge0}e^{-l\ell_p}F_p(y+l\ell_p),\qquad G_p(s)=F_p^{-1}(e^{-8\ell_p}s),\\
+ B_p(y)&=G_p(S_p(y))+8\ell_p-y .
+ \end{aligned}
+$$
+At the limiting optimum $y_2$ let $\kappa=-B_0''(y_2)>0$, $J=G_0'(S_0(y_2))$ and put
+$$
+ X=\left(\frac{J e^{y_2} C_c}{\kappa k(0)}\right)^2,\qquad
+ \rho=X p^2 e^{-2Y/p}.
+$$
+For small exceptional $p$, the unique $j$ giving $z=Y/p-j\ell_p$ in the fixed short interval $I$ around $y_2$ has $z=y_2+O_r(p)$. The set $E_p$ consists of all $(y-z)/\rho$ for maximizers of $B_p$ on $I$, which are interior. For $Z_q\ne Y$ use the nearest mesh index $n_q$, either one in a tie, so that
+$$
+ \begin{aligned}
+ \delta_q&=Z_q/p-n_q\ell_p-z,\qquad |\delta_q|\le\ell_p/2,\qquad b_{q,p}=\delta_q/\rho,\\
+ J_p&=G_p'(S_p(z)),\qquad
+ \lambda_{q,p}=\frac{J_p C_q\, p e^{-n_q\ell_p}}{\kappa k(0)\sqrt\rho}
+ \asymp_r e^{(Y-Z_q)/p}.
+ \end{aligned}
+$$
+
+## Uniform expansion
+
+Keep $D=D_p$ from (1). To avoid confusion with the objective $B_p(y)$, write $\beta_p$ for the adaptive lower boundary. Define
+$$
+ \begin{aligned}
+ u&=D^2 x,\qquad u_\pm=D^2x_\pm,\qquad \gamma_q=D^2 b_{q,p},\\
+ \mathcal C_p&=\{q:Z_q<Y,\ b_{q,p}\le x_+\},\quad
+ \beta_p=\max_{q\in\mathcal C_p}\gamma_q,\quad \max\varnothing=-\infty,\\
+ U_q(u)&=\tfrac32\lambda_{q,p}\sqrt{(\gamma_q-u)_+},\qquad
+ Q_p(u)=D P_p(u/D^2),\qquad
+ \alpha_p=Q_p(0)-\sum_{q\in\mathcal C_p} U_q(0).
+ \end{aligned}
+$$
+Let $\Phi_\alpha(u)=\alpha u-u^2/2+g_d(u)$ and $H(u)=u-g_d'(u)$. Uniformly on $|u|\le M$ for every fixed $M$,
+$$
+ \begin{aligned}
+ Q_p(u)&=\alpha_p-H(u)+\sum_{q\in\mathcal C_p}U_q(u)+O_{r,M}(p),\\
+ \frac{D^3 B_p(z+\rho u/D^2)}{\kappa\rho^2}
+ &=c_p+\Phi_{\alpha_p}(u)
+ -\sum_{q\in\mathcal C_p}\lambda_{q,p}(\gamma_q-u)_+^{3/2}+O_{r,M}(p).
+ \end{aligned}\tag{5}
+$$
+The constant $c_p$ gives equality at zero in the second line. These are absolute errors, even when $D$ and individual penalties grow.
+
+**Proof.** We estimate the derivative change before multiplying by $D$. Put $w=\rho u/D^2$ and subtract from $S_p(z+w)$ the expression
+$$
+ \frac{p e^{-j\ell_p}C_c}{k(0)}g_d(w)
+ -\sum_{Z_q\ne Y}\frac{p e^{-n_q\ell_p}C_q}{k(0)}g_0(\delta_q-w).
+ \tag{6}
+$$
+By the proof of (7) in *Positive gap profiles*, the remainder has absolutely continuous derivative. Its second derivative equals $S_0''(y_2)+O_{r,M}(p)$ almost everywhere. To see the error order, retain $l\le\lfloor\theta j\rfloor$ with $\theta>0$ small as there. Through two offset derivatives the retained peak expansion has one exponent derivative bounded by a polynomial in $l$ times $e^{-l\ell_0}$ for intermediate exponents, as in *Sharp limsup at the coincident aspect*. This gives $O_r(p)$ after summation and $z+w=y_2+O_{r,M}(p)$. The remaining terms after (6) cost only a polynomial in $1/p$ times an exponentially decaying tail, by the nearest-index argument in *Positive gap profiles*. The same $O_{r,M}(p)$ comparison holds for the full $S_p$ and its first derivative and for $G_p$ through order two on the relevant compact positive range.
+
+In the change of $G_p'(S_p)S_p'$ multiply the change in $S_p'$ by the exact $J_p$ and the change in $G_p'$ by $S_p'(z+w)$. The latter product equals $w(G_0''(S_0(y_2))S_0'(y_2)^2+O_{r,M}(p))$ by integration. Thus the total regular change is $(-\kappa+O_{r,M}(p))w$. Multiplying by $D/(\kappa\rho)$ and using homogeneity in (6) yields
+$$
+ Q_p(u)-Q_p(0)=
+ -u/D+\frac{J_p e^z C_c}{\kappa k(0)\sqrt X}g_d'(u)
+ +\sum_{Z_q\ne Y}(U_q(u)-U_q(0))+O_{r,M}(p/D).
+$$
+The coefficient of $g_d'$ equals $1+O_r(p)$. For $Z_q>Y$ the change in $U_q$ is at most $3\lambda_{q,p}\sqrt{|u|}/2$ in absolute value, exponentially small even across a contact. For $q\in\mathcal A_p$ put $a_q=3\lambda_{q,p}/(4\sqrt{\gamma_q})$. By (4),
+$$
+ U_q'(u)=-a_q(1+O_M(1/\gamma_q)),\qquad
+ \sum_{q\in\mathcal A_p}a_q=1-1/D .
+$$
+The errors here sum to an exponentially small quantity by (4) and the growth of the lower-level coefficients. Integration combines these changes with $-u/D$ to give $-u$ up to that error. This proves the first line of (5). The second follows by integration since its left side has derivative $Q_p$. $\square$
