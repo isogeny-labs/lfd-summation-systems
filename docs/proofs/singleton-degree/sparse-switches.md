@@ -1,5 +1,7 @@
 # A determinant bound near a drifting line
 
+For each fixed finite rectangle, only a bounded number of indices per doubling need to be set aside to obtain a sharp base-two switch law. Section 3 gives the explicit count, including the square and the rectangle with coincident breakpoint levels. The argument uses the curvature contributed by the first correction to the normalized offset.
+
 The breakpoint test in *Generic law of the base-two switches* involves distances to integers of an almost affine sequence. A nonzero inverse-linear correction makes the following estimate possible even when the affine part is rational. Write $\|u\|$ for distance to the nearest integer.
 
 **Lemma.** Suppose that a real sequence has the expansion
@@ -177,3 +179,58 @@ $$
 with $\gamma'>0$ sufficiently small as in (6) there. Nonexclusion for the single increasing level gives distance $\gg_r j^{-5}$ from it for every deficit $Y+p(w+(n-j)\ell_p)$, since the change of the tested quotient is exponentially small. For $n\ne j$ the distance to $Y$ is $\gg_r j^{-1}$. The doubled term leaves the same inverse square root bound on the second inverse derivative by the nonzero slope. Thus the differentiated tails after regularization are still polynomial factors times exponentially small weights. Only the decreasing endpoint at $n=j$ needs continuation, and its fractional coefficient is unchanged in form. These are exactly the local estimates used for (7)–(10) of *Generic law*. Its limiting objective, positive mixed derivative at fixed $w$ and global comparison therefore apply verbatim, with the square's own $A$. This proves (6) also at $r=1$. $\square$
 
 A nonexcluded index gives the corresponding slope displacement as well, by (11) of *Generic law* or (6) of *Coincident breakpoints*. The onset of (5) may depend on the aspect, including its distance from a coincidence. No switch is shown to violate (6) merely because its index is excluded.
+
+# Reproducibility and interpretation
+
+## Verification
+
+Use Python 3.10 or later with assertions enabled in the proof directory.
+
+    python3 verify_phase_maximum.py | diff - phase-maximum-checks.txt
+    python3 verify_switch_law.py | diff - switch-law-checks.txt
+    python3 verify_coincident_switches.py | diff - coincident-switches-checks.txt
+    python3 verify_sparse_switches.py | diff - sparse-switches-checks.txt
+
+The last checker encloses the coefficients in $q_1=a_{\rm sp}+c_{\rm pk}a_{\rm pk}$ of (3). It gives
+$$
+ -2.09838654<a_{\rm sp}<-2.09838653,\qquad
+ 0.62280188<a_{\rm pk}<0.62280189 .
+$$
+Thus even the aspect-independent upper bound $q_1<-2.25$ holds. For details let $S_{[1]},S_{y,[1]}$ be the sums for $S,S_y$ with an extra factor $n$. At the stationary pair,
+$$
+ \begin{aligned}
+ \kappa&=2e^{-16\ell_0}\big(S(-S_{yy})-S_y^2\big),\\
+ a_{\rm sp}&=-\frac{4 e^{-16\ell_0}}{3\kappa}
+        \left(16SS_y+S_{[1]}S_y+S S_{y,[1]}\right),\\
+ a_{\rm pk}&=\frac{P/S-X}{\ell_0\kappa}.
+ \end{aligned}
+$$
+Indeed $S=\sqrt\ell\,U$ and $S_y=U_q/\sqrt\ell$ at $y=\ell q$, so the square root factors cancel before the spacing derivative. The checker imports the rational interval routines of *Maximum width*, including the offset bracket verified by the two derivative signs. It uses integer square roots and outward rounding on a $10^{-36}$ grid. For the three additional sums $S_{[1]},S_{y,[1]},-S_{yy}$ each term for $n\ge260$ is bounded by $n^2(4/5)^n$ since $1\le x_n\le n$ and $e^{-\ell_0}<4/5$. The ratio of successive bounds is below $6/7$, so seven times the first bounds each tail.
+
+To check (4) write $g=Y/\ell_0$ and $v=q_0+2g/3$. The exact analytic equation becomes $p(1+u(Q_*(p)+2g/3))=gu$. In particular
+$$
+ \begin{aligned}
+ P_*(u)&=gu-gvu^2+g(v^2-q_1g)u^3+O(u^4),\\
+ h_2&=q_2g^2-q_1gv,\qquad
+ h_3=q_1g(v^2-q_1g)-2q_2g^2v+q_3g^3 .
+ \end{aligned}
+$$
+The script checks both compositions through degree three on 300 rational inputs. It also checks 2,240 determinants using five model coefficients $b$, all triples from eight indices in a short interval and all endpoint errors $\pm2j^{-4}$. These finite tests concern the formulas. The uniform bounds and switch conclusions follow from the proofs above.
+
+## Scope
+
+The scalar result at $\tau=p$ and $\beta=0$ applies separately to each fixed finite rectangle, without identifying the aspect or arithmetic type of either actual optimizer. A count of indices in $[N,2N]$ concerns the switch index alone. It entails no distribution assertion for an admissible block orbit, for the outer scale, or for a prescribed shift.
+
+For the arithmetic application retain the hypotheses of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$, the specified gauge, divergence at every positive cutoff and the summability condition for grouped peaks above $h/2$. Suppression for a prescribed first sequence means finite Hausdorff measure in that gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence is the minimum of the scalar width over the nonempty compact divergent phase set. Thus at each switch covered by (6) precisely three abstract compact phase sets achieve the scalar maximum, the two singletons and their union. For the pure power gauge, the continued fraction construction of *Generic law* permits each prescription separately at a fixed exponent, with arbitrarily fast growth of successive denominators.
+
+By *Exact positive heights*, under the divergence hypothesis almost every sequence of independent uniform first shifts has no suppressed height. Infinite measure on every open arc does not decide membership of any specified shift. The original recursion uses the pair of zero shifts by *Dual sums*. Neither the abstract arithmetic examples nor the assertion about independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
