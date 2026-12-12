@@ -15,3 +15,51 @@ This induces the product topology and both $\theta$ and $\theta^{-1}$ are 2-Lips
 **Proof.** Set $w_n=(z_n)_0$ and again extend arbitrarily on the left. For each fixed integer $i$, $d(\theta^i z_n,z_{n+i})\to0$. For positive $i$ this follows by summing finitely many successive errors with factors at most $2^i$. For negative $i$ apply the inverse shift to the positive comparison starting at $n+i$, which is eventually positive. Comparing coordinate zero gives $|w_{n+i}-(z_n)_i|\to0$. Truncation of the summable metric to any sufficiently large fixed window now gives $d(\theta^n\bar w,z_n)\to0$. This proves equality of point limit sets. For every continuous test on the compact alphabet space $X$, uniform continuity and averaging give vanishing difference between the two empirical integrals. Moving the initial index of the translate average from one to zero costs at most twice the test norm divided by the length. This proves the claim. $\square$
 
 The lemma only asserts realization in the ambient full shift. The chosen extension and even the one-sided tail need not be admissible in the prescribed subsystem. For the desired sufficiency it remains to construct chains whose points approach every member of $Z$ along subsequences and whose empirical cluster set equals the inverse image of the desired family under $\mathcal L$.
+
+# Joint realization
+
+**Theorem.** There is a one-sided sequence in the ambient alphabet whose bilateral limit set is exactly $Z$ and whose logarithmic sampling laws have cluster set exactly $K$ if and only if
+
+1. $Z$ is internally chain transitive, and
+2. $K$ is a nonempty compact connected family of flow invariant probability measures supported on $Y_Z$.
+
+Here the profiles are $H_r(v)=(F(r^2v)-F(0))/r^3$ for the full tie in the infinite independent model. Their topology is $C^1$ convergence on compact intervals of $[0,\infty)$. Sampling takes $r=e^{-s}$ with $s$ uniform on $[0,T]$, and cluster laws refer to weak limits as $T\to\infty$. Support contained in $Y_Z$ suffices.
+
+**Proof of sufficiency.** Pull $K$ back by $\mathcal L$ to a nonempty compact connected family $C$ of shift invariant probabilities on $Z$, using the homeomorphism in *Logarithmic laws*. In particular the time weighting by the roof has already been undone. Choose a countable dense sequence $(f_j)_{j\ge1}$ in the real continuous unit ball on $Z$ in the supremum norm. Such a sequence exists by compact metrizability. Write
+$$
+ D(\mu,\nu)=\sum_{j\ge1}2^{-j}|\mu(f_j)-\nu(f_j)|.
+$$
+This metric induces weak convergence, is bounded by two, and is convex under mixtures with matching coefficients.
+
+**Uniform transitions.** For each $\epsilon>0$ there is a finite $B=B(\epsilon)$ bounding the number of steps required to join any ordered pair in $Z$ by an $\epsilon$-chain. Indeed, for each pair fix one chain. Its strict inequalities persist if the two endpoints vary in sufficiently small relative neighborhoods, keeping all intermediate points fixed. This includes a one-step chain. Take a finite subcover of $Z\times Z$ and the maximum length. No bound uniform in $\epsilon$ is needed.
+
+**Closed chains with controlled averages.** Fix an anchor $o\in Z$. Given an invariant probability $\xi$ on $Z$ and $\epsilon>0$, we construct a closed $\epsilon$-chain based at $o$ which visits an $\epsilon$-net and whose empirical law is within $\epsilon$ of $\xi$. Count each step by its starting point, omitting the final repeated endpoint.
+
+Choose a finite $\epsilon$-net with $h$ points. First take a tour from $o$ visiting those points in turn and returning to $o$, of length at most $(h+1)B$. Choose $J$ with $2^{1-J}<\epsilon/3$ and an integer $L$ so large that
+$$
+ 2(h+3)B/L<\epsilon/3.
+$$
+For $x\in Z$ form the vector of the first $J$ test averages on $x,\theta x,\ldots,\theta^{L-1}x$. Its $\xi$ integral is the vector of the corresponding $\xi$ means by invariance. Approximate that integral within $\epsilon/3$ in maximum norm by an equally weighted finite list of such vectors at points $x_1,\ldots,x_m$, $m\ge1$. For instance, partition the bounded range into small cubes of diameter less than $\epsilon/6$, choose a representative preimage from each positive mass cube and approximate the masses by rational probabilities within $\epsilon/6$ in total absolute error. Repeat points according to a common denominator.
+
+After the tour join $o$ to $x_1$, follow $L$ exact steps to $\theta^L x_1$, then join to $x_2$ and continue, returning from $\theta^L x_m$ to $o$ at the end. This adds $mL$ exact steps and at most $(m+1)B$ transition steps. The tour and all transitions together cost at most $(h+m+2)B$ steps. Adding them to the exact pieces changes their mean law by at most
+$$
+ \frac{2(h+m+2)B}{mL}\le\frac{2(h+3)B}{L}.
+$$
+The vector approximation and the metric tail cost less than $2\epsilon/3$ in total. This proves the closed chain assertion even for nonergodic $\xi$ and tours far outside its support. The list being repeated is a chain of points, with no periodic orbit assumption.
+
+**All intermediate cuts.** Take $\xi_k\in C$ with successive distances tending to zero and cluster set $C$. For each $r\ge1$ visit every point of a finite $1/r$-net of $C$ using finite chains in $C$ with successive distances less than $1/r$, starting at the preceding round's last point. Such chains exist since chain reachability for the identity at that tolerance gives relatively open equivalence classes with open complements. Include at least one entry per round, repeating a point if needed.
+
+For each $k$ prepare the closed chain above with $\xi=\xi_k$, $\epsilon=1/k$, length $l_k$ and empirical law $\pi_k$. All lengths can be chosen before any repetition counts. Starting at $N_0=0$, append a positive integer number of copies in stage $k$, the least number for which the total length $N_k$ satisfies
+$$
+ N_k\ge 2kN_{k-1},\qquad N_k\ge 2(k+1)l_{k+1}. \tag{1}
+$$
+The shared anchor makes the last step of each copy valid even across stages. Thus the infinite list $(z_n)_{n\ge1}$ has errors tending to zero. Its cluster set is $Z$ by the visits to finer nets and closedness.
+
+Let $\eta_N$ denote its first $N$ points' empirical law. At $N=N_{k-1}+m$ in stage $k$ we have
+$$
+ D\left(\eta_N,\frac{N_{k-1}}N\eta_{N_{k-1}}+\frac mN\xi_k\right)
+ \le\frac{2l_k}N+\frac{m}{kN}. \tag{2}
+$$
+Omit a zero coefficient term. Whole copies have exactly law $\pi_k$. Only the last incomplete copy can contribute the first error, even at a cut inside a tour or transition. At a stage end that error is zero, so $D(\eta_{N_k},\xi_k)\le 2N_{k-1}/N_k+1/k\le2/k$. Throughout stage $k\ge2$ the right side of (2) is at most $2/k$ by the previous stage's second inequality. The mixture is within $2/(k-1)+D(\xi_{k-1},\xi_k)$ of $\xi_k$. Thus the distance to $C$ tends to zero and the stage ends give every member of $C$ as a limit.
+
+The tracing lemma supplies the one-sided weights. Measures on $Z$ have the same weak topology when viewed on $X$, by continuity of inclusion and compactness of the probability space on $Z$. The pointwise classification gives exactly $Y_Z$. The sampling comparison in *Logarithmic laws*, including its estimate for the last partial roof, now gives exactly $K=\mathcal L(C)$. This proves sufficiency. $\square$
