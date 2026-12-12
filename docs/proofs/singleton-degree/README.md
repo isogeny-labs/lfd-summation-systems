@@ -277,3 +277,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Critical covariance with one prescribed translation](prescribed-covariance.md) proves uniform agreement with the two-shift formula at irrational slope when Λε² stays in a compact positive range. It evaluates the reflected-pair correction at rational slope. The normalized mass under one uniform translation converges in probability to its volume prediction exactly when Λε² tends to infinity. Independent review is pending.
 
     python3 verify_prescribed_covariance.py | diff - prescribed-covariance-checks.txt
+
+[One-shift covariance at growing scales](growing-covariance.md) proves convergence to the two-shift expansion for every fixed polynomial growth range in the inverse gap. It treats the reflected rational pairs using the cubic coefficient and gives the mean square criterion without an upper growth restriction. Independent review is pending.
+
+    python3 verify_growing_covariance.py | diff - growing-covariance-checks.txt
