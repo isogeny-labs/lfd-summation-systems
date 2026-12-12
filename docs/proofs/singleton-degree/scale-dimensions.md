@@ -138,3 +138,58 @@ $$
  \sum_u R(u)^t e^{aN_k(t-s)}\ge m e^{aN_k(t-s)}.
 $$
 This diverges, so that cover member has infinite packing premeasure. Taking the infimum over covers proves the packing lower bound. This argument allows different radii at the same stage end. Either zero lower bound is automatic. $\square$
+
+# Certified examples for two weights
+
+Let $A=\{128,256\}$ and $Z=X$. Given next symbol $w$, both the one-sided negative log step and the bilateral roof lie strictly between $L_w$ and $U_w$, where
+$$
+ (L_{128},U_{128})=(10.511,10.519),\qquad
+ (L_{256},U_{256})=(11.897,11.906).
+$$
+Indeed the step is $\log(3w^2/(4q))$ with
+$$
+ \frac{255/512}{3/2+4(257/512)/(3\cdot128^2)}
+ \le q\le\frac{257/512}{3/2}
+$$
+by the normalized slope box. For $s>0$ multiply the one-sided bounds over each word, take the supremum over continuations and sum. This gives
+$$
+ \log\sum_{w\in A}e^{-sU_w}\le P(s)\le
+ \log\sum_{w\in A}e^{-sL_w}.
+$$
+The lower bound is positive at $0.06190$ and the upper bound negative at $0.06195$, so both box dimensions lie strictly between these numbers.
+
+Let $\nu$ be the fair product law and $\zeta$ the point mass on constant 256. Put $\mu_t=t\nu+(1-t)\zeta$. Its entropy is $t\log2$ since conditioning the length $n$ block on the mixture label gives entropy $tn\log2$ and dropping that label increases the entropy by at most $\log2$. Thus
+$$
+ \frac{h_{\mu_t}}{\lambda(\mu_t)}
+ =\frac{t\log2}{t\lambda(\nu)+(1-t)\lambda(\zeta)}
+$$
+is strictly increasing on $[0,1]$. Use the profile laws $K=\mathcal L(C)$, so $t$ is the coefficient before the logarithmic time weighting. The same roof bounds certify the following strict enclosures.
+
+* For $C=\{\nu\}$, Hausdorff and packing dimensions coincide and lie in $(0.06181,0.06187)$, strictly below the box dimensions.
+* For $C=\{\mu_t:1/4\le t\le3/4\}$ the Hausdorff dimension lies in $(0.01476,0.01479)$ and the packing dimension in $(0.04565,0.04570)$. All three dimension values are distinct.
+
+At radius $e^{-100}$ the actual stopping partition contains 382 words of length nine and 260 of length ten. The one-sided bounds decide the stopping inequality for every such prefix without needing a maximizing tail.
+
+# Checks and scope
+
+Run with assertions enabled in the proof directory.
+
+    python3 verify_scale_dimensions.py | diff - scale-dimensions-checks.txt
+
+The script uses the rational logarithm enclosure from *Logarithmic laws*. It brackets $e^{-x}$ for $0<x<1$ by the Taylor sums through terms 15 and 14, respectively. It verifies the pressure signs, the ratio bounds and the first crossings of log scale 100 along every word of length ten, checking that the stopping cylinders partition the full space. All decimals in these certificates are rational bounds.
+
+The conclusions concern a metric on finite-alphabet weight sequences in the independent model. They give no dimension statement for the limiting profiles themselves, for optimizer sets, continuous or unbounded alphabets or exact orbits required to stay inside $Z$. They imply no realization on the original mesh. In the scalar phase problem at $\tau=p$, $\beta=0$ retain the bounds of *Global phase multiplicity and nested scales*. Full spectrum for the square and the number of exceptional exponents in a mesh window are separate questions. We assign no aspect or arithmetic type to the actual optimizers and assume no equidistribution on an admissible block orbit.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Write $\mathcal M(r,p)$ for the set of maximizing phases. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at any exceptional exponent. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.

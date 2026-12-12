@@ -455,3 +455,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Dimensions of joint realization sets](realization-dimensions.md) gives exact Hausdorff, packing and box dimensions for ambient sequences realizing a joint prescription on a finite alphabet. One compact subset attains both entropy bounds. These are dimensions in the common-prefix metric on weights. Independent review is pending.
 
     python3 verify_realization_dimensions.py | diff - realization-dimensions-checks.txt
+
+[Dimensions in the endpoint scale metric](scale-dimensions.md) measures weight sequences by the actual scales of the independent contact model. It proves the pressure formula, uniform ball bounds and extremal entropy to mean roof ratios for joint prescriptions. The checker certifies two unequal-weight examples and a partition with different stopping lengths. Independent review is pending.
+
+    python3 verify_scale_dimensions.py | diff - scale-dimensions-checks.txt
