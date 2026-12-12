@@ -139,14 +139,67 @@ $$
  \sup_{y\ge0}|(F^{(n)})'(y)-F'(y)|\le 4\sqrt{d_0}.
  \tag{6}
 $$
-Indeed the square root modulus and (5) bound each change in a weighted square root for $1\le i<n$ by
-$$
- W_i\sqrt{b_i}\sqrt{e^{8d_i}-1}
- \le \tfrac98\,2^{-15(i-1)}\sqrt{d_i}.
-$$
-Here $e^{8d_i}-1\le9d_i$. Since $d_i=32^i d_0$, **the first such term uses $d_1$**. We sharpen the first-contact estimate using (2). In $\log q_i$ the coefficient of the change in $A_{i-1}$ has magnitude at most $3$, and that of the change in $A_i$ is at most $\epsilon$. Hence for $1\le i<n$
+For this estimate we use the dependence on the two individual slopes in (2). In $\log q_i$ the coefficient of the change in $A_{i-1}$ has magnitude at most $3$, and that of the change in $A_i$ is at most $\epsilon$. Hence for $1\le i<n$
 $$
  |\log(b_i^{(n)}/b_i)|\le
  2\sum_{j=1}^i(3d_{j-1}+\epsilon d_j)<7d_{i-1}.
 $$
-Thus we may use $\tfrac98\,2^{-15(i-1)}\sqrt{d_{i-1}}$ for each change. The two tails from $i=n$ onward sum to at most $(3/4)2^{-15(n-1)}/(1-2^{-15})$ by (3), also valid at the finite terminal index by its box estimates. Adding the slope error $d_0$ and multiplying the square root bounds by $3/2$ gives (6). The objectives themselves converge uniformly on each compact interval, since at one fixed point above all the contacts, for example $y=1$, their values differ by at most $d_0$.
+Thus each weighted square root changes by at most
+$$
+ W_i\sqrt{|b_i^{(n)}-b_i|}\le W_i\sqrt{b_i}\sqrt{e^{7d_{i-1}}-1}
+ \le\tfrac98\,2^{-15(i-1)}\sqrt{d_{i-1}}
+$$
+by (3) and the square root modulus. These bounds sum geometrically with ratio $2^{-15}\sqrt{32}$. The two tails from $i=n$ onward sum to at most $(3/4)2^{-15(n-1)}/(1-2^{-15})$ by (3), also valid at the finite terminal index by its box estimates. Adding the slope error $d_0$ and multiplying the square root bounds by $3/2$ gives (6). The objectives themselves converge uniformly on each compact interval, since at one fixed point above all the contacts, for example $y=1$, their values differ by at most $d_0$.
+
+# How the weights control regularity at zero
+
+For $0<\alpha\le1/2$ the following three conditions are equivalent.
+
+1. $F'$ is Hölder continuous of exponent $\alpha$ on some $[0,\eta]$, $\eta>0$.
+2. $|F'(y)-F'(0)|=O(y^\alpha)$ as $y\downarrow0$.
+3. $C_\alpha=\sup_i W_i b_i^{1/2-\alpha}<\infty$.
+
+In particular the endpoint estimate suffices for a two-point bound. No exponent above $1/2$ works even at zero.
+
+**Proof.** The first condition implies the second. By (1) all the changes in the derivative of the penalty terms have the same sign. At $y=b_i$ the $i$th one gives
+$$
+ F'(0)-F'(b_i)\ge b_i+\tfrac32(W_i-1)\sqrt{b_i}\ge W_i\sqrt{b_i}.
+$$
+This proves necessity and rules out larger exponents.
+
+Assume the third condition. For $0\le x<y\le1$ put $d=y-x$. Consider the changes in $W_i\sqrt{(b_i-y)_+}$ from $x$ to $y$. The sum for $b_i\le d$ is at most $C_\alpha d^\alpha/(1-2^{-30\alpha})$ by (3). Contacts with $b_i\le x$ have zero change. Of the remaining contacts with $d<b_i\le 2y$, at most one exceeds $x$, since $2y\le4\max(x,d)$. Its change is at most
+$$
+ W_i\sqrt d\le C_\alpha b_i^{\alpha-1/2}\sqrt d\le C_\alpha d^\alpha .
+$$
+For $b_i>2y$ rationalizing the difference bounds each change by $C_\alpha d b_i^{\alpha-1}$, since the sum of the two square roots is at least $\sqrt{b_i}$. Summing backwards from the smallest such $b_i$ costs at most $C_\alpha d^\alpha/(1-2^{-30(1-\alpha)})$. The terms $-y+3\sqrt y/2$ in the derivative are also Hölder of exponent $\alpha$ on $[0,1]$. This proves sufficiency. $\square$
+
+## Critical exponent and the borderline
+
+Let $\alpha_*$ be the supremum of the allowable exponents, using zero for an empty set. Put $L_i=\log(1/P_i)$ and $w_i=\log W_i$. Then
+$$
+ \alpha_*=\liminf_{i\to\infty}
+ \frac{\log(1/(W_i\sqrt{b_i}))}{\log(1/b_i)}
+ =\liminf_{i\to\infty}\frac{L_{i-1}}{2(L_{i-1}+w_i)}.
+ \tag{7}
+$$
+Indeed $\log(1/b_i)\to\infty$, so exponents strictly below the first lower limit pass the supremum test and those above fail. For the second formula use $W_i\sqrt{b_i}=P_{i-1}q_i$ and the uniform bounds on $q_i$. If $\alpha_*>0$ the supremum is attained exactly when
+$$
+ \sup_{i\ge1}\left(2\alpha_* w_i-(1-2\alpha_*) L_{i-1}\right)<\infty .
+ \tag{8}
+$$
+This is the logarithm of the third condition up to a bounded term. In particular $1/2$ is attained exactly for bounded weights.
+
+One can evaluate the test from the prescribed weights alone. In fact
+$$
+ L_n=S_n+\sum_{j=1}^n \log(3/(4q_j)),\qquad
+ S_n=2\sum_{j=1}^n w_j,\qquad
+ n\log2\le L_n-S_n\le n\log3 .
+ \tag{9}
+$$
+For a bounded-error expression in (8), compute $L_n$ using the first $n+1$ weights and the finite tuning, since (5) bounds the error by $4/256$. The linear correction in (9) cannot in general be discarded in a borderline test.
+
+## Examples
+
+* For $W_i=128+i$, $w_i/L_{i-1}\to0$ and $\alpha_*=1/2$ without attainment. Constant weights attain $1/2$.
+* Fix $0<\theta<1/2$, set $c=(1-2\theta)/(2\theta)>0$, and prescribe $w_i=\max(\log128,c S_{i-1})$, starting at $S_0=0$. Eventually $S_i$ grows geometrically, so $w_i/L_{i-1}\to c$. The exponent is $\theta$, attained by (8)–(9). Replacing $c S_{i-1}$ by $c S_{i-1}+i^2$ preserves the limit but violates (8). In contrast, adding just $c(i-1)\log2$ preserves attainment even though replacing $L_{i-1}$ by $S_{i-1}$ in (8) would predict failure.
+* Taking $w_i=\log128+S_{i-1}^2$ gives $w_i/L_{i-1}\to\infty$. The derivative is continuous but has no positive Hölder exponent at zero.
