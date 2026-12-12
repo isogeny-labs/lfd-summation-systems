@@ -131,3 +131,66 @@ $$
  \tag{6}
 $$
 Then $\Psi_p=F_p$ for $u\ge\beta_p$. Keeping the full analytic factors in the continuation removes the entire one-sided contributions, including terms of order two and higher in the deficit increment.
+
+## Uniform control through the third derivative
+
+For clarity first continue all nearest terms, removing even the contributions that will be restored in $\widetilde S_p$. Put
+$$
+ V_p(y)=S_p(y)+\sum_{Z_q\ne Y}E_q(y)
+ -\frac{p e^{-j\ell_p}}{k(0)}g(y-z)L_c\!\left(\sqrt{p(y-z)}\right).
+$$
+This is smooth on our neighborhood. In derivatives with respect to $y$ one has
+$$
+ V_p^{(i)}(y)=S_0^{(i)}(y_2)+O_r(p)\quad(0\le i\le 2),\qquad
+ V_p'''(y)=O_r(1). \tag{7}
+$$
+Indeed $j\asymp_r1/p$. For $n\le\theta j$, with sufficiently small fixed $\theta>0$, all terms use the peak expansion $T_p(s)=\sqrt s\,V(ps)$ with analytic $V$, $V(0)=1$. All selected terms are beyond this cutoff. Since $y$ stays bounded away from zero, three offset derivatives and one exponent derivative at intermediate exponents cost at most a polynomial in $n$ times $e^{-n\ell_0}$. This gives (7) for the retained sum by $y=y_2+O_r(p)$ and the exponentially small limiting tails. Analytic inversion on the compact positive input range also gives $G_p=G_0+O_r(p)$ through three derivatives.
+
+In the discarded tail deficits are bounded below by a positive constant. On compact deficit ranges every unselected index stays at distance at least $p\ell_p/3$ from all breakpoints by nearest-index choice. The inverse expansions bound derivatives through order three by $O_r(1+p^{-3/2})$ there. Distinct selected levels have index differences of order $1/p$ and their fully continued terms have bounded deficit derivatives. For large $v$, derivatives of the width through order three are $O_r(e^{2v})$. To extend (5) of *Switching* to order three, use the integral representation of $f$ there, giving $f'''(x)=O_r(x^{-7/2})$ at infinity. The large inverse $x\asymp_r e^{2v}$ has $x',x''=O_r(x)$ and $|f'(x)|\asymp_r x^{-3/2}$. Differentiating $f(x)=m_f e^{-v}$ a third time gives $x'''=O_r(x)$ as well. The small inverse is eventually $(m_f e^{-v})^{2/3}$. Thus the weighted tail through order three costs only a polynomial in $1/p$ times the tail of $e^{-(1-2p)n\ell_p}$. This proves (7). Restoring any subset of the selected terms preserves the estimates through order one, since each correction and its first offset derivative are exponentially small. In particular they hold for $S_p$ and $\widetilde S_p$.
+
+Now put $R_p=\widetilde S_p-V_p$ and differentiate in $u$ the function $M_p(u)=N J_p R_p(z+\omega u)$. Its terms are
+$$
+ \begin{aligned}
+ &A_p\,g(u)\,L_c(\sqrt{p\omega u})/C_c,\qquad
+ A_p=\frac{J_p e^z C_c}{\kappa k(0)\sqrt X}=1+O_r(p),\\
+ &-\lambda_{q,p}\,g(\gamma_q-u)
+ L_q\!\left(\sqrt{p\omega(\gamma_q-u)_+}\right)/C_q,
+ \qquad q\in\mathcal A_p\ \text{or}\ Z_q>Y .
+ \end{aligned}\tag{8}
+$$
+For $s>0$ each normalized factor $g(s)L(\sqrt{p\omega s})/L(0)$ has second and third derivatives
+$$
+ \frac{3}{4\sqrt s}\left(1+O_r(\sqrt{p\omega s})\right),
+ \qquad
+ -\frac{3}{8s^{3/2}}\left(1+O_r(\sqrt{p\omega s})\right),
+$$
+respectively, by analytic expansion. Here $p\omega s=O_r(p)$ for every argument used. Higher contacts are either inactive or have $\gamma_q-u\ge\eta/2$, so both derivatives of their terms are exponentially small. Any fixed inverse powers of $\eta$ are absorbed by exponential decay for sufficiently small $p$. For the first term $p\omega u$ is exponentially small.
+
+For $q\in\mathcal A_p$ one has $\gamma_q\ge 9\lambda_{q,p}^2/16$ by (4) of *Adaptive scaling*. Put $a_q=3\lambda_{q,p}/(4\sqrt{\gamma_q})$, so $\sum a_q=1-1/D$. Its term in (8) has second derivative
+$$
+ -a_q+O_r(a_q/\gamma_q+a_q\sqrt{p\omega\gamma_q})
+$$
+and third derivative $O_r(a_q/\gamma_q)$. The second error in the curvature is exponentially small because
+$$
+ a_q\sqrt{p\omega\gamma_q}=\tfrac34\lambda_{q,p}\sqrt{p\omega}
+ =O_r(p^{3/2}e^{-Z_q/p}/D).
+$$
+This weighted estimate is needed to obtain order $p$ even when the original mesh displacement stays away from zero. We have proved
+$$
+ M_p''(u)=\frac{3}{4\sqrt u}-(1-1/D)+O_r(p),\qquad
+ M_p'''(u)=-\frac{3}{8u^{3/2}}+O_r(p). \tag{9}
+$$
+
+In the chain rule for (6), writing $S=\widetilde S_p(y)$ and using offset derivatives on the right,
+$$
+ \begin{aligned}
+ F_p''(u)
+ &=\frac{G_p''(S)(S')^2+G_p'(S)V_p''}{\kappa D}
+    +\frac{G_p'(S)}{J_p}M_p''(u),\\
+ F_p'''(u)
+ &=\frac{\omega}{\kappa D}
+   \left(G_p'''(S)(S')^3+3G_p''(S)S'S''+G_p'(S)V_p'''\right)
+   +\frac{G_p'(S)}{J_p}M_p'''(u).
+ \end{aligned}
+$$
+By (7) the first fraction in the curvature equals $(-1+O_r(p))/D$. Also $G_p'(S)/J_p=1+O_r(p)$ and $S''=O_r(D)$ by (7) and (9). Hence the first term of the third derivative is $O_r(\omega)$. This proves (3) with no growth restriction on $D$. The limiting curvature changes sign at $h$ and the third derivative is bounded strictly below zero on the neighborhood. This gives existence and uniqueness of $h_p$ there and $|h_p-h|=O_r(p)$ by the mean value theorem.
