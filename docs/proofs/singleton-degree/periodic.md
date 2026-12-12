@@ -154,3 +154,82 @@ $$
  O\left(\frac a k+\frac{a}{\sqrt k\,s^{1/4}}\right). \tag{5}
 $$
 This is $F(w)+o(1/\sqrt k)$ since $a=o(\sqrt k)$ and $s=2^{a+1}$.
+
+# When the periodic term survives
+
+Write $v_R=\operatorname{Var}R$ and define the dimensionless variance and phase
+$$
+ \rho=\frac{k v_R}{b^2},\qquad
+ \theta=\frac{k(c_0+\mathbb E R)-\ell}{b}.
+$$
+Then
+$$
+ \begin{aligned}
+ v_R&\sim
+ \begin{cases}
+ 1/s &(\tau=0),\\
+ 1/(2s^2)&(\tau=1),
+ \end{cases}\\
+ P_{\rm per}
+ &=\frac1{\pi^2}\sum_{j\ge1}
+ \frac{e^{-2\pi^2 j^2\rho}\cos(2\pi j\theta)}{j^2}+o(1).
+ \end{aligned} \tag{6}
+$$
+The $o(1)$ here is sufficient for the theorem's scale $a/\sqrt k$. For the sharper reference bound (5) use the exact expectation defining $P_{\rm per}$.
+
+Indeed $R$ is a sum of independent contributions from positive means $x$. An unequal mark contributes $\log_2(V!)$ with $V\sim\operatorname{Pois}(x)$, and an equal mark contributes $V+\log_2(V!)$. For each of the first three raw moments the unequal contribution gives $x^2/2+O(x^3)$ and the equal one gives $x+O(x^2)$. These follow by isolating the first nonzero count and bounding the tail with the convergent series at $x=1$. The variances have the same leading terms. There are $s^2/4$ unequal marks of rate $2/s^2$ in class one. In class zero there are $s^2/4-s/2$ such marks and $s$ equal marks of rate $1/s^2$. Summing proves the claim about $v_R$. The sums of the first, second and third raw component moments are each $O(v_R)$, so expansion of the cube using independence gives $\mathbb E R^3=O(v_R)$ and $\mathbb E|R-\mathbb ER|^3=O(v_R)$.
+
+For each fixed $j\ge1$ use $t_j=2\pi j/b$. Since $N$ is integer, the harmonic of $(J-\ell)/b$ equals
+$$
+ e^{2\pi i j\theta}
+ \left(\mathbb E e^{it_j(R-\mathbb E R)}\right)^k.
+$$
+The logarithm of the second factor, taken as $k$ times a local logarithm, is $-2\pi^2j^2\rho+O_j(\rho/b)$ by the third absolute moment bound. For bounded $\rho$ this gives an additive $o(1)$ error in the harmonic. For $\rho\to\infty$ the real part tends to $-\infty$ and both amplitudes vanish. This covers arbitrary sequences by subsequences. The summable bound $1/j^2$ gives (6) uniformly in the phase.
+
+Thus for $\rho\to0$ we have $P_{\rm per}=B_2(\{\theta\})+o(1)$. For $\rho\to\rho_0\in(0,\infty)$ the limiting periodic function of the phase has nonzero first Fourier coefficient, though it can vanish at individual phases. For $\rho\to\infty$ the entire correction is $o(a/\sqrt k)$.
+
+# Transfer to one common space
+
+For each setting and a random completion of the common seed let $A_U$ be the sum of the three nonnegative errors
+$$
+ \begin{aligned}
+ &\mathbb E_{P_U}|-\log_2 P_U-\min(J,\ell)|,\\
+ &|\mathbb E_{P_U}\min(J,\ell)-\mathbb E_Q\min(J,\ell)|,\\
+ &|\mathbb E_{P_U}(J-\ell)_+-\mathbb E_Q(J-\ell)_+|.
+ \end{aligned}
+$$
+By *Entropy*, (3) and (4), $\mathbb E_U A_U=O(k^{-1/2})$ uniformly. These are bounds before selection, including starts in short orbits and targets with solutions in the seed. Trace compatibility gives $P_U\ll Q$. Since $J-\min(J,\ell)=(J-\ell)_+$, the discrepancies of $\mathcal H-H(P_U)$ and $D_{\rm KL}(P_U\Vert Q)$ from $\mathbb E_Q(J-\ell)_+$ are each at most $A_U$.
+
+Sum $\sqrt k\, A_U/a$ over the prescribed settings. Its expectation is $O(D/a)=o(1)$, so it is at most $\sqrt{D/a}$ with probability $1-o(1)$ by Markov's inequality. Thus (5) transfers to all settings with the claimed error. These settings also meet the family hypotheses of *Skewness*, *Entropy* and *Geometric*. Intersecting the earlier selections, including preservation of the prescribed orbit, leaves a fraction $e^{-1/2}+o(1)$ of completions. There are at least $2^{m(m-r)}$ completions before selection by counting graphs in the quotient by a seed of dimension $r=O(n^{0.96})$. This proves the abundance, and each selected space can serve at the next step.
+
+The degree dichotomy of *Conditioned* is unchanged. For arbitrary offsets and nonzero coefficients $b_*,c$, specialize the target and restrict the allowed input labels to $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection gives a unit through degree $2(a+1)+1$. Otherwise the earlier description of affine consequences through the cap and the iterative Boolean degree lower bound $\Omega((n/\log n)^{1/3})$ for obtaining a reduced basis hold for every binary basis and monomial order. The distributional comparison uses zero offsets and the fixed curve. $\square$
+
+# Attainable examples with opposite signs
+
+Take $d=0$, $a=\lfloor n^{0.03}\rfloor$ and either trace class. Then $\rho\to0$ and $k\mathbb E R=o(1)$ by the component estimates above. A repeated trace pattern has rank one and is attainable for every choice of distinct shifts. By *Window*, (1), $\ell=n-2+o(1)$, independent of the shift set. Write $H_*,V_*$ for the single-shift mean and variance, with $H_*\sim a$ and $V_*\sim 2a^2$. Fix $w_0\in\mathbb R$ and put
+$$
+ k_*=(n-2)/H_*,\qquad
+ k_0=\left\lfloor k_*-w_0\sqrt{k_*V_*}/H_*+\tfrac12\right\rfloor .
+$$
+At $k_0$ the normalized threshold tends to $w_0$, and this holds for $k=k_0+O(b)$ since $b=o(\sqrt{k_*})$. All these $k$ are eventually at most $n/f$ and asymptotic to $n/a$.
+
+For any desired phase $\alpha$ modulo one choose an integer $0\le h\le\lceil b/c_0\rceil$ so that $((k_0+h)c_0-(n-2))/b$ is within $c_0/b$ of $\alpha$ on the circle. The arithmetic progression advances by $c_0/b$ and covers at least one period. Use the first $k=k_0+h$ shifts. Then $\theta\to\alpha$ modulo one. Choose $\alpha=0$ and $\alpha=1/2$ as a family of two settings, so both conclusions hold on a common space.
+
+Let $F_{\rm sm}$ denote $F$ with its last, periodic term deleted. Since $b^2\sqrt k/(2\sigma_J a)\to\sqrt2$, for either loss $L_{\rm loss}$ we obtain
+$$
+ \frac{\sqrt k}{a}\big(L_{\rm loss}-F_{\rm sm}(w)\big)
+ \ \longrightarrow\ -\sqrt2\,\varphi(w_0) B_2(\alpha).
+$$
+The values of $B_2$ are $1/6$ and $-1/12$ respectively. The smooth terms alone therefore miss the target accuracy even when evaluated at the actual threshold in each setting.
+
+This establishes necessity for the stated sequences. The result gives no uniform assertion over all shift subsets, and the expected clipping bound does not identify the geometric contribution at order $1/\sqrt k$. The preceding geometric and degree results await independent review.
+
+# Reproducible checks
+
+Run `python3 verify_periodic.py | diff - periodic-checks.txt` in the manuscript directory using Python 3.10 or newer and assertions enabled.
+
+- At 129 grid points, including integers, the script compares the polynomial with 8,192 Fourier harmonics using the absolute tail bound $1/(\pi^2\cdot8192)$ plus $10^{-13}$.
+- For both trace classes and $a=4,8,16$ it computes the component variances and first harmonic moduli from Poisson series through count 24. The ratio to the predicted variance differs from one by less than $1/s$. At three choices of $k$ per case, chosen for $\rho$ near $0.001,0.05,1$, the first harmonic modulus differs from the prediction by less than $0.03$.
+- For trace class one, $a=16$, $k=512,2048,8192$, test three thresholds at each of phases zero and one half for the information with log-factorials removed. This simpler information equals $kc_0+bN_{\rm tot}$ with $N_{\rm tot}\sim\operatorname{Pois}(k/2)$. Sum relative Poisson weights from zero to $k$ and check the geometric tail. Removing the log-factorials changes the expected positive part by at most $k/(2s^2)$ since $\log_2(j!)\le\binom j2$. The periodic extension of $B_2$ is 1-Lipschitz, so its expectation changes by at most $k/(2bs^2)$. The smooth terms use the original cumulants computed from the scalar series. With these allowances and $10^{-8}$ for numerics, the residual after adding the periodic term is below one tenth of its calculated magnitude in all 18 tests.
+
+The floating-point tests are diagnostics for the reference law. They do not certify asymptotic convergence or measure finite geometric errors.

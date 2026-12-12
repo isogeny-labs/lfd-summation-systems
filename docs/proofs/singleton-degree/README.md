@@ -129,3 +129,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Skewness correction for entropy on selected spaces](skewness.md) gives an additive o(1)-bit expansion for entropy loss and forward relative entropy. It uses the first three reference cumulants and allows larger prescribed families. Review the integrated Fourier tail bound, the mass near the information cutoff and the trace-only examples where the uncorrected Gaussian prediction misses by order a. Independent review is pending.
 
     python3 verify_skewness.py | diff - skewness-checks.txt
+
+[Periodic correction to entropy loss](periodic.md) sums the noncentral Fourier peaks in the reference calculation and transfers the expansion to a prescribed family of size o(a) on one space. Review the uniform peak bound, the fourth cumulant and skewness squared, the two damping regimes and the examples with opposite signs. Independent review is pending.
+
+    python3 verify_periodic.py | diff - periodic-checks.txt
