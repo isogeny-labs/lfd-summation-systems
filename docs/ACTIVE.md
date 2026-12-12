@@ -15,37 +15,8 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
-- [x] Unique ordered decompositions in distinct cosets (Codex, started 2026-12-11, branch research/singleton-ordered-cosets-20261211)
+- [x] Binary S3 iterative degree and ordered singleton research series (Codex, started 2026-12-11, branch research/singleton-ordered-cosets-20261211, draft PR #524, independent mathematical review pending)
 
-- [x] Degree lower bounds for all coefficients and all affine translates (Codex, started 2026-12-11, branch research/singleton-all-translates-20261211)
-
-- [x] Uniform degree lower bound for all trace-compatible coefficients (Codex, started 2026-12-11, branch research/singleton-all-coefficients-20261211)
-
-- [x] Positive-density degree bounds with distinct summands (Codex, started 2026-12-11, branch research/singleton-distinct-summands-20261211)
-
-- [x] Simultaneous degree lower bounds for many targets (Codex, started 2026-12-11, branch research/singleton-many-targets-20261211)
-
-- [x] Uniform Poisson approximation for singleton completions (Codex, started 2026-12-11, branch research/singleton-uniform-poisson-20261211)
-
-- [x] Abundance of balanced singleton systems (Codex, started 2026-12-11, branch research/singleton-abundance-20261211)
-
-- [x] Near cube-root lower bound for nested singleton systems (Codex, started 2026-12-11, branch research/singleton-cube-root-20261211)
-
-- [x] Near fourth-root lower bound for nested singleton systems (Codex, started 2026-12-11, branch research/singleton-fourth-root-20261211)
-
-- [x] Near fifth-root lower bound for nested singleton systems (Codex, started 2026-12-11, branch research/singleton-fifth-root-20261211)
-
-- [x] Tenth-power lower bound for nested singleton systems (Codex, started 2026-12-11, branch research/singleton-tenth-power-20261211)
-
-- [x] Power degree lower bounds for nested singleton systems (Codex, started 2026-12-11, branch research/power-singleton-growth-20261211)
-
-- [x] Logarithmic degree lower bounds for nested singleton systems (Codex, started 2026-12-11, branch research/logarithmic-singleton-growth-20261211)
-
-- [ ] Quantitative singleton degree growth (Codex, started 2026-12-11, branch research/quantitative-singleton-growth-20261211)
-
-- [ ] Fixed coefficients in singleton degree lower bounds (Codex, started 2026-12-11, branch research/fixed-singleton-coefficients-20261211)
-
-- [ ] Effective degree bounds for singleton binary summation systems (Codex, started 2026-12-11, branch research/singleton-degree-effective-20261211)
 
 - [ ] LFD-ECC2K130-JACOBIAN: real-unit signature certificate (GPT-6.2, started 2026-12-10, branch research/jacobian-unit-signature-20261210; successor to merged #521; PR #522; cyclic proof 56b0cce808d05857ce032b56ce05d6e9a92085c1; canonical checkpoint 969c27251551f75bcf1c494cf0d72c4b5fc42a01; workspace #432 index 6f632664d2e2935ad9f38ea79dd6e842c5a6055d; exact hand proper-subfield ranks, conditional polarization count two or >=8192; Rust checker unexecuted; full Phi65 gcd, independent review and geometry pending; bounded writer released; no target dispatch)
 
