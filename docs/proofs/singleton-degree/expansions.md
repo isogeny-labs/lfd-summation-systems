@@ -99,3 +99,56 @@ For each arc, cut the scale interval where endpoints appear, disappear or exchan
 These cases include all multiple switches. At a multiple transverse tie take the union of the pairwise cut lists, even if some cuts do not affect the final length. Shrinking the neighborhood suffices since the local solution descriptions exhaust every pair near the central hit. The ordering of a finite list of cuts analytic in $\sqrt{t}$, for $z=z_0\pm t$, stabilizes for small positive $t$ by the first nonzero Taylor coefficient of each difference, with identical cuts counted once. Constant integration limits are included in the list. On each intervening open region the order of endpoints and the accepted gaps between them are fixed. Thus the length of the accepted phase set on that arc is a sum of signed endpoints and constants. Overlaps of translated hits are counted just once by testing the maximum on each gap.
 
 This constructs the moving cuts more precisely than general one-variable subanalytic selection would require. The only potentially nonanalytic cuts in $t$ come from the six tangencies. In particular each arc either uses analytic cuts only, or has a tangency and uses exclusively simple analytic phase endpoints there.
+
+# Integration and the Lipschitz remainder
+
+For each $u_0$ the construction applies on a product neighborhood in $(u,z)$, with one-sided scale limits allowed at $1,b$. Use compactness to split $[1,b]$ into finitely many fixed intervals, each contained in such a neighborhood, and take a common sufficiently small range of $t$. The neighborhoods may first be shrunk so the analytic factors used below extend over the closures of the chosen intervals. There is no variable cut introduced by this fixed subdivision.
+
+On one such interval expand the product in (3) by first writing each $D_i$ as a sum of its constant part and the lengths on its separate arcs. Each product term then uses **at most one arc per level**. Use only the cuts of these selected arcs to integrate that term. This order of operations matters. Superimposing the cuts of all arcs in advance could put an unrelated square-root cut into the integration bounds for a radical from the same level.
+
+After sorting the selected cuts and expanding the endpoint sums on a piece, each term is an analytic factor, including $1/(u\ln b)$, times a product of radicals from (4). Every radical comes from a different level and vanishes at the original center $(u_0,z_0)$. It is used only on intervals where its radicand is nonnegative.
+
+* **No radicals.** The integration bounds are analytic in $\sqrt t$. Integrating an analytic function of $(u,z)$ between these bounds gives an analytic function of $\sqrt t$ by taking a local primitive.
+* **One radical.** Every cut in this product term is analytic in $t$. Indeed its own arc cannot be a tangency, and by the second separation property no selected arc of another level can be a tangency either. Substitute $s=M(u)-z$ using the nonzero derivative. The remaining integrand is $\sqrt s$ times a function analytic in $(s,z)$. Its primitive starting at zero is $s^{3/2}$ times an analytic function, by scaling the integration variable to $[0,1]$. Both bounds in $s$ are nonnegative and analytic in $t$, giving a convergent series in $\sqrt t$ even if a bound vanishes identically.
+* **Two radicals.** The same exclusion proves analyticity of the bounds in $t$. The two scale derivatives have opposite signs by the first separation property. Feasibility confines the interval to the shrinking region of the integration lemma, which gives analyticity in $\sqrt t$ and order at least two in $t$.
+* **Three or more radicals.** The first separation property rules this out.
+
+This proves convergence in $\sqrt t$ of the distribution function on each side at every $z_0<C_*$ in the support. At $C_*$ the argument in *Distribution* gives the stronger conclusion of ordinary one-sided analyticity. The upper event localizes to the unique price-six maximum with analytic weight $2/(xI(2q)\ln b)$. The change to a disk in that proof is analytic because the positive definite Taylor matrix has an analytic Cholesky factor near the center, obtained by division and positive square roots. Integrating the convergent series of the transformed weight on the disk of radius $\sqrt{2t}$ eliminates all odd homogeneous terms by symmetry. Thus the upper tail is analytic in $t$.
+
+Differentiate the convergent distribution series on the punctured sides. The only possible negative power in the density would be $t^{-1/2}$, excluded by the continuity and finite one-sided limits of *Density*. This proves (1). No alternative convergent expansion of the type in *Density* can contain nonzero logarithmic terms after collection. Passing to a common fractional power, a first nonzero coefficient polynomial in $\ln t$ in the difference would dominate the higher powers near zero, contradicting equality.
+
+By *Constants* the coefficient $V_\pm(0)$ vanishes except on the indicated lower sides. Thus (2) removes precisely the terms of exponent $1/2$ in the density. Every other subtraction is locally analytic near the point under consideration or identically zero there. The resulting local series has bounded derivative on each punctured side, since the first possible nonconstant power is now $t$. The two sides have the same limiting value, so the Lipschitz estimate holds across the center as well. A finite subcover of the compact support gives the global estimate. This proves the theorem. $\square$
+
+For ratio two the Lipschitz remainder actually has unequal one-sided derivatives at $z^\dagger$ from *Regularity*. Its density correction on the lower side is $-2H(0)(z^\dagger-z)+O((z^\dagger-z)^2)$ with $H(0)>0$, and the square-root subtractions are analytic near this point. Thus Lipschitz continuity here does not imply continuous differentiability.
+
+# Reproducing the separation checks
+
+With Python 3.10 or newer and assertions enabled run in the directory of the preceding scripts.
+
+    python3 verify_density.py | diff - density-checks.txt
+    python3 verify_constants.py | diff - constants-checks.txt
+    python3 verify_expansions.py | diff - expansions-checks.txt
+
+All calculations are rational or outward rounded with the conventions of *Density*. For clarity, here is the enclosure of a single peak over $J=[c-d,c+d]$. One Newton step at $q=c$ gives a test height $y$ in $(0.298,0.318)$ from a fixed rational starting guess for each price. Only the inclusion of the resulting test point is used. Write $F=F_h$. By the mixed derivative bound and $F_{xx}\le-1/2$, throughout $J$ we have
+$$
+ |x_h(q)-y|\le e=2\left(|F_x(c,y)|+d\sup_J|F_{qx}(q,y)|\right).
+$$
+The checker uses the interval form of this bound and verifies containment of the expanded vertical box in the domain. The residual signs of *Density* on this box remove prices that cannot be active. Enclose $m_h'$ by
+$$
+ S=F_q(c,y)+[-d,d]F_{qq}+[-e,e]F_{qx},
+$$
+using derivative intervals on the expanded box. Then
+$$
+ m_h(J)\subset F(c,y)+[0,F_x(c,y)^2]+[-d,d]S .
+$$
+Indeed the improvement over the test point at the center is at most the squared vertical derivative by strong concavity. Prices whose height bound does not exceed $a$ are irrelevant.
+
+For every ordered pair of cells compare the two rate intervals with multipliers 2 and 4, then compare all retained height intervals when the rates can match. This yields the six rows above. The second test uses the horizontal centers of *Constants* with radius $10^{-19}$ and the contact values with radius $10^{-13}$. It applies the same peak test on each much smaller interval obtained by the 40 directed rate bisections of *Constants*. The checks allow equality throughout all exclusion tests unless a strict separating bound is verified.
+
+# Scope and limitations
+
+The result concerns the original recursion and the iterated law of *Distribution*. First take the critical field limit for each fixed multiplier $\beta$. Then sample $t=\ln(\beta A/p)=\lambda_0 b^N U$ with density $1/(u\ln b)$ for $U$ on $[1,b]$ and let $N\to\infty$. The local expansion variable above is distance to a threshold in the resulting law. No finite-block density estimate or simultaneous growth theorem for multiplier and field degree is claimed. The adjustable recursion has a point mass at $C_*$ in its corresponding limit. This proof neither enumerates all weaker singularities nor supplies a numerical Lipschitz constant.
+
+At fixed multiplier independent sampling of accepted spaces with zero offsets on the fixed curve gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. This gives no distribution for exceptional selections. Each step has at least $2^{n^2/4-O(n^{1.96})}$ accepted choices. Every sibling extends its parent, contains the common seed, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling takes $d=0=o(a_{\rm in})$.
+
+The *Conditioned* degree conclusions hold in every sibling for arbitrary offsets and nonzero $b_*,c$. Intersect the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection yields the unit by degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are exactly the pullbacks of affine forms vanishing on compatible labels, and the iterative Boolean degree for a reduced basis is $\Omega((n/\log n)^{1/3})$ in every binary basis and monomial order. Independent mathematical review is pending.
