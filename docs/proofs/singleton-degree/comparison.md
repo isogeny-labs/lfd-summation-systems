@@ -156,6 +156,8 @@ $$
 $$
 For the competing tangent tests, in increasing price index omitting the winner, use $w=0.316418,0.306673,0.304725$ at level eight and $0.315678,0.310271,0.305607$ at level seven. For (5) the checker uses the unrounded intervals, the Machin formula bounds of *Switches* and the directed integer square roots of *Distribution*. The coefficient enclosure does not bound the error at any fixed positive $\epsilon$.
 
+As a separate numerical check, run `python3 diagnostic_overlap.py` with NumPy 2 or later. A truncated greedy allocation and numerical integration over $|u-U_c|\le 3000\epsilon$ give approximate ratios of overlap to $\epsilon^2$ of 10,121,307, 10,123,438 and 10,123,651 at $\epsilon=10^{-7},10^{-8},10^{-9}$. These floating-point values illustrate convergence only. The certificate uses none of them.
+
 # Scope
 
 Our coupling concerns the two limiting distributions for the original recursion. In each trace class take the field limit first at each fixed multiplier $\beta$, then sample $t=\ln(\beta A/p)=\lambda_0 b^N U_b$ with density $1/(u\ln b)$ for $U_b$ on $[1,b]$ and send $N$ to infinity as in *Distribution*. Only then take the small tail limit. The coupling need not describe a joint limit for two deterministic scales. No uniform approximation for shrinking tail windows, simultaneous growth of the field and multiplier, or analogous comparison on adjustable towers follows. On adjustable towers both normalized limiting laws are point masses at $C_*$.
