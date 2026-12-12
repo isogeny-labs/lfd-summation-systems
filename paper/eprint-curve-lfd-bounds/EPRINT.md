@@ -67,8 +67,7 @@ The limits of the input-space certificate remain in the manuscript.
 The data appendix cites the frozen snapshot `2cb270c` for the records added
 before 16 November; later additions cite their own commits. The dated
 records below describe their respective source snapshots. The working-file
-digest table also identifies the current edited source and abstract; its
-PDF remains the preceding artifact until the pending rebuild.
+digest table identifies the revised candidate PDF, source and abstract.
 
 Revision of 18 November 2026: shortened abstract (180 words, 1291
 characters; previously 432 words), a significance paragraph in the
