@@ -121,3 +121,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Geometric attainment of the Gaussian profile](geometric.md) applies the comparison of Window to prescribed settings on a common binary space. It addresses duplicate planes and matched lists with separate internal directness. The argument covers prescribed families in the stated size range and awaits independent review.
 
     python3 verify_geometric.py | diff - geometric-checks.txt
+
+[Entropy in the marked Gaussian window](entropy.md) estimates empirical information by clipping the exact reference information at the logarithm of the sample size. For prescribed families of size o(√k), it derives additive o(1)-bit formulas for entropy and forward relative entropy. The Gaussian approximation concerns the normalized losses. Independent review is pending.
+
+    python3 verify_entropy.py | diff - entropy-checks.txt
