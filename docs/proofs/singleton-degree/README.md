@@ -237,3 +237,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Sharp Kolmogorov rate over the full logarithmic block](kolmogorov.md) proves the matching lower bound for both ratios without restricting the sampled scale. Two fixed thresholds and a uniform harmonic gap give an eventual inverse square-root bound for every admissible orbit. The constant is very small. Independent review is pending.
 
     python3 verify_kolmogorov.py | diff - kolmogorov-checks.txt
+
+[Microscopic upper tail of the original recursion](microscopic-edge.md) gives the second-order maximum, the lattice sum for gaps of order Λ⁻² and a relative estimate up to the limiting density. It also gives an orbit convergence criterion. The optimizer's arithmetic remains unknown. Independent review is pending.
+
+    python3 verify_microscopic_edge.py | diff - microscopic-edge-checks.txt
