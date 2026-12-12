@@ -1,14 +1,14 @@
-We study the number of maximizing phases at a fixed finite rectangle aspect $r\ge1$. Two limiting boundary values require particular attention. At $9/16$ a pair can coalesce at the inflection. At zero a group of positions can approach the positive fractional singularity.
+For each fixed finite rectangle aspect $r\ge1$, all sufficiently small positive exponents have at most four maximizing phases. Four would require $1<r<r_0$ and three successively smaller gap scales. Two limiting boundary values require particular attention. At $9/16$ a pair can coalesce at the inflection. At zero a group of positions can approach the positive fractional singularity.
 
 # Curvature between positive contacts
 
-Use the notation of *Adaptive scaling of collapsing phase gaps* and *The moving inflection and fine phase gap*. Along a sequence of exceptional $p\downarrow0$ set
+Use the notation of *Adaptive scaling of collapsing phase gaps* and *The moving inflection and fine phase gap*. An exponent is exceptional when at least two phases maximize the objective. Along a sequence of exceptional $p\downarrow0$ set
 $$
  \omega=\rho/D^2,\quad y=z_0+\omega u,\quad
  N=1/(\kappa D\omega^2),\quad
  \Psi(u)=N B_p(y),\qquad B_p(y)=G_p(S_p(y))+8\ell_p-y ,
 $$
-where $z_0=Y/p-j\ell_p$ is the center. Recall $\rho=Xp^2e^{-2Y/p}$, $D\ge1$. For each increasing level $Z_q\ne Y$ use the nearest contact $\gamma_q=(Z_q/p-n_q\ell_p-z_0)/\omega$ and weight $\lambda_q=\lambda_{q,p}\asymp_r e^{(Y-Z_q)/p}$. Count distinct levels, with the doubled coefficient at the square. There are at most two such contacts. At $Z_q=Y$ the increasing correction is supported on $u\le0$.
+where $z_0=Y/p-j\ell_p$ is the center. Recall $\rho=Xp^2e^{-2Y/p}$, $D\ge1$. For each increasing level $Z_q\ne Y$ use the nearest contact $\gamma_q=(Z_q/p-n_q\ell_p-z_0)/\omega$ and weight $\lambda_q=\lambda_{q,p}\asymp_r e^{(Y-Z_q)/p}$. Here $n_q$ is the nearest mesh index so $|\omega\gamma_q|\le\ell_p/2$ and $\lambda_q=G_p'(S_p(z_0))C_q p e^{-n_q\ell_p}/(\kappa k(0)\sqrt\rho)$ in the notation of *The moving inflection*. Count distinct levels, with the doubled coefficient at the square. There are at most two such contacts. At $Z_q=Y$ the increasing correction is supported on $u\le0$.
 
 **Lemma.** For any fixed $M>0$, eventually on $0<u<M$ except at the contacts,
 $$
@@ -203,3 +203,36 @@ $$
  \Delta_3\sim\frac{\rho}{\ell_p}.
 $$
 Here $\ell_p=\ln(2)/(3-2p)$. These follow from equality of objective values, the short phase interval and $D=1$.
+
+# Checks and interpretation
+
+Run with assertions enabled and Python 3.10 or later in the proof directory.
+
+    python3 verify_triple_inflection.py | diff - triple-inflection-checks.txt
+    python3 verify_global_multiplicity.py | diff - global-multiplicity-checks.txt
+
+The weak-contact contradiction has a strict limiting deficit. For the unrestricted tie $\Phi(v)=-27v/64-v^2/2+g(v)$ the maximum equals $729/8192$. On $[0,h]$ convexity places the maximum at an endpoint, with value $27/1024$ at $h$. The difference is $513/8192$.
+
+The second checker also takes 64 pairs of independently varying weights from $2^3$ to $2^{128}$ and sets the two leading relations $\Lambda^2\beta=\mu^2K^2\chi=1/9$ exactly. It checks the ordering and spacing identities at the predicted positions. To test the curvature replacement by a quadratic on scale $T$, it retains each distant contact at location $b$ with weight $W$ in the form
+$$
+ -W\left((T^2b-v)^{3/2}-(T^2b)^{3/2}+\tfrac32 T\sqrt b\,v\right).
+$$
+After adding the regular quadratic $-v^2/(2T)$, the linear term with limiting slope, and $g(v)$, it compares values and derivatives with those of the limiting objective. It uses the $\beta$ term at $T=K$, $v=1$, where the $\chi$ term is inactive, and both terms at $T=H$, $v=-27/64,81/64$. The grid tolerances are $4/K$ and $8K/H$ respectively. Integer square roots give rational enclosures of width $2^{-2048}$ before cancellation. These checks use the leading parameters separately at each scale. They do not construct a single objective attaining a four-way tie.
+
+## Scope
+
+The global counts concern the scalar problem at $\tau=p$, $\beta=0$ in the height notation, separate from the adaptive boundary $\beta$ used above. They apply at each fixed finite aspect with a possibly aspect-dependent onset. They neither prove optimality of the bounds nor realize a four-way tie on the mesh. The number of exceptional exponents at a fixed index and full spectrum for the square are separate questions. No aspect or arithmetic type is assigned to either actual optimizer. No equidistribution is assumed on an admissible block orbit.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Write $\mathcal M(r,p)$ for the set of maximizing phases. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at any exceptional exponent. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
