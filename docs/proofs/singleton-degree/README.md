@@ -273,3 +273,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Critical covariance of the translated lower tail](critical-covariance.md) gives joint second moments down to positive critical scales, a finite formula for the continuum kernel and a rational Fresnel correction. For two independent translations the total mass converges in probability to its volume prediction exactly when Λε² tends to infinity. The proof of necessity uses a separate isolation argument at irrational slope. Independent review is pending.
 
     python3 verify_critical_covariance.py | diff - critical-covariance-checks.txt
+
+[Critical covariance with one prescribed translation](prescribed-covariance.md) proves uniform agreement with the two-shift formula at irrational slope when Λε² stays in a compact positive range. It evaluates the reflected-pair correction at rational slope. The normalized mass under one uniform translation converges in probability to its volume prediction exactly when Λε² tends to infinity. Independent review is pending.
+
+    python3 verify_prescribed_covariance.py | diff - prescribed-covariance-checks.txt
