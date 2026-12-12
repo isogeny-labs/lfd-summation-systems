@@ -135,3 +135,56 @@ It is unbounded in magnitude, whereas all other terms extend analytically across
 For the positive branches let $f(z)=1/\ln\rho_+(z^2)$ for $z>0$. Near zero this has a convergent Laurent expansion with a simple pole. Indeed $I(1+w)=w^2(1/2+O(w))$ with analytic second factor, so the map $w\mapsto\sqrt{I(1+w)}$ for positive $w$ has an analytic extension with nonzero derivative at zero. The series of $f$ has arbitrarily large nonzero indices. Otherwise a finite Laurent polynomial with just a possible simple pole would agree with $f$ on the positive axis. Since $f(z)\to0$ at infinity this would force $f(z)$ to be a constant multiple of $1/z$, which is impossible since $\rho_+(z^2)\le z^2$ for large $z$ and $zf(z)\to\infty$.
 
 A relation among the positive branches would give $\sum_i c_i f(b^{-i/2}z)=0$. For every nonzero Laurent coefficient at exponent $n$ we then have $\sum_i c_i b^{-in/2}=0$. Divide by the largest base to the power $n$ and send $n\to\infty$ along those exponents. Its coefficient vanishes. Repeating proves the independence.
+
+## Equidistribution on fixed intervals
+
+On such a closed subinterval each leading term $\Lambda_N b^i\rho(ub^{-i})$ in (3) has derivative $\Lambda_N/\ln\rho$. The correction in (3) is $O(\ln\Lambda_N)$ through two derivatives. Take any nonzero integer combination of the phases. Its derivative divided by $\Lambda_N$ converges with one derivative to the corresponding combination in (6), an analytic function not identically zero. Remove arbitrarily short neighborhoods of its finitely many zeros on the subinterval. On the remaining finitely many intervals the phase derivative has magnitude at least $c\Lambda_N$ for some $c>0$ and the second derivative is $O(\Lambda_N)$. Integration by parts bounds the integral of the exponential with frequency $2\pi$ of this combined phase by $O(1/\Lambda_N)$ there. Let the removed length tend to zero. Thus every nonconstant Fourier coefficient of the phase distribution tends to zero. Approximation by trigonometric polynomials proves the asserted uniform distribution on the finite torus.
+
+Fix any $u_0\in[1,b]$. For each interior root there choose a phase attaining the minimum defining $h$. Enumerate the roots. For the first $k$ choose a closed interval of positive length in $(1,b)$ within $1/k$ of $u_0$ on which all $k$ branches remain interior. Equidistribution on this fixed interval supplies an arbitrarily large $N$ and one $u$ where the first $k$ phases are all within $1/k$ of their targets modulo one. Take $N$ strictly increasing. Every prescribed phase then converges along this sequence, even if derivatives at $u_0$ itself have rational relations. Equation (5) gives $E_b(u_0)$ as an actual limit. Applying this at a minimizer completes the proof of (1). $\square$
+
+# Finite approximation
+
+The following bounds give a truncation of (1) to arbitrary precision. They also give explicit common bounds
+$$
+ 0.2146<L_b\le0.2175<C_* . \tag{7}
+$$
+
+* For $q\in[0.4,0.6]$, $0<x\le4$, $G(q,x)$ is Lipschitz in $q$ with constant 250. In fact the sum of the absolute derivatives of $(1-q)q^j$ is at most $2/(1-q)\le5$. The initial value sum therefore has Lipschitz constant at most five and the missing budget $D$ at most five. Changing that budget changes the replacement value by at most half the change. For changes in capacities, clipping an optimizer costs at most $\sum_l2^{-l}|\Delta C_l|$. We have
+$$
+ \sum_{l\ge1}2^{-l}|\partial_q C_l|
+ \le x\sum_{l\ge1}(1+2.5l)(1/1.6)^l <13x .
+$$
+Including the factor $x$ in front of the replacement value gives the stated bound.
+* Since $I''(\rho)=1/\rho\ge1/2$ on $(0,2)$, $|\rho/2-1/2|\le\sqrt{I(\rho)}$. Thus for $i>n$ all root values are at most $C_{\rm mid}+250 b^{-n/2}$ once $b^{-n/2}\le0.1$. Dropping those levels changes the minimum by at most this additive error $250 b^{-n/2}$.
+* For retained levels $1\le i\le n$, only $2^{-15}\le x\le4$ can beat the baseline. On a root branch put $z=\ln\rho$. Since $I(e^z)=\int_0^z v e^v\,dv\le z^2$ for $z\le\ln2$, one has $|\ln\rho|\ge b^{-n/2}$. Hence it suffices to take $|l|\le 1+15(\ln 2)b^{n/2}$ with $0\le v\le1$. The tail estimates of *Large Pool*, Section 3, apply to each evaluation of $G$. Specifically at $x\in[2^{-15},4]$, dropping initial terms $j\ge N$ with $N\ge15$ costs at most $F(2^{N-15})+2e^{-2^{N-15}}$ in the value including the effect on budget. Dropping replacement groups $l>J$ costs at most $4\cdot2^{-J-1}$.
+* One may clip all values below $0.2$ up to $0.2$ before taking the maxima with the central baseline. The clipped grid contributions extend continuously by $0.2$ at the two outer $x$ cutoffs, at disappearing roots, and outside these ranges. At $\rho\to0$ use $\max_x G(0,x)=1/(2e)<0.2$ and uniform decay. Thus after truncation the continuous extrema on compact intervals can be approximated by refining finite meshes. The central baseline is itself a maximum on $[2^{-15},4]$. Uniform errors are preserved by minima and maxima.
+
+For the upper bound in (7), take $u$ equal to $I(\rho_*)\sqrt b$ times an integer power of $b$ placing it in $[1,b]$. If $G(q,x)>0.2175$, the certificate and inequality (4) of *Maximizer* force
+$$
+ |q-q_*|\le\sqrt{2(C_*-0.2175)}<0.004.
+$$
+In particular $q\in(0.561,0.570)$ and the central value cannot exceed $0.2175$. For $v>0$, $v^2/2-v^3/6\le I(1+v)\le v^2/2$ by integration of the bounds for $\ln(1+v)$. Using $0.122<2q-1<0.140$ and $0.130<\rho_*-1<0.131$ gives
+$$
+ 1/\sqrt2 < I(2q)/I(\rho_*) < \sqrt2 .
+$$
+But the root ratios at the chosen $u$ are powers of $b$ with half-integer exponent. None lies in this open interval for either $b$. This proves (7) by (1) and (2).
+
+There is also an ordering $L_4\le L_2$. Choose a minimizing $u\in[1,2]$ for ratio two. At that same $u$ the ratio-four roots form a subset of the ratio-two roots, since their indices correspond to the even indices in the latter problem. Taking the minimum for ratio four gives the inequality. The proof does not decide strictness.
+
+# Scope and reproducible checks
+
+The statement takes the critical limit at each fixed real $T$ before sending $T$ to infinity. It gives no uniform approximation when the multiplier grows with the field degree. On adjustable towers *Large Pool* gives the single limit $C_*$. The nontrivial interval here concerns the original recursion and optimization over permissible settings at each multiplier.
+
+For either fixed trace class, *Attainable* supplies the prescribed settings with $k\sim n/a$, $a\to\infty$, $a\le\lfloor n^{0.03}\rfloor$ and target mask parameter $d=0$. By *Critical*, the scaled distance gap for typical independent selected tuples converges in mean absolute error to the profile at fixed parameters. The common seed gives at least $2^{n^2/4-O(n^{1.96})}$ accepted choices, with a fraction tending to one of ordered tuples having distinct members and vanishing scaled error. Each sibling extends the previous member, preserves the prescribed unrestricted solution orbit and may serve as the next parent. The argument does not apply to arbitrary exceptional tuples.
+
+The degree dichotomy of *Conditioned* holds in each sibling for arbitrary offsets and nonzero coefficients $b_*,c$. Intersect the allowed label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection yields the unit through degree $2(a+1)+1$. Otherwise the affine consequences through the earlier cap are exactly the pullbacks of affine forms vanishing on the compatible labels, and the iterative Boolean degree for a reduced basis is $\Omega((n/\log n)^{1/3})$ in every binary basis and monomial order. Sampling uses zero offsets and the fixed curve.
+
+Run with Python 3.10 or newer and assertions enabled.
+
+    python3 verify_recursion.py | diff - recursion-checks.txt
+
+* Exact rational comparisons verify the price bound in (2), the numerical inequalities in (7) using the preceding optimizer enclosure, and the Lipschitz constant used for truncation.
+* At each of two illustrative scales the checker compares (4) with a Stirling evaluation through $1/(12m)$ and a sum of 251 backward weights. Each scale uses 72 comparisons covering both ratios, both inverse branches and three offsets from the integer part of (3). The chosen scales illustrate the formulas without imposing the actual field progression.
+* A coarse exploration takes 17 slow scales per ratio, 64 phases per grid and both roots for $0.0005<ub^{-i}<0.05$. The local sums use 13 initial weights and up to 24 replacement groups. This last comparison samples a restricted range of levels and grid points. Its output does not certify either endpoint or their strict ordering.
+
+The endpoint formula relies on the preceding manuscripts. Independent mathematical review is pending.
