@@ -413,3 +413,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Adaptive scaling of collapsing phase gaps](adaptive-gaps.md) gives a curvature normalization using the greatest maximizing position. On this scale coalescence occurs exactly at the limiting boundary 9/16. It proves a relative gap estimate away from that boundary. Independent review is pending.
 
     python3 verify_adaptive_gaps.py | diff - adaptive-gaps-checks.txt
+
+[The moving inflection and fine phase gap](moving-inflection.md) proves eventual multiplicity two and a relative gap formula at the adaptive inflection when higher levels stay separated. It allows multiple close lower contacts. Independent review is pending.
+
+    python3 verify_moving_inflection.py | diff - moving-inflection-checks.txt

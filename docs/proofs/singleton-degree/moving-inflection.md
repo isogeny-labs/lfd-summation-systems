@@ -218,3 +218,37 @@ $$
 The second term is $O_r(E(y))$, while $G_p'(S_p(y))/J_p\to1$ uniformly and $J_p\to J>0$. Since $N\omega^{3/2}=1/(\kappa\sqrt\rho)$, this proves (1) with precisely the weights $\lambda_{q,p}$. In particular the error is relative to the force itself even at arbitrarily small positive distances from the boundary.
 
 We can now apply the local lemma with $b=\beta_p$, $a=h_p$ and $c=3/(8h^{3/2})=8/9$. The localization of all maximizers comes from *Adaptive scaling* and exceptionality supplies at least two. This proves (4), including the single-contact formula and the exact count of offsets. Their equal objective values make the phase difference exactly the offset difference divided by $\ell_p$ modulo one. This distance is positive and less than $1/2$ for small $p$. Every maximizing phase arises from those offsets by *Switching*, proving the count and (5). $\square$
+
+# Checks and scope
+
+Run with Python 3.10 or later and assertions enabled in the proof directory.
+
+    python3 verify_adaptive_gaps.py | diff - adaptive-gaps-checks.txt
+    python3 verify_moving_inflection.py | diff - moving-inflection-checks.txt
+
+The second checker translates the inflection to zero. On $[-1/8,1/8]$ it takes
+$$
+ F(x)=\tfrac c2(t^2x-x^3/3),\quad c=8/9,\quad s=2t+t^6,\quad l=-s,\qquad
+ \Psi(x)=F(x)-\sum_i\lambda_i g(\gamma_i-x).
+$$
+Write $V=F(l)-F(t)>0$, $P=-F'(l)>0$ and $e=3V/(2P)$. For a single contact choose $\gamma_1-l=e$. For two choose depths $3e/2,e/2$. Divide $2P/3$ equally between the quantities $\lambda_i\sqrt{\gamma_i-l}$. These choices give $l,t$ equal values and zero derivatives for $\Psi$. The checker verifies the ordering and that the top penalty alone makes the left interval strictly concave. The cubic on the right has its maximum there at $t$, as $F(t)>F(\max_i\gamma_i)$ and $t$ is the only interior local maximum there. Thus the examples are global ties on the displayed interval.
+
+The 200 exact examples include $t=2^{-1024}$. All 700 ratios for the gap from the boundary, slope magnitude, force sum and single-contact penetration differ from one by less than $20t^5$ on the tested grid. The checker uses rational weighted square roots and squared weights. These are tests of the local lemma, with no claim that a prescribed configuration is attained on the original mesh.
+
+## Scope
+
+The results concern the scalar problem at $\tau=p$, $\beta=0$. The multiplicity statement is eventual along the specified exceptional sequences. It gives no existence result for these sequences, and it leaves open the case of an approaching higher contact. It does not count exceptional exponents at any one index, or settle full spectrum for the square. As in *Adaptive scaling*, the normalization uses the greatest maximizing position. No aspect or arithmetic type is assigned to either actual optimizer. No equidistribution is assumed for an admissible block orbit.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Write $\mathcal M(r,p)$ for the set of maximizing phases. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at any exceptional exponent. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
