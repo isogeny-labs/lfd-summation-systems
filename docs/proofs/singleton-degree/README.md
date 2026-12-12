@@ -349,3 +349,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Rigidity outside a maximal suppressed interval](gap-rigidity.md) proves that for every sequence attaining the maximal open interval under the hypotheses of the preceding paper, all other positive heights have infinite local gauge measure. It also gives total variation and lower density estimates at a divergent phase. Independent review is pending.
 
     python3 verify_gap_rigidity.py | diff - gap-rigidity-checks.txt
+
+[Global stability of near-maximal suppressed intervals](gap-stability.md) bounds the outer logarithmic measure of all additional suppressed heights by a constant times the scalar slack. Under both arithmetic tests and for sufficiently small p, the supremum over sequences suppressing the given interval has matching order. Independent review is pending.
+
+    python3 verify_gap_stability.py | diff - gap-stability-checks.txt

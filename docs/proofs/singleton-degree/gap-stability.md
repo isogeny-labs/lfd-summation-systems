@@ -147,3 +147,57 @@ This is the strict comparison of *Capacity* for the enlarged interval. Indeed th
 For precision, the strict construction there uses only (7) with its **original** cutoff $h/2$. The positive margin persists on an open neighborhood of the rotated compact set. The normalized width $\ln(H/h')/p$ is below every corresponding root there, so the margin lemma and alternating placement apply. On that neighborhood at sufficiently large $Q,U$ they cover $h'<M_Q<H$ with two intervals of scaled length $O(U^{-\alpha})$ per period, summable at cost $O(Qg(l_Q U^{-\alpha}))$ by (7). Among denominators in $\mathcal A$, bounded $U$ and phases outside the neighborhood together have finite weight by the first lemma of *Capacity*. Covering all individual superlevels at $h'$ costs $O(w_Q)$ there by geometric summation as in that proof. Outside $\mathcal A$ the maximum is at most $h/2<h'$. Thus the construction gives one sequence making the union of exact level sets in $(h',H)$ null, without assuming convergence at $h'/2$.
 
 This sequence has additional suppressed heights of logarithmic measure at least $\ln(h/h')\ge c_0\Delta(H)/h$. This proves (8). $\square$
+
+# Scalar slack and loss of logarithmic width
+
+The slack in (8) need not be proportional to the missing logarithmic width. Put $e=\ln(H_*/H)>0$ and let $x(t)$ be the signed displacement
+$$
+ x(t)=\ln(m_0 T_j^p/H_*)\in[-p\ell/2,p\ell/2)
+$$
+of a nearest mesh peak. The half-open convention resolves the tie. For fixed parameters, uniformly in $t\in\mathcal K$ as $e\downarrow0$,
+$$
+ \Delta_t(H)\asymp \Delta_t(H_*)+e+
+  \sqrt{(x(t)+e)_+}-\sqrt{x(t)_+}.
+ \tag{10}
+$$
+In particular the two-sided comparison remains valid after taking the infimum of the entire right side over $\mathcal K$. One cannot simply fix a minimizing phase at $H_*$ in the lower bound.
+
+**Proof.** Compare the lengths at $H$ and $H_*$ on the same mesh. A central profile of scale $T$ contributes $T^{-1}W_0(\ln(m_0T^p/H_*))$ at $H_*$, with $e$ added to the argument at $H$. Near the peak, for $y>0$ small,
+$$
+ W_0'(y)\asymp y^{-1/2}.
+$$
+Indeed the deficit at level $m_0 e^{-y}$ is comparable to $y$, each distance to the maximizer is comparable to $\sqrt y$ by the quadratic expansion of *Sharp order of suppressed interval widths*, and the derivative of the profile there has magnitude comparable to $\sqrt y$ by its nonzero second derivative at the peak. Differentiate the two inverse branches. Away from zero on compact positive ranges the derivative of the width stays positive and bounded by strict monotonicity and nonvanishing of both profile slopes. Thus the comparison with $y^{-1/2}$ extends to $0<y\le p\ell$ for fixed parameters. The nearest scale is bounded above and below uniformly, so integrating from $x(t)$ to $x(t)+e$ on positive arguments gives a change comparable to the square root difference, also when both contributions vanish.
+
+For $e<p\ell/4$ the other peaks stay a fixed logarithmic distance from both thresholds. The negative ones remain inactive. On a compact range of scales, each other active term has change $O(e)$ by bounded inverse derivatives. Beyond a fixed scale cutoff, (1) applied on $[H_*/2,H_*]$ bounds each change by $O(eT^{-\alpha})$, summable uniformly. At least one nonnearest term increases by a fixed positive multiple of $e$. For instance take a scale with logarithmic peak displacement in $[2p\ell,3p\ell]$, a compact range away from the peak level in the inverse formula. Summing the changes and adding the nonnegative $\Delta_t(H_*)$ proves (10). $\square$
+
+It follows that
+$$
+ e\ll\Delta(H)\ll\sqrt e .
+$$
+If any minimizing phase at $H_*$ has $x(t)\ne0$, the upper bound improves to $O(e)$. For a singleton phase set, $\Delta(H)$ has order $\sqrt e$ when the upper endpoint is a mesh peak and order $e$ otherwise. More precisely, in the peak case the leading term is $k(0)\sqrt e/T_j$ with error $O(e)$ by the expansion in *Sharp order of suppressed interval widths*. For a general compact phase set (10) accounts for competition between different phases.
+
+## Arithmetic scope
+
+Both singleton behaviors are possible at the level of the conditional arithmetic tests. Fix $\ell$ and a sufficiently large integer $n$, and choose $p=1/(n\ell)$ in the admissible range. With $L=1$, assume the successive convergent denominators satisfy $Q'\ge Q^{Q+1}$ eventually and $\operatorname{dist}(\ln Q,\mathbb Z)\to0$. As shown in *Capacity*, both tests (7) hold, and the unique phase is $\log_b\lambda_0-n\ln(h/m_0)$ modulo one. For abstract continued fractions these conditions can be arranged by rounding the next partial quotient so that $Q'$ is within $Q/2$ of $e^k$ for an integer $k$ with $e^k>2Q^{Q+1}$. Varying $h$ allows any phase. The continuous function $t-D_p(\ell,t)/\ell$ on $[0,1]$ has endpoint difference one by periodicity of the scalar root. Its range therefore includes both integers and nonintegers. At a singleton phase the upper endpoint is a mesh peak exactly when this function is integral. This verifies both alternatives without assigning an arithmetic type to either actual optimizer.
+
+The bounds concern the set of heights suppressed by a prescribed sequence and the supremum over choices satisfying the indicated interval constraint. Under divergence at every positive cutoff, independent uniform first shifts almost surely have no suppressed heights by *Exact positive heights*. Survival means infinite local gauge measure of the exact level set and does not determine membership for a particular second translation. The original recursion uses both shifts zero and shares the normalized limsup at that pair by *Dual sums*. No equidistribution of its prescribed orbit is used.
+
+## Reproducibility
+
+With Python 3.10 or later and assertions enabled, run
+
+    python3 verify_phase_capacity.py | diff - phase-capacity-checks.txt
+    python3 verify_gap_rigidity.py | diff - gap-rigidity-checks.txt
+    python3 verify_gap_stability.py | diff - gap-stability-checks.txt
+
+The new checker tests dilation on a circle with thirteen unit edges, allowing overlapping arcs and wraparound. For 146,952 configurations of an anchor and two other arcs it checks that every exterior vertex meeting the distance and length conditions with enlargement factor three is covered. It also tests 1,800 phase comparisons with competing affine length functions and a fixed slope bound. These are finite checks of the geometric and algebraic steps. The limiting arguments and the profile estimates rely on the proofs above.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ and the approximation parameter $U$ are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
