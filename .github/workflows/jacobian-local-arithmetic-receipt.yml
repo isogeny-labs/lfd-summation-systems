@@ -1,0 +1,52 @@
+name: Jacobian local arithmetic verification
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-local-arithmetic-receipt.yml'
+permissions:
+  contents: read
+jobs:
+  signature:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Frozen local arithmetic checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-local-arithmetic"
+          mkdir -p "$out"
+          src=docs/session-logs/2026-12-10-jacobian-local-arithmetic-check.rs
+          expected=7a89f1ce45c97ff39b6fa32642c765beb30deede
+          git rev-parse HEAD > "$out/head.txt"
+          git hash-object "$src" | tee "$out/source-blob.txt"
+          test "$(git hash-object "$src")" = "$expected"
+          test "$(git rev-parse "HEAD:$src")" = "$expected"
+          sha256sum "$src" > "$out/source.sha256"
+          rustc +1.85.1 --version --verbose | tee "$out/toolchain.txt"
+          status=0
+          timeout 120s rustc +1.85.1 --edition=2021 -O "$src" -o "$RUNNER_TEMP/signature-check" > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$RUNNER_TEMP/signature-check" > "$out/binary.sha256"
+          test "$(git hash-object experiments/ecc2k130-weil-factor/explicit_ppav.json)" = "8b81c7415eafe7dc98d05ba4b84bd616a13b5333"
+          git hash-object experiments/ecc2k130-weil-factor/explicit_ppav.json > "$out/archive-blob.txt"
+          status=0
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/signature-check" experiments/ecc2k130-weil-factor/explicit_ppav.json) > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          sha256sum -c "$out/source.sha256"
+          test "$status" = 0
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-local-arithmetic-receipt
+          path: ${{ runner.temp }}/jacobian-local-arithmetic/
+          if-no-files-found: error
