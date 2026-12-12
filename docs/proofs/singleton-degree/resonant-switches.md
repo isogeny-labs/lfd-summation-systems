@@ -165,3 +165,44 @@ $$
  \tag{10}
 $$
 The subtraction of this linear part matters because $P_k=o(\epsilon)$ need not be $o(\epsilon^2)$.
+
+## All global maximizers see the constraint
+
+Write $H(p,w)=B_p(z+w)$. Use $H^1(p,0)$ as reference value, even when $\delta>0$. By the integral mean value formula applied to (6),
+$$
+ H(p,w)-H^1(p,w)=M(p,w)(E_c-E_2),
+$$
+where $M$ is bounded above and below by positive constants and tends to $G_0'(S_0(y_2))$ whenever $w\to0$. By Section 2 every maximizing offset has $|w|\le a$ for large $j$. On this interval (9), (10) and strict negative regular curvature give, with constants $C,c_1>0$,
+$$
+ H(p,w)-H^1(p,0)
+ \le C\epsilon^2|w|-c_1 w^2+C\epsilon|w|^{3/2}.
+ \tag{11}
+$$
+Here the negative term involving $E_2$ was discarded. At $w=\delta=O(\epsilon^2)$ that term vanishes exactly, and bounded regular curvature and (9)–(10) give a value relative to the reference of at least $-C'\epsilon^4$. Comparison in (11) after division by $\epsilon^4$ shows that every maximizer satisfies $|w|=O(\epsilon^2)$, uniformly in $h$.
+
+Take any sequence $h\to h_0$ in the window. At $w=\epsilon^2 x$, bounded $x$, the normalized difference is
+$$
+ \frac{H(p,\epsilon^2 x)-H^1(p,0)}{\epsilon^4}
+ =\left(-\frac{A^2}{2\kappa}+\kappa Y h\right)x
+   -\frac{\kappa}{2}x^2+A(x_+)^{3/2}+o(1)
+   -C_j(p,x)\frac{P_n}{\epsilon}
+                  \left((\delta/\epsilon^2-x)_+\right)^{3/2}.
+ \tag{12}
+$$
+The error tends uniformly to zero on bounded sets and $C_j$ is bounded above and below by positive constants. Indeed integrate the regular curvature and the first inequality in (9), whose remainder after normalization is $O(P_k/\epsilon)$. The positive term follows from $M E_c$ by (7), and $C_j=M L_2$ at the indicated arguments. The large penalty has been kept exact.
+
+Any limit $x_0$ of rescaled global maximizers must satisfy $x_0\ge (Y-Z)h_0$ by (5), (7) and the comparison at $\delta$. Dropping the penalty bounds the limiting upper value by $\Psi_{h_0}(x_0)$. For each feasible competitor $x$ of (1) use $x_j=\max(x,\delta/\epsilon^2)$ in (12). It tends to $x$ and its penalty is zero. Thus $x_0$ maximizes (1), including when the best competitor is precisely on the boundary.
+
+# Persistence under changes of aspect
+
+Now $X,Y,Z$ in (1) denote their limits at $\rho$. Choose $0<H<X/(Y-Z)$. The lemma shows that for every $|h|\le H$ each limiting maximizer lies in $x\le0$ or $x\ge X$. At $-H$ only the first region occurs and at $H$ only the second. By the compactness just proved, for every sufficiently large $j$ at $r_j$ no rescaled global maximizer for any $|h|\le H$ lies in $[X/3,2X/3]$, and all at the two endpoints are strictly on the respective sides.
+
+Call a parameter a tie across the two regions if there is a maximizing point on each side of $X/2$. The graph of the maximizing offsets over $[-H,H]$ is compact by continuity on $I$. The projections obtained by restricting to $x\le X/2$ and $x\ge X/2$ are therefore closed, nonempty and cover the interval. They intersect by connectedness, giving such a tie. For any sequence of these ties at $r_j$, the only possible limit of $h$ is zero by (1) and (12). The least and greatest rescaled maximizing offsets tend to $0,X$ respectively. Since $|I|<\ell_0/10$ and all maximizing objective values are equal, the phase diameter is exactly the difference of the extreme offsets divided by $\ell_p$. Using (5) and $X(r_j)\to X$ proves $\mathcal D\to1$ for all such ties at the tuned aspects.
+
+We need switches at one fixed aspect along infinitely many indices. Fix a tolerance $\eta>0$ and a minimum index $m_0$. In the chosen open aspect interval, choose a tuned $r_j$ with $j\ge m_0$ large enough for all preceding conclusions and $|\mathcal D-1|<\eta/2$ at every tie across the regions. For perturbations of this aspect **hold the exponent interval fixed**, using the same $p_*,\epsilon,H$ in its parametrization. Use the continuous rescaled coordinate $x=(y-z_j(p,r))/\epsilon^2$. The true normalization in (2) still varies with $r,p$. Throughout a sufficiently small aspect neighborhood the interval remains in $J_j$ and all maximizing offsets remain interior to $I$, by the strict margins and compactness. The forbidden strip and endpoint conditions persist, since an offending sequence would have a limit in the compact maximizing graph at $r_j$.
+
+Here is the detail needed for the diameter, which need not be continuous under loss of maximizers. At the tuned aspects **every pair** of maximizing offsets on opposite sides at a tie has normalized phase distance tending to one, uniformly over ties and pairs. Otherwise along a subsequence the two limits would still have to be $0,X$ by the preceding argument. Choose $j$ above large enough that all these pair distances are within $\eta/2$ of one. Failure of the bound with tolerance $\eta$ arbitrarily close to this fixed $r_j$ would give by compactness a limiting opposite-side maximizing pair there with error at least $\eta$. The strip separates the two limits and the normalized distance for a given pair is continuous since the exponent interval is fixed and positive. This is impossible. Consequently each nearby aspect has a tie by the same connectedness argument, and its extreme pair at that tie gives $|\mathcal D-1|<\eta$.
+
+For each integer $m_0\ge1$ take the union of all open intervals on which every aspect admits such an exceptional exponent for some $j\ge m_0$ with $|\mathcal D-1|<1/m_0$. This union is dense by the construction inside any prescribed open interval. Their intersection is a dense $G_\delta$ by the Baire category theorem, and is uncountable since countable sets are meagre. The construction allows arbitrarily large indices with arbitrarily small errors, so a strictly increasing subsequence yields (2). Here one may fix a common short $I$ from the limiting branch throughout, since the limiting objective is independent of aspect and local smallness thresholds may vary.
+
+For each such fixed aspect, *Sparse exclusions*, Section 3, gives the other subsequence with limit $27/16$ and forces the indices of (2) eventually into its excluded set. By *Generic law*, Section 5, the set of aspects where the generic law does not hold eventually has Hausdorff dimension zero. It contains the constructed intersection. This completes the theorem. $\square$
