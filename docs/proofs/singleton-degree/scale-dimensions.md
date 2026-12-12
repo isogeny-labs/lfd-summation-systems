@@ -38,3 +38,52 @@ $$
  e^{-b-2D}R(u)\le R(uc)\le e^{-a}R(u).
 $$
 The lower bound uses (1) along an extension of $uc$ and the upper bound uses the one-sided contraction directly before taking the supremum. Hence the distance is an ultrametric inducing the product topology. Each cylinder has diameter exactly $R(u)$ since two distinct next symbols are available.
+
+# Pressure and balls on the full shift
+
+Use natural logarithms. For real $s$ put
+$$
+ Q_n(s)=\sum_{u\in A^n} R(u)^s,\qquad
+ P(s)=\lim_{n\to\infty}\frac1n\log Q_n(s).
+$$
+Write $\lambda(\mu)=\int\rho\,d\mu$ for the mean roof of an invariant probability on $X$ and $h_\mu$ for its entropy per shift. We prove
+$$
+ P(s)=\max_{\mu\ \mathrm{invariant\ on}\ X}
+       \{h_\mu-s\lambda(\mu)\}. \tag{2}
+$$
+
+**Existence and cylinder bounds.** Write $L=3D|s|$. The product bounds give
+$$
+ |\log Q_{n+m}-\log Q_n-\log Q_m|\le L .
+$$
+Adding $L$ to the log partition sums makes them subadditive and subtracting $L$ makes them superadditive. Their normalized limits therefore exist and agree, and $|\log Q_n-nP(s)|\le L$. The empty word has radius one. Since $e^{-bn}\le R(u)\le e^{-an}$ for length $n$, for $t>0$ we have
+$$
+ -bt\le P(s+t)-P(s)\le-at .
+$$
+Thus $P(0)=\log|A|$ and there is a unique positive zero $\delta$.
+
+Give words of length $N$ the probabilities $R(v)^s/Q_N(s)$, extend each by any fixed tail and take a weak subsequential limit as $N\to\infty$. On a cylinder $[u]$ of length $n\le N$, summing over suffixes gives mass between $e^{\pm L} R(u)^s Q_{N-n}(s)/Q_N(s)$, where the two signs denote the two bounds. Cylinders are clopen. Thus the limiting probability has masses comparable to $R(u)^s e^{-nP(s)}$ within factors $e^{\pm3L}$. The same comparison with factors $e^{\pm5L}$ holds after any number $j$ of left shifts. Indeed sum over $[vu]$ for $|v|=j$, using the product bound and $|\log Q_j-jP(s)|\le L$. Any weak limit of the Cesàro averages of these shifts is invariant by telescoping and retains these bounds. Use the stationary bilateral extension $\mu_s$ obtained by prescribing each interval's word probabilities from the stationary one-sided law. Consistency on both ends follows from stationarity. We have
+$$
+ e^{-5L} R(u)^s e^{-nP(s)}
+ \le \mu_s([u])\le e^{5L} R(u)^s e^{-nP(s)}. \tag{3}
+$$
+
+**Variational formula.** For any invariant $\mu$ let $H_n(\mu)$ be its length $n$ Shannon entropy. The finite log sum inequality gives
+$$
+ H_n(\mu)+s\sum_{|u|=n}\mu([u])\log R(u)\le\log Q_n(s).
+$$
+By (1) and invariance the sum multiplying $s$ differs from $-n\lambda(\mu)$ by at most $D$. Divide by $n$ and use $H_n/n\to h_\mu$. Conversely, taking negative logarithms in (3) and averaging under $\mu_s$ gives $H_n(\mu_s)=nP(s)+sn\lambda(\mu_s)+O_s(1)$, proving equality in (2). In particular $\delta=\max_\mu h_\mu/\lambda(\mu)$.
+
+**Variable stopping lengths.** Write $c=e^{-b-2D}$. For $0<r<1$ stop each sequence at the first prefix $u$ with $R(u)\le r$. The resulting cylinders form a finite partition, with
+$$
+ cr<R(u)\le r,\qquad
+ \frac{\log(1/r)}b\le |u|\le\left\lceil\frac{\log(1/r)}a\right\rceil .
+ \tag{4}
+$$
+Each cylinder is exactly the closed ball of radius $r$ about any of its members. At $s=\delta$, (3) and (4) give for the one-sided projection of $\mu_\delta$
+$$
+ e^{-15D\delta} c^\delta r^\delta
+ \le\mu_\delta(\overline B(w,r))
+ \le e^{15D\delta} r^\delta .\tag{5}
+$$
+These bounds hold also at $r=1$. The number of stopping cylinders is therefore comparable to $r^{-\delta}$. Distinct stopping cylinders have mutual distances greater than $r$, so every dense subset has both box dimensions equal to $\delta$.
