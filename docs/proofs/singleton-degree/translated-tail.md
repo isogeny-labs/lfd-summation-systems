@@ -151,3 +151,71 @@ $$
  \|H_P-\mathbb E H_P\|_*\ll\mu^{-1/2}.
 $$
 The pointwise bounds (5) and the mean estimate now give (2) by the triangle inequality and the tail comparison. All constants are independent of the location and dimensions of the prescribed box. $\square$
+
+# Uniformity and the sharp condition on the gap
+
+Let $a_\xi=A_\xi(\mathbb R^3)$ and define the conditional discrepancy
+$$
+ \mathcal D_\xi=\sup_B\left|\frac{A_\xi(B)}{a_\xi}-\frac{\nu(B)}{c_b}\right|
+$$
+when $a_\xi>0$, setting $\mathcal D_\xi=1$ when the conditioning event has zero probability. The supremum can be taken with rational endpoints by monotone approximation, so it is measurable. This convention records a missing conditional distribution as a failure of approximation.
+
+**Theorem 2.** Uniformly for $\mu\ge1$ in the range of Theorem 1,
+$$
+ \begin{aligned}
+ \mathbb E_\xi|a_\xi-c_b|&\ll \epsilon+\mu^{-1/2},\\
+ \Pr_\xi(\mathcal D_\xi>C(\epsilon+\delta))&\le
+                  \min(1,C/(\mu\delta^5)),\quad 0<\delta<1,\\
+ \mathbb E_\xi\mathcal D_\xi&\ll\epsilon+\mu^{-1/5}.
+ \end{aligned} \tag{10}
+$$
+In particular along $\epsilon\to0$ the conditional law converges in probability uniformly on boxes **if and only if** $\mu\to\infty$. No speed of divergence is required. The limiting distribution is uniform volume on $\mathcal K$.
+
+**Proof of sufficiency.** The first bound follows from (2) on the full box. All the measures are supported in a fixed bounded cube for small $\epsilon$ by localization. Use lower orthants with corners on a grid of mesh at most $\delta$ in that cube, extending one step past each face. There are $O(\delta^{-3})$ such tests. By (2) and a union bound all their discrepancies in unnormalized mass are at most $C\epsilon+\delta$ except on a set of probability $O(1/(\mu\delta^5))$. Bracket any lower orthant by two grid orthants. Their limiting masses differ by $O(\delta)$ since $\nu$ has bounded density on the cube. This works for open or closed faces, including any atoms of the observed law. Inclusion-exclusion at eight corners now controls all boxes, including the total mass.
+
+For $\epsilon+\delta$ small enough the good set has $a_\xi\ge c_b/2$, so division changes the bound only by a fixed factor. For larger $\epsilon+\delta$ enlarge $C$ using $\mathcal D_\xi\le1$. This proves the probability bound. Integration gives the last estimate of (10). $\square$
+
+In the limiting law the variable $(z+1/\gamma)/(1/\alpha+1/\gamma)$ has density $6s(1-s)$ on $[0,1]$. Given $z$, the other coordinates are independent uniforms on
+$$
+ \left[-\frac{1-\alpha z}{B_i},\frac{1-\alpha z}{A_i}\right],
+ \qquad
+ \left[-\frac{1+\gamma z}{B_j},\frac{1+\gamma z}{A_j}\right].
+$$
+Indeed the area of the rectangular section is proportional to $(1-\alpha z)(1+\gamma z)$. We do not claim optimality of the exponent $1/5$ obtained by the grid argument.
+
+## Necessity for the conditional law
+
+Suppose along a subsequence $\mu\le T<\infty$ while $\epsilon\to0$. Let $J_\xi$ count the integer crossings from the outer union in *Translated minimum*: in the local chart they satisfy
+$$
+ |u(k)-u_b|\le C\epsilon,\qquad \|Y(k)+\xi\|\le C\epsilon ,
+$$
+where $\|\cdot\|$ is distance to an integer. Each point of the lower event lies within $C'\epsilon/\Lambda$ of one of these crossings by the proof of that lemma, increasing the constants if necessary. The expected count is $O((1+\Lambda\epsilon)\epsilon)=O(1+T)$. Thus with probability at least $1/2$ the count is at most a fixed integer $J_0(T)\ge1$ by Markov's inequality.
+
+On this set, if $a_\xi>0$, the conditional law of $z$ is supported on at most $J_0(T)$ intervals of length $2C'/\Lambda$. One such interval must carry mass at least $1/J_0(T)$, whereas its limiting mass is $O(1/\Lambda)$ by bounded density. A box testing only that coordinate gives discrepancy at least $1/(2J_0(T))$ eventually. The same lower bound holds by convention for a missing law. This rules out convergence in probability along the subsequence and proves necessity. In particular even at $\epsilon=t/\sqrt\Lambda$ for a fixed large $t$, the continuous conditional law cannot be the limit in this sense. This argument alone does not rule out convergence of the total mass at every fixed $t$.
+
+## Almost sure conclusions
+
+For a prescribed sequence of deterministic shifts and gaps with $\epsilon_N\to0$ and $\sum_N1/\mu_N<\infty$, we have $a_\xi\to c_b$ and $\mathcal D_\xi\to0$ for almost every single translation reused throughout the sequence. Apply (2) and (10) to each fixed positive rational tolerance and use the first Borel–Cantelli lemma. For varying tolerances $\delta_N\to0$, the corresponding errors are $O(\epsilon_N+\delta_N)$ almost surely if $\sum_N1/(\mu_N\delta_N^5)<\infty$, with power two sufficient for a prescribed box or the total mass. The argument does not require independence across blocks. Exceptional sets can depend on the deterministic choices.
+
+# Directed margins and scope
+
+Run the following comparisons from the proof directory with Python 3.10 or newer and assertions enabled.
+
+    python3 verify_minima.py | diff - minima-checks.txt
+    python3 verify_shrinking_lower_tail.py | diff - shrinking-lower-tail-checks.txt
+    python3 verify_translated_minimum.py | diff - translated-minimum-checks.txt
+    python3 verify_translated_tail.py | diff - translated-tail-checks.txt
+
+The last script repeats the strict slope, velocity and curvature checks of *Translated minimum*. Those use the root and anchor boxes of radius $10^{-14}$ and the $10^{-13}$ scale boxes in *Minima*, with directed integer arithmetic in units of $2^{-240}$. The scale slope magnitudes are between $0.0002$ and $0.0005$, the phase slope magnitudes between $0.0005$ and $0.0018$, and $10<V_i<14$, $6<V_j<8$. Thus $2\mathcal K$ is contained in $|z|\le10000$, $|v|,|w|\le14000$, with slopes of affine section endpoints at most one in magnitude.
+
+Take $C_1=20000$. Eventually the $x$ interval has length at most $560000M$ and $0.0001<\Lambda Y''<0.0004$ by the strict curvature margins. Hence $L=226$ works. We may take $\eta=1/16$, $c=1/1024$ since $\eta^{-2}>226$ and $2cL<1/2$. For the high frequency phases $|a|\le2$ because $\sigma<1$ and section slopes have magnitude at most one. Locally $|f''|/\Lambda<8$ eventually, since the limiting magnitude at $u_b$ is at most $V_i/(2u_b)<7$ by the integral formula in *Shrinking lower tail*. Thus $|u''|<0.01/\Lambda^2$, and for $\Lambda\ge500$ this correction times two is less than half the lower curvature bound. The other eventual comparisons still require sufficiently large $\Lambda$. We give no explicit first block.
+
+## Interpretation
+
+The conditional law concerns the scale sampled with density $1/(u\ln b)$ inside a block after fixing the translation. The probability of a deviation in (2) or (10) concerns the translation itself. The deterministic original has all shifts zero. Its uniform approximation by the unshifted model has error $O((\ln\Lambda)^2/\Lambda)$ by *Quantitative outer-scale convergence*, but no metric assertion here locates zero outside the exceptional sets.
+
+With $t=\ln(\beta A/p_0)$, where $p_0$ is the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. This analysis gives no simultaneous growth result for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, *Critical* gives vanishing mean absolute scaled error for each prescribed profile under independent selection of accepted spaces on the fixed curve with zero offsets. A fraction tending to one of ordered tuples have distinct members and vanishing error. The shift law gives no distribution on exceptional tuples. With $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and $d=0=o(a_{\rm in})$ for sampling, each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Each sibling extends its parent, contains the common seed, preserves the prescribed unrestricted solution orbit and can become the next parent.
+
+For each sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are exactly pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ in every binary basis and monomial order. Independent mathematical review is pending.

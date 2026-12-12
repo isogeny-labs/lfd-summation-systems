@@ -257,3 +257,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Typical block minimum under one phase translation](translated-minimum.md) proves uniform two-sided small-gap bounds and a log-free miss bound. Every fixed quantile is of order Λ⁻¹ᐟ², and the almost sure exponent for a single shift reused across blocks is −1/2. The unshifted orbit remains separate. Independent review is pending.
 
     python3 verify_translated_minimum.py | diff - translated-minimum-checks.txt
+
+[Conditional lower tail under one phase translation](translated-tail.md) gives a weak second-moment bound for each prescribed box. As ε shrinks, the conditional distribution converges uniformly over boxes in probability exactly when Λε² tends to infinity, with a missing conditioning event counted as failure. This does not locate the zero shift. Independent review is pending.
+
+    python3 verify_translated_tail.py | diff - translated-tail-checks.txt
