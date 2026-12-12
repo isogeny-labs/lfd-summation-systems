@@ -221,3 +221,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Sharp modulus of the corrected density derivatives](derivative-modulus.md) finds eleven centers for ratio two and ten for ratio four. Ten contributions arise when a switch meets a vertical maximum on another level. The sixth and seventh price contact still uniquely determines the moduli for sufficiently short distances. Independent review is pending.
 
     python3 verify_derivative_modulus.py | diff - derivative-modulus-checks.txt
+
+[Complete analytic classification of the two densities](analyticity.md) proves that the ratio-two and ratio-four densities have exactly 20 and 19 interior failures of real analyticity. Eight additional locations come from crossings of switches on different levels. Both endpoints extend analytically from the interior. The [catalogue](analyticity-checks.txt) lists ordered centers and signed coefficients with rational error radii. Independent review is pending.
+
+    python3 verify_analyticity.py | diff - analyticity-checks.txt
