@@ -102,8 +102,11 @@ def main():
     title = 'Last fall degrees of elliptic curve summation systems: machine-checked bounds and exact values'
     check('PDF title metadata', re.search(r'^Title:\s+(.+)$', info, re.M).group(1) == title)
     check('PDF uses A4 or US letter pages', bool(re.search(r'^Page size:.*\((A4|letter)\)', info, re.M)))
-    check('submission sheet page count', re.search(r'\((\d+) pages\)', sheet).group(1) ==
-          re.search(r'^Pages:\s+(\d+)$', info, re.M).group(1))
+    sheet_pages = re.search(
+        r'^\| Content \| `\.\./curve-lfd-bounds\.pdf` \((\d+) pages\b', sheet, re.M)
+    pdf_pages = re.search(r'^Pages:\s+(\d+)$', info, re.M)
+    check('submission sheet page count', bool(sheet_pages and pdf_pages and
+          sheet_pages.group(1) == pdf_pages.group(1)))
     first_page = subprocess.check_output(['pdftotext', '-f', '1', '-l', '1', str(pdf), '-'], text=True)
     check('author and contact on first page', 'Adam Buran' in first_page and
           'adam@isogenylabs.io' in first_page and '@gmail.com' not in first_page)
