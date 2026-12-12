@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
-- [ ] Attainable critical profiles and worst-case gaps (Codex, started 2026-12-12, branch research/singleton-attainable-profiles-20261212)
+- [ ] Attainable critical profiles and worst-case gaps (Codex, started 2026-12-12, branch research/singleton-attainable-profiles-20261212, draft PR #542)
 - [x] Critical pool sizes and the recovery criterion (Codex, started 2026-12-12, branch research/singleton-critical-pool-20261212, draft PR #541)
 - [x] Occupancy and rounding in pooled geometric samples (Codex, started 2026-12-12, branch research/singleton-pool-occupancy-20261212, draft PR #540)
 - [x] Optimal subsampling from pooled geometric spaces (Codex, started 2026-12-12, branch research/singleton-pooled-selection-20261212, draft PR #539)
