@@ -161,3 +161,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Sharp large-pool limit of worst critical gaps](large-pool.md) reduces the phase search to exact fills, then classifies moving Poisson cutoffs on adjustable towers. It gives a two-variable maximum for the iterated limit of β M/p, with a rational witness above 0.2175 and an integer upper bound below 0.2176. Independent review is pending.
 
     python3 verify_large_pool.py | diff - large-pool-checks.txt
+
+[Uniqueness and first correction for the worst critical gap](maximizer.md) certifies the unique limiting optimizer and the strictly partial sixth replacement group. It derives the positive first correction, the next logarithmic term and localization of maximizing integer cutoffs on adjustable towers. Independent review is pending.
+
+    python3 verify_maximizer.py | diff - maximizer-checks.txt
