@@ -105,3 +105,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Joint counts along Frobenius orbits](frobenius.md) gives a growing-target estimate for selected spaces. It accounts for linear dependencies of target labels and overlaps of conjugate lists, and shows why invariance of the input space under a nontrivial shift would prevent the proposed comparison. Independent proof review remains pending.
 
     python3 verify_frobenius.py | diff - frobenius-checks.txt
+
+[Bounds on the number of shifts](threshold.md) uses a pooled collision estimate and a finite support obstruction. The bounds have order n/a when the number a of additional input masks diverges and the number of additional target masks is o(a). The leading constant remains open, and the proof awaits independent review.
+
+    python3 verify_threshold.py | diff - threshold-checks.txt

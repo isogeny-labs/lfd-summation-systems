@@ -110,3 +110,82 @@ $$
  \mathbb E_U(P(J)-Q(J))^2\le3\zeta. \tag{5}
 $$
 We use (5) once per pattern for the tail. Both estimates follow directly from the bounded event comparisons, with no factor for the number of atoms.
+
+# One completion for all shift sets and patterns
+
+For each cell put
+$$
+ b=\left\lceil k/2+g/(8a)\right\rceil,\qquad J=\{v: |v|>b\}.
+$$
+The number $D_b$ of vectors with total at most $b$ in $kp$ coordinates satisfies
+$$
+ \log_2 D_b=\log_2\binom{kp+b}b
+ \le b\log_2(e(1+kp/b))
+ \le ak+g/4+o(g_0). \tag{6}
+$$
+Indeed $k/b\le2$, so the logarithmic factor is at most $2a+O(1)$. The rounding and remaining terms cost $O(a+n/a)=o(g_0)$. Allowing coordinates of zero mean only enlarges this bound.
+
+Under $Q$ the total has mean $\mu=k/2$. For $x>0$ the Poisson upper-tail estimate is $\Pr(V\ge\mu+x)\le\exp(-x^2/(2(\mu+x)))$. It follows from the exponential moment bound with exponent $-(\mu+x)\log(1+x/\mu)+x$, integrating $\log(1+y/\mu)\ge y/(\mu+x)$ for $0\le y\le x$. Take $x=g/(8a)$. Since $\mu+x\le n/a$,
+$$
+ Q(J)\le\exp(-g^2/(128an)). \tag{7}
+$$
+This deterministic bound is applied separately to each reference law after selecting the space. No union bound on the Poisson tails is required.
+
+By (4), (5) and Markov's inequality, for fixed $I,\mathbf z$ the probability of
+$$
+ \|P-Q\|_2^2+|P(J)-Q(J)|^2>2^{-n/2+h+g/8} \tag{8}
+$$
+is at most $2^{-h-g/8+o(g_0)}$. For a fixed $I$ there are $2^h$ patterns. The number of shift sets is bounded by
+$$
+ \sum_{1\le k\le n/(2a)}\binom Nk
+ \le 2^{O((n/a)\log a+\log n)}=2^{o(g_0)}
+$$
+using $\binom Nk\le(eN/k)^k$, $N\le n$ and $a\to\infty$. The probability that (8) occurs in any eligible cell is at most $2^{-g_0/8+o(g_0)}=o(1)$.
+
+For such a completion, Cauchy–Schwarz bounds the sum of absolute errors off $J$ by
+$$
+ \sqrt{D_b}\,\|P-Q\|_2
+ \le 2^{(ak+g/4-n/2+h+g/8+o(g_0))/2}
+ =2^{-5g/16+o(g_0)}\le 2^{-g/4}
+$$
+for all sufficiently large steps. The absolute tail event error is at most $2^{(-n/2+h+g/8)/2}\le2^{-7g/16}$. The sum of absolute errors inside $J$ is bounded by this event error plus $2Q(J)$. Taking half the combined sum and restoring the starts removed in (3) gives (1). This proves the quantitative estimate. Even at $g=g_0$, the exponent $g^2/(128an)$ is at least $n/(128a^2)$, which diverges.
+
+# Selection and the scale of the transition
+
+The simultaneous estimate was proved before imposing the other high-probability requirements of *Frobenius*. Intersecting with those events and preservation of the prescribed unrestricted solution orbit leaves a fraction $e^{-1/2}+o(1)$ by *Frobenius*, Section 6. There are at least $2^{(m-r)m}$ completions by taking graphs of linear maps from an $(m-r)$-space into a complementary $m$-space in $F/W$. This gives the stated count and permits the next step from each selection. The new family can therefore be chosen within the earlier family. This argument does not enlarge the range of shifts for a previously fixed arbitrary completion.
+
+In particular the degree dichotomy of *Conditioned*, Section 5, still holds separately for every coefficient pair $b,c\ne0$ and every translate of each input. With the target specialized, intersect the Boolean rule on label pairs with $u_0+v_0=\operatorname{Tr}(b/c^2)$. If empty, the unit is derivable through degree $2(a+1)+1$. Otherwise the affine consequences through the earlier cap are the pullbacks of the affine forms vanishing on the compatible labels, and obtaining a reduced Boolean Gröbner basis requires iterative degree $\Omega((n/\log n)^{1/3})$ in every binary basis and order. This uses the same filtered-algebra result and span estimate as before. No additional degree hypothesis enters (1) or (2).
+
+## When the target has fewer masks
+
+Suppose $d=o(a)$. For every $I$ of size $k=O(n/a)$ we have $h\le1+kd=o(n)$. Each attainable cell then has
+$$
+ \log_2 L=n-h-1+o(1).
+$$
+Consequently, for each fixed $0<\xi<1/2$ the following statements hold as $n$ grows.
+
+- If $k\le(1/2-\xi)n/a$, every shift set and attainable pattern has distance tending uniformly to zero on the selected spaces. Use (1) with $g\ge\xi n/2$ eventually.
+- If $k\ge(1+\xi)n/a$, every populated cell has distance tending uniformly to one on **every** space, by (2) and $L\le2^n$. At $k=\lceil(1+\xi)n/a\rceil$ all attainable cells are populated. This size is available since $N=n/f$ and $a\to\infty$ with fixed $f$.
+
+For example, fix $0<\epsilon<1$ and for a given space let $K_\epsilon$ be the largest integer at most $N$ such that the distance is at most $\epsilon$ for every shift set of size one through $K_\epsilon$ and every populated pattern. The selected spaces satisfy
+$$
+ \frac12\le\liminf\frac{aK_\epsilon}{n}
+ \le\limsup\frac{aK_\epsilon}{n}\le1 .
+$$
+The upper bound holds for arbitrary sequences of spaces. This proves the order $n/a$ and leaves the sharp leading constant open. $\square$
+
+# What the bounds measure
+
+The sufficient condition spends $ak+o(n)$ bits on the typical count vectors and $h$ bits on the simultaneous choice over patterns. The second moment available from the plane comparison has size at most $2^{-n/2+o(n)}$ for $k=O(n/a)$. This is the source of the factor $1/2$ in the sufficient condition. The obstruction instead counts the actual number of sampled starts and uses that for $k$ of order $n/a$, typical product atoms have mass at most $2^{-(1-o(1))ak}$ by the same lower-tail argument with $\gamma\to0$ and $k\gamma^2\to\infty$. It does not show failure at the smaller constant.
+
+All deterministic maps of the vector inherit the total variation upper bound. For ordered Boolean rules including diagonals, at most $kM$ starts can be affected, since a nonzero diagonal coordinate $x$ fixes the target to $x^2+b_0/x^2$. This adds at most $kM/L$ to the error. Absolute error tending to zero need not give relative error for rare simultaneous singleton events at this larger scale. The earlier relative estimate in *Frobenius* remains in its stated range.
+
+The lower comparison is for selected spaces along a sparse field tower. The earlier degree claims depend on manuscripts still awaiting independent review. The support bound alone applies to any empirical law on at most $L$ vectors with the stated reference distribution.
+
+# Reproducible checks
+
+Run `python3 verify_threshold.py | diff - threshold-checks.txt` with Python 3.10 or newer and assertions enabled in the manuscript directory. The field of order 64 uses modulus 0x43, the curve has $A_2=0$, $b_0=1$, and coefficients $(1,16)$ and $(1,2)$ define the input and target labels.
+
+Remove short orbits and targets hitting the seed spanned by 1 as in Section 3. There are 18 full-orbit starts. For the first one, two and three consecutive shifts, the checker uses respectively 4, 8 and 13 populated cells among these starts. It tests every cell on all 155 three-dimensional completions. For each of the resulting 3,875 histograms, it keeps count vectors of total at most two and collapses the remaining tail to a single outcome.
+
+The reference masses on that finite alphabet are affine polynomials in $t=\exp(-k/2)$ with rational coefficients. After clearing denominators, the checker compares all three coefficients of the squared distance with the two-draw collision formula by exact integer arithmetic. It also checks the reference subtotals by total multiplicity, the binomial configuration count, the maximum atom estimate and overlap counts. Three numerical examples of the exponent inequalities include 36 support comparisons. These finite checks exercise identities in the proof. They do not test the existence of the asymptotic tower or resolve the leading constant.
