@@ -1,4 +1,4 @@
-We study a free fractional model with countably many independently adjustable contacts. On the positive axis the sum is locally finite. At its accumulation point even continuity initially requires justification.
+Every sequence of weights at least 128 admits a unique placement of the contacts and a unique slope giving one global maximum in each open piece. The maxima accumulate at zero, itself a global maximum. We bound the errors of finite approximations and determine exactly when the derivative is Hölder continuous near zero.
 
 # What an infinite tie forces at zero
 
@@ -203,3 +203,33 @@ For a bounded-error expression in (8), compute $L_n$ using the first $n+1$ weigh
 * For $W_i=128+i$, $w_i/L_{i-1}\to0$ and $\alpha_*=1/2$ without attainment. Constant weights attain $1/2$.
 * Fix $0<\theta<1/2$, set $c=(1-2\theta)/(2\theta)>0$, and prescribe $w_i=\max(\log128,c S_{i-1})$, starting at $S_0=0$. Eventually $S_i$ grows geometrically, so $w_i/L_{i-1}\to c$. The exponent is $\theta$, attained by (8)–(9). Replacing $c S_{i-1}$ by $c S_{i-1}+i^2$ preserves the limit but violates (8). In contrast, adding just $c(i-1)\log2$ preserves attainment even though replacing $L_{i-1}$ by $S_{i-1}$ in (8) would predict failure.
 * Taking $w_i=\log128+S_{i-1}^2$ gives $w_i/L_{i-1}\to\infty$. The derivative is continuous but has no positive Hölder exponent at zero.
+
+# Certified infinite prefixes
+
+Run with Python 3.10 or later and assertions enabled in the proof directory.
+
+    python3 verify_uniform_ties.py | diff - uniform-ties-checks.txt
+    python3 verify_infinite_ties.py | diff - infinite-ties-checks.txt
+    python3 verify_infinite_ties.py --csv infinite-ties.csv
+
+The checker uses the rational interval certificate of *Uniform threshold* for each $n=48$ finite tuning. The three prescriptions are constant $128$, alternating $128,2^{32}$ starting at $128$, and growing $W_i=2^{7+i}$. The same certificates hold for **every** continuation of each 48-weight prefix with weights at least 128. The CSV gives the normalized slopes $A_i$, normalized positions $v_i$, products $P_i$, contacts $b_i$ for $i\ge1$ and positions $y_i$ through stage 20. Some positions are smaller than $10^{-480}$, so the scientific notation should be preserved when loading the table.
+
+For $0\le i\le20$, $d_i\le2^{-143}$. The finite solver checks a slope error below $2^{-120}$ and a stationary point error below $2^{-124}$ at the proposed slopes. Thus the total error for the slopes is bounded by $e_i=2^{-120}+d_i$, and for $v_i$ by $f_i=6e_i+2^{-124}$. The products and positions are reconstructed by exact rational arithmetic from the decimal candidates. The final conversion to text is checked to relative error below $2^{-140}$. The resulting absolute log errors for $P_i,b_i,y_i$ are bounded by $6i e_i+2f_i+2^{-139}$ since the normalized positions exceed $1/2$. At the precision saved in the CSV the 63 rows have absolute errors below $2^{-119}$ in $A_i$ and $2^{-116}$ in $v_i$, with log errors below $2^{-112}$ in the other computed columns.
+
+## Scope
+
+This is a theorem for independent contacts on the nonnegative half-line. The finite terminal problem on the whole real line is used for approximation. The countable set of tied positions is not a claim about any particular original mesh. The scalar phase problem at $\tau=p$, $\beta=0$ retains the bounds in *Global phase multiplicity and nested scales*. Full spectrum for the square and the number of exceptional exponents in a mesh window are separate questions. No aspect or arithmetic type is assigned to either actual optimizer. No equidistribution is assumed on an admissible block orbit.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Write $\mathcal M(r,p)$ for the set of maximizing phases. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at any exceptional exponent. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
