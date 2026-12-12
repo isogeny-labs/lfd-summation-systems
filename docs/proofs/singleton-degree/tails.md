@@ -144,3 +144,119 @@ $$
 Adding this mass proves the weak-tail assertion. $\square$
 
 For example let $\tau=1$, $a=\lfloor n^{0.03}\rfloor$ and take the real threshold $\ell=kc_0+b\lfloor k/2\rfloor$. Then $w\to0$ and $Q(r=0)\to1$, since $k\mathbb ER=O(k/s^2)=o(1)$ and a positive remainder is at least one. The strict and weak tails differ by asymptotically $1/\sqrt{\pi k}$. This example concerns a real reference threshold, without requiring it to be the logarithm of a geometric sample size.
+
+# How close is the cutoff to the conditional lattice?
+
+Let $v_R=\operatorname{Var}R$ and $\Delta=\operatorname{dist}(kc_0-\ell,b\mathbb Z)$. The estimates in *Periodic*, Section 5, give
+$$
+ v_R\sim\begin{cases}1/s&(\tau=0),\\1/(2s^2)&(\tau=1),\end{cases}
+ \qquad \mathbb ER=O(v_R).
+$$
+We first compare the probabilities of $R=0$ and $R=1$. Since $R$ when positive is at least one, $\Pr(R>0)\le\mathbb ER$. In class zero exactly one occurrence at an equal mark with all other counts zero gives $R=1$ with event probability $e^{-1/2}/s$. In class one exactly two occurrences at one mark and zero elsewhere has probability $e^{-1/2}/(2s^2)$ and also gives $R=1$. Thus $\Pr(R=1)\asymp v_R$ uniformly.
+
+## Many shifts with residual information
+
+Reveal the shifts with $R\notin\{0,1\}$ and their remainders. The number $h$ of remaining shifts is at least $k/2$ except with probability $e^{-\Omega(k)}$. Conditional on this information, $J-\ell$ modulo $b$ is a fixed real translate of a binomial variable of parameters $h$ and $p_*=\Pr(R=1\mid R\in\{0,1\})\asymp v_R$. Here the terms $bN$ vanish modulo $b$ even when $N$ and $R$ are dependent.
+
+For $h\ge k/2$ each residue probability is at most
+$$
+ \frac1b\sum_{j=0}^{b-1}\exp\left(-2hp_*(1-p_*)\sin^2(\pi j/b)\right)
+ \le C\left(\frac1b+\frac1{\sqrt{k v_R}}\right).
+$$
+The first inequality is cyclic Fourier inversion with the modulus bound for a Bernoulli variable. For the second, use symmetry, $\sin(\pi j/b)\ge2j/b$ for $0\le j\le b/2$ and bound the decreasing Gaussian sum by its integral. For every real translate the sum of $2^{-\operatorname{dist}(x,b\mathbb Z)/2}$ over the $b$ consecutive unit-spaced residues is bounded by an absolute constant, by geometric summation on the two sides of a nearest residue. Consequently
+$$
+ \eta\le C\left(b^{-1}+(kv_R)^{-1/2}\right)+e^{-\Omega(k)}. \tag{7}
+$$
+
+## Few shifts with residual information
+
+The distance to $b\mathbb Z$ is 1-Lipschitz and $J-\ell$ modulo $b$ equals $kc_0-\ell+\sum_i R_i$ modulo $b$. For $\Delta>0$, on $\sum_iR_i\le\Delta/2$ the distance is at least $\Delta/2$. By Markov's inequality,
+$$
+ \eta\le 2^{-\Delta/4}+2k\mathbb ER/\Delta.
+$$
+In the other direction the event that every remainder vanishes gives
+$$
+ \eta\ge 2^{-\Delta/2}\Pr(R=0)^k
+ \ge 2^{-\Delta/2}\exp(-C k v_R)
+$$
+eventually. If $k v_R+\Delta$ fails to tend to infinity, the last display bounds $\eta$ away from zero on a subsequence. If the sum tends to infinity, every subsequence has a further subsequence with $kv_R\to\infty$, or one with $kv_R$ bounded and $\Delta\to\infty$. Both give $\eta\to0$ by the two upper bounds. This proves (3).
+
+## Mass within a bounded number of bits
+
+We shall use
+$$
+ W_\ell:=\mathbb E_Q 2^{-|J-\ell|/2}
+ \le C\eta/\sqrt k+e^{-\Omega(k)}. \tag{8}
+$$
+Condition as in Section 2. When $m_0\ge k/2$ bound each conditional atom by $C/\sqrt k$. Over the entire lattice $C_{\mathcal A}+b\mathbb Z$ the weights sum to at most
+$$
+ \frac{2}{1-2^{-b/2}}\,2^{-\operatorname{dist}(C_{\mathcal A}-\ell,b\mathbb Z)/2}.
+$$
+This follows by summing each half-line from its nearest lattice point. The distance equals the distance defined with $J$ for every outcome of that conditional law. Average this estimate and include the exceptional probability to obtain (8).
+
+# Geometric comparison near the sampling threshold
+
+Set $\ell=\log_2 L$. Draw a uniform completion of the common seed as in *Entropy*. Write $q_v=Q(v)$, $P_v=P_U(v)$ and $p_v=P'(v)$ for the empirical subprobability retaining only good starts with denominator $L$. Such starts have full orbit, avoid solutions in the seed, have no live deletions in the separate thinning and have internally direct contained planes. Then $p_v\le P_v$ and $Lp_v$ is an integer. By *Geometric*, (2), and the bound for deleted mass,
+$$
+ \|\mathbb E_U P'-Q\|_1+\mathbb E_U\sum_v(P_v-p_v)
+ \le 2^{-n/2+o(n)}.
+$$
+This also bounds $\|\mathbb E_U P_U-Q\|_1$ by the triangle inequality. On the reference support put $C=\{\lceil0.45k\rceil\le |v|\le k\}$, where $|v|$ is the total count. Both $Q(C^c)$ and $\mathbb E_U P_U(C^c)$ are $e^{-\Omega(k)}$ by the Poisson tails and marginal estimate. By *Entropy*, (1), uniformly over deterministic subsets $A\subseteq C$ with a common $\delta=e^{-\Omega(k)}$,
+$$
+ \begin{aligned}
+ \mathbb E_U\sum_A p_v(Lp_v-1)&\le L\sum_A q_v^2+\delta,\\
+ L\mathbb E_U\sum_A (p_v-q_v)^2&\le Q(A)+\delta .
+ \end{aligned} \tag{9}
+$$
+
+## Heavy atoms
+
+For integers $j\ge0$ let $C_j=\{v\in C:2^j\le Lq_v<2^{j+1}\}$ and $u_j=Q(C_j)$. Since $|C_j|\le L2^{-j}u_j$, (9) and Cauchy–Schwarz give
+$$
+ \mathbb E_U\sum_{C_j}|p_v-q_v|\le 2^{-j/2}\sqrt{u_j(u_j+\delta)},
+ \qquad
+ \mathbb E_U\sum_{C_j}\frac{(p_v-q_v)^2}{q_v}\le 2^{-j}(u_j+\delta).
+$$
+Use $\sqrt{u_j(u_j+\delta)}\le u_j+\delta$ and retain the actual masses in the sum. Indeed $\sum_j2^{-j/2}u_j\le\sqrt2 W_\ell$. Thus both expected sums over all heavy atoms in $C$ are $O(W_\ell+\delta)$. This controls the expected total deficit $\sum(q_v-P_v)_+$ there since $P_v\ge p_v$. It also controls the expected weighted information error on these atoms by
+$$
+ p_v|\log_2(p_v/q_v)|\le(\log_2 e)\left(|p_v-q_v|+(p_v-q_v)^2/q_v\right),
+$$
+with zero on the left at $p_v=0$.
+
+## Rare atoms
+
+Let $A=\{v\in C:Lq_v<1\}$. The deficit there equals $Q(A)$ minus the reference mass of occupied atoms, since $P_v>0$ implies $P_v\ge1/L>q_v$. The expected occupied reference mass is bounded by
+$$
+ \sum_A q_v L\mathbb E_U P_v
+ \le L\sum_A q_v^2+\|\mathbb E_U P_U-Q\|_1
+ \le W_\ell+2^{-n/2+o(n)} .
+$$
+The last inequality uses $Lq_v=2^{\ell-J(v)}<1$ on $A$. The information error for the subprobability at a positive atom in $A$ is $\log_2(Lp_v)$. By the first line of (9) its expected weighted sum is at most $(\log_2 e)(W_\ell+\delta)$.
+
+## Full laws
+
+Since $d_{\rm TV}(P_U,Q)=\sum_v(q_v-P_v)_+$, combining the heavy and rare estimates with $Q(C^c)$ gives
+$$
+ \mathbb E_U|d_{\rm TV}(P_U,Q)-Q(J>\ell)|
+ \le O(\eta/\sqrt k)+e^{-\Omega(k)}
+$$
+by (8). For the information estimate, *Entropy*, Section 3, bounds the cost of restoring the deleted observations and including $C^c$ by
+$$
+ (\ell+\log_2 e)\sum_v(P_v-p_v)+\ell P_U(C^c)
+$$
+since both empirical and clipped information lie in $[0,\ell]$ on the empirical support. Its expectation is exponentially small in $k$. Therefore
+$$
+ \mathbb E_U\mathbb E_{P_U}|-\log_2 P_U-\min(J,\ell)|
+ \le O(\eta/\sqrt k)+e^{-\Omega(k)} .
+$$
+By *Entropy*, (4), for $g=\min(J,\ell)$ and $g=(J-\ell)_+$, the expectation of $|\mathbb E_{P_U}g-\mathbb E_Qg|$ is $e^{-\Omega(k)}$. This uses the earlier second moment estimate for the unbounded information. Consequently the expected absolute errors of both entropy loss and forward relative entropy from $\mathbb E_Q(J-\ell)_+$ have the same bound as the displayed clipping error.
+
+## Simultaneous selection
+
+Sum the three absolute errors for total variation, entropy loss and forward relative entropy over settings, multiplying by the corresponding $\sqrt k$ before summing. The expected sum is $O(\sum\eta)+D e^{-\Omega(k_{\min})}=o(1)$, where $k_{\min}$ is the smallest shift count. Markov's inequality at the square root of this expectation gives a common event of probability $1-o(1)$ with all scaled errors $o(1)$, with the zero-expectation case immediate. The uniform reference estimate (5) of *Periodic* now gives (2).
+
+Since $\log_2 D=O(a)$, the family meets the size hypothesis of *Geometric*. Intersecting the preceding geometric selections and preservation of the prescribed orbit leaves a fraction $e^{-1/2}+o(1)$ of completions. The graph count in the quotient by the seed of dimension $r_0=O(n^{0.96})$ gives at least $2^{m(m-r_0)}$ possible completions before selection. This proves abundance and permits nesting.
+
+The degree dichotomy of *Conditioned* remains valid. For arbitrary offsets and nonzero coefficients $b_*,c$, specialize the target and intersect the allowed input labels with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection gives a unit through degree $2(a+1)+1$. Otherwise the prior affine consequence description through the cap and iterative Boolean degree lower bound $\Omega((n/\log n)^{1/3})$ for a reduced basis hold for every binary basis and monomial order. The sampling estimates use the fixed curve and zero offsets. $\square$
+
+The condition (3) characterizes vanishing of the particular bound $\eta$. It does not prove that the geometric estimates fail when $\eta$ stays positive. The strict-tail result still holds there, but geometric errors from atoms near the cutoff are not determined to smaller order. Independent review of the geometric and degree arguments remains pending.
