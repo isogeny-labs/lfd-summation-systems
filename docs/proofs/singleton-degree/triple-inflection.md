@@ -105,3 +105,72 @@ $$
  u_1<\beta<u_2<\gamma<a<u_3 . \tag{5}
 $$
 This proves the theorem. $\square$
+
+# The geometry forced by a triple
+
+All statements below are conditional on a sequence of triples. Set
+$$
+ \begin{aligned}
+ m&=a-u_2,\qquad x=(u_3-a)/m,\qquad z=(\gamma-u_2)/m,\qquad
+ x_*=\sqrt2-1,\\
+ \sigma&=(\lambda/c)^{2/3},\qquad d=a-\beta,\qquad e=\beta-u_1,\qquad
+ L_p=\lambda/(c m^{3/2}).
+ \end{aligned}
+$$
+In particular $0<z<1$, $x>0$ and $d>m>0$. We will prove
+$$
+ \begin{aligned}
+ \operatorname{dist}(x,[x_*,1/2])&=o(1),&
+ z&=\frac{(1-2x)(1+x)}{2(1-x)}+o(1),\\
+ L_p\sqrt z&=(1-x^2)/3+o(1),&
+ m&=O(\sigma),\quad d\asymp\sigma,\quad e=O(d^4/\Lambda^2).
+ \end{aligned}\tag{6}
+$$
+The ratio $m/\sigma$ can have zero as a formal limit in these equations. We treat that possibility separately.
+
+## The two right positions
+
+Stationarity gives $F'(u_3)=0$ and $F'(u_2)<0$ by (3). On the shrinking interval of interest $F''(v)=(c+o(1))(a-v)$ by (2). Integration from $a$ to each stationary position of $\Psi$ gives
+$$
+ F'(a)=(c+o(1))m^2x^2/2,\qquad F'(u_2)=F'(a)-(c+o(1))m^2/2.
+$$
+Thus $x\le1+o(1)$ before any use of the tie equation. For bounded $y$,
+$$
+ \frac{F(a+my)-F(a)}{c m^3}
+ =\frac{x^2 y}{2}-\frac{y^3}{6}+o(1)
+ \tag{7}
+$$
+uniformly by the same integration. At $u_2$ use (3) in the derivative identity first. This gives $3L_p\sqrt z=1-x^2+o(1)$ and hence $L_p\sqrt z=O(1)$. The penalty in the value identity can therefore also be estimated with an absolute $o(1)$ error after scaling, even if $L_p$ diverges. By (7) at $-1,x$ we get
+$$
+ L_p z^{3/2}=(1-2x)(1+x)^2/6+o(1).
+$$
+This forces $x\le1/2+o(1)$, so $L_p\sqrt z$ is bounded below by a positive constant. Division gives the formula for $z$ in (6) and $L_p\gg1$ gives $m=O(\sigma)$. Finally $W''(u_2)<0$ and (3) imply $4z\le1-x^2+o(1)$ after multiplying by $z/(cm)$. Substituting the formula for $z$ gives $x^2+2x-1\ge-o(1)$. This proves the first three assertions of (6).
+
+## The left position and the scale of the boundary
+
+By $W''(\beta)>0$ and (3),
+$$
+ (c+o(1))d>(1+o(1))\frac{3\lambda}{4\sqrt{\gamma-\beta}} .
+$$
+Since $\gamma-\beta<d$, this gives $d\gg\sigma$. If $d/\sigma\to\infty$ on a subsequence, then $m=o(d)$. Integration of (2) with $F'(a)=O(m^2)$ yields
+$$
+ F(\beta)-F(u_3)\sim c d^3/6 .
+$$
+But $F(\beta)-W(\beta)=O(\lambda d^{3/2})=o(d^3)$, contradicting $\Psi(\beta)=W(\beta)\le F(u_3)$. This proves $d\asymp\sigma$. The same curvature inequality now yields $\gamma-\beta\asymp d$.
+
+By (3) and (5), $0<-W'(\beta)=O(d^2+\lambda\sqrt d)=O(d^2)$. On $[u_1,\beta]$ the upper bound $W''\le O(1)$ follows from (2)–(3). Thus (4) and stationarity give
+$$
+ \Lambda\sqrt e\le -W'(u_1)\le -W'(\beta)+O(e).
+$$
+Absorb the error as $\sqrt e/\Lambda\to0$ to obtain the last estimate in (6). Strict concavity on the left now gives
+$$
+ 0<F(u_3)-W(\beta)=\Psi(u_1)-\Psi(\beta)
+ \le -W'(\beta)e=O(d^6/\Lambda^2)=o(d^3).
+ \tag{8}
+$$
+In fact $W''>0$ throughout $[u_1,\beta]$ by strict decrease to $W''(\beta)>0$ there. Thus (4) gives the relative refinement
+$$
+ e\sim\frac{4 W'(\beta)^2}{9\Lambda^2}
+ \tag{9}
+$$
+even if the boundary slope is $o(d^2)$. Indeed the upper bound for $W''$ first gives $e=O(W'(\beta)^2/\Lambda^2)$ and then $W'(u_1)\sim W'(\beta)$.
