@@ -365,3 +365,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Maximum width over all phases](phase-maximum.md) proves that the largest normalized width occurs at the smallest admissible spacing for sufficiently small p. The leading maxima are in (2.21164089273, 2.21164089274) for base two and (1.58360685388, 1.58360685389) for base four. The expansion includes the moving spacing and the base-four tie. Independent review is pending.
 
     python3 verify_phase_maximum.py | diff - phase-maximum-checks.txt
+
+[Switching of the maximizing phase in base two](phase-switches.md) proves that every fixed nondegenerate central rectangle has infinitely many exceptional exponents tending to zero with multiple global maximizing phases. It bounds their separation and confines all exceptional exponents to exponentially short intervals. Independent review is pending.
+
+    python3 verify_phase_switches.py | diff - phase-switches-checks.txt
