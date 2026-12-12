@@ -381,3 +381,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Sparse exclusions for every rectangle](sparse-switches.md) bounds the number of indices outside the sharp base-two switch theorem by a constant per doubling for every fixed finite aspect. It treats the square and the coincident aspect, and shows that every noncoincident rational breakpoint ratio passes its test eventually. Independent review is pending.
 
     python3 verify_sparse_switches.py | diff - sparse-switches-checks.txt
+
+[Resonant switches and a second gap limit](resonant-switches.md) proves that the normalized diameter of the maximizing phase set has subsequential limits 1 and 27/16 at every aspect in a dense set of Hausdorff dimension zero above the coincident aspect. The proof does not require exact multiplicity at the new switches. Independent review is pending.
+
+    python3 verify_resonant_switches.py | diff - resonant-switches-checks.txt
