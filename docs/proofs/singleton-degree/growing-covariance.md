@@ -145,3 +145,107 @@ $$
 Indeed $\int_0^1(\theta-1/2)\,d\theta=0$ and the second moment is $1/12$. Taylor's integral remainder uses $w^{(3)}$ evaluated at arguments $\sigma+O(\epsilon)$ and multiplied by $O(\epsilon^3)$. Its derivatives through order $j$ are $O_j(\Lambda\epsilon^3)$ by (3), which gives (6) upon division by $\mu$. This expansion of the normalized phase does not replace the phase inside the exponential.
 
 The directed checks below give $B\ne0$ for both geometries. Every fixed positive derivative order of $x^{-2}$ has absolute value bounded below on the strip. Thus the new derivative size in step units is comparable to $\widetilde b_j=\mu\lambda^j$. Choose the least $j\ge2$ with $\widetilde b_j\le\epsilon^{1/4}$, again bounded in terms of $P$. Now $N_0^j\widetilde b_j=\mu\to\infty$ for every such $j$. This is precisely where the growing regime matters. The derivative test gives cancellation even on this level. The finite sums in (1) have therefore vanished for fixed $T$, and the $O(T^{-2})$ error tends to zero as $T\to\infty$. This proves Theorem 1. $\square$
+
+# Uniform expansion through the critical scale
+
+Recall $D=V_i/K$, $B_0=2\omega(u_b)^2/K$ and $S_s(z)=W_iW_j[s-\alpha z]_+[s+\gamma z]_+$. Take a fixed $r_0\ge1$ bounding the threshold set. Use the exceptional fraction of *Critical covariance* on the chart of radius $20000 r_0\epsilon$ around $u_b$. Thus $p/q$ is reduced with $q<1/(16\sqrt{r_0\epsilon})$ and lies in the range of $g'/f'$ enlarged by $r_0\epsilon$ at each end. There is at most one. With $z_0=D(p/q-\sigma)/\epsilon$ put
+$$
+ E_{st}=\frac{B_0}{q}S_s(z_0)S_t(z_0)\ln(1/(q\epsilon)),
+$$
+using zero in the absence of that fraction.
+
+**Corollary.** For each fixed $P>0$ and $\mu_0>0$, uniformly on $\mu_0\le\mu\le\epsilon^{-P}$,
+$$
+ \begin{aligned}
+ &\mu\operatorname{Cov}_\xi(a_s,a_t\mid\eta)-E_{st}\\
+ &\quad =
+ \begin{cases}
+ C_\infty(s,t)+o(1) &\sigma\ \text{irrational},\\
+ C_Q(s,t)+R_\mu(s,t)+\mathcal I_\mu(s,t;\eta+w_*)+o(1)
+   &\sigma\ \text{rational}.
+ \end{cases}
+ \end{aligned} \tag{7}
+$$
+Here $C_\infty,C_Q,R_\mu$ are respectively the continuum, rational finite part and Fresnel kernels in *Critical covariance*, equations (1), (3) and Section 1. The reflected term is (5) of *Critical covariance with one prescribed translation*. Both $R_\mu$ and $\mathcal I_\mu$ vanish uniformly on compact threshold sets as $\mu\to\infty$. The former conclusion follows from the uniformly summable series in *Critical covariance*. We give a quantitative bound for the latter below. With these bounds (7) follows by subsequences, using the preceding paper when $\mu$ stays bounded and Theorem 1 with the joint expansion when it tends to infinity.
+
+## A bound on the reflected integral
+
+Suppose $\sigma$ has reduced denominator $Q$. Put $r=\max(s,t)$, $Z=1/\max(\alpha,\gamma)$, $a=D/(2Z)$ and $c=-B/(24A^3)\ne0$. In the notation of the preceding paper,
+$$
+ \mathcal I_\mu(s,t;\theta)=
+ \frac{B_0}{Q}\operatorname{Re}\sum_{\substack{k\ne0\\Qk\ \mathrm{even}}}
+ e(k\theta)J_k,\qquad
+ J_k=\int_0^\infty e(\mu c k^3/x^2)P_k(x)\,\frac{dx}{x^5},
+$$
+where
+$$
+ P_k(x)=x^4 H_s(x,-Dk/(2x))\overline{H_t(x,Dk/(2x))}.
+$$
+By the section supports this product vanishes for $x\le a|k|/r$. On the common support, a half-line, there are four interval transforms. Each contributes a difference of exponentials of affine functions of $x$ divided by $2\pi\mathrm i$ after extracting the factor $1/x$ and, for each first-coordinate transform, $1/\sigma$. For example the endpoint phases in the first coordinate at threshold $s$ are $\sigma(sx+\alpha Dk/2)$ times $-1/B_i,1/A_i$. Their absolute slopes sum to $\sigma s W_i$. The other coordinate gives $s W_j$ and the two remaining factors have the corresponding bounds for $t$. Thus $P_k$ is continuous with piecewise derivative bounds
+$$
+ |P_k|\le P_0=\frac1{\pi^4\sigma^2},\qquad
+ |P_k'|\le rP_1=\frac{2r(\sigma W_i+W_j)}{\pi^3\sigma^2}.
+$$
+Integration by parts against the exponential differentiates $P_k(x)/x^2$ up to a constant. The boundary terms vanish, including at the first common endpoint. With $L_k=a|k|/r$ this gives
+$$
+ |J_k|\le\frac{P_0/L_k^2+rP_1/L_k}{4\pi\mu |c|\,|k|^3}.
+$$
+Summing over both signs, bounding each zeta sum by $4/3$, proves
+$$
+ \boxed{|\mathcal I_\mu|\le
+ \frac{r^2}{Q\mu}\frac{8 B_0}{3}
+ \frac{P_0/a^2+P_1/a}{4\pi |c|}.} \tag{8}
+$$
+The bound concerns the critical integral. On growing scales its small size by itself gives no estimate on the corresponding discrete sum. The derivative argument at (6) controls that sum separately.
+
+# Mean square and unrestricted growth
+
+**Theorem 2.** Fix $s>0$ and any prescribed sequence of first shifts. Along arbitrary shrinking gaps the exact criterion is
+$$
+ \mathbb E_\xi|a_s-c_b s^3|^2\longrightarrow0
+ \quad\Longleftrightarrow\quad
+ \mu\longrightarrow\infty\quad\text{and}\quad E_{ss}=o(\mu). \tag{9}
+$$
+The second condition is evaluated once $\mu\ge1$. Here $c_b=\omega(u_b)\int S_1(z)\,dz$ is the logarithmic volume coefficient. The estimates are uniform in the first shift.
+
+**Proof.** Mean square convergence implies convergence in probability, so Theorem 2 of *Critical covariance with one prescribed translation* forces $\mu\to\infty$. For $\mu\ge1$ we have the weaker but unrestricted estimate
+$$
+ \mu\operatorname{Cov}_\xi(a_s,a_t\mid\eta)=E_{st}+O(1).
+$$
+Indeed (1) with fixed sufficiently large $T$ bounds $\Delta_{st}$ by a constant by absolute summation, and the two-shift expansion of *Critical covariance* holds without an upper restriction. Also $\mathbb E_\xi a_s=c_b s^3+O(\epsilon+1/M)$ by *Translated tail* with the gap multiplied by $s$. For $\mu\to\infty$ the squared bias tends to zero and the variance is $E_{ss}/\mu+O(1/\mu)$. This proves both directions. $\square$
+
+For rational slope the selected fraction eventually equals the slope and (9) requires $\ln(1/\epsilon)=o(\mu)$ in addition to growth. For irrational slope with
+$$
+ \limsup_{q\to\infty}\frac{\ln(1/\|q\sigma\|)}{q}<\infty
+$$
+growth alone suffices by *Translated variance*. Here $\|\cdot\|$ denotes distance to the nearest integer. In the remaining irrational case the section factor in $E_{ss}$ matters for a given sequence. Growth alone fails as a universal criterion even within each fixed polynomial range. Indeed take reduced fractions $p/q$ with error $d=|\sigma-p/q|$ and $\ln(1/d)/q\to\infty$ as in *Translated variance*. Set
+$$
+ \epsilon=\sqrt d,\qquad H=\ln(1/d)/q.
+$$
+Choose the least admissible $\Lambda=\lambda_0 b^N$ with $\Lambda d\ge\sqrt H$, so $\sqrt H\le\mu<b\sqrt H$ eventually. These gaps satisfy $\mu\le\epsilon^{-P}$ for every fixed $P>0$ eventually. Pass to increasing block indices if needed. Since $q\sqrt\epsilon\to0$ and $d/\epsilon\to0$, the fraction qualifies and $z_0\to0$. Thus $E_{ss}\sim B_0 S_s(0)^2 H/2$ and $E_{ss}/\mu$ diverges. Convergence in probability still holds. The example describes a subsequence of admissible blocks and may be extended to intervening blocks with any growing choice satisfying the gap restrictions.
+
+For any arithmetic type, $E_{ss}=O(\ln(1/\epsilon))$. In particular mean square convergence holds for growth faster than every fixed power of $1/\epsilon$. What remains open here is the additive $o(1)$ precision **after scaling the covariance by $\mu$** on sequences with no polynomial upper bound. In (5) the order needed to make $b_j$ small may then be unbounded. Neither the fixed-order derivative test nor the decay of the continuous integral (8) proves cancellation on those sequences.
+
+# Checks and interpretation
+
+Run in the proof directory with Python 3.10 or later and assertions enabled.
+
+    python3 verify_prescribed_covariance.py | diff - prescribed-covariance-checks.txt
+    python3 verify_growing_covariance.py | diff - growing-covariance-checks.txt
+
+The new checker compares the integer coefficients in (4) through order 64 with direct differentiation. In the basis $(u/x)^{j-l}(\epsilon R_\theta/x^2)^l w^{(l)}$, the recurrence is $c_{j+1,l}=c_{j,l-1}-(j+l)c_{j,l}$ with $c_{1,1}=1$ and zero entries outside the triangle. Equation (4) proves the identity at all orders. The finite check imposes no limit on $P$.
+
+The same checker evaluates (8) with $3$ in place of $\pi$ in the majorant, using the certified refinements of *Finite part* and interval rounding in units of $2^{-240}$. The last column bounds the multiplier of $r^2/(Q\mu)$.
+
+| $b$ | $\lvert c\rvert$ | upper bound on multiplier |
+|---:|:---:|---:|
+| 2 | $(2181.6468134,2181.6468137)$ | $61.01186452$ |
+| 4 | $(3174.4075124,3174.4075127)$ | $2.11818948$ |
+
+If rational, each slope has denominator greater than $10^{16}$ by the preceding certificate. Neither arithmetic type is determined. The estimates concern marginal translation laws and the separate logarithmic sampling of $U$ within each block. No equidistribution of an admissible block orbit, independence across blocks or typical behavior of the unshifted second phase is assumed.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The variance over translations gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
