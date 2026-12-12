@@ -301,3 +301,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [A power improvement for the deterministic minimum gap](power-gap.md) proves a gap o(Λ^(−500/1499)) for the original recursion on each prescribed block. A primitive direction gives a nonnegative contribution for nonnegative smooth tests. For indicators the error here is o(1 + R^τ/d) when that direction is in the band. Independent review is pending.
 
     python3 verify_power_gap.py | diff - power-gap-checks.txt
+
+[Sharp lower events below the cube-root scale](sharp-gap.md) gives an absolute O(R^(−1/400)) error for the sharp event probability after normalization by R³ for 0 ≤ τ ≤ 1/100, even with a growing primitive correction. The minimum gap is o(Λ^(−50/149)) on the prescribed progression. Independent review is pending.
+
+    python3 verify_sharp_gap.py | diff - sharp-gap-checks.txt

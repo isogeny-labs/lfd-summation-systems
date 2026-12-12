@@ -208,3 +208,31 @@ $$
  O(R^\tau\sqrt\rho)=O(R^{-1/400}).
 $$
 Applying (4) on each side proves (3), in fact with the stronger absolute error $O(R^{-1/400})$. $\square$
+
+# Consequences for the original minimum
+
+The correction is nonnegative at every choice of translations. For each fixed $s>0$ the normalized probability is at least $c_b s^3-O(R^{-1/400})$ and hence eventually positive on **every** prescribed block. Choose $\tau=1/100$, so $R=\Lambda^{50/149}$. For both observables the lower bound is $L_b-O((\ln\Lambda)^2/\Lambda)$ by the phase envelope and uniform approximation, with no error needed for the phase model. Multiply the minimum gap by $R$, take the upper limit, and then send $s$ to zero. This gives
+$$
+ \boxed{\min_{1\le u\le b} F_b(\Lambda u)-L_b=o(\Lambda^{-50/149})}.
+$$
+The phase model satisfies the same estimate uniformly over the translations. The power gain over $1/3$ is $1/447$.
+
+At rational $\sigma=P_0/Q$ the primitive step eventually has $a=\sigma$ and $d=Q$, since every nonzero $|m-\sigma d|$ is at least $1/Q$. Translations with $\zeta=0$ then produce a positive section integral at $z_0=0$ for each $s>0$ and a correction growing like $R^\tau/Q$ for fixed $\tau>0$. An irrational ratio can also have a nearby rational direction on particular blocks. Formula (3) uses the actual direction and signed phase without any hypothesis on rational approximation. We do not determine either optimizer's arithmetic type or whether the unshifted correction grows on a subsequence. The positive lower bound at order $1/\Lambda$ in *Finite lower edge* for the original recursion leaves a gap between known powers. Neither a sharp exponent nor a general sharp-event expansion for $\tau>1/100$ is proved here.
+
+# Reproducible checks and scope
+
+Use Python 3.10 or later with assertions enabled.
+
+    python3 verify_cube_root_tail.py | diff - cube-root-tail-checks.txt
+    python3 verify_power_gap.py | diff - power-gap-checks.txt
+    python3 verify_sharp_gap.py | diff - sharp-gap-checks.txt
+
+The earlier checks enclose the geometric constants and test the lattice identities. The last checker verifies the exponent inequalities with rational arithmetic at the adverse parameter endpoints. The tightest two savings are $1/80-1/100=1/400$ on the noncentral lines and $1/80-1/100=1/400$ in removing the smoothing. It also tests the affine corner identity and its vanishing second differences on 192 rational examples. These computations check arithmetic and do not supply an effective first block.
+
+The probability concerns logarithmic sampling of the outer scale inside a block. There is no averaging over translations and no equidistribution assumption on the prescribed block orbit. The local exponent $\tau$ and denominator $d$ are unrelated to the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
