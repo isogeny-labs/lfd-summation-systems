@@ -1,4 +1,4 @@
-# Global regularity of the two limiting densities
+# The input law and a lower bound
 
 Let $Y_b=P(U,\mathbf V)$ be the limiting law from *Distribution* for $b=2,4$, with cumulative distribution $D_b$ and support $[L_b,C_*]$. We use the ten clipped coordinates there, with clipping level $a=0.21688$, root strip $1.07<r<1.20$ and $|\ell|\le220$ for the grid points $x=r^{v_i-\ell}$. This retains the original maximum for every input. We regard the phases as points in $[0,1]$ and keep the interval endpoints, which have probability zero.
 
@@ -62,7 +62,7 @@ $$
 $$
 This is a local analytic change of coordinates since $I'(2q)=\ln(2q)>0$ and $\partial_{v_i}x=x\ln(2q)>0$. The active stationary point test thus gives $\nabla f\ne0$ in the full input variables. Shrink the chart so that every retained candidate has nonvanishing gradient.
 
-**Lemma.** On the smooth hypersurface $f=z$, the part where $P=f$ and another candidate ties for the maximum has surface measure zero. The same holds for intersection with the two scale boundaries.
+**Lemma.** On the smooth hypersurface $f=z$, the part where $P=f$ and another candidate ties for the maximum has surface measure zero. Both scale boundaries also intersect this hypersurface in sets of surface measure zero.
 
 **Proof.** Work in $(q,x)$ and the other nine phases. First consider the price $F_h$ defining $f$. Its level set at $z$ in $\mathcal B$ is a single connected compact analytic curve with nonvanishing gradient. Indeed the active point is regular, so there are larger values nearby. By (1) the boundary of the rectangle lies strictly below $z$. Strong concavity then gives a unique interior maximum of this price, and the level has a unique point on every ray from that maximum. The radial derivative is strictly negative there, giving an analytic parametrization over the circle. This argument uses the entire price level, including portions where the price does not win. At each fixed $q$ there are at most two points by strict vertical concavity. In particular the scale boundaries contribute zero surface measure.
 
@@ -127,8 +127,34 @@ A common denominator and finite products now give such expansions for $D_b$, ini
 
 At the endpoints use the tails $c_b t^3+O(t^4)$ and $d_b t+O(t^2)$ of *Distribution*. For either remainder of order $O(t^k)$ the first exponent is at least $k$, and if it equals $k$ the coefficient polynomial is constant. Termwise differentiation of the convergent expansion thus gives $O(t^{k-1})$. This proves (7) and removes negative powers and constant-order logarithms there too. $\square$
 
-As a check, *Regularity* identifies every exceptional value above $0.217388$. At $z_c\approx0.21747059051347444$ the additional density term on the lower side is
+*Regularity* gives the exceptional values above $0.217388$. At $z_c\approx0.21747059051347444$ the additional density term on the lower side is
 $$
  \tfrac32 E(0)(z_c-z)^{1/2}+O((z_c-z)^{3/2})
 $$
 for ratio four and twice that for ratio two. For ratio two only, at $z^\dagger\approx0.21738852203007988$ the correction to twice the ratio-four density is $-2H(0)(z^\dagger-z)+O((z^\dagger-z)^2)$ from below. These follow by differentiating the analytic factors in (2) and (5) of *Regularity* and changing sign for the tail. Both corrections vanish continuously, as required. The global result neither enumerates the lower exceptional values nor asserts that logarithms actually occur.
+
+# Certificate details
+
+Run with Python 3.10 or newer, assertions enabled, in the directory of the preceding checkers.
+
+    python3 verify_density.py | diff - density-checks.txt
+
+The verifier starts from the 17 dyadic strips in $[0,1]\times[2^{-15},4]$ of *Large Pool*. For (1) it discards boxes strictly inside $\mathcal B$ or with directed upper bound below $a$, halving both axes otherwise. The count is 135,169 including parents. The omitted $x$ tails are below $0.2$ by *Large Pool*.
+
+The other tests use outward rounding in units of $2^{-240}$ from *Maximizer*. To reach indices $-9$ through $-12$ evaluate the same exponential ladder at $x/16$ and shift the indices down four, multiplying the corresponding $q$ powers by $q^{-4}$. For nonnegative indices $j\ge10$ the price, residual and required derivative tails are covered termwise by
+$$
+ 4(j+1)^2 2^{3j} 2^{-0.278\cdot2^j}.
+$$
+This follows by differentiating as in *Maximizer*. The first bound is below $2^{-245}$ and successive terms decrease by more than a factor two, so the retained error allowance $10^{-45}$ suffices. The residual tests use the full rectangle. For (2) use 12 by 14 boxes of side at most $0.005$. For each of nine prices the larger diagonal entry plus the absolute off-diagonal entry is below $-1/2$, giving 1,512 checks.
+
+For price four, at $(0.54724926,0.32782828)$ the price plus the squared gradient norm is below $a$. This bounds the maximum by (2). For the seven centers in the function `stationary` of the checker, twice the sum of absolute first derivatives is below $10^{-5}$. Any stationary point is within that distance by integrating (2) along the segment to the center. Over the corresponding coordinate boxes $R_5>0$ for the fifth price and $R_{h-1}<0$ for $7\le h\le12$ at their respective boxes. The adjacent price is strictly larger there.
+
+To prove (3) split the $q$ range into 12 equal intervals. At each height and for each price use the vertical derivative at the interval center with error at most $0.0025\sup|F_{h,qx}|$ on the interval. This gives 192 tests.
+
+# Scope and limitations
+
+The densities describe the limiting law under logarithmic sampling of the original recursion. Take the critical field limit at fixed multiplier $\beta$, then $N\to\infty$ with $t=\ln(\beta A/p)=\lambda_0 b^N U$ and $U$ of density $1/(u\ln b)$ on $[1,b]$. The endpoint statements concern the resulting law. They give no density approximation at finite $N$, uniform estimate for shrinking intervals, or joint limit with a growing multiplier and field degree. For the adjustable recursion the corresponding law is a point mass at $C_*$. The proof supplies no numerical modulus of continuity or bound on the number of exceptional values.
+
+At fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. This inner statement concerns typical tuples and supplies no law for exceptional selections. Each step permits at least $2^{n^2/4-O(n^{1.96})}$ accepted choices. Every sibling extends its parent, contains the common seed, preserves the prescribed unrestricted solution orbit and can serve as the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$, and the sampling construction takes $d=0=o(a_{\rm in})$.
+
+The *Conditioned* conclusions hold in every sibling for arbitrary offsets and nonzero $b_*,c$. Intersect the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection yields the unit by degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are exactly the pullbacks of affine forms vanishing on compatible labels, and the iterative Boolean degree for a reduced basis is $\Omega((n/\log n)^{1/3})$ in every binary basis and monomial order. Independent mathematical review is pending.
