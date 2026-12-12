@@ -297,3 +297,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Deterministic cube-root lower tail](cube-root-tail.md) gives the normalized mass for both translations prescribed at the cube-root scale, including zero shifts in the original recursion. The rational correction is nonnegative. On every prescribed block the minimum gap is o(Λ^(−1/3)) in the limit. Independent review is pending.
 
     python3 verify_cube_root_tail.py | diff - cube-root-tail-checks.txt
+
+[A power improvement for the deterministic minimum gap](power-gap.md) proves a gap o(Λ^(−500/1499)) for the original recursion on each prescribed block. A primitive direction gives a nonnegative contribution for nonnegative smooth tests. For indicators the error here is o(1 + R^τ/d) when that direction is in the band. Independent review is pending.
+
+    python3 verify_power_gap.py | diff - power-gap-checks.txt

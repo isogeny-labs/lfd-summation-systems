@@ -146,3 +146,70 @@ $$
  \longrightarrow\sqrt2\, t_+^{-1/2}
 $$
 as $q\downarrow0$, using the principal branch. The absolute bound $\sqrt2\,|t|^{-1/2}$ is locally integrable in the section, and the integral with $B_0$ converges absolutely before damping. This is an exact identity for each $z_0,\zeta$. No error is amplified by the potentially growing coefficient. This proves (2). $\square$
+
+# The original minimum on every prescribed block
+
+Let $U$ have density $\omega$ on $[1,b]$. Take $X$ to be the translated phase model of *Distribution*, or $X(u)=F_b(\Lambda u)$ of the original recursion with zero translations. Define
+$$
+ H(z,v,w)=\max(\alpha z+T_i(v),-\gamma z+T_j(w)),\quad
+ \mathcal K=\{H\le1\},\qquad c_b=\omega_b\operatorname{vol}(\mathcal K)
+$$
+as in *Shrinking lower tail*. Here $\alpha,\gamma>0$ and $T_l(v)=\max(A_l v,-B_l v)$ with $A_l,B_l>0$. The two active levels are $i,j=i-1$ with $i=8,5$ respectively for $b=2,4$.
+
+**Corollary.** On the prescribed progression, uniformly over all translations for the phase model, for each fixed $s>0$,
+$$
+ \liminf_{N\to\infty} R^3\Pr_U(X(U)\le L_b+s/R)\ \ge\ c_b s^3 .
+ \tag{3}
+$$
+In particular
+$$
+ \boxed{\min_{1\le u\le b}F_b(\Lambda u)-L_b=o(\Lambda^{-500/1499}).}
+ \tag{4}
+$$
+The same estimate holds for the translated phase minimum uniformly. The power gain over $1/3$ is $1/4497$.
+
+**Proof.** The two transverse ties and strict inactive margin from *Shrinking lower tail* yield
+$$
+ X(u)=L_b+R^{-1}H(Z(u))+O(R^{-2})
+$$
+on bounded sets of scaled coordinates. For the original recursion this follows from the same formula at zero shifts since the uniform approximation error of *Quantitative outer-scale convergence* satisfies
+$$
+ O((\ln\Lambda)^2/\Lambda)=o(R^{-2}).
+$$
+Fix a smooth $0\le P\le1$ compactly supported in $\{H<s\}$. The support has a fixed positive margin, so every contributing point is in the lower event for all sufficiently large blocks, uniformly. Its normalized probability is therefore at least $I(P)$, which by (1) and (2) is at least $\omega_b\int P-O_P(R^{-3/1000})$. Take the lower limit first and then exhaust the interior by such tests. The boundary has volume zero and $\{H\le s\}=s\mathcal K$, proving (3).
+
+In particular the event is nonempty on every sufficiently late block for each fixed $s>0$. The phase model has lower bound $L_b$ and the original recursion loses at most the uniform approximation error in this bound. Multiplying the minimum gap by $R$, taking the upper limit and then sending $s$ to zero proves (4). $\square$
+
+## What sharp indicators give directly
+
+Put $A_R=R^\tau/d$ when the chosen line is in the band and zero otherwise, choosing $C$ large enough for a fixed bounded neighborhood of all the dilations in question. For $s$ in any compact positive range, with (1) interpreted by integration of the section,
+$$
+ R^3\Pr_U(X(U)\le L_b+s/R)
+ = c_b s^3+\mathcal R(\mathbf1_{s\mathcal K})+o(1+A_R).
+ \tag{5}
+$$
+Indeed, localization in *Shrinking lower tail* uses the linear gap away from $u_b$ and the transverse ties to put the event in a bounded set of scaled coordinates, including at this smaller gap by the error bound above. Thus dilations by $s\pm O(R^{-1})$ bracket the event. For fixed dilations use smooth upper and lower tests with a thin boundary layer. The section at any $z_0$ is a rectangle with side lengths
+$$
+ (1/A_i+1/B_i)(s-\alpha z_0),\qquad
+ (1/A_j+1/B_j)(s+\gamma z_0)
+$$
+when both are nonnegative, and is empty otherwise. A boundary layer of thickness $\rho$ in the bounded box lies in four slabs where a defining affine inequality is within $O(\rho)$ of equality. Each section has area $O(\rho)$ there, uniformly in $z_0$. Integrating the kernel first in $w$ where its positive argument is below $\rho$ and bounding by $\rho^{-1/2}$ elsewhere gives $O(\sqrt\rho)$ for the section error before multiplication by $A_R$. The same bounds hold for differences of dilations within $\rho$ of each other. Apply (2) at a finite mesh of dilations with these fixed smooth approximations, divide the errors by $1+A_R$, and let the mesh and layer thickness tend to zero after the block limit. This proves (5).
+
+In particular (5) has absolute $o(1)$ error when $A_R$ is bounded. In general (3) is stronger as a lower bound than one can infer by ignoring the extra term in (5). At rational $\sigma=P_0/Q$ in lowest terms the step is eventually $(Q/R,0)$, since nonzero $|m-\sigma d|$ would be at least $1/Q$. Here $A_R=R^\tau/Q$ grows, and translations setting $\zeta=0$ realize a strictly positive section integral at $z_0=0$. At irrational slope no specified growth rate of $d$ is assumed. Neither the arithmetic type of either optimizer nor recurrence of an enhanced mass at zero shifts follows from these results. The proof of (5) does not yield a uniform absolute $o(1)$ for unbounded $A_R$. No sharp exponent for (4) or asymptotic for arbitrarily smaller gaps is claimed.
+
+# Reproducing the estimates and scope
+
+With Python 3.10 or later and assertions enabled, run
+
+    python3 verify_cube_root_tail.py | diff - cube-root-tail-checks.txt
+    python3 verify_power_gap.py | diff - power-gap-checks.txt
+
+The first checker gives directed enclosures of the constants for both geometries. The second checks the exponents as exact rationals. In particular, after the factor $R^\tau$ the fifth derivative estimate saves $59/16000$ and the low tail saves $1/250$, both strictly above $3/1000$. It also checks the determinant, progression criterion and phase folding on 73,520 lattice examples, including signed endpoint cases. These computations check arithmetic. Uniformity and the sign of the correction follow from the proofs. No effective first block is supplied.
+
+The probability samples the outer scale logarithmically within each block. The translations may vary arbitrarily from one block to the next. There is no averaging or equidistribution assumption on the admissible block orbit. The letter $\tau$ in the power estimates and the denominator $d$ of the primitive step are local to this analysis and independent of the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
