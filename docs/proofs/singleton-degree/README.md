@@ -157,3 +157,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Attainable critical profiles and worst-case gaps](attainable.md) distinguishes the geometric progression of positive limiting variances under the exact field recursion from the full range possible with adjustable digit lengths. It gives sharp bounds in the small-pool regime of the critical profile and realizes closed sets of limiting gaps. Independent review is pending.
 
     python3 verify_attainable.py | diff - attainable-checks.txt
+
+[Sharp large-pool limit of worst critical gaps](large-pool.md) reduces the phase search to exact fills, then classifies moving Poisson cutoffs on adjustable towers. It gives a two-variable maximum for the iterated limit of β M/p, with a rational witness above 0.2175 and an integer upper bound below 0.2176. Independent review is pending.
+
+    python3 verify_large_pool.py | diff - large-pool-checks.txt
