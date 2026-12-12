@@ -201,3 +201,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Sharp modulus of continuity of the limiting densities](modulus.md) proves that both densities are Hölder continuous of exponent one half on their closed supports, and no better. It bounds contact at grid and price ties and expresses the limiting normalized modulus through a finite set of one-sided coefficients. Independent review is pending.
 
     python3 verify_modulus.py | diff - modulus-checks.txt
+
+[Square-root coefficients and sharp density constants](constants.md) enumerates all nonzero one-sided square-root terms of both limiting densities. It includes the other levels’ conditional phase probabilities and certifies that the sixth and seventh price contact uniquely determines both sharp limiting moduli. Independent review is pending.
+
+    python3 verify_constants.py | diff - constants-checks.txt
