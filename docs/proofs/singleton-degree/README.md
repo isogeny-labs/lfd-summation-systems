@@ -361,3 +361,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Minimum width over all phases](phase-minimum.md) identifies a unique minimizing phase for sufficiently small p. The least guaranteed normalized widths across all admissible spacings have leading terms between 2.1526271344 and 2.1526271345 for base two and between 1.4128253936 and 1.4128253937 for base four. The correction is strictly negative. Independent review is pending.
 
     python3 verify_phase_minimum.py | diff - phase-minimum-checks.txt
+
+[Maximum width over all phases](phase-maximum.md) proves that the largest normalized width occurs at the smallest admissible spacing for sufficiently small p. The leading maxima are in (2.21164089273, 2.21164089274) for base two and (1.58360685388, 1.58360685389) for base four. The expansion includes the moving spacing and the base-four tie. Independent review is pending.
+
+    python3 verify_phase_maximum.py | diff - phase-maximum-checks.txt
