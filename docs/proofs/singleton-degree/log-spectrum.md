@@ -114,3 +114,72 @@ It still contains every exceptional parameter and every fixed bounded range of $
 After continuing the decreasing endpoint in term $j$ as in *Generic law*, the only additional cost through two derivatives on compact positive deficit ranges is at most $O(j^{1/2}e^{\tau j/2})$ from the inverse square root singularities. For the discarded tail this factor times a polynomial in $j,l$ times $e^{-l\ell_0/2}$ is summable with exponentially small sum by the choice of $\tau$. The retained terms and the single far fractional power are unchanged. This gives the regular curvature estimate and the same rescaled objective as in (7)–(10) there. In particular stationarity at a maximizing point bounds the rescaled slope, and the two extreme maximizing points cannot coalesce in the limit by strict negative curvature in a neighborhood of every limiting maximum. The two-maxima calculation of *Generic law* gives $\mathcal D\to27/16$.
 
 Every member of $\mathcal F\cap P_0$ must therefore fail (4) infinitely often for some $\tau=1/k$, $k$ a positive integer. By (3), for fixed $\tau$ the failing sets at index $j$ are covered by $O(j)$ intervals of length $O(e^{-\tau j}/j)$. Their total $g_s$ cost over all large $j$ is bounded by a constant times $\sum j^{1-s}$. For $s>2$ the tail cost tends to zero. The countable choices of $\tau$ and compact intervals, and restoration of the countable critical sets, prove the zero assertion of (2).
+
+# Exponential stability of prescribed gaps
+
+Fix $0<L<27/16$ and $\eta>0$. Write $d=Y-Z$. We prove that for all large $j$ and any $\rho\in P_0$ there is an aspect $r_j$ within $K/j$ of $\rho$ such that
+$$
+ |r-r_j|\le e^{-B j}
+ \quad\Longrightarrow\quad
+ \exists\ p\in J_j(r)\ \text{exceptional with }|\mathcal D(r,p)-L|<\eta .
+ \tag{5}
+$$
+The constants $B,K$ and onset can be chosen independently of $\rho$.
+
+## Tuning at the center
+
+For $\phi_\alpha(u)=\alpha u-u^2/2+g_+(u)$ use the boundary $b$ and slope $\alpha$ from *Full spectrum*, Section 3, giving exactly two maxima on $u\ge b$, at $b$ and $b+L$. They have $\phi_\alpha'(b)<0$ and $\phi_\alpha''(b+L)<0$. Under the changes
+$$
+ \alpha\mapsto\alpha+Y\lambda/X,\qquad b\mapsto b+d\lambda/X
+ \tag{6}
+$$
+the right stationary value minus the boundary value has strictly positive derivative $(Y L-d\phi_\alpha'(b))/X$ at zero. All coefficients range over compact sets with $Y,d,X$ bounded away from zero. Thus there are fixed disjoint small closed intervals about $b,b+L$ and a common $\gamma_0>0$ so that throughout $|\lambda|\le\gamma_0$ the two candidates lie in their respective interiors. Only the left wins at negative $\lambda$, only the right at positive $\lambda$. Indeed the slope and curvature signs persist and the value derivative remains positive by continuity uniformly on this compact family.
+
+Choose $j-n$ nearest to $(1-R_2(\rho))(j+y_2/\ell_0)$. Along the equation $p\ell_p=d/(j-n)$ we have
+$$
+ z_j(p)=Z/p-n\ell_p=\ell_p\left((j-n)/(1-R_2)-j\right).
+$$
+The common offset starts a bounded distance from $y_2$ at $\rho$ and has aspect derivative of fixed sign with magnitude comparable to $j$ by the lower bound on $|R_2'|$ and $p'(r)=O(1/j)$. Within $K/j$ of $\rho$ it therefore sweeps a fixed interval about $y_2$ interior to $I$. Since $a(r)=\kappa X(\alpha-Yb/d)$ is uniformly bounded, the opposite signs of $B_p'(z_j(p))-a(r)\varepsilon_p^2$ at the two ends persist by the uniform convergence in Section 2. Choose a zero $r_j,p_*$ there. With $\epsilon=\varepsilon_{p_*}(r_j)$ this gives
+$$
+ B_{p_*}'(z_j(p_*))=a(r_j)\epsilon^2,\qquad
+ z_j(p_*)\to y_2,\qquad
+ \epsilon\asymp j^{-1}e^{-j\ell_0}.
+ \tag{7}
+$$
+All bounds are uniform, the last because $p_*\asymp j^{-1}$ and $Y/p_*=j\ell_{p_*}+O(1)=j\ell_0+O(1)$.
+
+## Perturbing the objective
+
+With the aspect still at $r_j$ put
+$$
+ p=p_*+h p_*^2\epsilon^2,\qquad h=Xb/d+\lambda,\quad
+ |\lambda|\le\gamma_0,\qquad u=\frac{y-z_j(p)}{X\epsilon^2}.
+ \tag{8}
+$$
+In (8) evaluate the geometry at $r_j$. Keep this exponent interval and coordinate convention fixed as the aspect is perturbed. We show that any maximizing offset for the perturbed problem is within $o(\epsilon^4)$ of the unperturbed maximum **in objective value** at the same $p$.
+
+In fact at fixed $p,y\in I$ (with $y$ the offset and $p$ as in (8)), the aspect derivative of the branch is uniformly bounded. For small deficits the normalized peak formula gives the asserted summable derivative bounds. On compact positive deficit intervals the endpoints have bounded aspect derivatives by implicit differentiation, even at breakpoints since the original function is jointly $C^1$ with nonzero spatial slopes. At large $v$ the smaller endpoint is $(m_f e^{-v})^{2/3}$. For the larger one use
+$$
+ f(x)=\tfrac34\int_0^1\int_0^r (x-s-t)^{-1/2}\,dt\,ds\qquad(x>c).
+$$
+At large $x$ this gives $|\partial_r f(x)|=O(x^{-1/2})$, $-f'(x)\asymp x^{-3/2}$ and $x\asymp e^{2v}$ at the level in question. Hence the derivative of this endpoint at fixed $v$ is $O(e^{2v})$. With $v=p(y+l\ell_p)$ bounded below away from zero, $p^{-1/2}\ll\sqrt{y+l\ell_p}$, so the differentiated summands still have a common summable geometric majorant times a polynomial. The factor $k(0)$ and the inverse in $G_p$ have bounded aspect derivatives on the needed ranges. This proves the derivative bound.
+
+Take $B>4\ell_0$. By (7) the change of $B_p$ under $|r-r_j|\le e^{-Bj}$ is $O(e^{-Bj})=o(\epsilon^4)$ uniformly on $I$. The claimed value comparison follows by applying this estimate at both maximizing arguments. The offset $z_j(p)$ changes by $O(j e^{-Bj})$, leaving it interior to $I$, and the true normalization $X(r)\varepsilon_p(r)^2/(X(r_j)\epsilon^2)$ tends uniformly to one by (8) and the bounded derivative of $Y$.
+
+## Persistence of a global tie
+
+We give the subsequence argument to include these approximate maximizing points. Along any sequence with $j\to\infty$, pass to a subsequence with $r_j\to\rho_*$ on the compact neighborhood and $\lambda\to\lambda_*$. The uniform estimates of *Resonant switches*, Section 4, as applied in *Full spectrum*, Section 4, hold at the tuned aspects. Their hypotheses here are (7), alignment of $n,j$, bounded $h$, and positive lower bounds on $Z,Y-Z,Z_1-Y$. In particular any third breakpoint near the offset has coefficient $O(p e^{-Z_1/p})=o(\epsilon)$, and after retaining its initial slope its remainder on the scaled region is $o(\epsilon^4)$.
+
+For clarity, at $w=y-z_j(p)$ the unperturbed value relative to the reference of *Resonant switches*, (11), is bounded above locally by
+$$
+ C\epsilon^2|w|-c_1 w^2+C\epsilon |w|^{3/2},\qquad c_1>0.
+$$
+At $w=\delta=Z/p-n\ell_p-z_j(p)=O(\epsilon^2)$ it is at least $-C'\epsilon^4$. All perturbed maximizers first satisfy $w=o(1)$ by uniform localization. The value comparison then forces $w=O(\epsilon^2)$. On bounded $x=w/\epsilon^2$ the value relative to that reference divided by $\epsilon^4$ is
+$$
+ (a+\kappa Y h)x-\kappa x^2/2+A g_+(x)+o(1)
+ -C_j(p,x)\frac{p e^{-n\ell_p}}{k(0)\epsilon}
+               g_+(\delta/\epsilon^2-x),
+$$
+where $C_j$ is bounded above and away from zero, $\delta/\epsilon^2=dh+o(1)$ and the penalty coefficient tends uniformly to infinity. The $o(1)$ error in maximizing this expression still forces feasibility in the limit. Comparison with $\max(x',\delta/\epsilon^2)$ for each feasible limiting competitor $x'$ then gives limiting optimality. After $x=Xu$ the limit problem is exactly (6) at $\rho_*,\lambda_*$ by (8).
+
+Consequently for all sufficiently large $j$, uniformly over the seeds $\rho$ and allowed perturbations, all global maximizing $u$ are interior to the two fixed candidate intervals. At $-\gamma_0$ only the left interval occurs and at $\gamma_0$ only the right. For each fixed perturbation the compact maximizing graph on this parameter interval projects from the two regions onto two closed nonempty sets covering the interval. They intersect by connectedness. At any such crossing $\lambda$ must tend to zero along the subsequences above, since otherwise the limiting problem has just one winner. The least and greatest rescaled maximizers therefore tend to $b,b+L$. As the phase diameter is the offset diameter divided by $\ell_p$ and the normalization ratio tends to one, the diameters at all these crossings tend to $L$ in normalized units. This proves (5) by contradiction along subsequences. It does not require uniqueness of the crossing.
