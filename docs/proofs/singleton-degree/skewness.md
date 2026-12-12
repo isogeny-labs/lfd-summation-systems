@@ -115,3 +115,104 @@ $$
  +O(a/\sqrt k). \tag{3}
 $$
 The remainder tends to zero in the stated range. This comparison concerns an integrated tail, so it does not require a distribution function expansion at a jump.
+
+# Simultaneous approximation on geometric spaces
+
+We now enlarge the family size in *Entropy*. For a fixed setting, draw the uniform completion of its common seed as there. Write $P_v=P_U(v)$, $q_v=Q(v)$ and $p_v=P'(v)$ for the empirical mass retained on good starts with the original denominator $L$. Good starts have full orbit, avoid seed solutions, have no live deletions in the separate thinning and have internally direct contained planes. In particular $p_v\le P_v$ and $Lp_v$ is an integer. Use the band of totals
+$$
+ C=\{v:q_v>0,\quad \lceil0.45k\rceil\le |v|\le k\}.
+$$
+Here $|v|$ is the sum of all counts. For every deterministic $A\subseteq C$, *Entropy*, (1), gives with a common $\delta=e^{-\Omega(k)}$
+$$
+ \begin{aligned}
+ \mathbb E_U\sum_A p_v(Lp_v-1)&\le L\sum_A q_v^2+\delta,\\
+ L\mathbb E_U\sum_A(p_v-q_v)^2&\le Q(A)+\delta .
+ \end{aligned} \tag{4}
+$$
+These estimates use both the matching bound for disjoint starts of *Geometric* and the suppression of distinct overlapping starts of *Entropy*.
+
+Write $j_v=\min(J(v),\ell)$. We bound
+$$
+ \sum_C p_v|-\log_2 p_v-j_v|,
+$$
+setting the summand at zero to zero. Use the width $B=8\log_2(Dk)$ and put $A_0=C\cap\{|J-\ell|\le B\}$. Here and below the width is evaluated at the local $k$.
+
+## Away from the threshold
+
+On $A_+=C\cap\{J>\ell+B\}$ the absolute difference is $\log_2(Lp_v)$ for $p_v>0$. Its expected weighted sum is at most
+$$
+ (\log_2 e)(2^{-B}+\delta)
+$$
+by the first inequality of (4), since $\ln(Lp_v)\le Lp_v-1$ and $Lq_v<2^{-B}$ there.
+
+On $A_-=C\cap\{J<\ell-B\}$ there are at most $L2^{-B}$ atoms and $1/q_v\le L2^{-B}$. Use the inequality from *Entropy*, Section 3,
+$$
+ p_v|\log_2(p_v/q_v)|\le(\log_2 e)
+ \left(|p_v-q_v|+(p_v-q_v)^2/q_v\right).
+$$
+By Cauchy–Schwarz and the second inequality of (4), the expected sum over this set is at most
+$$
+ (\log_2 e)\left(2^{-B/2}\sqrt{1+\delta}+2^{-B}(1+\delta)\right).
+$$
+
+## Near the threshold
+
+From the first line of (4) and $\sum p_v\le1$ we have
+$$
+ \mathbb E_U\sum_{A_0} Lp_v^2\le 1+2^B+\delta.
+$$
+The mass of atoms in $A_0$ with $Lp_v>2^{2B}$ therefore has expectation at most $2^{-2B}(1+2^B+\delta)$. Their information error per observation is at most $\ell\le n$, since $p_v$ when positive is at least $1/L$.
+
+At all remaining positive atoms in $A_0$, both $-\log_2 p_v$ and $j_v$ are in $[\ell-2B,\ell]$. The weighted error here is thus at most $2B P_U(A_0)$. The interval bound from *Window*, (7), gives
+$$
+ Q(A_0)=O(k^{-1/2}+B/\sigma_J)
+$$
+by the bounded normal density and the two endpoint errors. Applying *Entropy*, (6), to $1_{A_0}$ shows
+$$
+ \Pr_U\{|P_U(A_0)-Q(A_0)|>1/k\}\le k^2 2^{-n/2+o(n)} .
+$$
+Outside this exceptional event the contribution is
+$$
+ O(B/\sqrt k+B^2/\sigma_J)=o(1) . \tag{5}
+$$
+Indeed $B=o(\sqrt{\sigma_J})$ by the family hypothesis and $\sigma_J\sim a\sqrt{2k}=o(k)$. The logarithm in the information cost is essential here. A bound proportional to $Lp_v$ throughout $A_0$ would incur an exponential factor in $B$.
+
+## Restoring observations and selecting a common completion
+
+By *Entropy*, Section 3, the nonnegative cost of restoring $P_v-p_v$ in the estimate and including observations outside $C$ is bounded by
+$$
+ (\ell+\log_2 e)\sum_v(P_v-p_v)+\ell P_U(C^c).
+$$
+Its expectation is $e^{-\Omega(k)}$. The two errors
+$$
+ \left|\mathbb E_{P_U}g-\mathbb E_Q g\right|,
+ \qquad g=\min(J,\ell),\quad g=(J-\ell)_+
+$$
+also have expectations $e^{-\Omega(k)}$ by *Entropy*, (4), including the unbounded information at targets with seed solutions.
+
+Apart from the term handled by (5), the sum of all these error bounds and the contributions estimated above has expectation
+$$
+ O\left(2^{-B/2}+n2^{-B}+e^{-\Omega(k)}\right).
+$$
+The probability of exceeding $1/k$ is at most $k$ times this expression. Summing over the $D$ settings gives $o(1)$ since $2^{-B}=(Dk)^{-8}$, $n=O(k^2)$ and $\log D=o(k)$ uniformly. The exceptional probabilities for (5) also sum to $o(1)$. Hence with probability $1-o(1)$ every setting satisfies
+$$
+ \mathbb E_{P_U}|-\log_2 P_U-\min(J,\ell)|=o(1)
+$$
+and both linear averages above differ by $o(1)$. Since $J-\min(J,\ell)=(J-\ell)_+$, both entropy loss and forward relative entropy equal the left side of (3) up to $o(1)$ bits.
+
+The family also meets the size condition of *Geometric*. Intersecting its earlier selections and the event preserving the prescribed orbit leaves a fraction $e^{-1/2}+o(1)$ of completions. The graph count in the quotient by a seed of dimension $r=O(n^{0.96})$ gives at least $2^{m(m-r)}$ completions before selection. Each choice can be used as the preceding space at the next step.
+
+This preserves the degree dichotomy of *Conditioned*. For arbitrary offsets and nonzero coefficients $b_*,c$, specialize the target and restrict the allowed input labels to $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection gives a unit through degree $2(a+1)+1$. Otherwise the earlier description of affine consequences through the cap and the $\Omega((n/\log n)^{1/3})$ iterative Boolean degree lower bound for obtaining a reduced basis hold in every binary basis and monomial order. The distributional assertions use zero offsets and the fixed curve. This proves the theorem. $\square$
+
+# When the skewness term is necessary
+
+Take $d=0$ and fix either trace class. All shifts share the same first bit since trace is invariant. The repeated trace pattern is attainable and $\ell=n-2+o(1)$ by *Window*, (1). Write $H_*$ and $V_*$ for the single-shift mean and variance, so $H_*\sim a$, $V_*\sim 2a^2$. Given any fixed nonzero $w_0$, let
+$$
+ k_*=(n-2)/H_*,\qquad
+ k=\left\lfloor k_*-w_0\sqrt{k_*V_*}/H_*+\tfrac12\right\rfloor .
+$$
+Then $k\sim n/a$ and $k\le n/f$ eventually. For example take the first $k$ shifts. The rounding moves the numerator of $w$ by $O(H_*)$, negligible relative to $\sqrt{k V_*}$. Thus $w\to w_0$.
+
+On these selected spaces the difference between either loss and the uncorrected prediction $\sigma_J G(w)$, divided by $a$, tends to $w_0\varphi(w_0)/3$. This gives both signs on attainable sequences. Even the exact centering and variance do not remove this error. When $w=0$ the displayed correction itself is zero.
+
+The result allows families fixed before completion. It leaves open simultaneous additive accuracy over all shift subsets, and does not give a pointwise expansion of the distribution function. The construction and preceding degree arguments await independent review.
