@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
+- [x] Global stability of near-maximal suppressed intervals (Codex, started 2026-12-12, branch research/singleton-gap-stability-20261212, draft PR #591)
 - [x] Rigidity outside a maximal suppressed interval (Codex, started 2026-12-12, branch research/singleton-gap-rigidity-20261212, draft PR #590)
 - [x] Exact supremum of suppressed interval widths (Codex, started 2026-12-12, branch research/singleton-phase-capacity-20261212, draft PR #589)
 - [x] Sharp order of suppressed interval widths (Codex, started 2026-12-12, branch research/singleton-interval-width-20261212, draft PR #588)
