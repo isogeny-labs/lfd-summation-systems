@@ -72,7 +72,7 @@ $$
 $$
 In particular both gradients are positive multiples of $(-X'(q_c),1)$. The ends of the graph are on the boundary and hence have value below $T$. Every horizontal level between $T$ and $z_c$ cuts the graph of $M$ twice with nonzero derivative. Equivalently the two price level curves intersect transversely at precisely two points, since the gradient of the price difference is nonzero and normal to the equality graph.
 
-There is no point where $F_7>F_6$ and $F_7\ge z_c$. To see this, raising $x$ slightly at the contact makes $F_6>F_7>z_c$ by $a_6>a_7>0$. The segment from there to any such point would meet the equality curve with $F_7>z_c$ by concavity. This proves the first line of (2). It also shows that among points with $F_7\ge F_6$ only the contact can have $F_7\ge z_c$.
+In $\mathcal R$ there is no point where $F_7>F_6$ and $F_7\ge z_c$. To see this, raising $x$ slightly at the contact makes $F_6>F_7>z_c$ by $a_6>a_7>0$. The segment from there to any such point would meet the equality curve with $F_7>z_c$ by concavity. This proves the first line of (2). It also shows that among points with $F_7\ge F_6$ only the contact can have $F_7\ge z_c$.
 
 ## Analytic area formulas
 
@@ -110,3 +110,82 @@ $$
  \tag{4}
 $$
 Thus $p_4$ has a continuous first derivative and no finite second derivative at the transition. $\square$
+
+# Analyticity of the overlap
+
+**Theorem.** In $(T,C_*)$ the only failures of real analyticity of $p_2$ are $z_c$ and the threshold $z^\dagger$ of *Comparison*, where
+$$
+ 0.2173885220300798<z^\dagger<0.2173885220300800.
+$$
+Near $z_c$ the expansion is twice (2). On $(T,z^\dagger)$ we have
+$$
+ p_2(z)=2p_4(z)-(z^\dagger-z)^2 H(z^\dagger-z),
+ \tag{5}
+$$
+with $H$ analytic up to and including argument zero, and $10123664.81162<H(0)<10123664.81164$. On $[z^\dagger,C_*)$ we have $p_2=2p_4$. Thus the signed coefficient of the extra quadratic term is negative.
+
+**Proof.** Use the smaller rate $t$ in (1) and put $u=256t$, so the pair has rates $u/256$ and $u/128$. These will be referred to as levels $8,7$ even for $u$ outside $[1,2]$. Use the root and price notation of *Comparison*,
+$$
+ I(r_i)=u2^{-i},\quad q_i=r_i/2,\quad h_8=6,\quad h_7=7.
+$$
+Absent roots or roots outside the contributing strip have zero width. Use the scale interval
+$$
+ U_c=1.475468949487043883537621669,\qquad J=[U_c-0.002,U_c+0.002].
+$$ The crossing scale $u^\dagger$ lies within $10^{-17}$ of $U_c$.
+
+We first justify using one price per level on the whole region of overlap. On $J$ the checks below show that every price other than $h_i$ is below $T$ at level $i$. There is a unique interior vertical maximum of $F_{h_i}$ in the rectangle at $x_i(u)$, analytic by strong concavity. Write $m_i(u)=F_{h_i}(q_i,x_i(u))$. This notation tracks the price even when its value is below $T$. The derivative bounds are
+$$
+ m_8'>0.00030,\qquad m_7'<-0.00030 .
+$$
+The peak values agree at $m_8(u^\dagger)=m_7(u^\dagger)=z^\dagger$. Thus $m_8$ is below $T$ at the left endpoint of $J$, and $m_7$ is below $T$ at the right endpoint. These exclusions persist outside $J$. For level eight use the tangent plane of price six at the left endpoint peak. Its vertical derivative vanishes and its horizontal derivative is positive, so for every smaller $q$ in the rectangle it bounds the price by the endpoint value. For level seven use the right endpoint and the negative horizontal derivative. The other prices remain below $T$ on these respective sides by the signed tangent bounds at $u^\dagger$ in *Comparison*. This excludes any other scale contribution, including at block boundaries.
+
+For $T<z<z^\dagger$ the overlap interval is exactly $(l,h)\subset J$ given by $m_8(l)=m_7(h)=z$. For $z\ge z^\dagger$ there is no overlap. Where $s_i=m_i(u)-z>0$, denote the two boundary points of the corresponding vertical price interval by $x_i^-<x_i^+$. They exist in the interior by the exterior bound and are simple by strict concavity. Its phase width is
+$$
+ \frac{\ln(x_i^+/x_i^-)}{\ln r_i}=\sqrt{s_i}\,B_i(u,s_i).
+$$
+The functions $B_i$ are positive and analytic even at $s_i=0$. Away from zero use the implicit function theorem. At zero use the analytic coordinate given by the signed square root of the difference from the vertical maximum, whose square factors as $(x-x_i(u))^2$ times a positive analytic function. The logarithms of the two inverse branches differ by an odd analytic function of $\sqrt{s_i}$, proving the extension.
+
+Write $A_8=s_8/(u-l)$ and $A_7=s_7/(h-u)$. Both extend as positive analytic divided differences through their endpoints, including at $z^\dagger$, by the derivative bounds. With $u=l+(h-l)y$ the overlap in (1) is exactly
+$$
+ \frac{(h-l)^2}{\ln2}
+ \int_0^1\sqrt{y(1-y)}\,
+ \frac{\sqrt{A_8 A_7}\,B_8(u,s_8)B_7(u,s_7)}{u}\,dy .
+ \tag{6}
+$$
+The factor multiplying the fixed integrable weight is jointly analytic near the closed integration interval for each indicated $z$, including $z^\dagger$. Also $h-l$ vanishes simply at $z^\dagger$ by the opposite nonzero slopes. This proves (5) with $H$ given by (6) divided by $(z^\dagger-z)^2$. In the notation of *Comparison* its value at zero is
+$$
+ H(0)=\frac{\pi(\alpha+\gamma)^2}
+ {u^\dagger\ln 2\,(\alpha\gamma)^{3/2}\sqrt{K_8K_7}},
+$$
+where $\alpha=m_8'(u^\dagger)$, $\gamma=-m_7'(u^\dagger)$, and $K_i=-F_{h_i,xx}(q_i,x_i)(x_i\ln r_i)^2$ at that scale. Indeed $B_i(u^\dagger,0)=2\sqrt{2/K_i}$ and the weight integrates to $\pi/8$. The bounds on this coefficient are those of *Comparison*. Since $p_4$ is analytic here, the second derivative of $p_2$ from the left differs from that from the right by $-2H(0)$. This gives the second singularity and completes the classification. $\square$
+
+# Reproducing the certificates
+
+Use Python 3.10 or newer with assertions enabled in the directory of the preceding checkers.
+
+    python3 verify_comparison.py | diff - comparison-checks.txt
+    python3 verify_regularity.py | diff - regularity-checks.txt
+
+All comparisons use rationals or outward-rounded intervals with the conventions of *Maximizer*. The tail bound given in *Comparison* covers the derivatives of the residual through order two as well. Indeed for $i\ge10$ their summands are bounded by $4(i+1)^2 2^{3i}2^{-0.29\cdot 2^i}$ by direct differentiation, with factors at most $i(i-1)$ from the powers of $q$ and $2^{2i}$ from the exponential.
+
+For the graph test tile the rectangle by 260 squares of side $0.002$. On the 25 boxes where the residual enclosure contains zero the checker substitutes
+$$
+ X'=\frac{R_q}{-R_x},\qquad
+ X''=\frac{R_{qq}+2R_{qx}X'+R_{xx}(X')^2}{-R_x},
+ \qquad R=R_6,
+$$
+into $M''=F_{6,qq}+2F_{6,qx}X'+F_{6,xx}(X')^2+F_{6,x}X''$. About the displayed centers use horizontal radius $d$ and vertical radius $2d$ for $d=10^{-23},10^{-18}$. The horizontal edge signs bracket the graph throughout both boxes. In the smaller box $|M'|<10^{-18}$. In particular this holds at the horizontal center, so $M''<-1$ forces a unique zero in the larger box. That box gives the stated value, derivatives and coefficient by (4) with the log and square root bounds of *Comparison*.
+
+For the overlap checks use the rational centers of *Comparison*. The rate and vertical derivative signs bracket the roots within $0.00012$ and the peak points within $0.0006$ for all $u\in J$. Bound the signed derivatives by $F_{h_i,q}/(2^{i+1}\ln r_i)$ with the appropriate sign. At each competing tangent center $(q_0,w)$ from that paper the upper bound
+$$
+ F_j(q_0,w)+0.00006|F_{j,q}(q_0,w)|+\tfrac12 F_{j,x}(q_0,w)^2<T
+$$
+holds, covering the full horizontal range by strong concavity.
+
+# Scope
+
+These are statements about the limiting laws of the original recursion. At each fixed multiplier $\beta$ first take the critical field limit. Then take $N\to\infty$ with $t=\ln(\beta A/p)=\lambda_0 b^N U_b$ and density $1/(u\ln b)$ on $[1,b]$ for $U_b$, as in *Distribution*. Only afterwards vary $z$ near a singularity. No density convergence at finite $N$, shrinking-window estimate, or simultaneous limit in multiplier and field degree is proved. The adjustable recursion has a point mass at $C_*$ instead. The present classification leaves values at and below $T$ open.
+
+As in *Critical*, independently sampled accepted spaces on the fixed curve with zero offsets give vanishing mean absolute scaled error for each prescribed profile. A proportion tending to one of ordered tuples have distinct members and vanishing error. These statements for typical tuples and the logarithmic scale law make no distributional claim about exceptional choices. Each step has at least $2^{n^2/4-O(n^{1.96})}$ accepted choices. Every sibling extends its parent, contains the common seed, preserves the prescribed unrestricted solution orbit and can serve as the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+The degree conclusions of *Conditioned* hold in every sibling for arbitrary offsets and nonzero $b_*,c$. Intersect the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection gives the unit by degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are exactly the pullbacks of affine forms vanishing on compatible labels, and the iterative Boolean degree for a reduced basis is $\Omega((n/\log n)^{1/3})$ in every binary basis and monomial order. Independent mathematical review is pending.
