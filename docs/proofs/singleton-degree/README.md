@@ -253,3 +253,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Recurrence of microscopic lower events](lower-recurrence.md) proves that the scaled minimum gap exceeds every fixed threshold on arbitrarily long runs for each ratio. It gives explicit neighborhoods of zero upper Banach density and simultaneous results for matched scales. The general matched case remains conditional on the joint orbit. Independent review is pending.
 
     python3 verify_lower_recurrence.py | diff - lower-recurrence-checks.txt
+
+[Typical block minimum under one phase translation](translated-minimum.md) proves uniform two-sided small-gap bounds and a log-free miss bound. Every fixed quantile is of order Λ⁻¹ᐟ², and the almost sure exponent for a single shift reused across blocks is −1/2. The unshifted orbit remains separate. Independent review is pending.
+
+    python3 verify_translated_minimum.py | diff - translated-minimum-checks.txt
