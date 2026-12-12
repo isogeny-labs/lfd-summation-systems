@@ -97,3 +97,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Marked solution counts](marked.md) studies the joint distribution of unordered off-diagonal solution counts by mask values. It derives a compound Poisson approximation for all ordered mask rules together and identifies the affine consequences of arbitrary Boolean restrictions through the cap. The degree argument relies on the earlier manuscripts and awaits independent review.
 
     python3 verify_marked.py | diff - marked-checks.txt
+
+[Trace-conditioned counts](conditioned.md) includes absolute trace in the input and target labels. It gives exact unramified character sums, conditional Poisson laws and a degree dichotomy according to compatibility with the trace equation. The degree lower bound relies on earlier manuscripts and awaits independent review.
+
+    python3 verify_conditioned.py | diff - conditioned-checks.txt

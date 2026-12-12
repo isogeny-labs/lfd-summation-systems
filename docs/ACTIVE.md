@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
-- [ ] Trace-conditioned joint laws and target-dependent Boolean restrictions (Codex, started 2026-12-12, branch research/singleton-trace-conditioned-20261212, draft PR #528)
+- [x] Trace-conditioned joint laws and target-dependent Boolean restrictions (Codex, started 2026-12-12, branch research/singleton-trace-conditioned-20261212, draft PR #528)
 - [x] Marked Poisson laws and arbitrary Boolean restrictions on summands (Codex, started 2026-12-12, branch research/singleton-marked-law-20261212, draft PR #527)
 - [x] Affine trace restrictions and ordered singleton counts on one binary space (Codex, started 2026-12-12, branch research/singleton-trace-masks-20261212, draft PR #526)
 - [x] Ordered singleton solutions on two unshifted binary spaces (Codex, started 2026-12-12, branch research/singleton-two-spaces-20261212, draft PR #525)
