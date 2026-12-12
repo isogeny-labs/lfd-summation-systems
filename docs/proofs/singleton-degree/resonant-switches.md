@@ -1,6 +1,6 @@
 # A switch on a moving half-line
 
-The determinant bound in *Sparse exclusions for every rectangle* leaves open the behavior of the maximizing phases at excluded indices. We investigate the effect of aligning an increasing breakpoint and the far breakpoint in different summands. First we solve the proposed limiting problem.
+The determinant bound in *Sparse exclusions for every rectangle* leaves open the behavior of the maximizing phases at excluded indices. We prove that the normalized phase diameter has subsequential limits $1$ and $27/16$ on a dense set of aspects of Hausdorff dimension zero. The first limit comes from aligning an increasing breakpoint and the far breakpoint in different summands. We start with the resulting limiting problem.
 
 Let $A,\kappa,Y>0$, $0<Z<Y$, and put $d=Y-Z$, $X=A^2/\kappa^2$. Consider
 $$
@@ -206,3 +206,41 @@ Here is the detail needed for the diameter, which need not be continuous under l
 For each integer $m_0\ge1$ take the union of all open intervals on which every aspect admits such an exceptional exponent for some $j\ge m_0$ with $|\mathcal D-1|<1/m_0$. This union is dense by the construction inside any prescribed open interval. Their intersection is a dense $G_\delta$ by the Baire category theorem, and is uncountable since countable sets are meagre. The construction allows arbitrarily large indices with arbitrarily small errors, so a strictly increasing subsequence yields (2). Here one may fix a common short $I$ from the limiting branch throughout, since the limiting objective is independent of aspect and local smallness thresholds may vary.
 
 For each such fixed aspect, *Sparse exclusions*, Section 3, gives the other subsequence with limit $27/16$ and forces the indices of (2) eventually into its excluded set. By *Generic law*, Section 5, the set of aspects where the generic law does not hold eventually has Hausdorff dimension zero. It contains the constructed intersection. This completes the theorem. $\square$
+
+# Verification and scope
+
+## A finite penalty check
+
+A separate solvable example illustrates why the exponent in (4) need not itself give a tie. Set $A=\kappa=Y=1$, $Z=1/2$ and use the expression of (1) on the entire line with the additional term $-L((h/2-x)_+)^{3/2}$ for $L\ge1$. For $h\ge0$ and $x=-v^2<0$, the value is bounded above by $v^2/2-Lv^3$. The identity
+$$
+ \frac{1}{54L^2}-(v^2/2-Lv^3)
+       =\left(v-\frac{1}{3L}\right)^2(Lv+1/6)
+$$
+bounds the negative side uniformly. At $h=0$, $v=1/(3L)$ gives the strictly positive value $1/(54L^2)-1/(162L^4)$, beating the entire nonnegative side. At $h=1/(54L^2)$ the point $1$ gives $h$ and the derivative there is positive, so the positive side wins. A tie exists in between by continuity of the two half-line maxima, since the objective tends to minus infinity uniformly at both ends. At any such tie every negative maximizer has $v<1/(2L)$. Every nonnegative maximizer belongs to $[1,1+4h]$ by the proof of the lemma, since the penalty vanishes above one and is nonpositive below. Thus the diameter tends to one as $L\to\infty$. This example checks the effect of the large negative term independently of the geometric approximation.
+
+## Reproduction
+
+Use Python 3.10 or later with assertions enabled in the proof directory.
+
+    python3 verify_sparse_switches.py | diff - sparse-switches-checks.txt
+    python3 verify_resonant_switches.py | diff - resonant-switches-checks.txt
+
+The second script uses exact fractions for 10,125 evaluations of the half-line identity, 1,261 finite penalty checks and 1,152 tests of the alignment and displacement equations. The last tests use rational model levels and $\ell_p=3\ell_0/(3-2p)$ with rational $\ell_0$, testing the algebra in (3) and (5). They impose no rationality hypothesis on the geometric parameters. The uniform estimates and Baire argument supply the limiting conclusions.
+
+## Interpretation
+
+The scalar result concerns base two at $\tau=p$, $\beta=0$. Being dense in the sense of category is compatible with being null for Lebesgue measure. The theorem gives no prescribed member of the constructed set, no frequency lower bound for its unusual switches and no assertion that the two limits exhaust the possibilities. It assigns no aspect or arithmetic type to either actual optimizer.
+
+For the conditional arithmetic interpretation retain the hypotheses of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$, the specified gauge, divergence at every positive cutoff and summability for grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the given gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence is the minimum of the scalar phase width over the nonempty compact divergent phase set. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum, including either extreme singleton and their union at a switch in (2). No exact count of such phase sets follows here. For the pure power gauge the abstract continued fraction examples of *Generic law* allow each such finite prescription separately at a fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test, by *Exact positive heights* almost every sequence of independent uniform first shifts has no suppressed height. Infinite local measure does not settle membership of any specified shift. The original recursion uses the pair of zero shifts by *Dual sums*. Neither abstract prescriptions nor the result for independent first shifts classifies this pair. The category argument ranges over rectangle aspects and uses no distribution assumption for an admissible arithmetic block orbit.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
