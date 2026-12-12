@@ -41,3 +41,114 @@ $$
  \frac{dR}{dB}=\frac{H(R)-H(B)}{(R-B)H'(R)}<0 .
 $$
 Continuity at $L_0$ follows from the same implicit equation there, with nonzero derivative in $R$. At $B\uparrow h$ the explicit root tends to $\sqrt h$ in the variable $\sqrt R$. This proves the gap assertions. $\square$
+
+# Geometry along exceptional sequences
+
+We now work at any one fixed $1\le r<\infty$. In the notation of *Sharp limsup at the coincident aspect* let
+$$
+ \begin{aligned}
+ c&=1+r,\quad f(t)=g_0(t)-g_0(t-1)-g_0(t-r)+g_0(t-c),\quad m_f=\max f,\\
+ Y&=\ln(m_f/f(c)),\quad Z_q=\ln(m_f/f(q))\quad(q\in\{1,r\}),\\
+ \ell_p&=\ln(2)/(3-2p),\quad F_p(s)=W_0(ps)/(k(0)\sqrt p),\qquad F_0(s)=\sqrt{s_+},\\
+ S_p(y)&=\sum_{l\ge0}e^{-l\ell_p}F_p(y+l\ell_p),\quad G_p(s)=F_p^{-1}(e^{-8\ell_p}s),\\
+ B_p(y)&=G_p(S_p(y))+8\ell_p-y .
+ \end{aligned}
+$$
+Here $W_0(v)$ is the width at height $m_f e^{-v}$ and $k(0)$ its leading square root coefficient at zero. We index by the **distinct** increasing endpoint locations $q$. Write $m_q=2$ for the square and $m_q=1$ otherwise. Put
+$$
+ C_q=\frac{m_q f(q)^{3/2}}{f'(q)^{5/2}},\qquad C_c=\frac{f(c)^{3/2}}{(-f'(c))^{5/2}},\qquad
+ d=\sum_{Z_q=Y} C_q/C_c .
+$$
+Thus $d=d_*$ at the coincident aspect $r_0$ and vanishes elsewhere. Here $Z_r<Y$ always. When $r>1$, $Z_1$ passes from below to above $Y$ at $r_0$. The square has a single increasing level below $Y$.
+
+Use the limiting optimum $y_2$ and set
+$$
+ \begin{aligned}
+ \kappa&=-B_0''(y_2)>0,\quad J=G_0'(S_0(y_2))>0,\quad
+ A=J e^{y_2} C_c/k(0),\\
+ X&=A^2/\kappa^2,\qquad \varepsilon_p=p e^{-Y/p},\qquad \rho=X\varepsilon_p^2 .
+ \end{aligned}
+$$
+Take any sequence of exceptional $p\downarrow0$. By *Switching of the maximizing phase in base two*, Section 3, and the uniform bounds in *Sharp limsup*, all maximizing offsets lie in the interior of the same short interval $I$ around $y_2$. There is a unique $j$ with $z=Y/p-j\ell_p\in I$, and $z=y_2+O_r(p)$. The compact set
+$$
+ E_p=\{(y-z)/\rho:y\text{ maximizes } B_p\text{ on }I\}
+$$
+is uniformly bounded. Since the phase is $(B_p(y)+y)/\ell_p\bmod 1$ on $I$ and the values at all maximizers agree, the normalized phase diameter is $\mathcal D(r,p)=(\ell_0/\ell_p)\operatorname{diam} E_p$.
+
+## Parameters determined by the mesh
+
+For every $Z_q\ne Y$ choose the nearest mesh index $n_q$ so that
+$$
+ \delta_q=Z_q/p-n_q\ell_p-z,\quad |\delta_q|\le\ell_p/2,\qquad
+ b_{q,p}=\delta_q/\rho .
+$$
+Either choice at equality works. Define
+$$
+ J_p=G_p'(S_p(z)),\qquad
+ \lambda_{q,p}=\frac{J_p C_q\,p e^{-n_q\ell_p}}{\kappa k(0)\sqrt\rho}.
+ \tag{2}
+$$
+For every $Z_q<Y$ pass to a common subsequence on which $b_{q,p}$ has an extended real limit $b_q$. Denote the sets of these indices with finite, positive infinite and negative infinite limits by $\mathcal B,\mathcal P,\mathcal N$, respectively. Put $b=\max_{q\in\mathcal B} b_q$, taking the empty maximum to be $-\infty$. For each $q\in\mathcal P$ pass further so that
+$$
+ \eta_q=\lim \frac{3\lambda_{q,p}}{4\sqrt{b_{q,p}}}
+ =\frac{3J C_q e^{y_2}}{4\kappa k(0)}
+     \lim\frac{p e^{-Z_q/p}}{\sqrt{\delta_q}}\in[0,\infty],
+ \qquad K=1+\sum_{q\in\mathcal P}\eta_q . \tag{3}
+$$
+Indeed $e^{-n_q\ell_p}=e^{-Z_q/p} e^{z+\delta_q}$. The factor $e^{\delta_q}$ tends to one whenever the displayed ratio stays away from zero. More generally removing that factor changes the unscaled ratio by $O_r(p e^{-Z_q/p}\sqrt{\delta_q})$.
+
+**Theorem.** If $K=\infty$, or if $K<\infty$ and $B=K^2b\ge h$, the normalized diameter tends to zero. Otherwise its only possible **positive** limit point is
+$$
+ D=\frac{R-L}{K^2},\qquad
+ E_p\longrightarrow\{L/K^2,R/K^2\} \quad\text{in Hausdorff distance} \tag{4}
+$$
+along any subsequence with diameter bounded away from zero. Here $L,R$ use the lemma with $B=K^2 b$. On that subsequence the regularized slope
+$$
+ a_p=\frac{B_p'(z)}{\kappa\rho}
+ -\frac32\sum_{q\in\mathcal B}\lambda_{q,p}\sqrt{(b_{q,p})_+}
+ \quad\longrightarrow\quad H(R)/K . \tag{5}
+$$
+In particular (4) gives the least and greatest scaled offsets. The theorem classifies positive limits conditional on the mesh parameters. It does not require that every formal choice of those parameters occur.
+
+## A derivative formula uniform through crossings
+
+On each fixed compact $x$-interval we claim the following expansion with **absolute** error tending uniformly to zero. Write $P_p(x)=B_p'(z+\rho x)/(\kappa\rho)$. Then
+$$
+ \begin{aligned}
+ P_p(x)-P_p(0)
+  &=-x+g_d'(x)+\sum_{Z_q\ne Y}\bigl(U_{q,p}(x)-U_{q,p}(0)\bigr)+o(1),\\
+ U_{q,p}(x)&=\tfrac32\lambda_{q,p}\sqrt{(b_{q,p}-x)_+}.
+ \end{aligned}\tag{6}
+$$
+In particular a divergent coefficient in this formula must retain the exact $J_p$ in (2).
+
+To prove (6), write $w=y-z$. Near each increasing breakpoint the increasing inverse endpoint equals its analytic continuation from $v>Z_q$ plus
+$$
+ (Z_q-v)_+^{3/2} L_q(\sqrt{(Z_q-v)_+}),\qquad L_q(0)=C_q.
+$$
+Indeed on the active side substitute $q+(Z_q-v)u$ in the level equation, expand in $\sqrt{Z_q-v}$ and divide the difference from $f(q)$ by $Z_q-v$. The derivative in $u$ at zero parameter is $f'(q)>0$, the initial value is $f(q)/f'(q)$ and the first coefficient is $m_q$ times that value to the power $3/2$ divided by $f'(q)$. The analytic continuation has zero coefficient at this order. This gives the analytic factor and accounts for the doubled term at the square. The decreasing inverse at $Y$ has the analogous **positive** correction in $(v-Y)_+^{3/2}$ with coefficient $C_c$ by *Sharp limsup*, (9) and its proof.
+
+Subtract the following leading terms from $S_p(z+w)$ to form a regular part $V_p(w)$:
+$$
+ \frac{p e^{-j\ell_p}C_c}{k(0)}g_d(w)
+ -\sum_{Z_q\ne Y}\frac{p e^{-n_q\ell_p} C_q}{k(0)}g_0(\delta_q-w).
+ \tag{7}
+$$
+The minus signs come from subtracting the increasing endpoint in the width. At coincidence both contributions use $j$. In each selected term the remainder after the analytic continuation and leading power is of order the squared distance in $v$ times an analytic function of its square root on the active side. Its first derivative is locally absolutely continuous, with second derivative bounded almost everywhere in $v$.
+
+For $|w|\le M\rho$ we have
+$$
+ V_p''(w)=S_0''(y_2)+o(1)
+ \quad\text{uniformly almost everywhere}.
+$$
+Here are details ensuring an absolute estimate. Retain $l\le\lfloor\theta j\rfloor$ with $\theta>0$ sufficiently small that the peak expansion $F_p(s)=\sqrt s\,V(ps)$ with analytic $V$ and $V(0)=1$ applies and all selected indices are larger. For these retained terms the first two offset derivatives and values converge after summation by a polynomial times geometric majorant, since $z\to y_2>0$. In the tail the deficits stay above a positive constant. On compact deficit ranges the unselected terms are at distance at least $p\ell_p/3$ from every breakpoint for small $p$, by nearest-index selection. Their second deficit derivatives are $O_r(1+p^{-1/2})$ from the expansions. Selected indices for distinct levels differ by order $1/p$ and their regularized terms have bounded second deficit derivatives. At large deficits use the bound $O_r(e^{2v})$ through order two from *Switching*, (5). Thus after weighting and differentiating in $w$ the tail is bounded by a polynomial in $1/p$ times the tail sum of $e^{-(1-2p)l\ell_p}$, which tends to zero. The derivatives can be integrated across all contacts by absolute continuity. Without any subtraction the same argument through order one gives $S_p(z+w)\to S_0(y_2)$ and $S_p'(z+w)\to S_0'(y_2)$ uniformly.
+
+Now take the difference of the first derivatives of $B_p$. In the product $G_p'(S_p)S_p'$ multiply the change of $S_p'$ by $J_p$, and multiply the change of $G_p'$ by $S_p'(z+w)$. The latter product is
+$$
+ w\left(G_0''(S_0(y_2))S_0'(y_2)^2+o(1)\right)
+$$
+by the preceding first derivative control and $C^2$ convergence of $G_p$ on the relevant compact positive range by analytic inversion. Thus the regular contribution before normalization is $(-\kappa+o(1))w$. For the first term of (7) the normalized coefficient of $g_d'(x)$ is
+$$
+ J_p e^z C_c\,\varepsilon_p/(\kappa k(0)\sqrt\rho)\ \longrightarrow\ 1.
+$$
+The other terms give exactly the indicated differences of $U_{q,p}$. This proves (6) without any separation hypothesis.
