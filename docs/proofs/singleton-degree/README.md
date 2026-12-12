@@ -281,3 +281,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [One-shift covariance at growing scales](growing-covariance.md) proves convergence to the two-shift expansion for every fixed polynomial growth range in the inverse gap. It treats the reflected rational pairs using the cubic coefficient and gives the mean square criterion without an upper growth restriction. Independent review is pending.
 
     python3 verify_growing_covariance.py | diff - growing-covariance-checks.txt
+
+[One-shift covariance beyond polynomial growth](superpolynomial-covariance.md) proves cancellation for log μ up to explicit superpolynomial ranges of order H log H with H = log(1/ε). A uniform analytic inverse and differencing with unequal shift tolerances allow the derivative order to grow. The two arithmetic cases have different sufficient ranges. Independent review is pending.
+
+    python3 verify_superpolynomial_covariance.py | diff - superpolynomial-covariance-checks.txt

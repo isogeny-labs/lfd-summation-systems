@@ -204,3 +204,68 @@ $$
  O\left(\sqrt{\mu\lambda^2}+1/\sqrt\mu\right)=o(1)
 $$
 by the order choice and growth. This proves cancellation for all levels, including the reflected pairs. Equation (2) now tends to zero, first on each fixed strip and then with the omitted tail sent to zero as $T\to\infty$. This proves the theorem. $\square$
+
+# Transition to bounded critical scales
+
+Write $\mathcal V_{st}=\mu\operatorname{Cov}_{\eta,\xi}(a_s,a_t)$ and define $\mathcal I_\mu=0$ at irrational slope. At rational slope use the reflected integral (5) of *Critical covariance with one prescribed translation*, including its exact center phase $\eta+w_*$. For $\mu\ge\mu_0>0$ with $2^{\nu\ln(\mu)/H}=o(H)$ the full statement is
+$$
+ \mu\operatorname{Cov}_\xi(a_s,a_t\mid\eta)
+ =\mathcal V_{st}+\mathcal I_\mu(s,t;\eta+w_*)+o(1).
+ \tag{8}
+$$
+Indeed this follows on bounded positive ranges of $\mu$ from that paper. On subsequences with $\mu\to\infty$ use (1) and the uniform bound $|\mathcal I_\mu|\ll \max(s,t)^2/(Q\mu)$ from (8) of *Growing scales*. Every sequence has a further subsequence of one of these two types. This also proves uniformity on $\mu_0\le\mu\le M(H)$ for each envelope $M$ satisfying the displayed growth condition with $M(H)$ in place of $\mu$.
+
+Specifically, retain the exceptional term $E_{st}$ of *Growing scales*, Section 3. If the unique reduced direction $p/q$ selected there occurs, it is
+$$
+ E_{st}=\frac{2\omega(u_b)^2}{Kq} S_s(z_0)S_t(z_0)\ln\frac1{q\epsilon},
+ \qquad z_0=\frac{V_i}{K}\frac{p/q-\sigma}{\epsilon},
+$$
+where $S_s(z)=W_iW_{j_0}[s-\alpha z]_+[s+\gamma z]_+$ is the limiting section area. Otherwise it is zero. The two-shift theorem in *Critical covariance* gives
+$$
+ \mathcal V_{st}-E_{st}=
+ \begin{cases}
+ C_\infty(s,t)+o(1)&\sigma\ \text{irrational},\\
+ C_Q(s,t)+R_\mu(s,t)+o(1)&\sigma\ \text{rational}.
+ \end{cases}
+$$
+The continuum, finite lattice and critical Fresnel terms are given respectively in (1), (3) and Section 1 of that paper. Thus (8) specifies the finite part even on sequences with unbounded exceptional term. At rational slope $R_\mu$ also vanishes as $\mu\to\infty$.
+
+The condition $2^{\nu\ln(\mu)/H}=o(H)$ is sufficient. At $\ln\mu=H\ln H/(\nu\ln2)$ the argument no longer guarantees that the exponent $m/2^j$ in Section 1 diverges. We have no necessity claim at this boundary. Without any upper growth restriction the bounded estimate $\Delta_{st}=O(1)$ still follows from (2) by absolute summation and the fixed cutoff remainder. The earlier criterion for convergence in mean square to the volume prediction, namely $\mu\to\infty$ and $E_{ss}=o(\mu)$, is unchanged.
+
+# Reproducible checks and interpretation
+
+Run from the proof directory with Python 3.10 or later and assertions enabled.
+
+    python3 verify_growing_covariance.py | diff - growing-covariance-checks.txt
+    python3 verify_superpolynomial_covariance.py |
+        diff - superpolynomial-covariance-checks.txt
+
+The second checker uses the certified root and anchor refinements from *Finite part of the two-phase variance*, with outward interval arithmetic in units of $2^{-240}$. It checks the opposite price derivatives at both anchors. The following enclosures give the positive derivative needed for analytic inversion and the nonzero limiting inverse second derivative in (7).
+
+| $b$ | $K/V_i$ | $-B/A^3$ |
+|---:|:---:|:---:|
+| 2 | $(0.003463361856,0.003463361859)$ | $(52359.523524,52359.523527)$ |
+| 4 | $(0.001853248762,0.001853248765)$ | $(76185.780299,76185.780302)$ |
+
+The growth coefficients satisfy
+$$
+ \begin{aligned}
+ 0.72134752044447 &< 1/(2\ln 2)< 0.72134752044450,\\
+ 1.44269504088895 &< 1/\ln 2< 1.44269504088898 .
+ \end{aligned}
+$$
+These checks do not determine the arithmetic type of either slope.
+
+For the shift allocation, in units of $m$ write $n=n_0/m$ and $L=\ln(1/b)/m$ with the derivative scale $b$ of Section 1. The checker tests the endpoints and both clipping breakpoints in $L$ at $n=1,3/2,4,8$ and $1\le r\le128$ by exact fractions. It charges $r\ln2\le m/16$ for floors, valid eventually. To see the general margins directly put $p=\ln(b\exp S)/m$. The lower and upper logarithmic bounds for the terminal second derivative in these units can be taken as $p-3/8$ and $p+1/16$. The two exponents in the second derivative test are at most
+$$
+ p/2+1/4\le-1/8,\qquad -n-p/2+3/16\le-5/16
+$$
+by $1-2n\le p\le-3/4$. The finite checks illustrate these inequalities. The proof gives the result for arbitrary growing orders in the stated range, without specifying an effective first block.
+
+All statements concern marginal translation laws and the separate logarithmic sampling of $U$. We make no equidistribution assumption on an admissible block orbit and draw no conclusion about typicality at zero second translation.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The variance over translations gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
