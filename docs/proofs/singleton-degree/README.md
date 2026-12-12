@@ -233,3 +233,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Resonance expansion of the cumulative error](resonance-series.md) proves a uniform asymptotic for the unconditioned cumulative error after multiplication by the square root of the outer scale. Finite Fresnel limits give a power saving at block edges. A compact orbit formula identifies the remaining cancellation question for the ordinary Kolmogorov lower bound. Independent review is pending.
 
     python3 verify_resonance_series.py | diff - resonance-series-checks.txt
+
+[Sharp Kolmogorov rate over the full logarithmic block](kolmogorov.md) proves the matching lower bound for both ratios without restricting the sampled scale. Two fixed thresholds and a uniform harmonic gap give an eventual inverse square-root bound for every admissible orbit. The constant is very small. Independent review is pending.
+
+    python3 verify_kolmogorov.py | diff - kolmogorov-checks.txt
