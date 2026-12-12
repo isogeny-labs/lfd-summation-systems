@@ -177,3 +177,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Separating the two trace class endpoints](endpoints.md) proves that the ratio-four lower endpoint is strictly smaller than the ratio-two endpoint. It certifies the two intervals using separate concavity, a uniform exterior bound and six explicit translated grids. Independent review is pending.
 
     python3 verify_endpoints.py | diff - endpoints-checks.txt
+
+[Minimizing scales and tied phases](minima.md) characterizes the unique minimizing slow scale of each original field recursion. It certifies two active levels with opposite slopes, the two tied points of each active grid, and bounds each endpoint to within 10⁻¹⁴. Independent review is pending.
+
+    python3 verify_minima.py | diff - minima-checks.txt
