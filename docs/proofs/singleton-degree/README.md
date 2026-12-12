@@ -409,3 +409,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Positive gap profiles at exceptional exponents](gap-profiles.md) derives the two limiting maximizing positions at every positive limiting diameter after fixing the scaled breakpoint data. It gives a necessary and sufficient condition for an exceptional sequence to attain the largest gap. Independent review is pending.
 
     python3 verify_gap_profiles.py | diff - gap-profiles-checks.txt
+
+[Adaptive scaling of collapsing phase gaps](adaptive-gaps.md) gives a curvature normalization using the greatest maximizing position. On this scale coalescence occurs exactly at the limiting boundary 9/16. It proves a relative gap estimate away from that boundary. Independent review is pending.
+
+    python3 verify_adaptive_gaps.py | diff - adaptive-gaps-checks.txt
