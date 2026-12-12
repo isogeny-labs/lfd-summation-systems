@@ -117,3 +117,63 @@ $$
  \tag{4}
 $$
 The constants $h_i$ are its Taylor coefficients. This argument never differentiates the integer cutoff as a function of $j$.
+
+# The switch law for every rectangle
+
+Let $\mathcal Z$ be the set of distinct values among $Z_1,Z_2$ different from $Y$. For $Z\in\mathcal Z$ put
+$$
+ \lambda_Z=Z/Y-1,\qquad
+ b_Z=\lambda_Z h_1=\frac{(Z-Y)q_1}{\ell_0},\qquad
+ T_j(Z)=\frac{Z-Y}{\widehat p_j\ell_{\widehat p_j}}.
+$$
+Call $j$ excluded if $\|T_j(Z)\|<j^{-4}$ for some $Z\in\mathcal Z$. The definition applies once the centers exist.
+
+**Theorem.** For every fixed $1\le r<\infty$ the number of excluded indices in $[N,2N]$ is at most
+$$
+ 2\sum_{\substack{Z\in\mathcal Z\\ \lambda_Z\ \mathrm{irrational}}}
+            \left\lceil (4|b_Z|)^{1/3}\right\rceil
+ \tag{5}
+$$
+for all sufficiently large $N$. Summing over all $Z\in\mathcal Z$ also gives a valid bound with no rationality test. There are $O_r(\log N)$ exclusions up to $N$.
+
+For every sufficiently large nonexcluded index $j$ there is exactly one exceptional exponent $p_j$ in $J_j$. At this exponent there are exactly two global maximizing phases. Along these indices their distance on the unit circle is
+$$
+ \operatorname{dist}(t_j^-,t_j^+)
+ \sim \frac{A^2}{\kappa^2\ell_0}\,\mathcal G(r)\,p_j^2 e^{-2Y/p_j},
+ \qquad
+ A=\frac{G_0'(S_0(y_2))e^{y_2}}{k(0)}
+       \frac{f(c_*)^{3/2}}{(-f'(c_*))^{5/2}} .
+ \tag{6}
+$$
+Here $\mathcal G(r)=27/16$ except at the unique $r_0>1$ with $f(1+r_0)=1$. At $r_0$, $\mathcal G(r_0)=S_*^2+T_*^2$ where
+$$
+ \begin{aligned}
+ T_*^2-\tfrac32 T_*&=-S_*^2-\tfrac32 d_* S_*,\\
+ T_*^4-T_*^3&=S_*^4+d_* S_*^3,\qquad
+ d_*=(1+\sqrt{r_0}-\sqrt{1+r_0})^{5/2},
+ \end{aligned}
+$$
+with $S_*>0$ and $1<T_*<9/8$. This constant is between $1.387204086059$ and $1.387204086060$.
+
+**Proof of the count.** By the center equation,
+$$
+ T_j(Z)=\lambda_Z\big(j+\widehat q_j(\widehat p_j)\big).
+$$
+Thus (4) gives (1) with $b=b_Z\ne0$ and Section 1 applies. For rational $\lambda_Z$ the affine part $\lambda_Z(j+q_0)$ takes only finitely many residues modulo one, regardless of $q_0$. Nonzero residues stay a fixed distance from zero. On a zero residue the distance for the full expression is $|b_Z|/j+O_r(j^{-2})$. Either way there are no sufficiently large failures for that level. Taking the union proves (5), with no independence assumption on the two tests.
+
+**Proof of the switch law.** We first classify the possible level coincidences. At $r=1$ we have $f(r)=1>2\sqrt2-2=f(1+r)$. The difference $f(r)-f(1+r)$ has derivative
+$$
+ \tfrac32(2\sqrt r-\sqrt{r-1}-\sqrt{r+1})>0
+$$
+for $r>1$ by strict concavity. Hence $Z_2<Y$ always. The value $f(1+r)=(1+r)^{3/2}-1-r^{3/2}$ increases strictly to infinity. Since $f(1)=1$, only $r_0$ gives $Z_1=Y$. The increasing levels are distinct unless $r=1$, since $f(r)=r^{3/2}-(r-1)^{3/2}$ increases strictly.
+
+For $r>1$ different from $r_0$ the nonexclusion inequalities are exactly (3) of *Generic law* with $M=4$. The cutoff can be chosen as small as required there and in Section 2. The deterministic theorem gives the multiplicities and (6) directly. For $r=r_0$ only $Z_2$ is tested. The theorem of *Coincident breakpoints and the switch constant*, Section 3, takes precisely this hypothesis at $M=4$. Its two-sided model and Section 4 there give the stated constant and its enclosure. The present count improves the density estimate for this test.
+
+For the square the increasing endpoint encounters one breakpoint at $x=1$. Its formula uses $-2(x-1)_+^{3/2}$ and its slope there is $3/2$. The maximum still lies strictly between $1$ and $2$ and is nondegenerate. The far endpoint at $2$ has strictly negative slope and the isolated positive fractional term has coefficient one in $f$. The localization, existence and center estimates of *Switching* include this case. To check the remaining hypotheses of the deterministic argument of *Generic law*, use its moving coordinates
+$$
+ w=y-z_j(p),\qquad
+ |p-\widehat p_j|\le j^{-2}e^{-\gamma' j},\qquad |w|\le j^{-6}
+$$
+with $\gamma'>0$ sufficiently small as in (6) there. Nonexclusion for the single increasing level gives distance $\gg_r j^{-5}$ from it for every deficit $Y+p(w+(n-j)\ell_p)$, since the change of the tested quotient is exponentially small. For $n\ne j$ the distance to $Y$ is $\gg_r j^{-1}$. The doubled term leaves the same inverse square root bound on the second inverse derivative by the nonzero slope. Thus the differentiated tails after regularization are still polynomial factors times exponentially small weights. Only the decreasing endpoint at $n=j$ needs continuation, and its fractional coefficient is unchanged in form. These are exactly the local estimates used for (7)–(10) of *Generic law*. Its limiting objective, positive mixed derivative at fixed $w$ and global comparison therefore apply verbatim, with the square's own $A$. This proves (6) also at $r=1$. $\square$
+
+A nonexcluded index gives the corresponding slope displacement as well, by (11) of *Generic law* or (6) of *Coincident breakpoints*. The onset of (5) may depend on the aspect, including its distance from a coincidence. No switch is shown to violate (6) merely because its index is excluded.
