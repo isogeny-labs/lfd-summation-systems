@@ -149,3 +149,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Occupancy and rounding in geometric pools](occupancy.md) removes the cutoff weight condition for one prescribed setting as the pool grows. It derives a scalar formula with fractional gains weighted by hit probabilities, a uniform recovery bound, and tied examples obstructing recovery at fixed multiples of √k. Independent review is pending.
 
     python3 verify_occupancy.py | diff - occupancy-checks.txt
+
+[Critical pool sizes and the recovery criterion](critical.md) describes all limiting gaps for typical selected pools when B/√k tends to a positive finite constant. It identifies the scaled reference masses and the exact condition on the capacity of the highest-value tied group. Independent review is pending.
+
+    python3 verify_critical.py | diff - critical-checks.txt
