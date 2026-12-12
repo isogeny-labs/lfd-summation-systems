@@ -35,3 +35,70 @@ $$
 $$
 There is no support for $t\ge M$. Thus every superlevel lies in
 $[-M/T-A(z)^2T^{-1+2p}/w^2,M/T]$, proving (2). When $A(z)$ stays bounded below the level is exceeded at $t=-2M$ for large $T$. At the left endpoint the same kernel bounds give $-Ta_T=A(z)^2 T^{2p}/w^2+O(M)$, proving (1). $\square$
+
+# The criterion for all prescribed first shifts
+
+Let $\sigma$ be irrational, $\Lambda=\lambda_0 b^N$ on the prescribed progression and $R=\Lambda^{1/(3-2\tau)}$. For a first translation sequence $\eta=(\eta_N)$ and a fixed second translation $\xi$ write
+$$
+ Y_N(\xi)=R^{-\beta}\left(R^3\Pr(X_{\eta_N,\xi}\le L_b+s/R)-c_b s^3\right),
+ \qquad E_\eta(h)=\{\xi:\limsup_N Y_N(\xi)=h\}.
+$$
+The probability uses the translated phase model with the outer scale sampled logarithmically within the block. Choose the primitive step independently of the shifts on each block as in *Exact positive heights*. The normalized correction $B_N$ is the profile of Section 1 for a selected convergent in the band $R|m/Q-\sigma|\le C$. The same formula uses the selected fraction for any other in-band step. Off band $B_N=0$. By *Dual sums*,
+$$
+ Y_N(\xi)=B_N(\xi)+O(R^{-\beta-1/10000})
+$$
+uniformly. At every fixed positive level, only convergents can contribute eventually by Section 1 of *Exact positive heights*.
+
+For each convergent $m/Q$, let $M_Q$ be the maximum of the corrections on the blocks selecting that fraction in band, or zero for an empty family. The family is finite since $\sigma$ is irrational. Put $P_Q=\sup_\xi M_Q(\xi)$, independent of the shifts. Let
+$$
+ \alpha=1-2p,\quad u_Q=Q|\sigma-m/Q|^p=U^{-p},\qquad
+ d_Q=l_Q\min(1,U^{-\alpha})=l_Q\min(1,u_Q^{1/p-2}).
+$$
+Use the gauges $g(r)=r^p L(1/r)$ of *Hausdorff measures of exceptional translations*, with $L$ positive, eventually nonincreasing and slowly varying at infinity, and $g(r)/r$ eventually monotone.
+
+**Theorem.** For any fixed $h>0$, the following are equivalent:
+
+* For every prescribed first sequence $\eta$, the set $E_\eta(h)$ has infinite Hausdorff $g$-measure in every nonempty open arc.
+* For every $0<\epsilon<h$,
+$$
+ \sum_{Q:\,P_Q>h-\epsilon} Q g(d_Q)=\infty .
+ \tag{3}
+$$
+
+If a sum converges, a sequence $\eta$ can be chosen for which $\mathcal H^g(E_\eta(h))=0$. The construction may depend on the height. The quantifier over first sequences does not require any one second shift to work for all first sequences.
+
+## Available blocks and translated copies
+
+For each $Q$ work modulo one period in the scaled coordinate, of length $1/(Q l_Q)$. The $T$ values form a geometric progression with ratio $\lambda=b^{1/(3-2\tau)}>1$, restricted by selection and the band $T\le CU$. In any range $T\ge T_0>0$, $T\le CU$, every block of this progression selects $m/Q$ for sufficiently large $Q$. Indeed $R\ge T_0 Q^{1/p}$, and the absolute determinant with any primitive choice is at most $(C+3)Q/\sqrt R=o(1)$ by the step bounds of *Exact positive heights*. This integer vanishes and the two reduced fractions agree. We can translate the copy on each block to any location in its period independently by choosing $\eta_N$, since $m\eta_N$ can attain any residue modulo one for $m\ne0$. The center always includes the exact action from Section 1.
+
+# A surviving interval for every placement
+
+Fix $0<w<v$. We prove that whenever $P_Q>v$ and $Q$ is large, the set $w<M_Q<v$ contains a translated grid of $Q$ closed intervals of length at least $c_{w,v}d_Q$, for a constant independent of the first sequence. For bounded $U$ this follows directly from the deterministic crossing argument in *Exact positive heights* since $u_Q$ is then bounded below. We prove the remaining assertion by contradiction along any sequence of alleged failures with $U\to\infty$, $Q\to\infty$ and largest available length divided by $d_Q$ tending to zero.
+
+In scaled coordinates write $W=U^{-\alpha}$ and $k=(w+v)/2$. Pick $0<\delta<C$ so small that $|z|\le D\delta$ gives a compact set of nondegenerate sections. At $T\le\delta U$ call the copies early. The remaining copies have $\delta U<T\le CU$, so their number is bounded by a fixed constant. Passing to a subsequence, keep that number fixed and let the corresponding section areas converge, ordering these copies by $T$. Discard from this latter list exactly those with area tending to zero. By (2) their combined superlevel length at $k$ in one period is $o(W)$, since $U^{-1}=o(W)$. All remaining sections, including the early ones, have area bounded below on this subsequence.
+
+Consider the union of closed superlevel intervals at $k$ of the remaining copies. It is nonempty for large $U$: take $T$ between $T_1$ and $\lambda T_1$ with $T_1$ a large fixed number. Its scaled section tends to the central section and the peak exceeds $k$ by positivity and the factor $T^p$. The union has length $O(1)$ per period by (2) and geometric summation, since a nonempty interval requires $T$ bounded below. Its number of components is $O(1+\ln U)$ by strict unimodality. The period length tends to infinity, whereas $(1+\ln U)W\to0$. Consequently there is a complementary gap of length at least $W$ ending at the left endpoint of some retained superlevel interval.
+
+Immediately to the left of that endpoint, the corresponding copy stays above $w$ for length at least $cW$ with some $0<c<1$ fixed on this subsequence. For bounded $T$ this follows from the uniform continuity estimate for $J$ in *Exact positive heights* and the fixed margin $k-w$, even at a point maximum. For sufficiently large $T$ subtract the left endpoints in (1) at levels $w,k$. The difference is
+$$
+ A(z)^2(w^{-2}-k^{-2})T^{-\alpha}+O(T^{-1})\gg W,
+$$
+using the lower area bound and $T\le CU$. We can take a smaller closed subinterval in the gap. All retained copies there are below $k$. Deleting the discarded superlevel intervals costs $o(W)$ and splits this subinterval into boundedly many pieces. A closed interval of length comparable to $W$ survives with $w<M_Q<v$, contradicting failure. Repeating in each period proves the grid assertion.
+
+## From the grid to exact heights
+
+Assume (3). Choose countably many windows $0<w_j<v_j<h$ with $w_j\to h$. For window $j$ take all sufficiently large $Q$ with $P_Q>v_j$ and intervals of length $c_j d_Q$ as above. On each interval the maximum at its own denominator is strictly below $h$. Their enlargements to length $g(c_j d_Q)$ cover almost every point infinitely often by the periodic grid argument in *Hausdorff measures of exceptional translations*. Indeed $g(c_j d_Q)\asymp_j g(d_Q)$, and (3) gives divergence of the sum of enlarged union lengths $\min(1,Qg(c_jd_Q))$.
+
+We check the exclusion estimates for applying the relative interval construction of *Exact positive heights*, Section 4. The earlier excluded sets $\{M_d>h\}$ for $d<Q$, after omitting a fixed initial segment, use $O_h(Q^{2p/(1-p)}\ln(2Q))$ arcs by Section 2 there. The enlarged lengths are $O_j(1/Q)$ since $d_Q\le l_Q$. Thus deleting original targets meeting earlier exclusions loses enlarged coverage on the allowed set only in summable neighborhoods of the earlier endpoints. At the same denominator there is no loss. For later denominators put $a_0=1/p$ and let $Q'$ be the next convergent denominator. Since $P_Q>v_j$, we have
+$$
+ Q'\gg_j Q^{a_0-1},\qquad U\le (Q'+Q)Q^{1-a_0}
+$$
+by the convergent bounds. The entire later tail has length $O_h((Q')^{2-a_0})$, and
+$$
+ \frac{(Q')^{2-a_0}}{d_Q}
+ \ll Q^{a_0}(Q')^{2-a_0}(1+Q' Q^{1-a_0})^\alpha
+ \ll_j Q^{a_0-(a_0-1)(a_0-2)}=o(1).
+$$
+For the last bound use $Q'Q^{1-a_0}\gg_j1$ and $a_0\ge54$.
+
+Thus in any root interval, after dropping a finite initial segment of exclusions, the closed allowed set fills at least $99$ percent of the root and of every sufficiently late retained child for each window. The layered construction there with a schedule revisiting every window gives infinite local $\mathcal H^g$ measure on this allowed set in the intersection of the retained limsups. Membership forces $M_Q>w_j$ infinitely often for every $j$ and $M_Q\le h$ eventually. Only finitely many nonconvergent blocks can exceed $h$, and the error between the correction and the normalized excess vanishes. This proves sufficiency.
