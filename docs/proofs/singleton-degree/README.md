@@ -421,3 +421,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Three maximizing phases near the inflection](triple-inflection.md) bounds the eventual count by three at the adaptive inflection without higher-level separation, and describes the two possible degeneracies of a prospective triple. Sharpness is proved for the cubic model. Realization by the mesh remains open. Independent review is pending.
 
     python3 verify_triple_inflection.py | diff - triple-inflection-checks.txt
+
+[Global phase multiplicity and nested scales](global-multiplicity.md) bounds the number of maximizing phases by four for all sufficiently small exponents at fixed aspect, and by three for the square and aspects at or above coincidence. A prospective four-way tie has three forced gap scales. Mesh realization remains open. Independent review is pending.
+
+    python3 verify_global_multiplicity.py | diff - global-multiplicity-checks.txt
