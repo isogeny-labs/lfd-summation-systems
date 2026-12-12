@@ -110,3 +110,80 @@ $$
 The lower bound stays positive, so the direction is forced by the determinant estimate. By choosing the second translation at a grid center on this block the correction is bounded below by a positive constant in the middle case and becomes arbitrarily large in the last. Finally, an upper bound on the approximation exponent strictly below $1/\tau$ eventually gives $dE^\tau\to\infty$, and approximations with exponents exceeding $1/\tau$ by a fixed positive margin along a subsequence give $\mathcal L=0$. $\square$
 
 At $\mu=1/\tau$ one may equivalently use the convergent denominators $q_n$ of $\sigma$. The three cases $\mathcal L=\infty$, $0<\mathcal L<\infty$, $\mathcal L=0$ correspond respectively to the limsup of $q_{n+1}/q_n^{1/\tau-1}$ being zero, finite positive, or infinite. Indeed any subsequence with bounded $dE^\tau$ has $E=O(d^{-1/\tau})<1/(2d^2)$ eventually and hence consists of convergents by Legendre's continued fraction theorem. For convergents one has $1/(q_n(q_{n+1}+q_n))< E<1/(q_n q_{n+1})$, which gives the classification.
+
+# Growth spectrum for fixed shifts
+
+**Theorem 2.** For irrational $\sigma$ put $g=\max(0,\tau-1/\mu)$. Then
+$$
+ \limsup_N\frac{\log^+(\sup_\xi A_N(\xi))}{\ln R}
+   =\max_\xi\ell(\xi)=g .
+ \tag{3}
+$$
+For every $0<\beta\le g$,
+$$
+ \dim_{\rm H}\{\ell\ge\beta\}
+   =\dim_{\rm H}\{\ell=\beta\}=\tau-\beta.
+ \tag{4}
+$$
+Both sets are empty for $\beta>g$. When $\mu=\infty$, the endpoint $\ell=\tau$ is attained by uncountably many fixed translations despite its zero dimension.
+
+**Proof.** The upper bound for the blockwise supremum follows directly from (1) when $\mu=\infty$. Otherwise fix $\nu>\mu$. On late blocks in-band directions have $d^{-\nu}\le E\le C/R$, so the correction is $O_\nu(R^{\tau-1/\nu})$. Let $\nu\downarrow\mu$. This bounds each fixed translation as well, and gives (3) when $g=0$.
+
+Suppose $0<\beta\le g$ and put $p=\tau-\beta$. Choose reduced approximations with $d_j\to\infty$ and $\ln(1/E_j)/\ln d_j\to\mu$, writing $E_j=E(m_j,d_j)$. Round down to prescribed blocks from
+$$
+ Y_j=\min\left(d_j^{1/p},\,1/(E_j\ln d_j)\right),
+$$
+omitting the first term for $p=0$. Since $\mu\ge1/p$ for $p>0$, we have $\ln d_j/\ln R_j\to p$ even at equality. For $p=0$ this holds since $\mu=\infty$. Pass to increasing blocks. Then $R_j E_j\to0$ and $d_j=R_j^{p+o(1)}=o(R_j^\tau)$. The determinant argument forces these directions. Thus on the inner grid arcs from Section 1,
+$$
+ A_{N_j}(\xi)\gg R_j^\tau/d_j=R_j^{\beta+o(1)} .
+$$
+The grid lemma supplies a compact set in $\{\ell\ge\beta\}$ of dimension at least $p$, matching the upper bound. For $p>0$, the measure from that lemma gives zero mass to each $\{\ell\ge\beta+1/k\}$, since its dimension is strictly smaller or it is empty. Removing their countable union leaves a full measure subset where $\ell=\beta$, proving the second equality by (2). At $p=0$ larger exponents are impossible and the lemma gives uncountability. Taking $\beta=g$ proves attainment and the remaining part of (3). $\square$
+
+## Failure of convergence with zero growth exponent
+
+If $\mathcal L<\infty$, the set of $\xi$ with $\ell(\xi)=0$ for which $A_N(\xi)$ does not converge to $V$ has dimension exactly $\tau$. In the case $\mathcal L=0$ this dimension is attained even with $\limsup_N A_N(\xi)=\infty$ required. Thus a zero growth exponent by itself does not give convergence. If $\mathcal L=\infty$ there are no failures by Theorem 1.
+
+Indeed for $d_j E_j^\tau$ bounded, choose the blocks by rounding down from $Y_j=k_1 d_j^{1/\tau}$ with $k_1>0$ sufficiently small to ensure $D R_j E_j\le c$ and $R_j E_j\le C$. The ratios $R_j^\tau/d_j$ stay bounded below and $\ln d_j/\ln R_j\to\tau$. This gives a fixed positive excess on the inner arcs for all large $j$. When $d_j E_j^\tau\to0$, instead take
+$$
+ Y_j=d_j^{1/\tau}\min\left(\ln d_j,\ (d_j^{1/\tau}E_j)^{-1/2}\right).
+$$
+The multiplier tends to infinity subpolynomially, $R_j E_j\to0$, and $R_j^\tau/d_j\to\infty$. In either construction the directions are forced. Apply the grid lemma with $p=\tau$ and remove $\bigcup_{k\ge1}\{\ell\ge1/k\}$, a null set for the constructed measure by Section 1. This proves the lower bounds, and Section 1 gives the matching upper bound.
+
+## A common subsequence without enhancement
+
+For every irrational $\sigma$ there is a subsequence on which $A_N\to V$ uniformly in both shifts. Let $P/Q$ run over convergents with $Q\to\infty$ and round $Y=Q^2$ down to a block. Each in-band direction distinct from $P/Q$ satisfies
+$$
+ \frac1{dQ}\le |m/d-P/Q|
+ \le C/R+1/Q^2\le (CB+1)/Q^2 .
+$$
+Hence $d\gg Q$, also true for the convergent itself. Since $2\tau<1$, the correction is $O(Q^{2\tau-1})=o(1)$. Off band it vanishes. Nonnegativity then gives $\liminf_N A_N(\xi)=V$ even for arbitrary sequences of the two translations. In particular the exceptional fixed shifts just constructed exhibit actual nonconvergence.
+
+# Rational slope and the original lower limit
+
+Suppose $\sigma=P_0/Q$ in lowest terms. Eventually the selected step is exactly $(Q/R,0)$ since every nonzero $|m-\sigma d|$ is at least $1/Q$. Thus $z_0=0$, and the supremum over translations on each block grows as $R^\tau$ up to constant factors. This follows from (1) and the ability to set $\zeta=0$ afresh. By contrast all fixed second shifts failing convergence to $V$ lie in a set of Hausdorff dimension zero. Indeed for fixed $h>0$ the cover in Section 1 uses only $Q$ arcs of radius $O_h(R^{-1+2\tau})$, summable to every positive power. Take the countable union over $h=1/j$.
+
+For a precise test on an individual orbit, write the rectangle at $z=0$ as $[v_-,v_+]\times[w_-,w_+]$ and $t_*=w_+-\sigma v_-$. Define
+$$
+ W(t)=(1+|t|)^{-1/2}\min(1,(t_*-t)_+^{3/2}),\qquad
+ t_N=\frac R Q\langle Q(L(\sigma)+\xi-\sigma\eta)\rangle .
+$$
+Then $J(0,t)\asymp W(t)$, including simultaneous vanishing. In fact for $t<t_*$ sufficiently close to $t_*$, set $x=\sigma(v-v_-)$, $y=w_+-w$ and integrate over $x,y\ge0$, $x+y<t_*-t$. Before the fixed prefactor the integral equals $4(t_*-t)^{3/2}/(3\sigma)$. For large negative $t$ the kernel is comparable to $|t|^{-1/2}$ throughout. In between, integration in $w$ gives continuity by the positive-part square root formula, and the integral is strictly positive. Thus
+$$
+ A_N(\xi)\to V\quad\Longleftrightarrow\quad R^\tau W(t_N)\to0,\qquad
+ \ell(\xi)=\limsup_N\frac{\ln(1+R^\tau W(t_N))}{\ln R}.
+$$
+The logarithmic comparison uses $V>0$ and the absolute remainder. This tests either side of the resonance, including a target approaching the upper endpoint. It does not require density of the nearby grid centers. For instance, **if** their union is dense on every tail, the union of open inner arcs on every tail is dense and open, so a dense countable intersection gives $\ell=\tau$ by the Baire theorem. No such density is assumed or established for the actual constants. The zero-dimensional upper bound alone does not assert nonemptiness.
+
+For every fixed pair of translations the rational case also has $\liminf_N A_N(\xi)=V$. By the stationary action expansion and irrationality proof in *Deterministic cube-root lower tail*,
+$$
+ L(\sigma)=\Lambda a_*+c_*+O((\ln\Lambda)^2/\Lambda),\qquad
+ a_*=b^j\rho_j(u_b)-\sigma b^i\rho_i(u_b),\quad Q\lambda_0 a_*\notin\mathbb Q .
+$$
+Here $j=i-1$ is the other active level and $\lambda_0$ is the prescribed rational representative. In that proof $a_*$ is irrational because rationality would make the common base of the rationally related powers $\rho_i,\rho_j$ algebraic and its logarithm nonzero algebraic as well. The fixed translations add only a constant. If the signed distances in $t_N$ tended to zero before multiplication by $R/Q$, then $b^N Q\lambda_0 a_*$ would converge modulo one. Its limit must be fixed under multiplication by $b$, hence rational modulo one. Once all signed errors are smaller than $1/(2b)$ they are multiplied by $b$ at each step, so would have to vanish on a tail, impossible for the irrational start. On a subsequence therefore $|t_N|\gg R$ and the correction is $O(R^{\tau-1/2})$. This proves the lower limit.
+
+Finally the expansion of *Dual sums* applies to the original recursion at zero shifts with the same main terms and absolute vanishing error. Combining the two cases without any assumption on the actual arithmetic type gives
+$$
+ \boxed{\liminf_{N\to\infty} R^3
+ \Pr_U\big(F_b(\Lambda U)\le L_b+s/R\big)=c_b s^3 .}
+$$
+Almost-everywhere convergence in the translation variable does not imply convergence at zero. The upper limit for that particular orbit remains conditional on its signed approaches to resonance when uniform convergence is unavailable.
