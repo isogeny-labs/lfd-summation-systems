@@ -357,3 +357,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Stability rates for arbitrary compact phase sets](stability-rates.md) gives the possible cluster sets of the exponent of maximum extra suppression under the assumptions of the preceding paper for sufficiently small p. They are the singleton {1/2} and the intervals [a,1] with 1/2 ≤ a ≤ 1. The arithmetic realizations are conditional. Independent review is pending.
 
     python3 verify_stability_rates.py | diff - stability-rates-checks.txt
+
+[Minimum width over all phases](phase-minimum.md) identifies a unique minimizing phase for sufficiently small p. The least guaranteed normalized widths across all admissible spacings have leading terms between 2.1526271344 and 2.1526271345 for base two and between 1.4128253936 and 1.4128253937 for base four. The correction is strictly negative. Independent review is pending.
+
+    python3 verify_phase_minimum.py | diff - phase-minimum-checks.txt
