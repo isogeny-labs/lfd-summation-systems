@@ -81,3 +81,69 @@ $$
 by (1). It must intersect $I_Q$ eventually. For a fixed index, the superlevel endpoints relative to the center remain bounded by decay, so the center has a bounded representative. Use diagonal extraction. All limiting $h$-intervals lie in $[0,a]$ by the same estimate. At least one equals $(0,a)$ since the maximizing scale remains in a fixed compact positive range and one may pass to a fixed maximizing index.
 
 The limiting strict $H$-intervals have disjoint interiors. For any two fixed indices their overlap before passage to the limit is bounded by $c_Q\to0$ since the multiplicity above $H$ counts at least one excess copy wherever both occur. Positive limiting lengths have convergent endpoints. Their sum is $s_H=a$, and they all lie in $[0,a]$. They thus partition this interval up to a null set. The assertion concerns subsequential limiting positions and does not impose a unique ordering. Profiles with limiting peak at most $h$ may escape the lift.
+
+# A lower estimate outside the largest interval
+
+**Two crossings.** Fix a compact height range $[u,v]\subset(0,h)$ with $u<v$. There exist $c,C>0$ such that for every $\delta>0$, locally at $t$ up to finite weight,
+$$
+ \nu_Q(E)\ge c|E|-C\Delta-\delta
+ \qquad\text{for every Borel } E\subset[u,v].
+ \tag{5}
+$$
+The exceptional set here is common to all such $E$. In fact the loss $C\Delta+\delta$ can be replaced by the mass on $E$ of a single nonnegative measure with total mass at most $C\Delta+\delta$.
+
+**Proof.** Work with large $Q,U$ and $t_Q$ close to $t$, so $a_Q>a/2$. The scale of the profile producing $I_Q$ is in a fixed compact positive interval by boundedness and decay. Its value at each endpoint is $h$. The uniform Lipschitz estimate in *Exact positive heights* gives a bound on its slope in the scaled variable, since a profile at scale $T$ has Lipschitz constant at most $C_0 T^{1+p}$ in its cell. The same bound applies around the circle after clipping from below at $u/2$, since the profile is below this cutoff on both sides of the cell boundary for large $Q$. Consequently at distance $r$ outside each endpoint this profile is still above $v$, for a sufficiently small fixed $r>0$.
+
+Choose a fixed large cutoff $M$ including the scale of this profile. Let $G_Q$ be the maximum of $u/2$ and the profiles with $T\le M$. The maximum is Lipschitz on the period circle with constant $K=C_0 M^{1+p}$, increasing $C_0$ if needed. Let $D_Q$ be the part of the circle at distance at least $r$ from $I_Q$. This is a closed arc whose two endpoints have $G_Q>v$. Its length tends to infinity, while $|\{G_Q>u/2\}|=O_u(1)$ by the geometric superlevel bound. Thus the arc has an interior point with $G_Q=u/2$. The two subarcs from this point to the endpoints each map onto a set containing $[u,v]$. Since a $K$-Lipschitz map multiplies length by at most $K$, the distribution $\gamma_Q$ of $G_Q$ on $D_Q$ satisfies
+$$
+ \gamma_Q(E)\ge 2|E|/K\qquad(E\subset[u,v]\text{ Borel}).
+ \tag{6}
+$$
+The crossing argument works in the full period and does not require the positions of the lower peaks to converge.
+
+We bound the cost of passing from this truncated maximum to the full maximum. Increase $M$ once and for all so that each strict $u$-interval at $T>M$ has length less than $r$, by decay. If such an interval meets $D_Q$, it misses $I_Q$, so its entire $H$-interval also misses $I_Q$. For $T\le\kappa U$ with $\kappa>0$ sufficiently small, $|z|\le D\kappa$ lies in a fixed compact neighborhood of nondegenerate central sections. By the two endpoint estimates of *Worst-case gauge law*, on this neighborhood the length at level $w=u,H$ is
+$$
+ A(z)^2 w^{-2} T^{-\alpha}+O_w(T^{-1}),
+$$
+where $A(z)$ is the section area times a fixed positive factor. As $p>0$ and $A(z)$ stays bounded below, we may choose $M$ large enough that the length at $H$ is positive and the ratio of lengths at $u,H$ is at most $C=2(H/u)^2$ for $M<T\le\kappa U$. All uses of (6) take the final value of $M$.
+
+The sum of the lengths at $H$ outside $I_Q$, counted with multiplicity, is at most $|B_Q\setminus I_Q|+c_Q$. For $T>\kappa U$ even degenerating sections contribute a total length at $u$ of $O_u((\kappa U)^{-\alpha})$ by geometric summation. Thus the subset $Z_Q$ of $D_Q$ where any profile with $T>M$ exceeds $u$ satisfies
+$$
+ |Z_Q|\le C\big(|B_Q\setminus I_Q|+c_Q\big)
+                +O_u((\kappa U)^{-\alpha}).
+ \tag{7}
+$$
+Outside $Z_Q$ every value of $G_Q$ in $[u,v]$ remains unchanged in the full maximum. The lost measure is bounded by the distribution of $G_Q$ on $Z_Q$, of mass $|Z_Q|$. Equations (2), (6) and (7) give the stated result with $c=2/K$. $\square$
+
+# Rigidity of the surviving heights
+
+Let $E_\eta(w)$ denote the set of fixed second translations $\xi$ for which the limsup over blocks of
+$$
+ R^{-\beta}\big(R^3\Pr(X_{\eta_N,\xi}\le L_b+s/R)-c_b s^3\big)
+$$
+is $w$. A height is suppressed if this set has finite Hausdorff $g$-measure on some nonempty open arc. The probability uses logarithmic sampling of the outer scale in the translated model. The first sequence $\eta$ is prescribed once for all heights.
+
+**Rigidity theorem.** Under the divergent phase hypothesis of Section 1, if $\eta$ suppresses $(h,H)$ and $\Delta=0$, then its suppressed set of positive heights is exactly $(h,H)$. In particular, for every $w\in(0,h]\cup[H,\infty)$ and every nonempty open arc $J$,
+$$
+ \mathcal H^g(E_\eta(w)\cap J)=\infty.
+ \tag{8}
+$$
+
+**Proof.** Take any increasing subsequence of denominators with divergent weight, $U\to\infty$ and $t_Q\to t$. Such a subsequence exists by choosing successive finite groups of weight at least one in shrinking neighborhoods with increasing lower bounds on $U$. Form the weighted averages of $\nu_Q$ as in *Simultaneous height spectrum* and take a vague limit $\mu$ along a further sequence of averaging cutoffs. The support of $\mu$ consists of heights satisfying (8). Estimates local at $t$ up to finite weight apply to this limit since on each positive compact height range the masses are uniformly bounded on the tail. The contribution of the exceptional denominators and any fixed initial segment therefore vanishes after normalization.
+
+More explicitly, for a continuous compactly supported test on $(H,\infty)$, (3) gives an error bounded in the limit by $\Delta$ times its supremum norm, letting $\delta\downarrow0$. On nonnegative tests $\nu_Q\le\rho_Q$ and (4) holds. Hence even without equality,
+$$
+ 0\le \rho_t-\mu\quad\text{on }(H,\infty),\qquad
+ (\rho_t-\mu)((H,\infty))\le\Delta .
+ \tag{9}
+$$
+The mass bound follows by exhaustion. Below $h$, (5) and its measure version applied to nonnegative continuous tests supported in $(u,v)$ and bounded by one give
+$$
+ (c\,dy-\mu)_+((u,v))\le C\Delta,
+ \tag{10}
+$$
+where $dy$ denotes length in height and the positive part is that of a signed measure. This follows by regularity, taking the supremum over those tests. Using a slightly larger compact range gives the same form of bound on $[u,v]$.
+
+At equality, $\mu$ is exactly $\rho_t$ above $H$. Every open interval there has positive mass since some central peak is above its upper endpoint for any bounded interval and the corresponding continuous profile crosses it. Below $h$, (10) gives a positive multiple of Lebesgue measure on every compact subinterval. Both boundary heights belong to the support by closedness in $(0,\infty)$. The assumed suppression excludes the interior, proving (8) and the claim. $\square$
+
+**Maximizing sequences.** Assume the two arithmetic tests of *Exact supremum of suppressed interval widths* and its sufficiently small $p$ hypothesis. Every sequence attaining the maximal open interval starting at $h$ satisfies the theorem. Indeed choose a minimizing phase in $\mathcal K$ there. Its root equality is exactly $s_H=a$ and the phase has the required divergence. Thus the maximal open interval exhausts all suppressed heights for each attaining sequence. For the general rigidity theorem, neither smallness beyond the original exponent range nor the summability test is needed once the missing interval and saturation on a divergent phase are given.
