@@ -1,0 +1,87 @@
+# Singleton degree bounds
+
+Start with [the base argument](proof.md), then [the effective extension](effective.md). These are working mathematical manuscripts awaiting independent review. They concern binary coordinate equations and their iterative closure.
+
+From this directory use Python 3.10+ with assertions enabled.
+
+    python3 verify_effective.py | diff - effective-checks.txt
+    python3 check.py | diff - checks.txt
+    python3 extension.py | diff - extension.txt
+
+The degree-two table tests do not run the unbounded search. The separate witness directory holds the finite matrix check. Use python3 verify.py --quick there for the solution counts, or make test and python3 verify.py with a C++17 compiler and M4RI installed for both full calculations. The latter may take several minutes and several GB of memory.
+
+The [fixed-coefficient sequel](fixed.md) treats a prescribed curve and target over nested extensions. Run its scalar experiment with
+
+    python3 verify_fixed.py | diff - fixed-checks.txt
+
+This finite check exercises the scalar enlargement and the exceptional diagonal-root condition.
+
+The [quantitative supplement](quantitative.md) bounds the local table radius in advance and uses weighted trace conditions to obtain a lower bound proportional to log n divided by log log n along a nested sequence.
+
+    python3 verify_quantitative.py | diff - quantitative-checks.txt
+
+This check includes an undersized grid with nonzero homology as a negative control. Both small weighted complexes are outside the sufficient size bounds. The quantitative argument is a written research draft awaiting review.
+
+The [local radius refinement](local.md) uses several Frobenius depths and gives an exponential bound on the local table radius. The trace grid is a separate issue. Check the arithmetic with
+
+    python3 verify_local.py | diff - local-checks.txt
+
+The [weighted placement theorem](placement.md) gives a sharp threshold for a common Vandermonde matrix. It rules out one approach to lowering the cost of the trace grid. A [sparse counterexample](trace-generic.md) tests a separate proposed elimination criterion.
+
+    python3 verify_placement.py | diff - placement-checks.txt
+    python3 verify_star.py | diff - star-checks.txt
+    python3 verify_deletion.py | diff - deletion-checks.txt
+
+The last command checks the attaching map and can take several minutes.
+
+The [logarithmic growth proof](growth.md) combines the exponential radius with a binary incidence construction and finite-field descent. It replaces the common Vandermonde trace proof. The incidence, descent and transfer arguments await mathematical review.
+
+    python3 verify_growth.py | diff - growth-checks.txt
+
+The [power lower bound](polynomial.md) replaces the local table argument by a projection per first letter. Its explicit exponent is 1/24675 on a nested tower. The proof relies on the preceding incidence and balancing results and awaits review.
+
+    python3 verify_polynomial.py | diff - polynomial-checks.txt
+
+The [single-direction manuscript](one-axis.md) obtains a lower bound of order at least the sixth root of the field degree divided by the five-sixths power of its logarithm. It uses overlapping deletion sets and a filtration by covered length. The mathematical proof awaits independent review.
+
+    python3 verify_axis.py | diff - axis-checks.txt
+
+The [near fifth-root proof](fifth-root.md) uses lines in affine three-space with slopes from 128 parabolas and a restriction argument that accounts for the homological degree. Its claim is an iterative degree lower bound of order at least the fifth root of n divided by the fifth root of log n. The proof awaits independent review.
+
+    python3 verify_fifth.py | diff - fifth-checks.txt
+
+The [near fourth-root proof](cyclic.md) uses a cyclic orbit of projective lines and a graph of forbidden products spanning neighboring blocks. It replaces the finite-grid weight selection by a cyclic binary constraint space. Its claimed lower bound is of order at least the fourth root of n divided by the fourth root of log n. The proof awaits independent review.
+
+    python3 verify_cyclic.py | diff - cyclic-checks.txt
+
+The [near cube-root proof](cube-root.md) bounds the displacement of core endpoints under the first-letter reductions. The resulting logarithmic block width gives a claimed lower bound of order at least the cube root of n divided by the cube root of log n along a nested subsequence. Independent review of the proof and its predecessors is pending.
+
+    python3 verify_cube.py | diff - cube-checks.txt
+
+The [abundance manuscript](abundance.md) proves a Poisson approximation of mean one for the number of extra unordered zeros in a random balanced trace-hyperplane completion of a singleton seed of sublinear dimension. Together with the near cube-root construction it gives a count of at least 2^(n²/4 − O(n^1.96)) embedded hard singleton spaces at each sufficiently late step. This conditional sampling model differs from uniform sampling of all balanced subspaces. Independent mathematical review remains pending.
+
+    python3 verify_abundance.py | diff - abundance-checks.txt
+
+The [uniform completion theorem](uniform.md) bounds the total variation distance to Poisson(1) by O(2^(-d)) for d remaining dimensions. The proof uses inversion restricted to direct sums of contained planes. For each fixed positive d a scaled subfield gives a family without convergence to Poisson(1). This is a conditional sampling result and awaits independent review.
+
+    python3 verify_uniform.py | diff - uniform-checks.txt
+
+The [many-target manuscript](many.md) constructs a common obstruction for singleton systems on a fixed binary curve. It gives a count asymptotic to 2^(n/2)/e distinct singleton coordinates on each selected space, with half admitting rational lifts. The proof combines a joint Poisson estimate with concentration over candidate roots and depends on the previous degree arguments. Independent review remains pending.
+
+    python3 verify_many.py | diff - many-checks.txt
+
+The [distinct-summand manuscript](distinct.md) obtains an empirical Poisson histogram over eligible coordinates, with asymptotically 2^n/(4e) coordinates giving a single unordered off-diagonal pair with rational lifts and no other zeros. The common degree argument uses translation above arbitrary input pairs and applies also to eligible empty systems. Independent review of this proof and the preceding manuscripts is pending.
+
+    python3 verify_distinct.py | diff - distinct-checks.txt
+
+The [trace dichotomy](all.md) gives a uniform solution-coordinate span bound of (4+o(1)) n/log₂ n and removes the earlier degree exceptions on selected spaces. It handles all nonzero b,c simultaneously, with a linear refutation for trace one. Independent review of the degree argument and its predecessors is pending.
+
+    python3 verify_all.py | diff - all-checks.txt
+
+The [all-translates manuscript](translates.md) extends the degree bound to all nonzero coefficients and both affine offsets by choosing spaces on which trace is nonzero. The twisted cubic over the final field leaves just the affine trace relation through the cap. The construction can preserve a prescribed untranslated singleton. The degree argument and its predecessors await independent review.
+
+    python3 verify_translates.py | diff - translates-checks.txt
+
+The [ordered singleton manuscript](ordered.md) gives empirical Poisson laws over rational coordinates and over ordered pairs of distinct cosets. Each typical pair of distinct cosets on the selected spaces gives about 2^n/(2e) rational coordinates with a single ordered solution. Its degree application relies on the preceding all-translates proof. Independent review is pending.
+
+    python3 verify_ordered.py | diff - ordered-checks.txt
