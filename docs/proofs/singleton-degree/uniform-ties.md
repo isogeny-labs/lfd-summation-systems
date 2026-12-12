@@ -105,3 +105,54 @@ $$
  \tag{4}
 $$
 where $\mathbf e_i$ is the coordinate vector and $\|\cdot\|_{w,i}$ denotes the weighted sum for the given row. In particular these bounds do not grow with the number of inherited terms.
+
+## Jacobian bounds and the fixed point
+
+Set $q=3/8$ and $t=\epsilon/2$ as upper bounds here. For $i<k$ the weighted sum in row $i$ of $I-BE_A$ is at most
+$$
+ 1/64+12\epsilon+
+ 2\left(6\epsilon q^2+45t^2\epsilon+2t^3\right)<1/32 .
+$$
+The first term uses $|1-v_i|$, the second uses (4), and the factor two moves the row $i+1$ estimates for $s_{i+1}q_{i+1}^3$ and $t_{i+1}^3V_{i+1}$ back to row $i$. For $BE_s$ the same product rule gives at most
+$$
+ 9+2\left(q^3+3\epsilon q^2+15t^2+9t^3\right)<11 .
+$$
+For the terminal row the respective bounds are $(16/27)(2/64+24\epsilon)<1/32$ and $(16/27)18<11$. We have proved
+$$
+ \|I-BE_A\|_w\le1/32,\qquad \|BE_s\|_w\le11 . \tag{5}
+$$
+In particular $\|\mathcal T(A^*,s)-A^*\|_\infty\le11\epsilon$ by integration from the corner $s=0$, where $E(A^*,0)=0$. Since $11/16384+1/(32\cdot512)<1/512$, (5) proves strict inclusion and contraction. The fixed point theorem gives the unique solution in the box. A Neumann series bounds $\|(BE_A)^{-1}\|_w$ by $32/31$, and $\|BE_A\|_w\le33/32$. In particular the unnormalized rescaled system has $\|E_A\|_\infty\le(27/16)(33/32)$ and $\|E_A^{-1}\|_\infty\le32/31$. Implicit differentiation bounds $\|\partial_s A(s)\|_w$ by $352/31<12$, proving (2). For example, if two parameter vectors differ only at indices of distance at least $m$ from row $i$, the change in $A_i$ is at most $12\cdot2^{-m}\|s-\widetilde s\|_\infty$ by integration.
+
+For positive $s_i$ the contact $b_i$ sits at $s_i q_i^2<1/2$ just before rescaling and at $9/(16s_i)>2$ just after. Thus the reconstructed contacts are ordered and the bracketed positive positions fall strictly in their designated intervals. The original successive value differences are $P_i^3 E_i$ by *Sharp multiplicity*, (3) and (6). At the fixed point we therefore have $k+2$ nondegenerate equal local maxima. The local maximum count there makes them global. Conversely, by the enclosure lemma, every full tie would have slopes in the box. There is only one local maximum per designated interval, so those maxima must be the bracketed ones. This gives the same fixed point. The nonsingular triangular change in (8) of *Sharp multiplicity* also gives transversality for every such positive vector. $\square$
+
+# Computable error estimates
+
+For a candidate $\widehat A\in\mathcal B$ and fixed $s$, write
+$$
+ \delta=\frac{32}{31}\|B E(\widehat A,s)\|_\infty .
+$$
+The contraction gives $\|\widehat A-A(s)\|_\infty\le\delta$ by the triangle inequality. In exact arithmetic, $n$ iterations from $A^*$ give error at most $12\epsilon\,32^{-n}$. If the $n$th update has maximum-norm error at most $\eta_n$ and stays in the box, then the next error is at most the previous error divided by 32 plus $\eta_n$. The residual test applies independently of the method producing the candidate.
+
+Write $v$ for any of the bracketed positions. Stationarity, (3), the bracket curvature and $|v|\le13/10$ give
+$$
+ \|\partial_A v\|_1\le 5(1+13\epsilon\cdot13/10)<6,\qquad
+ \|\partial_s v\|_1\le5\cdot9\cdot13/10<60 ,
+$$
+where the derivatives are partial and the norm is the unweighted absolute row sum. Thus the position error from using $\widehat A$ is at most $6\delta$. The true normalized position differs from its limiting center by at most $132\epsilon$, by (2) and comparison with $s=0$. These bounds are in addition to any numerical error in solving the critical point equations.
+
+## Returning to original units
+
+The original positive positions are $P_i^2 v_i$ and the negative one is $P_k^2 l$. The successive gaps, in decreasing position order, are $P_i^2 G_i$ with
+$$
+ G_i=v_i-t_{i+1}^2 v_{i+1}\quad(i<k),\qquad G_k=v_k-l .
+$$
+All $G_i>9/10$. At fixed $s$ the absolute row sum of $\partial_A G_i$ is at most 12 by the position bounds and $|\partial_A t_{i+1}|_1\le3\epsilon$. The error of a normalized gap is thus at most $12\delta$ and the log error at most $14\delta$. Compared with the limiting constants one has $|G_i-1|\le133\epsilon$ for $i<k$ and $|G_k-27/16|\le264\epsilon$.
+
+The reverse formula gives $\|\partial_A\log q_i\|_1<3$ and $\|\partial_s\log q_i\|_1<1$ throughout the box. Since $t_i=4s_iq_i/3$, at fixed positive $s$ the log error of $P_i$ is at most $3i\delta$. Consequently for the computed and true original gaps $\widehat\Delta_i,\Delta_i$,
+$$
+ \left|\log\frac{\widehat\Delta_i}{\Delta_i}\right|
+ \le (6i+14)\delta . \tag{6}
+$$
+The same argument gives log error at most $6i\delta$ for $b_i=P_{i-1}^2 s_i q_i^2$. For the absolute position at stage $i$, including the negative maximum at stage $k$, the bound is $(6i+15)\delta$ by $|v|>2/5$. These error estimates assume the formulas at the candidate are evaluated exactly, or enclosed with their own interval errors.
+
+Finally $\left|\log(3q_i)\right|\le37\epsilon$ by (2) and integration from the corner. Replacing $P_i$ by $Q_i=\prod_{j=1}^i(4s_j/9)$ can therefore cost up to $37i\epsilon$ in the log of the scale, and $74i\epsilon$ for its square. Keeping $P_i$ exact avoids using a fixed-dimension relative asymptotic in a regime where that estimate need not be small.
