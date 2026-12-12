@@ -149,3 +149,50 @@ The whole union has bounded length since $\sum_{T\ge T_0}T^{-\alpha}$ over the g
 ## Summing the cover
 
 Suppose (3) fails for $\epsilon=\epsilon_0$. Take $0<e<\epsilon_0$ small enough for the construction. On denominators with $U$ above its fixed cutoff, use the constructed placements. For the other denominators choose translations arbitrarily. If $\xi\in E_\eta(h)$ then (4) holds for infinitely many $Q$. Indeed the limsup of the $M_Q$ is $h$ since $h>0$, each group is finite and positive levels eventually require convergents. All these $Q$ satisfy $P_Q>h-\epsilon_0$. The constructed cover uses at most $2Q$ arcs of lengths $O(d_Q)$ in the original variable per large-$U$ denominator. For bounded $U$ the superlevel cover in Section 1 of *Exact positive heights* costs $O(L(Q^{1/p}))=O(Q g(d_Q))$ per denominator since $d_Q\asymp l_Q$ there. Both costs are summable by the failed divergence test and slow variation. Hence $\mathcal H^g(E_\eta(h))=0$, completing the proof of the theorem. $\square$
+
+# Consequences and limitations
+
+## The minimum dimension over first sequences
+
+For $0<h\le\limsup_Q P_Q$ finite, define
+$$
+ D_h=\lim_{\epsilon\downarrow0}
+       \limsup_{Q:\,P_Q>h-\epsilon}\frac{\ln Q}{\ln(1/d_Q)} .
+$$
+The limit exists by nesting, and $0\le D_h\le p$. Then
+$$
+ \min_\eta\dim_{\rm H} E_\eta(h)=D_h .
+ \tag{7}
+$$
+Here the choice of sequence for the minimum may depend on $h$.
+
+For the lower bound let $0<t<D_h$. In every window of the proof of (3) we can thin the target denominators to infinitely many for which $Qd_Q^t\to\infty$. Use enlarged lengths $1/Q$ instead of the gauge enlargements. These cover the circle at each such denominator, are eventually at most the $t$ power of the original length in each fixed window, and exceed the original length by a factor tending to infinity. The same earlier endpoint and later tail estimates apply. As in the dimension proof of *Exact positive heights*, the layered construction with masses proportional to the chosen enlarged lengths yields infinite local $\mathcal H^t$ measure. In the intermediate interval estimate, children met at a branching have original lengths at most the test length $r$, so each enlargement in the first layer met costs at most $r^t$. This proves the lower bound. When $D_h=0$ nonemptiness still follows from *Exact positive heights*.
+
+If $D_h=p$, the upper bound follows for every sequence from *Exceptional fixed translations*. Otherwise some threshold $h-\epsilon_0>0$ has inner limsup strictly below $p$. Along its qualifying denominators $U$ must tend to infinity, since any bounded subsequence would give ratio tending to $p$. Thus $P_Q\to\infty$ on that family by the central positivity argument at any sufficiently large fixed $T$. All narrower windows have the same qualifying tail, so their common inner limsup is $D_h$. For any $t>D_h$ the series of $Q d_Q^t$ on this family converges: choose $t'$ strictly between $D_h$ and $t$ to get $Qd_Q^t\le Q^{1-t/t'}$ eventually, and use geometric growth of the denominators. The single placement in Section 4 covers (4) with $e<\epsilon_0$ at summable $t$ cost for every such $t$. This proves (7).
+
+## A conditional separation of the two laws
+
+For an illustration of the arithmetic tests, put $a_0=1/p$ and fix $\nu>a_0$. Suppose the convergent denominators satisfy $Q'\asymp Q^{\nu-1}$ for all late $Q$. This growth can be realized for an abstract irrational number by taking the next partial quotient to be $\lfloor Q^{\nu-2}\rfloor$ after a finite prefix. The assumption gives
+$$
+ U\asymp Q^{\nu-a_0},\qquad d_Q\asymp Q^{-(2+(1-2p)\nu)},\qquad P_Q\to\infty.
+$$
+The minimum dimension for every fixed positive height is then $1/(2+(1-2p)\nu)<p$. Independent uniform first translations would instead give dimension $p$ and infinite local $\mathcal H^p$ measure by *Exact positive heights*. This describes what the laws imply under that arithmetic condition. The continued fraction example does not show that the velocity ratio of an actual optimizer satisfies it.
+
+The series in (3) controls a statement universal over prescribed sequences. Convergence at one cutoff produces an adverse sequence for that height and does not decide the measure for every other sequence. We have not assigned an arithmetic type to either optimizer. For rational slope the fixed denominator cover of *Exceptional fixed translations* gives zero $\mathcal H^g$ measure for positive heights. The original recursion uses both shifts zero and shares the same normalized limsup as the translated model at that pair by the absolute vanishing error. Neither the adverse placements nor the almost sure law for independent first translations settle membership of that particular point. No equidistribution on the prescribed orbit is assumed.
+
+## Reproducibility
+
+With Python 3.10 or later and assertions enabled, run
+
+    python3 verify_exact_excess.py | diff - exact-excess-checks.txt
+    python3 verify_worst_heights.py | diff - worst-heights-checks.txt
+
+The new checker verifies exponent identities, the polynomial for the derivative zero on 110 rectangular aspect examples, and the interval inequalities in 2,880 alternating additions with rational geometric factors. These test the algebra of the construction. Uniformity over geometric phases and the limiting measure bounds follow from the proofs.
+
+The probability defining the normalized excess samples the outer scale logarithmically on a single block. The symbol $U$ in this paper denotes an approximation parameter. The exponents $\tau,\beta$ are independent of the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
