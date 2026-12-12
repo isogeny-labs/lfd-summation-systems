@@ -85,3 +85,81 @@ $$
 Thus for every $(q,x)\in\mathcal R$ with $\sigma_i(q-q_i)\le0$ that price is below $0.21738$. Indeed the linear term in $q-q_i$ is nonpositive and maximizing the remaining upper quadratic in $x-w$ gives the displayed bound by (4). For $h_i$ use the same tangent inequality at $x_i(u)$, with zero vertical derivative and the same strict sign of the horizontal derivative. Its upper bound is $f_i(u)$ with equality only at $(q_i,x_i(u))$. By (3) this proves $m_i=f_i$ and excludes every other maximizer on the indicated side.
 
 Now take $u=u^\dagger$ at the crossing. Any admissible pair with smaller first root than $r_8(u^\dagger)$ loses strictly at the first root. A larger first root forces a larger second root than $r_7(u^\dagger)$ by strict increase of $I$, and loses strictly there. Equality requires precisely the crossing pair and both unique grid points. The scale belongs to $(1,2)$, so its level representation is unique even allowing block endpoints. The checked value bounds give the stated enclosure. $\square$
+
+# Onset of simultaneous exceedance
+
+**Theorem.** For $\epsilon\downarrow0$,
+$$
+ 2p_4(z^\dagger-\epsilon)-p_2(z^\dagger-\epsilon)
+ =D\epsilon^2+O(\epsilon^3),\qquad
+ D=\frac{\pi(\alpha+\gamma)^2}
+ {u^\dagger\ln 2\,(\alpha\gamma)^{3/2}\sqrt{K_8K_7}} ,
+ \tag{5}
+$$
+where, at $u^\dagger$,
+$$
+ K_i=-F_{h_i,xx}(q_i,x_i)(x_i\ln r_i)^2>0 .
+$$
+In particular $10123664.81162<D<10123664.81164$. The difference vanishes on the other side of the crossing.
+
+**Proof.** For small $\epsilon$ both exceedances in (1) must be above $T$. As $\epsilon$ decreases to zero they localize to the two levels, scale and points just proved unique. Otherwise compactness of the finite level and phase model gives a limiting pair attaining at least $z^\dagger$ away from those data, contradicting uniqueness. A point $x_i$ selects one phase modulo one. Locally no different grid point of that level can contribute, since the grid indices under consideration are finite and no other point on that grid attains the maximum. Thus the only two phase restrictions are on independent coordinates, and there is no multiplicity factor from an ordering of the two levels or from wrapping a phase around the circle.
+
+Use a signed local phase displacement $v$ from the moving peak, so the grid point is $x_i(u)r_i(u)^v$. The loss from the peak has the analytic form
+$$
+ m_i(u)-G(q_i,x_i(u)r_i(u)^v)=v^2 A_i(u,v),
+ \qquad A_i(u^\dagger,0)=K_i/2.
+$$
+This follows by strict partiality, stationarity and analytic Taylor expansion. The local coordinate $w=v\sqrt{A_i(u,v)}$ has analytic inverse. For $t_i=m_i(u)-z>0$ the conditional probability of exceedance is the difference of that inverse at $\sqrt{t_i}$ and $-\sqrt{t_i}$. Hence it is
+$$
+ \sqrt{t_i}\,B_i(u,t_i),\qquad B_i(u^\dagger,0)=2\sqrt{2/K_i},
+$$
+with $B_i$ analytic, since only odd powers remain. For $t_i\le0$ the probability is zero.
+
+Set $z=z^\dagger-\epsilon$. The scale interval of simultaneous exceedance is $(l,h)$ where $m_8(l)=m_7(h)=z$. The local inverse functions give
+$$
+ l=u^\dagger-\epsilon/\alpha+O(\epsilon^2),\qquad
+ h=u^\dagger+\epsilon/\gamma+O(\epsilon^2).
+$$
+On this interval $t_8=(u-l)(\alpha+O(\epsilon))$ and $t_7=(h-u)(\gamma+O(\epsilon))$ uniformly, by the mean value theorem. Conditional independence and the scale density give the difference in (5) as
+$$
+ \left(\frac{8\sqrt{\alpha\gamma}}{u^\dagger\ln 2\sqrt{K_8K_7}}
+       +O(\epsilon)\right)
+ \int_l^h\sqrt{(u-l)(h-u)}\,du .
+$$
+The integral equals $\pi(h-l)^2/8$, proving (5). In fact the one-sided expression is analytic in $\epsilon$ up to zero. After the substitution $u=l+(h-l)y$, the divided differences $t_8/(u-l)$ and $t_7/(h-u)$ extend analytically and stay positive on the closed parameter interval. Factoring out $(h-l)^2\sqrt{y(1-y)}$ leaves a jointly analytic integrand on a neighborhood of $\{0\}\times[0,1]$, permitting termwise integration by compactness. $\square$
+
+# Checking the bounds
+
+Run with Python 3.10 or newer, assertions enabled, in the directory containing the earlier scripts.
+
+    python3 verify_comparison.py | diff - comparison-checks.txt
+
+For (3) the checker covers $[0,1]\times[2^{-15},4]$ with the directed upper bound of *Large Pool*. Starting on the 17 dyadic strips, discard a box wholly inside the open rectangle or with upper bound strictly below $T$. Otherwise halve both axes. This visits 410,461 boxes including parents. The omitted tails are below $0.2$ by *Large Pool*. The rate comparison uses the logarithm bounds of *Switches*.
+
+The two residual tests use the full rectangle. For the Hessian use 260 boxes of side $0.002$ for each price, bounding each diagonal entry plus the absolute off-diagonal entry by a number below $-1$. These 1,040 checks use the outward rounding of *Maximizer*. Its tail majorant with $0.29$ in place of $0.30$ is
+$$
+ 4(j+1)^2 2^{3j}2^{-0.29\cdot2^j}\qquad (j\ge10).
+$$
+The first term is below $2^{-258}$, and the ratio is below $1/2$. The same $10^{-45}$ error allowance suffices.
+
+The rational centers used to enclose the two roots and points are
+
+| Level | Root center | Point center |
+|---:|---:|---:|
+| 8 | 1.109268807034128970463615506 | 0.310178383317144644852418279 |
+| 7 | 1.155631720571919704298259596 | 0.307261376847588139815969607 |
+
+For scale radius $\delta=10^{-17}$, then $10^{-23}$, test the rate at root radius $\delta/10$ and the signs of $F_{h_i,x}$ at point radius $\delta$ over that root box. Check the two residual signs and the price on each resulting box. The smaller boxes bound the difference at $U_c$. The larger give the value bounds, slopes and
+$$
+ 0.00194766<K_8<0.00194767,\qquad
+ 0.00356216<K_7<0.00356217.
+$$
+For the competing tangent tests, in increasing price index omitting the winner, use $w=0.316418,0.306673,0.304725$ at level eight and $0.315678,0.310271,0.305607$ at level seven. For (5) the checker uses the unrounded intervals, the Machin formula bounds of *Switches* and the directed integer square roots of *Distribution*. The coefficient enclosure does not bound the error at any fixed positive $\epsilon$.
+
+# Scope
+
+Our coupling concerns the two limiting distributions for the original recursion. In each trace class take the field limit first at each fixed multiplier $\beta$, then sample $t=\ln(\beta A/p)=\lambda_0 b^N U_b$ with density $1/(u\ln b)$ for $U_b$ on $[1,b]$ and send $N$ to infinity as in *Distribution*. Only then take the small tail limit. The coupling need not describe a joint limit for two deterministic scales. No uniform approximation for shrinking tail windows, simultaneous growth of the field and multiplier, or analogous comparison on adjustable towers follows. On adjustable towers both normalized limiting laws are point masses at $C_*$.
+
+The inner sampling statement remains that of *Critical* and *Distribution*. With zero offsets on the fixed curve, each prescribed profile has vanishing mean absolute scaled error for independently selected accepted spaces. A proportion tending to one of ordered tuples have distinct members and vanishing error. The outer randomness here describes no distribution of exceptional choices. There are at least $2^{n^2/4-O(n^{1.96})}$ accepted choices, each extending the previous space, retaining the common seed and the prescribed unrestricted solution orbit, and eligible as the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$, and the sampling construction takes $d=0=o(a_{\rm in})$.
+
+For arbitrary offsets and nonzero $b_*,c$, the earlier *Conditioned* degree result applies in every sibling. Intersect the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection yields the unit by degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are exactly the pullbacks of affine forms vanishing on the compatible labels, and the iterative Boolean degree for a reduced basis is $\Omega((n/\log n)^{1/3})$ in every binary basis and monomial order. The proof and its dependencies await independent mathematical review.

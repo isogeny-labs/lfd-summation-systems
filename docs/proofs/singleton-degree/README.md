@@ -185,3 +185,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Distribution and endpoint tails of the normalized gap](distribution.md) identifies the law under logarithmic sampling of the outer scale. The limit has full interval support and a density, with a cubic lower tail and a linear upper tail. At most three phases contribute at any scale. Independent review is pending.
 
     python3 verify_distribution.py | diff - distribution-checks.txt
+
+[Comparing the two trace class tail probabilities](comparison.md) couples the two limiting laws by parity. It proves strict stochastic ordering, isolates the unique threshold for exact doubling, and derives the quadratic onset of simultaneous exceedance with a certified leading coefficient. Independent review is pending.
+
+    python3 verify_comparison.py | diff - comparison-checks.txt
