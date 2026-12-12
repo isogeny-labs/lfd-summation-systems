@@ -165,3 +165,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Uniqueness and first correction for the worst critical gap](maximizer.md) certifies the unique limiting optimizer and the strictly partial sixth replacement group. It derives the positive first correction, the next logarithmic term and localization of maximizing integer cutoffs on adjustable towers. Independent review is pending.
 
     python3 verify_maximizer.py | diff - maximizer-checks.txt
+
+[Integer cutoff switches and the second order residual](switches.md) computes the squared distance term in the residual for adjustable towers. It proves a unique switch of consecutive large cutoffs and gives interval bounds for the phase shift and amplitude. Independent review is pending.
+
+    python3 verify_switches.py | diff - switches-checks.txt
