@@ -82,3 +82,101 @@ $$
 or with $F_\infty(x)=L(x)-x\sum_{l\ge1}2^{-l}C_l(x)$ when all capacities fit. These include partial final groups, exact fills and slack budget. Each is real analytic on $(0,\infty)$ by local uniform convergence on the complex right half-plane. The initial sums there have exponential decay in $2^j$ on compact sets, and $2^{-l}C_l$ is locally $O((4q)^{-l})$. They all tend to zero as $x\downarrow0$, using dominated convergence in $L$, bounded $D$ and the same estimate for the last sum.
 
 A price function giving a value above $a$ therefore cannot be constant. For each fixed grid index $l$, its composition with $v\mapsto\rho_i(u)^{v-l}$ is analytic and nonconstant. Outside a discrete critical set it is locally invertible with locally Lipschitz inverse, so the preimage of a null set has measure zero by a countable cover. The winning value always exceeds $a$ by *Endpoints*. Membership of the maximum in a null set thus forces one of finitely many coordinates to belong to a countable union of null preimages. This proves conditional absolute continuity, and integration proves the unconditional assertion. $\square$
+
+# Sharp lower tail
+
+**Theorem.** For $b=2,4$, as $\epsilon\downarrow0$,
+$$
+ \Pr(Y_b\le L_b+\epsilon)=c_b\epsilon^3+O(\epsilon^4).
+ \tag{3}
+$$
+We give $c_b$ in terms of the two minimizing roots of *Minima*. The three powers arise from one scale coordinate and two phase coordinates.
+
+Write $u_b$ for the unique minimizing scale. The increasing and decreasing active levels there are $i$ and $i-1$, respectively, with $i=8$ for $b=2$ and $i=5$ for $b=4$. Put
+$$
+ m_j(u)=\min_v P_j(u,v),\qquad
+ \alpha=m_i'(u_b)>0,\qquad \gamma=-m_{i-1}'(u_b)>0 .
+$$
+For either active level $j$, let $\rho=\rho_j(u_b)$, $q=\rho/2$ and $y$ denote the lower of the two tied points of its minimizing grid. The phase moves both points by the same multiplicative factor $\rho^{\Delta v}$. Define
+$$
+ A_j=(\ln\rho)y G_x(q,y)>0,\qquad
+ B_j=-(\ln\rho)\rho y G_x(q,\rho y)>0,\qquad
+ w_j^*=\frac1{A_j}+\frac1{B_j}.
+$$
+The derivatives exist by strict partial use of the certified replacement groups at the ties. With $h$ as in *Minima*, $m_j'(u_b)=h'(\rho)/(b^j\ln\rho)$. Then
+$$
+ \boxed{\displaystyle c_b=\frac{w_i^*w_{i-1}^*}{u_b\ln b}
+                 \frac{(\alpha+\gamma)^3}{6\alpha^2\gamma^2}.}
+ \tag{4}
+$$
+
+**Proof.** First eliminate every inactive phase, not just its minimum. The directed rate bounds in the checker yield
+$$
+ u_b b^{-(i-2)}>I(1.20),\qquad u_b b^{-(i+1)}<I(1.07).
+$$
+They hold with strict margins on the scale boxes from *Minima*. By monotonicity in the level and (1), all inactive factors in (2) equal one near $u_b$ for $z\ge L_b$. In particular no extra probability for avoiding a high inactive phase enters (4).
+
+The minimum over phases at scale $u$ is continuous by compactness, has its unique minimum at $u_b$ and is locally $\max(m_i(u),m_{i-1}(u))$. By *Minima* these two functions are smooth near $u_b$ and cross with the indicated nonzero slopes. Thus $Y_b\le L_b+\epsilon$ requires $|U-u_b|=O(\epsilon)$. For each active level the conditional sublevel set in phase is confined to a neighborhood of the unique minimizing phase by the same compactness argument. In this neighborhood only the two tied points can matter, by the strict gap to every other grid point at the tie and the finite reduction. Their values depend analytically on the scale and phase because their final groups are strictly partial. The tie phase continues smoothly by the implicit function theorem, giving the local minimizer at each nearby scale.
+
+Center a local phase coordinate $v$ at this moving tie. At $u_b$ the two derivatives are $A_j$ and $-B_j$. They retain their signs nearby. Hence for $|u-u_b|=O(\epsilon)$, inverting the two branches on their respective sides of the tie gives
+$$
+ D_j(u,L_b+\epsilon)
+   = w_j^*(L_b+\epsilon-m_j(u))_++O(\epsilon^2).
+$$
+For a positive excess of size $O(\epsilon)$ each inverse contributes that excess divided by the magnitude of its local slope with a uniform quadratic remainder. Replacing the local slope by its value at $u_b$ costs $O(\epsilon^2)$. For a negative excess the set is empty.
+
+Substitute $u=u_b+\epsilon z$ into (2). To first order in $\epsilon$ the two factors are $\epsilon w_i^*(1-\alpha z)_+$ and $\epsilon w_{i-1}^*(1+\gamma z)_+$, uniformly for bounded $z$. All relevant $z$ lie in a fixed bounded interval. The density contributes $1/(u_b\ln b)+O(\epsilon)$ and the scale element contributes another $\epsilon$. The elementary integral
+$$
+ \int_{-1/\gamma}^{1/\alpha}(1-\alpha z)(1+\gamma z)\,dz
+ =\frac{(\alpha+\gamma)^3}{6\alpha^2\gamma^2}
+$$
+proves (3)–(4), including the uniform remainder. $\square$
+
+# Sharp upper tail
+
+**Theorem.** Let $Q=-\nabla^2G(q_*,x_*)$, positive definite by *Maximizer*. Then
+$$
+ \Pr(Y_b\ge C_*-\epsilon)=d_b\epsilon+O(\epsilon^2),\qquad
+ \boxed{\displaystyle d_b=\frac{4\pi}
+  {x_* I(\rho_*)\ln b\sqrt{\det Q}}.} \tag{5}
+$$
+In fact the upper tail for ratio two is exactly twice that for ratio four throughout some common one-sided neighborhood of $C_*$.
+
+**Proof.** Equality with $C_*$ requires $\rho=2q_*$ and a grid passing through $x_*$. There is exactly one corresponding level $i_*$ and scale $u_*=b^{i_*}I(\rho_*)$ in $[1,b]$, since $1<u_*<b$. There is exactly one corresponding phase on its circle. In a local lift write $x=\rho^{v-l}$ at the attaining grid point. The other grid points have a strict gap from $C_*$ by uniqueness and the tails. The same holds for all other levels at $u_*$. Compactness therefore confines the upper event for small $\epsilon$ to this chart in $(u,v)$ and makes every other phase unrestricted there.
+
+In local coordinates $q=\rho/2,x$ the law element becomes
+$$
+ \frac{du\,dv}{u\ln b}
+ =\frac{2\,dq\,dx}{x I(2q)\ln b}.
+$$
+Indeed $du/dq=2b^{i_*}\ln\rho$ and $\partial_v x=x\ln\rho$. For both ratios the chart contains a full neighborhood of $(q_*,x_*)$. Consequently for small $\epsilon$ the probability is the integral of this density over the same set $\{G\ge C_*-\epsilon\}$ in both cases. This proves the exact ratio.
+
+For the leading coefficient put $z=(q-q_*,x-x_*)$. Locally $G$ agrees with the analytic sixth price of *Maximizer*. Taylor's integral formula yields
+$$
+ C_*-G=\tfrac12 z^\top Q(z)z,\qquad
+ Q(z)=-2\int_0^1(1-s)\nabla^2 G((q_*,x_*)+sz)\,ds .
+$$
+Here $Q(0)=Q$, and $Q(z)$ stays positive definite. The change $w=Q(z)^{1/2}z$ using the positive square root is smooth and locally invertible with Jacobian determinant $\sqrt{\det Q}$ at zero. One can equivalently use the upper triangular Cholesky factor with positive diagonal in place of the square root. The new region is a disk of area $2\pi\epsilon$. The transformed density at its center is $2/(x_*I(\rho_*)\ln b\sqrt{\det Q})$. Its linear Taylor term integrates to zero by symmetry and the quadratic remainder contributes $O(\epsilon^2)$. This proves (5). $\square$
+
+# Reproducible enclosures
+
+With Python 3.10 or newer and assertions enabled run in the directory containing the preceding checkers.
+
+    python3 verify_distribution.py | diff - distribution-checks.txt
+
+The following intervals are strict.
+
+| $b$ | Lower bound on $c_b$ | Upper bound on $c_b$ | Lower bound on $d_b$ | Upper bound on $d_b$ |
+|---:|---:|---:|---:|---:|
+| 2 | 16,060,732,499 | 16,060,732,503 | 3659.205072509 | 3659.205072510 |
+| 4 | 5,575,412,509 | 5,575,412,511 | 1829.602536254 | 1829.602536255 |
+
+The checker verifies (1) and the rate comparisons using the directed bounds of *Large Pool* and the alternating series for $I$ from *Endpoints*. It uses the scale and root enclosures of *Minima*, with the same phase derivatives and moving grid derivative of $h$ as there. For (5) it evaluates the sixth-price Hessian over the certified optimizer box in *Maximizer*. Logarithms and $\pi$ use the bounds in *Switches*. For a positive interval $[l/B,h/B]$ with $B=2^{240}$ the square root is enclosed between $\lfloor\sqrt{lB}\rfloor/B$ and $(1+\lfloor\sqrt{hB}\rfloor)/B$. The numerical bounds for the constants do not quantify the remainder at a fixed $\epsilon$.
+
+# Interpretation and scope
+
+The distribution in (2) describes variation of the optimized critical gap with the logarithmically sampled outer scale. It is independent of the representative $\lambda_0$ of the mean progression and of $w_0$ after normalization. It is a limit of block distributions, not a claim that a single fixed scale supplies independent phases. The tails (3) and (5) are taken after this weak limit. No rate of convergence in $N$, interchange with shrinking endpoint intervals, or simultaneous growth of $\beta$ with the field degree is asserted. On adjustable towers, *Large Pool* gives convergence to $C_*$ for the normalized worst gap, so the corresponding block law degenerates to a point mass.
+
+At each fixed multiplier the underlying prescribed settings have $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and target mask parameter $d=0$, where $a_{\rm in}$ denotes the input mask parameter. The *Critical* statement for each profile is in mean absolute error under independent sampling of accepted spaces. Every sibling extends the previous space, contains the common seed, preserves the prescribed unrestricted solution orbit and may be the next parent. There are at least $2^{n^2/4-O(n^{1.96})}$ accepted choices. A fraction tending to one of ordered tuples have distinct members and vanishing scaled profile error. This inner sampling conclusion concerns typical tuples. It gives no distribution for arbitrary exceptional pools.
+
+The degree dichotomy of *Conditioned* holds in each sibling for arbitrary offsets and nonzero coefficients $b_*,c$. Intersect the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection yields the unit by degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on the compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ in every binary basis and monomial order. Sampling uses zero offsets and the fixed curve. This draft and its mathematical dependencies await independent review.
