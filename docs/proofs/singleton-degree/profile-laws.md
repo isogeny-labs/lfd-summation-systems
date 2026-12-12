@@ -38,3 +38,24 @@ $$
  \qquad T/N=\nu_N(\rho)+o(1).
 $$
 The final incomplete interval costs at most $b\|f\|_\infty/N$ in the first estimate and $b/N$ in the second. Division proves the comparison. The probability measures on $X$ are weakly sequentially compact. Extracting along the associated indices $N$ proves one inclusion for cluster laws. Taking $T=S_N$ along any realizing subsequence proves the other. Each limiting base law is shift invariant by telescoping continuous test functions and supported on the bilateral limit set $\Omega$, since the distance of $W_n$ to $\Omega$ goes to zero in any compatible metric. $\square$
+
+# Recovery, invariance and ergodicity
+
+**Theorem.** Formula (1) is a homeomorphism from the probabilities on $X$ onto its image. It restricts to a homeomorphism from the shift invariant probabilities onto all probabilities on $Y$ invariant under every $D_s$. It preserves and reflects ergodicity on these invariant laws, and preserves and reflects mutual singularity. The same statements hold over any closed shift invariant subset with its restricted suspension.
+
+**Proof.** Use half-open coordinates $0\le u<\rho(W)$ throughout. They are Borel coordinates since their domain is an increasing union of compact sets $u\le\rho(W)-1/k$ on which $\Psi$ is a homeomorphism onto its image. Fix $h=a/2$. For every Borel set $E\subset X$,
+$$
+ \nu(E)=\frac{(\mathcal L\nu)(E\times[0,h))}
+                  {(\mathcal L\nu)(X\times[0,h))}. \tag{2}
+$$
+Here and below coordinate sets denote their images in $Y$. This proves injectivity. The inverse is continuous by compactness of the probabilities on $X$ and the Hausdorff property of the target.
+
+Let $\mu$ be flow invariant and set $\eta(E)=\mu(E\times[0,h))/h$. On the bottom layer the restriction is exactly $\eta(dW)\,du$. Indeed for each $E$, equal length subintervals related by translations inside this layer have equal mass. Partition into equal half-open pieces, then approximate arbitrary lengths by rational multiples of $h$. These rectangles determine the measure. Translate each layer $jh\le u<(j+1)h$, truncated by $u<\rho(W)$, back by $jh$. No boundary is crossed, so the product description extends to the entire half-open domain. In particular $\eta(\rho)=1$.
+
+The top strip over $E$, given by $\rho(W)-h\le u<\rho(W)$, moves bijectively in time $h$ to the bottom strip over $\theta E$. Thus $\eta(E)=\eta(\theta E)$ and $\mu=\mathcal L(\eta/\eta(X))$. Conversely if $\nu$ is invariant, translation by any time $0<s<h$ preserves (1). The portion below $\rho(W)-s$ translates within each fiber, and the top strip maps to a bottom strip by shifting the base and preserving vertical length. Iteration and inversion give all times.
+
+For a mixture of two base laws, (1) weights the two image laws in proportion to the original coefficients multiplied by their respective mean roofs. Every interior mixture on the image segment is obtained by dividing the new coefficients by those means and normalizing. Hence extreme invariant probabilities correspond. Extremality is equivalent to ergodicity here, using invariance modulo null sets for each group element. Indeed a nontrivial invariant event splits the measure by conditioning. Conversely a nontrivial splitting gives a nonconstant Radon–Nikodym density of a component with respect to the original measure, invariant almost everywhere for each group element. A suitable level set gives the event.
+
+Disjoint sets of full base measure lift to disjoint sets of full suspended measure. Conversely, if an event has suspended probabilities one and zero, its fractional length in the bottom layer is a Borel function of $W$ equal to one and zero almost surely for the respective base laws. This separates the latter. In particular distinct ergodic flow laws are mutually singular. For example, the density of the first law with respect to the sum is invariant and therefore constant almost surely for each law. Equal constants would imply identical laws, so distinct laws have disjoint level sets of full measure. $\square$
+
+**Consequences.** Logarithmic sampling converges exactly when $\nu_N$ converges, by the lemma, compactness and injectivity. Equivalently, for every finite window the averages of every continuous test of that window converge. Continuous functions of finitely many coordinates are uniformly dense by Stone–Weierstrass. On a finite alphabet this amounts to convergence of all finite word frequencies. The arbitrary left extension affects at most finitely many terms for each window. All limiting laws are invariant and supported over $\Omega$, though they need not give positive mass to every open subset there. Invariance alone need not suffice for a law to occur for a particular sequence.
