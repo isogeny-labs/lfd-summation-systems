@@ -125,3 +125,97 @@ $$
  k=k_*+u\sqrt{k_* V_*}/H_*+o(\sqrt{k_*})
 $$
 for fixed $u$, then $w_L\to-u$ and $E_L(Q)\to\Phi(u)$. The shift scale here is asymptotic to $\sqrt{2k_*}$. Trace-only target masks give $h=1$ for every nonempty set. When ranks change with $I$, the formula in bits accounts for that variation directly.
+
+# Quantifying the comparison for actual spaces
+
+We keep the seed $W$ of *Sharp*, of dimension $r=O(n^{0.96})$, and draw a uniform completion of dimension $m$. All estimates here hold for $n/(2a)\le k\le 2n/a$. Thus
+$$
+ r+a+\log_2 n=o(k),\qquad k=o(n),\qquad h\le1+kd=o(n).
+$$
+In particular $2^{O(r+a+\log n)}=2^{o(k)}$. We give deliberately loose numerical constants to distinguish terms of order $k$ in the exponent from terms of order $k\log a$.
+
+## Keeping the exponential factors
+
+As in *Sharp*, discard starts with short orbits and those hitting a seed solution. Among the remaining starts, thin rank-one points and repeated planes in each list before counting. Let $P$ denote the resulting empirical law. For two lists with disjoint target sets denote the thinned vectors by $X_1,X_2$. For any set $\mathcal B$ of vectors of total at least an integer $0\le b\le k$, the estimates used below are
+$$
+ \begin{aligned}
+ \mathbb E d_{\rm TV}(P,P_U)&\le 2^{-n/2+h+4096k},\\
+ d_{\rm TV}(\mathcal L(X_1,X_2),Q\otimes Q)&\le 2^{-n/2+4096k},\\
+ \left|\Pr(X_1=X_2\in\mathcal B)-\sum_{v\in\mathcal B}Q(v)^2\right|
+ &\le 2^{4096k}\big(2^{-n}+2^{-n/2-2ab}\big).
+ \end{aligned} \tag{9}
+$$
+The second bound also holds for one list against $Q$. Here the probability is over the completion. The pair belongs to a common target pattern, so both reference laws are $Q$.
+
+We detail the constants in the earlier proof. The loss of starts is at most $(nM+2k2^{2r})/L\le 2^{-n/2+h+o(k)}$. This is the source of the rank term in the first line of (9). The thinning loss on retained starts is $2^{-n/2+o(k)}$ by the line and duplicate counts of *Sharp*, Section 2. The unconditioned one-list and two-list comparisons use (3) of *Frobenius* with $j\le2k$, at most $\exp(192k)2^{o(k)}$ multiplying $2^{-n/2}$.
+
+For the third line of (9), write $R=2^r$. The following are the factors of the exponential sums in *Sharp*, Sections 3–5.
+
+- By the uniform cell count, one mark at one position has at most $3q/s^2$ representatives eventually. The matched-prefix estimate (4) of *Sharp* has factor $\exp((6A^2+4A)k)$ multiplying $s^{-2b}$. The largest weight needed is $A=12$, from $3^l$ for subsets and $4^l$ for the line count at length $l$. This gives $\exp(912k)$. The containment deficit uses only $A=8$. Moving from $b$ to $(b-6)_+$ costs at most $s^{12}=2^{o(k)}$.
+- At a first failure without containment, the deficient list sum uses $2^l(4kq)^{l-1}24kR4^l/(q^l l!)$. The exponential sum is bounded by $\exp(32k)$ times $2^{o(k)}R/q$.
+- For a zero increment, the weighted prefix sum has factors $3^l(2k)^{l+1}16^l(2q)^{l-1}/(l!q^l)$ times $17R^2$. For two increments of one the factors are $(4kq)^l(24kR4^l)(48kR4^l)/(l! M^{2l+2})$. Their exponential factors are at most $\exp(192k)$ and $\exp(64k)$ respectively, multiplying $2^{-n+o(k)}$.
+- In the exchange case the sum has factors $(2k)^{l+2}36lR^3 2^{6l}64(2q)^{l-1}/(l! M^{2l+1})$. Its bound is $\exp(256k)2^{-3n/2+o(k)}$ using $\sum l x^l/l!=xe^x$.
+- The matched inversion uses the preceding weighted sums additively. Changing the means on the matched diagonal costs the sum of mean changes times a maximum atom, with maximum atom at most $(3/s^2)^b$. Merging coincident planes across two lists costs $2^{-n+o(k)}$.
+
+These estimates use the matching and binary exchange arguments proved in *Sharp*. No additional exponential factor is needed for the number of marks. Since $912\log_2 e<1400$, the common constant 4096 in (9) absorbs the displayed losses for large steps.
+
+## A finite margin in the exponent
+
+Take $\mathcal B$ to be the band of totals between
+$$
+ b=\lfloor k/2-k/a\rfloor,\qquad B=\lceil k/2+k/a\rceil
+$$
+for sufficiently large $a$. The reference total is Poisson of mean $k/2$, giving $Q(\mathcal B^c)\le 2\exp(-k/(2a^2))$ by the two Chernoff bounds of *Threshold*. The exponent diverges because $k/a^2\gg n/a^3$. Also
+$$
+ \log_2|\mathcal B|\le B\log_2(e(1+kp/B))\le ak+10k,
+ \qquad 2ab\ge ak-3k .
+$$
+Indeed $k/B\le2$, $\log_2(e(1+2p))\le 2a+5$, and $a=o(k)$.
+
+The overlap probability of two retained lists is at most $k^2$ divided by the retained population, hence at most $2^{-n+h+o(k)}$. Expand the pooled squared error as in *Sharp*, Section 6. Its first term is the probability of a collision in $\mathcal B$. The cross term uses the one-list bound multiplied by the maximum reference atom in the band, at most $2^{-2ab}$. Using (9) on disjoint lists and the trivial bound on overlaps gives
+$$
+ \mathbb E\sum_{v\in\mathcal B}(P(v)-Q(v))^2
+ \le 2^{4100k}\left(2^{-n}+2^{-n/2-2ab}+2^{-n+h}\right).
+$$
+Cauchy–Schwarz and the band size imply
+$$
+ \mathbb E\left(\sum_{v\in\mathcal B}|P(v)-Q(v)|\right)^2
+ \le 2^{4200k}\left(2^{-n+ak+h}+2^{-n/2}\right). \tag{10}
+$$
+A separate expansion of the squared error for the single tail event, using the ordinary two-list comparison, bounds $\mathbb E|P(\mathcal B^c)-Q(\mathcal B^c)|^2$ by $2^{-n/2+4200k}$. The overlap term fits since $h=o(n)$.
+
+By Markov's inequality, except on an event of probability at most
+$$
+ 2^{4300k}\left(2^{-n+ak+h}+2^{-n/2+h}\right), \tag{11}
+$$
+the band sum, the absolute tail event error and the distance in the first line of (9) are all at most $2^{-k}$. The individual tail errors sum to at most twice the reference tail plus the event error. Thus
+$$
+ d_{\rm TV}(P_U,Q)\le 3\cdot 2^{-k}+2\exp(-k/(2a^2)). \tag{12}
+$$
+The deterministic reference tail in (12) never enters the union bound.
+
+## Simultaneous selection
+
+For one prescribed shift set and attainable pattern the probability in (11) vanishes if $n-ak\ge h+5000k$. For all choices at a fixed size, there are at most $(en/k)^k$ shift sets and $2^h$ patterns for each set of rank $h$. Summing (11) over the settings satisfying
+$$
+ n-ak\ \ge\ 2h+k\log_2(en/k)+5000k \tag{13}
+$$
+costs at most $2^{-700k}$ for the first summand. For the second the total is at most $2^{-n/2+o(n)}$ since $h\le1+kd=o(n)$ and $k\log_2(en/k)=o(n)$. There are at most $n$ sizes to consider and $k\ge n/(2a)$. Hence the combined failure probability is $o(1)$. Condition (3) with $C=6000$ guarantees (13), using $n/k\le2a$ and $h\le1+kd$. The same constant works in (4).
+
+Intersect these events with the earlier high-probability requirements of *Sharp*. Retaining the prescribed unrestricted solution orbit has probability $e^{-1/2}+o(1)$. Since the number of completions is at least $2^{(m-r)m}$, we retain at least $2^{n^2/4-O(n^{1.96})}$ choices at every sufficiently late step, each usable in the next step. This proves Theorem 2.
+
+The degree dichotomy of *Conditioned* is unchanged. For any nonzero coefficients $b,c$ and offsets, specialize the target data and intersect the allowed label pairs with $u_0+v_0=\operatorname{Tr}(b/c^2)$. An empty intersection gives a unit through degree $2(a+1)+1$. Otherwise the affine consequences through the earlier cap are the pullbacks of affine forms vanishing on the compatible label pairs. In the iterative Boolean model obtaining a reduced basis then requires degree $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. This applies separately to the systems and uses the earlier filtered-algebra proof. $\square$
+
+# What remains open
+
+For a prescribed cell with $h=O(k)$ the geometric sufficient condition and the universal obstruction both have a correction of order $k$ in sample-size bits. The numerical constants are far apart. The simultaneous upper bound on error pays additionally for the number of shift sets and label patterns. The profile (2) is optimal over unrestricted empirical samples and supplies a converse for every space. The rounding construction does not produce solution counts on a common binary space. Whether actual spaces reach that profile, and what extra price is necessary for simultaneous control, remain open here. The construction uses a sparse tower. The mathematical arguments, including the earlier degree input, await independent review.
+
+# Reproducible checks
+
+Run `python3 verify_window.py | diff - window-checks.txt` with Python 3.10 or newer. Leave assertions enabled. The script uses only the standard library.
+
+- For $a=1,2,4,8,12$ it evaluates the two trace classes by direct log probabilities and independently by the shifted Poisson series in (5), using counts zero through 27 and relative tolerance $10^{-13}$. It evaluates the zero atom using `log1p` and `expm1` to avoid cancellation. At $a=8$ the per-shift entropies are approximately 9.223303 and 9.221349 bits for trace classes zero and one.
+- For finite examples the checker conditions the product on a bounded total and normalizes the rational weights exactly. It verifies the optimal rounding rule by enumerating 14,551 sample allocations. For an atom of mass $q_i$, each of the first $\lfloor Lq_i\rfloor$ observations gains $1/L$ in overlap. The next gains its fractional remainder divided by $L$ and subsequent observations give no further gain. Thus the largest remaining fractions give an optimal allocation. The checker also compares this optimum with both inequalities of (8) for 84 parameter choices.
+- Nine numerical examples check the band rounding and that the stated uniform margin covers the rank and shift selection costs. These are arithmetic illustrations, independent of the tower.
+
+The printed standard deviations and entropies are numerical approximations. The checks do not certify the asymptotic statements or the previous filtered-algebra argument.
