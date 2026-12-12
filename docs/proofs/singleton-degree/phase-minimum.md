@@ -38,3 +38,31 @@ $$
  \tag{4}
 $$
 Indeed each expression in braces is the unique argument at which that individual term attains $R_0$. The first such crossing is the envelope crossing.
+
+# Persistence for small positive exponents
+
+**Theorem.** For sufficiently small $p>0$ and every $\ell\in I_b$, the unique phase minimizing $D_p(\ell,t)$ on the full circle is $t_p(\ell)$ in (2). The minimum is $d_p(\ell)$. Smallness of $p$ depends on the fixed geometry and is uniform over the spacing interval.
+
+**Proof.** Put $d=d_p(\ell)$ and, for $0\le z\le\ell$, write
+$$
+ U_p(z)=\sum_{j\ge0}\exp(-j\ell)F_p(j\ell+z),\qquad
+ V_{p,i}(z)=\exp(-i\ell)F_p(d+z+i\ell),\qquad
+ V_p(z)=\max_i V_{p,i}(z).
+$$
+We must prove $U_p(z)>V_p(z)$ for $0<z<\ell$. The endpoints are equalities by (2) and reindexing. We use the estimates of *Stability rates*
+$$
+ F_p(x)\ll\exp(2px)\sqrt x,\qquad
+ F_p'(x)\ll\exp(2px)(x^{-1/2}+\sqrt p)\qquad (x>0).
+ \tag{5}
+$$
+On compact positive ranges $F_p$ and its first derivative tend uniformly to $\sqrt{x}$ and $1/(2\sqrt{x})$. Thus the sums and their derivatives excluding $j=0$ converge uniformly as $p\downarrow0$, also when the terms are multiplied by any fixed power of $j$. Indeed the tails are bounded by a polynomial times $\exp(-26j\ell/27)$. The $j=0$ term itself converges uniformly on the full range, and its derivative converges uniformly away from zero.
+
+Only a fixed finite set of indices can realize $V_p(z)$. The lower bound from $i=0$ is positive uniformly by compactness and $d>0$, the negative tail vanishes, and the positive tail tends uniformly to zero. For all maximizing terms the arguments stay in a compact positive interval, by (5). In particular the maximum is uniformly Lipschitz in $z$. To see this, for sufficiently close points use the maximizing term at each point to bound the increment in the respective direction. Both arguments then stay away from zero. Subdivision gives the full estimate.
+
+Suppose there is a sequence of failures with $p\downarrow0$. Take a subsequence on which $\ell\to\ell_0$ and $z$ converges. An interior limit contradicts (3). If $z\to0$, the peak expansion gives $F_p(z)=\sqrt z(1+o(1))$. Since the other terms in $U_p$ and the entire maximum change by $O(z)$ from equality at zero, this case is impossible as well.
+
+Finally suppose $\ell-z\to0$. Keep one index $i$ maximizing at the failing points along a subsequence. At the limiting spacing it must maximize at the right endpoint. Consider
+$$
+ G_{p,i}(x)=U_p(x)^2-V_{p,i}(x)^2,\qquad 0\le x\le\ell .
+$$
+At $p=0,\ell=\ell_0$ this individual difference is concave by the same argument as (3), positive at the midpoint and zero at the right endpoint. Its left derivative at that endpoint is strictly negative by the secant inequality. The active argument is positive there. Consequently the derivatives of $G_{p,i}$ on the shrinking segments $[z,\ell]$ converge uniformly to this negative value by (5) and the compact derivative limit. But $G_{p,i}(\ell)\ge0$ for every member of the sequence. This forces $G_{p,i}(z)>0$, contradicting failure. The argument permits a tie at the endpoint and uses no second derivative control of the positive-$p$ profile at rectangle breakpoints. $\square$
