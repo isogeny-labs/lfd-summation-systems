@@ -197,3 +197,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Global regularity of the two limiting densities](density.md) proves continuity and positivity on both open supports. A finite reduction to eight prices excludes interior active stationary points. The densities are analytic outside a finite set and admit convergent one-sided expansions in fractional powers and logarithms. Independent review is pending.
 
     python3 verify_density.py | diff - density-checks.txt
+
+[Sharp modulus of continuity of the limiting densities](modulus.md) proves that both densities are Hölder continuous of exponent one half on their closed supports, and no better. It bounds contact at grid and price ties and expresses the limiting normalized modulus through a finite set of one-sided coefficients. Independent review is pending.
+
+    python3 verify_modulus.py | diff - modulus-checks.txt

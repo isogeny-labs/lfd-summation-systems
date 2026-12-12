@@ -1,4 +1,4 @@
-# Sharp modulus of continuity of the limiting densities
+# The modulus and its lower bound
 
 Use the continuous densities $f_b$ of *Density* on $[L_b,C_*]$, assigning the one-sided limits at both endpoints. Define
 $$
@@ -13,7 +13,7 @@ $$
  \qquad
  \kappa_4=\tfrac32 E(0),\quad \kappa_2=3E(0).
 $$
-Here $212951.13752<E(0)<212951.13754$. The analytic background changes by $O(\delta)$, and the overlap correction is absent in this neighborhood. Thus $\liminf_{\delta\downarrow0}\omega_b(\delta)/\sqrt\delta\ge\kappa_b>0$. Neither law admits an exponent larger than one half.
+Here $212951.13752<E(0)<212951.13754$. The analytic background changes by $O(\delta)$, and the overlap correction is absent in this neighborhood. Thus $\liminf_{\delta\downarrow0}\omega_b(\delta)/\sqrt\delta\ge\kappa_b>0$. Neither density admits an exponent larger than one half.
 
 ## Short intervals for a single phase
 
@@ -117,3 +117,53 @@ Compare the two slice integrals for $s,s'$ in a sufficiently small band, with $|
 After the scale tests, consider inputs valid at both scales. A change in whether $f$ beats a competing level $j$ requires that $P_j(u(s,w),v_j)$ be within $O(\delta)$ of $s$. This follows from the Lipschitz bound for $P_j$ and $|u(s,w)-u(s',w)|=O(\delta)$. For fixed $w$ the coordinate $v_j$ is free, so (1) bounds its measure by $O(\sqrt\delta)$. This argument uses the maximum of all points on level $j$, and equalities can be included in the band. All tests can be made on slightly larger boxes containing the supports, so chart edges introduce no discontinuity of the smooth factor. Taking a finite union covers simultaneous switches, including multiple tied prices or levels. Fubini and summation over the partition give the local Hölder bound for the density.
 
 At $L_b$ and $C_*$ use the convergent expansions (6) and bounds (7) of *Density*. The first nonconstant exponent at the lower endpoint is two. At the upper endpoint it is at least one if present, with no logarithmic factor at exponent one. Differentiating the convergent series on either punctured side therefore gives bounded first derivatives up to the endpoints. This gives local Lipschitz bounds there. Finally a finite cover of the closed support has a positive Lebesgue number, giving a common Hölder bound for all sufficiently short pairs. Boundedness handles the remaining pairs. Together with the lower bound this proves (5). $\square$
+
+# The normalized modulus has a limit
+
+At an interior point $z$ the convergent expansions of *Density* can now be written
+$$
+ f_b(z\pm t)=f_b(z)+A_\pm(z)\sqrt t+R_\pm(t).
+$$
+In fact no nonconstant term with exponent below $1/2$ can occur, and at exponent $1/2$ the polynomial in $\ln t$ must be constant. Either violation would contradict (5) after collecting terms of like degree. All remaining nonconstant exponents exceed $1/2$. In particular $R_\pm(t)=o(\sqrt t)$ and $R_\pm'(t)=o(t^{-1/2})$ by convergence in fractional powers with finitely many logarithms. The argument does not exclude logarithms at higher orders.
+
+Let $S_b$ be the finite set of interior nonanalytic points. For real $a,d$ set
+$$
+ N(a,d)=
+ \begin{cases}
+ \sqrt{a^2+d^2},&ad<0,\\
+ \max(|a|,|d|),&ad\ge0.
+ \end{cases}
+$$
+Then
+$$
+ \lim_{\delta\downarrow0}\frac{\omega_b(\delta)}{\sqrt\delta}
+   =\max_{z\in S_b}N(A_-(z),A_+(z)).
+ \tag{6}
+$$
+
+**Proof.** The model on each side of $z$ is a constant plus a multiple of the square root of the distance. For pairs on the same side use $|\sqrt s-\sqrt t|\le\sqrt{|s-t|}$. On opposite sides, if the coefficients have the same sign, using the larger absolute coefficient against the center is optimal. For opposite signs the maximum of $|a|\sqrt s+|d|\sqrt t$ with $s+t\le\delta$ is $\sqrt{a^2+d^2}\sqrt\delta$, attained by splitting the distance in proportion to $a^2,d^2$. This proves both the model formula and a lower bound for (6) by the remainder estimates.
+
+For the upper bound take a sequence of maximizing pairs with $\delta\downarrow0$ and a common subsequential limit in the compact support. At a regular point or endpoint local Lipschitz continuity makes the normalized difference tend to zero. Near an interior singularity, for every $\epsilon>0$ we have $|R_\pm'(t)|\le\epsilon/\sqrt t$ for all sufficiently small $t>0$. Integration bounds the normalized remainder difference by $2\epsilon$ on one side or $2\sqrt2\epsilon$ across the center. Letting $\epsilon$ decrease to zero proves (6). $\square$
+
+The known price transition contributes $N=\kappa_b$. The quadratic overlap at $z^\dagger$ for ratio two contributes zero by *Regularity*. Formula (6) does not evaluate the other coefficients or decide whether the known transition attains the maximum.
+
+# Reproducible checks
+
+Run with Python 3.10 or later, assertions enabled, in the directory of the preceding certificates.
+
+    python3 verify_density.py | diff - density-checks.txt
+    python3 verify_modulus.py | diff - modulus-checks.txt
+
+The checker uses the outward-rounded arithmetic and derivative tails of *Density*. Here are the details for the three tests.
+
+1. On each interval $[q_0,q_0+0.005]$ find the first $H$ from 5 through 12 with $R_H(q_0+0.005,0.278)<0$. Monotonicity of the residual in each argument excludes larger indices everywhere in this strip. Use $p=0.317$ and set $l$ to $0.3085,0.305,0.304,0.303$ for $H=6,7,8,9$ respectively and $0.300$ otherwise. For (3) use $r_0=2q_0$ and evaluate at the central $q$. Enclose the variation of a vertical derivative by $0.0025\sup|F_{qx}|$ over the strip at this height. For a difference of values at heights $x,y$ the error is bounded by $0.0025|x-y|\sup|F_{qx}|$ over the intervening rectangle, by integrating the mixed derivative twice. There are 102 derivative tests and 46 chord tests.
+2. On the 12 by 14 boxes of *Density* with sides at most $0.005$, verify $2F_q<q$ and $2F_x<x$ for all eight prices. These 1,344 pairs of bounds give strict concavity in the logarithmic coordinates.
+3. Tile $\mathcal B$ by 30 by 34 boxes of sides at most $0.002$. For each $5\le h\le11$ keep every box whose enclosure of $R_h$ contains zero. For $R=R_h$ use $X'=R_q/(-R_x)$ and $X''=(R_{qq}+2R_{qx}X'+R_{xx}(X')^2)/(-R_x)$. The checker verifies (4) by substituting in $F_{qq}+2F_{qx}X'+F_{xx}(X')^2+F_xX''$. The counts for successive indices are $50,54,37,24,15,8,2$, totaling 190. The omitted series terms satisfy the same derivative majorants as in *Density*.
+
+# Scope
+
+These statements concern the original recursion in the iterated limit of *Distribution*. At each fixed multiplier $\beta$ take the critical field limit first. Then let $N\to\infty$ with $t=\ln(\beta A/p)=\lambda_0 b^N U$ and density $1/(u\ln b)$ for $U$ on $[1,b]$. Only then take the modulus at small distances. There is no simultaneous growth estimate for the multiplier and field degree, or density convergence claim at finite $N$. The adjustable recursion has a point mass at $C_*$ in the corresponding limit. Extending the densities by zero outside the closed supports would destroy continuity at $C_*$.
+
+As in *Critical*, independent sampling of accepted spaces at fixed multiplier with zero offsets on the fixed curve gives vanishing mean absolute scaled error for each prescribed profile. A proportion tending to one of ordered tuples have distinct members and vanishing error. The logarithmic scale law gives no distribution for exceptional selections. Each step has at least $2^{n^2/4-O(n^{1.96})}$ accepted choices. Every sibling extends its parent, contains the common seed, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and the sampling construction takes $d=0=o(a_{\rm in})$.
+
+For arbitrary offsets and nonzero $b_*,c$ the conclusions of *Conditioned* hold in each sibling. Intersect the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection gives the unit by degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are exactly the pullbacks of affine forms vanishing on compatible labels, and the iterative Boolean degree for a reduced basis is $\Omega((n/\log n)^{1/3})$ in every binary basis and monomial order. Independent mathematical review is pending.
