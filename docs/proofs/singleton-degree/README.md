@@ -81,3 +81,7 @@ The [trace dichotomy](all.md) gives a uniform solution-coordinate span bound of 
 The [all-translates manuscript](translates.md) extends the degree bound to all nonzero coefficients and both affine offsets by choosing spaces on which trace is nonzero. The twisted cubic over the final field leaves just the affine trace relation through the cap. The construction can preserve a prescribed untranslated singleton. The degree argument and its predecessors await independent review.
 
     python3 verify_translates.py | diff - translates-checks.txt
+
+The [ordered singleton manuscript](ordered.md) gives empirical Poisson laws over rational coordinates and over ordered pairs of distinct cosets. Each typical pair of distinct cosets on the selected spaces gives about 2^n/(2e) rational coordinates with a single ordered solution. Its degree application relies on the preceding all-translates proof. Independent review is pending.
+
+    python3 verify_ordered.py | diff - ordered-checks.txt
