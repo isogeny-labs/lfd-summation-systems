@@ -107,3 +107,36 @@ $$
 for large $N$. Divide the resulting inequality by $r^{N-1}$ and let $\epsilon\downarrow0$. This gives $B/C\le r^2/(1-r)$, or $(v/t)^2\le1+r^2/(1-r)$. Since $H/h<v/t$, (4) follows. $\square$
 
 If the suppressed set is nonempty, it therefore has positive infimum $a$ and finite supremum $b_*$ with $b_*/a\le\sqrt{1+r^2/(1-r)}$. Indeed fix one member to bound the entire set away from zero and infinity, then take the two extrema by limits. If it is empty every height survives. In particular for each sequence all sufficiently small and all sufficiently large positive heights have infinite local gauge measure. The location of a possible interval of suppression may depend on the sequence.
+
+# Numerical bounds, assumptions and checks
+
+For the entire parameter range,
+$$
+ \frac{1-2p}{3-2\tau}\ge\frac{13}{40}.
+$$
+Indeed the left side decreases to its minimum at $p=\tau=1/54$ by first setting $p=\tau$ and then differentiating in $\tau$. Since $1+r^2/(1-r)$ increases for $0<r<1$, the upper bounds obtained by substituting $r=b^{-13/40}$ into (4) give
+$$
+ \frac Hh < 2.0395\quad(b=2),\qquad \frac Hh < 1.4560\quad(b=4).
+$$
+These are outward bounds on the ratio, not estimates for the heights themselves. We do not know whether (4) is optimal.
+
+The theorem permits an interval of suppressed heights. For instance, under the hypothesis of *Worst-case gauge law* that its series converges at a positive cutoff for a chosen height, the alternating placement there suppresses an open neighborhood for a single sequence. For the unthinned gauge and abstract continued fractions with $Q'\asymp Q^{\nu-1}$, $\nu>1/p$, the next denominator $Q'$ forces $u_Q\to0$ and (1) holds. The terms of the worst-case series are then $O(Q^{-p(1-2p)(\nu-1/p)})$, summable by geometric denominator growth. This conditional example illustrates why one must keep the first sequence fixed when comparing heights. Such growth is possible for abstract continued fractions by taking partial quotients $\lfloor Q^{\nu-2}\rfloor$ after a finite prefix. We have not proved that either actual optimizer has that arithmetic type.
+
+Without (1), *Simultaneous height spectrum* gives suppression of all sufficiently large heights. For rational slope every positive height has zero gauge measure by the fixed denominator cover of *Exceptional fixed translations*. Under (1) almost every sequence of independent uniform first translations has no suppressed heights by *Exact positive heights*. In contrast (4) is universal over prescriptions subject to the arithmetic hypotheses. It concerns the size of sets of fixed second translations. The original recursion keeps both translations zero and shares the corresponding normalized limsup by *Dual sums*. This result does not determine membership of that pair or assume equidistribution on its prescribed orbit.
+
+## Reproducibility
+
+With Python 3.10 or later and assertions enabled, run
+
+    python3 verify_height_spectrum.py | diff - height-spectrum-checks.txt
+    python3 verify_height_gaps.py | diff - height-gaps-checks.txt
+
+The new checker verifies the exponent bound on the vertices of the parameter triangle, brackets $b^{-13/40}$ using integer powers and bounds the ratio by rational squaring. It tests 240 geometric tails, including the skipped index at the right endpoint, and 2,901 finite interval fillings. The compactness and measure arguments use the proofs above.
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ and the approximation parameter $U$ are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
