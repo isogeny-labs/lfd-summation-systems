@@ -113,3 +113,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [The leading constant for Frobenius shifts](sharp.md) proposes to close the gap in the previous bounds when the additional mask counts satisfy a → ∞ and d = o(a). It restricts the collision estimate to matched outcomes and uses a binary basis exchange for dependent planes. Review Sections 3–6 together with the estimates in Frobenius and Threshold. Independent review remains pending.
 
     python3 verify_sharp.py | diff - sharp-checks.txt
+
+[Second-order bounds on the marked shift transition](window.md) gives an information-content calculation, the optimal unrestricted empirical profile, and quantitative sufficient bounds on actual spaces. The unrestricted profile is a universal obstruction for the geometric samples. Its attainability on those spaces remains open here. Independent review is pending.
+
+    python3 verify_window.py | diff - window-checks.txt
