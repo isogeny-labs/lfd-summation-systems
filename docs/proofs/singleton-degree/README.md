@@ -213,3 +213,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Derivative jumps of the two density remainders](corners.md) classifies four jumps for ratio two and six for ratio four. It derives the signed contributions of three-way grid ties and simultaneous vertical maxima. Subtracting the linear positive parts leaves a continuously differentiable remainder with half-Hölder derivative. Independent review is pending.
 
     python3 verify_corners.py | diff - corners-checks.txt
+
+[Higher-order terms of the sharp density modulus](next-terms.md) proves that a unique pair at the sixth and seventh price contact attains both moduli at every sufficiently small distance. It certifies the positive linear term and negative term of order three halves, proving that the corrected derivatives have optimal exponent one half. Independent review is pending.
+
+    python3 verify_next_terms.py | diff - next-terms-checks.txt
