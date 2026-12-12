@@ -29,3 +29,121 @@ $$
  \tag{2}
 $$
 Indeed (1) bounds the displacement of either endpoint between the two levels. This also holds in a period circle by lifting the profile around its center. Take the scale cutoff so large that $d\le r/2$. For $d>0$, at least $\min(d,c T^{-\alpha})$ of $J_T$ immediately beyond the nearest endpoint lies outside $I$, up to endpoints. This is at least a fixed positive multiple of $d$ by (2) and $h-G(y)\le h$. Hence $y$ is covered by enlarging the corresponding component of the exterior union of strict $h$-intervals by a fixed multiple of its length. For $d=0$ the closure of that union suffices. This argument will allow the height range to reach $h$ without discarding a fixed neighborhood of the spatial endpoints.
+
+# The full lower range
+
+We recall the framework of *Rigidity outside a maximal suppressed interval*, abbreviated *Rigidity*. For prescribed first shifts $\eta=(\eta_N)$ let $\mathcal S_\eta$ consist of those positive heights $w$ for which the set of fixed second shifts $\xi$ with
+$$
+ \limsup_N R^{-\beta}\big(R^3\Pr(X_{\eta_N,\xi}\le L_b+s/R)-c_b s^3\big)=w,
+ \qquad R=(\lambda_0 b^N)^{1/(3-2\tau)}
+$$
+has finite Hausdorff $g$-measure in some nonempty open arc. The probability uses logarithmic sampling of the outer scale in the translated model. Take $g(r)=r^p L(1/r)$ as in *Simultaneous height spectrum*, with $L$ positive, slowly varying and eventually nonincreasing, and $g(r)/r$ eventually monotone.
+
+For convergents $m/Q$ set $l_Q=Q^{-1/p}$, $U=l_Q/|\sigma-m/Q|$ and $w_Q=L(1/l_Q)$. Put $m_0=\max J(0,\cdot)$, $T_h=(h/m_0)^{1/p}$ and $\ell=(\ln b)/(3-2\tau)$. The mesh phase is $t_Q=\ln(Rl_Q/T_h)/\ell$ modulo one. Say $t$ is divergent if for every $\epsilon>0$ the denominators satisfying $\|t_Q-t\|<\epsilon$ on the circle and $U>1/\epsilon$ have divergent total weight $w_Q$. An estimate holds locally at $t$ up to finite weight if for some such neighborhood the exceptions have finite total weight.
+
+Write $T_j=T_h e^{(j+t)\ell}$ for $j\in\mathbb Z$. On this fixed mesh define
+$$
+ \begin{aligned}
+ F(T,w)&=T^{-1}|\{x:J(0,x)>w/T^p\}|,\\
+ A_t(w)&=\max_j F(T_j,w),\qquad S_t(w)=\sum_j F(T_j,w),\\
+ \Delta_t(H)&=S_t(H)-A_t(h).
+ \end{aligned}
+$$
+Both mesh functions are continuous in phase and positive height by the uniform geometric bound on compact height ranges. The mesh always refers to $h$, even when the argument $w$ changes.
+
+**Lower estimate.** Suppose $t$ is divergent and $(h,H)\subset\mathcal S_\eta$. Then $\Delta_t(H)\ge0$. Let $\mu$ be any weighted vague limit of the grouped distributions as in *Rigidity* along a divergent-weight subsequence with $U\to\infty$ and $t_Q\to t$. For each $0<u<h$ there exist $c,C>0$, independent of $H,t,\eta$, such that
+$$
+ (c\,dy-\mu)_+([u,h))\le C\Delta_t(H).
+ \tag{3}
+$$
+Here $dy$ denotes length in height and the positive part is that of a signed measure. All constants can depend on the fixed geometry, exponents and $h$. We do not claim uniformity as $p\downarrow0$.
+
+**Proof.** In the variable $\xi/l_Q$ the period has length $1/(Q l_Q)$. Let $\nu_Q$ be the distribution under length in this period of the maximum $M_Q$ of the in-band corrections selecting the given fraction. The individual profiles are translates of $T^p J(z,T y)$, $T=Rl_Q$, $|z|=DT/U$. Let $I_Q$ be a longest individual strict $h$-interval. The convergence of the individual lengths in *Rigidity* gives $|I_Q|\to A_t(h)$ along the indicated phase and large $U$. The continuous positive function $A_t(h)$ has positive minimum over the phase circle. Hence the scale realizing $I_Q$ lies in a common compact positive range, by boundedness and the decay estimate $O_h(T^{-\alpha})$ for lengths. After clipping below at $u/2$, its Lipschitz constant is bounded by one $K_0$ for all phases. Indeed the individual bound is $C_1 T^{1+p}$ by *Exact positive heights*, and the wrap values lie below the clipping level for large $Q$.
+
+Let $V_Q=\{M_Q>h\}\setminus\overline I_Q$ in the scaled period. By (1) and the localization lemma of *Rigidity*, for every $\delta>0$ locally at $t$ up to finite weight,
+$$
+ |V_Q|\le\Delta_t(H)+\delta .
+ \tag{4}
+$$
+In fact the total length above $h$ is at most the sum of the individual lengths above $H$ plus $\nu_Q((h,H])$. The two terms tend to $S_t(H)$ and zero respectively in this sense. Subtract $|I_Q|$. This proves nonnegativity of $\Delta_t(H)$ as well.
+
+Let $M$ be a fixed large scale cutoff including the maximizing profile, large enough for (1) and (2) above. Set $G_Q$ equal to the maximum of $u/2$ and all copies of scale at most $M$. Its Lipschitz constant is at most $K=C_1 M^{1+p}$. The closed complementary arc of $I_Q$ has both endpoint values at least $h$ for $G_Q$. It contains an interior point where $G_Q=u/2$ since its length diverges and the entire superlevel above $u/2$ has bounded length by summing the geometric tail. On each side of this point the image of the arc contains $[u,h)$. Thus for each Borel set $E\subset[u,h)$, length of the preimage in this arc is at least $2|E|/K$ by the Lipschitz bound.
+
+Choose $\kappa>0$ so that $T\le\kappa U$ ensures a section in the neighborhood of Section 1. Consider the points of the complementary arc with $G_Q\in[u,h)$ where some profile with $M<T\le\kappa U$ exceeds $G_Q$. Equation (2) places all these points in the union of the closed components of $V_Q$ enlarged at both ends by $B$ times their lengths, with $B$ fixed. More precisely use the closures of the component intervals. One may take $B=\max(1,Ch/c)$ with the constants of (1) and (2). Each denominator has only finitely many copies, since $\sigma$ is irrational, so taking closures adds no length. Overlap only reduces the total cost, bounded by $(1+2B)|V_Q|$. All scales above $\kappa U$ together exceed $u$ on length $O_u((\kappa U)^{-\alpha})$ even for degenerating sections. These two sets cover every possible loss from the truncated preimage.
+
+Consequently for every $\delta>0$, locally at $t$ up to finite weight,
+$$
+ \nu_Q(E)\ge 2|E|/K-\theta_Q(E),\qquad
+ \theta_Q([u,h))\le (1+2B)\Delta_t(H)+\delta ,
+ \tag{5}
+$$
+where $\theta_Q$ is the distribution of $G_Q$ restricted to the covered part of the arc. Use (4) with a smaller tolerance to absorb the tail. This single loss measure suffices for all Borel subsets. Test against continuous functions between zero and one supported in $(u,h)$, average with weights $w_Q$ and take the vague limit. Finite exceptional weight disappears after normalization, since the masses on this height range are uniformly bounded on the tail. Taking the supremum over tests and sending $\delta$ to zero gives (3) by regularity, since $c\,dy-\mu$ has no positive atom at $u$. $\square$
+
+# A global bound and matching order
+
+Use outer logarithmic measure $\mathcal L^*_{\log}(E)=|\ln E|^*$, where the right side is Lebesgue outer measure. This avoids any measurability requirement on the suppressed set. Write
+$$
+ \mathcal E_\eta(h,H)=\mathcal L^*_{\log}(\mathcal S_\eta\setminus(h,H)).
+$$
+
+**Global bound.** If $(h,H)\subset\mathcal S_\eta$, then at every divergent phase $t$,
+$$
+ \mathcal E_\eta(h,H)\le C_h\Delta_t(H)
+ \tag{6}
+$$
+with a common constant for all such $H,t,\eta$.
+
+**Proof.** A divergent phase implies divergence of the weight sums at every positive cutoff on $U^{-p}$. Thus *A universal ratio bound for suppressed heights* applies. Put
+$$
+ r=e^{-\alpha\ell},\qquad R_*=\sqrt{1+r^2/(1-r)}.
+$$
+By comparison with heights tending to $h$ from above, every suppressed height lies in $[h/R_*,R_*h]$. In particular $H\le R_*h$.
+
+Choose a weighted limit $\mu$ as in (3). Such a limit exists by the divergent phase hypothesis and *Rigidity*. Its support is disjoint from $\mathcal S_\eta$, since all support heights have infinite local gauge measure. On $[h/R_*,h)$ the length of the open complement of the support restricted to this range is $O_h(\Delta_t(H))$ by (3). On $(H,\infty)$ the central sum of individual distributions $\rho_t$ satisfies
+$$
+ 0\le \rho_t-\mu,\qquad
+ (\rho_t-\mu)((H,\infty))\le\Delta_t(H)
+$$
+by (9) of *Rigidity*. On $[h,R_*h]$ this central sum dominates a fixed positive multiple of length. Indeed choose $A$ with $A^p m_0>R_*h$. Every mesh contains a scale in $[A,e^\ell A]$. One monotone branch of this central profile covers the whole height range with a uniform Lipschitz bound. Thus the portion outside the support in $(H,R_*h]$ also has length $O_h(\Delta_t(H))$. Endpoints have zero logarithmic length and the logarithm is Lipschitz on the confining range. This proves (6). $\square$
+
+## What can be attained by choosing the sequence
+
+Assume now the two arithmetic tests of *Exact supremum of suppressed interval widths*, abbreviated *Capacity*. With $P_Q=\sup M_Q$ independent of placements, these are
+$$
+ \sum_{Q:\,U^{-p}\le a}w_Q=\infty\quad(a>0),\qquad
+ \sum_{Q\in\mathcal A} Qg(l_Q\min(1,U^{-\alpha}))<\infty,
+ \qquad \mathcal A=\{Q:P_Q>h/2\}.
+ \tag{7}
+$$
+Assume also that $p$ is sufficiently small as in *Capacity*. Let $\mathcal K$ be the compact nonempty set of divergent phases. This agrees with the phase set there. Indeed denominators in $\mathcal A$ with bounded $U$ have finite weight by the second test, while sufficiently large $Q,U$ force membership in $\mathcal A$. Denote the greatest possible upper endpoint at lower height $h$ by $H_*$, so
+$$
+ \ln(H_*/h)=p\min_{t\in\mathcal K} D_p(\ell,t),\qquad
+ \Delta(H)=\min_{t\in\mathcal K}\Delta_t(H).
+$$
+For $h<H<H_*$ one has $\Delta(H)>0$ by strict decrease of $S_t$ and compactness. At $H_*$ the minimum is zero.
+
+**Matching order.** There exist $c_h,C_h>0$ such that for every $h<H\le H_*$,
+$$
+ c_h\Delta(H)\ \le\
+ \sup_{\eta:\,(h,H)\subset\mathcal S_\eta}\mathcal E_\eta(h,H)
+ \ \le\ C_h\Delta(H).
+ \tag{8}
+$$
+The left side is witnessed by an interval adjoining the lower endpoint. The sequence can depend on $H$. The estimate does not assert a positive lower bound for every sequence.
+
+**Proof.** Minimize (6) over phases to get the upper bound. At $H_*$ use attainment in *Capacity*. For the remaining case, first observe that uniformly in phase
+$$
+ 0\le A_t(h')-A_t(h)\le L_0(h-h')\qquad(h-\gamma\le h'\le h)
+ \tag{9}
+$$
+for some $\gamma<h/2$ and $L_0>0$. To see this, any scale maximizing at $h'\in[h/2,h]$ has length at least $\min_t A_t(h)>0$. Such scales lie in a fixed compact positive range by decay and the positive threshold. Their peaks exceed $h'$ by a uniform positive amount, by compactness and continuity of the length down to zero at the peak. Shrink $\gamma$ to keep the whole range $[h',h]$ a uniform distance below the peak of the chosen maximizer. The inverse derivatives on both branches are then uniformly bounded by compactness and nonvanishing of the profile derivative. Compare the length of this same copy at $h'$ and $h$ to obtain (9).
+
+Choose $c_0>0$ so small that $c_0 L_0\le1/2$ and $c_0\sup_t S_t(h)<\gamma$. Put $h'=h-c_0\Delta(H)>h/2$. On every phase in $\mathcal K$ we have
+$$
+ S_t(H)-A_t(h')\ge\Delta(H)/2>0.
+$$
+This is the strict comparison of *Capacity* for the enlarged interval. Indeed the phase relative to $h'$ is $t+\ln(T_h/T_{h'})/\ell$ modulo one, where $T_{h'}=(h'/m_0)^{1/p}$. This rotation preserves the absolute mesh and carries $\mathcal K$ to the divergent phases in the new coordinates.
+
+For precision, the strict construction there uses only (7) with its **original** cutoff $h/2$. The positive margin persists on an open neighborhood of the rotated compact set. The normalized width $\ln(H/h')/p$ is below every corresponding root there, so the margin lemma and alternating placement apply. On that neighborhood at sufficiently large $Q,U$ they cover $h'<M_Q<H$ with two intervals of scaled length $O(U^{-\alpha})$ per period, summable at cost $O(Qg(l_Q U^{-\alpha}))$ by (7). Among denominators in $\mathcal A$, bounded $U$ and phases outside the neighborhood together have finite weight by the first lemma of *Capacity*. Covering all individual superlevels at $h'$ costs $O(w_Q)$ there by geometric summation as in that proof. Outside $\mathcal A$ the maximum is at most $h/2<h'$. Thus the construction gives one sequence making the union of exact level sets in $(h',H)$ null, without assuming convergence at $h'/2$.
+
+This sequence has additional suppressed heights of logarithmic measure at least $\ln(h/h')\ge c_0\Delta(H)/h$. This proves (8). $\square$
