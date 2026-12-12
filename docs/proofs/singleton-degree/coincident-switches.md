@@ -1,6 +1,6 @@
 # The two-sided limiting problem
 
-In *Generic law of the base-two switches*, formula (5) depends on separating the increasing and decreasing inverse breakpoints. We investigate an aspect ratio for which they coincide. First consider the proposed local model independently of the geometric argument.
+In *Generic law of the base-two switches*, formula (5) depends on separating the increasing and decreasing inverse breakpoints. At the unique aspect where the far edge and the first increasing breakpoint have equal height, the phase gap has about 82.2 percent of the generic leading constant on a density-one set of indices. Section 3 proves the result for the scalar objective. First consider the local model independently of the geometric argument.
 
 **Lemma.** Let $\kappa,A,D>0$. The real function
 $$
@@ -209,3 +209,54 @@ in $C^1$ on compact intervals and in $C^2$ on compact sets away from zero. Integ
 At any exceptional exponent stationarity at a maximizing $w=O(\varepsilon_p^2)$ gives $a_j(p)=O(1)$ by the regular curvature bound and $E_w=O(\varepsilon_p\sqrt{|w|})$. Pass to a subsequential limit of these slopes and of the smallest and largest rescaled maximizing offsets. Both limiting points maximize $\Phi_a$ on the real line, by comparison with each fixed $x$ in (10), eventually feasible in $I$. If they coincided, their common limit would be nonzero with negative curvature by Section 1. Strict concavity in a neighborhood by (10) would contradict the distinct maxima. Hence $a=a_D$ and the limits are $-s^2,t^2$. This works for every subsequence and every other maximizing point must likewise approach this pair. Each of two sufficiently small disjoint neighborhoods has strictly negative curvature for large $j$. Exactly two points maximize. Equality of objective values makes the phase difference equal modulo one to the offset difference divided by $\ell_p$, proving (5).
 
 If two exceptional parameters $p'<p''$ existed in the same $J_j$, use the positive maximizing $w_+$ at $p'$ and the negative maximizing $w_-$ at $p''$. Both fixed offsets are feasible throughout the intervening window by (7). By integrating (9) between them, $H_j(p,w_+)-H_j(p,w_-)$ is strictly increasing, contradicting a nonnegative value at $p'$ and a nonpositive one at $p''$. Existence was supplied by *Switching*. Finally the slope at the unique switch is $(a_D+o(1))\varepsilon_{p_j}^2<0$. By (9) it crosses zero once within a sufficiently large constant times $p_j^2\varepsilon_{p_j}^2$ to the right. This stays inside (7) by the choice of $\gamma'$ and the initial localization. The mean value theorem gives (6). $\square$
+
+# Certified constants
+
+Normalize (1) by writing $d_0=D/A=(1+\sqrt r-\sqrt{1+r})^{5/2}$,
+$S=\kappa s/A$, $T=\kappa t/A$, $\alpha=\kappa a_D/A^2$. The equations become
+$$
+ \alpha=T^2-\tfrac32 T=-S^2-\tfrac32 d_0 S,\qquad
+ T^4-T^3=S^4+d_0 S^3 .
+$$
+On $1<T<9/8$ the slope increases, so the difference of the two sides of the value equation increases strictly by Section 1. The positive solution on the left branch is
+$$
+ S=\sqrt{(3d_0/4)^2-\alpha}-3d_0/4.
+$$
+The following intervals are outward rounded.
+
+| Quantity | Lower bound | Upper bound |
+|:---|---:|---:|
+| $r_0$ | 1.289575348199 | 1.289575348200 |
+| $d_0$ | 0.305688692129 | 0.305688692130 |
+| $\alpha$ | $-0.458068245799$ | $-0.458068245798$ |
+| $S$ | 0.485318243249 | 0.485318243250 |
+| $T$ | 1.073159023084 | 1.073159023085 |
+| $S^2+T^2$ | 1.387204086059 | 1.387204086060 |
+| $16(S^2+T^2)/27$ | 0.822046865812 | 0.822046865813 |
+
+The last row compares the two leading constants at the same rectangle. The change reduces the predicted separation by about 17.8 percent.
+
+For reproduction with Python 3.10 or later and assertions enabled, run
+
+    python3 verify_switch_law.py | diff - switch-law-checks.txt
+    python3 verify_coincident_switches.py | diff - coincident-switches-checks.txt
+
+The second checker uses the Euclidean algorithm modulo 11, then bisects the quartic in $q$ on $[1,2]$ for 144 steps. Here $P'(q)=6q(2q^2-2q+1)>0$. For any nonnegative rational $x$ it brackets $\sqrt x$ between consecutive multiples of $2^{-160}$ by integer square root. Substitution with outward bounds gives the interval for $d_0$. Bisection for 72 steps in $T$ uses the explicit formula for $S$ and accepts a sign only when the whole interval for the difference excludes zero. The checker verifies opposite endpoint signs before enclosing the tie and gap. This certifies the constants, while (5) and (6) follow from the analytic argument.
+
+# Scope
+
+The example is a freely specified rectangle in the scalar base-two problem at $\tau=p$, $\beta=0$. It shows that the possible exceptional set of aspects in *Generic law* is nonempty. It gives no conclusion about whether either actual optimizer has this aspect or satisfies a separation condition. The theorem leaves open the switch count and leading gap on indices failing (3), and supplies no numerical onset for the asymptotic regime.
+
+The translated interpretation uses the hypotheses in *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$, the gauge there, the divergence test at every positive cutoff and the summability test above $h/2$. For a prescribed sequence of first shifts, suppression means finite Hausdorff measure in that gauge on some open arc of fixed second shifts at the given exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ achievable by choosing a first sequence is the minimum of the scalar objective over the nonempty compact divergent phase set. At a switch in (5) precisely three abstract compact sets attain the scalar maximum, the two singletons and their union. For the pure power gauge the abstract continued fraction examples of *Generic law* allow each prescription separately at a fixed exponent by choosing successive denominators near the specified phases with arbitrarily rapid growth. There is no claim about one rotation simultaneously at all switches.
+
+Under the divergence hypothesis almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite local measure does not establish membership of any particular second shift. By *Dual sums* the original recursion uses the limsup at the pair of zero shifts. Neither the abstract examples nor the result about independent shifts classifies this pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.

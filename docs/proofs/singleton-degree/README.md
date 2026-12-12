@@ -373,3 +373,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Generic law of the base-two switches](switch-law.md) proves that outside an aspect set of Hausdorff dimension zero, every sufficiently large index gives exactly one exceptional exponent with exactly two maximizing phases. It determines their asymptotic separation and the shift from the zero of the slope. Independent review is pending.
 
     python3 verify_switch_law.py | diff - switch-law-checks.txt
+
+[Coincident breakpoints and the switch constant](coincident-switches.md) gives a specific rectangle where the leading gap on a density-one set of indices is about 82.2 percent of the generic prediction. It proves exact multiplicities on those indices and certifies the ratio by rational bounds. Independent review is pending.
+
+    python3 verify_coincident_switches.py | diff - coincident-switches-checks.txt
