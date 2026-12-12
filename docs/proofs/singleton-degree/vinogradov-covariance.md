@@ -201,3 +201,50 @@ $$
 This follows from (7), $\ln(2k)\le(1/4+o(1))\ln H$ and the lower bound on $\ln Y$. The exponent in (3) is therefore at most $-3\ln Y/(32s)$ eventually, with $s$ now the moment index. It tends to negative infinity since $s\le5k^2\ln(2k)$ and $k\to\infty$. This proves a uniform $o(Y)$ bound for full blocks.
 
 On each line the incomplete block contributes at most $Y=o(1/\lambda)$, so each retained line costs $o(1/\lambda)$ uniformly. At most $O(1+\lambda/\epsilon)$ lines meet the rectangle. Multiply by $\epsilon$, sum and let $\zeta$ tend to zero in the irrational case. This proves (5) and hence (4). $\square$
+
+# Critical transition and limitations
+
+For every fixed $\mu_0>0$ take $\mu\ge\mu_0$ with the upper restriction of (4). Write $\mathcal V_{st}=\mu\operatorname{Cov}_{\eta,\xi}(a_s,a_t)$. Uniformly on this range,
+$$
+ \mu\operatorname{Cov}_\xi(a_s,a_t\mid\eta)=
+ \mathcal V_{st}+\mathcal I_\mu(s,t;\eta+w_*)+o(1).
+ \tag{8}
+$$
+Here $w_*=w(\sigma)$ is the exact center. The additional term is zero for irrational $\sigma$ and is the reflected integral (5) of *Critical covariance with one prescribed translation* for rational $\sigma$. For bounded $\mu$ this is precisely that paper's theorem. On each subsequence with $\mu\to\infty$ use (4) and the bound $\mathcal I_\mu=O(1/(Q\mu))$ from *One-shift covariance at growing scales*, uniform on compact threshold sets. Since every sequence admits a further subsequence of one of these types, (8) follows.
+
+To recover the finite part, retain the exceptional direction and normalization of *Critical covariance*. Subtract its term $E_{st}$ from both sides of (8). The joint covariance term then satisfies
+$$
+ \mathcal V_{st}-E_{st}=
+ \begin{cases}
+ C_\infty(s,t)+o(1)&\sigma\ \text{irrational},\\
+ C_Q(s,t)+R_\mu(s,t)+o(1)&\sigma\ \text{rational}.
+ \end{cases}
+$$
+Here the continuum, finite lattice and Fresnel terms are (1), (3) and Section 1 of *Critical covariance*. In particular $R_\mu\to0$ as $\mu\to\infty$. This expansion also covers arbitrarily large exceptional terms. We do not determine the arithmetic type of either optimizer.
+
+The bound in (4) is sufficient. In the proof, sampling translations of the Taylor block saves a fixed power of $Y$, and we pay an exponential cost with logarithm of order $k^3\ln k$. For larger growth the proof may lose this saving. We have no counterexample at the stated boundary. For unrestricted growth the bounded estimate $\Delta_{st}=O(1)$ and the mean square criterion of *One-shift covariance at growing scales* still apply. The estimates concern marginal translation laws and the separate logarithmic sampling within each block. No equidistribution of an admissible block orbit or typical behavior at zero second translation is inferred.
+
+# Exact checks and scope
+
+Use Python 3.10 or later with assertions enabled in the proof directory.
+
+    python3 verify_superpolynomial_covariance.py |
+        diff - superpolynomial-covariance-checks.txt
+    python3 verify_vinogradov_covariance.py |
+        diff - vinogradov-covariance-checks.txt
+
+The first checker repeats the directed tie and inverse derivative checks. The second enumerates sorted representatives for the distinct-residue tuples on a full residue interval modulo $p^k$, counting all $k!$ orderings. Each target consists of the power sums modulo $p^j$ for $1\le j\le k$. Translation of the interval modulo $p^k$ preserves this test.
+
+| degree | prime | attained targets | multiplicity at every target |
+|---:|---:|---:|---:|
+| 2 | 3 | 9 | 6 |
+| 2 | 7 | 147 | 14 |
+| 3 | 5 | 1250 | 750 |
+
+The script also verifies the moment exponent recurrence with exact fractions for powers of two from 2 through 128 and for degree 3. It checks (2) at $Y=2^{4k}$, $\alpha=Y^{2-k}$ for $3\le k\le128$ and evaluates the limiting cost comparison by rational arithmetic. These finite tests support the identities. The proof treats unbounded degrees without relying on a numerical cutoff.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The variance over translations gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.

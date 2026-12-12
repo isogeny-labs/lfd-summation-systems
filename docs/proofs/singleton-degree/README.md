@@ -285,3 +285,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [One-shift covariance beyond polynomial growth](superpolynomial-covariance.md) proves cancellation for log μ up to explicit superpolynomial ranges of order H log H with H = log(1/ε). A uniform analytic inverse and differencing with unequal shift tolerances allow the derivative order to grow. The two arithmetic cases have different sufficient ranges. Independent review is pending.
 
     python3 verify_superpolynomial_covariance.py | diff - superpolynomial-covariance-checks.txt
+
+[One-shift covariance by Vinogradov mean values](vinogradov-covariance.md) gives a degree-uniform congruence proof and samples translated polynomial sums on short lattice intervals. Scaled one-shift and two-shift covariance agree up to o(1) for μ tending to infinity with log μ at most 0.1 H^(5/4)/(log H)^(1/4), H = log(1/ε). Independent review is pending.
+
+    python3 verify_vinogradov_covariance.py | diff - vinogradov-covariance-checks.txt
