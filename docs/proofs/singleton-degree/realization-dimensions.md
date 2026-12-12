@@ -104,3 +104,55 @@ $$
 At ends $N_k$ with $\mu_k=\mu_*$, the last stage alone contributes at least $(N_k-N_{k-1})(h_+-1/k)$, giving a uniform lower bound $h_+-o(1)$ on the normalized negative log mass along that subsequence.
 
 For $0<s<h_-$ every sufficiently long cylinder has mass at most its diameter to power $s$. Every nonsingleton subset of positive diameter $e^{-n}$ lies in a length $n$ cylinder, and singletons have zero mass in this case. Summing over any fine cover proves $\dim_H F\ge h_-$. For packing, take $0<s<t<h_+$. At the indicated stage ends every length $N_k$ cylinder has mass at most $e^{-t N_k}$ eventually. In every countable cover of $F$ one member meets $F$ in a set of positive $\gamma$ outer mass $c$. This set meets at least $c e^{tN_k}$ distinct length $N_k$ cylinders. They are disjoint closed balls centered at points of the set with diameter $e^{-N_k}$. The sum of their diameters to power $s$ tends to infinity, so that member has infinite packing premeasure at exponent $s$. Taking the infimum over countable covers gives infinite packing measure. This proves $\dim_P F\ge h_+$, with either zero lower bound automatic. Together with the prefix estimates this proves all equalities. $\square$
+
+# A nontransitive example with three different dimensions
+
+Take $A=\{128,129,130\}$ and write $B=\{128,129\}$ and $c=130$. Let $Z$ consist of sequences whose **class** ($B$ or $\{c\}$) changes at most once. Symbols within class $B$ are unrestricted. This is closed and shift invariant, since a second class change is witnessed in a finite window. The cylinders of changes $B$ to $c$ and $c$ to $B$ at the origin are both nonempty and have no forward connection in $Z$. In particular the system is not topologically transitive.
+
+To check internal chain transitivity, fix a tolerance and a radius $r$ large enough that agreement on $[-r,r]$ implies distance below that tolerance. In the full $B$ shift any two points can be joined by a chain. Indeed choose a point agreeing on that window with the shift of the starting point and on a far translated window with the destination. Jump to the chosen point, follow its orbit and replace its final iterate by the destination. The constant $c$ and any constant from $B$ can be joined in either direction using a single class change. Jump from the first constant to a change far to the right, shift until it is far to the left, then jump to the other constant. Finally any point with a change can be followed far enough forward that the next shift agrees on the window with a point in one pure class. For arrival, take a far backward iterate of the destination and choose a pure class point whose shift agrees with that iterate on the window. Jump to the iterate and follow exact steps. This connects all pairs.
+
+Let $\nu$ be the fair binary product law on the full $B$ shift, $\delta$ the point mass on constant $c$, and take
+$$
+ C=\{\mu_t=t\nu+(1-t)\delta:1/4\le t\le3/4\},\qquad K=\mathcal L(C).
+$$
+The length $l$ marginal has one atom of mass $1-t$ and $2^l$ atoms of mass $t/2^l$. Its entropy is the binary entropy of $t$ plus $tl\log2$. Thus
+$$
+ \dim_H E=\tfrac14\log2
+ <\dim_P E=\tfrac34\log2
+ <\underline{\dim}_B E=\overline{\dim}_B E=\log3 .
+$$
+Every invariant law on $Z$ misses the entire set of changes, because the events specified by different change locations are disjoint translates. No exact forward orbit in $Z$ has the required bilateral limit set. The theorem counts ambient realizations, which can make repeated changes with increasing gaps.
+
+The coefficients in the profile laws must be interpreted in logarithmic time. If $\rho$ is the continuous roof of *Endpoint profiles*, the coefficient of $\mathcal L\nu$ in $\mathcal L\mu_t$ is
+$$
+ \frac{t\nu(\rho)}{t\nu(\rho)+(1-t)\delta(\rho)}.
+$$
+The dimension formulas use $h_{\mu_t}$ per shift, calculated after undoing this time weighting. They measure subsets of the one-sided sequence space. We calculate neither flow entropy per unit time nor a dimension of the limiting functions themselves.
+
+# Reproducible checks and scope
+
+Run from the proof directory with assertions enabled.
+
+    python3 verify_realization_dimensions.py | diff - realization-dimensions-checks.txt
+
+For binary words of length $n\le10$ and cyclic block lengths $l\le\min(n,4)$ the script groups words by their cyclic count vectors $(c_i)$. It verifies uniformity under rotation with multiplicity. For a group of size $g$ with $n=al+r$ it checks the exact integer form of the counting bound
+$$
+ g^n\left(\prod_{c_i>0}c_i^{c_i}\right)^a\le 2^{nr} n^{na}.
+$$
+A separate finite coding fixture tests all 2,520 orderings of two copies of each two-bit word, with varying connector lengths. It checks recovery within each length schedule and the mass bound at every cut of a three-factor product. These are combinatorial tests of the decoding and mass arguments only. The script also enumerates the example's legal words through length eight and verifies the entropy identity at $t=1/4,1/2,3/4$ by clearing denominators and exponentiating. The asymptotic assertions follow from the proofs.
+
+These results concern ambient weight sequences on a fixed finite alphabet in the independent contact model. They make no claim for a continuous or unbounded alphabet, for exact orbits constrained to the subsystem, or for realization on the original mesh. In the scalar phase problem at $\tau=p$, $\beta=0$ retain the bounds of *Global phase multiplicity and nested scales*. Full spectrum for the square and the number of exceptional exponents in a mesh window are separate questions. We assign no aspect or arithmetic type to the actual optimizers and assume no equidistribution on an admissible block orbit.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Write $\mathcal M(r,p)$ for the set of maximizing phases. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at any exceptional exponent. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
