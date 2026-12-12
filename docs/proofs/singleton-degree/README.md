@@ -385,3 +385,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Resonant switches and a second gap limit](resonant-switches.md) proves that the normalized diameter of the maximizing phase set has subsequential limits 1 and 27/16 at every aspect in a dense set of Hausdorff dimension zero above the coincident aspect. The proof does not require exact multiplicity at the new switches. Independent review is pending.
 
     python3 verify_resonant_switches.py | diff - resonant-switches-checks.txt
+
+[Full spectrum of phase diameters](diameter-spectrum.md) proves a sharp limiting upper bound of 27/16 for every fixed finite rectangle. Each aspect in a dense set of Hausdorff dimension zero above the coincident aspect realizes the entire interval from zero to 27/16 as subsequential limits. Independent review is pending.
+
+    python3 verify_diameter_spectrum.py | diff - diameter-spectrum-checks.txt

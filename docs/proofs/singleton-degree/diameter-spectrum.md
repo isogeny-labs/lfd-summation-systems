@@ -1,6 +1,6 @@
 # A sharp bound from both tangent lines
 
-The two subsequential limits in *Resonant switches and a second gap limit* suggest asking which other limits are possible. We begin with an inequality that retains the curvature of the positive fractional power while permitting arbitrary additional concave terms.
+We prove that the normalized phase diameter has limiting upper bound $27/16$ for every finite aspect. For each aspect in a dense set above the coincident aspect, every value in $[0,27/16]$ occurs along a sequence of exceptional exponents. We begin with an inequality that retains the curvature of the positive fractional power while permitting arbitrary additional concave terms.
 
 Let $g(x)=(x_+)^{3/2}$ and write
 $$
@@ -206,3 +206,42 @@ $$
  d(h_0+\lambda_*)/X=b+d\lambda_*/X .
 $$
 Thus every limiting maximizing $u$ solves precisely (10) at $\lambda_*$. This translation of the parameter window permits both signs of $b$.
+
+## Persistence and simultaneous realization
+
+Choose disjoint small closed neighborhoods of $b,t^2$ separated by a strip of positive width, with the two limiting candidates interior to their respective neighborhoods throughout $[-\gamma,\gamma]$. By the compactness and limiting comparison above, for sufficiently large $j$ all actual maximizing $u=w/(X\epsilon^2)$ lie in the interiors of the chosen neighborhoods throughout this interval. Only the left neighborhood occurs at $-\gamma$, and only the right one at $\gamma$. Otherwise there would be a subsequential limit contradicting Section 3. Here and in the perturbation argument the coordinate scale uses $X=X(\rho)$.
+
+For fixed $j$ the graph of global maximizers is compact by continuity on the fixed interval $I$. Project its intersection with each closed neighborhood onto the parameter interval. The two projections are closed, are nonempty and cover the interval. They intersect by connectedness. At any such crossing there are global maxima on both sides. Along any sequence of crossings at $r_j$ one must have $\lambda\to0$, since the limiting problem has a unique maximum at each nonzero parameter in this interval. Every pair on opposite sides therefore tends in the $u$ coordinate to $(b,t^2)$. Its phase distance divided by $X(r_j)\varepsilon_p^2/\ell_0$ tends to $L$, since $X(r_j)\to X$, $\varepsilon_p/\epsilon\to1$ and the two objective values agree. This holds uniformly over crossings and opposite-side maximizing pairs by subsequential compactness.
+
+Fix a sufficiently large $j\ge m_0$ so all these pair distances in normalized units differ from $L$ by less than $\eta/2$. Keep the entire exponent interval and the coordinate scale fixed while perturbing the aspect, using the new $z_j(p)$ in the moving coordinate. The interval remains in $J_j$ for a sufficiently small perturbation since the offsets $z_j(p)$ were uniformly interior. The two-neighborhood restriction and the endpoint conditions persist by compactness, as a violating sequence would limit to a violation at $r_j$. Likewise every maximizing pair on opposite sides at a crossing has normalized distance within $\eta$ of $L$ for nearby aspects. Otherwise a limiting pair would still be on opposite sides and violate the stricter bound at $r_j$, by continuity of the normalization at fixed positive exponents. This argument does not need continuity of the diameter when a maximizing point disappears. Connectedness still supplies a crossing for every aspect in this neighborhood. Its extreme pair is an opposite-side pair and realizes the diameter, proving the density assertion.
+
+For each rational $L\in(0,27/16)$ and integer $m_0\ge1$ take the union of all the open intervals of the density assertion for $\eta=1/m_0$. The intersection of these countably many open dense unions is a dense $G_\delta$ by Baire's theorem. Fix any aspect in the intersection and any real $L_*\in[0,27/16]$. Approximate $L_*$ by rationals in the open range and at each step take $m_0$ larger than all previously selected indices and tending to infinity. The resulting exceptional exponents tend to zero by $z_j(p)\in I$, and their normalized diameters tend to $L_*$. In particular the zero limit uses positive diameters throughout. Nonnegativity and (3) prove (4). By *Generic law*, Section 5, outside an aspect set of Hausdorff dimension zero all sufficiently small exceptional exponents give the single limit $27/16$. Hence the dense intersection just constructed has Hausdorff dimension zero. $\square$
+
+# Verification and interpretation
+
+## Reproduction
+
+Use Python 3.10 or later with assertions enabled in the proof directory.
+
+    python3 verify_resonant_switches.py | diff - resonant-switches-checks.txt
+    python3 verify_diameter_spectrum.py | diff - diameter-spectrum-checks.txt
+
+The second script compares 2,049 pairs of tangent remainders. For $0\le u\le1$ it compares squares to $27/64$ to include the exact equality at $u=3/4$. Above one it uses rational square roots $(1/v+v)/2$ and $(1/v-v)/2$ for $u$ and $u-1$ respectively, with $0<v\le1$. It checks 129 nonpositive boundary ties via $t=(9-q^2)/8$ and 127 positive boundary ties via (9), including the sign and ordering tests. For these 256 pairs it checks 3,072 crossing derivatives and 9,216 exact slope and boundary translations. The tests check algebraic identities and finite examples. The curvature estimate, stability and category arguments establish the limiting statements.
+
+## Scope
+
+The upper bound holds separately for every fixed finite rectangle. For $r>r_0$ the full interval occurs on a dense set of Hausdorff dimension zero. By *Sparse exclusions*, at each such aspect the switches outside $O_r(\log N)$ indices up to $N$ have the single limiting diameter $27/16$ in this normalization. The other limits require subsequences of the excluded indices. The argument gives no exact switch counts there, no classification of the spectrum at a specified excluded aspect and no identification of either actual optimizer's aspect or arithmetic type.
+
+The scalar problem is in base two at $\tau=p$, $\beta=0$. For the conditional arithmetic interpretation use the hypotheses of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$, the specified gauge, divergence at every positive cutoff and summability for grouped peaks above $h/2$. Suppression for a prescribed first sequence means finite Hausdorff measure in the given gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence is the minimum of the scalar phase width over the nonempty compact divergent phase set. Each nonempty compact subset of $\mathcal M(r,p)$ gives the scalar maximum. In particular one may take an extreme pair or either singleton at each of our switches. For the pure power gauge the abstract continued fraction examples in *Generic law* permit these prescriptions separately at a fixed exponent with arbitrarily rapid denominator growth. No claim concerns simultaneous prescription by a single rotation.
+
+Under the divergence hypothesis almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite local measure does not decide membership of any specified shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the assertion about independent first shifts classifies that pair. The category result concerns aspects and uses no distribution assumption on an admissible arithmetic block orbit.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
