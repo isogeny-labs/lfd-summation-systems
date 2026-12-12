@@ -174,3 +174,58 @@ $$
  \tag{9}
 $$
 even if the boundary slope is $o(d^2)$. Indeed the upper bound for $W''$ first gives $e=O(W'(\beta)^2/\Lambda^2)$ and then $W'(u_1)\sim W'(\beta)$.
+
+# The limiting profiles and the two degeneracies
+
+Pass to any subsequence with $x\to X_1\in[x_*,1/2]$. All position differences below convert to circular phase gaps by multiplication by $\rho/\ell_p$ since $D=1$.
+
+## Three distinct positions on one scale
+
+Suppose $x_*<X_1<1/2$. With $z_1,L_1,G_1$ from (1) at $X_1$ we have $z\to z_1$, $L_p\to L_1$ and $m/\sigma\to L_1^{-2/3}$. For bounded $y$,
+$$
+ \frac{W(a+my)-F(a)}{cm^3}
+ \ \longrightarrow\
+ P(y)=\frac{X_1^2 y}{2}-\frac{y^3}{6}-L_1(G_1-y)_+^{3/2}
+ \tag{10}
+$$
+uniformly by (3) and (7). The first two derivatives converge locally uniformly away from $G_1$ by (2)–(3) and stationarity at $u_3$. The scaled boundary $-d/m$ is bounded and at most $-1$. Every limit $B$ satisfies $P(B)=P(-1)$ by (8) and $P''(B)\ge0$ by positive right curvature at $\beta$. Since $P''(-1)<0$, only the earlier crossing in the proposition is possible. Consequently
+$$
+ ((u_1-a)/m,(u_2-a)/m,(u_3-a)/m)\longrightarrow(B,-1,X_1).
+$$
+In particular the two successive gaps divided by $m$ tend to $-1-B$ and $1+X_1$. Formula (9) gives $e\sim4 c^2m^4 P'(B)^2/(9\Lambda^2)$ since the earlier crossing has strictly negative derivative.
+
+## Coalescence on the left
+
+Suppose $X_1=x_*$. Formula (10) still holds with $z_1=x_*/2$, $L_1=(1-x_*^2)/(3\sqrt{z_1})$ and $G_1=-1+z_1$. Now $P'(-1)=P''(-1)=0$ and $P'''<0$ to the left of $G_1$. Thus $P$ is strictly decreasing up to $-1$. There is no earlier crossing and (8) forces $d/m\to1$. The scaled positions tend to $(-1,-1,x_*)$.
+
+There is a finer law for the first two positions even in this degeneracy. Let $a_2$ be the unique zero of $W''$ in $(\beta,u_2)$, which exists by the strict signs and monotonicity already proved. Set $\delta_2=a_2-\beta>0$. On $[u_1,u_2]$, $\gamma-u\sim z_1 m$ uniformly by (6) and $d/m\to1$. Therefore (2) and (3) give
+$$
+ W'''(u)\longrightarrow-c_2,\qquad
+ c_2=c\left(1+\frac{3L_1}{8z_1^{3/2}}\right)
+     =c\left(1+\frac1{2z_1}\right).
+$$
+The local tie calculation in *The moving inflection*, (1)–(2), now applies on this shrinking interval with $F$ there replaced by $W$. To verify the relative conclusion directly, write $w=u_2-\beta=o(m)$. Then $W''(u)=(c_2+o(1))(a_2-u)$ on the interval and $-W'(\beta)=O(w^2)$ since $W'(u_2)=0$. By (9) the gain $W(u_2)-W(\beta)$ is $O(w^6/\Lambda^2)$. On the other hand
+$$
+ W(\beta)-W(u_2)=\int_\beta^{u_2}(v-\beta)W''(v)\,dv
+ =c_2(\delta_2 w^2/2-w^3/3)+o(w^3).
+$$
+It follows that $w\sim3\delta_2/2$ and integration gives $-W'(\beta)\sim3c_2\delta_2^2/8$. Thus
+$$
+ u_2-u_1\sim 3\delta_2/2,\qquad
+ e\sim c_2^2\delta_2^4/(16\Lambda^2),\qquad
+ u_3-u_2\sim(1+x_*)m .
+$$
+
+## Coalescence on the right
+
+Suppose $X_1=1/2$. Then $z\to0$ and $L_p\sqrt z\to1/4$. Consequently $m=o(\sigma)$ and
+$$
+ \gamma-u_2\sim\frac{m^4}{16\sigma^3},\qquad
+ u_3-u_2\sim3m/2.
+$$
+Scale now by $\sigma$. Since $F'(a)=O(m^2)$ and $\gamma-a=O(m)$, the analogue of (10) is
+$$
+ \frac{W(a+\sigma y)-F(a)}{c\sigma^3}
+ \ \longrightarrow\ -y^3/6-(-y)_+^{3/2}.
+$$
+The convergence is uniform on compact sets and includes the first derivative by (3). The boundary $-d/\sigma$ stays bounded and bounded away from zero. By (8) its limit must be the unique negative zero $-6^{2/3}$. Hence the scaled positions tend to $(-6^{2/3},0,0)$ and $u_2-u_1\sim 6^{2/3}\sigma$. Using the derivative at that zero in (9) gives $e\sim c^2 6^{2/3}\sigma^4/\Lambda^2$. Neither endpoint analysis needs a lower bound on a splitting scale in terms of $p$.
