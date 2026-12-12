@@ -229,3 +229,37 @@ $$
  \ \longrightarrow\ -y^3/6-(-y)_+^{3/2}.
 $$
 The convergence is uniform on compact sets and includes the first derivative by (3). The boundary $-d/\sigma$ stays bounded and bounded away from zero. By (8) its limit must be the unique negative zero $-6^{2/3}$. Hence the scaled positions tend to $(-6^{2/3},0,0)$ and $u_2-u_1\sim 6^{2/3}\sigma$. Using the derivative at that zero in (9) gives $e\sim c^2 6^{2/3}\sigma^4/\Lambda^2$. Neither endpoint analysis needs a lower bound on a splitting scale in terms of $p$.
+
+# Checks and interpretation
+
+Run with assertions enabled and Python 3.10 or later in the proof directory.
+
+    python3 verify_moving_inflection.py | diff - moving-inflection-checks.txt
+    python3 verify_triple_inflection.py | diff - triple-inflection-checks.txt
+
+The second checker uses $y=G-zw^2$ with $w\ge1$ in the normalized cubic (1). The earlier crossing is the root above one of the following polynomial, from removal of the double root at the middle maximum.
+$$
+ \begin{aligned}
+ 6(P(y)-P(-1))&=z(w-1)^2 Q(w),\\
+ Q(w)&=z^2(w^4+2w^3-2w-1)+3z(w+1)^2+(x^2-1)(2w+1).
+ \end{aligned}
+$$
+The code brackets that crossing and the zero of $P''$ to the left of $-1$ by 160 steps of rational bisection after finding a sign change. It verifies the signs at the enclosures, their ordering and the exact stationary and equal-value equations. There are 85 interior profiles and 13 pairs approaching the endpoints, with 555 checks of the factorization. At the lower end it encloses the ratio of $-1-B$ to the distance from $B$ to the nearby inflection, checking approach to $3/2$. At the upper end it checks the cube $(-B)^3/L^2$ against $36$ and $16 L^2z$ against one. These tests concern the model only.
+
+## Scope
+
+The theorem is scalar at $\tau=p$, $\beta=0$ in the height notation, separate from the adaptive boundary $\beta$ used above. The count applies along exceptional sequences at the adaptive inflection, including when the higher level is arbitrarily close. The cubic has actual triples, but our constraints on the mesh are necessary conditions and do not establish the existence of an exponent with three maximizing phases. We make no assertion about the number of exceptional exponents at a given index or full spectrum for the square. No aspect or arithmetic type is assigned to either actual optimizer. No equidistribution is assumed for an admissible block orbit.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Write $\mathcal M(r,p)$ for the set of maximizing phases. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at any exceptional exponent. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
