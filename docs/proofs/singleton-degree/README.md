@@ -333,3 +333,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Simultaneous height spectrum for one translation sequence](height-spectrum.md) gives a necessary and sufficient divergence condition for unbounded heights with infinite local gauge measure. For each first sequence a relatively closed set of such heights occupies a positive fraction of every multiplicative range [H,KH] for a fixed K. Independent review is pending.
 
     python3 verify_height_spectrum.py | diff - height-spectrum-checks.txt
+
+[A universal ratio bound for suppressed heights](height-gaps.md) proves that under divergence at every positive cutoff, two heights suppressed by one sequence have ratio strictly below sqrt(1 + r²/(1 − r)). In particular all sufficiently small and sufficiently large heights survive. Independent review is pending.
+
+    python3 verify_height_gaps.py | diff - height-gaps-checks.txt
