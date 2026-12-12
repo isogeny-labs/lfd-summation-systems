@@ -92,3 +92,67 @@ $$
 for every $H>0$, since the bound after (1) holds on a tail and the initial weights become negligible. For a relatively compact open $B\subset(1/2,2K)$ of length below $\delta$, the open-set lower limit inequality and (4) give $\mu(HB)\le\gamma H^{-1/p}$. In particular $\mu$ is absolutely continuous locally, by outer approximation on this collection of height ranges.
 
 Let $S$ be the support of $\mu$ in $(0,\infty)$. Choose $\gamma=c_0/4$. If $S\cap[H,KH]$ had length below $\delta H$, enclose it in $HB$ as above. This would contradict the lower mass bound since the complement of the support is null. This proves the first line of (3) with $c=\delta$. We use one vague limit for all heights. Only the required initial cutoffs in (4) vary with $H$.
+
+# From recurrent windows to an exact limsup
+
+Fix $h\in S$. We must realize this exact height even if the support approaches $h$ only from above. Take $\epsilon_j=h/(4j)$ and $W_j=(h-\epsilon_j,h+\epsilon_j)$. For each $j$ there is a constant $d_j>0$ with
+$$
+ \sum_{Q\in\mathcal Q:\,\nu_Q(W_j)>d_j} w_Q=\infty.
+ \tag{5}
+$$
+In fact $\mu(W_j)>0$, so the lower limit of the averages along the chosen subsequence is positive. Take $d_j<\mu(W_j)/2$. If the sum were finite, the boundedness of $\nu_Q(W_j)$ from (1) would give upper limit at most $d_j$.
+
+## Truncation before selecting an interval
+
+Fix $j$ for the moment. In one scaled period of a denominator from (5), ignore profiles with $T>A$ for a large constant $A$. The set on which any ignored value exceeds $h/2$ has length $O_h(A^{-(1-2p)})$ by Section 1. Profiles with $T$ below a fixed positive number depending on $h$ cannot reach $h/2$ either. Thus membership of the truncated maximum in $W_j$ is decided by at most $O_h(1+\ln A)$ profiles. This truncated event has length at least $d_j/2$ for large $A$, since the full maximum was in the window on length exceeding $d_j$.
+
+Each individual profile has interval superlevel sets at positive thresholds in one cell, by strict unimodality, with empty sets allowed. Consequently the truncated event is a union of $O_h(1+\ln A)$ intervals on the period circle: take the union of open superlevels at the lower endpoint and remove the union of closed superlevels at the upper endpoint. One can select a closed interval of length
+$$
+ c_j=\frac{d_j}{C_h(1+\ln A)}
+$$
+inside it with $C_h$ sufficiently large. Choose $A$ large enough that the ignored length is at most $c_j/1000$, possible since $(1+\ln A) A^{-(1-2p)}\to0$. Both $A$ and $c_j$ can depend on $j$ but are fixed over the family of denominators at this stage.
+
+Returning to $\xi$, this gives a full translated grid of $Q$ intervals of length $c_j l_Q$. Throughout them $M_Q>h-\epsilon_j$. In each interval the fraction where $M_Q>h+\epsilon_j$ is at most $1/1000$ by periodicity. No uniform bound on the number of components of the full window event was used.
+
+## A decreasing upper tolerance
+
+Use window $j$ just at generation $j$ of the construction. The upper cutoff on $M_d$ for convergent denominators $d$ in that generation's range will be $h+\epsilon_j$. Its final denominator is chosen **after** the finitely many children of the generation, so no uniformity in $c_j$ or $d_j$ is needed. Here $d$ is a denominator and $d_j$ is the positive window mass threshold of (5).
+
+Write $F_d(t)=\{\xi:M_d(\xi)>t\}$. We use the following estimates from Section 2 of *Exact positive heights* for $h\le t\le 2h$:
+$$
+ |F_d(t)|\ll_h d^{1-1/p},\qquad
+ \sum_{d<Q}\#\{\text{component arcs of }F_d(t_d)\}
+       \ll_h Q^{2p/(1-p)}\ln(2Q).
+ \tag{6}
+$$
+The sum runs over sufficiently late convergent denominators, with $Q$ a convergent denominator and any $t_d\in[h,2h]$. Indeed all nonempty events must have bounded $u_d$ by the lower threshold $h$, and the component bound per block at every such threshold is uniform by the rectangle formula. The sets are open on this tail since both wrap values are uniformly below $h$ there.
+
+In any specified open arc take a small closed root interval of positive length. Ignore an initial segment $d\le D_0$ so that the entire remaining union of $F_d(h)$ removes less than one percent of the root by (6). Inductively suppose the cutoffs $t_d$ are fixed up to $D_{j-1}$, and define a closed provisional set $G$ by avoiding the fixed exclusions for $D_0<d\le D_{j-1}$ and **all** $F_d(h)$ for $d>D_{j-1}$. We maintain that each current parent has at least $99$ percent of its length in $G$.
+
+Consider the candidate grids from (5) with $Q>D_{j-1}$. Enlarge their intervals concentrically to length $g(c_j l_Q)$. Their limsup has full Lebesgue measure by the periodic grid bound of *Gauges* since $Q g(c_j l_Q)\asymp_j w_Q$. Discard original targets meeting any provisional exclusion at $d<Q$. Almost every point of $G$ remains covered infinitely often by the retained enlargements. Indeed a point of $G$ in a discarded enlargement is within $O_j(1/Q)$ of an earlier forbidden endpoint since $g(c_j l_Q)\ll_j1/Q$. These neighborhoods have summable lengths by (6) and the geometric growth every two convergents.
+
+For each retained original target at $Q$ the eventual same-denominator loss at $h+\epsilon_j$ is at most $1/1000$ in proportion. The entire subsequent tail, even with thresholds $h$, takes at most another $1/1000$ for sufficiently large $Q$. To see this let $a=1/p$ and $Q'$ be the next convergent denominator. Here $u_Q\to0$, so $Q'\gg Q^{a-1}$ by the convergent error bound. Thus
+$$
+ \sum_{d>Q}|F_d(h)|\ll_h (Q')^{2-a}=o(c_j l_Q)
+$$
+for fixed $j$, using $(a-1)(a-2)>a$. These estimates hold for all children chosen sufficiently late, independently of the other choices.
+
+## Constructing the measure
+
+We spell out the finite selection at each generation. Fix any $K_0>1$ and assign mass one to the root. For each current parent $P$ choose an integer $M\ge1$ satisfying
+$$
+ M\ge 12\max\{g(|P|), K_0\nu(P)\}/|P| ,
+$$
+where $\nu(P)$ is its assigned mass. In each of $M$ layers select finitely many retained children $J$ from generation $j$ with disjoint enlargements inside the parent interior and sum of enlarged lengths at least $|P|/6$. Require $g(|J|)\ge100M |J|$, $|J|<|P|/2$, and each successive layer's enlarged lengths below the shortest original length of the preceding layer. Enlargements must avoid the concentric closed triples of all children in earlier layers of this parent.
+
+Indeed the triples from completed layers occupy at most $3|P|/100$, leaving an open region meeting $G$ in at least $0.96|P|$ of length. Almost all this intersection is covered by retained enlargements wholly in the region on any sufficiently late tail by the relative coverage just proved. Choose a finite family covering length at least $|P|/2$, then greedily keep a longest remaining interval and discard those meeting it. Triples of the kept enlargements cover the finite family, proving the required bound. The size conditions are possible since $g(r)/r\to\infty$ and both lengths tend to zero.
+
+Set $D_j$ to the largest denominator used in this generation and fix $t_d=h+\epsilon_j$ for $D_{j-1}<d\le D_j$. Each chosen child avoided all earlier exclusions even at the stricter provisional cutoffs, and the same and later denominator estimates apply. Thus at least $99$ percent of each child belongs to the next provisional set, closing the induction. In particular this construction does not require a single fixed window to provide targets at arbitrarily small upper tolerance.
+
+Give each child mass $\nu(P)g(|J|)/S_P$ with $S_P$ the sum of enlarged lengths over the parent, at least $M|P|/6$. Each child has mass at most $g(|J|)/K_0$. As in *Gauges* the nested limit carries a nonatomic probability satisfying
+$$
+ \nu(A)\ll g(|A|)/K_0
+$$
+for all sufficiently short intervals $A$. Indeed at the first branching met by $A$, children met have length at most $|A|$ by disjoint triples. Only the first layer met can contribute enlarged lengths above $|A|$, with boundedly many of these by disjointness and each at most $g(|A|)$. Smaller enlargements cost at most $3M|A|$ together. Dividing by $S_P$ and multiplying by $\nu(P)$ gives the bound by monotonicity of $g(r)/r$ when $|A|<|P|$, using its divergence if $P$ is the root. Otherwise the parent mass suffices. If there is no branching the mass is zero.
+
+Every limit point avoids every fixed exclusion: later intervals avoid the earlier exclusions and the constructed intervals are closed and nested along a branch. Since $t_d\to h$, the limsup is at most $h$. The witnessing child at generation $j$ ensures $M_Q>h-\epsilon_j$ at a strictly increasing sequence of denominators. Thus the limsup equals $h$. Summing the mass estimate over fine covers yields a lower bound proportional to $K_0$ for the Hausdorff gauge measure in the given arc. This proves (3) since $K_0$ is arbitrary. $\square$
