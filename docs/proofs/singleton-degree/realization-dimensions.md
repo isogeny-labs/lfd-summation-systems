@@ -63,3 +63,44 @@ $$
  \ge h_\mu-\frac{2B\log q+2\log B}{L+2B}.
 $$
 If the numerator is negative the first bound follows already from $b\ge1$. Choose $L$ sufficiently large with $B,T,r$ fixed, then $m$ sufficiently large, to give both assertions. This order of choices permits arbitrarily rapid growth of the transition bound as the tolerance decreases. $\square$
+
+# A compact family inside the prescribed set
+
+**Theorem.** In the one-sided metric specified above,
+$$
+ \dim_H E=\inf_{\mu\in C}h_\mu,\qquad
+ \dim_P E=\sup_{\mu\in C}h_\mu,\qquad
+ \underline{\dim}_{B} E=\overline{\dim}_{B} E=\log q .
+$$
+The first two dimensions are already attained by one compact subset of $E$.
+
+**Proof.** Write $h_-,h_+$ for the infimum and supremum. By upper semicontinuity of the infimum of the continuous functions $H_l/l$, some $\mu_*\in C$ has entropy $h_+$. Choose $\mu_k\in C$ with successive distances tending to zero, with limit set $C$ and with $\mu_*$ visited infinitely often. For each $j$ tour a finite $1/j$-net of $C$ from $\mu_*$ back to $\mu_*$ using steps shorter than $1/j$. Reachability by such finite steps defines open classes with open complements, so connectedness suffices. Concatenate the tours, retaining at least one entry per tour.
+
+For each $k$ take the preceding family for $\mu_k$ and $\epsilon=1/k$, with length $l_k$ and size $b_k$. Choose these families before setting the stage lengths. Starting with $N_0=0$, stage $k$ consists of $R_k\ge1$ independent choices from its family. Choose $R_k$ large enough that
+$$
+ N_k=N_{k-1}+R_kl_k\ge 2kN_{k-1},\qquad
+ N_k\ge 2(k+1)l_{k+1}. \tag{3}
+$$
+Reading the infinite list of points $z_n$ at coordinate zero gives a compact set $F$ of sequences by continuity from the product of finite choice sets.
+
+**Verification of the prescription.** Every copy begins at the same anchor and returns to it on its last step. Thus $d(\theta z_n,z_{n+1})\to0$ including the steps between stages. The visits to finer nets ensure that the limit set is $Z$. For the first $N=N_{k-1}+m$ points' empirical law $\eta_N$, $1\le m\le R_kl_k$,
+$$
+ D\left(\eta_N,\frac{N_{k-1}}N\eta_{N_{k-1}}+\frac mN\mu_k\right)
+ \le\frac{2l_k}N+\frac{m}{kN}. \tag{4}
+$$
+Ignore a zero coefficient term. Every complete copy is within $1/k$ regardless of which word was chosen. The single incomplete copy costs at most the first term, which can be dropped at the stage end. Thus $D(\eta_{N_k},\mu_k)\le2/k$. Throughout stage $k\ge2$, (3) bounds the first term by $1/k$. The mixture on the left is within $2/(k-1)+D(\mu_{k-1},\mu_k)$ of $\mu_k$. These bounds give exactly $C$ as the empirical cluster set.
+
+By the tracing lemma of *Joint realization*, the actual translates of the sequence read at coordinate zero approach $z_n$ in distance. In fact for every fixed window the two eventually agree, since the alphabet is finite. The pointwise and logarithmic sampling theorems then give precisely the prescribed limits, so $F\subset E$. No orbit restriction inside $Z$ is imposed on the readout.
+
+**Cylinder masses.** Put the uniform product probability on the choices and push it to $F$, obtaining $\gamma$. For $x\in F$ denote its length $n$ cylinder by $[x]_n$. Distinct words within a family and fixed lengths imply that the prefix determines all complete choices. Hence
+$$
+ -\log\gamma([x]_n)\ \ge\ \sum_{\text{completed copies}}\log b_k,
+$$
+where each copy contributes the log size of its own family. This is equality at complete boundaries. At a cut in stage $k$ the length omitted from the sum is at most $l_k$, at most $n/(2k)$ for $k\ge2$. By (2) each completed copy in stages $j\ge J$ contributes at least its length times $h_- -1/J$. Discarding the fixed initial length $N_{J-1}$ and then taking $J\to\infty$ gives
+$$
+ \liminf_{n\to\infty}\ \inf_{x\in F}
+ \frac{-\log\gamma([x]_n)}{n}\ge h_- .
+$$
+At ends $N_k$ with $\mu_k=\mu_*$, the last stage alone contributes at least $(N_k-N_{k-1})(h_+-1/k)$, giving a uniform lower bound $h_+-o(1)$ on the normalized negative log mass along that subsequence.
+
+For $0<s<h_-$ every sufficiently long cylinder has mass at most its diameter to power $s$. Every nonsingleton subset of positive diameter $e^{-n}$ lies in a length $n$ cylinder, and singletons have zero mass in this case. Summing over any fine cover proves $\dim_H F\ge h_-$. For packing, take $0<s<t<h_+$. At the indicated stage ends every length $N_k$ cylinder has mass at most $e^{-t N_k}$ eventually. In every countable cover of $F$ one member meets $F$ in a set of positive $\gamma$ outer mass $c$. This set meets at least $c e^{tN_k}$ distinct length $N_k$ cylinders. They are disjoint closed balls centered at points of the set with diameter $e^{-N_k}$. The sum of their diameters to power $s$ tends to infinity, so that member has infinite packing premeasure at exponent $s$. Taking the infimum over countable covers gives infinite packing measure. This proves $\dim_P F\ge h_+$, with either zero lower bound automatic. Together with the prefix estimates this proves all equalities. $\square$
