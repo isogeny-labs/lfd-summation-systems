@@ -108,3 +108,74 @@ $$
  \frac{c}{8C_0(D'+1)}|P|N^2.
 $$
 Taking $C=2B$ gives closed switch intervals of the required length inside $P$ by the middle-half margin. This proves the spacing lemma. $\square$
+
+# Divergence by a weighted construction
+
+Assume (1) diverges. Choose a sequence $L_m$ in $(0,27/16)$ dense in every tail and let $E_m$ be the aspects in $P_0$ with an exceptional $p\in J_j(r)$ for some $j\ge m$ and $|\mathcal D(r,p)-L_m|<1/m$. Every member of $\bigcap_m E_m$ belongs to $\mathcal F$. Indeed the indices tend to infinity and therefore the selected exponents tend to zero. Subsequences approach every target in the closed interval. The universal upper bound in *Full spectrum*, Section 2, rules out further limits.
+
+Fix the spacing lemma constants $0<a_m\le1,C_m>0$ for target $L_m$ and tolerance $1/m$. Define
+$$
+ D_m=16/a_m,\qquad \xi_m=2^{-m}/D_{m+1}.
+$$
+Shorten $P_0$ into the range of monotonicity of $t/g(t)$ and assign it unit mass. Recursively construct finite disjoint families of closed child intervals. At generation $m$ in a parent $P$ use the abbreviations $a=a_m,C=C_m$. We may choose the starting scale separately in each parent. Take $N=2^k$ for $k$ on the list $\mathcal K$ of (3) for this $C$. The children at scale $N$ will have length $\ell_N=e^{-CN}$ and lie in $P\cap E_m$.
+
+## Avoiding earlier children
+
+Start beyond a threshold $N_0$ where $N\ge m$, the spacing lemma applies, $\ell_N<\min(|P|/2,N^{-2}/4)$ and $a|P|N^2\ge4$. At each chosen scale keep exactly
+$$
+ n_N=\left\lfloor a |P|N^2/2\right\rfloor\ge a|P|N^2/4
+$$
+of the candidates, discarding any whose center is within $4\ell_M$ of a previously selected center at a smaller index $M<N$. An earlier center rules out at most $1+8\ell_M N^2$ candidates by the new spacing. Hence the total number ruled out is at most
+$$
+ \sum_{M<N} n_M+8N^2\sum_{M<N} n_M\ell_M
+ \le \frac{a|P|N^2}{6}+
+ 4a|P|N^2\sum_{\substack{M\ge N_0\\ M\ {\rm dyadic}}}M^2 e^{-CM}.
+$$
+Here the first sum uses the geometric decrease of squared dyadic indices. Choose $N_0$ so the last term is at most $a|P|N^2/6$. There are enough candidates regardless of the final index used. Gaps between siblings exceed twice the longer of their lengths, both within and between scales.
+
+## Masses and intermediate scales
+
+Choose a finite initial segment of the retained list above $N_0$ long enough that
+$$
+ S_P=\sum_{N=2^k\ {\rm chosen}}N^2 f_k
+ \ge\frac{4\mu(P)}{a|P|\xi_m}.
+$$
+This is possible by (3). Assign the family at $N$ fraction $N^2 f_k/S_P$ of the parent mass and divide this equally among its $n_N$ members. Thus a child $Q$ at that scale satisfies
+$$
+ \mu(Q)\le \frac{4\mu(P)f_k}{a|P|S_P}\le \xi_m g(|Q|).
+ \tag{8}
+$$
+There are finitely many parents at each generation. The probability on infinite paths defines a measure $\mu$ on the compact nested limit since lengths at least halve, and that limit lies in $\bigcap_m E_m$.
+
+Consider a test interval $J$ of length $0<t<|P_0|$ meeting the limit. Descend while only one child contains points of the limit in $J$ and its length exceeds $t$. At the stopping parent $P$ in generation $m-1$ we have $t<|P|$. If just one child carries the intersection, its length is at most $t$, so $\mu(J)\le\xi_m g(t)$ by (8). Otherwise every child carrying points of the intersection has length at most $t$ by the sibling gaps. All their centers lie in an interval of length at most $2t$.
+
+* For $N^{-2}>2t$ at most one such child occurs per scale. From the first contributing index $l$ onward, (3) bounds their total mass by $4\xi_m f_l\le4\xi_m g(t)$. If there is no such index this part has mass zero.
+* For $N^{-2}\le2t$ there are at most $1+2tN^2\le4tN^2$ contributing children at scale $N$. By the first inequality of (8), summing over these scales costs at most
+$$
+ \frac{16\mu(P)t}{a|P|S_P}\sum_{N=2^k\ {\rm chosen}}N^2 f_k
+ =D_m\mu(P)\frac{t}{|P|}
+ \le D_m\xi_{m-1}g(t)\qquad(m\ge2).
+$$
+The last step uses $t/g(t)\le|P|/g(|P|)$.
+
+As $t\downarrow0$ the stopping generation tends uniformly to infinity, because the first finitely many generations have positive minimum lengths and gaps. Since $D_m\xi_{m-1}=2^{1-m}$, we have $\mu(J)=o(g(t))$ uniformly and there are no atoms. Summing over interval hulls of arbitrary sufficiently fine covers gives infinite Hausdorff $g$-measure for the limit. This proves the divergence case of (4). $\square$
+
+# Critical logarithmic corrections
+
+Write $\log_1 x=\log x$ and $\log_{i+1}x=\log(\log_i x)$, always sufficiently far out that the factors are positive. For
+$$
+ g_\beta(t)=\frac{1}{(\log(1/t))^2(\log_2(1/t))^\beta}
+$$
+the test becomes $\sum 1/(j(\log j)^\beta)$. Thus the measure in every open subinterval is infinite for $\beta\le1$, including equality, and zero for $\beta>1$.
+
+More generally fix $k\ge2$ and take
+$$
+ g(t)=(\log(1/t))^{-2}
+       \left(\prod_{i=2}^{k-1}(\log_i(1/t))^{-1}\right)
+       (\log_k(1/t))^{-\beta}.
+$$
+All these gauges satisfy the hypotheses. With $u=\log(1/t)$ the logarithmic derivatives with respect to $u$ of $g(e^{-u})$ and $e^{-u}/g(e^{-u})$ are respectively $-2/u+o(1/u)$ and $-1+o(1)$. The summand in (1) is
+$$
+ \frac{1}{j(\log j)\cdots(\log_{k-2} j)(\log_{k-1}j)^\beta},
+$$
+with no intervening logarithms for $k=2$. The integral test and substitution $v=\log_{k-1}j$ give the same threshold, with infinite measure at equality for every fixed depth.
