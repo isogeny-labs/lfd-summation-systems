@@ -109,3 +109,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Bounds on the number of shifts](threshold.md) uses a pooled collision estimate and a finite support obstruction. The bounds have order n/a when the number a of additional input masks diverges and the number of additional target masks is o(a). The leading constant remains open, and the proof awaits independent review.
 
     python3 verify_threshold.py | diff - threshold-checks.txt
+
+[The leading constant for Frobenius shifts](sharp.md) proposes to close the gap in the previous bounds when the additional mask counts satisfy a → ∞ and d = o(a). It restricts the collision estimate to matched outcomes and uses a binary basis exchange for dependent planes. Review Sections 3–6 together with the estimates in Frobenius and Threshold. Independent review remains pending.
+
+    python3 verify_sharp.py | diff - sharp-checks.txt
