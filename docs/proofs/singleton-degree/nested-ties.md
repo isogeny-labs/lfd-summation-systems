@@ -105,3 +105,33 @@ $$
  {\prod_{i=1}^k \partial_{A_i} b_i} . \tag{8}
 $$
 This is positive by (7) and continuity after shrinking the neighborhood. Thus transversality holds even when the original spacings differ by many orders of magnitude. The statement is one of invertibility for each tuning, with no uniform lower bound required.
+
+## Why every full tie enters the analytic branch
+
+Let $s_i\to0$ for all $i$ along an arbitrary sequence of full ties. We use (1)–(3) starting from the actual contacts, without assuming bounded normalized data. At each stage $i$ the negative maximum persists under positive rescaling. Strict concavity there gives
+$$
+ 0>F_i'(0)= A_i+\tfrac32\sum_{j>i} W_j\sqrt{b_j/P_i^2}.
+ \tag{9}
+$$
+At $v_i$ all remaining contacts are inactive. Up to that point on the positive axis, $U_i''\ge1$. This is immediate for $i=0$. For $i>0$, $T_{s_i}''(v)=(1-16s_i v/9)^{-1/2}\ge1$ on $[0,v_i]$, since $v_i<9/(16s_i)$ by the ordering. The preceding contribution is convex there by (2) and convexity of every $T_s$. We conclude
+$$
+ 0>A_i=U_i'(v_i)-\tfrac32\sqrt{v_i}
+ \ \ge\ v_i-\tfrac32\sqrt{v_i}\ \ge -9/16,
+ \qquad 0<v_i<9/4 .
+ \tag{10}
+$$
+In particular $0<q_{i+1}<3/8$ for $i<k$ by (9). Thus every $t_i\to0$. On any fixed compact interval, (2) now gives $U_i(v)\to v^2/2$ through two derivatives by induction. Indeed the inherited second derivative is $t_i U_{i-1}''(t_i^2v)$ and both value and derivative vanish at zero. The analytic portion of $T_{s_i}$ covers every such interval eventually. Negative second derivative of $J_i$ at $v_i$ then gives $\liminf v_i\ge9/16$.
+
+For $i<k$ the value $J_i(v_i)$ tends to zero. For the lower bound compare with
+$$
+ F_i(0)=-\sum_{j>i} W_j (b_j/P_i^2)^{3/2}.
+$$
+The sum of $W_j\sqrt{b_j/P_i^2}$ is bounded by (9)–(10) and the largest $b_j/P_i^2=s_{i+1}q_{i+1}^2$ tends to zero. For the upper bound the next positive maximum is at some $w$ strictly between zero and this largest remaining contact, and has the same value. Since $A_i<0$, $U_i\ge0$ and the penalties are nonpositive, $F_i(w)\le w^{3/2}\to0$. Combining with stationarity gives
+$$
+ 0=J_i(v_i)+o(1)=\tfrac12(v_i^2-v_i^{3/2})+o(1).
+$$
+Hence $v_i\to1$ and $A_i\to-1/2$ for all $i<k$. By (4) and (10) this forces $q_i\to1/3$ for every $1\le i\le k$.
+
+At the final stage the negative maximizer $l$ lies in $(-1,0)$ eventually, since $F_k'(-1)=A_k-U_k'(-1)>0$ by (10) and convergence of $U_k'$. Take any convergent subsequence of $A_k,l,v_k$ with limits $A,L,R$. The limiting positions maximize $A v-v^2/2+g(v)$ on the line by compact convergence and comparison with each fixed competitor. They are distinct because $L\le0$ and $R\ge9/16$. The case $L=0$ would force $A=0$ by stationarity and contradict maximality just to the right. Hence $L=A<0$, $A=R-3\sqrt R/2$, and equality of the two values gives $A^2=R^2-R^{3/2}$. Substitution gives $\sqrt R=9/8$, so $A=L=-27/64$ and $R=81/64$. These limits hold without further extraction.
+
+This proves convergence of all the normalized data to (5). In particular each critical point must eventually be the local one used for (6), and those equations force the analytic branch. If there were other tunings for arbitrarily large minimum weight, a sequence of them would contradict this conclusion. This proves global uniqueness for the asserted range. $\square$
