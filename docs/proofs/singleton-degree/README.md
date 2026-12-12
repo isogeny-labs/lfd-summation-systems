@@ -205,3 +205,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Square-root coefficients and sharp density constants](constants.md) enumerates all nonzero one-sided square-root terms of both limiting densities. It includes the other levels’ conditional phase probabilities and certifies that the sixth and seventh price contact uniquely determines both sharp limiting moduli. Independent review is pending.
 
     python3 verify_constants.py | diff - constants-checks.txt
+
+[Logarithmic terms in the limiting density expansions](expansions.md) rules out logarithms on the full support of either law. Each one-sided density is analytic in the square root of the distance. Subtracting the exact square-root terms of *Constants* leaves a globally Lipschitz remainder. Independent review is pending.
+
+    python3 verify_expansions.py | diff - expansions-checks.txt
