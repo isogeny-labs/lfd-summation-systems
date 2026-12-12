@@ -90,3 +90,105 @@ First select a single witness block $N(Q)$ without looking at the translations. 
 Apply the same clipped crossing argument to this one block. The grid can be chosen measurably as a function of $\eta_{N(Q)}$ alone, by translating a fixed grid found at zero first shift. On its intervals $w<B_{N(Q)}<v$. Each competing block at $Q$ has an independent uniform grid offset modulo $1/Q$ conditional on this witness. Indeed $Q a\eta_N=m\eta_N$ is uniform modulo one since the convergent numerator is eventually a nonzero integer, and the exact action adds a deterministic constant.
 
 For any one of the witness intervals, the conditional expected fraction covered by the competing superlevel sets at $v$ is at most the sum of their total circle lengths, which is $O_v(Q l_Q)$ by Section 2. All $Q$ fractions are identical by periodicity. The series $\sum_Q Q l_Q$ converges even over all positive integers. By summability of expectations the fractions tend to zero almost surely, with no independence across denominators needed for this step. Take the countable intersection over rational pairs. Neither the event just obtained nor its proof depends on the ultimate height $h$ or the gauge factor $L$.
+
+# Exact heights and the endpoint
+
+Write $E(h)=\{\xi:\limsup_N Y_N(\xi)=h\}$. The admissible gauges are those of *Gauges*: $g(r)=r^p L(1/r)$ for small $r$, with $L$ positive, eventually nonincreasing and slowly varying at infinity, and $g(r)/r$ eventually monotone.
+
+**Theorem.** In either of the following settings, simultaneously for every $h>0$ and every admissible gauge, we have
+$$
+ \mathcal H^g(E(h)\cap I)=\infty
+ \quad\Longleftrightarrow\quad
+ S_h(\epsilon)=\infty\quad\text{for every }0<\epsilon<h
+ \tag{1}
+$$
+in every nonempty open arc $I$. Otherwise the measure is zero.
+
+* The first sequence is arbitrary and $\liminf_Q u(Q)>0$.
+* The first sequence lies in the probability-one event of Section 3 for independent uniform translations, with no restriction on $\liminf_Q u(Q)$.
+
+For any first sequence the infinite conclusion also holds if, for every $\epsilon$, the series diverges on a subfamily with $u(Q)\ge\delta_\epsilon>0$. The lower bound on $u$ can vary with $\epsilon$.
+
+**Proof.** Section 1 gives necessity. For sufficiency choose rational pairs $0<w_j<v_j<h$ with $w_j\to h$. In each sequence of targets take denominators with $P_Q>v_j$, using the restricted family if applicable. The series of $L(Q^{1/p})$ diverges for each sequence. Section 3 gives original target intervals $J$ of length $c_j l_Q$ on translated grids, all satisfying $M_Q>w_j$, with relative loss to $F_Q(h)\subset F_Q(v_j)$ tending to zero. Constants may depend on $j$. Their enlargements to length $g(|J|)$ cover almost every point infinitely often by the periodic grid estimate in *Gauges*, since $Q g(c_j l_Q)\asymp_j L(Q^{1/p})$.
+
+We apply the relative interval construction in *Finite positive excess*. Here are the details checking its hypotheses with the new exclusions. In a small closed root interval $P_0$ of positive length inside $I$, take a sufficiently large $d_0$ that the closed set
+$$
+ G=(\mathbb R/\mathbb Z)\setminus\bigcup_{d\ge d_0} F_d(h)
+$$
+meets the root in at least $99$ percent of its length. The union uses convergent denominators, and this choice is possible by $\sum_d |F_d(h)|\ll_h\sum_d d^{1-1/p}<\infty$.
+
+For each $j$ discard targets at $Q$ meeting any earlier exclusion with $d_0\le d<Q$. Almost every point of $G$ remains covered infinitely often by the enlargements of retained intervals. Indeed, if an enlargement of a discarded interval meets $G$, the points of $G$ in it are within $O_j(1/Q)$ of an earlier forbidden endpoint since $g(c_j l_Q)\ll_j1/Q$. By Section 2 these neighborhoods have total length
+$$
+ \ll_{j,h} Q^{-1+2p/(1-p)}\ln(2Q)
+$$
+at this denominator. The exponent is negative and the convergent denominators at least double every two steps. Summability proves the assertion. Counting true endpoints matters here because a crude covering arc can contain points below the specified height.
+
+Each retained interval has at most a vanishing fraction lost to $F_Q(h)$ for fixed $j$. For later exclusions the total length on the entire circle is
+$$
+ \ll_h \sum_{d\ge Q'} d^{1-1/p}\ll_h (Q')^{2-1/p}=o_j(l_Q)
+$$
+since $Q'\gg_{v_j}Q^{1/p-1}$ and $(1/p-1)(1/p-2)>1/p$. Thus each retained interval in a sufficiently late tail for its sequence has at least $99$ percent of its length in $G$.
+
+The construction from *Finite positive excess*, Section 2, now applies. To recall its measure argument, schedule each target sequence infinitely often. In a parent $P$ with at least $99$ percent of its length in $G$, the retained enlargements cover almost all of $P\cap G$ on every tail. Choose $M$ layers with
+$$
+ M\ge 12\max(g(|P|),K_0\nu(P))/|P|
+$$
+for arbitrary $K_0>1$, starting at mass one in the root. Within each layer take disjoint enlargements in the parent with total length at least $|P|/6$, avoiding previous original triples. This is possible by the greedy interval selection there, since $g(|J|)\ge100M|J|$ on a sufficiently late tail, leaving at least $96$ percent of the parent in the available part of $G$. Require each later layer's enlarged lengths below the least preceding original length. Divide the parent mass proportionally to enlarged lengths. The intermediate interval estimate there gives $\nu(A)\ll g(|A|)/K_0$ for every sufficiently short interval $A$: only the first layer met at a branching can have enlarged lengths exceeding $|A|$, and all remaining layers cost $O(M|A|)$ in total enlarged length for the children met. This argument allows different $c_j$ since the tail cutoff is chosen afresh in every layer.
+
+The nested limit lies in $G$ by closedness and shrinking diameters. It gives $M_Q>w_j$ infinitely often for each $j$, with $Q\to\infty$, hence limsup at least $h$. Conversely $G$ excludes every late value above $h$ at a convergent denominator. Section 1 shows that any block with $B_N>h$ must eventually have such a denominator tending to infinity. Consequently the limsup is at most $h$. The absolute error between $B_N$ and $Y_N$ vanishes, so the limit set is contained in $E(h)$. The measure estimate for arbitrary $K_0$ proves (1). $\square$
+
+## Which endpoint is included?
+
+Put $H_*=\limsup_Q P_Q$, allowing zero and infinity. In the two full settings of (1), for $L=1$ the attainable positive heights are exactly $0<h\le H_*$, taking only finite $h$. Every such level has infinite local $\mathcal H^p$ measure and dimension $p$ by the upper bound of *Exceptional fixed translations* for $\beta>0$ and its nonconvergence bound for $\beta=0$. Indeed every strict threshold below the limsup is exceeded infinitely often, even when the limsup itself is never attained by a block peak. Heights above $H_*$ are impossible for any prescribed sequence by Section 1.
+
+For a general gauge put
+$$
+ H_g=\sup\left(\{v>0:\ \sum_{Q:P_Q>v}L(Q^{1/p})=\infty\}\cup\{0\}\right).
+$$
+Again the positive finite heights of infinite local measure are exactly $0<h\le H_g$ under (1). Downward closure gives divergence at every $0<v<h$ when $h=H_g>0$ is finite. Divergence at $v=h$ itself is unnecessary.
+
+# Bounds for all prescribed sequences
+
+We can dispense with the lower bound on $u(Q)$ at a possible cost in the length of the targets. Define
+$$
+ a_0=1/p,\qquad
+ b_Q=l_Q\min(1,u(Q)^{1+1/p}).
+$$
+For every first sequence, a sufficient condition for infinite local $\mathcal H^g$ measure of $E(h)$ is
+$$
+ \sum_{Q:P_Q>h-\epsilon} Q g(b_Q)=\infty
+ \qquad(0<\epsilon<h).
+ \tag{2}
+$$
+In addition, every finite height $0<h\le H_*$ is attained on an uncountable set in every open arc, irrespective of (2).
+
+**Proof.** The rectangle formula in Section 2 gives a uniform Lipschitz bound in $t$ for $J(z,t)$. On bounded $t$ differentiate the positive-part powers, whose derivatives are continuous and bounded on the relevant compact range of arguments. For sufficiently negative $t$ differentiate the integral with kernel away from its singularity, and for sufficiently positive $t$ the function vanishes. Hence for a fixed window $0<w<v$ the maximum clipped at $w/2$ has Lipschitz constant in $\xi$ at most
+$$
+ O_w\left(l_Q^{-1}\max(1,u(Q)^{-(1+p)/p})\right)
+$$
+since $T\le C u(Q)^{-1/p}$, and the wrap values are below the clipping level. As in Section 3 we obtain a grid of intervals of length $c_{w,v} b_Q$ on which $w<M_Q<v$ whenever $P_Q>v$.
+
+The proof of (1) applies to these grids. For enlarged coverage use $Q g(c_{w,v} b_Q)\asymp_{w,v} Q g(b_Q)$ and the periodic second moment argument of *Gauges*, which needs only divergence of the sum of the enlarged union lengths. For the earlier endpoints $g(c_{w,v} b_Q)\ll_{w,v}1/Q$ still holds. For the later exclusions note that
+$$
+ u(Q)^{-1/p}\le (Q'+Q)Q^{1-a_0},
+ \qquad Q'\gg_v Q^{a_0-1}.
+$$
+The first estimate is the convergent lower error bound. Consequently
+$$
+ \frac{(Q')^{2-a_0}}{b_Q}
+ \ll Q^{a_0}(Q')^{2-a_0}
+       \big(1+Q' Q^{1-a_0}\big)^{1+p}
+ \ll_v Q^{a_0-(a_0-1)(a_0-2)}=o(1).
+$$
+For the last inequality put $y=Q'Q^{1-a_0}\gg_v1$ and use boundedness of $y^{2-a_0}(1+y)^{1+p}$. This proves (2).
+
+Even without divergence, each window below $h\le H_*$ has infinitely many available denominators. Enlarge the target lengths to $1/Q$ so the grid covers the circle. The earlier endpoint argument is unchanged, so almost every point of $G$ still belongs to infinitely many retained enlargements for each window. Inside each parent of positive length with at least $99$ percent in $G$, choose two distinct such points in its interior with disjoint open neighborhoods inside the parent. For the next scheduled window take one sufficiently late retained target in each neighborhood, possible by shrinking lengths. Both new parents have the required relative measure by the later tail estimate. Iterating with diameters tending to zero gives uncountably many points of $E(h)$ by the same closedness and height argument. $\square$
+
+## A dimension bound
+
+If the irrationality exponent $\mu$ is finite and $0<h\le H_*$, then for every prescription
+$$
+ \frac{1}{(1+p)\mu-1}\ \le\ \dim_{\rm H} E(h)\ \le\ p .
+ \tag{3}
+$$
+Indeed $H_*>0$ implies $\mu\ge1/p$ by Section 1. For $\nu>\mu$ we have $u(Q)\ge Q^{1-p\nu}$ eventually, so $b_Q\ge Q^{-((1+p)\nu-1)}$. Take $0<t<1/((1+p)\nu-1)$. For each window the lengths $c_{w,v} b_Q$ raised to the power $t$ are eventually at least $1/Q$. Use the same retained intervals and the layered construction in (1), now with enlarged lengths **exactly** $1/Q$. In every layer these lengths are eventually at most the original lengths raised to $t$, and their ratios to the original lengths tend to infinity. Thus one can require the same disjointness and layer separation, with $M\ge12\max(|P|^t,K_0\nu_0(P))/|P|$ for the constructed measure $\nu_0$. Allocate mass proportionally to the chosen enlarged lengths. Each child has mass at most $|J|^t/K_0$, and at intermediate length $r$ every enlarged length in the first layer met at a branching is at most $r^t$ since the original lengths met are at most $r$. The remaining layers cost $O(Mr)$ as before. This proves infinite local $\mathcal H^t$ measure. Let $\nu\downarrow\mu$ and take the supremum over $t$. The upper bound follows from *Exceptional fixed translations*. In particular (3) gives the exact dimension at $\mu=1/p$ even if $u(Q)$ tends to zero on a subsequence.
