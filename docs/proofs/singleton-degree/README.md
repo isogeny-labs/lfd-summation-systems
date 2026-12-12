@@ -225,3 +225,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Complete analytic classification of the two densities](analyticity.md) proves that the ratio-two and ratio-four densities have exactly 20 and 19 interior failures of real analyticity. Eight additional locations come from crossings of switches on different levels. Both endpoints extend analytically from the interior. The [catalogue](analyticity-checks.txt) lists ordered centers and signed coefficients with rational error radii. Independent review is pending.
 
     python3 verify_analyticity.py | diff - analyticity-checks.txt
+
+[Quantitative outer-scale convergence](outer-rate.md) proves the sharp inverse square-root rate for joint probabilities of a scale interval and a threshold event. It separates a smaller uniform Poisson error from the oscillatory error of two deterministic phases. The ordinary Kolmogorov upper bound follows, while sharpness without the interval is open. Independent review is pending.
+
+    python3 verify_outer_rate.py | diff - outer-rate-checks.txt
