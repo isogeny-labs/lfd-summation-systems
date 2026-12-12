@@ -95,3 +95,81 @@ $$
  =54\delta |V|+o(1).
 $$
 The error is for this fixed $V$, which suffices as $P$ is chosen before $N$. In particular more than $|V|/4$ survives for large $N$. Every remaining seed has the required pair and the inverse change of variable gives the claimed lower bound. $\square$
+
+# Tuning and transferring the switches
+
+For $z_j(p)=Y/p-j\ell_p$ write $J_j(r)=\{p:z_j(p)\in I\}$ in the small positive exponent range. Fix $0<L<27/16$ and $\eta>0$. We will obtain, at every seed selected in (3), a center $r_j$ with
+$$
+ |r_j-\rho|\le C/N^2,\qquad
+ |r-r_j|\le e^{-B j}\ \Longrightarrow\
+ \exists\ p\in J_j(r)\ \text{exceptional with }|\mathcal D(r,p)-L|<\eta .
+ \tag{4}
+$$
+The constants and the lower bound on $N$ for this implication are uniform over all selected pairs in the ambient compact interval.
+
+## Estimates that do not depend on the ordering of the levels
+
+We detail the applicability of the earlier scalar estimates. On our compact neighborhood the three levels and their pairwise distances are bounded away from zero. The peak is nondegenerate and stays away from the breakpoints. By inversion in the signed square root of the logarithmic deficit, $F_p(v)=\sqrt v\,V_0(pv,r)$ for small positive $pv$, with $V_0(0,r)=1$ and uniform analytic bounds. On compact positive deficit ranges both endpoints have spatial slopes bounded away from zero, and their first inverse derivatives and aspect derivatives are continuous and bounded including at the breakpoints. For large deficits $v$ the width and its first two deficit derivatives and first aspect derivative are $O(e^{2v})$ uniformly. This follows from the smaller endpoint $(m_f e^{-v})^{2/3}$ and, for the larger endpoint, the integral of $(3/4)(u-s'-t')^{-1/2}$ over $[0,1]\times[0,r]$ giving $f(u)$ for $u>1+r$. There $f(u)\asymp u^{-1/2}$ at large $u$, $-f'(u)\asymp u^{-3/2}$, $f''(u)=O(u^{-5/2})$ and $\partial_r f(u)=O(u^{-1/2})$.
+
+These are the bounds used in *Resonant switches*, Section 2. They give uniform geometric tails for values and for first derivatives in spacing and interior offset, with the weights absorbing polynomial factors and the extra $e^{2v}$. Thus the strict limiting branch gap and negative spacing derivative near the unique limiting maximizing pair persist as in *Maximum width over all phases*. The reduction of Section 2 here holds uniformly, all maximizing offsets tend to $y_2$ and $\partial_r B_p(s)=O(1)$ at fixed $p,s\in I$ with $p$ small, where only $s$ is restricted to $I$. Indeed the normalized peak formula also controls the aspect derivative and $p^{-1/2}\ll\sqrt u$ when $pu$ is bounded below. The inverse in $G_p$ has uniformly bounded derivatives on the needed compact positive input range.
+
+When $p\asymp j^{-1}$ cut the sum after $\lfloor\theta j\rfloor$ for a fixed sufficiently small $\theta>0$. The retained terms use only the peak formula. Derivatives of any fixed order in $p,s,r$ cost polynomial factors in the index times $e^{-l\ell_0}$. The discarded value and first offset derivative are exponentially small in $j$. In particular
+$$
+ B_p'=B_0'+O(j^{-1})\quad\text{uniformly on } I
+ \tag{5}
+$$
+by integrating the retained mixed derivative from $p=0$ and using the limiting geometric tails.
+
+## Alignment with controlled displacement
+
+Use the boundary $b$ and slope $\alpha$ of *Full spectrum*, Section 3, for which
+$$
+ \phi_\alpha(u)=\alpha u-u^2/2+(u_+)^{3/2},\qquad u\ge b
+$$
+has just the global maxima $b,b+L$. The derivative at $b$ and the curvature at $b+L$ are strictly negative. Put $d=Y-Z_2$ and $a(r)=\kappa X(\alpha-Yb/d)$. This is bounded uniformly on the compact neighborhood.
+
+Set $n=j-k$, so $0<n<j$ for large $N$ by (3). For each aspect near $\rho$ solve $p\ell_p=d/k$ and note that $p\asymp j^{-1}$ and $p'(r)=O(1/j)$. The aligned offset is
+$$
+ z=z_j(p)=Z_2/p-n\ell_p=\ell_p(k/x(r)-j).
+$$
+At $r=\rho$ the grid estimate (3) gives $z=y_2+O(1/j)$. Over the neighborhood, $z'$ has constant sign and size comparable to $j$ by $|x'|\ge c_1$ and $k\asymp j$. Hence within $O(j^{-2})$ of the seed we can sweep $[y_2-M/j,y_2+M/j]$ for any sufficiently large fixed $M$. By (5) and $B_0''(y_2)<0$, choose $M$ so the continuous expression $B_p'(z)-a(r)\varepsilon_p^2$ has opposite strict signs at these endpoints. Choose a zero $r_j,p_*$ and write $\epsilon=\varepsilon_{p_*}(r_j)$. At this center
+$$
+ B_{p_*}'(z_j(p_*))=a(r_j)\epsilon^2,\qquad
+ Y/(p_*\ell_{p_*})=J+O(1/j),\qquad
+ \epsilon\asymp j^{-1} e^{-j\ell_0}.
+ \tag{6}
+$$
+The second relation follows from $z_j(p_*)=y_2+O(1/j)$, and the last from $Y/p_*=j\ell_0+O(1)$.
+
+The inverse square displacement is essential. Since $x(r_j)=k/J+O(N^{-2})$ and $H'$ is bounded, we have
+$$
+ \frac{Y-Z_1}{p_*\ell_{p_*}}
+   =(J+O(1/j))H(x(r_j))=JH(k/J)+O(1/j).
+$$
+Its distance from integers is at least $\delta/2$ by (3) for large $N$.
+
+## The strongly weighted but separated term
+
+At $r_j$ set
+$$
+ p=p_*+h p_*^2\epsilon^2,\qquad
+ h=Xb/d+\lambda,\quad |\lambda|\le\gamma,\qquad
+ w=s-z_j(p),\quad \Delta=Z_2/p-n\ell_p-z_j(p).
+ \tag{7}
+$$
+Here $\gamma$ is a small fixed constant. Uniformly, $\Delta/\epsilon^2=dh+o(1)$, $z_j(p)-z_j(p_*)=(-Yh+o(1))\epsilon^2$ and $\varepsilon_p/\epsilon\to1$. The quotient just tested for $Z_1$ changes by $O(\epsilon^2)$ since its $p$ derivative is $O(j^2)$. For $|w|\le a_0$ with fixed sufficiently small $a_0<\delta\ell_0/10$, all deficits
+$$
+ v_l=Y+p(w+(l-j)\ell_p)
+$$
+therefore satisfy $|v_l-Z_1|\gg p$. Also $|v_l-Y|\gg p$ for $l\ne j$ and $|v_l-Z_2|\gg p$ for $l\ne n$. We can take the offset neighborhood interior to $I$.
+
+Continue the decreasing inverse in term $j$ from deficits below $Y$ and the increasing inverse in term $n$ from above $Z_2$, deleting the fractional powers at $c$ and $r_j$ locally as in *Resonant switches*, Section 4. Denote the modified sum by $S^0$ and the resulting objective at $z_j(p)+w$ by $B^0(p,w)$. No third continuation is needed. In particular a term with exponent weight about $e^{-Z_1/p}$, though much larger than $e^{-Y/p}$, enters the regular sum with bounded total derivative cost. On compact positive ranges inverse second derivatives grow at most as the inverse square root of distance to a breakpoint. After the two continuations the cost there is at most $O(p^{-1/2})$ in the deficit derivatives. Thus beyond the cutoff of (5) the tail through order two at fixed original offset is bounded by a sum of polynomial factors in $l,j$ times $e^{-(1-2p)l\ell_p}$, exponentially small in $j$. With the retained estimates this gives
+$$
+ B^0_{ww}=B_0''(z_j(p)+w)+o(1),\qquad
+ \partial_p B^0_w(p,0)=(\kappa Y+o(1))/p^2
+$$
+in the moving coordinate. The second formula uses $z_j'=-Y/p^2-j\ell_p'$ and an $O(1)$ mixed derivative in the original coordinate. The two deleted corrections have zero first derivatives at $(p_*,0)$, so (6) yields
+$$
+ B^0_w(p,0)=\epsilon^2(a(r_j)+\kappa Y h+o(1)).
+ \tag{8}
+$$
