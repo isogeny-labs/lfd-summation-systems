@@ -126,3 +126,59 @@ $$
  \sum_{q\in\mathcal A_p}a_q=1-1/D .
 $$
 The errors here sum to an exponentially small quantity by (4) and the growth of the lower-level coefficients. Integration combines these changes with $-u/D$ to give $-u$ up to that error. This proves the first line of (5). The second follows by integration since its left side has derivative $Q_p$. $\square$
+
+# The limiting positions
+
+For $-\infty\le B<h$ use the tied maxima $L(B)<h<R(B)$ of $\Phi_\alpha$ on $u\ge B$ from the lemma in *Positive gap profiles*. Here are explicit formulas. Take the unique $v\ge\sqrt3$ with $d=v(v^2-3)/(3v^2-1)$ and put
+$$
+ L_0=-\left(\frac{3v}{3v^2-1}\right)^2,\qquad R_0=-v^2 L_0 .
+$$
+If $B\le L_0$, the pair is $L_0,R_0$. Otherwise $L(B)=B$ and $R=R(B)$ is the unique root above $h$ of
+$$
+ g_d(B)-g_d(R)-g_d'(R)(B-R)=(R-B)^2/2.
+$$
+In particular for $0\le B<h$ one has $\sqrt R=(1-2\sqrt B+\sqrt{1+4\sqrt B})/2$. The two functions extend continuously by $L(h)=R(h)=h$. Write $G(B)=R(B)-L(B)$ and $\alpha(B)=H(R(B))$.
+
+**Theorem.** Along any exceptional sequence with $\beta_p\to B$ in the extended reals, one has $B\le h$ and
+$$
+ D_p^2 E_p\ \longrightarrow\ \{L(B),R(B)\},
+ \qquad \alpha_p\longrightarrow\alpha(B). \tag{7}
+$$
+The set convergence is in Hausdorff distance and both extremes converge to the corresponding displayed positions. The limit is a singleton exactly for $B=h$.
+
+**Proof.** By (2), $\beta_p\le u_+$ is bounded above. At $u_+$ every $U_q$ for $q\in\mathcal C_p$ vanishes, also in case of equality. Thus stationarity and (5) give
+$$
+ \alpha_p=H(u_+)+O_r(p).
+ \tag{8}
+$$
+In particular the slope is bounded. At any maximizing position $u\in D^2 E_p$ stationarity in (5) now bounds the sum of the nonnegative $U_q(u)$ by a fixed constant. For some $\nu>0$ depending only on $r$ we have
+$$
+ (\beta_p-u)_+=O_r(e^{-\nu/p}),\qquad
+ \sum_{q\in\mathcal C_p}\lambda_{q,p}(\gamma_q-u)_+^{3/2}=O_r(e^{-\nu/p}).
+ \tag{9}
+$$
+Indeed every $(\gamma_q-u)_+$ is $O_r(\lambda_{q,p}^{-2})$, and there are at most two terms. The first left side is taken as zero for the empty set.
+
+Pass further so $u_-\to l$ and $u_+\to t$. Every cluster point of maximizing positions lies in $[l,t]$ and is at least $B$. For any fixed real $u\ge B$ the positions $\max(u,\beta_p)$ converge to $u$ and have zero penalty in (5). Their original offsets are interior to $I$ eventually. Comparing with these competitors in (5) and using (8)–(9) proves that every cluster point maximizes $\Phi_{H(t)}$ on $[B,\infty)$, understood as the full line if $B=-\infty$. In particular $l,t$ are both global maxima there.
+
+If $l<t$, the half-line lemma gives $B<h$, $l=L(B)$, $t=R(B)$ and excludes other cluster points. If $l=t$, then $0\le t\le h$. Indeed the proof of (2) gives
+$$
+ \sqrt{u_+}+\sqrt{\max(0,u_-)}
+ \le \tfrac32(1+\xi)/(1-\xi).
+$$
+The limit objective has zero derivative at $t$ by (8), even if $t=B$. For $t=0$ this forces slope zero and gives strictly larger values just to its right. For $0<t<h$ strict convexity gives the same contradiction. At $t=h$ the derivative $H(h)-H(u)$ is strictly negative just to the left, so $h$ can maximize only for $B=h$. This proves (7), since the limits were forced on every further extraction and both extrema belong to the sets. $\square$
+
+## A formula at each exceptional exponent
+
+Set $\widehat\beta_p=\min(\beta_p,h)$ and let $d_{\rm H}$ denote Hausdorff distance. Compactness and continuity in (7) give, without selecting a subsequence,
+$$
+ \begin{aligned}
+ (\beta_p-h)_+&=o(1),\\
+ d_{\rm H}\bigl(D_p^2 E_p,\{L(\widehat\beta_p),R(\widehat\beta_p)\}\bigr)
+ +|\alpha_p-\alpha(\widehat\beta_p)|&=o(1),\\
+ D_p^2\mathcal D(r,p)&=G(\widehat\beta_p)+o(1).
+ \end{aligned}\tag{10}
+$$
+For the last line use $\mathcal D(r,p)=(\ell_0/\ell_p)\operatorname{diam}E_p$ from equality of maximizing values on the short phase interval, where $\ell_0/\ell_p=1-2p/3$. The actual circular phase diameter is $\rho\mathcal D(r,p)/\ell_0$.
+
+In particular the adaptive diameter tends to zero exactly when $\beta_p\to h$. On the original normalized scale, pass to a common extraction with $D_p\to D_\infty\in[1,\infty]$ and $\beta_p\to B$. Collapse occurs exactly when $D_\infty=\infty$ or $B=h$, possibly both. A sequence can alternate between these mechanisms. Equivalently $\mathcal D(r,p)\to0$ precisely when every subsequence on which $D_p$ stays bounded has $\beta_p\to h$. These are implications for actual exceptional sequences, without an existence assertion for any specified combination of parameters.
