@@ -216,3 +216,13 @@ Then $k\sim n/a$ and $k\le n/f$ eventually. For example take the first $k$ shift
 On these selected spaces the difference between either loss and the uncorrected prediction $\sigma_J G(w)$, divided by $a$, tends to $w_0\varphi(w_0)/3$. This gives both signs on attainable sequences. Even the exact centering and variance do not remove this error. When $w=0$ the displayed correction itself is zero.
 
 The result allows families fixed before completion. It leaves open simultaneous additive accuracy over all shift subsets, and does not give a pointwise expansion of the distribution function. The construction and preceding degree arguments await independent review.
+
+# Reproducible checks
+
+From the manuscript directory with Python 3.10 or newer and assertions enabled, run `python3 verify_skewness.py | diff - skewness-checks.txt`.
+
+- For $a=1$ enumerate all one-shift vectors of total at most 14. There are 38,760 in trace class zero and 3,060 in trace class one. The weights after removing $e^{-1/2}$ sum exactly by total to $1/(2^j j!)$ using rational arithmetic. Floating-point evaluation of the first three cumulants agrees within $10^{-9}$ with the independent scalar series through count 24. The test also verifies the two masses used in (1).
+- With $a=10$ in trace class one, take $k=512,2048,8192$ and $w=\pm1$. Dropping log-factorials leaves a translated, scaled Poisson variable of mean count $k/2$. At the same threshold this lowers the positive-part expectation by at most $k/(2s^2)$ since $\log_2(j!)\le\binom j2$. The script sums the Poisson weights relative to the mode through count $k$, checks the geometric tail and adds a numerical allowance of $10^{-8}$. The residual after the correction is below $0.04$ bits in all six numerical comparisons.
+- For $1\le L\le64$ and $B=1,2,3$, 31,157 atom cases with $Lq_v$ a power of two in the band check the split at $Lp_v=2^{2B}$.
+
+These are finite checks of the reference law and deterministic inequalities. The floating-point comparisons are numerical diagnostics. The examples do not assert that a finite geometric sample has the same errors.
