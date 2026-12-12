@@ -2,6 +2,53 @@
 
 Use the sampling model of *Pooling*, with $B\to\infty$ and $\log_2 B=o(k)$. Write $q_v=Q(v)$, $n_v=\lfloor Lq_v\rfloor$, $r_v=Lq_v-n_v$ and $R=\sum_v r_v$. Let $M_v$ count the available indices of outcome $v$ among all $BL$ observations. The optimum $d_B$ allows $L$ distinct indices from this pool.
 
+The key question is whether an atom receives even one observation. We compute how that availability affects the optimum, including when a large group of equal probabilities lies at the rounding threshold. No condition on the cutoff weight of *Pooling* is imposed.
+
+## Setting
+
+Use the tower of *Geometric* over $F=\mathbb F_{2^n}$, $n=2m$, with $\sigma(c)=c^{2^f}$ for fixed $f\mid n$. Fix the curve $Y^2+cY=c^3+A_2c^2+b_0$ over $\mathbb F_{2^f}$ with $b_0\ne0$. Use binary trace lists $H_{\rm lab},T$ of lengths $a+1,d+1$ with independent coefficients within each list and first coefficients one. Assume
+$$
+ k\sim n/a,\qquad a\to\infty,\qquad a\le n^{0.03},\qquad d=o(a).
+$$
+Prescribe $k$ distinct shifts $I$ modulo $n/f$ and an attainable pattern $\mathbf z$ for $(T(\sigma^ic))_{i\in I}$. Take the $L$ nonzero rational target coordinates $c$ in this cell. At each $c'=\sigma^ic$, count unordered pairs of distinct inputs in a binary $m$-space $U$ solving
+$$
+ x^2y^2+c'xy+(c')^2(x+y)^2+b_0=0
+$$
+by unordered marks $[H_{\rm lab}(x),H_{\rm lab}(y)]$. Each start $c$ gives one observation of the entire vector across shifts.
+
+The reference $Q$ has independent Poisson counts with means $2/s^2$ at unequal marks and $1/s^2$ at equal ones, $s=2^{a+1}$, subject to the first bits summing to $\tau=(z_i)_0+\operatorname{Tr} A_2$. All other entries vanish for both the geometric and reference laws. Write
+$$
+ J=-\log_2 Q,\qquad \mathcal H=\mathbb E_Q J,\quad
+ \sigma_J^2=\operatorname{Var}_Q J,\qquad
+ \ell=\log_2 L,\qquad w=(\ell-\mathcal H)/\sigma_J .
+$$
+We work uniformly for $|w|\le W$ with fixed $W$.
+
+Draw $B$ independent uniform completions of the same seed, each conditioned on the same event $\mathcal S$ of probability at least a fixed $c>0$. Within a list, the observations need not be independent. A subsample selects $L$ distinct pairs of list index and start after seeing the pool. Outcome values may repeat. Let $d_B$ be the smallest total variation distance from $Q$ among these subsamples, each assigning equal weight to its $L$ indices. Write $d_*$ for the unrestricted empirical optimum from *Rounding*.
+
+## Results
+
+Set $x_v=BLq_v$ and define
+$$
+ \mathcal D_B=\max_{0\le t\le1}
+ \left[(1-t)\frac RL-\frac1L\sum_v(1-e^{-x_v})(r_v-t)_+\right].
+$$
+The sum is uniformly convergent by $\sum_v r_v=R\le L$, so a maximum exists.
+
+**Theorem.** For one prescribed setting, uniformly in the range above,
+$$
+ \mathbb E|d_B-\mathcal D_B|=o(k^{-1/2}),\qquad
+ 0\le\mathcal D_B-d_*\le \frac1{eB}.
+$$
+Thus $B/\sqrt k\to\infty$ suffices for recovery of the unrestricted optimum to $o(k^{-1/2})$ in mean absolute error.
+
+Conversely, take any constant $\beta>0$ with $B/\sqrt k\to\beta$. Write $\varphi,\Phi$ for the standard normal density and distribution function and put $A=\sqrt2\,\varphi(1)$, $p=1-\Phi(1)$. For every fixed $h>0$ there are attainable trace-only settings with $w\to1$ for which, in mean absolute error,
+$$
+ \sqrt k(d_B-d_*)\longrightarrow
+ \min(A,hp)-\min\big(A(1-e^{-\beta h}),hp\big).
+$$
+In particular $h=A/p$ gives a strictly positive limit $A e^{-\beta A/p}$. No fixed multiple of $\sqrt k$ suffices uniformly over these settings for typical pools. This does not give a lower bound for every exceptional choice of spaces.
+
 # Exact optimization with limited availability
 
 Define $F_v=\min(n_v,M_v)$ and $I_v=1_{\{M_v>n_v\}}$. Then
@@ -34,3 +81,93 @@ $$
  \le \frac{2^{-j}}{cB}(Q(A_j)+e^{-\Omega(k)}),
 $$
 where $c$ is the fixed lower bound on the selection probability. Each strip has mass $O(1/\sqrt k)$ by the unit interval estimate of *Entropy*. Summing proves (2). Consequently in (1) we may replace $\sum F_v$ by $L-R$ and set $I_v=1$ for heavy atoms at a cost $o(1/\sqrt k)$ in expected uniform error.
+
+On $H$ we may further replace one by $1-e^{-x_v}$. The objective changes by at most $\sum_H q_v e^{-x_v}$, bounded by $O(e^{-B}/\sqrt k)$ by the same unit strips without the restriction to $C$. It remains to handle $Lq_v<1$, where $r_v=Lq_v$ and $I_v=1_{\{M_v>0\}}$.
+
+# Occupancy away from the transition
+
+We will bound the expectation of the supremum over $0\le t\le1$ of the absolute value of
+$$
+ \sum_{v:Lq_v<1} q_v\left(1-\frac{Bt}{x_v}\right)_+
+        \left(I_v-(1-e^{-x_v})\right). \tag{3}
+$$
+All sums here are on the reference support. Atoms outside $C$ cost at most $Q(C^c)$. Throughout, $\delta$ denotes a bound $e^{-\Omega(k)}$ that may change from line to line. The notation $O_c$ permits dependence on the fixed lower bound for the selection probability.
+
+For each integer $j$ put $D_j=\{v\in C:Lq_v<1,\ 2^j\le x_v<2^{j+1}\}$. All $Q(D_j)=O(k^{-1/2})$. For $j<0$ bound the indicator and the predicted occupancy separately using $\Pr(M_v>0)\le BL\,\mathbb E_{\mathcal S}P_U(v)$ and $1-e^{-x_v}\le x_v$, where $P_U$ is the full empirical law of one list. By *Pooling*, (1),
+$$
+ \sum_{D_j}q_v\mathbb E|I_v-(1-e^{-x_v})|
+ \le 2^{j+1}(2Q(D_j)+\delta).
+$$
+
+For $j\ge0$ use missing probabilities instead. When $M_v=0$, $\bar p_v=0$. The bias and variance argument of Section 2 with strips in $x_v$ gives
+$$
+ \sum_{D_j}q_v\Pr(M_v=0)
+ \le 4\sum_{D_j}|\mu_v-q_v|
+ +4c^{-1}2^{-j}(Q(D_j)+\delta).
+$$
+The bias sums to at most $\delta$, and $e^{-x_v}\le e^{-2^j}$ on the strip. Thus for any fixed integer $m_1\ge1$, the expected supremum of the contribution to (3) outside
+$$
+ D=\{v\in C:2^{-m_1}\le x_v<2^{m_1}\}
+$$
+is $O_c(2^{-m_1}/\sqrt k)+\delta$. For large $k$ all of $D$ is rare since $B\to\infty$. Its mass is $O(m_1/\sqrt k)$.
+
+# On the transition band
+
+Keep $m_1$ fixed and write $K=2^{m_1}$. Constants in this section may depend on $m_1$ and $c$. At each $v\in D$ let $s_v$ be its probability of appearing at least once in one conditional list. We first show
+$$
+ \sum_D q_v|Bs_v-x_v|=O_{m_1,c}(1/(B\sqrt k))+\delta. \tag{4}
+$$
+
+## Repetitions on one list
+
+Let $N_v=LP_U(v)$ and $N'_v=Lp_v$ be the full and good-start counts in one list. The good-start law uses denominator $L$ and discards starts failing the regularity, thinning or internal directness tests of *Geometric*. In particular $0\le N'_v\le N_v$ are integers. Pointwise,
+$$
+ 0\le N_v-1_{\{N_v>0\}}\le (N_v-N'_v)+N'_v(N'_v-1).
+$$
+Indeed if $N'_v=0$ the first term suffices, and otherwise $N'_v-1\le N'_v(N'_v-1)$. By *Entropy*, (1), the nonnegative factorial sum obeys
+$$
+ \frac1L\mathbb E_{\mathcal S}\sum_D N'_v(N'_v-1)
+ \le c^{-1}\left(L\sum_D q_v^2+\delta\right)
+ \le c^{-1}\left((K/B)Q(D)+\delta\right).
+$$
+The conditional expectation of total deleted mass is at most $\delta$, as in *Pooling*. Multiply the count inequality by $Bq_v\le K/L$ and sum. This bounds the weighted difference between $Bs_v$ and $BL\,\mathbb E_{\mathcal S}P_U(v)$. Replacing the latter conditional marginal by $BL q_v$ costs at most $K\|\mathbb E_{\mathcal S}P_U-Q\|_1\le K\delta$. These estimates prove (4).
+
+Independence between lists gives $\mathbb E I_v=1-(1-s_v)^B$. For $0\le s\le1$ and $B\ge2$,
+$$
+ 0\le e^{-Bs}-(1-s)^B\le B(e^{-s}-1+s)e^{-(B-1)s}
+ \le \tfrac12 B s^2 e^{-(B-1)s}=O(1/B).
+$$
+This follows by telescoping the powers and maximizing the last expression. Since $e^{-x}$ is 1-Lipschitz for $x\ge0$, (4) gives
+$$
+ \sum_D q_v|\mathbb E I_v-(1-e^{-x_v})|=O_{m_1,c}(1/(B\sqrt k))+\delta . \tag{5}
+$$
+This comparison only uses probabilities of a hit. It makes no independence assumption between distinct atoms of a list.
+
+## Uniform fluctuations under resampling
+
+For $0\le y\le K$ let
+$$
+ Z(y)=\sum_D q_v(1-y/x_v)_+ I_v .
+$$
+It vanishes for $y\ge K$. Replace one list by an independent copy, calling the resulting statistic $Z^{(i)}(y)$. An occupancy can change only for an atom observed by the old or new list. Since $q_v\le K/(BL)$ on $D$,
+$$
+ |Z(y)-Z^{(i)}(y)|\le
+ (K/B)\left(P_{U_i}(D)+P_{\widetilde U_i}(D)\right).
+$$
+By *Entropy*, (6), applied before conditioning to the deterministic indicator of $D\subseteq C$,
+$$
+ \mathbb E_{\mathcal S} P_U(D)^2
+ \le 2Q(D)^2+2c^{-1}2^{-n/2+o(n)}
+ =O_{m_1,c}(1/k).
+$$
+The Efron–Stein inequality for the independent conditional lists therefore yields
+$$
+ \operatorname{Var}Z(y)\le \tfrac12\sum_{i=1}^B
+ \mathbb E|Z(y)-Z^{(i)}(y)|^2
+ =O_{m_1,c}(1/(Bk)).
+$$
+Both $Z$ and its mean are Lipschitz in $y$ with constant at most $KQ(D)$ since $x_v\ge1/K$. On a grid of spacing at most $\varepsilon>0$ with at most $2+K/\varepsilon$ points, the expected maximum absolute centered deviation is at most the square root of the sum of the variances. Interpolation costs at most $2\varepsilon K Q(D)$ in the centered statistic. First let $k,B\to\infty$, then let $\varepsilon\downarrow0$. We obtain
+$$
+ \mathbb E\sup_{0\le y\le K}|Z(y)-\mathbb E Z(y)|=o(k^{-1/2})
+$$
+for each fixed band. Inserting $y=Bt$ and applying (5) proves the same bound for the contribution of $D$ to (3). By Section 3 the upper limit of the expected supremum in (3) multiplied by $\sqrt k$ is at most $O_c(2^{-m_1})$. Letting $m_1\to\infty$ proves the required $o(k^{-1/2})$ estimate. Together with Section 2 and the inequality $|\max f-\max g|\le\sup|f-g|$, this proves the occupancy approximation.
