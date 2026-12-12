@@ -87,3 +87,81 @@ $$
  \tag{4}
 $$
 The convergence follows from strict limiting curvature. We have tuned the slope at coincidence. Existence of a switch nearby still needs proof.
+
+# The moving constraint
+
+Keep $r_j$ fixed while varying the exponent by
+$$
+ p=p_*+h p_*^2\epsilon^2,\qquad |h|\le H,\qquad
+ z=z_j(p),\quad w=y-z,\quad
+ \delta=Z/p-n\ell_p-z .
+$$
+Here $H$ is fixed. Uniformly in this range,
+$$
+ \varepsilon_p/\epsilon\to1,\qquad
+ z-z_j(p_*)=(-Y h+o(1))\epsilon^2,\qquad
+ \delta=((Y-Z)h+o(1))\epsilon^2.
+ \tag{5}
+$$
+Indeed the spacing contribution to either displacement is $O(jp_*^2\epsilon^2)$ and the reciprocal is expanded at $p_*$. In this section constants may vary continuously with $r_j\to\rho$. In limit formulas we use their values at $\rho$.
+
+## Removing three fractional terms
+
+Choose $k$ so that $\delta_1=Z_1/p-k\ell_p-z$ is nearest zero at $p_*$, keeping this integer fixed throughout the window. It differs from $j,n$ since $Z_1>Y>Z$ with fixed positive margins. We have $k=O(j)$ and $\delta_1(p)-\delta_1(p_*)=O(\epsilon^2)$. For $|w|\le a$ with fixed sufficiently small $a>0$ the three designated terms are the only possible contacts. In fact for each level all other deficits have distance $\gg p$ from that level, by the spacing and the nearest-integer choice. Take $a$ small enough that $z+w$ is interior to $I$ for large $j$.
+
+Continue the decreasing inverse at $c$ in term $j$ from below its logarithmic breakpoint by deleting $(x-c)_+^{3/2}$ locally. Continue the increasing inverse at $r_j$ in term $n$ and at $1$ in term $k$ from above the respective logarithmic breakpoints by deleting the corresponding negative fractional powers locally. Write $S^0$ for the modified sum evaluated at $z+w$. The exact sum has the form
+$$
+ S_p(z+w)=S^0+E_1+E_c-E_2 ,
+ \tag{6}
+$$
+where
+$$
+ \begin{aligned}
+ E_c&=P_j(w_+)^{3/2}L_c(\sqrt{p w_+}),\\
+ E_2&=P_n((\delta-w)_+)^{3/2} L_2(\sqrt{p(\delta-w)_+}),\\
+ E_1&=-P_k((\delta_1-w)_+)^{3/2} L_1(\sqrt{p(\delta_1-w)_+}),\\
+ P_l&=p e^{-l\ell_p}/k(0).
+ \end{aligned}
+$$
+For the endpoint $b=c,r_j,1$ respectively, the analytic factor starts at $f(b)^{3/2}/|f'(b)|^{5/2}>0$. These expansions follow as in *Coincident breakpoints*, Section 3. In detail, write the endpoint as $b+v u$ where $v$ is the positive magnitude of the log displacement on the side where the deleted term is active. Divide the level equation minus $f(b)$ by $v$. The initial solution is $u=f(b)/|f'(b)|$. The coefficient of $\sqrt v$ in the solution is $u(0)^{3/2}/|f'(b)|$ by implicit differentiation. The continued solution lacks this term. The true endpoints increase relative to the continuations, and the width subtracts the increasing endpoint. This gives all signs in (6) and uniform analytic bounds in the square root by compactness.
+
+The three positive prefactors have very different sizes. Since $p e^{-l\ell_p}=p e^{-V/p} e^{V/p-l\ell_p}$ at the associated level $V$, (5) and bounded offsets give
+$$
+ P_j/\epsilon\to e^{y_2}/k(0),\qquad
+ P_n/\epsilon\to\infty,\qquad
+ P_k/\epsilon\to0 .
+ \tag{7}
+$$
+Each $P_l$ itself tends to zero exponentially in $j$.
+
+## The slope and the weak term
+
+Put
+$$
+ H^0(p,w)=G_p(S^0)+8\ell_p-z-w,\quad
+ H^1(p,w)=G_p(S^0+E_1)+8\ell_p-z-w .
+$$
+On this box, in the original $y$ coordinate the regular sum has bounded first and second derivatives in $p,y$, with its pure offset derivatives through order two converging uniformly to those of $S_0(y)$. To see this, up to $\lfloor\theta j\rfloor$ take $\theta>0$ small enough to use the analytic peak formula. Its differentiated terms are bounded by polynomials in $l$ times $e^{-l\ell_0}$. Beyond the cutoff the deficits are bounded away from zero. The only second derivative singularities on compact deficit intervals have inverse square root growth since the endpoint slopes are nonzero. They have either been continued away or are at distance $\gg p$. At large deficits use the bound from Section 2. Thus after two derivatives the tail is bounded by a sum of polynomial factors in $j,l$ times $e^{-(1-2p)l\ell_p}$ and is exponentially small. Composition with $G_p$ is smooth with bounded derivatives on the required compact positive input range by the peak formula.
+
+It follows that $H^0_{ww}=B_0''(z+w)+o(1)$ uniformly. At fixed moving offset $w=0$, the mixed derivative is
+$$
+ \partial_p H^0_w(p,0)=(-\kappa+o(1))(-Y/p^2-j\ell_p')+O(1)
+                       =(\kappa Y+o(1))/p^2 .
+ \tag{8}
+$$
+We cannot assume such a derivative bound across the weak breakpoint. Instead write $D=H^1-H^0$. Uniformly,
+$$
+ \begin{aligned}
+ |D_w(p,w)-D_w(p,0)|&\ll P_k\sqrt{|w|},\\
+ |D_w(p,0)-D_w(p_*,0)|&=o(\epsilon^2).
+ \end{aligned}
+ \tag{9}
+$$
+Indeed $D$ is $E_1$ times the integral of $G_p'$ along the input segment. The function $s\mapsto(s_+)^{3/2}L_1(\sqrt{p s_+})$ on bounded arguments has uniformly bounded first derivative with a uniform square root modulus of continuity. Both the function and its first derivative are Lipschitz in $\sqrt p$ there. This gives the first bound by the product rule and the uniform regular estimates. Between the two parameters at $w=0$, $S^0$ and $S^0_w$ change by $O(\epsilon^2)$ by (5) and the original-coordinate estimates. The relative change of $P_k$ is $O((1/p_*+k)|p-p_*|)=O(\epsilon^2)$, the change of $\sqrt p$ is $O(\epsilon^2)$, and that of $\delta_1$ is $O(\epsilon^2)$. Thus $E_1$ and its first offset derivative change by at most $O(P_k\epsilon)$, giving the second bound by (7).
+
+At $(p_*,0)$ both $E_c,E_2$ and their first offset derivatives vanish. The slope in (4) therefore already includes the full weak contribution. Equations (8) and (9) give
+$$
+ H^1_w(p,0)=\epsilon^2\left(-A^2/(2\kappa)+\kappa Yh+o(1)\right).
+ \tag{10}
+$$
+The subtraction of this linear part matters because $P_k=o(\epsilon)$ need not be $o(\epsilon^2)$.
