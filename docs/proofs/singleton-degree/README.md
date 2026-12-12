@@ -305,3 +305,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Sharp lower events below the cube-root scale](sharp-gap.md) gives an absolute O(R^(−1/400)) error for the sharp event probability after normalization by R³ for 0 ≤ τ ≤ 1/100, even with a growing primitive correction. The minimum gap is o(Λ^(−50/149)) on the prescribed progression. Independent review is pending.
 
     python3 verify_sharp_gap.py | diff - sharp-gap-checks.txt
+
+[Dual sums for the deterministic minimum gap](dual-gap.md) transforms the threefold differences on noncentral lines and uses the nonzero fourth derivative of the dual phase. The sharp probability expansion has absolute error O(R^(−1/10000)) after normalization for 0 ≤ τ ≤ 1/54. The minimum gap is o(Λ^(−27/80)). Independent review is pending.
+
+    python3 verify_dual_gap.py | diff - dual-gap-checks.txt
