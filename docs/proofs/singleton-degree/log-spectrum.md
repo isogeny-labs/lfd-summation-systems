@@ -183,3 +183,34 @@ $$
 where $C_j$ is bounded above and away from zero, $\delta/\epsilon^2=dh+o(1)$ and the penalty coefficient tends uniformly to infinity. The $o(1)$ error in maximizing this expression still forces feasibility in the limit. Comparison with $\max(x',\delta/\epsilon^2)$ for each feasible limiting competitor $x'$ then gives limiting optimality. After $x=Xu$ the limit problem is exactly (6) at $\rho_*,\lambda_*$ by (8).
 
 Consequently for all sufficiently large $j$, uniformly over the seeds $\rho$ and allowed perturbations, all global maximizing $u$ are interior to the two fixed candidate intervals. At $-\gamma_0$ only the left interval occurs and at $\gamma_0$ only the right. For each fixed perturbation the compact maximizing graph on this parameter interval projects from the two regions onto two closed nonempty sets covering the interval. They intersect by connectedness. At any such crossing $\lambda$ must tend to zero along the subsequences above, since otherwise the limiting problem has just one winner. The least and greatest rescaled maximizers therefore tend to $b,b+L$. As the phase diameter is the offset diameter divided by $\ell_p$ and the normalization ratio tends to one, the diameters at all these crossings tend to $L$ in normalized units. This proves (5) by contradiction along subsequences. It does not require uniqueness of the crossing.
+
+# Counting separate intervals of switches
+
+Fix a nondegenerate closed $P\subset P_0$ and keep $L,\eta$ fixed. For each $j\in[N,2N]$ choose seeds $\rho$ spaced by $(2K+2)/j$ in the middle half of $P$, taking a full grid there. For sufficiently large $N$ depending on $P$, (5) produces at least $c_2 |P|j$ centers at each index, each within $K/j$ of its seed. At that index they have spacing at least $2/j$. The constant $c_2>0$ is independent of $P$. All centers have room in $P$ for intervals of length $e^{-2BN}$ centered there, and every aspect in each such interval has the switch from (5). Before any thinning we have at least $c_2|P|N^2$ centers counting multiplicities. Each test interval of length $t$ meets at most $O(N^2 t+N)$ centers by summing the spacing estimate at each index.
+
+## Uniform control of clustering across indices
+
+At a tuned center $r_j$ equation (7) implies
+$$
+ |T_{2,j}(r_j)-(n-j)|\ll e^{-\nu' j}
+ \tag{9}
+$$
+for some uniform $\nu'>0$. In fact $B_{p_*}'(z_j(p_*))=O(\epsilon^2)$ and the discarded first derivative is exponentially small by Section 2. The negative curvature bound of the truncated branch then places $z_j(p_*)$ within $O(e^{-\nu' j})$ of $\widehat y_j(p_*)$, reducing $\nu'$ as necessary. The derivative bound on $z_j-\widehat y_j$ gives $|p_*-\widehat p_j|=O(j^{-2}e^{-\nu' j})$. The derivative of $(Z-Y)/(p\ell_p)$ costs $O(j^2)$ and this quotient equals $n-j$ at alignment. This proves (9) without assuming $p_*$ itself is exceptional.
+
+We need a uniform form of the determinant bound in *Sparse exclusions*. Write $T_j=T_{2,j}$. On the chosen compact interval we have
+$$
+ T_j(r)=\lambda(r)j+\mu(r)+\frac{b_1(r)}{j}
+       +\frac{b_2(r)}{j^2}+\frac{b_3(r)}{j^3}+O(j^{-4}),
+ \qquad
+ b_1=\frac{(Z-Y)q_1}{\ell_0}.
+ \tag{10}
+$$
+Here $q_1$ is the first correction in (2) of *Sparse exclusions*, strictly negative there. All coefficients are continuous, $|b_1|$ has a positive lower bound, and the remainder is uniform. To verify uniformity, the retained summand bounds in Section 2 through order five and the strictly negative curvature give four bounded derivatives of $\widehat y_j(p)/\ell_p$ for $0\le p\le C/j$. At zero its first three derivatives and value have exponentially small errors from their limiting coefficients by geometric tails and implicit differentiation. Thus its cubic Taylor polynomial with limiting coefficients approximates it with error $O(p^4+e^{-\nu''j})$ uniformly. The center equation $p\ell_p(1+(\widehat y_j(p)/\ell_p)/j)=Y/j$ has derivative bounded below by $\ell_0/2$ for large $j$. Replacing the ratio by that polynomial gives an analytic implicit solution in $1/j$ with uniform Taylor estimates by compactness. The replacement changes the root by $O(j^{-6})$. Substituting gives (10) as in *Sparse exclusions*, Section 2.
+
+At any one aspect, the number of $j\in[N,2N]$ with $\|T_j\|<j^{-4}$ is bounded by a uniform constant. Indeed the smooth part in (10) as a function of a real index has half second derivative of fixed sign and magnitude between $c_3 N^{-3}$ and $c_4 N^{-3}$ on this range for large $N$, with $c_3,c_4>0$ independent of aspect. At any three hits the integer ordinates nearest $T_j$ have second divided difference differing from that for the smooth part by $O(N^{-4})$ since spacings are at least one. Thus the determinant with rows $(1,j,\operatorname{nint}(T_j))$ is nonzero. On a subinterval of length $\delta N$ it is at most $(c_4+o(1))\delta^3$ in absolute value, by the product of the three spacings and the mean value theorem for divided differences. Choose $\delta$ small enough that this is less than one. Integrality rules out triples in each such subinterval, giving the bound.
+
+Now in any interval of length $2N^{-6}$ containing centers, evaluate all their tests at the aspect of one of those centers. By (3) and (9) the errors from integers there are $O(e^{-\nu' N}+N^{-5})<j^{-4}$ for large $N$. The determinant bound applies, and the fixed-index spacing permits at most one center per index in that interval. Greedily select a center and discard all remaining ones within $N^{-6}$, repeating until exhausted. Only a bounded number are removed per selection. The retained centers have mutual distances at least $N^{-6}$, count $\gg |P|N^2$ and the previous local upper count. All constants may depend on the target and tolerance and the ambient compact interval, independently of $P$.
+
+## Completing (2)
+
+Choose a sequence $L_m$ in $(0,27/16)$ dense in every tail, for example successive repetitions of growing finite lists of rationals. Let $E_m$ consist of aspects in $P_0$ having an exceptional exponent in some $J_j$, $j\ge m$, with normalized diameter within $1/m$ of $L_m$. The preceding count with $N\ge m$ supplies the families in Section 1, with $C_m=2B$. Every aspect in the intersection realizes every limit in the closed interval by taking subsequences of targets and using $j\ge m$, which forces $p\to0$. The universal upper bound of *Full spectrum*, Section 2, rules out any other limit. Therefore $\bigcap_m E_m\subset\mathcal F\cap U$ when $P_0\subset U$. The lemma proves infinite measure even for $g_2$, completing (2). $\square$
