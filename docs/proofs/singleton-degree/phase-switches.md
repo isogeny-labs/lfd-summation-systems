@@ -173,3 +173,42 @@ $$
  z_j(p)=\widehat y_j(p).
 $$
 Indeed the difference has opposite signs at the endpoints and derivative $-Y/p^2-j\ell_p'-\widehat y_j'(p)$ bounded above by a negative constant times $j^2$. At each exceptional exponent the difference is $O(\exp(-\gamma j))$ by the localization theorem, reducing $\gamma$ further if necessary. This proves the asserted window by the mean value theorem. In particular the exceptional set has outer Lebesgue density zero at the origin by summing these lengths for $j$ at least a constant times the reciprocal of the tested radius.
+
+# Scope and checks
+
+These results concern the scalar maximum, at spacing $\ell_p$ with $\tau=p$ and $\beta=0$. The smallness thresholds depend on the fixed nondegenerate rectangle and are existential. Base four has a unique maximizing phase for sufficiently small positive $p$ by *Maximum width over all phases*. In base two, (3) proves at least two maximizing phases for some exponent per large index. It does not give the exact number of maximizing phases or exceptional exponents in each interval. The upper bound (6) alone supplies no matching lower bound on phase separation.
+
+For the translated model assume irrational $\sigma$, fixed $s>0$, $h>0$, the gauges $g(r)=r^p L(1/r)$ of *Exact supremum of suppressed interval widths* and both of its arithmetic tests. For convergents $m'/Q$, set $l_Q=Q^{-1/p}$, $U=l_Q/|\sigma-m'/Q|$ and let $P_Q$ be the peak of the grouped maximum. The tests are
+$$
+ \sum_{Q:\,U^{-p}\le a_0} L(1/l_Q)=\infty\quad(a_0>0),\qquad
+ \sum_{Q:P_Q>h/2} Qg(l_Q\min(1,U^{-(1-2p)}))<\infty .
+$$
+A positive height is suppressed for a fixed first sequence $\eta$ if the exact level set in fixed second shifts $\xi$ for the limsup of
+$$
+ R^{-\beta}\left(R^3\Pr(X_{\eta_N,\xi}\le L_b+s/R)-c_b s^3\right),
+ \qquad R=(\lambda_0 b^N)^{1/(3-2\tau)}
+$$
+has finite Hausdorff $g$-measure on some nonempty open arc. The probability uses logarithmic sampling of the outer scale in the block. The greatest normalized width $\ln(H/h)/p$ for which some one first sequence suppresses the entire interval $(h,H)$ is the minimum of $D_p(\ell_p,t)$ over the compact divergent phase set. Thus at a switch even a phase set consisting of the two different maximizing phases gives the scalar maximum. This describes a choice of phase data, distinct from counting first sequences or second shifts.
+
+For $L=1$ one can prescribe those two classes as an abstract limit set by the continued fraction construction of *Stability rates*. In the phase coordinate $c_0-\ln Q/(p\ell_p)$ modulo one, alternate targets $t$ and round the next partial quotient to put $Q'$ within $Q/2$ of $\exp(p\ell_p(k+c_0-t))$ for an integer $k$ large enough that this target exceeds $2Q^{Q+1}$. The phase errors tend to zero, and the growth implies both tests. This illustration is conditional at each fixed exponent and rotation. It does not establish the arithmetic type of either actual optimizer or independent control over slope and geometry.
+
+Independent uniform first shifts almost surely have no suppressed heights under the divergence test by *Exact positive heights*. Infinite local gauge measure does not specify membership for an individual shift. The original recursion uses both shifts zero and shares the corresponding normalized limsup by *Dual sums*. No equidistribution on the prescribed orbit is assumed.
+
+## Reproducibility
+
+With Python 3.10 or later and assertions enabled, run
+
+    python3 verify_phase_maximum.py | diff - phase-maximum-checks.txt
+    python3 verify_phase_switches.py | diff - phase-switches-checks.txt
+
+For each rectangle with sides $1,i$ for $1\le i\le64$ and $u=10^{-16},10^{-20},10^{-24}$, the second checker brackets the decreasing inverse $x_+(Y+u)-c$ by evaluating $f$ at displacements using lower and upper enclosures of $A_c u$ plus respectively $0.999$ and $1.001$ times the corresponding enclosures of the fractional term in (1). It uses integer square roots and $1-u\le\exp(-u)\le1-u+u^2/2$. It also tests the two integral bounds from (9) on 3,632 intervals and the algebra of the inversion in (10) on 720 rational parameter choices. The infinite switching result and localization follow from the proofs, independently of resolving exponentially close phases numerically.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ and the approximation parameter $U$ are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
