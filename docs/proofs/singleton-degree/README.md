@@ -397,3 +397,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [A gauge test for full-spectrum aspects](spectrum-gauges.md) gives a series criterion for zero or infinite Hausdorff measure above the coincident aspect. It treats critical iterated logarithms and derives the modified test for gauges lacking the ratio condition. Independent review is pending.
 
     python3 verify_spectrum_gauges.py | diff - spectrum-gauges-checks.txt
+
+[Full spectrum with two lower thresholds](two-thresholds.md) extends the full diameter spectrum and the Hausdorff gauge test to every open interval of aspects greater than one. It does not settle the spectrum of the square or the coincident aspect individually. Independent review is pending.
+
+    python3 verify_two_thresholds.py | diff - two-thresholds-checks.txt

@@ -1,6 +1,6 @@
 # Separating two sequences of thresholds
 
-Use the base-two rectangle notation of *A gauge test for full-spectrum aspects*, now on $1<r<r_0$. In this range $0<Z_2<Z_1<Y$ since $f(r)>1>f(1+r)$ and the peak lies above $f(r)$. We use the two coordinates
+We extend the full phase diameter spectrum and its Hausdorff measure test to every open interval of aspects greater than one. Use the base-two rectangle notation of *A gauge test for full-spectrum aspects*, now on $1<r<r_0$. In this range $0<Z_2<Z_1<Y$ since $f(r)>1>f(1+r)$ and the peak lies above $f(r)$. We use the two coordinates
 $$
  x(r)=1-Z_2/Y,\qquad y(r)=1-Z_1/Y.
 $$
@@ -57,7 +57,7 @@ $$
 $$
 Here $\mathcal M(r,p)$ denotes the globally maximizing phases, using shortest circular distance. An exponent is exceptional when this diameter is positive. Define $\mathcal F$ on all $r>1$ by requiring that the set of limits of $\mathcal D(r,p)$ along sequences of exceptional $p\to0$ be $[0,27/16]$.
 
-**Theorem.** In every nonempty open $U\subset(1,\infty)$, $\mathcal F\cap U$ contains a relatively dense $G_\delta$ set and has Hausdorff dimension zero. For every continuous nondecreasing gauge $g$ near zero with $g(0)=0$ and $g(t)>0$ for small positive $t$, put
+**Theorem.** In every nonempty open $U\subset(1,\infty)$, $\mathcal F\cap U$ contains a dense $G_\delta$ subset of $U$ in its relative topology and has Hausdorff dimension zero. For every continuous nondecreasing gauge $g$ near zero with $g(0)=0$ and $g(t)>0$ for small positive $t$, put
 $$
  g_*(t)=t\inf_{0<u\le t}g(u)/u .
 $$
@@ -248,3 +248,33 @@ For each fixed aspect other than $r_0$, *Switching*, Sections 3–4, puts every 
 Hence a full-spectrum aspect in these compact intervals must fail one of the tests infinitely often for some $\tau=1/k$, $k$ a positive integer. The derivative bounds and monotonicity cover each failing set by $O(j)$ intervals of length $O(e^{-\tau j}/j)$. When $\sum jg(e^{-j})$ converges, so does $\sum jg(e^{-\tau j/2})$ by dyadic grouping as in *A gauge test*, Section 1. The tail covers give zero measure. The argument above $r_0$ is the same as in that paper. Countably many compact intervals suffice after omitting the countable critical sets and $r_0$, which cost zero for every gauge in the theorem. Taking $g(t)=t^s$ for each $0<s\le1$ proves the dimension assertion.
 
 Finally $g_*\le g$ and $g_*(s)\le g_*(t)\le(t/s)g_*(s)$ for $0<s<t$, by splitting the infimum at $s$. Thus $g_*$ is continuous and either zero near zero or a positive gauge satisfying the ratio condition. On the line $\mathcal H^{g_*}\le\mathcal H^g\le2\mathcal H^{g_*}$ by splitting interval hulls of diameter $t$ into at most $2t/u$ pieces of length at most $u$ and taking the infimum with summable errors. This includes the zero case. Applying both estimates with $g_*$ proves (2). $\square$
+
+# Verification and interpretation
+
+## Reproduction
+
+Use Python 3.10 or later with assertions enabled in the proof directory.
+
+    python3 verify_diameter_spectrum.py | diff - diameter-spectrum-checks.txt
+    python3 verify_spectrum_gauges.py | diff - spectrum-gauges-checks.txt
+    python3 verify_two_thresholds.py | diff - two-thresholds-checks.txt
+
+The last script uses the rational model $H(x)=x^2$, $q_0=1/7$ on $[1/4,3/4]$ to test the grid operations. It computes the exact union of deleted intervals at $N=128,256,512,1024$ and rounds down only for the reported fractions. It checks 1,413 Dirichlet witnesses satisfying both tests and 5,988 endpoint perturbations of the second quotient. These are model checks of the inequalities. For the actual rectangle curve the proof uses the nonvanishing analytic determinant in Section 1 and the uniform estimates of Section 4.
+
+## Scope
+
+Equation (2) concerns the aspect variable of the scalar problem at $\tau=p$, $\beta=0$. It gives a local measure law and a category conclusion without identifying the aspect or arithmetic type of either actual optimizer. Infinite local measure does not imply membership of any given aspect. We have not determined exact multiplicity at all excluded indices. The result uses no distribution assumption for the prescribed block orbit.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at the constructed switches. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
