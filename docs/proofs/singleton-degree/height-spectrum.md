@@ -156,3 +156,40 @@ $$
 for all sufficiently short intervals $A$. Indeed at the first branching met by $A$, children met have length at most $|A|$ by disjoint triples. Only the first layer met can contribute enlarged lengths above $|A|$, with boundedly many of these by disjointness and each at most $g(|A|)$. Smaller enlargements cost at most $3M|A|$ together. Dividing by $S_P$ and multiplying by $\nu(P)$ gives the bound by monotonicity of $g(r)/r$ when $|A|<|P|$, using its divergence if $P$ is the root. Otherwise the parent mass suffices. If there is no branching the mass is zero.
 
 Every limit point avoids every fixed exclusion: later intervals avoid the earlier exclusions and the constructed intervals are closed and nested along a branch. Since $t_d\to h$, the limsup is at most $h$. The witnessing child at generation $j$ ensures $M_Q>h-\epsilon_j$ at a strictly increasing sequence of denominators. Thus the limsup equals $h$. Summing the mass estimate over fine covers yields a lower bound proportional to $K_0$ for the Hausdorff gauge measure in the given arc. This proves (3) since $K_0$ is arbitrary. $\square$
+
+# Simultaneous suppression and conditional examples
+
+For comparison suppose the series (3) of *Worst-case gauge law* converges at a cutoff $0<\epsilon<h_0$. Namely, with $P_Q=\sup_\xi M_Q(\xi)$ and $\alpha=1-2p$, suppose
+$$
+ \sum_{P_Q>h_0-\epsilon} Q g(l_Q\min(1,U^{-\alpha}))<\infty .
+ \tag{6a}
+$$
+Then **one** first sequence gives $\mathcal H^g(E_\eta(h))=0$ for every $h$ in some open interval about $h_0$. Indeed Section 4 there constructs a placement whose cover of $h_0-e<M_Q<h_0+e$ costs a summable amount for some $0<e<\epsilon$, using the two final edges of an alternating placement when $U$ is large. A single null limsup of covers contains all these level sets, since any limsup strictly in the interval requires infinitely many visits to it. No union bound over uncountably many heights is taken. In contrast (3) rules out suppressing all heights even on one full range $[H,KH]$ under (2).
+
+Here are examples of how the arithmetic conditions separate. They describe conditional implications for the fixed geometries, without assigning a continued fraction expansion to either optimizer. Put $a=1/p$. If $Q'$ is the next convergent denominator, then
+$$
+ \frac{Q^{a-1}}{Q'+Q}<u_Q^{1/p}<\frac{Q^{a-1}}{Q'} .
+$$
+
+* For $L=1$ condition (2) is exactly $\liminf_Q u_Q=0$. If $Q'\asymp Q^{\nu-1}$ for fixed $\nu>a$, then $U\asymp Q^{\nu-a}$, so (2) holds but the terms in (6a) are $O(Q^{-p\alpha(\nu-a)})$, summable even without restricting the peaks. For each chosen $h_0$ an open interval around it can therefore be suppressed, possibly with different first sequences for different choices of $h_0$. At the same time every sequence has the closed set in (3). This denominator growth can be realized for an abstract slope by taking partial quotients $\lfloor Q^{\nu-2}\rfloor$ after a finite prefix.
+* For a gauge refinement take $L(x)=(\ln\ln x)^{-\theta}$ near infinity with $\theta>0$ in the preceding example. Since $\ln Q'=(\nu-1)\ln Q+O(1)$ and $\nu-1>1$, the logarithms of the denominators are bounded above and below by positive multiples of $(\nu-1)^n$ at index $n$, by iteration after a sufficiently large prefix. Thus $w_Q\asymp n^{-\theta}$. Condition (2) holds exactly for $\theta\le1$. For larger $\theta$ the total series converges and all positive heights have zero gauge measure. The open interval construction remains applicable throughout the divergent range.
+* In the other direction, for $L=1$ and $Q'\asymp n Q^{a-1}$ at index $n$, we have $U\asymp n$ and $u_Q\to0$. Every fixed height cutoff is eventually exceeded by the peaks, as follows also from (1). The terms of the worst-case series are comparable to $n^{-p\alpha}$ and their sum diverges. Thus *Worst-case gauge law* gives infinite local measure at **every** positive height for every first sequence. The arithmetic example uses partial quotients $\lfloor n Q^{a-2}\rfloor$.
+
+Under (2) the independent uniform first shifts of *Exact positive heights* yield infinite local measure at all positive heights on a single probability-one event: on the divergent subsequence $P_Q\to\infty$, so every peak cutoff series in that result diverges. This is separate from (3), which applies to each prescribed sequence but allows the closed set to depend on it. The second shifts in the exact level sets are exceptional choices. No measure conclusion decides the limsup at the original pair of zero shifts. At that pair the original recursion and the translated model have the same normalized limsup by *Dual sums*. For rational slope every positive height has zero measure under these gauges by the fixed denominator cover in *Exceptional fixed translations*. No equidistribution assumption on the admissible orbit enters any of the assertions.
+
+# Checks and scope
+
+Run with Python 3.10 or later and assertions enabled.
+
+    python3 verify_worst_heights.py | diff - worst-heights-checks.txt
+    python3 verify_height_spectrum.py | diff - height-spectrum-checks.txt
+
+The second checker uses exact rational arithmetic for 27 scaling identities, nine geometric truncations, 80 finite cutoff steps and the packing constants. The infinite schedule, absolute continuity and measure transfer are established by the proofs. We do not optimize $c$ or $K$, or assert that the closed set contains an interval.
+
+The outer scale is sampled logarithmically inside each block. The symbol $U$ here denotes a rational approximation parameter. The exponents $\tau,\beta$ above are separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.

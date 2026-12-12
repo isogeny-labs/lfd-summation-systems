@@ -329,3 +329,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Worst-case gauge law for exact heights](worst-heights.md) proves a necessary and sufficient series condition for infinite local gauge measure under every prescribed first sequence. Alternating placements attain the matching upper cover and give the minimum dimension at each fixed positive height. Independent review is pending.
 
     python3 verify_worst_heights.py | diff - worst-heights-checks.txt
+
+[Simultaneous height spectrum for one translation sequence](height-spectrum.md) gives a necessary and sufficient divergence condition for unbounded heights with infinite local gauge measure. For each first sequence a relatively closed set of such heights occupies a positive fraction of every multiplicative range [H,KH] for a fixed K. Independent review is pending.
+
+    python3 verify_height_spectrum.py | diff - height-spectrum-checks.txt
