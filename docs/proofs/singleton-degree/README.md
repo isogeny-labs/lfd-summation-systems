@@ -377,3 +377,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Coincident breakpoints and the switch constant](coincident-switches.md) gives a specific rectangle where the leading gap on a density-one set of indices is about 82.2 percent of the generic prediction. It proves exact multiplicities on those indices and certifies the ratio by rational bounds. Independent review is pending.
 
     python3 verify_coincident_switches.py | diff - coincident-switches-checks.txt
+
+[Sparse exclusions for every rectangle](sparse-switches.md) bounds the number of indices outside the sharp base-two switch theorem by a constant per doubling for every fixed finite aspect. It treats the square and the coincident aspect, and shows that every noncoincident rational breakpoint ratio passes its test eventually. Independent review is pending.
+
+    python3 verify_sparse_switches.py | diff - sparse-switches-checks.txt
