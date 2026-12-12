@@ -187,3 +187,28 @@ $$
  \Pr_U\big(F_b(\Lambda U)\le L_b+s/R\big)=c_b s^3 .}
 $$
 Almost-everywhere convergence in the translation variable does not imply convergence at zero. The upper limit for that particular orbit remains conditional on its signed approaches to resonance when uniform convergence is unavailable.
+
+# Critical examples, checks and scope
+
+For illustration the three critical behaviors can all occur for abstract irrational slopes. Starting after a finite continued fraction prefix, at step $n$ choose the next partial quotient to be
+$$
+ \left\lfloor q_n^{1/\tau-2} f_n\right\rfloor,\qquad
+ f_n=1/n,\quad 1,\quad\text{or}\quad n
+$$
+using one of the three rules throughout and increasing the prefix if needed. Since the denominators grow at least exponentially, the recurrence gives $q_{n+1}/q_n^{1/\tau-1}\sim f_n$. The convergent error bounds give approximation exponents tending to $1/\tau$, and no other fractions can improve the limsup by Legendre's theorem. This illustrates the three alternatives at the same exponent. It does not identify the slope of either optimizer.
+
+Run with Python 3.10 or later and assertions enabled.
+
+    python3 verify_dual_gap.py | diff - dual-gap-checks.txt
+    python3 verify_exceptional_translations.py |
+        diff - exceptional-translations-checks.txt
+
+The new checker tests the Hausdorff covering exponent in 90 rational examples, signed grid distances in 2,797 examples including endpoint ties, and 12 synthetic continued fraction steps at $\tau=1/54$. These check arithmetic. The dimension statements use the infinite constructions above.
+
+The probabilities sample the outer scale logarithmically inside a block. The exceptional sets concern a single translation reused on all blocks for a prescribed first shift. The uniform supremum may choose a different translation for every block. No equidistribution on the admissible block orbit is assumed. The exponent $\tau$ and rational denominator $d$ above are independent of the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.

@@ -309,3 +309,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Dual sums for the deterministic minimum gap](dual-gap.md) transforms the threefold differences on noncentral lines and uses the nonzero fourth derivative of the dual phase. The sharp probability expansion has absolute error O(R^(−1/10000)) after normalization for 0 ≤ τ ≤ 1/54. The minimum gap is o(Λ^(−27/80)). Independent review is pending.
 
     python3 verify_dual_gap.py | diff - dual-gap-checks.txt
+
+[Exceptional fixed translations of the sharp lower tail](exceptional-translations.md) classifies uniform convergence for irrational slope, determines the Hausdorff dimensions of exact positive growth levels and proves the original lower limit for both arithmetic types. It treats the critical approximation exponent and zero-growth failures separately. Independent review is pending.
+
+    python3 verify_exceptional_translations.py | diff - exceptional-translations-checks.txt
