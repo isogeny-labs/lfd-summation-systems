@@ -293,3 +293,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [One-shift covariance by bilinear sums](bilinear-covariance.md) uses product shifts and a range of Taylor coefficients to prove scaled covariance agreement when μ tends to infinity and log μ = o(H^(3/2)), H = log(1/ε). Both slope cases and the bounded critical transition are included. Independent review is pending.
 
     python3 verify_bilinear_covariance.py | diff - bilinear-covariance-checks.txt
+
+[Deterministic cube-root lower tail](cube-root-tail.md) gives the normalized mass for both translations prescribed at the cube-root scale, including zero shifts in the original recursion. The rational correction is nonnegative. On every prescribed block the minimum gap is o(Λ^(−1/3)) in the limit. Independent review is pending.
+
+    python3 verify_cube_root_tail.py | diff - cube-root-tail-checks.txt
