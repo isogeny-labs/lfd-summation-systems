@@ -169,3 +169,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Integer cutoff switches and the second order residual](switches.md) computes the squared distance term in the residual for adjustable towers. It proves a unique switch of consecutive large cutoffs and gives interval bounds for the phase shift and amplitude. Independent review is pending.
 
     python3 verify_switches.py | diff - switches-checks.txt
+
+[Limiting gaps for the original field recursion](recursion.md) identifies the full interval of limits with geometrically spaced Poisson means. It derives the lower endpoint by simultaneous phase approximation, bounds the truncation error and compares the two trace classes. Independent review is pending.
+
+    python3 verify_recursion.py | diff - recursion-checks.txt
