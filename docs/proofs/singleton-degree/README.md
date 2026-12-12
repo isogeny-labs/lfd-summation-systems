@@ -429,3 +429,8 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Sharp multiplicity for independently placed contacts](nested-ties.md) proves that for each fixed k, all sufficiently large prescribed weights admit a unique tuning with k+2 nondegenerate global maxima in the free fractional model. It gives an analytic rescaling and a nonsingular system of value differences. Realization on the original mesh remains open. Independent review is pending.
 
     python3 verify_nested_ties.py | diff - nested-ties-checks.txt
+
+[Uniform threshold for all contact counts](uniform-ties.md) proves a unique full tie for every finite number of independent contacts with weights at least 128, with contraction factor at most 1/32. The checker includes a certified 128-contact example. The result concerns the free model. Independent review is pending.
+
+    python3 verify_uniform_ties.py | diff - uniform-ties-checks.txt
+    python3 verify_uniform_ties.py --csv uniform-ties.csv

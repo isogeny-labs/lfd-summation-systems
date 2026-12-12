@@ -1,4 +1,4 @@
-We consider the independent fractional model of *Sharp multiplicity for independently placed contacts*. We begin by locating every possible full tie in one explicit box, uniformly in the number of contacts.
+For any finite number of independently placed contacts, weights of at least 128 guarantee a unique tuning that attains the maximum possible count of global maxima. We give an iteration with contraction factor at most $1/32$ and certify the errors in four examples, including one with 128 contacts.
 
 # A dimension-independent enclosure
 
@@ -156,3 +156,46 @@ $$
 The same argument gives log error at most $6i\delta$ for $b_i=P_{i-1}^2 s_i q_i^2$. For the absolute position at stage $i$, including the negative maximum at stage $k$, the bound is $(6i+15)\delta$ by $|v|>2/5$. These error estimates assume the formulas at the candidate are evaluated exactly, or enclosed with their own interval errors.
 
 Finally $\left|\log(3q_i)\right|\le37\epsilon$ by (2) and integration from the corner. Replacing $P_i$ by $Q_i=\prod_{j=1}^i(4s_j/9)$ can therefore cost up to $37i\epsilon$ in the log of the scale, and $74i\epsilon$ for its square. Keeping $P_i$ exact avoids using a fixed-dimension relative asymptotic in a regime where that estimate need not be small.
+
+# Reproducible construction
+
+Run with Python 3.10 or later and assertions enabled in the proof directory. The second checker imports the rational interval arithmetic of the first.
+
+    python3 verify_nested_ties.py | diff - nested-ties-checks.txt
+    python3 verify_uniform_ties.py | diff - uniform-ties-checks.txt
+    python3 verify_uniform_ties.py --csv uniform-ties.csv
+
+The CSV records $A_i$, $v_i$ and the final $l$ in normalized coordinates, with $W_i$ in row $i\ge1$. The certificates apply to the full precision values, before rounding for display. For example, the 128-contact case takes $W_i=2^{7+(17(i-1)\bmod58)}$ and yields $A_0$ approximately $-0.50000226041827149205$.
+
+The code proposes slopes by twelve decimal iterations using Newton updates for the critical positions. The certificate evaluates these candidates independently by rational intervals with outward rounding to multiples of $2^{-320}$, including integer square root bounds. To avoid division by tiny powers it uses
+$$
+ \begin{aligned}
+ \frac{U_i(v)}{v^2}
+ &=t_i\frac{U_{i-1}(t_i^2v)}{(t_i^2v)^2}
+   +\frac{4(w+1/2)}{3(1+w)^2},\\
+ \frac{U_i'(v)}v
+ &=t_i\frac{U_{i-1}'(t_i^2v)}{t_i^2v}+\frac2{1+w},
+ \qquad w=\sqrt{1-16s_i v/9}.
+ \end{aligned}
+$$
+The quotients use their continuous limits at zero. After twelve levels the remaining history is enclosed by (1), including the corresponding curvature bound. The proposal may replace this history by a quadratic, but the certificate includes the entire remainder.
+
+For each proposed position in its bracket, an upper bound $e$ on the absolute critical point residual puts the exact critical point at the proposed slopes within $5e$ by the curvature bound. The critical value increases by at most $5e^2$ since the derivative decreases. The resulting intervals bound the exact normalized tie residual and hence $\delta$. The four test vectors have $1,2,16,128$ contacts. Each has certified slope error below $2^{-120}$ and normalized position error below $6\cdot2^{-120}+2^{-124}<2^{-117}$. The printed slope summaries use fewer digits. The analytic argument supplies the threshold for all dimensions and all the allowed weight vectors.
+
+## Scope
+
+This theorem applies to independently placed contacts. The numerical examples use the same model. They do not establish a tuning on a specified mesh, or four maximizing phases at a fixed rectangle aspect. The original scalar problem at $\tau=p$, $\beta=0$ retains the restrictions in *Global phase multiplicity and nested scales*. Full spectrum for the square and the number of exceptional exponents in a mesh window are separate questions. No aspect or arithmetic type is assigned to either actual optimizer. No equidistribution is assumed on an admissible block orbit. The contact count $k$ is unrelated to the dimension parameter below.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Write $\mathcal M(r,p)$ for the set of maximizing phases. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at any exceptional exponent. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
