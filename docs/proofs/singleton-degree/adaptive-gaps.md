@@ -1,4 +1,4 @@
-A phase gap can vanish on the scale of *Positive gap profiles at exceptional exponents* while the two extreme positions stay separated on a smaller scale. We study this possibility by using the curvature from lower levels that remain active at the greatest maximizing position.
+At an exceptional exponent, at least two phases maximize the scalar objective. We use the curvature from lower levels that remain active at the greatest maximizing position to rescale their offsets. On this scale, the extreme positions can coalesce only at $9/16$. Away from that threshold the gap formula has relative error $O_r(p)$ on each fixed separated range.
 
 # Localization on the smaller scale
 
@@ -205,3 +205,36 @@ If $\alpha_p<\alpha_*$ compare $u_+$ with $L$ to obtain $(\alpha_*-\alpha_p)(u_+
 For the left positions first consider $B\le L_0$ or $B$ just above $L_0$, say $B\le L_0/2$. Then all such $u$ are negative eventually and $H'\ge1$ there. Write $\alpha_0=H(L_0)$. When $B\le L_0$, (5) gives $H(u)\ge\alpha_0-O_{r,\epsilon}(p)$, bounding $u$ from below by $L_0-O_{r,\epsilon}(p)$. If $u>L_0$ all penalties vanish and the reverse bound follows. When $L_0<B\le L_0/2$, (9) bounds $u$ below by $B-O_r(e^{-\nu/p})$. If $u>B$, stationarity implies $H(u)=\alpha_*+O_{r,\epsilon}(p)\le\alpha_0+O_{r,\epsilon}(p)$ since $R(B)$ decreases and $H$ increases on the right branch. Thus $u\le L_0+O_{r,\epsilon}(p)$ in this case, which suffices.
 
 On the remaining compact range $L_0/2\le B\le h-\epsilon$, if nonempty, $\alpha_*-H(B)$ is strictly negative by the active boundary derivative in *Positive gap profiles* and bounded away from zero. No left maximizing position can be at or above $B$ for small $p$, since (10) places it close to $B$ and the sum of penalties in the derivative vanishes there. Now (9) gives the required estimate below $B$. This proves both position bounds and hence (11). $\square$
+
+# Exact checks and scope
+
+Run with Python 3.10 or later and assertions enabled in the proof directory.
+
+    python3 verify_gap_profiles.py | diff - gap-profiles-checks.txt
+    python3 verify_adaptive_gaps.py | diff - adaptive-gaps-checks.txt
+
+The new checker constructs 192 model examples with a finite penalty approaching the inflection regime. Take $0<s<3/4<t$, $l=s^2$, $t'=t^2$, $\alpha=t'-3t/2$, $d=0$. The code takes $t$ slightly below the square root of the model right position for boundary $l$. It verifies positivity of $F=H(l)-\alpha$ and $V=\Phi_\alpha(l)-\Phi_\alpha(t')$. Define
+$$
+ e=3V/(2F),\qquad B=l+e,\qquad \lambda^2=4F^2/(9e).
+$$
+Thus $\Psi(u)=\Phi_\alpha(u)-\lambda(B-u)_+^{3/2}$ with $\lambda>0$ has equal stationary values at $l,t'$. The checker verifies $l<B<h<t'$, $\Psi'(0)>0$, $\Psi''(l)<0$ and $\Psi'(B)<0$, the last using the tangent upper bound for $\sqrt B$ at $l$. These suffice for a global tie. On the negative axis $\Psi'$ is decreasing toward its positive value at zero. On $(0,B)$ the second derivative decreases strictly, forcing $\Psi'$ to be positive before $l$ and negative after it. On $[B,h]$ convexity leaves only endpoints as candidates. On $[h,\infty)$ the unique maximum is at $t'$, beating $h$, and $l$ beats $B$.
+
+For 2,880 further comparisons the checker uses $\gamma=m^2$, $\sqrt{\gamma-u}=m+i/(4m)$ and $a=3\lambda/(4m)$ with $i=\pm1,\pm4$. It checks the derivative change against $-au$ and the value change after subtracting its affine part against $-au^2/2$, with respective errors at most $a/\gamma$ and $2a/\gamma$ on this grid. The synthetic scales include $D=2^{800}$. These checks use rational arithmetic, including squared identities with sign tests. The proof of (5) treats general offsets.
+
+## Scope
+
+The theorem is scalar at $\tau=p$, $\beta=0$. The branch selection in (1) uses the greatest maximizing position. The result describes the conditional geometry and gives no independent method to locate an exceptional exponent or predict which contacts are active. The synthetic checks do not show that any prescribed parameters occur for a fixed aspect. We give no finer rate at the inflection, no exact count of maximizing positions at finite indices and no decision about full spectrum for the square. No aspect or arithmetic type is assigned to either actual optimizer. No equidistribution is assumed for an admissible block orbit.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Write $\mathcal M(r,p)$ for the set of maximizing phases. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at any exceptional exponent. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
