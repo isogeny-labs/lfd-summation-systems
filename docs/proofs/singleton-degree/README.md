@@ -217,3 +217,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Higher-order terms of the sharp density modulus](next-terms.md) proves that a unique pair at the sixth and seventh price contact attains both moduli at every sufficiently small distance. It certifies the positive linear term and negative term of order three halves, proving that the corrected derivatives have optimal exponent one half. Independent review is pending.
 
     python3 verify_next_terms.py | diff - next-terms-checks.txt
+
+[Sharp modulus of the corrected density derivatives](derivative-modulus.md) finds eleven centers for ratio two and ten for ratio four. Ten contributions arise when a switch meets a vertical maximum on another level. The sixth and seventh price contact still uniquely determines the moduli for sufficiently short distances. Independent review is pending.
+
+    python3 verify_derivative_modulus.py | diff - derivative-modulus-checks.txt

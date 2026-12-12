@@ -17,9 +17,9 @@ P = iv(".5652701123"), iv(".3104185332")
 
 def table(q, x, n, h=6):
     """Taylor coefficients in q and x of F_h, or of R_6 if h is zero."""
-    assert n <= 8 and h in (0, 6, 7)
-    q.inside(".552", ".580")
-    x.inside(".289", ".331")
+    assert n <= 8 and h in (0, 5, 6, 7, 8, 9)
+    q.inside(".535", ".595")
+    x.inside(".278", ".345")
     a = [[TAIL8]*(n+1-i) for i in range(n+1)]
     for k, (t, e, p) in terms(q, x).items():
         if k < (-h+1 if h else -6):
