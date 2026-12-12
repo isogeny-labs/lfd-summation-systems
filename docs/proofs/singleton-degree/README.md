@@ -341,3 +341,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Sharp order of suppressed interval widths](interval-width.md) bounds the logarithmic width of an entire suppressed interval by a constant times p under divergence at every cutoff. A matching construction assumes summability at half the chosen central height. The numerical certificates concern the scalar inequality on one geometric progression. Independent review is pending.
 
     python3 verify_interval_width.py | diff - interval-width-checks.txt
+
+[Exact supremum of suppressed interval widths](phase-capacity.md) proves that for sufficiently small p under both arithmetic tests, the maximum normalized width equals the minimum scalar root over phases of divergent weight. One sequence attains the open interval and both endpoints survive for every attaining sequence. The smallness threshold is existential. Independent review is pending.
+
+    python3 verify_phase_capacity.py | diff - phase-capacity-checks.txt
