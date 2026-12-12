@@ -443,3 +443,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Endpoint profiles and the shift suspension](endpoint-profiles.md) classifies all endpoint magnifications for bounded weights in the infinite independent model. The derivative recovers the full indexed sequence and phase, including repeated weights. The checker certifies periodic examples by bounding the infinite past. Independent review is pending.
 
     python3 verify_endpoint_profiles.py | diff - endpoint-profiles-checks.txt
+
+[Logarithmic laws of endpoint profiles](profile-laws.md) classifies logarithmic sampling limits for bounded independent weights. Every nonempty compact connected family of invariant laws occurs for some sequence with the full bilateral limit set. The checks certify the unequal time fractions in a two-symbol example. Independent review is pending.
+
+    python3 verify_profile_laws.py | diff - profile-laws-checks.txt
