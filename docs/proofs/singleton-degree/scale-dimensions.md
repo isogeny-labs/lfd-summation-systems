@@ -87,3 +87,54 @@ $$
  \le e^{15D\delta} r^\delta .\tag{5}
 $$
 These bounds hold also at $r=1$. The number of stopping cylinders is therefore comparable to $r^{-\delta}$. Distinct stopping cylinders have mutual distances greater than $r$, so every dense subset has both box dimensions equal to $\delta$.
+
+# Joint prescriptions
+
+Use *Dimensions of joint realization sets*. Let $Z\subset X$ be nonempty, compact, shift invariant and internally chain transitive. Let $K$ be a nonempty compact connected family of invariant profile laws supported on the profile suspension $Y_Z$. Write $C=\mathcal L^{-1}(K)$ for the shift laws obtained by undoing the roof weighting of *Logarithmic laws*. Let $E$ consist of one-sided sequences in $A$ with bilateral limit set $Z$ and logarithmic sampling cluster set $K$.
+
+**Theorem.** In the endpoint scale metric,
+$$
+ \dim_H E=\inf_{\mu\in C}\frac{h_\mu}{\lambda(\mu)},\qquad
+ \dim_P E=\sup_{\mu\in C}\frac{h_\mu}{\lambda(\mu)},\qquad
+ \underline{\dim}_B E=\overline{\dim}_B E=\delta . \tag{6}
+$$
+One compact subset attains both of the first two dimensions.
+
+**Upper bounds.** The ambient realization theorem gives a sequence using symbols in $A$. Modifying any finite prefix preserves both prescriptions, since the empirical shift laws and bilateral limit set are unchanged. Thus $E$ is dense, proving the box claims by (5).
+
+Let $\pi_u$ be the uniform law on the translates of the periodic repetition of $u$. Its prefix cluster set along every member of $E$ is $C$, by the finite-window comparison of *Dimensions*. By (1),
+$$
+ |-\log R(u)-|u|\lambda(\pi_u)|\le D.
+$$
+For $\mu\in C$ and $s>h_\mu/\lambda(\mu)$ choose $\epsilon>0$ with $h_\mu+\epsilon<s(\lambda(\mu)-\epsilon)$. By the counting lemma of *Dimensions* and continuity of the roof, there is a neighborhood $U$ of $\mu$ such that for large $n$
+$$
+ \sum_{|u|=n,\ \pi_u\in U} R(u)^s
+ \le \exp\big(sD+n(h_\mu+\epsilon-s(\lambda(\mu)-\epsilon))\big).
+ \tag{7}
+$$
+These cylinders cover $E$ infinitely often. Summing over all lengths beyond a threshold gives a vanishing Hausdorff cost. Taking the infimum gives the first upper bound.
+
+For $s$ greater than the supremum in (6), cover $C$ by finitely many neighborhoods as in (7). The prefix laws of each member of $E$ eventually remain in their union by compactness. Split $E$ into countably many sets according to a threshold after which this holds. At sufficiently small $r$ for a fixed threshold, all stopping cylinders meeting that set have laws in the union by (4). Their total $s$ cost is bounded by summing the finitely many geometric tails in (7). Each costs at least $(cr)^s$, so their number is $O(r^{-s})$. The upper box bound on each set and countable stability of packing dimension give the second upper bound.
+
+**Lengths and masses in the lower construction.** Write $\alpha_-,\alpha_+$ for the first two right sides in (6). The ratio is upper semicontinuous since entropy is the infimum of continuous normalized block entropies and the mean roof is continuous and positive. Use the compact family construction of *Dimensions* with the following choices.
+
+* Choose $\mu_k\in C$ approaching all of $C$ along subsequences, with consecutive distances tending to zero and a maximizer of the **ratio** repeated infinitely often. The tours of successive finite nets in that proof allow any prescribed anchor in $C$.
+* At stage $k$ use $R_k$ copies of a family of $b_k$ distinct words of length $l_k$, read from anchored closed chains with error below $1/k$. Each chain visits a $1/k$-net of $Z$ and has mean law within $1/k$ of $\mu_k$ in the weak metric of *Dimensions*. The counting construction gives $\log b_k\ge l_k(h_{\mu_k}-1/k)$.
+* Use $N_0=0$ and $N_k=N_{k-1}+R_k l_k\ge\max(2kN_{k-1},2(k+1)l_{k+1})$. Use the uniform independent choices of words in each copy.
+
+The verification at every cut in *Dimensions* depends only on the mean-law errors and these lengths, so the resulting compact family $F$ lies in $E$. Write $\gamma$ for its product probability after reading the words. For a prefix $u$ of length $n$ along $F$, sum below over all completed copies, once for each copy in its own stage $j$. We have, uniformly,
+$$
+ \begin{aligned}
+ -\log\gamma([u])&\ge\sum_{\rm complete} l_j h_{\mu_j}-o(n),\\
+ -\log R(u)&=\sum_{\rm complete} l_j\lambda(\mu_j)+o(n).
+ \end{aligned} \tag{8}
+$$
+Indeed the prefix determines the completed choices, and their errors $l_j/j$ sum to $o(n)$ by discarding a fixed number of initial stages and bounding the remaining error per step. For the second line extend the entire readout bilaterally. By tracing, its shift at site $i$ approaches the corresponding chain point uniformly over all choices as $i\to\infty$. To see uniformity, each fixed window eventually agrees because all step errors in the tail are uniformly small, shifts are uniformly continuous and the alphabet is finite. Thus (1) allows replacement of the negative log radius by the sum of roofs at the chain points with uniform $o(n)$ error. The shift sum starts at zero whereas chain sites start at one, which costs at most $2b$. The mean roof of each completed copy differs from $\lambda(\mu_j)$ by a uniform quantity tending to zero by continuity of integration on the compact law space. The incomplete copy contributes at most $b l_k\le bn/(2k)$ for a cut in stage $k\ge2$. This proves (8).
+
+For $0<s<\alpha_-$, (8) and $-\log R(u)\ge an$ give $\gamma([u])\le R(u)^s$ for all sufficiently long prefixes. Every nonsingleton set is contained in the cylinder of its longest common prefix with exactly its diameter. Singletons have zero mass in this case, so the Hausdorff lower bound follows by covering.
+
+For $0<s<t<\alpha_+$ use the ends $N_k$ of stages at the repeated maximizer. The previous stages have total length at most $N_k/(2k)$. Thus (8) gives $\gamma([u])\le R(u)^t$ for all occupied prefixes of length $N_k$ eventually. In any countable cover of $F$, some member meets $F$ in a set of positive $\gamma$ outer mass $m$. Take all cylinders of length $N_k$ meeting that intersection. They are disjoint closed balls centered there with radii equal to their diameters, each at most $e^{-aN_k}$. Their total $s$ cost is at least
+$$
+ \sum_u R(u)^t e^{aN_k(t-s)}\ge m e^{aN_k(t-s)}.
+$$
+This diverges, so that cover member has infinite packing premeasure. Taking the infimum over covers proves the packing lower bound. This argument allows different radii at the same stage end. Either zero lower bound is automatic. $\square$
