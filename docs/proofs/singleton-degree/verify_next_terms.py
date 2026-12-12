@@ -95,7 +95,7 @@ def contact():
     # The contact box is proved in Regularity.
     q = box(Q(".56992647597792125386467393"), Q("1e-18"))
     x = box(Q(".30642670171959529201694729"), Q("2e-18"))
-    r, f, g = (table(q, x, 4, h) for h in (0, 5, 6, 7, 8, 9))
+    r, f, g = (table(q, x, 4, h) for h in (0, 6, 7))
     dx = [ZERO]
     dq = [ZERO, ONE, ZERO, ZERO, ZERO]
     for k in range(1, 5):
