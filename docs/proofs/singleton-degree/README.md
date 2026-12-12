@@ -353,3 +353,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Global stability of near-maximal suppressed intervals](gap-stability.md) bounds the outer logarithmic measure of all additional suppressed heights by a constant times the scalar slack. Under both arithmetic tests and for sufficiently small p, the supremum over sequences suppressing the given interval has matching order. Independent review is pending.
 
     python3 verify_gap_stability.py | diff - gap-stability-checks.txt
+
+[Stability rates for arbitrary compact phase sets](stability-rates.md) gives the possible cluster sets of the exponent of maximum extra suppression under the assumptions of the preceding paper for sufficiently small p. They are the singleton {1/2} and the intervals [a,1] with 1/2 ≤ a ≤ 1. The arithmetic realizations are conditional. Independent review is pending.
+
+    python3 verify_stability_rates.py | diff - stability-rates-checks.txt
