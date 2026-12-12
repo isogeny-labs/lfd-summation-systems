@@ -124,3 +124,102 @@ $$
 Take $C>1$ as in (3). Since the left side of (5) is nonincreasing, dropping the penalty and evaluating at $z_0-\log_2 C$ bounds $d_*$ from above by $Q(J>z_0)+o(k^{-1/2})$. For the lower bound evaluate (3) at $z_0+h$ for any fixed $h>0$. The penalty is at most $2^{-h}/\sqrt k$. Hence the lower limit of $\sqrt k(d_*-Q(J>z_0))$ is at least $-2^{-h}$ for every such $h$. Letting $h$ tend to infinity proves the assertion.
 
 If $\eta(\ell)=o(1)$ as well, *Tails*, Theorem 2, gives $d_{\rm TV}(P_U,Q)=Q(J>\ell)+o(k^{-1/2})$ on the selected spaces. Subtraction proves the interval formula in the theorem.
+
+## The gap for slowly growing masks
+
+Let $v_R=\operatorname{Var}_Q R_i$. In fact the stated Gaussian gap holds whenever $k v_R/b^2\to\infty$. The two cutoff weights then vanish by *Tails*, (7). Moreover the fractional parts $\{(J-z)/b\}$ converge in distribution on the circle to the uniform law for any sequence $z$. To see this, for every fixed nonzero integer $j$ the corresponding Fourier coefficient has modulus
+$$
+ \left|\mathbb E_Q e^{2\pi i j R_i/b}\right|^k
+ =\exp\left(-2\pi^2j^2 k v_R/b^2+O_j(k v_R/b^3)\right)
+ \longrightarrow0
+$$
+by the third absolute moment estimate in *Periodic*, Section 5. Approximate continuous periodic functions by trigonometric polynomials to obtain weak convergence. The sawtooth $S$ is bounded and its one discontinuity has zero uniform measure, so its expectations converge to zero as well.
+
+Apply *Tails*, (1), at $\ell$ and $z_0$. The sawtooth terms are $o(k^{-1/2})$. Put $\delta=(\log_2 k)/(2\sigma_J)$. The skewness terms differ by $O(\delta/\sqrt k)$ by the bounded derivative of $(w^2-1)\varphi(w)$, and the difference of the Gaussian tails is $\delta\varphi(w)+O(\delta^2)$. Since $\delta^2=o(k^{-1/2})$, the geometric gap is
+$$
+ d_{\rm TV}(P_U,Q)-d_*=\frac{\varphi(w)\log_2 k}{2\sigma_J}+o(k^{-1/2}).
+$$
+By *Periodic*, (6), $v_R\sim1/s$ in class zero and $v_R\sim1/(2s^2)$ in class one. If $a=o(\log k)$ then $s=k^{o(1)}$ and $k v_R/b^2\to\infty$ in both classes. For bounded $w$ in this regime the gap dominates $k^{-1/2}$, even though it tends to zero.
+
+# A tied group at the optimal cutoff
+
+We construct settings on the tower where a whole group of atoms has the same fractional weight and only a proper fraction of the group receives an observation. Their common information will approach $z_0$ from below. Equality of the atom weights is exact.
+
+Take $d=0$ and trace class one. The repeated trace pattern is attainable for every choice of shifts and gives $\ell=n-2+o(1)$ independently of $k$ by *Window*, (1). We choose $a\asymp n^{0.03}$ and $k\sim n/a$ with $w\to1$. Put
+$$
+ p=1-\Phi(1),\qquad A_1=\sqrt2\,\varphi(1).
+$$
+Then $0<p<A_1$ since $\int_1^\infty\varphi(v)\,dv<\int_1^\infty v\varphi(v)\,dv=\varphi(1)$. We will obtain
+$$
+ \begin{aligned}
+ d_*&=Q(J>z_0)+(A_1-p)/\sqrt k+o(k^{-1/2}),\\
+ d_{\rm TV}(P_U,Q)-d_*&=p/\sqrt k+o(k^{-1/2}).
+ \end{aligned} \tag{6}
+$$
+
+## Tuning the phase on attainable settings
+
+For each step choose an integer $a$ in $[n^{0.03}/2,n^{0.03}]$ such that the fractional part of $b/c_0$ tends to a fixed irrational $\beta\in(0,1)$. This is possible because $1/c_0=2\ln2$ is irrational. Indeed rationality would make a nonzero integer power of $e$ rational, contradicting transcendence. The fractional parts of $(2a+1)/c_0$ form an irrational rotation. Every long consecutive block becomes dense in the sense that its maximum circular gap tends to zero. This follows from density of the orbit and compactness applied to an initial segment, then translation of that segment.
+
+Let $g_b$ be the maximum circular gap among the fractional parts of $j b/c_0$, $1\le j\le b$. Then $g_b\to0$. For any fixed accuracy a finite initial segment of the multiples of $\beta$ is dense to that accuracy. For large $b$ the corresponding segment with step $b/c_0$ is arbitrarily close.
+
+Let $H_*,V_*$ denote the exact one-shift mean and variance. Put
+$$
+ k_*=(n-2)/H_*,\qquad
+ k_0=\left\lfloor k_*-\sqrt{k_*V_*}/H_*+\tfrac12\right\rfloor .
+$$
+As in *Skewness*, $k_0\sim n/a$ and $w\to1$ at $k_0$. This remains true at $k=k_0+h$ for $0\le h=O(b^2)$, since $b^2=o(\sqrt{k_0})$. Each such $k$ eventually fits within $n/f$ and we use the first $k$ shifts.
+
+Write $z_{00}=\ell+\tfrac12\log_2 k_0$ and $\epsilon_b=\sqrt{g_b+b^2/k_0}$. Reduce $z_{00}-\epsilon_b-k_0 c_0$ modulo $b$ to $x\in[0,b)$. Choose $1\le j\le b$ so $(x+jb)/c_0$ is within $g_b$ of an integer $h$, using the gap definition. This gives $h\ge0$, $h=O(b^2)$ and
+$$
+ |hc_0-x-jb|\le c_0 g_b .
+$$
+Consequently for $k=k_0+h$ some integer $m'$ gives
+$$
+ y=kc_0+b m'=z_{00}-\epsilon_b+O(g_b).
+$$
+Since $z_0-z_{00}=O(b^2/k_0)$ we have $z_0-y=\epsilon_b+o(\epsilon_b)>0$ eventually, tending to zero. The use of $L$ here is legitimate before completion because the target cell is determined solely by the curve and pattern.
+
+## How many tied atoms receive an observation?
+
+In this trace class the one-shift remainder is the sum of log-factorials alone. Write $E$ for the event that all these remainders vanish throughout the $k$ shifts. Then
+$$
+ Q(E^c)\le k/(2s^2)=o(k^{-M})
+$$
+for every fixed $M>0$ by counting repeated marks. On $E$ the information is $kc_0+bN_{\rm tot}$, where $N_{\rm tot}$ has unconditional law $\operatorname{Pois}(k/2)$. Moreover $\mathcal H=kc_0+bk/2+O(k/s^2)$ by the bound on expected log-factorials. Since $w_y\to1$ and $\sigma_J\sim b\sqrt{k/2}$, we have $(m'-k/2)/\sqrt{k/2}\to1$. Stirling's formula for the Poisson mass therefore gives
+$$
+ Q(E,\ J=y)=Q(N_{\rm tot}=m')+O(Q(E^c))=(A_1+o(1))/\sqrt k .
+$$
+Every atom in this group has
+$$
+ t_y:=Lq_v=2^{\ell-y}=(1+o(1))/\sqrt k<1 .
+$$
+Hence the group contains $(A_1+o(1))L$ atoms, each with fractional part $t_y$.
+
+Only $o(L)$ fractions can be strictly larger. Indeed a larger fraction requires $J<y$. On $E$ this forces $J\le y-b$, giving at most $2^{y-b}=o(L)$ atoms since $b/\log k\to\infty$. On $E^c$ the count with $J\le y$ is at most $2^y Q(E^c)=o(L)$. Meanwhile $R/L\to p$ by (2) and the normal approximation. Since $p<A_1$, the $R$th fraction is precisely $t_y$. The fraction of the displayed group selected tends to $p/A_1$ in any optimal rounding, as ties outside the group number $o(L)$.
+
+For the value of the optimum, the preceding count of larger fractions is in fact $o(L/\sqrt k)$ by the same two bounds. Since all fractions are below one,
+$$
+ S_R/L=(R/L)t_y+o(k^{-1/2})=p/\sqrt k+o(k^{-1/2}).
+$$
+Also $\ell<y<z_0<y+b$ eventually, and $\#\{J\le\ell\}=o(L/\sqrt k)$ by the bound below $y$. Thus $R/L=Q(J>\ell)+o(k^{-1/2})$ and
+$$
+ Q(\ell<J\le z_0)=(A_1+o(1))/\sqrt k .
+$$
+This proves the first line of (6). Since $\operatorname{dist}(kc_0-\ell,b\mathbb Z)=y-\ell=\tfrac12\log_2 k+o(1)$, *Tails*, (3), gives $\eta(\ell)\to0$. The geometric comparison in *Tails* proves the second line. Here $\eta(z_0)\to1$ by $Q(E)\to1$ and $z_0-y\to0$.
+
+# Selection and limits
+
+Each geometric comparison above applies to one prescribed setting per step, or simultaneously to a family in the indicated regimes with uniform hypotheses and $\sum\eta(\ell)=o(1)$ as in *Tails*. That result gives at least $2^{n^2/4-O(n^{1.96})}$ choices at each sufficiently large step extending the preceding space while preserving the prescribed orbit. An unrestricted optimum in (1) need not arise from any such space. The calculated gaps concern spaces selected by the stated construction. They do not exclude other spaces with smaller distances.
+
+The same choices retain the degree dichotomy of *Conditioned*. For arbitrary offsets and nonzero coefficients $b_*,c$, specialize the target and intersect the allowed input labels with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection gives a unit through degree $2(a+1)+1$. Otherwise the earlier affine consequence description through the cap and iterative Boolean degree lower bound $\Omega((n/\log n)^{1/3})$ for a reduced basis hold for every binary basis and monomial order. The sampling claims concern zero offsets and the fixed curve. These results and their dependencies await independent review. $\square$
+
+# Reproducible checks
+
+Run `python3 verify_rounding.py | diff - rounding-checks.txt` from the manuscript directory with Python 3.10 or newer and assertions enabled.
+
+- At sample sizes one through seven the checker uses 249 rational laws, including three marked Poisson laws conditioned on total at most one. Across 163,431 allocations the minimum deficit agrees exactly with (1) and the largest-remainder construction. Of 1,743 law and size combinations, 783 require splitting a tied group. At all fractional breakpoints the script also checks the finite error bound for the replacements leading to (3).
+- For odd $b$ between 3 and 33 the script checks $K_b(0)=K_b(1)$ and compares the kernel against the strict sawtooth and a 40-term geometric sum at 2,304 residues to tolerance $10^{-13}$.
+- In trace class one take $a=30$ and $k=512,2048,8192,32768$. Set a diagnostic real threshold so that the group at total $k/2+\sqrt{k/2}$ falls $1/k$ bits below $z_0$. Sum the Poisson probabilities relative to the mode through count $k$, check the geometric tail and allow $k/(2s^2)$ for repeated marks. The checker compares group size with the available fraction, allowing for atoms below the group. It also compares the scaled excess and gap calculated without repeats to $A_1-p$ and $p$ respectively.
+
+The last test checks finite reference calculations at a specified phase. It does not construct geometric spaces or certify the asymptotic tuning argument.
