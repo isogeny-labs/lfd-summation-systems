@@ -25,3 +25,38 @@ belongs to a fixed finite set of real numbers and tends uniformly to zero as $N\
 
 Consequently if a fixed gap $k$ occurs infinitely often then
 $(b^k-1)p\in d_i\mathbb Z+d_j\mathbb Z$. If $p\notin d_i\mathbb Q+d_j\mathbb Q$, all fixed thresholds have gaps tending to infinity between successive hits, whenever there are infinitely many. This last statement is conditional. In the case $d_i/d_j\notin\mathbb Q$ the map $D$ is injective on rational vectors. Hence for all recurring bounded gaps the normalized transitions $v/(h-1)$ must be the same rational vector, if they exist.
+
+# Long stretches above any fixed threshold
+
+**Theorem 1.** For either ratio and every admissible seed, each $S>0$ and each integer $K\ge1$ admit arbitrarily late runs of $K$ successive indices with no hits. In particular
+$$
+ \limsup_{N\to\infty}\Lambda_N(M_N-L_b)=+\infty.
+$$
+One may also choose runs with lengths and thresholds both tending to infinity.
+
+**Proof.** Suppose all sufficiently late intervals of $K$ indices contain a hit. Then successive hits have gaps at most $K$. Relation (1) applies to the whole tail of this sequence. Write $r=\rho_i$, $s=\rho_j$. We have
+$$
+ I(s)=b I(r),\qquad
+ 0<b(r-1)-(s-1)=br\ln r-s\ln s . \tag{2}
+$$
+Indeed $I$ is strictly convex with $I(1)=0$ and strictly increasing above one, so $I(1+b(r-1))>bI(r)$. The strict inequality in (2) follows, and the equality follows by expansion. The seed is a nonzero rational number by *Attainable*, (1).
+
+*Irrational logarithm ratio.* If $d_i/d_j$ is irrational, there is just one rational vector $w$ with $D(w)=p$ once any transition in (1) exists. For every successive pair of late hits
+$$
+ n(N+k)+w=b^k(n(N)+w).
+$$
+Iterating and using boundedness forces $n(N)=-w$ at the first such hit and thereafter. Hence $r$ and $s$ are rational, since $\Lambda_N b^l\rho_l=m_l(N)+w_l$ for each $l$. This contradicts (2). Indeed, clearing rational denominators in (2) and exponentiating would make the exponential of a positive rational number rational, contrary to the transcendence of $e$.
+
+*Rational logarithm ratio.* Write $d_i/d_j=A/C$ with integers $0<A<C$. Along the chain (1) multiplies $R_N$ by $b^k$ at each step. Boundedness forces $R_N=0$ throughout. A single transition gives $p/d_j\in\mathbb Q$, so $R_N=0$ implies
+$$
+ (A/C)b^i r-b^j s\in\mathbb Q.
+$$
+Writing $r=x^A$, $s=x^C$ with $x>1$, this makes $x$ algebraic since the degrees differ. But (2) yields
+$$
+ \ln x=\frac{b(r-1)-(s-1)}{b A r-C s}.
+$$
+The denominator is nonzero by (2), and the right side is nonzero algebraic. The Hermite–Lindemann theorem says that the exponential of a nonzero algebraic number is transcendental, contradicting algebraicity of $x$.
+
+Both alternatives are impossible. Taking successively larger $S$ and $K$ gives the last assertion. $\square$
+
+The second case actually excludes $R_N=0$ at **any** hit if a transition satisfying (1) exists, regardless of its separation from that hit. The argument in the first case uses boundedness over the whole infinite chain. Neither case provides an effective first missing interval.
