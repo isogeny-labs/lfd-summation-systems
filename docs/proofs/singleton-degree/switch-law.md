@@ -197,3 +197,49 @@ $$
 Its derivative is $jR_i'(r)+O(1)$. It is therefore strictly monotone for large $j$, with derivative magnitude comparable to $j$ and range of length $O(j)$. The inverse image of all intervals of radius $j^{-M}$ around integers is covered by $O(j)$ intervals of length $O(j^{-M-1})$. The total length is summable at $M=2$. The first Borel–Cantelli lemma proves the almost-everywhere assertion without any independence assumption.
 
 For each $s_0>0$ choose a positive integer $M$ with $(M+1)s_0>2$. The sum over the same covering intervals of the $s_0$ powers of their lengths is then finite. The limsup of the bad sets is Hausdorff $s_0$-null by tail covers. Outside it the deterministic theorem applies eventually. Taking the countable union of compact subintervals and restoring the countable critical sets leaves the possible failures Hausdorff $s_0$-null for every $s_0>0$. This proves the theorem. $\square$
+
+# Scope and verification
+
+The aspect variable in Section 5 is a free geometric parameter. The dimension bound does not decide whether any prescribed rectangle meets (3), or whether any failures actually occur. No generic condition has been proved for either actual optimizer. The switch law concerns maximization of a scalar function over the phase circle and admissible spacings. Base two has $\ell_p=\ln(2)/(3-2p)$ at the smallest admissible spacing, with $\tau=p$ and $\beta=0$. For a fixed separated aspect all estimates above concern large $j$, equivalently the sequence of small positive switch exponents. There is no numerical uniform cutoff covering all aspects.
+
+For the translated interpretation, take irrational $\sigma$, fixed $s>0$ and lower height $h>0$, and the gauge $g(r')=(r')^p L(1/r')$ of *Exact supremum of suppressed interval widths*. Write $l_Q=Q^{-1/p}$ and $U=l_Q/|\sigma-m'/Q|$ for a convergent $m'/Q$, and let $P_Q$ denote the peak of the grouped maximum. Assume
+$$
+ \sum_{Q:\,U^{-p}\le a_0}L(1/l_Q)=\infty\quad(a_0>0),\qquad
+ \sum_{Q:P_Q>h/2} Qg(l_Q\min(1,U^{-(1-2p)}))<\infty .
+$$
+Suppression of a height for a prescribed first sequence $\eta$ means that the exact level set in fixed second shifts $\xi$ at that limsup of
+$$
+ R^{-\beta}\left(R^3\Pr(X_{\eta_N,\xi}\le L_b+s/R)-c_b s^3\right),
+ \qquad R=(\lambda_0 b^N)^{1/(3-2\tau)}
+$$
+has finite Hausdorff $g$-measure on some nonempty open arc. The translated probability samples the outer scale logarithmically. The greatest normalized width $\ln(H/h)/p$ for which some sequence suppresses all of $(h,H)$ is the minimum of $D_p(\ell_p,t)$ on the compact nonempty divergent phase set. Consequently at a switch covered by (5) exactly three choices of abstract nonempty compact phase set achieve the scalar maximum, the two singletons and their union. This count concerns phase sets alone.
+
+For $L=1$ these prescriptions are compatible with the abstract arithmetic tests, as in *Switching*. For the fixed rotation $c_0$ in $c_0-\ln Q/(p\ell_p)$ modulo one, target each desired phase $t$ in turn by putting $Q'$ within $Q/2$ of $\exp(p\ell_p(k+c_0-t))$ using the nearest next partial quotient. Take the integer $k$ large enough that the target exceeds $2Q^{Q+1}$. The phase errors vanish and the growth implies both tests. No claim is made that one optimizer or one continued fraction realizes these prescriptions at every exponent.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite local measure does not decide membership of a specified shift. The original recursion has both shifts zero and shares the normalized limsup at that pair by *Dual sums*. No equidistribution on the prescribed orbit is assumed.
+
+## Reproducibility
+
+With Python 3.10 or later and assertions enabled, run
+
+    python3 verify_phase_switches.py | diff - phase-switches-checks.txt
+    python3 verify_switch_law.py | diff - switch-law-checks.txt
+
+The second checker verifies 576 rational pairs of model constants and 14,400 evaluations of the positive-side identity
+$$
+ \Phi_{a_*}(x_-)-\Phi_{a_*}(v^2)=
+ (v-9A/(8\kappa))^2
+ \left(\kappa v^2/2+Av/8+9A^2/(128\kappa)\right)
+ \qquad (v\ge0).
+$$
+It also checks 200 stationary rectangles and 485 linear examples of the interval covering estimate. The limiting and metric conclusions use the proofs above. These checks do not attempt to distinguish exponentially close maximizing phases by floating-point search.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ and the approximation parameter $U$ are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
