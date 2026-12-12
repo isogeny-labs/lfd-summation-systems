@@ -182,3 +182,26 @@ $$
 For the last line use $\mathcal D(r,p)=(\ell_0/\ell_p)\operatorname{diam}E_p$ from equality of maximizing values on the short phase interval, where $\ell_0/\ell_p=1-2p/3$. The actual circular phase diameter is $\rho\mathcal D(r,p)/\ell_0$.
 
 In particular the adaptive diameter tends to zero exactly when $\beta_p\to h$. On the original normalized scale, pass to a common extraction with $D_p\to D_\infty\in[1,\infty]$ and $\beta_p\to B$. Collapse occurs exactly when $D_\infty=\infty$ or $B=h$, possibly both. A sequence can alternate between these mechanisms. Equivalently $\mathcal D(r,p)\to0$ precisely when every subsequence on which $D_p$ stays bounded has $\beta_p\to h$. These are implications for actual exceptional sequences, without an existence assertion for any specified combination of parameters.
+
+## Error bound away from the inflection
+
+For any fixed $\epsilon>0$, when $\beta_p\le h-\epsilon$ the second and third lines of (10) have errors $O_{r,\epsilon}(p)$. This includes every subsequence with adaptive diameter bounded away from zero, after choosing a suitable $\epsilon$. In particular
+$$
+ \mathcal D(r,p)=\frac{G(\beta_p)}{D_p^2}\left(1+O_{r,\epsilon}(p)\right).
+ \tag{11}
+$$
+No lower bound on the original normalized diameter is required.
+
+**Proof.** Write $B=\beta_p$, $L=L(B)$, $R=R(B)$ and $\alpha_*=\alpha(B)$. On this parameter range the gap and the distances of the two model positions from $h$ are bounded below by positive constants. By (10) the actual maximizing set has positions close to each, with no others outside these two neighborhoods. For any actual maximizer $u$,
+$$
+ \Phi_{\alpha_*}(u)\le\Phi_{\alpha_*}(L)+O_r(e^{-\nu/p}).
+$$
+Indeed projection to $\max(u,B)$ changes $u$ by at most (9) and the model has uniformly bounded derivative on the required compact set. The two model positions have zero penalty in (5). If $\alpha_p\ge\alpha_*$, comparison of $u_-$ with $R$ in (5) therefore gives
+$$
+ (\alpha_p-\alpha_*)(R-u_-)\le O_r(p).
+$$
+If $\alpha_p<\alpha_*$ compare $u_+$ with $L$ to obtain $(\alpha_*-\alpha_p)(u_+-L)\le O_r(p)$. This proves the claimed slope estimate. Near $R$ every penalty vanishes since $B\le L$, and $H'$ is bounded below by a positive constant there. Stationarity in (5) now gives $u=R+O_{r,\epsilon}(p)$ for every maximizing position in that neighborhood.
+
+For the left positions first consider $B\le L_0$ or $B$ just above $L_0$, say $B\le L_0/2$. Then all such $u$ are negative eventually and $H'\ge1$ there. Write $\alpha_0=H(L_0)$. When $B\le L_0$, (5) gives $H(u)\ge\alpha_0-O_{r,\epsilon}(p)$, bounding $u$ from below by $L_0-O_{r,\epsilon}(p)$. If $u>L_0$ all penalties vanish and the reverse bound follows. When $L_0<B\le L_0/2$, (9) bounds $u$ below by $B-O_r(e^{-\nu/p})$. If $u>B$, stationarity implies $H(u)=\alpha_*+O_{r,\epsilon}(p)\le\alpha_0+O_{r,\epsilon}(p)$ since $R(B)$ decreases and $H$ increases on the right branch. Thus $u\le L_0+O_{r,\epsilon}(p)$ in this case, which suffices.
+
+On the remaining compact range $L_0/2\le B\le h-\epsilon$, if nonempty, $\alpha_*-H(B)$ is strictly negative by the active boundary derivative in *Positive gap profiles* and bounded away from zero. No left maximizing position can be at or above $B$ for small $p$, since (10) places it close to $B$ and the sum of penalties in the derivative vanishes there. Now (9) gives the required estimate below $B$. This proves both position bounds and hence (11). $\square$
