@@ -249,3 +249,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Finite lower edge of the original recursion](finite-lower-edge.md) proves a positive first-order lower bound for the minimum on a logarithmic block. It gives an interval test and a moving formula for the microscopic probability. The arithmetic criterion for approaching the bound forces gaps tending to infinity along any attaining subsequence. Existence remains open. Independent review is pending.
 
     python3 verify_finite_lower_edge.py | diff - finite-lower-edge-checks.txt
+
+[Recurrence of microscopic lower events](lower-recurrence.md) proves that the scaled minimum gap exceeds every fixed threshold on arbitrarily long runs for each ratio. It gives explicit neighborhoods of zero upper Banach density and simultaneous results for matched scales. The general matched case remains conditional on the joint orbit. Independent review is pending.
+
+    python3 verify_lower_recurrence.py | diff - lower-recurrence-checks.txt
