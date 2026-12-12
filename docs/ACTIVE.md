@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
+- [ ] Three maximizing phases near the inflection (Codex, started 2026-12-12, branch research/singleton-triple-inflection-20261212)
 - [x] The moving inflection and fine phase gap (Codex, started 2026-12-12, branch research/singleton-moving-inflection-20261212, draft PR #607)
 - [x] Adaptive scaling of collapsing phase gaps (Codex, started 2026-12-12, branch research/singleton-adaptive-gaps-20261212, draft PR #606)
 - [x] Positive gap profiles at exceptional exponents (Codex, started 2026-12-12, branch research/singleton-gap-profiles-20261212, draft PR #605)
