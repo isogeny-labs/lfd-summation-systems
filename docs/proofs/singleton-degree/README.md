@@ -133,3 +133,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Periodic correction to entropy loss](periodic.md) sums the noncentral Fourier peaks in the reference calculation and transfers the expansion to a prescribed family of size o(a) on one space. Review the uniform peak bound, the fourth cumulant and skewness squared, the two damping regimes and the examples with opposite signs. Independent review is pending.
 
     python3 verify_periodic.py | diff - periodic-checks.txt
+
+[Strict information tails and geometric total variation](tails.md) gives the strict and weak tail corrections using a conditional binomial distribution. It transfers the strict tail and the finer entropy estimates to families whose summed cutoff weights vanish. Review the endpoint convention, the random centering and the cutoff weights. Independent review is pending.
+
+    python3 verify_tails.py | diff - tails-checks.txt
