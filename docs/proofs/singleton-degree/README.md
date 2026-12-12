@@ -393,3 +393,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Logarithmic Hausdorff measure of full-spectrum aspects](log-spectrum.md) proves that in every open interval above the coincident aspect the full-spectrum set has infinite logarithmic Hausdorff measure for positive exponents through two, including the endpoint, and zero measure above two. Independent review is pending.
 
     python3 verify_log_spectrum.py | diff - log-spectrum-checks.txt
+
+[A gauge test for full-spectrum aspects](spectrum-gauges.md) gives a series criterion for zero or infinite Hausdorff measure above the coincident aspect. It treats critical iterated logarithms and derives the modified test for gauges lacking the ratio condition. Independent review is pending.
+
+    python3 verify_spectrum_gauges.py | diff - spectrum-gauges-checks.txt
