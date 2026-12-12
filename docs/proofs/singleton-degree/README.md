@@ -193,3 +193,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Analyticity and singularities of the two upper tails](regularity.md) classifies the changes of analyticity above 0.217388. A contact of prices six and seven produces a term of order 3/2 in both tails. Simultaneous exceedance adds a one-sided quadratic term in the ratio-two law. Independent review is pending.
 
     python3 verify_regularity.py | diff - regularity-checks.txt
+
+[Global regularity of the two limiting densities](density.md) proves continuity and positivity on both open supports. A finite reduction to eight prices excludes interior active stationary points. The densities are analytic outside a finite set and admit convergent one-sided expansions in fractional powers and logarithms. Independent review is pending.
+
+    python3 verify_density.py | diff - density-checks.txt
