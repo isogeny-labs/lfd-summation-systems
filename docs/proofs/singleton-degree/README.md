@@ -189,3 +189,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Comparing the two trace class tail probabilities](comparison.md) couples the two limiting laws by parity. It proves strict stochastic ordering, isolates the unique threshold for exact doubling, and derives the quadratic onset of simultaneous exceedance with a certified leading coefficient. Independent review is pending.
 
     python3 verify_comparison.py | diff - comparison-checks.txt
+
+[Analyticity and singularities of the two upper tails](regularity.md) classifies the changes of analyticity above 0.217388. A contact of prices six and seven produces a term of order 3/2 in both tails. Simultaneous exceedance adds a one-sided quadratic term in the ratio-two law. Independent review is pending.
+
+    python3 verify_regularity.py | diff - regularity-checks.txt
