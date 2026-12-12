@@ -401,3 +401,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Full spectrum with two lower thresholds](two-thresholds.md) extends the full diameter spectrum and the Hausdorff gauge test to every open interval of aspects greater than one. It does not settle the spectrum of the square or the coincident aspect individually. Independent review is pending.
 
     python3 verify_two_thresholds.py | diff - two-thresholds-checks.txt
+
+[Sharp limsup at the coincident aspect](coincident-limsup.md) proves the coincident rectangle is the unique finite aspect with a limiting upper phase diameter below 27/16. Its normalized limsup is between 1.387204086059 and 1.387204086060. Independent review is pending.
+
+    python3 verify_coincident_limsup.py | diff - coincident-limsup-checks.txt
