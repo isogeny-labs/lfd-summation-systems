@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
+- [ ] Square-root coefficients and sharp density constants (Codex, started 2026-12-12, branch research/singleton-density-constants-20261212)
 - [x] Sharp modulus of continuity of the limiting densities (Codex, started 2026-12-12, branch research/singleton-density-modulus-20261212, draft PR #553)
 - [x] Global regularity of the two limiting densities (Codex, started 2026-12-12, branch research/singleton-global-density-20261212, draft PR #552)
 - [x] Analyticity and singularities of the two upper tails (Codex, started 2026-12-12, branch research/singleton-tail-regularity-20261212, draft PR #551)
