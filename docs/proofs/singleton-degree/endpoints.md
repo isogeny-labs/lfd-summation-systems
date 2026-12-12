@@ -80,3 +80,57 @@ $$
  4(i+1)^2\,2^{3i}\,2^{-0.26\cdot2^i}.
 $$
 Indeed the first two derivatives of $(1-q)q^i$ are bounded by $(i+1)^2$ there, and the exponential derivatives add at most the displayed powers of two. The majorant starts below $2^{-225}$ and decreases by a factor exceeding two. Hence the imported additive interval $[-10^{-45},10^{-45}]$ still covers the tail.
+
+## A global upper bound outside the relevant roots
+
+We first exclude the whole range outside $1.05<\rho<1.22$. By the tail estimates of *Large Pool*, Section 3, $G<0.2$ for $x\le 2^{-15}$ or $x\ge4$. On the remaining domain the certificate proves
+$$
+ G(q,x)<0.21688\qquad
+ \text{if }q\in[0,1]\setminus(0.525,0.610).
+ \tag{3}
+$$
+This handles all roots below one, the baseline $q=1/2$, and both edges, extending $G$ by continuity at zero and one.
+
+For clarity, on $[a,b']\times[c,d]$ in $(q,x)$ the directed upper bound of *Large Pool* uses
+$$
+ \begin{aligned}
+ L^+ &=2^{-58}+\sum_{i:\ c2^i<64}
+             (1-a)(b')^i d2^i e^{-c2^i},\\
+ D^- &=\sum_{i:\ c2^i<64}(1-b')a^i e^{-d2^i},\\
+ C_l^- &=(1-b')(b')^{-l}(1-e^{-c2^{-l}}),\qquad 1\le l\le12.
+ \end{aligned}
+$$
+All boxes have $b'>0$. The omitted loss tail is bounded by $64e^{-64}<2^{-58}$ since the weights sum to one. The remaining capacities are set to zero. Greedy filling with the lower capacities and lower budget gives a feasible replacement allocation, so $L^+-cR(D^-,C^-)$ is an upper bound even if the truncated list cannot absorb the budget. The bound extends to the closed edges. The checker uses integer units $2^{-96}$ with upward rounding for the loss and downward rounding for the replacement. Start with 17 dyadic strips in $x$ over $0\le q\le1$. Stop at a rectangle lying strictly inside the excluded middle strip in $q$ or with certified upper bound below $0.21688$. Otherwise bisect both intervals. The completed cover tests 21,725 boxes including parents.
+
+## Six grids suffice for the upper bounds
+
+Use $u=1.228$ for $b=2$ and $u=3.221$ for $b=4$. For each root in the middle strip we give a rational number $r_i$ with $r_i<\rho<r_i+10^{-9}$ and a rational anchor $y_i$ specifying the grid $y_i\rho^{\mathbb Z}$. Each anchor corresponds to an admissible phase $\ln y_i/\ln\rho$ modulo one.
+
+| Ratio | Index $i$ | $r_i$ | $y_i$ | Points tested |
+|---:|---:|---:|---:|---:|
+| 2 | 6 | 1.202191903 | 0.33265 | 64 |
+| 2 | 7 | 1.141681253 | 0.329768 | 89 |
+| 2 | 8 | 1.099533926 | 0.329572 | 124 |
+| 2 | 9 | 1.070054423 | 0.30522 | 175 |
+| 4 | 4 | 1.162772634 | 0.330712 | 78 |
+| 4 | 5 | 1.080357637 | 0.303977 | 153 |
+
+The alternating bounds from Section 1 verify $I(r_i)<ub^{-i}<I(r_i+10^{-9})$. For the preceding index before each list the rate is above $I(1.22)$, and for the following index it is below $I(1.05)$. Monotonicity on $(1,2)$ and (3) thus exhaust even the infinitely many levels approaching the central root.
+
+For each row enclose $q$ in half the given root interval. Starting at the anchor, multiply successive intervals by the root interval in one direction and divide in the other, rounding outwards in units of $2^{-96}$. Apply the upper bound used in (3) to each product rectangle intersected with $2^{-15}\le x\le4$. Stop each direction once the entire next interval lies outside that range. Since the actual root exceeds one, all later points in that direction are then covered by the tails. Each test gives a strict bound below the respective upper endpoint in (1).
+
+The formula of *Recursion* allows the minimizing phases of these roots to be considered separately. In particular the six grids need not be realized exactly by a single finite multiplier. Simultaneous phase approximation in that paper is what transfers the bounds to the limiting endpoint. The strict margins over the finite lists, together with (3) and the tails, give the strict upper bounds. This completes the proof of (1). $\square$
+
+# Scope and reproducibility
+
+For fixed finite $w_0$ put $A=\sqrt2\varphi(w_0)$ and $p=1-\Phi(w_0)$. At each fixed pool multiplier $\beta$ first take the critical limit with pool size divided by $\sqrt k$ tending to $\beta$. Then let $\ln(\beta A/p)$ tend to infinity. The cluster interval of the normalized worst gap $\beta M_\tau/p$ on the original recursion is $[L_b,C_*]$. The different lower endpoints refer to this iterated limit. No estimate for simultaneous growth is implied. On adjustable towers both trace classes have the same limiting constant $C_*$ by *Large Pool*.
+
+The underlying prescribed settings have $k\sim n/a$, $a\to\infty$, $a\le\lfloor n^{0.03}\rfloor$ and target label parameter $d=0$. By *Critical* the scaled gap of a typical independent selected tuple approaches the corresponding profile in mean absolute error. Every sibling contains the common seed, extends the preceding space and preserves the prescribed unrestricted solution orbit. There are at least $2^{n^2/4-O(n^{1.96})}$ accepted choices. A fraction tending to one of the ordered tuples have distinct members and vanishing scaled profile error. Each member may serve as next parent. This gives no assertion about arbitrary exceptional tuples.
+
+Every sibling retains the degree dichotomy of *Conditioned*. For arbitrary offsets and nonzero coefficients $b_*,c$, intersect the allowed label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection gives the unit by degree $2(a+1)+1$. Otherwise the affine consequences through the earlier cap are exactly the pullbacks of affine forms vanishing on the compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ in every binary basis and monomial order. Sampling uses zero offsets and the fixed curve.
+
+Run with Python 3.10 or newer and assertions enabled in the directory containing the checkers of *Large Pool* and *Maximizer*.
+
+    python3 verify_endpoints.py | diff - endpoints-checks.txt
+
+The proof checks use exact fractions or directed integer arithmetic throughout. The selected slow scales and phases are witnesses for strict bounds. We do not establish that they minimize the endpoint formula. This draft and its mathematical dependencies await independent review.

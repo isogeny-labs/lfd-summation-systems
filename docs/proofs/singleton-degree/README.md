@@ -173,3 +173,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Limiting gaps for the original field recursion](recursion.md) identifies the full interval of limits with geometrically spaced Poisson means. It derives the lower endpoint by simultaneous phase approximation, bounds the truncation error and compares the two trace classes. Independent review is pending.
 
     python3 verify_recursion.py | diff - recursion-checks.txt
+
+[Separating the two trace class endpoints](endpoints.md) proves that the ratio-four lower endpoint is strictly smaller than the ratio-two endpoint. It certifies the two intervals using separate concavity, a uniform exterior bound and six explicit translated grids. Independent review is pending.
+
+    python3 verify_endpoints.py | diff - endpoints-checks.txt
