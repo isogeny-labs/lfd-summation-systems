@@ -1,5 +1,7 @@
 # The common logarithmic displacement
 
+The minimum on a full block eventually exceeds the limiting lower endpoint. Theorem 1 gives a positive first-order lower bound. Theorem 2 tests a given threshold by intersecting intervals from two adjacent-cutoff ties. Theorem 3 describes exactly what the integer offsets would need to do to approach the bound.
+
 Use the original recursion for $b=2,4$, $\Lambda=\lambda_0 b^N$ with fixed admissible $\lambda_0$, and $t=\Lambda u$, $1\le u\le b$. Write $i=8,5$ respectively and $j=i-1$ for the two levels of *Minima*. For $l=i,j$ put $B_l=b^l$, $\lambda_l=B_l\Lambda$, and let $\rho_l>1$ and $y_l$ be the root and lower anchor at the minimizing scale $u_b$. Thus $B_l I(\rho_l)=u_b$, where $I(r)=1-r+r\ln r$. Put
 $$
  t_0=\Lambda u_b+\tfrac12\ln\Lambda,\qquad
@@ -124,3 +126,134 @@ $$
  \end{aligned} \tag{6}
 $$
 The common logarithmic displacement therefore drops out of the height. The two lines were minimized over a real variable, and feasibility of simultaneous near-ties on the actual integer grids is a separate question. $\square$
+
+# Which cutoffs meet a microscopic threshold?
+
+Fix $S>\kappa_b$ and consider $|s|\le S$. Here is a bounded list for testing $M_N\le L_b+s/\Lambda$. Write
+$$
+ R_S=1+|z_*|+\frac{S+1}{\min(\alpha,\gamma)},\qquad
+ \mathcal N_l=\{n\in\mathbb Z-\lambda_l\rho_l: |P_l(n)|\le R_S\}.
+$$
+Every possible hit is included for sufficiently large $\Lambda$. Indeed (6) bounds $|z-z_*|$ by $(S+1)/\min(\alpha,\gamma)$, and (1) supplies the remaining margin. The list sizes and offsets are bounded in terms of $S$, since $d_l>0$.
+
+Use a common time coordinate $v=\Lambda(t-t_0)$, which can have size $O_S(\Lambda)$. For each candidate define
+$$
+ \begin{aligned}
+ Q_l(n)&=\Lambda P_l(n)+T_l(n),\\
+ A_l(n,s)&=Q_l(n)+(D_l(n)-s)/c_l,\\
+ R_l(n,s)&=Q_l(n)+(s-D_l(n))/a_l .
+ \end{aligned} \tag{7}
+$$
+A reversed interval is empty. For the exact test let $\widehat A_l$ be the $v$ coordinate at which the decreasing loss at $m_l-1$ equals $L_b+s/\Lambda$, and $\widehat R_l$ the corresponding coordinate for the increasing loss at $m_l$. Use the unique roots in the local chart of (3), with $m_l=\lambda_l\rho_l+n$.
+
+**Theorem 2.** For all sufficiently large $\Lambda$ the exact test is
+$$
+ M_N\le L_b+s/\Lambda\quad\Longleftrightarrow\quad
+ \exists(n_i,n_j)\in\mathcal N_i\times\mathcal N_j:
+ \quad\max_{l=i,j}\widehat A_l\le\min_{l=i,j}\widehat R_l .
+ \tag{8}
+$$
+Here and below each endpoint uses its own offset and the same $s$. With $U$ of density $1/(u\ln b)$ on $[1,b]$,
+$$
+ \begin{aligned}
+ &\Lambda^2\Pr\big(F_b(\Lambda U)\le L_b+s/\Lambda\big)\\
+ &\quad=\frac1{u_b\ln b}
+ \sum_{n_i\in\mathcal N_i,\ n_j\in\mathcal N_j}
+ \left[\min_{l=i,j} R_l-\max_{l=i,j}A_l\right]_+
+       +O_S(\ln\Lambda/\Lambda).
+ \end{aligned} \tag{9}
+$$
+The error is uniform even at tangencies. The sum depends on $N$. An isolated equality counts in (8) and has zero length in (9).
+
+**Proof.** By (4) and strict monotonicity, both individual roots exist on the chart and
+$$
+ \widehat A_l=A_l+O_S(1/\Lambda),\qquad
+ \widehat R_l=R_l+O_S(1/\Lambda).
+$$
+Indeed take bounded $w$ on either side of the predicted root with a margin of one and use the nonzero slopes. All points between the exact roots when ordered are in this chart. Necessity in (8) follows from localization. Conversely, at an intersection the adjacent cutoffs at both levels meet the threshold and all other cutoffs have a strict gap. To see the latter directly, $t=t_0+O_S(1)$ implies $u\to u_b$ and each chosen $x_{m_l}\to y_l$. Thus the two phase grids converge to the two minimizing grids by the single-cutoff formula. The compactness reduction in (1) and the uniform inactive-level gap exclude the remaining cutoffs. Also $u_b$ is interior, so there is no clipping at block ends.
+
+Within a level the centers of distinct candidates are separated by at least $\Lambda d_l-O_S(1)$ in $v$. Thus the exact intersections for distinct pairs are disjoint, and each has bounded length. The positive part of the overlap changes by $O_S(1/\Lambda)$ under the endpoint perturbations, without any division by a small overlap. Finally $du=dv/\Lambda^2$ and the density differs from $1/(u_b\ln b)$ by $O_S(\ln\Lambda/\Lambda)$ on all candidate intervals. This proves (9). $\square$
+
+## A formula for the truncated minimum
+
+For each pair put
+$$
+ H_N(n_i,n_j)=\max_{l,r\in\{i,j\}}
+ \frac{Q_l-Q_r+D_l/c_l+D_r/a_r}{1/c_l+1/a_r},
+ \qquad H_N^*=\min_{\mathcal N_i\times\mathcal N_j} H_N .
+$$
+The terms with $l=r$ give $D_l$. All four inequalities $A_l\le R_r$ hold precisely when $s\ge H_N$. In particular the test uses the actual mismatch of the times and both one-sided slopes. Uniformly,
+$$
+ \min\{S,\Lambda(M_N-L_b)\}=\min\{S,H_N^*\}+O_S(1/\Lambda).
+ \tag{10}
+$$
+Indeed exact feasibility implies $H_N^*\le s+O_S(1/\Lambda)$, and $s\ge H_N^*+C_S/\Lambda$ implies exact feasibility for sufficiently large $C_S$, by the endpoint errors and positive denominators. To apply these implications inside $[-S,S]$, note from (5) that the true scaled minimum is positive eventually. If $H_N^*\le0$, testing at $s=C_S/\Lambda$ contradicts (5) for large $\Lambda$. The upper truncation then gives (10) in all cases. Use (8) when a decision is needed inside the error range of (10).
+
+# Arithmetic of approaching the bound
+
+Define
+$$
+ n_l^*=(z_*-p_l)/d_l,\qquad
+ \Delta_*=T_i(n_i^*)-T_j(n_j^*) .
+$$
+For each $N$, let $m_l$ be a nearest integer to $\lambda_l\rho_l+n_l^*$, with either convention at ties, and write $e_l=m_l-\lambda_l\rho_l-n_l^*$.
+
+**Theorem 3.** Along any subsequence $N\to\infty$,
+$$
+ \Lambda(M_N-L_b)\longrightarrow\kappa_b
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ e_i\to0,\quad e_j\to0,\\
+ \Lambda(d_i e_i-d_j e_j)\to-\Delta_* .
+ \end{cases} \tag{11}
+$$
+Every such subsequence has successive gaps tending to infinity.
+
+**Proof.** Suppose the scaled minimum tends to $\kappa_b$. At a minimizer (6) forces $t-t_0\to z_*$. Thus the candidate offsets tend to $n_l^*$ by (1), so their integers are eventually the unique nearest ones in the statement. Both $D_l$ tend to $\kappa_b$. By (4), the scaled level maximum equals
+$$
+ D_l+\max\{a_l(v-Q_l),-c_l(v-Q_l)\}+O(1/\Lambda).
+$$
+As neither level exceeds the scaled minimum at the chosen point, both $v-Q_l$ tend to zero. Therefore $Q_i-Q_j\to0$, giving (11). Conversely, the arithmetic conditions imply $D_i,D_j\to\kappa_b$ and $Q_i-Q_j\to0$. Taking $v=Q_i$ realizes the two local charts simultaneously and gives scaled value $\kappa_b+o(1)$ by (4) and the exclusions in Theorem 2. Bound (5) finishes the equivalence.
+
+For the gap assertion, suppose two indices $N,N+k$ recur in this subsequence at fixed positive separation $k$. Set $h=b^k$. For either level
+$$
+ e_l(N+k)-h e_l(N)\in\mathbb Z+(h-1)n_l^* .
+$$
+The difference tends to zero, so it must vanish eventually along these pairs by discreteness. But then the expression $\Lambda(d_i e_i-d_j e_j)$ at $N+k$ equals $h^2$ times its value at $N$. This is impossible since $\Delta_*\ne0$ by the directed tests. Bounded gaps infinitely often would give such a fixed separation. $\square$
+
+This also proves that $\liminf_N\Lambda(M_N-L_b)=\kappa_b$ exactly when the simultaneous conditions in (11) occur along some subsequence. They demand a specified signed mismatch at shrinking precision. Density of the two phases in a fixed torus alone would not imply this condition. We do not establish the existence of such a subsequence.
+
+# Reproducible signs and constants
+
+Run the following in the proof directory with Python 3.10 or newer and assertions enabled.
+
+    python3 verify_minima.py | diff - minima-checks.txt
+    python3 verify_maximizer.py | diff - maximizer-checks.txt
+    python3 verify_switches.py | diff - switches-checks.txt
+    python3 verify_outer_rate.py | diff - outer-rate-checks.txt
+    python3 verify_shrinking_lower_tail.py | diff - shrinking-lower-tail-checks.txt
+    python3 verify_finite_lower_edge.py | diff - finite-lower-edge-checks.txt
+
+Use the rational coordinate centers with radii $10^{-14}$ of *Minima*. The two groups at each level are checked for strictly partial use before evaluating $G_q,G_x,G_{qq}$ by the price series. The relevant group pairs are $(6,5),(7,6)$ for ratio two and $(5,5),(9,6)$ for ratio four. The ninth group uses the additional capacity in the earlier minimum checker. The strict slope signs are tested on the coordinate boxes. All operations use the outward intervals in units of $2^{-240}$ and the tail bounds from *Maximizer*. For $p_l$ the script reduces the logarithms to arguments $4y,2(1-q),\pi\rho/4,2$ and uses the logarithm and Machin enclosures in *Switches*.
+
+The script computes $D(0)$ and $D(1)$ by (2) and checks that the interval for their difference divided by $d$ overlaps the slope enclosure from *Distribution*. It then evaluates the two-line intersection and checks both heights at the resulting offsets against the enclosure for $\kappa_b$. The identities used here are algebraic. Interval overlap is a consistency check. In addition to the bounds in Theorem 1, the directed enclosures give
+
+| $b$ | $z_*$ | $n_i^*$ | $n_j^*$ |
+|---:|:---:|:---:|:---:|
+| 2 | $(3.092001,3.092004)$ | $(14.315359,14.315362)$ | $(13.371933,13.371936)$ |
+| 4 | $(3.553023,3.553026)$ | $(14.267241,14.267244)$ | $(12.749112,12.749115)$ |
+
+For the signs in (11) the bounds are
+$$
+ -0.218811<\Delta_*<-0.218808\quad(b=2),\qquad
+ -0.132740<\Delta_*<-0.132737\quad(b=4).
+$$
+These tests give no explicit first block for the asymptotic conclusions.
+
+# Scope
+
+In (9) the random choice is the logarithmically sampled outer scale $U$. For $t=\ln(\beta A/p)$, $F_b(t)=\beta M_\tau/p$ in *Recursion*. The field limit at each fixed multiplier precedes the outer-scale limit. There is no assertion about simultaneous growth of the multiplier and the field degree. The adjustable version of *Attainable* allows continuously varying means and has a different outer limit concentrated at $C_*$. The two integer conditions here concern the original recursion only.
+
+For each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. This gives no lower-tail law for exceptional choices. Each step has at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can become the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/c^2)$. An empty intersection gives the unit by degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are exactly pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.

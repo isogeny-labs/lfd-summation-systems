@@ -245,3 +245,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Shrinking lower tail of the original recursion](shrinking-lower-tail.md) proves a uniform estimate on boxes for the two active phase offsets and the scale. For shrinking gaps much larger than Λ⁻¹ᐟ³ this yields the cubic tail with a relative error tending to zero. The block minimum has an upper bound of order Λ⁻¹ᐟ³ above the limiting endpoint. Sharpness is open. Independent review is pending.
 
     python3 verify_shrinking_lower_tail.py | diff - shrinking-lower-tail-checks.txt
+
+[Finite lower edge of the original recursion](finite-lower-edge.md) proves a positive first-order lower bound for the minimum on a logarithmic block. It gives an interval test and a moving formula for the microscopic probability. The arithmetic criterion for approaching the bound forces gaps tending to infinity along any attaining subsequence. Existence remains open. Independent review is pending.
+
+    python3 verify_finite_lower_edge.py | diff - finite-lower-edge-checks.txt
