@@ -171,3 +171,77 @@ $$
  \mathbb E\sup_{0\le y\le K}|Z(y)-\mathbb E Z(y)|=o(k^{-1/2})
 $$
 for each fixed band. Inserting $y=Bt$ and applying (5) proves the same bound for the contribution of $D$ to (3). By Section 3 the upper limit of the expected supremum in (3) multiplied by $\sqrt k$ is at most $O_c(2^{-m_1})$. Letting $m_1\to\infty$ proves the required $o(k^{-1/2})$ estimate. Together with Section 2 and the inequality $|\max f-\max g|\le\sup|f-g|$, this proves the occupancy approximation.
+
+# Comparing with the unrestricted optimum
+
+For weights $0\le a_v\le1$ put
+$$
+ G(a)=\min_{0\le t\le1}\left[tR+\sum_v a_v(r_v-t)_+\right].
+$$
+Write $\alpha_v=1-e^{-x_v}$. Then $\mathcal D_B=(R-G(\alpha))/L$ and *Rounding*, (1), gives $d_*=(R-G(\mathbf1))/L$. In particular $\mathcal D_B\ge d_*$. Choose any set $S$ of the $R$ largest fractional parts. Summability ensures that such a set exists and $G(\mathbf1)=\sum_{v\in S}r_v$. For every $t$,
+$$
+ tR+\sum_v\alpha_v(r_v-t)_+
+ \ge\sum_{v\in S}\big(t+\alpha_v(r_v-t)_+\big)
+ \ge\sum_{v\in S}\alpha_v r_v.
+$$
+Consequently
+$$
+ 0\le\mathcal D_B-d_*
+ \le\frac1L\sum_{v\in S}e^{-x_v}r_v
+ \le\frac R{eBL}\le\frac1{eB}, \tag{6}
+$$
+since $r_v\le Lq_v=x_v/B$ and $x e^{-x}\le1/e$. This bound is deterministic and uses no information window. The occupancy approximation now gives $\mathbb E(d_B-d_*)=o(k^{-1/2})$ whenever $B/\sqrt k\to\infty$ in the stated range. The gap is always nonnegative because every feasible selection is an unrestricted empirical sample.
+
+# Tied groups on attainable settings
+
+Take $d=0$ and trace class one. The actual cell size satisfies $\ell=n-2+o(1)$ independently of $k$. Let $b=2a+1$ and $c_0=(\log_2 e)/2$. For any fixed $h>0$ the tuning in *Rounding*, Section 5, gives $a\asymp n^{0.03}$, $k\sim n/a$, $w\to1$ and an integer $m'$ with
+$$
+ y=kc_0+b m'=\ell+\tfrac12\log_2 k-\log_2 h+o(1).
+$$
+For clarity, in that construction use a fixed irrational limiting fractional part of $b/c_0$ and let $g_b$ be the maximum circular gap among the fractional parts of $j b/c_0$, $1\le j\le b$. Then $g_b\to0$. Start with $k_0$ giving $w\to1$ as in that paper. Reduce $\ell+\tfrac12\log_2 k_0-\log_2 h-k_0c_0$ modulo $b$ to $x\in[0,b)$. Some $(x+jb)/c_0$ is within $g_b$ of an integer $u\ge0$. Set $k=k_0+u$. Since $u=O(b^2)=o(\sqrt{k_0})$, the logarithmic term changes by $o(1)$ and $w\to1$ still holds. This proves the displayed tuning with the first $k$ shifts, eventually within the available $n/f$ positions.
+
+Let $E$ be the event of no count exceeding one in any entry of the reference vector. As in *Rounding*, $Q(E^c)\le k/(2s^2)=o(k^{-M})$ for every fixed $M>0$. On $E$ the information is $kc_0+bN$ where $N$ has unconditional law $\operatorname{Pois}(k/2)$. Put $T_y=\{v\in E:J(v)=y\}$. The probability of $T_y$ differs from $\Pr(N=m')$ by at most $Q(E^c)$. The one-shift estimates in *Periodic* give $\mathcal H=kc_0+bk/2+O(k/s^2)$ and $\sigma_J\sim b\sqrt{k/2}$. Hence $(m'-k/2)/\sqrt{k/2}\to1$, and Stirling's formula gives
+$$
+ Q(T_y)=(A+o(1))/\sqrt k,\quad
+ r_v=Lq_v=t_y=(h+o(1))/\sqrt k\quad(v\in T_y),\quad
+ |T_y|/L\to A/h .
+$$
+Also $R/L\to p$ by *Rounding*, (2), and the normal approximation at $\ell$. When $B/\sqrt k\to\beta>0$ the weight $\alpha_v$ on $T_y$ is the constant $a_y=1-e^{-Bt_y}\to1-e^{-\beta h}$.
+
+For both weight vectors $\alpha$ and $\mathbf1$, the effect of all other atoms on $G$ is $o(L/\sqrt k)$. Here are bounds that also cover a group too small to supply the requested number of gains.
+
+- The atoms in $E^c$ have total fractional weight at most $L Q(E^c)$. Atoms in $E$ below $y$ in information have number at most $2^{y-b}=o(L/\sqrt k)$ since $b/\log k\to\infty$. Each contributes at most one.
+- Atoms in $E$ above $y$ have fractional parts at most $t_y2^{-b}$. Evaluate the full objective for $G$ at the larger of the group-only minimizer and $t_y2^{-b}$. This kills all these terms, increasing the linear penalty by at most $Rt_y2^{-b}=o(L/\sqrt k)$ and never increasing the group terms. The full minimum is bounded below by the group-only minimum by nonnegativity.
+
+For a common weight $a'$ on $T_y$ alone, minimizing $tR+a'|T_y|(t_y-t)_+$ gives $t_y\min(R,a'|T_y|)$. Therefore
+$$
+ \begin{aligned}
+ \frac{\sqrt k}{L}G(\mathbf1)&\longrightarrow\min(hp,A),\\
+ \frac{\sqrt k}{L}G(\alpha)&\longrightarrow\min(hp,A(1-e^{-\beta h})).
+ \end{aligned}
+$$
+Subtract and use the occupancy approximation to get the claimed limit in mean absolute error. At $h=A/p$ the two unrestricted terms coincide and the scaled gap tends to $A e^{-\beta A/p}>0$.
+
+For any fixed upper bound $B\le C_1\sqrt k$ one can also couple the pool as a prefix of $\lceil C_1\sqrt k\rceil$ independent draws from the same selected law. Allowing more lists can only decrease $d_B$. Hence the same example at $h=A/p$ obstructs uniform recovery for such smaller sizes, even if $B$ stays bounded. The positive lower bound here is for typical pools along the exhibited sequence.
+
+# Selecting the spaces
+
+All conditional bounds above hold uniformly over selection events of probability at least $c$. For the tower take the intersection of the earlier high-probability selections of *Geometric* with preservation of the prescribed unrestricted orbit. This has probability $e^{-1/2}+o(1)$ for a single completion. Conditioning separately before drawing each list ensures that every member preserves the orbit, even as $B$ increases.
+
+Let $N_{\mathcal S}$ count the accepted completions. Counting graphs in the quotient by the common seed of dimension $r_0=O(n^{0.96})$ gives at least $c\,2^{m(m-r_0)}$ accepted completions, so $N_{\mathcal S}\ge2^{n^2/4-O(n^{1.96})}$. The chance of a duplicate space is at most $\binom B2/N_{\mathcal S}=o(1)$ by $\log_2 B=o(k)$. The mean absolute error assertions give the corresponding high-probability statements by Markov's inequality. Thus $(1-o(1))N_{\mathcal S}^B$ ordered tuples are distinct-member tuples satisfying the estimates to the stated precision. Every member contains the preceding space and can be used as the parent at the next step.
+
+The degree dichotomy of *Conditioned* applies to each member individually. For arbitrary offsets and nonzero coefficients $b_*,c'$, specialize the target and intersect the allowed input labels with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives a unit through degree $2(a+1)+1$. Otherwise the prior description of affine consequences through the cap and the iterative Boolean degree lower bound $\Omega((n/\log n)^{1/3})$ for a reduced basis hold in every binary basis and monomial order. Sampling uses zero offsets and the fixed curve. $\square$
+
+The approximation is for a prescribed setting, with the observation choices made after inspecting the pool. It gives no cost bound for computing the lists. It does not decide the general occupancy formula for a fixed number of lists, or rule out exceptional tuples with better accuracy. The argument and preceding geometric and degree results await independent review.
+
+# Reproducible checks
+
+Use Python 3.10 or newer with assertions enabled. Run the following command in the manuscript directory.
+
+    python3 verify_occupancy.py | diff - occupancy-checks.txt
+
+- For four rational laws proportional to $(1,2,3,4)$, $(1,1,1,17)$, $(1,1,9,9)$ and $(1,1,1,1)$, use $B=1,2,3$ and $L=1,2,3,4$. Equation (1) agrees by integer arithmetic with exhaustive minimization across 4,568 capacity vectors and 1,034,216 indexed selections. There are 1,851 vectors with a shortage of some full gain. The script also checks (6) numerically at all fractional breakpoints.
+- Draw up to four independent lists uniformly from four fixed lists with repeated outcomes. Enumeration verifies the hit probability, the factorial bound on repeat counts and 68 resampling variance inequalities with exact arithmetic.
+- In a separate model each list samples $m$ of $N=2^{30}$ tied atoms uniformly without replacement. Take $m/N$ near $h/4096$ and $B$ near $4096\beta$, with $h=1,A/p,4$ and $\beta=1/2,1,2$. One- and two-atom avoidance probabilities give the mean and variance of the covered fraction. At all nine settings the difference between the gap formula evaluated at mean coverage and its limit, plus $A$ times the standard deviation of coverage, is below $0.0002$. This allowance uses the Lipschitz constant $A$ in the covered fraction.
+
+The last example tests the limiting calculation in an auxiliary model. These checks do not measure convergence for a finite geometric tower.

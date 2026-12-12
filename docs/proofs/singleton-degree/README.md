@@ -145,3 +145,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Optimal subsampling from pooled geometric spaces](pooling.md) studies the choice of L distinct indexed observations from B complete lists on independent extensions of a common seed. It derives the cutoff profile for typical pools under a vanishing weight condition, and the threshold for recovering unrestricted accuracy when a grows slowly. Independent review is pending.
 
     python3 verify_pooling.py | diff - pooling-checks.txt
+
+[Occupancy and rounding in geometric pools](occupancy.md) removes the cutoff weight condition for one prescribed setting as the pool grows. It derives a scalar formula with fractional gains weighted by hit probabilities, a uniform recovery bound, and tied examples obstructing recovery at fixed multiples of √k. Independent review is pending.
+
+    python3 verify_occupancy.py | diff - occupancy-checks.txt
