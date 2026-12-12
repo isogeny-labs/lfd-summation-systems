@@ -181,3 +181,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Minimizing scales and tied phases](minima.md) characterizes the unique minimizing slow scale of each original field recursion. It certifies two active levels with opposite slopes, the two tied points of each active grid, and bounds each endpoint to within 10⁻¹⁴. Independent review is pending.
 
     python3 verify_minima.py | diff - minima-checks.txt
+
+[Distribution and endpoint tails of the normalized gap](distribution.md) identifies the law under logarithmic sampling of the outer scale. The limit has full interval support and a density, with a cubic lower tail and a linear upper tail. At most three phases contribute at any scale. Independent review is pending.
+
+    python3 verify_distribution.py | diff - distribution-checks.txt
