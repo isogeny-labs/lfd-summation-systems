@@ -439,3 +439,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 
     python3 verify_infinite_ties.py | diff - infinite-ties-checks.txt
     python3 verify_infinite_ties.py --csv infinite-ties.csv
+
+[Endpoint profiles and the shift suspension](endpoint-profiles.md) classifies all endpoint magnifications for bounded weights in the infinite independent model. The derivative recovers the full indexed sequence and phase, including repeated weights. The checker certifies periodic examples by bounding the infinite past. Independent review is pending.
+
+    python3 verify_endpoint_profiles.py | diff - endpoint-profiles-checks.txt
