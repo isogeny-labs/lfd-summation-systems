@@ -38,3 +38,76 @@ Relative to the positive parenthesis in (1), the $u$ term costs at most $\omega 
 **Corollary.** For each fixed finite aspect, every sufficiently small positive exponent has at most four maximizing phases. For the square and the coincident aspect there are at most three.
 
 Indeed all maximizing positions are eventually in a fixed compact subinterval of $(-M,M)$ by adaptive localization for sufficiently large $M$. The negative axis there is strictly concave by the upper curvature estimate (3) of *Adaptive scaling*. Zero cannot maximize by the positive right fractional expansion at $Y$ in *Switching of the maximizing phase in base two*. Each positive open interval between consecutive contacts, including the first and last, has at most one local maximum by (1). An interior stationary point with vanishing second derivative has negative derivative immediately to its left. A stationary local maximum in the open piece therefore has negative curvature and the derivative decreases strictly thereafter to its right endpoint. Thus a contact that maximizes can be counted with the piece immediately to its left, since the derivative is continuous and cannot vanish there after an interior maximum in that piece. This gives at most one negative and at most three positive maximizers. At the square and the coincident aspect there is at most one distinct noncoincident contact, giving the stronger count. The maximizing phases and offsets are in bijection on the short interval of *Switching*. Since every violating sequence would be exceptional, this proves the assertion.
+
+# The global count
+
+For clarity, write $g_d(v)=(v_+)^{3/2}-d((-v)_+)^{3/2}$ and $g=g_0$. The rectangle function and levels are
+$$
+ f(t)=g(t)-g(t-1)-g(t-r)+g(t-1-r),\qquad
+ Y=\ln\frac{\max f}{f(1+r)},\qquad Z_q=\ln\frac{\max f}{f(q)}
+ \quad(q\in\{1,r\}).
+$$
+Call a contact strong when $Z_q<Y$ and weak when $Z_q>Y$. The corresponding weights tend to infinity and zero respectively. We have $Z_r<Y$ always. The coincident aspect $r_0$ satisfies $f(1+r_0)=1$, with $Z_1<Y$ below $r_0$ and $Z_1>Y$ above. Thus there are two distinct strong levels exactly for $1<r<r_0$.
+
+Recall the adaptive selection. With $u_+$ the greatest maximizing $u$, split the strong contacts into $\mathcal A_p$ with $\gamma_q>u_+$ and $\mathcal C_p$ with $\gamma_q\le u_+$. Equivalently compare $b_{q,p}=\gamma_q/D^2$ to the greatest maximizing $(y-z_0)/\rho$ before scaling. Then
+$$
+ D=1+\sum_{q\in\mathcal A_p}\frac{3\lambda_q}{4\sqrt{b_{q,p}}},
+ \qquad \beta=\beta_p=\max_{q\in\mathcal C_p}\gamma_q,\qquad
+ \max\varnothing=-\infty.
+$$
+In particular $u_+>0$ and every $\gamma_q$ in $\mathcal A_p$ is at least $9\lambda_q^2/16$ by *Adaptive scaling*.
+
+**Theorem.** For each fixed finite $r\ge1$, the number of global maximizing phases for all sufficiently small positive exponents is at most
+$$
+ \begin{cases}
+ 4 &\text{if }1<r<r_0,\\
+ 3 &\text{if }r=1\text{ or }r\ge r_0 .
+ \end{cases}
+$$
+Along any exceptional sequence with $\beta\to B$ in the extended reals and $B\notin\{0,h\}$, $h=9/16$, the number is eventually exactly two. Along a sequence with four phases, $\beta\to0$ and eventually $D=1$. Label the maximizing positions and contacts in order. Necessarily
+$$
+ u_1<0<u_2<\chi<u_3<\beta<u_4,\qquad u_4\to1,
+ \tag{2}
+$$
+with both contacts strong. Let their weights at $\chi,\beta$ be $\mu,\Lambda$, respectively, and set
+$$
+ K=\frac{3\Lambda}{4\sqrt\beta},\qquad H=\frac{3\mu}{4\sqrt\chi}.
+$$
+Then
+$$
+ \begin{aligned}
+ \Lambda^2\beta&\to1/9,& K^2 u_3&\to1,\\
+ \mu^2 K^2\chi&\to1/9,& H^2(u_1,u_2)&\to(-27/64,81/64).
+ \end{aligned}\tag{3}
+$$
+In particular $H/K\to\infty$ and $K\to\infty$. These are necessary conditions only.
+
+## Two groups of positions
+
+Pass to a subsequence on which $\beta\to B$. By *Adaptive scaling*, (5) and (7), $B\le h$ and, for bounded $u$,
+$$
+ \Psi'(u)=\alpha_p-u+g_d'(u)
+ +\tfrac32\sum_{q\in\mathcal C_p}\lambda_q\sqrt{(\gamma_q-u)_+}+O_r(p).
+ \tag{4}
+$$
+Here $d=0$ except at the coincident aspect, where it is the ratio of the increasing and decreasing leading inverse coefficients at $Y$. For $B<h$ the maximizing set tends in Hausdorff distance to the two tied positions $L<h<R$ of $\alpha u-u^2/2+g_d(u)$ on $u\ge B$, with $\alpha_p\to\alpha=R-g_d'(R)$. Thus both groups are nonempty for small $p$. If $B=h$, the eventual bound of three already follows from *Three maximizing phases near the inflection*.
+
+There is exactly one maximizing position near $R$. Indeed on a fixed small neighborhood of $R$, the upper curvature estimate (3) of *Adaptive scaling* gives, almost everywhere,
+$$
+ \Psi''(u)\le -1+\frac{3}{4\sqrt u}+o(1).
+ \tag{5}
+$$
+To see the constant term, the regular contribution is $(-1+o(1))/D$ and for $q\in\mathcal A_p$ the negative contribution is bounded above by $-(1-o(1))3\lambda_q/(4\sqrt{\gamma_q})$ since $0<u<\gamma_q$ there. These magnitudes without the error sum to $1-1/D$. Other singular terms can only lower the bound. As $R>h$, strict concavity follows by absolute continuity of the derivative.
+
+If $B<0$, including $-\infty$, then $L<0$ by the half-line lemma of *Positive gap profiles at exceptional exponents*. Strict concavity on the negative axis gives uniqueness near $L$. If $0\le B<h$, that lemma gives $L=B$ and $\alpha-L+g_d'(L)<0$. Thus (4) places every maximizer near $L$ strictly below $\beta$. For $B>0$ the positive curvature term stays bounded there and the strong term at $\beta$ makes the curvature strictly negative up to $\beta$ on that neighborhood, proving uniqueness again. This proves the exact count for $B\notin\{0,h\}$.
+
+## The boundary at zero
+
+Any sequence with four maximizers must therefore have $\beta\to0$ by subsequence compactness. Now $L=0$, $R=1$ and $\alpha=-1/2$. All of the first three maximizers lie strictly below $\beta$ and tend to zero. Equality in the count from Section 1 requires one negative maximizer and three positive ones, one per positive piece. Both distinct contacts must separate the three positive positions strictly. Indeed a maximizing contact cannot be followed by a maximizing position in the very next piece, even at its right endpoint. The derivative at the contact is zero, and if the strictly decreasing curvature were positive anywhere in the next piece it would force an immediate increase to the right. Otherwise the derivative decreases strictly throughout the piece.
+
+Thus the two contacts are positive and less than $u_4$. Since $u_3<\beta$, the greater contact must be $\beta$. There are no others, so $\mathcal A_p$ is empty and $D=1$. This proves the ordering (2), and excludes coincidence, hence $d=0$. For now allow the first contact $\chi$ to be weak. At $u_3$ and $u_1$ respectively, (4) gives
+$$
+ \Lambda\sqrt{\beta-u_3}=1/3+o(1),\qquad
+ \Lambda\sqrt{\beta-u_1}+\mu\sqrt{\chi-u_1}=1/3+o(1).
+$$
+Since $u_1<0<u_3$, these squeeze $\Lambda\sqrt\beta$ to $1/3$. In particular $K\to\infty$.
