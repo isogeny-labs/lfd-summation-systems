@@ -89,3 +89,7 @@ The [ordered singleton manuscript](ordered.md) gives empirical Poisson laws over
 The [two-space manuscript](two-spaces.md) treats ordered solutions on two distinct unshifted linear spaces. It derives an empirical Poisson law by counting independent lists in both coordinate projections. The degree argument uses the common directions from [Translates](translates.md) and a simultaneous span estimate. These arguments await independent review.
 
     python3 verify_two.py | diff - two-checks.txt
+
+[Affine trace restrictions](masks.md) treats a growing prescribed family of binary trace masks on one balanced space. The manuscript extends the affine consequence argument to simultaneous restrictions and obtains an empirical Poisson law when the allowed mask pairs exclude swapped orders. It depends on the earlier filtered-algebra proof and awaits independent review.
+
+    python3 verify_masks.py | diff - masks-checks.txt
