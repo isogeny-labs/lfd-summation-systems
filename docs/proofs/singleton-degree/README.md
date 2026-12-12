@@ -325,3 +325,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Exact positive heights of the normalized excess](exact-excess.md) gives a local measure criterion through the endpoint height under a lower bound on the approximation parameter, or almost surely for independent uniform first translations. Every prescription admits uncountable attainment below and at a positive finite endpoint. Independent review is pending.
 
     python3 verify_exact_excess.py | diff - exact-excess-checks.txt
+
+[Worst-case gauge law for exact heights](worst-heights.md) proves a necessary and sufficient series condition for infinite local gauge measure under every prescribed first sequence. Alternating placements attain the matching upper cover and give the minimum dimension at each fixed positive height. Independent review is pending.
+
+    python3 verify_worst_heights.py | diff - worst-heights-checks.txt
