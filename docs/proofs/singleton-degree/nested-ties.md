@@ -51,3 +51,57 @@ $$
  \tag{4}
 $$
 For slopes in a compact subset of the negative axis this gives positive $q_i$ and strictly ordered contacts when all $s_i>0$ are sufficiently small.
+
+# Sharpness and uniqueness for all sufficiently large weights
+
+**Theorem.** For every fixed $k\ge1$ there is $M_k$ such that for every prescribed vector with $\min_i W_i>M_k$ there is exactly one $(a,b_1,\ldots,b_k)$ giving a full tie with the stated ordering. No comparison between the weights is needed. All $k+2$ maxima are nondegenerate. The $k+1$ successive differences of their values, continued at the corresponding local maxima, have invertible derivative with respect to these $k+1$ tuning variables.
+
+Write the positions in decreasing order as $y_0,\ldots,y_k,y_-$, with $y_-<0$. Put $v_i=y_i/P_i^2$ and $l=y_-/P_k^2$. The slopes $A_i$, the $q_i$, these normalized positions and the original tuning extend real analytically to a neighborhood of $s=0$ in $\mathbb R^k$. At the corner their normalized data are
+$$
+ \begin{aligned}
+ A_0=\cdots=A_{k-1}&=-1/2,\qquad A_k=-27/64,\qquad q_i=1/3,\\
+ v_0=\cdots=v_{k-1}&=1,\qquad v_k=81/64,\qquad l=-27/64 .
+ \end{aligned}\tag{5}
+$$
+Here and below only $s_i>0$ are used as finite model parameters.
+
+## A regular system of tie equations
+
+Use $A=(A_0,\ldots,A_k)$ as variables near (5) and reconstruct $q_i,t_i,P_i$ by (1) and (4). Write
+$$
+ J_i(v)=A_i v-U_i(v)+g(v).
+$$
+For $i<k$ let $v_i$ solve $J_i'(v_i)=0$ near one, and solve $J_k'(v)=0$ near each of $81/64,-27/64$ to get $v_k,l$. These functions of $(A,s)$ exist and are real analytic by the implicit function theorem. Indeed all arguments stay away from zero and $U_i(v)=v^2/2$ at $s=0$. The second derivatives at the indicated points are $-1/4,-1/3,-1$ respectively. Thus they give local maxima for real parameters nearby. Define
+$$
+ V_i=J_i(v_i),\qquad V_-=J_k(l),
+$$
+using $V_i$ henceforth for critical values. At (5) the first $k$ values vanish and $V_k=V_-=729/8192$.
+
+For positive $s$ small enough each $v_i$ lies above all remaining contacts at its scale, since the largest is $s_{i+1}q_{i+1}^2$ when $i<k$. Each $v_i$ for $i>0$ is below the most recently removed contact $9/(16s_i)$. Hence the positive positions $P_i^2v_i$ lie in exactly the desired pieces, and the recursion identifies all the local maxima. Put
+$$
+ E_i=V_i+s_{i+1}q_{i+1}^3-t_{i+1}^3 V_{i+1}\quad(0\le i<k),
+ \qquad E_k=V_k-V_- .
+ \tag{6}
+$$
+By (3), the original successive differences in decreasing position order are precisely $P_i^3 E_i$, including the last one. This is the reason for retaining the constant in (3).
+
+The equations $E=0$ are analytic also at the corner, where the last two terms of every $E_i$ with $i<k$ vanish identically in $A$. At $s=0$ the functions $U_i$ are independent of $A$. Stationarity cancels the derivatives of the positions in differentiating the values. Thus at (5)
+$$
+ \frac{\partial E}{\partial A}
+ =\operatorname{diag}(1,\ldots,1,27/16).
+ \tag{7}
+$$
+Analytic implicit inversion yields one branch $A(s)$ in this neighborhood, with no restriction on the ratios of the positive parameters. Along it the $k+2$ local maxima have equal values. Since $F_0$ tends to $-\infty$ at both ends, a higher value would require another local maximum, contrary to the lemma. This proves existence.
+
+## Transversality in the original variables
+
+At fixed positive $s$ the map $A\mapsto(a,b_1,\ldots,b_k)$ is lower triangular with first diagonal entry one. For $i\ge1$, $P_{i-1}$ is independent of $A_i$, so (4) gives
+$$
+ \partial_{A_i} b_i=2b_i\frac{4s_i/3}{3/2-4s_i A_i/3}>0 .
+$$
+At a tie the derivatives of the row factors $P_i^3$ multiply zero. Consequently the determinant of the original successive value differences in the original variables equals
+$$
+ \frac{\left(\prod_{i=0}^k P_i^3\right)\det(\partial E/\partial A)}
+ {\prod_{i=1}^k \partial_{A_i} b_i} . \tag{8}
+$$
+This is positive by (7) and continuity after shrinking the neighborhood. Thus transversality holds even when the original spacings differ by many orders of magnitude. The statement is one of invertibility for each tuning, with no uniform lower bound required.
