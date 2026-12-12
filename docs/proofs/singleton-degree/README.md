@@ -447,3 +447,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Logarithmic laws of endpoint profiles](profile-laws.md) classifies logarithmic sampling limits for bounded independent weights. Every nonempty compact connected family of invariant laws occurs for some sequence with the full bilateral limit set. The checks certify the unequal time fractions in a two-symbol example. Independent review is pending.
 
     python3 verify_profile_laws.py | diff - profile-laws-checks.txt
+
+[Joint realization of endpoint profiles and sampling laws](joint-profile-limits.md) characterizes possible pairs of point limit sets and sampling limits by internal chain transitivity and a connected family of invariant laws. It distinguishes profiles missed by every invariant law from sets that cannot occur. The result is for the bounded independent model. Independent review is pending.
+
+    python3 verify_joint_profile_limits.py | diff - joint-profile-limits-checks.txt
