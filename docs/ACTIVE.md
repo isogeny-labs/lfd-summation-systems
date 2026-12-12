@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
-- [ ] Finite part of the two-phase variance (Codex, started 2026-12-12, branch research/singleton-averaged-variance-20261212, draft PR #570)
+- [x] Finite part of the two-phase variance (Codex, started 2026-12-12, branch research/singleton-averaged-variance-20261212, draft PR #570)
 - [x] Variance of the translated lower tail (Codex, started 2026-12-12, branch research/singleton-translated-variance-20261212, draft PR #569)
 - [x] Conditional lower tail under one phase translation (Codex, started 2026-12-12, branch research/singleton-translated-tail-20261212, draft PR #568)
 - [x] Typical block minimum under one phase translation (Codex, started 2026-12-12, branch research/singleton-translated-minimum-20261212, draft PR #567)

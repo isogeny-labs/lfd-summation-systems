@@ -265,3 +265,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Variance of the translated lower tail](translated-variance.md) gives the full possible logarithmic term in the scaled variance with bounded additive error for Λε² ≥ 1. The strong variance estimate is equivalent to an arithmetic condition on the limiting velocity ratio. Neither specific ratio is classified by the finite checks. Independent review is pending.
 
     python3 verify_translated_variance.py | diff - translated-variance-checks.txt
+
+[Finite part of the two-phase variance](averaged-variance.md) evaluates the constant left after the exceptional logarithm when Λε² tends to infinity. It gives a closed form at irrational slope, a harmonic finite part and lattice integral at rational slope, and enclosures covering both cases. The averaging over the first shift is essential to this proof. Independent review is pending.
+
+    python3 verify_averaged_variance.py | diff - averaged-variance-checks.txt
