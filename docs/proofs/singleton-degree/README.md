@@ -261,3 +261,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Conditional lower tail under one phase translation](translated-tail.md) gives a weak second-moment bound for each prescribed box. As ε shrinks, the conditional distribution converges uniformly over boxes in probability exactly when Λε² tends to infinity, with a missing conditioning event counted as failure. This does not locate the zero shift. Independent review is pending.
 
     python3 verify_translated_tail.py | diff - translated-tail-checks.txt
+
+[Variance of the translated lower tail](translated-variance.md) gives the full possible logarithmic term in the scaled variance with bounded additive error for Λε² ≥ 1. The strong variance estimate is equivalent to an arithmetic condition on the limiting velocity ratio. Neither specific ratio is classified by the finite checks. Independent review is pending.
+
+    python3 verify_translated_variance.py | diff - translated-variance-checks.txt

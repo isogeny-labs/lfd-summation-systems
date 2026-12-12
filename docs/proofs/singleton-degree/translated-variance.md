@@ -1,8 +1,15 @@
 # Where a logarithm can enter
 
-Use the single uniform translation $\xi$ and the notation of *Translated tail*, with $b=2,4$, $\Lambda=\lambda_0 b^N$, $\epsilon$ sufficiently small and $\mu=\Lambda\epsilon^2\ge1$. We first work with the straight segments $H_P$ of (4) there for $P=R\mathcal K$, $1/2\le R\le2$. The actual normalized lower mass $a_\xi=A_\xi(\mathbb R^3)$ lies between $(1\pm C\epsilon)H_{(1\pm C\epsilon)\mathcal K}$ using the respective signs.
+Use the single uniform translation $\xi$ and the notation of *Translated tail*, with $b=2,4$, $\Lambda=\lambda_0 b^N$, $\epsilon$ sufficiently small and $\mu=\Lambda\epsilon^2\ge1$. For fixed translation let
+$$
+ a_\xi=\epsilon^{-3}\Pr_U(X_\xi(U)\le L_b+\epsilon),
+ \qquad \Pr(U\in du)=\frac{du}{u\ln b},\quad 1\le u\le b .
+$$
+Only the second active phase receives the uniform shift $\xi$. Theorem 1 isolates the entire possibly unbounded part of the scaled variance. Theorem 2 gives a necessary and sufficient arithmetic condition for boundedness.
 
-Put $M=\Lambda\epsilon$, $e(t)=\exp(2\pi\mathrm i t)$, $x=f(u)$, $Y(x)=g(u(x))$ and $z(x)=(u(x)-u_b)/\epsilon$. Use the chart $|z|\le20000$, where $Y''\asymp1/\Lambda$. Write $H=\lfloor1/(1024\epsilon)\rfloor$. Let $p/q$ be the reduced fraction in the range of $Y'$ enlarged by $\epsilon$ at each end with $1\le q<1/(16\sqrt\epsilon)$, if one exists. There is at most one by the separation bound in *Translated tail*. Let $P_z$ denote the rectangular section and put
+We first work with the straight segments $H_P$ of (4) there for $P=R\mathcal K$, $1/2\le R\le2$. The actual normalized lower mass $a_\xi=A_\xi(\mathbb R^3)$ lies between $(1\pm C\epsilon)H_{(1\pm C\epsilon)\mathcal K}$ using the respective signs.
+
+Put $M=\Lambda\epsilon$, $e(t)=\exp(2\pi\mathrm i t)$, $x=f(u)$, $Y(x)=g(u(x))$ and $z(x)=(u(x)-u_b)/\epsilon$. Here $D_0=\omega(u_b)/V_i$ and $\sigma=V_j/V_i$ with velocities as in Section 2. Use the chart $|z|\le20000$, where $Y''\asymp1/\Lambda$. Write $H=\lfloor1/(1024\epsilon)\rfloor$. Let $p/q$ be the reduced fraction in the range of $Y'$ enlarged by $\epsilon$ at each end with $1\le q<1/(16\sqrt\epsilon)$, if one exists. There is at most one by the separation bound in *Translated tail*. Let $P_z$ denote the rectangular section and put
 $$
  B_{R,h}(z)=\int_{P_z}e(h\epsilon(\sigma v-w))\,dv\,dw,\qquad
  J_{R,h}=\int_{|z(x)|\le20000}
@@ -155,3 +162,73 @@ $$
 since $q<1/(16\sqrt\epsilon)$ and $\epsilon$ is sufficiently small. Parseval for the centered mass uses the two conjugate signs and $\mu/M^2=1/\Lambda$. Together with (4) and the nonexceptional estimates this proves (2).
 
 For the straight segments in (1) with $R=1$, substituting $x=f(u_b+\epsilon z)$ gives the same phase in (6) and replaces $F_h$ by $D_0(f'/\Lambda)B_{1,h}(z)$. This satisfies the same Lipschitz bound and (7), since $D_0 V_i=\omega(u_b)$. Thus the coefficients agree to the claimed bounded additive error for the two scaled variances. $\square$
+
+# When is the scaled variance bounded?
+
+Write $\|v\|=\operatorname{dist}(v,\mathbb Z)$. For an irrational number $\sigma$ define
+$$
+ \mathcal E(\sigma)=\limsup_{q\to\infty}
+            \frac{\ln(1/\|q\sigma\|)}{q}.
+$$
+
+**Theorem 2.** A uniform strong bound $\operatorname{Var}_\xi a_\xi=O(1/\mu)$ throughout $\epsilon\to0$, $\mu\ge1$ holds exactly when $\sigma$ is irrational and $\mathcal E(\sigma)<\infty$. The same criterion already holds on $1\le\mu\le\epsilon^{-2}$ or even on the single path $\epsilon=\Lambda^{-a}$ for any fixed $0<a\le1/2$. More precisely:
+
+* If $\sigma=P/Q$ in lowest terms, then
+$$
+ \mu\operatorname{Var}_\xi a_\xi=
+ \frac{2\omega(u_b)^2 S(0)^2}{KQ}\ln(1/\epsilon)+O(1).
+$$
+* For every irrational $\sigma$ the scaled variance is $o(\ln(1/\epsilon))$. It stays bounded if $\mathcal E(\sigma)$ is finite. This includes any lower bound $\|q\sigma\|\ge c q^{-A}$ for some positive $c,A$, and even bounds of the form $\|q\sigma\|\ge c\exp(-Aq)$.
+* For irrational $\sigma$ with $\mathcal E(\sigma)=\infty$ the scaled variance has infinite limsup but has bounded subsequences. Both statements hold on every fixed power path above. The arithmetic conditions concern the limiting ratio, with no requirement on the phases of the integer crossings.
+
+**Proof.** All fractions in the enlarged derivative range satisfy $|p/q-\sigma|\le C\epsilon$ for some fixed $C$, by (3) of *Translated tail*. At the chart center the actual derivative is $\sigma+O(\ln\Lambda/\Lambda)=\sigma+o(\epsilon)$, so every fraction within $\epsilon/2$ of $\sigma$ with denominator below $1/(16\sqrt\epsilon)$ qualifies eventually. These facts give the rational case since the qualifying fraction is unique, $z_0=0$ and $S(0)>0$.
+
+If $\sigma$ is irrational then qualifying denominators tend to infinity whenever they occur, giving the little-oh statement. The bound $\|q\sigma\|\le C q\epsilon$ yields
+$$
+ \frac{\ln(1/(q\epsilon))}{q}\le
+ \frac{\ln(C/\|q\sigma\|)}q .
+$$
+This proves sufficiency of finite $\mathcal E$.
+
+Conversely take a sequence with $\ln(1/\|q\sigma\|)/q\to\infty$. Reduce the fractions given by the nearest numerators to lowest terms. The reduced denominators still tend to infinity since the errors vanish and $\sigma$ is irrational. Writing $p/q$ now for the reduced fractions, their errors $d=|p/q-\sigma|$ satisfy $\ln(1/d)/q\to\infty$. Along $\epsilon=\Lambda^{-a}$ on the prescribed orbit, choose the smallest available gap at least $\sqrt d$. Then $\sqrt d\le\epsilon\le b^a\sqrt d$ by geometric spacing. We have $q\sqrt\epsilon\to0$, $d/\epsilon\to0$, and $\ln(1/(q\epsilon))/q\to\infty$. Thus this fraction qualifies with $z_0\to0$, proving divergence along a subsequence by (2).
+
+Finally take infinitely many reduced $p/q$ with $|\sigma-p/q|<1/q^2$, for instance the continued fraction convergents. For a different reduced fraction $r/s$ with $s<q/2$,
+$$
+ |\sigma-r/s|\ge1/(qs)-1/q^2>1/q^2.
+$$
+Choose the largest available gap on the power path at most $1/(2Cq^2)$, increasing $C$ to at least one. This gap is comparable to $q^{-2}$. Any qualifying denominator is at least $q/2$, so its contribution in (2) is $O(\ln(q)/q)$. This gives bounded subsequences without any upper bound on the quality of the good approximants. $\square$
+
+In fact for any admissible gap sequence the scaled variance tends to infinity exactly when the nonnegative expression in (2) does. The factor $S(z_0)^2$ matters for sequences approaching the boundary, where an exceptionally good denominator alone need not produce a large variance. The bounded remainder gives no general limit for the scaled variance in the bounded case.
+
+# Reproduction and arithmetic limitations
+
+Run with Python 3.10 or newer and assertions enabled in the proof directory.
+
+    python3 verify_minima.py | diff - minima-checks.txt
+    python3 verify_translated_minimum.py | diff - translated-minimum-checks.txt
+    python3 verify_translated_tail.py | diff - translated-tail-checks.txt
+    python3 verify_translated_variance.py | diff - translated-variance-checks.txt
+
+The last checker starts from the rational root and anchor boxes of radius $10^{-14}$ and the scale boxes of radius $10^{-13}$ from *Minima*. It uses the outward integer intervals of *Maximizer*, the logarithm enclosures of *Switches* and the derivatives of *Distribution*. The curvature calculation from *Shrinking lower tail* gives $K/V_i^2$. The first three checkers supply the branch exclusions and the derivative and frequency margins used in the reduction.
+
+| $b$ | $\sigma$ | $K$ |
+|---:|:---:|:---:|
+| 2 | $(0.71609489407,0.71609489410)$ | $(0.0365760673,0.0365760677)$ |
+| 4 | $(0.51245852299,0.51245852302)$ | $(0.0241034358,0.0241034361)$ |
+
+| $b$ | $V_i/K$ | $2\omega(u_b)^2 S(0)^2/(K\cdot10^{15})$ |
+|---:|:---:|:---:|
+| 2 | $(288.736793,288.736796)$ | $(1.560254,1.560257)$ |
+| 4 | $(539.592966,539.592969)$ | $(0.081628,0.081631)$ |
+
+For both ratios the tighter internal intervals give $\|q\sigma\|>3\cdot10^{-6}$ for every $1\le q\le100000$. The checker multiplies both endpoints by each integer $q$ and tests the distances to the enclosing integers before decimal rounding. This excludes rationality with these denominators only. It does not establish irrationality, a bound on $\mathcal E$, or which asymptotic case actually occurs for either optimizer.
+
+# Scope
+
+In $a_\xi=\epsilon^{-3}\Pr_U(X_\xi(U)\le L_b+\epsilon)$ the scale $U$ has density $1/(u\ln b)$ on $[1,b]$. The variance instead samples one uniform translation $\xi$ of the second active phase, held fixed across blocks. Other translations are deterministic and may vary with $N$. This calculation of marginal variances does not assume independence between blocks. It does not identify behavior at zero shift, where the unshifted phase model approximates the original recursion.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The variance over translations gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
