@@ -101,3 +101,7 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 [Trace-conditioned counts](conditioned.md) includes absolute trace in the input and target labels. It gives exact unramified character sums, conditional Poisson laws and a degree dichotomy according to compatibility with the trace equation. The degree lower bound relies on earlier manuscripts and awaits independent review.
 
     python3 verify_conditioned.py | diff - conditioned-checks.txt
+
+[Joint counts along Frobenius orbits](frobenius.md) gives a growing-target estimate for selected spaces. It accounts for linear dependencies of target labels and overlaps of conjugate lists, and shows why invariance of the input space under a nontrivial shift would prevent the proposed comparison. Independent proof review remains pending.
+
+    python3 verify_frobenius.py | diff - frobenius-checks.txt

@@ -134,3 +134,92 @@ $$
  1_{G^c}\sum_\nu 2^{|\nu|}J_\nu\le\sum_{l\ge1}3^l B_l .
 $$
 This includes the empty subset and bounds the discarded probability. On $G$ the counts $J_\nu$ are the products of the binomial coefficients of the realized counts. Invert these binomial moments on the subprobability restricted to $G$. The absolute column sum at $\nu$ is $2^{|\nu|}$ by the product binomial formula. The weighted errors in (4) and (5) then bound the sum of absolute mass errors against independent Poisson variables with means $\rho$. The reference inversion converges absolutely since $\exp(2\sum\rho_{i,d'})\le e^{4j}$ is finite at each step. Restoring the discarded event and the deletions outside $W^2$, and coupling the means, proves (3).
+
+# From random completions to empirical laws
+
+Fix $I,\mathbf z$ and write $L=L_{I,\mathbf z}$. Estimate (3) concerns distinct targets. To use it for empirical second moments we count exceptions **before** conditioning the draw of $U$.
+
+- A proper orbit under $\sigma$ has length a proper divisor of $N$, so its elements belong to subfields of degree at most $n/2$. There are at most $nM$ such elements in total. Removing these starts ensures the $k$ shifted targets of a single start are distinct.
+- At most $2R^2$ target coordinates have a solution in $W^2$, since each pair gives a nonzero polynomial in $c$ of degree at most two and $b_0\ne0$. At most $2kR^2$ starts meet this list under the chosen shifts.
+- For a fixed start $c$, a second start $c'$ giving any shared target has $c'=\sigma^{i-i'}c$ for some $i,i'\in I$. There are at most $k^2$ such second starts, including $c$.
+
+Thus at most a fraction
+$$
+ (2nM+4kR^2+k^2)/L\le 2^{-n/2+o(n)}
+$$
+of ordered pairs of starts in the cell must be treated exceptionally, by (2). For every other pair use (3) with $j=2k$. All shifted targets are distinct and the additional counts equal the full counts. The comparison law for the pair is the product of two copies of $\Pi_{I,\mathbf z}=\bigotimes_{i\in I}\Pi_{z_i}$.
+
+Let $P_{U,I,\mathbf z}$ be the empirical law on the left of (1). For any event $A$ on the $kp$ counts,
+$$
+ \mathbb E_U\left(P_{U,I,\mathbf z}(A)-\Pi_{I,\mathbf z}(A)\right)^2
+ \le 2^{-n/2+o(n)}. \tag{6}
+$$
+Indeed expand the square over pairs of starts. A centered product is bounded by one and has mean zero under the independent product. Apply the exceptional fraction bound and (3) on the remaining pairs. All error estimates are uniform over $I,\mathbf z,A$.
+
+Take $b_n=\lceil n^{0.96}\rceil$. The count vectors of total at most $b_n$ number at most $(kp+1)^{b_n}$ by sorted lists with padding. Its logarithm is $O(n^{0.99}+n^{0.96}\log n)=o(n)$. Apply (6) and Cauchy–Schwarz to each such singleton event and to the whole tail. The sum of individual tail mass errors is bounded by the tail event error plus twice the reference tail. The reference total is Poisson of mean $k/2$, so the tail is bounded by its binomial moment
+$$
+ \frac{(k/2)^{b_n+1}}{(b_n+1)!}
+ \le \left(\frac{ek}{2(b_n+1)}\right)^{b_n+1}
+ \le 2^{-(0.04\log_2 n-O(1))b_n}.
+$$
+It follows that
+$$
+ \mathbb E_U d_{\rm TV}(P_{U,I,\mathbf z},\Pi_{I,\mathbf z})
+ \le 2^{-n/4+o(n)}+2^{-(0.04\log_2 n-O(1))b_n}.
+$$
+Summing over the choices counted in Section 2 still gives $o(\eta_n)$. By Markov's inequality with probability $1-o(1)$ **every** distance is at most $\eta_n/2$. The full empirical populations include all the exceptional starts counted above.
+
+# Ordered rules and simultaneous singletons
+
+In one cell fix any allowed input label set at each shift, possibly a function of the whole prescribed pattern. Let $A_i$ be this set intersected with $C_{z_i}$, and let $\iota$ exchange label positions. Put
+$$
+ \alpha_i=2|A_i\setminus\iota A_i|/s^2,\qquad
+ \beta_i=|A_i\cap\iota A_i|/s^2,\qquad
+ \pi_i=\alpha_i e^{-\alpha_i-\beta_i}.
+$$
+The off-diagonal ordered count uses weight $1_{A_i}(u,v)+1_{A_i}(v,u)$ on mark $[u,v]$. Under the product reference law this gives, independently across shifts, the sum of a Poisson variable of mean $\alpha_i$ and twice an independent Poisson variable of mean $\beta_i$. Equal allowed labels use weight two on a mark of mean $1/s^2$. A single count has probability $\pi_i$ of taking value one. We can map the entire vector jointly to all these rules without increasing total variation. Rule counts at the same shift generally depend on one another.
+
+Every diagonal solution has $x=y\ne0$ and determines $c=x^2+b_0/x^2$. At most $kM$ starts can give a diagonal at any chosen shift. Including diagonals in all the counts costs at most $kM/L\le 2^{-n/2+o(n)}<\eta_n/2$ in total variation. Thus the number of starts where every shift has exactly one allowed ordered solution is
+$$
+ L\left(\prod_{i\in I}\pi_i+O(\eta_n)\right).
+$$
+If every $\pi_i>0$, the product is at least
+$$
+ (2e^{-1/2}/s^2)^k=2^{-O(n^{0.95})},
+$$
+since $\alpha_i+\beta_i\le1/2$. Consequently the count is uniformly
+$$
+ (1+o(1))\,\frac{q}{2^{h_I+1}}\prod_{i\in I}\pi_i . \tag{7}
+$$
+The same holds if every singleton must have distinct inputs. Such inputs have compatible rational lifts by *Masks*, Section 6. If any $\pi_i=0$, the corresponding rule on compatible labels is symmetric. Its singleton would have to be diagonal, bounding the simultaneous count by $M$ using just that shift, and by zero if equal labels are excluded there.
+
+# Selection, degree and the role of the space
+
+Intersect the simultaneous high-probability event just proved with the full-rank and span events of *Conditioned*, Section 5. For each coefficient pair $b,c\ne0$ on $(\alpha+U)\times(\beta+U)$ fix any Boolean restriction rows on the two input labels, with target data specialized to constants. For clarity the retained dichotomy uses
+$$
+ S=\{(u,v)\text{ allowed by the rows}:u_0+v_0=\operatorname{Tr}(b/c^2)\}.
+$$
+If $S$ is empty, the trace row together with the restriction equations derives the unit by degree $2(a+1)+1$. Otherwise the affine consequences through the previous cap $D$ are just the pullbacks of affine forms vanishing on $S$, and the iterative Boolean degree of obtaining the reduced basis is $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order, including refutations. These claims apply separately to each system. They use bit multiplication below the cap with Boolean reduction and linear combinations, without auxiliary circuit variables.
+
+The proof in *Conditioned* uses the common directions in $W$ annihilated by $H$, a local filtered intersection argument at every compatible center, and a simultaneous span bound. Neither the seed nor the individual equations change in the present proof. The prescribed unrestricted solution orbit from the preceding space survives with probability $e^{-1/2}+o(1)$ by *Masks*, Section 6. Intersecting with the high-probability events leaves the same asymptotic fraction. At least $2^{(m-r)m}$ completions exist by counting graphs in $F/W$. Since $r=O(n^{24/25})$, this gives the claimed abundance and permits iteration from each choice. $\square$
+
+## Why Frobenius invariance would prevent (1)
+
+If $\sigma^b U=U$ for any nonzero $b$ modulo $N$, the bijection $(x,y)\mapsto(\sigma^b x,\sigma^b y)$ gives equal total off-diagonal orbit counts at $c$ and $\sigma^bc$, even when individual marks change. For $I=\{0,b\}$, in every populated label cell the empirical probability that the first total is zero and the second positive is zero. The product law gives $e^{-1/2}(1-e^{-1/2})$. Thus (1) forces trivial stabilizer under the cyclic group for all sufficiently large steps. This explains why conjugate targets can obey a product law on the selected spaces.
+
+# Scope
+
+The shifts and labels are conditioned as in (2). Patterns violating linear dependencies have no population. The rules in (7) are fixed within a cell. The claim does not assert a joint law for the entire orbit, independent labels, or a degree lower bound for a combined system with additional relations between shifts. The degree input concerns a sparse tower and relies on the preceding filtered-algebra manuscripts awaiting independent review.
+
+# Reproducible checks
+
+Run `python3 verify_frobenius.py | diff - frobenius-checks.txt` with Python 3.10 or newer and assertions enabled in the directory with the preceding scripts. Use the field of order 64 with modulus 0x43, $A_2=0$, and label coefficient lists $(1,16)$ for $H$ and $(1,2)$ for $T$ in integer encoding.
+
+| $f$ | $b_0$ | Targets | Short starts | Subsets | Attainable | Populated |
+|----:|----:|----:|----:|----:|----:|----:|
+| 1 | 1 | 27 | 9 | 63 | 1,056 | 888 |
+| 2 | 58 | 37 | 1 | 7 | 44 | 44 |
+
+The last two columns sum over nonempty shift subsets. The checker verifies linear label ranks on the entire field and the overlap criterion for all 6,622 ordered pairs of rational starts within the same cells. At these small degrees some attainable patterns have no rational start. Formula (2) guarantees positivity only asymptotically.
+
+On all 155 three-dimensional completions of the span of 1, the checker compares marked triple moments with counts by quotient rank. For targets $(6,20,28)$ and $(4,12,9)$, respectively, the sums of the triple moments before normalization are 60 and 51. Selecting the order with strictly increasing labels gives simultaneous singletons on four and five completions. The subfield of order eight has equal orbit totals at every shift in both tests, whereas the completion census includes many changes. The checks concern finite identities and examples. They do not establish the asymptotic comparison or certify the degree argument.
