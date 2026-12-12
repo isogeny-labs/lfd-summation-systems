@@ -140,7 +140,7 @@ $$
  S_P=\sum_{N=2^k\ {\rm chosen}}N^2 f_k
  \ge\frac{4\mu(P)}{a|P|\xi_m}.
 $$
-This is possible by (3). Assign the family at $N$ fraction $N^2 f_k/S_P$ of the parent mass and divide this equally among its $n_N$ members. Thus a child $Q$ at that scale satisfies
+This is possible by (3). Give the family at scale $N$ mass $\mu(P)N^2 f_k/S_P$ and divide this equally among its $n_N$ members. Thus a child $Q$ at that scale satisfies
 $$
  \mu(Q)\le \frac{4\mu(P)f_k}{a|P|S_P}\le \xi_m g(|Q|).
  \tag{8}
@@ -179,3 +179,50 @@ $$
  \frac{1}{j(\log j)\cdots(\log_{k-2} j)(\log_{k-1}j)^\beta},
 $$
 with no intervening logarithms for $k=2$. The integral test and substitution $v=\log_{k-1}j$ give the same threshold, with infinite measure at equality for every fixed depth.
+
+# Without the ratio condition
+
+For an arbitrary gauge as in Section 1 the exact test uses
+$$
+ g_*(t)=t\inf_{0<u\le t}\frac{g(u)}{u},\qquad g_*(0)=0
+$$
+in the series. Indeed $g_*\le g$. For $0<s<t$ the competitors $u\le s$ in $g_*(t)$ cost at least $g_*(s)$, while those with $s<u\le t$ cost at least $g(s)$. Hence $g_*$ is nondecreasing, and $g_*(t)/t$ is nonincreasing by construction. Together these give
+$$
+ g_*(s)\le g_*(t)\le(t/s)g_*(s),
+$$
+so $g_*$ is continuous and either positive near zero or identically zero there. For subsets of the real line,
+$$
+ \mathcal H^{g_*}\le \mathcal H^g\le 2\mathcal H^{g_*}.
+$$
+To see the upper estimate, replace a set of diameter $t>0$ by its interval hull and subdivide into $\lceil t/u\rceil\le 2t/u$ intervals of lengths at most $u\le t$. Choose $u$ separately for each member of a countable cover to approach the infimum with arbitrarily small summable errors. Diameters do not increase. Zero-diameter sets cost zero. This proves the comparison, including the zero case with the left measure interpreted as zero. Applying (4) to $g_*$ now gives the claimed test for $\mathcal H^g$.
+
+The unmodified divergence criterion can fail without the ratio condition. Let $a_1=4$, $b_n=\lceil e^{a_n}\rceil$, $a_{n+1}=b_n+1$. On $[a_n,b_n]$ set $g(e^{-x})=e^{-2a_n}$ and interpolate linearly in $x$ across each unit gap. This defines a continuous nondecreasing gauge near zero after setting $g(0)=0$. Since $g(e^{-a_n})/e^{-a_n}=e^{-a_n}\to0$, the envelope is zero. But the integers in the upper half of each block contribute at least a fixed positive constant to (1), since $b_n^2e^{-2a_n}\ge1$. Thus the original series diverges while every subset of the line has zero $g$-measure.
+
+# Verification and interpretation
+
+## Reproduction
+
+Use Python 3.10 or later with assertions enabled in the proof directory.
+
+    python3 verify_log_spectrum.py | diff - log-spectrum-checks.txt
+    python3 verify_spectrum_gauges.py | diff - spectrum-gauges-checks.txt
+
+The second script checks (3) on a list of 324 rational values in ten bins with both long runs and abrupt decreases. It uses the grid construction in Section 3 to check 7,272 short returns after deleting 176 seed and scale pairs. The offsets are rational test inputs. On nested grids it discards 34,432 candidates in the forbidden regions and selects 282,944 children, then checks the two mass estimates for 2,048 dyadic test lengths using irregularly spaced families. All computations are exact. The finite tests check the ingredients, while placement of the switches uses the analytic estimates in *Logarithmic Hausdorff measure* and the conclusions about infinite covers use the proof above.
+
+## Scope
+
+Equation (4) measures **rectangle aspects** in the base-two scalar problem at $\tau=p$, $\beta=0$. The parameter $\beta$ in Section 5 is a separate exponent of a logarithmic correction. The theorem concerns the interval above $r_0$. It does not classify a given aspect, give exact multiplicities at every switch or assign an aspect or arithmetic type to either actual optimizer. Ordinary Hausdorff dimension remains zero by *Generic law*. The argument uses no distribution hypothesis for the prescribed arithmetic block orbit.
+
+The arithmetic interpretation has a separate gauge on shifts. Retain the assumptions of *Generic law*, Section 6, including irrational $\sigma$, fixed positive $s$ and lower height $h$ in that setting, divergence at every positive cutoff and summability for the grouped peaks above $h/2$. For a prescribed first sequence, suppression means finite Hausdorff measure in the shift gauge on some open arc of fixed second shifts at the specified exact limsup height. By *Exact supremum of suppressed interval widths*, the supremal normalized width $\ln(H/h)/p$ obtainable by choosing the first sequence equals the minimum of the scalar phase width over the nonempty compact divergent phase set. Each nonempty compact subset of $\mathcal M(r,p)$ thus gives the scalar maximum. In particular either extreme singleton and the pair are possible abstract phase sets at the constructed switches. For the pure power gauge the continued fraction examples of *Generic law* allow each such finite prescription separately at fixed exponent, with arbitrarily rapid denominator growth.
+
+Under the divergence test almost every sequence of independent uniform first shifts has no suppressed height by *Exact positive heights*. Infinite measure on every open arc does not imply membership of any particular second shift. By *Dual sums* the original recursion uses the pair of zero shifts. Neither the abstract examples nor the result on independent first shifts classifies that pair.
+
+## Relation to the original recursion
+
+The probability defining a height is logarithmic sampling of the outer scale within a block. The letters $\tau,\beta$ above are local to the height analysis and separate from the recursion and sampling notation below.
+
+With $t=\ln(\beta A/p_0)$ and $p_0$ the Gaussian tail, *Recursion* uses $F_b(t)=\beta M_\tau/p_0$. The field limit precedes the outer-scale limit. We prove no simultaneous growth theorem for field degree and multiplier. The adjustable construction of *Attainable* allows continuous means and has a different outer limit concentrated at $C_*$.
+
+At each fixed multiplier, independent sampling of accepted spaces on the fixed curve with zero offsets gives vanishing mean absolute scaled error for each prescribed profile by *Critical*. A fraction tending to one of ordered tuples have distinct members and vanishing error. The estimate gives no law for exceptional tuples. Each step retains at least $2^{n^2/4-O(n^{1.96})}$ choices. Every sibling contains the common seed, extends its parent, preserves the prescribed unrestricted solution orbit and can be the next parent. Here $k\sim n/a_{\rm in}$, $a_{\rm in}\to\infty$, $a_{\rm in}\le\lfloor n^{0.03}\rfloor$ and sampling uses $d=0=o(a_{\rm in})$.
+
+For every sibling, arbitrary offsets and nonzero $b_*,c'$, *Conditioned* intersects the admitted label pairs after target specialization with $u_0+v_0=\operatorname{Tr}(b_*/(c')^2)$. An empty intersection gives the unit through degree $2(a_{\rm in}+1)+1$. Otherwise the affine consequences through the earlier cap are precisely the pullbacks of affine forms vanishing on compatible labels. The iterative Boolean degree for a reduced basis is then $\Omega((n/\log n)^{1/3})$ for every binary basis and monomial order. Independent mathematical review is pending.
