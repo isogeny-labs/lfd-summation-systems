@@ -434,3 +434,8 @@ The [two-space manuscript](two-spaces.md) treats ordered solutions on two distin
 
     python3 verify_uniform_ties.py | diff - uniform-ties-checks.txt
     python3 verify_uniform_ties.py --csv uniform-ties.csv
+
+[Countably many tied maxima and endpoint regularity](infinite-ties.md) extends the independent contact model to arbitrary infinite sequences of weights at least 128. It proves existence and uniqueness, gives finite approximation errors and characterizes Hölder continuity at the accumulation point. Independent review is pending.
+
+    python3 verify_infinite_ties.py | diff - infinite-ties-checks.txt
+    python3 verify_infinite_ties.py --csv infinite-ties.csv
