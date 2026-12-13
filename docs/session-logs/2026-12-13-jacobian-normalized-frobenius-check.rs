@@ -30,7 +30,7 @@ fn matrix(n: usize, m: usize, b: &[usize], v: &[usize], d: &[usize],
     if !valid(b,n) || !valid(v,2*n-m) || !valid(d,2*m-n)
         || !valid(e,m) || !valid(p,n+m-1)
         || p.last()!=Some(&(n+m-1))
-        || xor_product(b,e,v,d)!=p { return None; }
+        || xor_product(b,e,v,d).as_slice()!=p { return None; }
     let dims=[n-1,m-1]; let offsets=[0,n-1];
     let blocks=[[b,d],[v,e]];
     let mut f=vec![vec![0;n+m-2];n+m-2];
@@ -132,7 +132,7 @@ fn nonzero_chart_correction_and_negative_gates() {
     let f=matrix(2,4,&[2],&[0],&[0,2,3,5],&[1],&p).unwrap();
     assert_eq!(f,push_matrix(2,4,&[2],&[0],&[0,2,3,5],&[1]));
     // old coordinates of new basis: Z3'=Z3+X1, others fixed.
-    let change=|mut a:Vector| {a[0]^=a[3];a};
+    let change=|mut a:Vector| {let z=a[3];a[0]^=z;a};
     for i in 0..4 {
         let v=unit(4,i);
         assert_eq!(change(apply(&f,&v)),apply(&old,&change(v)));
