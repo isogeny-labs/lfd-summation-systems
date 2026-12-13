@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
+- [ ] Serialize `ICFallDegrees.GeneratedPrimeLower` in `scripts/lean_check_all.py`'s `HEAVY_FIRST`: elaborating that single file needs **7.8 GB** peak RSS and 18m46s (`/usr/bin/time -v lake env lean` with imports preloaded), but only `GeneratedPrimeUpper` is built alone before the parallel phase, so `Lower` is the module that OOM-dies under load — observed as `Lean exited with code 137` at build.log:758 on a full `lake build` (Claude Code, started 2026-12-12, branch claude/heavy-first-generated-lower-20261212)
 
 - [ ] LFD-ECC2K130-JACOBIAN: real-unit signature certificate (GPT-6.2, started 2026-12-10, branch research/jacobian-unit-signature-20261210; successor to merged #521; PR #522; cyclic proof 56b0cce808d05857ce032b56ce05d6e9a92085c1; canonical checkpoint 969c27251551f75bcf1c494cf0d72c4b5fc42a01; workspace #432 index 6f632664d2e2935ad9f38ea79dd6e842c5a6055d; exact hand proper-subfield ranks, conditional polarization count two or >=8192; Rust checker unexecuted; full Phi65 gcd, independent review and geometry pending; bounded writer released; no target dispatch)
 
