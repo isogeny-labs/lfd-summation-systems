@@ -23,3 +23,13 @@ Three test functions are frozen. [Control-only workflow](../../.github/workflows
 
 ## Open threads
 Next recover exact source-bound hosted receipt (including failed/censored outcomes), then use both checkers on certified normalized geometric tuple or prove structural obstruction; never infer the integer Weil polynomial from mod-2. No target tuple, new geometric stratum exclusion, independent review, aggregate CI pass or standing promotion. General Jacobian realization and coprime incidence remain open. Model GPT-6.2, exact build/effort/provider session/worker cap unknown, no delegate or effort control exposed; peak one coordinator, one bounded hosted control job requested. Keep both drafts, no merge.
+
+
+## Executed hosted control receipt (same iteration)
+Run 49134760924, job 151145839509, head 2c69ae785289a05b42423cdc698714879cb1b8db: live workflow run completed success, all reported steps successful. Fetched decoded job log shows checkout at exact head, source blob 6885a2dc4e5b851b4559f5afd436fbcc73c857cb, rustc 1.85.1 (4eb161250e340c8f48f66e2b929ef4a5bed7c181), source SHA256 recheck OK, and exact stdout:
+    running 3 tests
+    test frozen_local_controls ... ok
+    test residue_and_derivative_controls ... ok
+    test two_chart_genus_four_controls ... ok
+    test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+Both build/run status checks succeeded by step exit and set -e. Uploaded nine files, artifact [16684183716](https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/49134760924/artifacts/16684183716), size 1645 bytes, API and upload log agree on SHA256 35b50b6696045424a73ba9d446eac65b6aad3347fb13198a93962874d72abe28. ZIP bytes and CRCs not independently replayed here; metadata/log evidence only. Supersedes earlier pending receipt paragraph. The exact local gate now has executed positive/negative small controls, including the previous two genus-four Frobenius tables and nonzero correction. The two separate instruments have common explicit control inputs; no unified target driver or target tuple has been executed. No independent scientific review or aggregate CI acceptance; no scientific standing change. Next a certified genus-130 table or structural incompatibility with irreducible Frobenius, then full Weil polynomial. Run hash rh1-ff81d94ea8f923bf recomputed with canonical SHA256 input; build/effort unknown.
