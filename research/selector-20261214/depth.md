@@ -21,7 +21,7 @@ that length. The evaluator also does not assume that a pivot is
 unchanged when a different underlying problem is supplied.
 
 [The exact onset](exact_depth.md) replaces the sufficient cutoff with
-the earliest possible depth and classifies ties.
+the earliest possible depth and classifies ties. The [sharp uniform bound](worst.md) maximizes it over all pivots of a given degree.
 
 ## Why only finitely many ranks matter
 
