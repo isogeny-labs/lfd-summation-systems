@@ -93,6 +93,22 @@ inductive Link (rel : (I × B) → (I × B) → Prop) (s : I × B → Prop) : I 
   | root (p : I × B) (h : s p) : Link rel s p
   | next {p q} : rel p q → Link rel s q → Link rel s p
 
+/-- Transport a product along a chain of equal leading
+monomials, using a legal residual at both ends of each edge. -/
+theorem linked_product {basis : B → V} (linear : Linear A U)
+    (includeW : ∀ {x}, Reach A input low x → U x) {p : I × B}
+    (h : Link (Adj A (Reach A input low) low basis)
+      (fun q => U (A.step q.1 (basis q.2))) p) :
+    U (A.step p.1 (basis p.2)) := by
+  induction h with
+  | root _ h => exact h
+  | @next p q edge _ ih =>
+    obtain ⟨y, a, b, _, _, ha, la, hb, lb, ep, eq⟩ := edge
+    rw [eq, A.add_map, A.commute q.1 p.1] at ih
+    rw [ep, A.add_map]
+    exact linear.add (linear.sub_add ih (includeW (.step q.1 hb lb)))
+      (includeW (.step p.1 ha la))
+
 /-- To lower a budget, it suffices to check lifts of one representative per
 link component. W is the closure at D and U adds the chosen D+1 pivots.
 The intersection and spanning hypotheses are ordinary echelon conditions. -/
@@ -109,16 +125,7 @@ theorem lower_step
     {x} (hx : Reach A input inside x) (deg : inside x) :
     Reach A input low x := by
   have legs : ∀ p : I × B, U (A.step p.1 (basis p.2)) := by
-    intro p
-    induction links p with
-    | root _ h => exact h
-    | @next p q edge _ ih =>
-      obtain ⟨y, a, b, _, _, ha, la, hb, lb, ep, eq⟩ := edge
-      rw [eq, A.add_map, A.commute q.1 p.1] at ih
-      rw [ep, A.add_map]
-      -- Remove the lower-order correction from the known leg.
-      exact linear.add (linear.sub_add ih (includeW (.step q.1 hb lb)))
-        (includeW (.step p.1 ha la))
+    exact fun p => linked_product linear includeW (links p)
   have step : ∀ i x, Reach A input low x → U (A.step i x) := by
     intro i
     apply spanning (fun x => U (A.step i x))

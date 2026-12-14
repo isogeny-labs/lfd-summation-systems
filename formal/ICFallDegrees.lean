@@ -135,3 +135,4 @@ import ICFallDegrees.HigherSummandGrowth
 
 import ICFallDegrees.TopStep
 import ICFallDegrees.ProductDescent
+import ICFallDegrees.WitnessDescent

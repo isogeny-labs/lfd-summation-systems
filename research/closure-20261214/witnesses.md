@@ -47,4 +47,4 @@ OPENBLAS_NUM_THREADS=1 python3 make_witnesses.py
 git diff --exit-code -- witnesses
 ```
 
-**Next step.** Prove the direct argument for all block and multiplier choices in Lean, separating the finite response hypotheses from the use of commutation.
+The [direct Lean proof](witness-descent.md) supplies the abstract descent conditional on these response expansions.
