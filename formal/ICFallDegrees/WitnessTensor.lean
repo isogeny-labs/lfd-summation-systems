@@ -47,30 +47,34 @@ def dot (p : Nat) (x y : Vec) : Nat := Id.run do
     out := out + x[i]! * y[i]!
   return out % p
 
-def powMod (p x : Nat) : Nat := Id.run do
-  let mut e := p-2
-  let mut a := x
-  let mut r := 1
-  for _ in [0:p.log2+1] do
-    if e%2 == 1 then r := r*a%p
-    e := e/2
-    a := a*a%p
-  return r
+/-- Structural fuel lets the kernel evaluate this same loop. The exponent
+halves at every recursive call, so at most p steps are needed for p−2. -/
+private def squareMultiply (p e a r : Nat) : Nat → Nat
+  | 0 => r
+  | fuel+1 =>
+    if e == 0 then r else
+    squareMultiply p (e/2) (a*a%p) (if e%2 == 1 then r*a%p else r) fuel
+
+def powMod (p x : Nat) : Nat := squareMultiply p (p-2) x 1 p
+
+/-- Coefficients in descending order of ∏ (X−k) for 0 ≤ k < n. -/
+private def nodes (p n : Nat) : List Nat :=
+  (List.range n).foldl (fun row k =>
+    List.zipWith (fun a b => sub p a (k*b)) (row ++ [0]) (0 :: row)) [1]
+
+/-- Synthetic division by X−j, returning coefficients low to high.
+The last Horner step (the remainder) is omitted. -/
+private def column (p : Nat) (nonconstant : List Nat) (j : Nat) : Vec :=
+  let q := nonconstant.foldl (fun row c => ((c+j*row.headD 0)%p) :: row) []
+  let den := q.foldr (fun c s => (c+j*s)%p) 0
+  let inv := powMod p den
+  (q.map (fun c => c*inv%p)).toArray
 
 /-- Row i converts evaluations at the n nodes 0,...,n-1 to coefficient i. -/
-def interpolation (p n : Nat) : Mat := Id.run do
-  let mut columns := #[]
-  for j in [0:n] do
-    let mut poly := #[1]
-    let mut den := 1
-    for k in [0:n] do
-      if k != j then
-        den := den * sub p j k % p
-        poly := Array.ofFn (n := poly.size+1) fun i =>
-          sub p (if i.val == 0 then 0 else poly[i.val-1]!) (k*poly[i.val]?.getD 0)
-    let inv := powMod p den
-    columns := columns.push (poly.map fun c => c*inv%p)
-  return Array.ofFn (n := n) fun i => columns.map fun col => col[i.val]!
+def interpolation (p n : Nat) : Mat :=
+  let poly := (nodes p n).take n
+  let cols := (List.range n).map (column p poly)
+  ((List.range n).map fun i => (cols.map (fun col => col[i]!)).toArray).toArray
 
 /-- Append one summand and interpolate in the intermediate variable. -/
 def extend (p a b d : Nat) (rows : Mat) : Mat := Id.run do
