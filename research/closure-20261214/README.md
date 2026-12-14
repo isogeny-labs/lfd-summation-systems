@@ -1,5 +1,7 @@
 # Lowering the last fall degree bound by three on eight five-summand examples
 
+**Latest result for review.** The [fourth descent](square.md) proposes LFD = 21 at depth five on these eight inputs. Read [the third descent](three.md) and [the projection screen](screen.md) for the intermediate results. The sections below give the original argument for the first two descents.
+
 For review, December 14, 2026. Follow-up to [#623](https://github.com/isogeny-labs/lfd-summation-systems/pull/623). This branch is independent of the code in that PR.
 
 **Proposed result.** Take the eight distinct direct five-summand inputs in the [depth-four sweep](../../experiments/ic-bounds-msum/results.jsonl), keeping the field, curve and target fixed. At every depth k ≥ 5 with 2^k dividing p−1 the following bounds hold, subject to the argument below.
