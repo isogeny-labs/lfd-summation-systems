@@ -5,6 +5,9 @@ compute the same optimum and the least minimizing divisor without
 factoring p or constructing a flow network. The scan takes linear
 time in the number of anchors **once the ranks are known**.
 
+[Large depths](depth.md) need only a bounded number of power ranks
+over a fixed odd finite field.
+
 ## Algorithm
 
 Form the monic polynomials
