@@ -71,13 +71,14 @@ fn crt_slice_and_joint_counts(){
  for tau in 0..2{
   let mut seen=[[false;8];8];
   for k in 0..32{
-   let x=rem(mul(L,k),m)^tau; // translate by a fixed bit; derive actual parity below
+   let shift=if tau==0{0}else{inv(l1,m)};
+   let x=rem(mul(L,k),m)^shift;
    let y=rem(mul(L,k),n);
    assert!(!seen[x as usize][y as usize]);seen[x as usize][y as usize]=true;
-   let t=tr(p(l1,tau,m),m);
+   let t=tau;
    assert_eq!(tr(p(l1,x,m),m)^tr(p(l2,y,n),n),t);
   }
-  let t=tr(p(l1,tau,m),m);
+  let t=tau;
   for x in 0..8{for y in 0..8{assert_eq!(seen[x as usize][y as usize],tr(p(l1,x,m),m)^tr(p(l2,y,n),n)==t);slices+=1;}}
  }
  let fs=functions(m);let gs=functions(n);let mut pairs=0;let mut small=0;
