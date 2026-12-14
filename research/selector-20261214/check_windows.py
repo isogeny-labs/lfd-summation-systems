@@ -109,7 +109,15 @@ class Script:
         self.paid += 1
         return result
 
-    def batch(self, terms, cut, bits=None):
+    def shifted_bit(self, row, bit, prefix):
+        """Charge each base bit before the requested coordinate product."""
+        require(0 <= prefix < self.M, "base prefix")
+        while prefix:
+            row = self.shift(row, (prefix & -prefix, 0))
+            prefix &= prefix - 1
+        return self.shift(row, bit)
+
+    def batch(self, terms, cut, bits=None, prefixes=None):
         """Sum of low multipliers times previously derived rows."""
         bits = self.bits if bits is None else bits
         require(
@@ -122,6 +130,17 @@ class Script:
         base = sum(i for i, _ in bits)
         last = sum(j for _, j in bits)
         require(0 <= cut < len(bits), "reserve the last X bit")
+        prefixes = {} if prefixes is None else prefixes
+        require(set(prefixes) <= set(bits), "missing coordinate")
+
+        def step(row, bit):
+            return self.shifted_bit(row, bit, prefixes.get(bit, 0))
+
+        extra = sum(
+            prefixes.get(bit, 0).bit_count()
+            * (len(terms) * (1 << i) if i < cut else 1 << (len(bits) - 1 - i))
+            for i, bit in enumerate(bits)
+        )
         start = self.paid
         offsets = [(0, 0)]
         for u, v in bits[cut:]:
@@ -135,10 +154,7 @@ class Script:
             table = {(0, 0): row}
             for u, v in bits[:cut]:
                 table.update(
-                    {
-                        (a + u, j + v): self.shift(z, (u, v))
-                        for (a, j), z in table.items()
-                    }
+                    {(a + u, j + v): step(z, (u, v)) for (a, j), z in table.items()}
                 )
             for t, (u, v) in enumerate(offsets):
                 for (a, j), z in table.items():
@@ -146,11 +162,10 @@ class Script:
                     if c:
                         groups[t] = plus(groups[t], z, c)
         for bit in bits[cut:]:
-            groups = [
-                plus(x, self.shift(y, bit)) for x, y in zip(groups[::2], groups[1::2])
-            ]
+            groups = [plus(x, step(y, bit)) for x, y in zip(groups[::2], groups[1::2])]
         require(
-            self.paid - start == len(terms) * ((1 << cut) - 1) + len(offsets) - 1,
+            self.paid - start
+            == len(terms) * ((1 << cut) - 1) + len(offsets) - 1 + extra,
             "batch count",
         )
         return groups[0]

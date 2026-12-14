@@ -169,6 +169,8 @@ Testing only the current basis rows would miss legal combinations.
 
 * [Balanced chains](balanced.md) use M(L+1)+N−L−1 columns for the core
   when B+r≥k and every fibre has a globally low pivot.
+* [Monomial changes of variable](twist.md) extend the product bounds
+  to pivots with base dependence removed by scaling X.
 * [General inputs](windows.md) removes the nonzero-fibre assumption
   and bounds product counts for every fixed input with dense activity.
 * [Coordinate products](products.md) gives separate upper and lower
