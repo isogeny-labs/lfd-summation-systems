@@ -82,7 +82,7 @@ the row basis. The remainder entries are rational functions of the
 original coefficients over the base splitting field. For each column
 set choose one nonzero minor as above and clear denominators. The
 product of these finitely many nonzero numerators, denominators, dense
-coefficients, leading terms and unit resultants is nonzero. Its
+coefficients, leading terms, fibre discriminants and unit resultants is nonzero. Its
 nonvanishing suffices and can already be achieved on rational tuples,
 by induction using the univariate root bound. One can take the field
 norm of this polynomial to descend from the cyclotomic field.
@@ -106,7 +106,7 @@ count by at most their number, plus one if the cycle becomes full.
 Each completion costs at least floor(G/2) extras. At most three cycles
 can be completed. Thus p+3≤N−L+2≤M supplies the required bound P.
 
-Before the first nonzero wrap by X, all derived rows lie in ker E.
+Until some X-block shift wraps a nonzero term, all rows lie in ker E.
 Indeed the input does, and base shifts and unwrapped X steps act by
 componentwise scalars. A shift h≥2 would need a source on at most P
 columns by the edge count, since distinct terms cannot cancel in a
