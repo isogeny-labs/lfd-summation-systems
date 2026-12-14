@@ -98,3 +98,11 @@ def class_witness(q, d, start, grid):
     modulus = f * dyadic
     values = orbit(dyadic, modulus) + orbit(dyadic + f, modulus)
     return modulus, values + [0] * (d - len(values))
+
+
+def full_class_onsets(q, d, start):
+    """Sharp joint affine and full-minimizer onsets in the two classes."""
+    grid, other = class_onsets(q, d, start)
+    if d == 2:
+        other = max(other, valuation_two(q - 1))
+    return grid, other

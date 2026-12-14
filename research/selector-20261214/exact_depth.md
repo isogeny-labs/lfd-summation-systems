@@ -72,6 +72,8 @@ already proves sharpness.
 
 ## Ties after onset
 
+[Full stabilization](full.md) determines the first depth from which the entire minimizing set is constant and the price is affine.
+
 In Case 2 the minimizer is unique. In Case 1 use [the scan's](scan.md)
 optional part S and fixed part F at the requested depth. For k=s+1
 every divisor of S is optimal. Otherwise the only possible additional

@@ -78,6 +78,32 @@ class DepthLaw:
                 return one, grid
         return one, one
 
+    def full_onset(self, start):
+        """First affine depth with the entire minimizing set fixed."""
+        first = self.onset(start)
+        if self.grid_depth is not None:
+            return first
+        grid, optional = grid_parts(self.table, self.bound, self.prime)
+        terminal = first == start + 1
+        if self.slope != 2 or grid == {0: 1} or grid != optional:
+            if terminal and self.tail_extremes(first, start)[1] != {0: 1}:
+                return first + 1
+            return first
+        # Exactly two eventual minimizers. Determine the last grid entry.
+        table = chain(grid, self.bound, self.prime)
+        v = table.index({1: 1, 0: self.prime - 1})
+        if not terminal or v > first:
+            return max(first, v)
+        # At the terminal-only depth all divisors of grid minimize.
+        # There are only two iff grid is a single Frobenius orbit.
+        if v == 0:
+            return first
+        same_order = table[v - 1] == {1: 1, 0: 1}
+        q = self.prime
+        c = valuation_two(q * q - 1) - 1
+        degree = 1 if v <= valuation_two(q - 1) else 1 << max(1, v - c)
+        return first if same_order and max(grid) == degree else first + 1
+
     def solve(self, k, start):
         """Minimum and least optimal omitted divisor, with unbounded k and start."""
         require(self.min_start <= start < k, "stage depths")
