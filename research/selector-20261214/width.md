@@ -164,3 +164,16 @@ The third compares 120 restricted closure dimensions with both the
 formula and direct intersections using all cyclic translates. It
 eliminates the forbidden source columns separately for each bit.
 Testing only the current basis rows would miss legal combinations.
+
+## Stronger results and scope
+
+* [Balanced chains](balanced.md) use M(L+1)+N−L−1 columns for the core
+  when B+r≥k and every fibre has a globally low pivot.
+* [Long chains](radix.md) use radix windows for unit certificates and
+  prove that some inputs require at least k+1 distinct X labels.
+* [Filtered ranks](profile.md) compute the full ideal profile without
+  enumerating the X grid, even below the saturation budget.
+
+These results are written proofs with finite tests. The Lean modules
+in the earlier PRs cover the earlier abstract recurrence and saturation
+hypotheses. They do not certify these extensions.

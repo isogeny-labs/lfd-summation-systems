@@ -12,7 +12,7 @@ def contains_one(rows, B, k, r, mask):
 
 
 def radix(B, k, r, b):
-    M, N, L = 1 << B, 1 << k, 1 << r
+    M, L = 1 << B, 1 << r
     mask = {(a, j) for a in range(M) for j in range(L + 1)}
     for i in range(0, k, b):
         h = 1 << i
