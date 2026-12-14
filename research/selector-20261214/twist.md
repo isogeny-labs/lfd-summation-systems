@@ -40,6 +40,9 @@ in odd characteristic. No proper high-bit suffix suffices in X.
 In Z, b=0 and d=2. The repeated root prevents a scalar shortcut, yet
 the bound matches for every depth, even when H is much larger than M.
 
+[Column propagation](columns.md) removes the twist-weight dependence
+for a common transformed polynomial of bounded degree.
+
 ## Derive the twisted rows in the original algebra
 
 Use the [ordinary X proof](windows.md) as a reference. On a nonconstant
