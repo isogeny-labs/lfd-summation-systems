@@ -7,7 +7,8 @@ from check_profile import mul_mod
 from check_reduced import best, scale
 from check_transfer import remainder
 from check_twist import change
-from check_windows import Script, exact, fixture, mul, plan, sub
+from check_windows import Script, exact, fixture, mul, plan, solve, sub
+from stages import backward, ranks, synthesize
 
 
 def weights(grid, sites, chi, L):
@@ -21,7 +22,7 @@ def weights(grid, sites, chi, L):
     }
 
 
-def replay(B, k, r, e, qs, fs, scaled=True):
+def replay(B, k, r, e, qs, fs, scaled=True, divisor=None):
     script = Script(B, k, r)
     L, M, N = script.L, script.M, script.N
     require(
@@ -75,6 +76,18 @@ def replay(B, k, r, e, qs, fs, scaled=True):
     windows = []
     columns = None
     mature = 0
+    schedule = None
+    if divisor is not None:
+        require(max(B, r) < k, "no late stages")
+        other = exact(p, divisor)
+        u = mul(divisor, solve(divisor, {0: 1}, other))
+        schedule = backward(p, k, max(B, r), u, P)
+        require(
+            {i: len(v) for i, v in schedule.items()}
+            == ranks(divisor, other, k, max(B, r), P),
+            "rank mismatch",
+        )
+    labels = [{j: 1} for j in range(d)]
     for i in range(r, k):
         h = 1 << i
         windows.append(
@@ -121,28 +134,28 @@ def replay(B, k, r, e, qs, fs, scaled=True):
                 )
                 rem = mul_mod(rem, {1: 1}, p)
             rem = saved
-        mature += 1
-        new = []
-        coeffs = rem
-        for v in columns:
-            result = script.shift(v, (0, h))
-            for j, c in coeffs.items():
-                result = plus(result, columns[j], c)
-            new.append(result)
-            coeffs = mul_mod(coeffs, {1: 1}, p)
-        columns = new
-        predicted += d
+        old = {max(v): (v, row) for v, row in zip(labels, columns)}
+        labels = schedule[i + 1] if schedule is not None else labels
+        columns = []
+        for v in labels:
+            source = synthesize(old, v, P)
+            correction = synthesize(old, mul_mod(rem, v, p), P)
+            columns.append(plus(script.shift(source, (0, h)), correction))
+        predicted += len(labels)
+        mature += len(labels)
         rem = mul_mod(rem, rem, p)
-        w = columns[0]
-        # Compare all columns with ordinary remainders, including the wrap.
-        coeffs = rem
-        for j, row in enumerate(columns):
+        w = columns[0] if columns else {}
+        # Compare each carried row with its ordinary remainder, including the wrap.
+        for v, row in zip(labels, columns):
             polys = []
+            coeffs = mul_mod(rem, v, p)
             for a, c in enumerate(chi):
-                delta = sub({(2 * h + j) % N: pow(c, 2 * h + j, P)}, change(coeffs, c))
+                lead_poly = {
+                    (2 * h + j) % N: z * pow(c, 2 * h + j, P) % P for j, z in v.items()
+                }
+                delta = sub(lead_poly, change(coeffs, c))
                 polys.append(scale(delta, lam.get(a, 0)))
             require(row == script.lift(polys), "column identity")
-            coeffs = mul_mod(coeffs, {1: 1}, p)
 
     windows.extend(
         [
@@ -155,11 +168,12 @@ def replay(B, k, r, e, qs, fs, scaled=True):
     for j, h in enumerate([0] + [1 << i for i in range(r, k)]):
         expected = plus(expected, times(script.lift([f[j] for f in fs]), 0, h, M, N))
     require(result == expected and predicted == script.paid, "target or charge")
-    return script.paid, mature * d
+    return script.paid, mature
 
 
 def main():
     counts = []
+    compressed = []
     for B, k, r in [
         (1, 5, 1),
         (3, 8, 2),
@@ -192,6 +206,11 @@ def main():
                         qs.append(q)
                     _, fs = fixture(B, k, r, 641, pivots=qs)
                     counts.append(replay(B, k, r, e, qs, fs))
+                    compressed.append(
+                        replay(B, k, r, e, qs, fs, divisor={0: 1})
+                        if max(B, r) < k
+                        else counts[-1]
+                    )
     print(
         "scripts",
         len(counts),
@@ -199,6 +218,12 @@ def main():
         sum(x for x, _ in counts),
         "column shifts",
         sum(y for _, y in counts),
+    )
+    print(
+        "same scripts, compressed",
+        sum(x for x, _ in compressed),
+        "column shifts",
+        sum(y for _, y in compressed),
     )
     qs = [{2: pow(y, 2, P), 0: P - 1} for y in range(1, P) if pow(y, 4, P) == 1]
     _, fs = fixture(2, 4, 1, 641, pivots=qs)

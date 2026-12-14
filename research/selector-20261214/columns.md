@@ -18,6 +18,9 @@ d=L with repeated roots. The same matching order holds when
 H d²=O(D), by combining this result with the earlier twist bound.
 No change in the allowed columns or source budget is needed.
 
+[Exact stage counts](stages.md) reduce the number of column shifts
+by working backwards from the required final row.
+
 ## Choose a scale before starting
 
 Let A be the nonconstant sites and E their indicator. The common p
