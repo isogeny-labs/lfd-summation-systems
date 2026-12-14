@@ -1,8 +1,8 @@
 """Exact stage prices for large depths over an odd prime field."""
 
-from check_transfer import require
+from check_transfer import add, require
 from stage_scan import optimize_pivot
-from stages import powers, residues
+from stages import divide, monic_gcd, powers, residues
 
 
 def valuation_two(n):
@@ -37,6 +37,50 @@ class DepthLaw:
         return max(
             self.bound + 1, start + 1, max(self.bound - 1, start) + self.min_start
         )
+
+    def onset(self, start):
+        """First k with affine prices and constant least divisor from k onward."""
+        require(start >= self.min_start, "start")
+        v = self.grid_depth
+        if v is not None:
+            mixed = v >= start + 2 and self.profile[v - 1] > 1
+            return max(start + 1, v + int(mixed))
+
+        def delay(rank):
+            return max(1, (rank - 1).bit_length())
+
+        first = start + delay(self.slope)
+        for i in range(start + 1, self.bound):
+            if self.profile[i] > self.slope:
+                first = max(first, i + delay(self.profile[i]))
+        return first
+
+    def tail_extremes(self, k, start):
+        """Return least and greatest minimizing divisors at or after onset.
+
+        If k=start+1, all divisors between the extremes minimize.
+        Otherwise only the extremes minimize.
+        """
+        require(k >= self.onset(start), "before affine tail")
+        if self.grid_depth is not None:
+            return self.p.copy(), self.p.copy()
+        one = {0: 1}
+        index = min(k, self.bound)
+        grid = monic_gcd(
+            self.p,
+            add(residues(self.p, index, self.prime)[index], -1, one, self.prime),
+            self.prime,
+        )
+        fixed = divide(self.p, grid, self.prime)
+        common = monic_gcd(grid, fixed, self.prime)
+        if k == start + 1:
+            return one, divide(grid, common, self.prime)
+        if grid != one and common == one:
+            last = min(k - 1, self.bound)
+            image = residues(fixed, last, self.prime)[last]
+            if max(image, default=0) == 0:
+                return one, grid
+        return one, one
 
     def solve(self, k, start):
         """Minimum and least optimal omitted divisor, with unbounded k and start."""

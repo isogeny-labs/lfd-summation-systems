@@ -20,6 +20,9 @@ Computing a price for large k does not construct a derivation of
 that length. The evaluator also does not assume that a pivot is
 unchanged when a different underlying problem is supplied.
 
+[The exact onset](exact_depth.md) replaces the sufficient cutoff with
+the earliest possible depth and classifies ties.
+
 ## Why only finitely many ranks matter
 
 In a splitting field a nonzero root of multiplicity e contributes
