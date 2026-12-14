@@ -24,7 +24,7 @@ def intersect(rows, allowed):
     return inside
 
 
-def restricted(inputs, B, k, T, mask):
+def restricted_basis(inputs, B, k, T, mask):
     M, N = 1 << B, 1 << k
     shifts = [(1 << i, 0) for i in range(B)] + [(0, 1 << i) for i in range(k)]
     sources = [
@@ -51,7 +51,7 @@ def restricted(inputs, B, k, T, mask):
                 require(row.keys() <= mask and degree(f) < T, "illegal product")
                 insert(rows, row)
         if size == len(rows):
-            return size
+            return rows
 
 
 def formula(inputs, B, k, r, mask):
@@ -73,7 +73,7 @@ def audit(inputs, B, k, r, T, mask):
     for f in inputs:
         for a, b in product(range(M), range(N)):
             insert(ideal, times(f, a, b, M, N))
-    actual = restricted(inputs, B, k, T, mask)
+    actual = len(restricted_basis(inputs, B, k, T, mask))
     target = len(intersect(ideal.values(), mask))
     expected = formula(inputs, B, k, r, mask)
     require(actual == target == expected, (actual, target, expected, inputs, mask))
