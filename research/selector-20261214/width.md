@@ -169,6 +169,8 @@ Testing only the current basis rows would miss legal combinations.
 
 * [Balanced chains](balanced.md) use M(L+1)+N−L−1 columns for the core
   when B+r≥k and every fibre has a globally low pivot.
+* [Coordinate products](products.md) gives separate upper and lower
+  bounds for deriving one target when linear combinations are free.
 * [Exact balanced optimum](optimal.md) proves a matching generic lower
   bound and classifies every minimum mask in its stated range.
 * [Long chains](radix.md) use radix windows for unit certificates and
