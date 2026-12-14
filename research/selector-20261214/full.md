@@ -48,6 +48,8 @@ X+1. In that case every orbit has degree ord_(2^v)(Q), which equals
 in [the uniform proof](worst.md). One orbit is equivalent to D
 having that degree.
 
+[The delay spectrum](gap.md) classifies all possible T−K and counts the pivots with each pair separated by at least two depths.
+
 ## Sharp worst cases
 
 The grid maximum stays G from [the class theorem](classes.md).
