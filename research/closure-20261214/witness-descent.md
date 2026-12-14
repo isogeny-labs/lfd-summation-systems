@@ -12,6 +12,8 @@
 
 ## What still needs an instance proof
 
+The [carry and support theorem](carry-support.md) now establishes the arithmetic part of the support calculation for all depths.
+
 Instantiate the operations with the chain quotient, identify the two degree predicates, prove the intersection property of U*, construct the lifts and links, and give the expansions in the chosen basis. In particular the proof does not read CSV files or assume that a Python result is a Lean proof. Connecting the 16 finite witnesses to `Data.expansion` requires the actual polynomial coefficients, the support calculation and the conversion of ordinary leading terms to corrections.
 
 ## Replay
