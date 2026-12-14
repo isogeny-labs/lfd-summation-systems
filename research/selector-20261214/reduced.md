@@ -47,6 +47,9 @@ when they fail. If there are no nonconstant specializations, a
 base multiple of q gives the active indicator, then one shift per
 anchor and a single combined batch suffice for O(H+√(HD)).
 
+[Scalar onset](onset.md) classifies the scalar shortcut and determines
+its sharp worst-case delay for finite-field grid divisors.
+
 ## Proof
 
 For n bits write C_n(m) for the minimum of
