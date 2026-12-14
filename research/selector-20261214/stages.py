@@ -77,3 +77,20 @@ def synthesize(columns, v, prime):
         add(coeff, -c, label, prime)
         add(row, c, source, prime)
     return row
+
+
+def monic_gcd(p, u, prime):
+    while u:
+        p, u = u, remainder(p, u, prime)
+    return add({}, pow(p[max(p)], -1, prime), p, prime)
+
+
+def divide(p, g, prime):
+    f = p.copy()
+    out = {}
+    while f:
+        j = max(f) - max(g)
+        require(j >= 0, "not divisible")
+        out[j] = f[max(f)]
+        add(f, -out[j], {i + j: v for i, v in g.items()}, prime)
+    return out

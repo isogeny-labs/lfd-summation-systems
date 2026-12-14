@@ -8,6 +8,7 @@ from check_reduced import best, scale
 from check_transfer import remainder
 from check_twist import change
 from check_windows import Script, exact, fixture, mul, plan, solve, sub
+from stage_scan import optimize_pivot
 from stages import backward, ranks, synthesize
 
 
@@ -174,6 +175,7 @@ def replay(B, k, r, e, qs, fs, scaled=True, divisor=None):
 def main():
     counts = []
     compressed = []
+    optimal = []
     for B, k, r in [
         (1, 5, 1),
         (3, 8, 2),
@@ -206,6 +208,13 @@ def main():
                         qs.append(q)
                     _, fs = fixture(B, k, r, 641, pivots=qs)
                     counts.append(replay(B, k, r, e, qs, fs))
+                    if max(B, r) < k:
+                        price, g = optimize_pivot(p, k, max(B, r), P)
+                        run = replay(B, k, r, e, qs, fs, divisor=g)
+                        require(run[1] == price, "optimum replay")
+                        optimal.append(run)
+                    else:
+                        optimal.append(counts[-1])
                     compressed.append(
                         replay(B, k, r, e, qs, fs, divisor={0: 1})
                         if max(B, r) < k
@@ -224,6 +233,12 @@ def main():
         sum(x for x, _ in compressed),
         "column shifts",
         sum(y for _, y in compressed),
+    )
+    print(
+        "stage optimum",
+        sum(x for x, _ in optimal),
+        "column shifts",
+        sum(y for _, y in optimal),
     )
     qs = [{2: pow(y, 2, P), 0: P - 1} for y in range(1, P) if pow(y, 4, P) == 1]
     _, fs = fixture(2, 4, 1, 641, pivots=qs)

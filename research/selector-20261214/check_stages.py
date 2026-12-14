@@ -4,26 +4,9 @@ from itertools import product
 
 from check_active import P, require
 from check_columns import replay
-from check_transfer import add, remainder
+from check_transfer import add
 from check_windows import exact, fixture, mul
-from stages import backward, multiply, ranks, residues
-
-
-def monic_gcd(p, u, prime):
-    while u:
-        p, u = u, remainder(p, u, prime)
-    return add({}, pow(p[max(p)], -1, prime), p, prime)
-
-
-def divide(p, g, prime):
-    f = p.copy()
-    out = {}
-    while f:
-        j = max(f) - max(g)
-        require(j >= 0, "not divisible")
-        out[j] = f[max(f)]
-        add(f, -out[j], {i + j: v for i, v in g.items()}, prime)
-    return out
+from stages import backward, divide, monic_gcd, multiply, ranks, residues
 
 
 def polys(n, prime):

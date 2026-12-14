@@ -2,10 +2,10 @@
 
 from itertools import product
 
-from check_stages import divide, monic_gcd, polys
+from check_stages import polys
 from check_transfer import add, remainder, require
 from stage_cut import optimize, product_poly
-from stages import ranks, residues
+from stages import divide, monic_gcd, ranks, residues
 
 
 def exhaustive(fixed, optional, k, start, prime):

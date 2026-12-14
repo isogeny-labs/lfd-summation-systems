@@ -10,6 +10,9 @@ Write T_h for the residue of Z^h. Extend the column notation by linearity.
 The first v on the right is evaluated using its ordinary representative.
 At h=N use X^N=1. These rows vanish off the nonconstant sites.
 
+[The threshold scan](scan.md) finds the exact minimum and least
+minimizing divisor directly from p, without a factorization.
+
 ## The precise model
 
 Start with every V_h₀(v) available. At h<N the state is a subspace of
