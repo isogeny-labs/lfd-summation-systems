@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
+- [ ] Prove direct two-witness descent in Lean (Codex, started 2026-12-14, branch codex/witness-descent-20261214)
 - [x] Certify the exceptional products with explicit shift witnesses (Codex, started 2026-12-14, branch codex/direct-witnesses-20261214, PR #629)
 - [x] Formalize the linear product descent in Lean (Codex, started 2026-12-14, branch codex/linear-descent-20261214, PR #628)
 - [x] Test the depth-five square rule for the fourth descent (Codex, started 2026-12-14, branch codex/square-test-20261214, PR #627)
