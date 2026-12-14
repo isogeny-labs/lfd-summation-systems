@@ -42,6 +42,8 @@ Only degree-17 terms with no repeated bit can reach degree D−1. In particular 
 
 ## 4. Solve for the exceptional products
 
+[Explicit witnesses](witnesses.md) now give a direct alternative to this section on all eight inputs.
+
 Index low coordinates within each block by 0 through 4. Write S(X,a) for all low bits of X except a. For each h let A_h(a,j) be the coefficient with holes S(X,a) and bit j of Y. Let B_h(b,i) be the reversed coefficient with holes S(Y,b) and bit i of X. These 50 coefficients are exactly the weight pairs (1,4) and (4,1) in the preceding projection.
 
 In Y_j h, the exceptional leading coefficients are A_h(·,j) in block X. They span all five coordinates as h and j vary, by the span rank in square.csv. Subtracting nonexceptional lifts and taking linear combinations provides b_S for every exceptional S as well. Symmetry lets us use any ordered pair of distinct blocks.
