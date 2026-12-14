@@ -1,8 +1,8 @@
 """Exact stage prices for large depths over an odd prime field."""
 
-from check_transfer import add, require
-from stage_scan import optimize_pivot
-from stages import divide, monic_gcd, powers, residues
+from check_transfer import require
+from stage_polynomial import chain, grid_parts, scan
+from stages import divide
 
 
 def valuation_two(n):
@@ -26,9 +26,11 @@ class DepthLaw:
         self.prime = prime
         self.min_start = (d - 1).bit_length()
         self.bound = valuation_two(prime * prime - 1) - 1 + d.bit_length() - 1
-        table = residues(p, self.bound, prime)
-        self.grid_depth = next((i for i, x in enumerate(table) if x == {0: 1}), None)
-        self.profile = tuple(powers(t, p, d, prime) for t in table)
+        self.table = chain(self.p, self.bound, prime)
+        self.grid_depth = next(
+            (i for i, mu in enumerate(self.table) if mu == {1: 1, 0: prime - 1}), None
+        )
+        self.profile = tuple(map(max, self.table))
         self.slope = self.profile[-1]
 
     def cutoff(self, start):
@@ -66,19 +68,13 @@ class DepthLaw:
             return self.p.copy(), self.p.copy()
         one = {0: 1}
         index = min(k, self.bound)
-        grid = monic_gcd(
-            self.p,
-            add(residues(self.p, index, self.prime)[index], -1, one, self.prime),
-            self.prime,
-        )
-        fixed = divide(self.p, grid, self.prime)
-        common = monic_gcd(grid, fixed, self.prime)
+        grid, optional = grid_parts(self.table, index, self.prime)
         if k == start + 1:
-            return one, divide(grid, common, self.prime)
-        if grid != one and common == one:
+            return one, optional
+        if grid != one and grid == optional:
             last = min(k - 1, self.bound)
-            image = residues(fixed, last, self.prime)[last]
-            if max(image, default=0) == 0:
+            fixed = divide(self.p, grid, self.prime)
+            if max(chain(fixed, last, self.prime)[-1]) == 1:
                 return one, grid
         return one, one
 
@@ -86,7 +82,7 @@ class DepthLaw:
         """Minimum and least optimal omitted divisor, with unbounded k and start."""
         require(self.min_start <= start < k, "stage depths")
         if k <= self.bound:
-            return optimize_pivot(self.p, k, start, self.prime)
+            return scan(self.table, k, start, self.prime)
         begin = max(start + 1, self.bound)
         if self.grid_depth is not None:
             return sum(self.profile[start + 1 : self.bound]) + (

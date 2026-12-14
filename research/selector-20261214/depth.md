@@ -74,7 +74,7 @@ zero roots, repeated roots, mixed and all-grid inputs and d=1.
 Six checks at k=10^100 use separate formulas for Z³, (Z−1)³
 and Z−1 over F5, including s=k−5. The prime is a caller assumption.
 
-The evaluator uses the scan for k≤J and power ranks only through J
+The evaluator uses the [polynomial scan](polynomial.md) for k≤J and ranks only through J
 otherwise. For the constant-rank tail it sums a geometric progression
 and a constant part. It never forms 2^k for large k. Integer counts
 still require space and arithmetic depending on their bit length.

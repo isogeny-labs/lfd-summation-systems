@@ -6,6 +6,7 @@ from check_cut import exhaustive, factors
 from check_stages import polys
 from check_transfer import remainder, require
 from stage_cut import optimize, product_poly
+from stage_depth import DepthLaw
 from stage_scan import optimize_pivot
 from stages import divide, residues
 
@@ -13,6 +14,7 @@ from stages import divide, residues
 def verify(fixed, optional, k, start, prime, enumerate_all=True):
     p = product_poly([fixed, *optional], prime)
     price, g = optimize_pivot(p, k, start, prime)
+    require(DepthLaw(p, prime).solve(k, start) == (price, g), "polynomial scan")
     if enumerate_all:
         low, chosen, prices = exhaustive(fixed, optional, k, start, prime)
         tie = list(prices.values()).count(low) > 1
