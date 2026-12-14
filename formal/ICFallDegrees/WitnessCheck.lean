@@ -18,7 +18,7 @@ structure Shift where
 
 /-- A shifted copy of the input tensor, extended by zero on all sides. -/
 def term (f : Tensor) (x y z u v : Nat) (s : Shift) : Nat :=
-  if s.i.val ≤ x ∧ x ≤ s.i.val + 16 ∧ s.j.val ≤ y ∧ y ≤ s.j.val + 16 ∧
+  if u < 17 ∧ v < 17 ∧ s.i.val ≤ x ∧ x ≤ s.i.val + 16 ∧ s.j.val ≤ y ∧ y ≤ s.j.val + 16 ∧
       s.k.val ≤ z ∧ z ≤ s.k.val + 16 then
     s.c * f (x-s.i.val) (y-s.j.val) (z-s.k.val) u v
   else 0

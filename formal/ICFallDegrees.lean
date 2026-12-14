@@ -138,3 +138,4 @@ import ICFallDegrees.ProductDescent
 import ICFallDegrees.WitnessDescent
 import ICFallDegrees.CarrySupport
 import ICFallDegrees.WitnessCheck
+import ICFallDegrees.CheckedDescent

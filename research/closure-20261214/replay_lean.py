@@ -20,6 +20,7 @@ def build(out):
         "WitnessDescent",
         "CarrySupport",
         "WitnessCheck",
+        "CheckedDescent",
         "Replay",
     ):
         src = (
@@ -85,6 +86,8 @@ def main():
         raw = out / "tensor.bin"
         for p, a, b, t in cases:
             path = root / "witnesses" / f"{p}-{a}-{b}-{t}.csv"
+            if not (1 < p <= 2**32 and 17 * (p - 1) ** 2 < 2**63):
+                raise ValueError("unsafe interpolation modulus")
             full = coefficients(p, a, b, t)
             if not (0 <= full.min() and full.max() < p <= 2**32):
                 raise ValueError("invalid tensor")
