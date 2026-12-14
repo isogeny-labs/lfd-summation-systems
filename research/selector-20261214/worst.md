@@ -5,6 +5,7 @@ maximum [exact onset](exact_depth.md) over **all** monic pivots of
 degree d over F_Q. Thus W is the first depth from which each pivot
 has its own affine price and constant least divisor. This assertion
 does not impose a common slope or a common divisor.
+For separate maxima in the two grid classes see [the refinement](classes.md).
 
 For d=1, W=max(s+1,v₂(Q−1)). For d≥2 put
 
