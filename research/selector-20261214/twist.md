@@ -5,6 +5,9 @@ L=2^r, M=2^B, H=k−r+1 and D=ML. Keep the original coordinates
 and budget B+r+1 throughout. Let χ be a base monomial, hence a unit,
 and put Z=χX. In the grid algebra **Z^N=χ^N**.
 
+[Recognition](recognition.md) determines compatible twists and optimizes
+the charged schedule for one base block.
+
 ## Hypothesis and bound
 
 On nonconstant fibres form the monic polynomial P in Z proportional
