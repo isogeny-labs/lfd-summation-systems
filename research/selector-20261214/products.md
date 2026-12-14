@@ -140,6 +140,10 @@ count gives t(t+1)/2 ≥ M(a+1)L−1 without inversion. For M≥L this
 narrows the worst-case gap for varying targets to O(√(a+1)). The
 example says nothing about a fixed target of 1.
 
+For the special case q=1, [the varying-target bound](targets.md)
+closes the gap over both finite and infinite fields. It also gives a
+separate shift lower bound for the generic fixed-target problem.
+
 ## Exact replay
 
 Run `python3 -B check_products.py`. The 32 scripts include all bit
