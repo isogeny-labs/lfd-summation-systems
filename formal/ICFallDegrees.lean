@@ -134,3 +134,4 @@ import ICFallDegrees.GrowthRationalPrimeCutoff
 import ICFallDegrees.HigherSummandGrowth
 
 import ICFallDegrees.TopStep
+import ICFallDegrees.ProductDescent
