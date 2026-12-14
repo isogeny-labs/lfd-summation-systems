@@ -109,18 +109,31 @@ class Script:
         self.paid += 1
         return result
 
-    def batch(self, terms, cut):
+    def batch(self, terms, cut, bits=None):
         """Sum of low multipliers times previously derived rows."""
-        require(0 <= cut < len(self.bits), "reserve the last X bit")
+        bits = self.bits if bits is None else bits
+        require(
+            bits
+            and bits[-1] == (0, 1)
+            and len(set(bits)) == len(bits)
+            and set(bits) <= set(self.bits),
+            "bad bit list",
+        )
+        base = sum(i for i, _ in bits)
+        last = sum(j for _, j in bits)
+        require(0 <= cut < len(bits), "reserve the last X bit")
         start = self.paid
         offsets = [(0, 0)]
-        for u, v in self.bits[cut:]:
+        for u, v in bits[cut:]:
             offsets += [(a + u, j + v) for a, j in offsets]
         groups = [{} for _ in offsets]
         for row, coef in terms:
-            require(all(j < self.L for _, j in coef), "multiplier too wide")
+            require(
+                all((i & ~base) == 0 and (j & ~last) == 0 for i, j in coef),
+                "multiplier too wide",
+            )
             table = {(0, 0): row}
-            for u, v in self.bits[:cut]:
+            for u, v in bits[:cut]:
                 table.update(
                     {
                         (a + u, j + v): self.shift(z, (u, v))
@@ -132,7 +145,7 @@ class Script:
                     c = coef.get((a + u, j + v), 0)
                     if c:
                         groups[t] = plus(groups[t], z, c)
-        for bit in self.bits[cut:]:
+        for bit in bits[cut:]:
             groups = [
                 plus(x, self.shift(y, bit)) for x, y in zip(groups[::2], groups[1::2])
             ]
@@ -181,7 +194,7 @@ class Script:
         return self.paid
 
 
-def fixture(B, k, r, seed):
+def fixture(B, k, r, seed, pivots=None):
     rng = Random(seed)
     L = 1 << r
     qs, fs = [], []
@@ -190,6 +203,8 @@ def fixture(B, k, r, seed):
         q = {j: rng.randrange(1, P) for j in range(d + 1)}
         if d > 0 and (seed + t) % 3 == 0:
             q = mul({j: 1 for j in range(d)}, {0: P - 1, 1: 1})
+        if pivots is not None:
+            q = pivots[t]
         blocks = [{} for _ in range(k - r + 1)]
         if q:
             # Choose high coefficients freely, then enforce membership by

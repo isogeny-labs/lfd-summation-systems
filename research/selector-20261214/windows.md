@@ -21,6 +21,9 @@ the worst target for this same q requires Ω(H+√(HD)) products. Hence
 the order is sharp for bounded H with arbitrary relative sizes of M
 and L, including nonconstant inputs generating proper ideals.
 
+[Restricted multipliers](reduced.md) give matching bounds with unbounded H
+for several families, including full-degree inputs.
+
 ## Multiplication by a low polynomial
 
 A source v may have X exponents below L and at one additional power
