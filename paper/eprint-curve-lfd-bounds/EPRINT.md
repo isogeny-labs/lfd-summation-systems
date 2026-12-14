@@ -33,10 +33,9 @@ or characteristic-zero genus-one extension is asserted by the new result.
 **Pending publication steps:** N48 and N49 have source-bound local
 qualification with 14 and seven selected audits. The root/default
 registration now selects 689 names, but a source-matched hosted receipt
-has not yet been adopted for this extension. The revised PDF, visual
-inspection and canonical paper receipt are also pending. The existing
-66-page PDF is the preceding reviewed artifact and does not yet contain
-the new proposition. The historical entries below retain their original
+has not yet been adopted for this extension. The revised PDF and canonical
+paper receipt were generated on PR #621; final author review and adoption
+remain pending. The historical entries below retain their original
 scope; none is reused as hosted evidence for N12-N49.
 
 | field | value |
@@ -48,7 +47,7 @@ scope; none is reused as hosted evidence for N12-N49.
 | Category | Attacks and cryptanalysis |
 | Keywords | last fall degree, index calculus, summation polynomials, elliptic curve discrete logarithm, Koblitz curves, Groebner bases, Lean formalization |
 | Publication information | Published nowhere else (the author confirms; this sheet does not attest it) |
-| Content | `../curve-lfd-bounds.pdf` (66 pages in the preceding reviewed artifact; revised PDF pending) |
+| Content | `../curve-lfd-bounds.pdf` (70 pages, A4; revised candidate, author review pending) |
 | Additional notes (public) | empty for a first version; on a revision, what changed |
 | Message to editors (private) | empty unless something needs explaining |
 | License | CC BY (form option `CC BY: Creative Commons Attribution`), the licence of `paper/` in this repository (CC BY 4.0, `../../LICENSE-CC-BY-4.0.txt`); the author confirms, and checks it against any later venue's copyright agreement |
@@ -68,8 +67,7 @@ The limits of the input-space certificate remain in the manuscript.
 The data appendix cites the frozen snapshot `2cb270c` for the records added
 before 16 November; later additions cite their own commits. The dated
 records below describe their respective source snapshots. The working-file
-digest table also identifies the current edited source and abstract; its
-PDF remains the preceding artifact until the pending rebuild.
+digest table identifies the revised candidate PDF, source and abstract.
 
 Revision of 18 November 2026: shortened abstract (180 words, 1291
 characters; previously 432 words), a significance paragraph in the
@@ -218,8 +216,8 @@ manuscript revision). The unchanged canonical builder regenerated the PDF
 and its receipt against the fresh, source-verified Lean receipt described
 below. The manuscript source, abstract, `proof-status.json`, generated TeX
 tables and numerical input data are byte-identical to the preceding source
-snapshot. The current PDF remains 66 A4 pages; the table below contains its
-current digest.
+snapshot. The PDF at that date had 66 A4 pages; its digest was
+`bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3`.
 
 This replay used pdfTeX 1.40.26 (TeX Live 2025/dev/Debian), with the builder's
 `-no-shell-escape` option and no compilation-time network access. Formats and
@@ -238,13 +236,20 @@ the previous figures. Exact configuration, hashes, failed preflight records
 and page/text comparisons are under
 `../../experiments/higher-summand-growth-20261202-newton-factorization/publication-repair/`.
 
-The following working-file digests include the new source and abstract;
-the PDF row still identifies the preceding reviewed build. They are not a
-claim that the pending source revision has already been rebuilt or reviewed.
+**Candidate rebuild of 12 December 2026 (PR #621).** The unchanged paper builder
+used Tectonic 0.17.0 and Matplotlib 3.11.2 with the current 689-declaration
+Lean receipt. It produced a 70-page A4 PDF with no TeX warnings, overfull
+boxes or unresolved references. The generated receipt matches every source
+and output digest. All 70 pages were rendered and inspected in contact sheets;
+the first-page author/contact, title metadata and embedded fonts were checked.
+An immediate second build reproduced the PDF, figures, generated table and
+receipt byte for byte with the same toolchain.
+This is a build and layout check, not the author's final publication review.
+The source and abstract digests are unchanged from the preceding table.
 
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3` |
+| `paper/curve-lfd-bounds.pdf` | `a9540a3e2e8841e1dca589e0d27174c0aa9c03235dde1dbd70de523d3a41ca3f` |
 | `paper/curve-lfd-bounds.tex` | `7d7ae4632a4ca575289391d8963db7caabc9caa529fc8f952351ef40d0f58f3e` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 

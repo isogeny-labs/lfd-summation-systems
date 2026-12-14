@@ -16,6 +16,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 
+- [x] Rebuild and validate revised paper artifacts (Codex, started 2026-12-12, branch codex/lfd-paper-rebuild-20261212, PR #621)
 - [x] Refresh Lean audit receipts from the successful CI build (Codex, started 2026-12-12, branch codex/lfd-lean-receipts-20261212, PR #620)
 - [x] Fix publication page-count checker for the current submission sheet (Codex, started 2026-12-12, branch codex/lfd-publication-page-count-20261212, PR #619)
 

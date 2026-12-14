@@ -1,23 +1,23 @@
 {
   "status": "passed: PDF built; no unresolved citations or references; not a proof or novelty certificate",
-  "tex_engine": "pdflatex",
+  "tex_engine": "tectonic",
   "latex_warnings": [],
   "overfull_boxes": 0,
   "source_sha256": {
     "scripts/build_ic_curve_paper.py": "787834c6878558c565224e766b066469ff6090adf4698785252ed0b51399c5a0",
     "scripts/make_paper_figures.py": "06c2c487ebc061994960372e612820924d4cae3d19c4cd27302c23fd7cef6cf5",
-    "paper/curve-lfd-bounds.tex": "2e5096c14d63368559eb467a5fc037744b1da3ddafb92d9f26d9eadeedf60d69",
-    "paper/curve-sweep-data.tex": "a046a04ef10ec836d4b148fc8273f638c317a3326eb4f84bdf126868c6573a82",
+    "paper/curve-lfd-bounds.tex": "7d7ae4632a4ca575289391d8963db7caabc9caa529fc8f952351ef40d0f58f3e",
+    "paper/curve-sweep-data.tex": "518c020f3281c7ea9de518b8c48b46acda0e243b722aab21a4d3ad273cf51b84",
     "experiments/ic-curve-sweep/summary.json": "4722c5d0f3c407f9b97979d722b62541cf3c2fb6b215f9ac15c23d9ca600a404",
-    "experiments/ic-lean/verification.json": "57d7dbe78eee239a87e8f943332b9f157112c10b5ccf920ff8819bb1c99a9789"
+    "experiments/ic-lean/verification.json": "9aa1d5f705f18433989d81daa6bf50f7236403521bb083e29d9673b8bd3a09da"
   },
   "data_sha256": {
-    "paper/curve-lfd-bounds.pdf": "bde12d9cb22255167666b6f2cf6bd91cdbe532990eaabd9003789259c963fbe3",
-    "paper/figures/curve-sweep.pdf": "bef1d3b0a8dfedfcda2a4f96ee37ec7ef36f51a9ae65e4acdae281c6dc1174c3",
-    "paper/figures/curve-sweep.png": "0b10e7c9786dd5f3d0c20525b546ca41cb696e94fdeda73ef12e12c5fc2dbbac",
-    "paper/figures/lfd-depth.pdf": "c8a8717d0fa7e312c5477d51fa1397be83248740f7caee2138e9026817c02184",
-    "paper/figures/closure-dims.pdf": "6c1af69e991f11947a1296bba3a23653d4c2eef50350e30ebab09d859a2bb3aa",
-    "paper/figures/msummands.pdf": "859ddb0ff6ee89cb3535b26824c83fff50b86ed47a6ac6d6875358a2a9277371",
-    "paper/figures/binary-deep.pdf": "5452224625e1f648c01aa942d3ce1deb38c528054420dacc4946b80a2a13b227"
+    "paper/curve-lfd-bounds.pdf": "a9540a3e2e8841e1dca589e0d27174c0aa9c03235dde1dbd70de523d3a41ca3f",
+    "paper/figures/curve-sweep.pdf": "a686487f654754a6e9d1cc26b8e8b44f30bcc19b8990a10c1c67f6b8a10e6185",
+    "paper/figures/curve-sweep.png": "492e4bb6a9eea8ea8a645d81fe76a54fbfd0c3b296cf64d14b9d4a8531563faf",
+    "paper/figures/lfd-depth.pdf": "69981a3b248697b290718fd8b4f6a5b45133edb83a8c2485330b9416207f3b8e",
+    "paper/figures/closure-dims.pdf": "e817f792ce8c8110b221ed0164264902e504e9dc63457360b0bc0e9bfb625703",
+    "paper/figures/msummands.pdf": "09b3e38af775ec55360bb2a76903b9d42d381a8a6271a016855b445014de464e",
+    "paper/figures/binary-deep.pdf": "9a5b3e78a050453ab60ce068eca110e61513c9108cdb4201d0bf5c13a0a8c031"
   }
 }
