@@ -1,7 +1,6 @@
 """Build the Lean witness checker and replay all eight input pairs."""
 
 import csv
-import os
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,34 +9,8 @@ from verify_witnesses import coefficients, root
 
 
 def build(out):
-    formal = root.parents[1] / "formal"
-    (out / "ICFallDegrees").mkdir()
-    env = {**os.environ, "LEAN_PATH": str(out)}
-    sources = []
-    for name in (
-        "TopStep",
-        "ProductDescent",
-        "WitnessDescent",
-        "CarrySupport",
-        "WitnessCheck",
-        "CheckedDescent",
-        "Replay",
-    ):
-        src = (
-            Path("ICFallDegrees") / f"{name}.lean"
-            if name != "Replay"
-            else root / "Replay.lean"
-        )
-        sources.append(out / f"{name}.c")
-        cmd = ["lean", "-DwarningAsError=true", "-c", sources[-1]]
-        if name != "Replay":
-            cmd.extend(["-o", out / src.with_suffix(".olean")])
-        subprocess.run(
-            [*cmd, src], cwd=root if name == "Replay" else formal, env=env, check=True
-        )
-    exe = out / "replay"
-    subprocess.run(["leanc", "-O2", "-o", exe, *sources], check=True)
-    return exe
+    subprocess.run(["bash", root / "build_replay.sh", out], check=True)
+    return out / "replay"
 
 
 def controls(exe, out, raw, path, p):
@@ -61,7 +34,7 @@ def controls(exe, out, raw, path, p):
         # Vary the coefficient indexed by (15,15,15,15,15).
         f.seek(4 * 15 * sum(17**i for i in range(5)))
         val = int.from_bytes(f.read(4), "little")
-        f.seek(-4, os.SEEK_CUR)
+        f.seek(-4, 1)
         f.write(((val + 1) % p).to_bytes(4, "little"))
     rejects(path, "coefficient check failed")
     raw.write_bytes(b"")
@@ -92,7 +65,7 @@ def main():
             if not (0 <= full.min() and full.max() < p <= 2**32):
                 raise ValueError("invalid tensor")
             full.astype("<u4").tofile(raw)
-            subprocess.run([exe, str(p), raw, path], check=True)
+            subprocess.run([exe, str(p), str(a), str(b), str(t), path, raw], check=True)
         controls(exe, out, raw, path, p)
 
 

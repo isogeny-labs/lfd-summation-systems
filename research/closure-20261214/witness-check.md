@@ -1,5 +1,7 @@
 # Lean replay of the sixteen shift combinations
 
+For the newer parameter-only mode and independent tensor comparison, see [the Lean tensor reconstruction](lean-tensor.md).
+
 [WitnessCheck.lean](../../formal/ICFallDegrees/WitnessCheck.lean) defines a zero-extended modular convolution of the input coefficient tensor with a list of shifts. Each shift has three indices in `Fin 15`. Accumulation uses natural numbers, with reduction modulo p after the sum.
 
 The checker accepts one combination at a time. The kernel checks two implications for any coefficient function g.
