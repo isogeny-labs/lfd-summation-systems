@@ -6,7 +6,9 @@
 
 Both proper ideals and the unit ideal are included. No splitting condition on K is required. For five summands this gives 4k+5. The slope drops from m to m−1 compared with the general mk+1 bound. The earlier 5k−4 argument on eight inputs is stronger when k < 9. [Combining the two](bounds.csv) improves ten of the 36 intervals in that table.
 
-This is a written proof addressing [U1, section 2.9](../../docs/proofs/U1-upper-bounds.md). U1 proves the two-summand case and outlines two obligations for the extension. The first now follows from the repository's symmetry and nonvanishing results. For the second, the final column of each remainder calculation is allowed to reach the budget because it is only added, never multiplied onward. This gives a local cost of m.
+This is a written proof addressing [U1, section 2.9](../../docs/proofs/U1-upper-bounds.md). U1 proves the two-summand case and outlines two obligations for the extension. The first now follows from the repository's symmetry and nonvanishing results. For the second, any column reaching the budget is used only in linear combinations. If d = 1 the sole column is multiplied downward, and its weight is at most r. This gives a local cost of m.
+
+**Stronger extension.** The [active-fibre argument](active.md) removes nonvanishing, allows several generators and proves an exact threshold under a pivot condition. In particular the same upper bound follows from the single-block degree constraint alone. The [local recurrence](recurrence.md) and [global saturation](saturation.md) have standalone Lean proofs under explicit hypotheses.
 
 ## 1. Work in the chain quotient
 
