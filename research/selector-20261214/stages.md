@@ -110,3 +110,6 @@ T_16 and cannot vanish on more than one of the four values, so its
 translates already have rank at least three. At h=32 a single
 dimension would require a nonzero constant u and constant T_32,
 which is impossible. The terminal row is nonzero.
+
+[Directed cut optimization](cut.md) computes the minimum and a
+witness from the optional factors in polynomial time.
