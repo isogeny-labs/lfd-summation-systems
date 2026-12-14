@@ -141,3 +141,4 @@ import ICFallDegrees.WitnessCheck
 import ICFallDegrees.CheckedDescent
 import ICFallDegrees.WitnessTensor
 import ICFallDegrees.InterpolationCheck
+import ICFallDegrees.CoefficientRecovery
