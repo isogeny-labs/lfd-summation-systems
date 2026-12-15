@@ -1,0 +1,323 @@
+// Optimized rays for the fourth comparison. See fourth_slope.md.
+// The generating iterations use floats. Only integer upper tests can pass.
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <cmath>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+#include <string>
+#include <type_traits>
+
+using namespace std;
+using Word=uint32_t;
+using Long=uint64_t;
+constexpr Long Q=1ULL<<25;
+constexpr Word scale=10000000;
+constexpr int limit=24869500;
+
+struct Ray { int x,y,length; };
+int det(Ray a,Ray b) {return a.x*b.y-a.y*b.x;}
+using Grid=vector<vector<int>>;
+
+// Half of each square arc, including the first corner and the midpoint.
+// Reflect in x=y to complete the arc. Axes 0,1 share the first grid.
+Grid nodes(int count,bool refined) {
+    if (count==48 && refined) return {{
+        0,108,148,180,236,270,295,328,360,390,408,420,433,450,454,480,510,525,540,573,600,625,660,666,720}, {
+        0,58,120,180,240,270,294,324,344,360,374,390,420,432,450,467,480,506,540,576,600,624,660,691,720}};
+    switch(count) {
+    case 36: return {{
+        0,1,2,154,160,216,272,288,312,360,398,440,480,528,560,602,617,643,720}, {
+        0,70,78,131,160,206,257,288,338,360,400,443,480,520,554,617,640,681,720}};
+    case 48: return {{
+        0,1,2,108,120,150,180,216,236,270,295,327,360,390,420,450,480,510,540,573,600,625,660,666,720}, {
+        0,94,103,108,120,152,180,206,240,270,294,328,360,390,420,450,480,510,540,576,600,624,660,666,720}};
+    case 72: return {{
+        0,1,2,77,78,80,135,144,160,180,202,216,245,258,273,300,318,338,360,380,400,420,440,461,480,500,520,540,560,580,600,630,640,652,680,681,720}, {
+        0,1,62,72,80,120,140,144,160,180,206,221,240,273,288,300,315,341,360,380,396,420,440,463,480,500,522,540,560,576,600,617,630,648,680,686,720}};
+    default: throw logic_error("grid");
+    }
+}
+
+struct Edge {int l,r; Long u,v;};
+
+vector<Edge> build(vector<int> indices,int bit,bool squared) {
+    if (indices.front()!=0 || indices.back()!=720 ||
+        find(indices.begin(),indices.end(),360)==indices.end())
+        throw logic_error("missing basis direction");
+    for (int i=int(indices.size())-2;i>=0;--i)
+        indices.push_back(1440-indices[i]);
+    vector<Ray> rays;
+    for (int t:indices) {
+        int x=t<720 ? 360 : 1080-t;
+        int y=t<720 ? t-360 : 360;
+        Long norm=10000LL*(x*x+y*y)-8769LL*x*y;
+        int l=int(sqrt(double(norm)));
+        if (l<1 || Long(l)*l>norm || Long(l+1)*(l+1)<=norm)
+            throw logic_error("ray length");
+        rays.push_back({x,y,l});
+    }
+    int m=int(indices.size())-1;
+    if (m>72) throw logic_error("grid size");
+    vector<Edge> result;
+    for (int i=0;i<m;++i) {
+        auto [x,y,l]=rays[i];
+        Ray p{bit ? y-2*x : x,bit ? y : x-2*y,l};
+        if (p.x+p.y<0 || (p.x+p.y==0 && p.x<0)) {
+            p.x=-p.x; p.y=-p.y;
+        }
+        for (int j=0;j<m;++j) {
+            Ray a=rays[j], b=rays[j+1];
+            int D=det(a,b), U=det(p,b), V=det(a,p);
+            if (D<=0) throw logic_error("unordered rays");
+            if (U<=0 || V<0) continue;
+            // Real rays are divided by their own positive integer lengths.
+            Long den=Long(D)*l;
+            Long u=(Q*U*a.length+den-1)/den;
+            Long v=(Q*V*b.length+den-1)/den;
+            if (u+v>3*Q) throw logic_error("large edge");
+            if (squared) {
+                Long sum=u+v;
+                u=(u*sum+Q-1)/Q;
+                v=(v*sum+Q-1)/Q;
+            }
+            if (u+v>(squared ? 9 : 3)*Q) throw logic_error("coefficient");
+            result.push_back({j,(j+1)%m,u,v});
+        }
+        if (result.size()!=size_t(i+1)) throw logic_error("cone");
+    }
+    return result;
+}
+
+struct Mesh {
+    int M,U;
+    array<vector<Edge>,2> linear,square;
+    explicit Mesh(int m,bool refined=false):M(m),U(m*m*m){
+        Grid grid=nodes(m,refined);
+        for (int b:{0,1}) {
+            linear[b]=build(grid[0],b,false);
+            square[b]=build(grid[1],b,true);
+            if (int(linear[b].size())!=m || int(square[b].size())!=m)
+                throw logic_error("grid size");
+        }
+    }
+    template<class T>
+    void axis(const T* src,T* dest,int block,int bit,bool add=false) const {
+        const auto& map=block==1 ? square[bit] : linear[bit];
+        if constexpr(is_same_v<T,float>) {
+            if (block==1) {
+                for(int j=0;j<U;j+=M) for(int p=0;p<M;++p) {
+                    auto [l,r,u,v]=map[p];
+                    dest[j+p]=float(double(u)/Q)*src[j+l]+float(double(v)/Q)*src[j+r];
+                }
+                return;
+            }
+        }
+        for (int j=0;j<U;j+=M*block) for (int p=0;p<M;++p) {
+            auto [l,r,u,v]=map[p];
+            auto a=src+j+l*block,b=src+j+r*block;
+            auto out=dest+j+p*block;
+            for (int s=0;s<block;++s) {
+                if constexpr(is_same_v<T,float>) {
+                    out[s]=(add?out[s]:0)+float(double(u)/Q)*a[s]+float(double(v)/Q)*b[s];
+                } else {
+                    out[s]=(add?out[s]:0)+Word((u*a[s]+v*b[s]+Q-1)/Q);
+                }
+            }
+        }
+    }
+    template<class T>
+    void term(const T* src,T* dest,T* tmp,T* aux,int i,int j,int k) const {
+        axis(src,tmp,1,k);
+        axis(tmp,aux,M,j);
+        axis(aux,dest,M*M,i,true);
+    }
+};
+
+struct Ordinary: Mesh {
+    int states,r;
+    Ordinary(int rays,int modulus,int unit): Mesh(rays),states(modulus/2),r(unit){
+        if (modulus<4 || modulus>2048 || (modulus&(modulus-1)) ||
+            r%2!=1 || r<=0 || r>=states) throw logic_error("parameters");
+    }
+    template<class T>
+    void apply(const T* f,T* g) const {
+#ifdef _OPENMP
+        #pragma omp parallel for
+#endif
+        for (int d=0;d<states;++d) {
+            vector<T> tmp(U),aux(U),sum(U);
+            T* out=g+size_t(d)*U;
+            for(int b:{0,1}) {
+                fill(sum.begin(),sum.end(),0);
+                for(int i:{0,1}) for(int k:{0,1}) {
+                    int j=(d+i+k)%2;
+                    int target=(d+b*states-i+j+r*k+2*states)%(2*states)/2;
+                    term(f+size_t(target)*U,sum.data(),tmp.data(),aux.data(),i,j,k);
+                }
+                for(int s=0;s<U;++s) out[s]=b?max(out[s],sum[s]):sum[s];
+            }
+        }
+    }
+};
+
+template<class Op> void check(const Op& op,int steps) {
+    size_t n=size_t(op.U)*op.states;
+    vector<float> a(n,1),b(n);
+    for(int t=0;t<steps;++t) {
+        op.apply(a.data(),b.data());
+        for (auto& x:b) x*=0.04f;
+        a.swap(b);
+    }
+    float top=*max_element(a.begin(),a.end());
+    vector<float>().swap(b);
+    vector<Word> f(n);
+    for(size_t i=0;i<n;++i) {
+        double y=double(a[i])*scale/top;
+        if (!(1<=y && y<=scale)) throw logic_error("candidate");
+        f[i]=Word(y);
+    }
+    vector<float>().swap(a);
+    vector<Word> g(n);
+    op.apply(f.data(),g.data());
+    Long upper=0;
+    for(size_t i=0;i<n;++i) {
+        if (!f[i] || f[i]>scale) throw logic_error("candidate size");
+        upper=max(upper,Long(1000000)*g[i]/f[i]+1);
+    }
+    cout<<" nodes "<<n<<" bound "<<upper<<"/1000000"<<endl;
+    if (upper>limit) throw logic_error("upper bound failed");
+}
+
+
+// qr=p+2^c w. The table stores a, u (offset by q-1), h in this order.
+// Two h values share the same children, so compute their sums only once.
+struct Delayed: Mesh {
+    vector<Long> W;
+    int p,q,A,H,n,S,states;
+    Delayed(int num,int den,int D,vector<Long> weights):
+        Mesh(48,num==1 && den==1),W(weights),p(num),q(den),A(int(W.size())),H(A/2),
+        n((1<<D)/A),S(n+p+2*q-1),states(A*S*H) {
+        if (A<2 || A>32 || (A&(A-1)) || n<2 || states>3072)
+            throw logic_error("memory");
+        for (auto w:W) if (w<9500000 || w>10000000) throw logic_error("weight");
+    }
+    int old(int bits) const {
+        int index=0;
+        for(int j=A,t=1;j>=2;j/=2,t*=2)
+            if (bool(bits&j)!=bool(bits&(j/2))) index+=t;
+        return index;
+    }
+    template<class T>
+    void apply(const T* f,T* g) const {
+        constexpr bool pilot=is_same_v<T,float>;
+        int span=max(1,H/2);
+        int count=(pilot ? A/2 : A)*S*span;
+#ifdef _OPENMP
+        #pragma omp parallel for
+#endif
+        for(int pair=0;pair<count;++pair) {
+            int a=pair/S/span, d=pair%S, low=pair/S%span;
+            int u=d+1-q;
+            vector<T> tmp(U),aux(U),sum(4*U);
+            for(int b:{0,1}) {
+                int next=a/2+b*H;
+                Long den=W[old(a+b*A)];
+                for(int k:{0,1}) for(int delta=0;delta<min(H,2);++delta) {
+                    int child=(2*low+delta)%H;
+                    T* part=sum.data()+(2*k+delta)*U;
+                    int last=-1;
+                    for(int i:{0,1}) {
+                        int j=(u+i+k+2*q)%2;
+                        int e=(u-q*i+q*j+p*k)/2+(n/2)*(a%2)+q-1;
+                        if(e<0 || e>=S) throw logic_error("carry");
+                        if(e!=last) {
+                            axis(f+size_t((next*S+e)*H+child)*U,tmp.data(),1,k);
+                            last=e;
+                        }
+                        axis(tmp.data(),aux.data(),M,j);
+                        axis(aux.data(),part,M*M,i,i==1);
+                    }
+                }
+                // For g=0 use delta=0 at k=0 and delta=1 at k=1.
+                // For g=1 reverse both. H=1 forgets delta in the child.
+                auto x=sum.data(),y=x+(H>1 ? U : 0);
+                for(int h=low;h<H;h+=span) {
+                    auto out=g+size_t((a*S+d)*H+h)*U;
+                    Long l=W[2*h],r=W[2*h+1];
+                    for(int t=0;t<U;++t) {
+                        T z;
+                        if constexpr(pilot) {
+                            float L=float(double(l)/den),R=float(double(r)/den);
+                            z=max(L*x[t]+R*y[t+2*U],R*y[t]+L*x[t+2*U]);
+                        } else {
+                            Long num=max(l*x[t]+r*y[t+2*U],r*y[t]+l*x[t+2*U]);
+                            z=Word((num+den-1)/den);
+                        }
+                        out[t]=b ? max(out[t],z) : z;
+                    }
+                }
+            }
+        }
+        if constexpr(pilot) {
+            // Complement guesses save half the float work. The integer test
+            // above always visits every state, independently of this guess.
+#ifdef _OPENMP
+            #pragma omp parallel for
+#endif
+            for(int d=0;d<states/2;++d) {
+                int e=(A*S-1-d/H)*H+d%H;
+                for(int i=0;i<M;++i) for(int j=0;j<M;++j) {
+                    auto src=g+size_t(d)*U+(i*M+j)*M;
+                    auto dst=g+size_t(e)*U+(((M-i)%M)*M+(M-j)%M)*M;
+                    dst[0]=src[0];
+                    for(int k=1;k<M;++k) dst[M-k]=src[k];
+                }
+            }
+        }
+    }
+};
+
+void one() {
+    cout<<"delay 1"<<flush;
+    check(Delayed(1,1,7,{
+        10000000,9666312,9840315,9823174,9896613,9767293,
+        9894486,9769394,9950401,9714495,9890039,9773786,
+        9936460,9728125,9894798,9769085,9967870,9697471,
+        9847906,9815601,9927549,9736857,9886807,9776981,
+        9960528,9704618,9857335,9806212,9932315,9732185,
+        9883590,9780163}),54);
+}
+
+void other() {
+    cout<<"delay 3"<<flush;
+    check(Delayed(3,1,7,{10000000,9806000,9936000,9869000}),36);
+    cout<<"delay 5"<<flush;
+    check(Delayed(5,1,5,{10000000,9880000}),32);
+    cout<<"delay 1/3"<<flush;
+    check(Delayed(1,3,7,{10000000,9900000}),40);
+}
+
+void ordinary() {
+    auto test=[](int m,int r,int rays,int steps){
+        cout<<r<<" mod "<<m<<flush;
+        check(Ordinary(rays,m,r),steps);
+    };
+    for(int r:{7,9,13,19,23,25,27,29}) test(64,r,36,32);
+    for(int r:{31,33,47,49,61}) test(128,r,36,32);
+    for(int r:{43,125}) test(256,r,36,36);
+    for(int r:{15,17,63}) test(128,r,48,38);
+    test(256,127,48,40);
+    test(128,21,72,40);
+}
+
+int main(int argc,char** argv) {
+    string mode=argc==1 ? "all" : argv[1];
+    if (argc>2 || (mode!="all" && mode!="one" && mode!="other" && mode!="ordinary"))
+        throw logic_error("use one, other, ordinary or all");
+    if (mode=="all" || mode=="one") one();
+    if (mode=="all" || mode=="other") other();
+    if (mode=="all" || mode=="ordinary") ordinary();
+}

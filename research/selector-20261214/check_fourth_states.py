@@ -1,4 +1,4 @@
-"""Finite checks for the proposed fourth minimum. Run with Python 3.9+."""
+"""Finite checks for the fourth minimum. Run with Python 3.9+."""
 
 from fractions import Fraction
 from itertools import product
@@ -8,13 +8,57 @@ from check_second_states import change, require
 
 
 def cover():
-    # The first class below includes the two exact signed centers.
-    classes = [(64, 11), (32, 7), (128, 53), (128, 61), (256, 43)]
-    covered = [r for r in range(1, 256, 2)
-               if any(r % m in (p, m-p) for m, p in classes)]
-    require(len(covered) == 30)
-    require(all(r % 64 in (11, 53) for r in covered if r % 128 in (53, 75)))
-    print("covered residues including centers", len(covered), "of 128")
+    ordinary = {
+        64: (7, 9, 13, 19, 23, 25, 27, 29),
+        128: (15, 17, 21, 31, 33, 47, 49, 61, 63),
+        256: (43, 125, 127),
+    }
+    delayed = [(64, 5, 1), (64, 11, 1), (256, 1, 1), (256, 3, 1), (256, 1, 3)]
+    count = 0
+    for r in range(1, 256, 2):
+        direct = sum(r % m in (p, m-p) for m, group in ordinary.items() for p in group)
+        near = sum(q*r % m in (p, m-p) for m, p, q in delayed)
+        require(direct + near == 1)
+        count += direct
+    require(count == 106)
+    print(count, "ordinary and", 128-count, "delayed residues modulo 256")
+
+
+def windows(t, c, D, L):
+    return [sum(change(t, j-i) << i for i in range(L)) for j in range(D, c)]
+
+
+def adaptive():
+    # Compare raw target arithmetic with the stored state. Include the
+    # shortest delay, where several of the stored bits may overlap.
+    checked = 0
+    for p, q, D, L in [(1, 1, 7, 5), (3, 1, 7, 2), (5, 1, 5, 1), (1, 3, 7, 1)]:
+        n, A, H = 1 << (D-L), 1 << L, 1 << (L-1)
+        for c in range(D+1, D+5):
+            B = 1 << c
+            for t in range(B):
+                a, b = (t//n) % A, (t >> D) & 1
+                old = windows(t, c, D, L)
+                h = old[-1] % H
+                bits = a+A*b
+                require(old[0] == sum(change(bits, L-i) << i for i in range(L)))
+                for y, k in product(range(2), repeat=2):
+                    g = y ^ (t >> (c-1))
+                    T = t//2 + ((y+k) % 2)*(B//2)
+                    new = windows(T, c, D, L)
+                    require(new == old[1:] + [2*h + (g ^ k)])
+                    require((T//n) % A == a//2 + H*b)
+                    for s, i in product(range(1-q, p+q+1), range(2)):
+                        u = s+t%n
+                        j = (u+i+k) % 2
+                        S = (s+t%2-q*i+q*j+p*k)//2
+                        require(1-q <= S <= p+q)
+                        require(S+T%n == (u-q*i+q*j+p*k)//2 + n//2*(a%2))
+                        for w in (-3, 1):
+                            require(2*(S+T+B*((y+w*k)//2)) ==
+                                    s+t+B*y-q*i+q*j+(p+B*w)*k)
+                            checked += 1
+    print(checked, "adaptive transitions checked")
 
 
 def transitions():
@@ -56,8 +100,9 @@ def estimates():
 
 
 if __name__ == "__main__":
-    require(Fraction(572, 23) > Fraction(24868, 1000))
+    require(Fraction(572, 23) > Fraction(248695, 10000))
     require(Fraction(4951, 199) < Fraction(24880, 1000))
     cover()
     transitions()
+    adaptive()
     estimates()
