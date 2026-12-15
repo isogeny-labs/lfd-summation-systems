@@ -1,4 +1,4 @@
-// Optimized rays for the fourth and fifth comparisons. See fourth_slope.md.
+// Optimized rays for the fourth through sixth comparisons. See fourth_slope.md.
 // The generating iterations use floats. Only integer upper tests can pass.
 #include <algorithm>
 #include <array>
@@ -396,24 +396,26 @@ void ordinary() {
 }
 
 // The linked comparison at 1 has a larger memory requirement.
-void linked() {
+void linked(Long cap) {
     cout<<"linked 1"<<flush;
-    check(Linked(64),48,24853500);
+    check(Linked(64),48,cap);
 }
 
-void fifth() {
-    constexpr int cap=24853500;
-    auto test=[](int m,int r,int rays,int steps){
+void remaining(bool sixth,Long cap) {
+    auto test=[cap](int m,int r,int rays,int steps){
         cout<<r<<" mod "<<m<<flush;
         check(Ordinary(rays,m,r),steps,cap);
     };
-    for(int r:{13,19,23,25,27}) test(64,r,36,32);
-    for(int r:{7,9,29}) test(64,r,48,38);
+    for(int r:{13,19,25,27}) test(64,r,36,32);
+    test(64,23,sixth?48:36,sixth?38:32);
+    for(int r:{7,9}) test(64,r,sixth?64:48,38);
+    test(64,29,48,38);
     for(int r:{31,47,49,61}) test(128,r,36,32);
     test(128,33,48,38);
     test(128,59,48,36);
     test(256,125,36,36);
-    for(int r:{43,63,65,111,113}) test(256,r,48,38);
+    test(256,43,sixth?64:48,38);
+    for(int r:{63,65,111,113}) test(256,r,48,38);
     test(256,127,48,40);
     test(512,85,48,36);
 
@@ -426,24 +428,27 @@ void fifth() {
         check(Delayed(p,1,7,{10000000,9900000}),38,cap);
     }
     cout<<"delay 5"<<flush;
-    check(Delayed(5,1,6,{10000000,9880000}),36,cap);
+    check(Delayed(5,1,6,{10000000,9880000},sixth?64:48),36,cap);
     cout<<"delay 1/3"<<flush;
-    check(Delayed(1,3,8,{10000000,9897000}),46,cap);
+    check(Delayed(1,3,8,{10000000,9897000},sixth?64:48),46,cap);
 }
 
 int main(int argc,char** argv) {
-    if (argc==2 && string(argv[1])=="--linked") {
-        linked();
-        return 0;
-    }
-    if (argc==2 && (string(argv[1])=="--fifth" || string(argv[1])=="--fifth-base")) {
-        fifth();
-        if (string(argv[1])=="--fifth") linked();
-        return 0;
-    }
     string mode=argc==1 ? "all" : argv[1];
+    if (argc==2) {
+        for (bool sixth:{false,true}) {
+            string prefix=sixth ? "--sixth" : "--fifth";
+            Long cap=sixth ? 24852000 : 24853500;
+            if (mode==prefix || mode==prefix+"-base" ||
+                mode==(sixth ? "--sixth-linked" : "--linked")) {
+                if (mode==prefix || mode==prefix+"-base") remaining(sixth,cap);
+                if (mode!=prefix+"-base") linked(cap);
+                return 0;
+            }
+        }
+    }
     if (argc>2 || (mode!="all" && mode!="one" && mode!="other" && mode!="ordinary"))
-        throw logic_error("use one, other, ordinary, all, --fifth, --fifth-base or --linked");
+        throw logic_error("use one, other, ordinary, all, --fifth or --sixth (optionally split)");
     if (mode=="all" || mode=="one") one();
     if (mode=="all" || mode=="other") other();
     if (mode=="all" || mode=="ordinary") ordinary();

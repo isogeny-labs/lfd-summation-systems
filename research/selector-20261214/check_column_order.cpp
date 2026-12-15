@@ -8,6 +8,7 @@
 #include <iostream>
 #include <numeric>
 #include <set>
+#include <string>
 #include <stdexcept>
 #include <utility>
 #include <vector>
@@ -95,6 +96,46 @@ void verify(int p,int m,int num,int den,bool lower) {
     }
     for (auto z:f) if (!z.positive()) throw std::logic_error("candidate");
     int count=int(rows.size());
+    // For R(15) only, reduce the vertex forms near each failed lower
+    // comparison. The final independent test below checks every cone.
+    if (lower && p==15) {
+        constexpr Int unit=10000000;
+        for (int sweep=0;sweep<52;++sweep) {
+            std::vector<Int> cuts(f.size());
+            bool done=true;
+            for (int t=0;t<=p;++t) for (int x=0;x<count;++x) for (int y=0;y<count;++y) {
+                auto X=rows[x][2], Y=rows[y][2];
+                Form base=eval(t,X,Y)*num, diff=step(t,x,y)*den-base;
+                if (diff.positive()) continue;
+                done=false;
+                auto shrink=[](Int v,Int a){return Int(__int128(v)*a/unit);};
+                auto passes=[&](Int a) {
+                    Form gain{shrink(base.a,a),shrink(base.b,a),shrink(base.c,a)};
+                    return (diff+gain).positive();
+                };
+                Int lo=0,hi=unit/2;
+                while (hi-lo>1) {
+                    Int mid=(lo+hi)/2;
+                    if (passes(mid)) hi=mid;
+                    else lo=mid;
+                }
+                auto mark=[&](int i,int j,Int weight) {
+                    auto& cut=cuts[t*size+i*n+j];
+                    if (weight) cut=std::max(cut,hi+2);
+                };
+                mark(X.l,Y.l,X.u*Y.u);
+                mark(X.l,Y.r,X.u*Y.v);
+                mark(X.r,Y.l,X.v*Y.u);
+                mark(X.r,Y.r,X.v*Y.v);
+            }
+            if (done) break;
+            for (size_t i=0;i<f.size();++i) if (cuts[i]) {
+                Form z=f[i]*(unit-cuts[i]);
+                f[i]={z.a/unit,z.b/unit,z.c/unit};
+            }
+        }
+    }
+    for (auto z:f) if (!z.positive()) throw std::logic_error("corrected candidate");
     for (int t=0;t<=p;++t) for (int x=0;x<count;++x) for (int y=0;y<count;++y) {
         Form child=step(t,x,y), parent=eval(t,rows[x][2],rows[y][2]);
         Form lhs=child*den, rhs=parent*num;
@@ -107,7 +148,13 @@ void verify(int p,int m,int num,int den,bool lower) {
              <<(p==21 ? " and < 2635/106" : "")<<", "<<count<<" refined rays, "<<(p+1)*count*count<<" checks\n";
 }
 
-int main() {
+int main(int argc,char** argv) {
+    if (argc>2 || (argc==2 && std::string(argv[1])!="--sixth"))
+        throw std::logic_error("expected no arguments or --sixth");
     verify(15,72,4921,198,false);
+    if (argc==2) {
+        verify(15,156,2187,88,true);
+        return 0;
+    }
     verify(21,240,3281,132,true);
 }
