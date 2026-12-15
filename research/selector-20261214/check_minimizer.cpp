@@ -1,0 +1,149 @@
+// g++ -O3 -std=c++17 check_minimizer.cpp -o /tmp/check_minimizer
+// /tmp/check_minimizer
+//
+// Homogeneous interpolation on the first two projective row variables.
+// The third variable is an exact symmetric quadratic. An integer iteration
+// constructs a candidate; only the final, separate inequalities certify it.
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <iostream>
+#include <numeric>
+#include <stdexcept>
+#include <vector>
+
+using Int = std::int64_t;
+using Wide = __int128; // GCC or Clang
+constexpr Int scale = 100000000000;
+
+struct Form {
+    // a x^2 + 2 b x y + c y^2
+    Int a, b, c;
+    Form operator+(Form m) const { return {a+m.a, b+m.b, c+m.c}; }
+    Form operator*(Int s) const { return {s*a, s*b, s*c}; }
+    Form push(int bit) const {
+        // (x,y) A_bit is (x+y,-2y) or (-2x,x+y).
+        if (bit == 0) return {a, a-2*b, a-4*b+4*c};
+        return {4*a-4*b+c, c-2*b, c};
+    }
+    bool positive() const { return a>0 && Wide(a)*c>Wide(b)*b; }
+    Int size() const { return std::max({std::abs(a),std::abs(b),std::abs(c)}); }
+};
+
+struct Ray { int x,y; };
+struct Weights { int i,j,u,v; };
+struct Edge { int next,i,j,k; };
+struct Mesh {
+    int n, count;
+    std::vector<std::array<Weights,3>> points;
+    std::vector<std::vector<Edge>> edges;
+
+    // Up to overall sign, (x,y) = (u*ray[i] + v*ray[j])/n.
+    // Sign choices are harmless for functions even in each argument.
+    Weights weights(int x, int y) const {
+        if (x+y<0 || (x+y==0 && x<0)) { x=-x; y=-y; }
+        // The oriented half square runs up its right edge then left on top.
+        int r=std::max(x,y);
+        if (r<=0 || r>6*n) throw std::logic_error("radius");
+        int t=(x>y ? r+y : 3*r-x)*n;
+        int i=t/r, v=t%r;
+        if (i<0 || i>=count) throw std::logic_error("ray");
+        return {i,(i+1)%count,r-v,v};
+    }
+
+    Mesh(int p, int q, int mesh):n(mesh),count(4*n),edges(p+2*q-1) {
+        if (n<1 || n>64) throw std::logic_error("mesh range");
+        std::vector<Ray> rays;
+        for (int i=-n;i<n;++i) rays.push_back({n,i});
+        for (int i=-n;i<n;++i) rays.push_back({-i,n});
+        // Add all preimages under A0 and A1, clearing denominators by 2.
+        for (int i=0;i<count;++i) {
+            auto [x,y]=rays[i];
+            rays.push_back({2*x+y,-y});
+            rays.push_back({-x,2*y+x});
+        }
+        for (auto [x,y]:rays)
+            points.push_back({weights(x+y,-2*y), weights(-2*x,x+y), weights(x,y)});
+        for (int c=1-q;c<p+q;++c) {
+            for (int t=0;t<8;++t) {
+                int i=t>>2, j=(t>>1)&1, k=t&1;
+                int d=2*c+q*(i-j)-p*k;
+                if (-q<d && d<p+q) edges[c+q-1].push_back({d+q-1,i,j,k});
+            }
+        }
+    }
+
+    // Every returned form includes the common factor n^2.
+    Form eval(const std::vector<Form>& f, int state, Weights x, Weights y) const {
+        auto a=f.data()+state*count*count;
+        return (a[x.i*count+y.i]*y.u + a[x.i*count+y.j]*y.v)*x.u
+             + (a[x.j*count+y.i]*y.u + a[x.j*count+y.j]*y.v)*x.v;
+    }
+    Form transfer(const std::vector<Form>& f, int state, int i, int j) const {
+        Form v{};
+        for (auto e:edges[state])
+            v=v+eval(f,e.next,points[i][e.i],points[j][e.j]).push(e.k);
+        return v;
+    }
+
+    // Iterates have entries bounded by scale. Before renormalization
+    // the bound is 8*9*(6*64)^2*scale < 2^60. The comparison with 25
+    // adds at most 25*(6*64)^2*scale, so all entries stay below 2^61
+    // in absolute value. Determinants and rescaling use Wide.
+    std::vector<Form> candidate(int steps) const {
+        std::vector<Form> f(edges.size()*count*count,Form{scale,0,scale}), g(f);
+        for (int step=0;step<steps;++step) {
+            Int top=0;
+            for (int c=0;c<int(edges.size());++c)
+                for (int i=0;i<count;++i) for (int j=0;j<count;++j) {
+                    Form v=transfer(f,c,i,j);
+                    g[(c*count+i)*count+j]=v;
+                    top=std::max(top,v.size());
+                }
+            if (!top) throw std::logic_error("zero iterate");
+            auto rescale=[top](Int v) {return Int(Wide(v)*scale/top);};
+            for (auto& v:g) v={rescale(v.a),rescale(v.b),rescale(v.c)};
+            f.swap(g);
+        }
+        return f;
+    }
+
+    // direction=+1 certifies a root strictly above 25, -1 strictly below.
+    bool verify(const std::vector<Form>& f, int direction) const {
+        for (auto v:f) if (!v.positive() || v.size()>scale) return false;
+        for (int c=0;c<int(edges.size());++c)
+            for (int i=0;i<int(points.size());++i)
+                for (int j=0;j<int(points.size());++j) {
+                    Form lhs=transfer(f,c,i,j);
+                    Form rhs=eval(f,c,points[i][2],points[j][2]);
+                    Form diff=lhs*direction + rhs*(-25*direction);
+                    if (!diff.positive()) return false;
+                }
+        return true;
+    }
+};
+
+int main() {
+    int checked=0;
+    // Optional -fopenmp parallelizes independent slope checks.
+#ifdef _OPENMP
+    #pragma omp parallel for reduction(+:checked) schedule(dynamic)
+#endif
+    for (int p=1;p<=31;p+=2) for (int q=1;q<=31;q+=2) {
+        if (std::gcd(p,q)!=1) continue;
+        int direction=(p==q ? 1 : -1);
+        int n=(p==q ? 32 : (p==3 && q==1 ? 16 : 8));
+        Mesh mesh(p,q,n);
+        auto f=mesh.candidate(48);
+        if (!mesh.verify(f,direction)) {
+#ifdef _OPENMP
+            #pragma omp critical
+#endif
+            std::cerr<<"failed "<<p<<"/"<<q<<" mesh "<<n<<"\n";
+            continue;
+        }
+        ++checked;
+    }
+    if (checked!=213) return 1;
+    std::cout<<"h=2: pressure above 25 at 1, below 25 at 212 other odd pairs\n";
+}
