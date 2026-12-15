@@ -34,6 +34,9 @@ Grid nodes(int count,bool refined) {
     case 48: return {{
         0,1,2,108,120,150,180,216,236,270,295,327,360,390,420,450,480,510,540,573,600,625,660,666,720}, {
         0,94,103,108,120,152,180,206,240,270,294,328,360,390,420,450,480,510,540,576,600,624,660,666,720}};
+    case 64: return {{
+        0,77,115,136,180,216,241,270,285,300,318,338,360,380,394,405,420,432,440,450,462,480,500,518,540,560,577,600,614,630,652,680,720}, {
+        0,40,77,120,154,180,216,240,273,288,315,339,349,360,370,381,396,420,440,450,470,480,500,522,540,560,576,600,617,648,678,700,720}};
     case 72: return {{
         0,1,2,77,78,80,135,144,160,180,202,216,245,258,273,300,318,338,360,380,400,420,440,461,480,500,520,540,560,580,600,630,640,652,680,681,720}, {
         0,1,62,72,80,120,140,144,160,180,206,221,240,273,288,300,315,341,360,380,396,420,440,463,480,500,522,540,560,576,600,617,630,648,680,686,720}};
@@ -168,6 +171,11 @@ template<class Op> void check(const Op& op,int steps,Long cap=limit) {
     vector<float> a(n,1),b(n);
     for(int t=0;t<steps;++t) {
         op.apply(a.data(),b.data());
+        if (n>1000000000 && (t+1)%8==0) {
+            double peak=0;
+            for (size_t j=0;j<n;j+=1531) peak=max(peak,double(b[j])/a[j]);
+            cout<<" trial "<<t+1<<" sampled ratio "<<peak<<endl;
+        }
         for (auto& x:b) x*=0.04f;
         a.swap(b);
     }
@@ -191,14 +199,13 @@ template<class Op> void check(const Op& op,int steps,Long cap=limit) {
     if (upper>cap) throw logic_error("upper bound failed");
 }
 
-
 // qr=p+2^c w. The table stores a, u (offset by q-1), h in this order.
 // Two h values share the same children, so compute their sums only once.
 struct Delayed: Mesh {
     vector<Long> W;
     int p,q,A,H,n,S,states;
-    Delayed(int num,int den,int D,vector<Long> weights):
-        Mesh(48,num==1 && den==1),W(weights),p(num),q(den),A(int(W.size())),H(A/2),
+    Delayed(int num,int den,int D,vector<Long> weights,int rays=48):
+        Mesh(rays,num==1 && den==1),W(weights),p(num),q(den),A(int(W.size())),H(A/2),
         n((1<<D)/A),S(n+p+2*q-1),states(A*S*H) {
         if (A<2 || A>32 || (A&(A-1)) || n<2 || states>3072)
             throw logic_error("memory");
@@ -280,6 +287,81 @@ struct Delayed: Mesh {
     }
 };
 
+// At 1 retain e=y_0 xor w_1 and l=t_(c-1) xor w_1.
+// Complement symmetry leaves e,h fixed, flips l, and reflects each ray.
+// Store only a<16. A child with a'>=16 uses reflected column indices.
+struct Linked: Delayed {
+    Mesh reflected;
+    explicit Linked(int m): Delayed(1,1,7,{
+        10000000,9659376,9837475,9818959,9895906,9760983,
+        9891176,9765650,9949995,9707920,9887053,9769723,
+        9934684,9722882,9889307,9767496,9968310,9690084,
+        9848558,9807909,9925300,9732075,9887715,9769068,
+        9958636,9699498,9856923,9799586,9928884,9728562,
+        9883059,9773671},m), reflected(m,true) {
+        states*=2; // Four (e,l) pairs, half of the low windows.
+        for (auto maps:{&reflected.linear,&reflected.square})
+            for (auto& map:*maps) for (auto& edge:map) {
+                edge.l=(M-edge.l)%M;
+                edge.r=(M-edge.r)%M;
+            }
+    }
+    size_t offset(int a,int u,int h,int slot) const {
+        if (a<0 || a>=16 || u<0 || u>=6 || h<0 || h>=16 || slot<0 || slot>=4)
+            throw logic_error("linked state");
+        return size_t(((a*6+u)*16+h)*4+slot)*U;
+    }
+    template<class T>
+    void apply(const T* f,T* g) const {
+#ifdef _OPENMP
+        #pragma omp parallel for
+#endif
+        for(int index=0;index<states/2;++index) {
+            int slot=index%4, e=slot/2, guess=e^(slot%2);
+            int low=(index/4)%8, u=(index/32)%6, a=index/192;
+            vector<T> tmp(U),aux(U),sum(4*U);
+            for(int b:{0,1}) {
+                const Mesh& mesh=b ? reflected : static_cast<const Mesh&>(*this);
+                int next=a/2+16*b;
+                Long den=W[old(a+32*b)];
+                for(int k:{0,1}) for(int z:{0,1}) {
+                    int child=2*low+(guess^k);
+                    int pair=2*(z^(e&k))+(e^k);
+                    T* part=sum.data()+(2*z+k)*U;
+                    int last=-1;
+                    for(int i:{0,1}) {
+                        int j=(u+i+k)%2;
+                        int v=(u-i+j+k)/2+2*(a%2);
+                        if(v!=last) {
+                            size_t pos=b ? offset(31-next,5-v,child,pair^1)
+                                         : offset(next,v,child,pair);
+                            mesh.axis(f+pos,tmp.data(),1,k);
+                            last=v;
+                        }
+                        mesh.axis(tmp.data(),aux.data(),M,j);
+                        mesh.axis(aux.data(),part,M*M,i,i==1);
+                    }
+                }
+                for(int h=low;h<16;h+=8) {
+                    auto out=g+offset(a,u,h,slot);
+                    Long l=W[2*h+guess],r=W[2*h+(guess^1)];
+                    for(int t=0;t<U;++t) {
+                        T value;
+                        if constexpr(is_same_v<T,float>) {
+                            float L=float(double(l)/den),R=float(double(r)/den);
+                            value=max(L*sum[t]+R*sum[t+U],L*sum[t+2*U]+R*sum[t+3*U]);
+                        } else {
+                            Long num=max(l*sum[t]+r*sum[t+U],l*sum[t+2*U]+r*sum[t+3*U]);
+                            value=Word((num+den-1)/den);
+                        }
+                        out[t]=b ? max(out[t],value) : value;
+                    }
+                }
+            }
+        }
+    }
+};
+
 void one() {
     cout<<"delay 1"<<flush;
     check(Delayed(1,1,7,{
@@ -313,7 +395,12 @@ void ordinary() {
     test(128,21,72,40);
 }
 
-// Fifth comparison. The classes still open are listed in fifth_slope.md.
+// The linked comparison at 1 has a larger memory requirement.
+void linked() {
+    cout<<"linked 1"<<flush;
+    check(Linked(64),48,24853500);
+}
+
 void fifth() {
     constexpr int cap=24853500;
     auto test=[](int m,int r,int rays,int steps){
@@ -330,6 +417,8 @@ void fifth() {
     test(256,127,48,40);
     test(512,85,48,36);
 
+    cout<<"delay 3"<<flush;
+    check(Delayed(3,1,7,{10000000,9806000,9936000,9869000},72),40,cap);
     cout<<"delay 21"<<flush;
     check(Delayed(21,1,6,{10000000,9900000}),32,cap);
     for(int p:{15,17}) {
@@ -343,13 +432,18 @@ void fifth() {
 }
 
 int main(int argc,char** argv) {
-    if (argc==2 && string(argv[1])=="--fifth") {
+    if (argc==2 && string(argv[1])=="--linked") {
+        linked();
+        return 0;
+    }
+    if (argc==2 && (string(argv[1])=="--fifth" || string(argv[1])=="--fifth-base")) {
         fifth();
+        if (string(argv[1])=="--fifth") linked();
         return 0;
     }
     string mode=argc==1 ? "all" : argv[1];
     if (argc>2 || (mode!="all" && mode!="one" && mode!="other" && mode!="ordinary"))
-        throw logic_error("use one, other, ordinary, all or --fifth");
+        throw logic_error("use one, other, ordinary, all, --fifth, --fifth-base or --linked");
     if (mode=="all" || mode=="one") one();
     if (mode=="all" || mode=="other") other();
     if (mode=="all" || mode=="ordinary") ordinary();

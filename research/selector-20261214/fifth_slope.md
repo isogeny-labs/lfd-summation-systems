@@ -1,27 +1,30 @@
-# Testing the fifth distinct minimum at h=2
+# The fifth distinct minimum at h=2
 
-**Open question.** Is there an ε>0 such that
-d(a) ≥ d(21/16)+ε for every real 1<a<2 outside
-{3/2,5/4,11/8,21/16}?
+**Theorem.** For every real 1<a<2 outside {3/2,5/4,11/8,21/16},
 
-**Partial theorem.** One may take ε=log₂(201762/201761) in
-the strict comparison d(a)>d(21/16)+ε for all the indicated real
-slopes except possibly rational slopes whose odd parts give
-r≡±1 or ±3 modulo 256. The comparison also holds in those
-classes whenever the coprime odd parts are both at most 31.
+    d(a) > d(21/16) + log₂(9843/9842).
+
+Together with the [fourth comparison](fourth_slope.md), this
+identifies the first five distinct minima on the closed octave.
+They occur at {1,2}, then 3/2, 5/4, 11/8 and 21/16.
+
+This is a computer-assisted proof. It combines a lower test
+R(21)>3281/132 with R(r)≤4921/198 for all other odd
+2-adic units outside {±1,±3,±5,±11,±21}. Their ratio gives
+the stated gap. As before, remove powers of two and use
+R(p/q)=G 2^(−d(p/q)) on positive odd parts. For irrational
+real slopes use d=1 and G/2<24.8.
 
 ## Two close candidates
 
 Use R(r) and G from the [fourth comparison](fourth_slope.md).
 The exact inequalities are
 
-    R(15) < 4921/198 < 1019/41 < R(21) < 2635/106.
+    R(15) < 4921/198 < 3281/132 < R(21) < 2635/106.
 
-The middle cross-products differ by one. In particular the
-ratio of the lower bound at 21 to the upper bound at 15 is
-201762/201761. Every other coprime odd pair p,q≤31 outside
-the four earlier centers has R(p/q)<497/20=24.85, with 15
-and 21 handled separately as above.
+The ratio (3281/132)/(4921/198) reduces to 9843/9842.
+Every coprime positive odd pair p,q≤31 outside the four
+earlier centers and {15,21} has R(p/q)<497/20=24.85.
 
 The [column test](check_column_order.cpp) uses the [exact
 recurrence](reverse.md#the-exact-recurrence) for r=p=15 or 21
@@ -38,8 +41,8 @@ to the initial product on unit triples by compactness. Thus a
 strict positive test for Bf−αf gives R(p)>α and a strict test
 for αf−Bf gives R(p)<α, again using compactness for strictness.
 
-Use the [row cone construction](minimizer.md#a-finite-proof-on-real-cones)
-on **columns** instead. The third slot is an exact quadratic,
+Apply the [cone construction](minimizer.md#a-finite-proof-on-real-cones)
+to columns. The third slot is an exact quadratic,
 transformed by substituting A_k z. On the first two slots the
 preimages of (x,y) up to scaling are (2x,x−y) and (y−x,2y).
 Add these preimages to the original square rays and remove
@@ -50,14 +53,14 @@ all pairs of boundary rays therefore suffices.
 | p | Mesh radius | Refined rays | Target and ray-pair checks |
 |---:|---:|---:|---:|
 | 15 | 72 | 690 | 7,617,600 |
-| 21 | 144 | 1,406 | 43,490,392 |
+| 21 | 240 | 2,344 | 120,875,392 |
 
-The trial table uses 48 iterations at scale 10⁸ and reflection
+The column trial table uses 48 iterations at scale 10⁸ and reflection
 to fill the second half. Every target is checked independently.
 Interpolation weights in a slot sum to at most 6m at radius m.
 The quadratic substitution costs a factor at most four, with
 four branches. Absolute entries in the integer comparisons
-are bounded by (200·16+5000)(6·160)²·10⁸<2⁶⁰. Determinants
+are bounded by (200·16+5000)(6·240)²·10⁸<2⁶¹. Determinants
 and rescaling use signed 128-bit products.
 
 The [row checker](check_minimizer.cpp) checks 497f−20Lf
@@ -68,13 +71,14 @@ The respective scales are 10¹¹ at radii 8 and 12, 10¹⁰ at
 (20·72+497)(6·16)²·10¹¹<2⁶¹ also covers the larger meshes at
 their reduced scales.
 
-## Uniform comparison away from two families
+## Covering the odd units
 
 Apply [the fourth proof](fourth_slope.md#complete-partition)
-with the same nonuniform column meshes. The new
-[adaptive tests](check_adaptive.cpp) enforce 24.8535, which is
-strictly below 4921/198. The ordinary classes are listed up
-to sign. Each covers all lifts of the indicated residue.
+with nonuniform column meshes. The [adaptive tests](check_adaptive.cpp)
+enforce 24.8535, strictly below 4921/198, on all ordinary and
+delayed classes tested here.
+The ordinary classes are listed up to sign. Each covers all
+lifts of the indicated residue.
 
 | Modulus | Representatives | Rays | Steps |
 |---:|---|---:|---:|
@@ -88,7 +92,7 @@ to sign. Each covers all lifts of the indicated residue.
 | 256 | 127 | 48 | 40 |
 | 512 | 85 | 48 | 36 |
 
-For delayed classes use [the shift proof](fourth_slope.md#a-common-delayed-test)
+For the following delayed classes use [the shift proof](fourth_slope.md#a-common-delayed-test)
 with L=1, 48 rays per slot and weights (10⁷,W₁). For each
 signed center p/q write qr=p+2^c w after choosing sign, w odd.
 
@@ -101,18 +105,97 @@ signed center p/q write qr=p+2^c w after choosing sign, w odd.
 
 Include the existing [delayed test at 11](fourth_slope.md#arbitrarily-late-deviations-from-11)
 for c≥6, which is already below 24.842238. The exact centers
-15,17,1/3 satisfy the small-pair bounds. The centers 5,11,21
-are excluded from the comparison. These ordinary and delayed
-classes partition 248 of 256 odd residues modulo 512, counting
-the centers within their families. The [finite check](check_fifth_states.py)
-also exercises 931,840 raw transitions in the new delayed tests.
-For rational slopes convert to d by R=G 2^(−d) on odd parts.
-For real irrational slopes use d=1 and G/2<24.8.
+15,17,1/3 satisfy the small-pair bounds. The centers 1,3,5,11,21
+are excluded from the comparison. With the delayed classes
+±1 and ±3 modulo 256 treated below, the families partition
+all 256 odd residues modulo 512, including their exact centers.
+
+## Delayed classes at 3 and 1
+
+Use D=7 for both. At 3 take the two-change transfer from the
+[fourth proof](fourth_slope.md#a-common-delayed-test) with
+W=(10000000,9806000,9936000,9869000). The only changes are
+72 rays per slot and 40 iterations. This bounds the ratio by
+24.8520 in the reference run.
+
+### Linking consecutive predictions at 1
+
+For r=1+2^c w with c≥8 finite and w odd, use the fourth proof's
+decomposition T=s+t+2^c y. Here 0≤s≤2 and 0≤t<2^c. Take L=5.
+The usual state has
+
+    u=s+(t mod 4),    a=floor(t/4) mod 32,    h=P_(c−1) mod 16,
+
+where P_j is the five-bit window of changes ending at bit j,
+newest change first in low-to-high order. Now retain two extra
+bits e=y₀ xor w₁ and l=t_(c−1) xor w₁. Thus the prediction g
+in the shift proof is fixed as e xor l. Write b=t₇ and
+z=y₁ xor w₁. Maximize only over (b,z), with the same choice for
+all four branches i,k. The transitions are
+
+    j=(u+i+k) mod 2,             Δ=k xor e xor l,
+    u'=(u−i+j+k)/2+2(a mod 2),  a'=floor(a/2)+16b,
+    h'=(2h+Δ) mod 16,           e'=z xor (e k),   l'=e xor k.
+
+Indeed t'_(c−1) is y₀ xor k. Since y' is (y+wk) with its
+low bit removed, y'₀ is y₁ xor (w₁ k) xor (y₀ k), the last
+term coming from the carry. This proves both extra updates
+without fixing any higher bits of w. In particular the next
+prediction cannot be chosen independently for each child.
+
+Use the 32 integer weights in `Linked` and the 64-ray meshes in
+`nodes`. As in the fourth proof, the weight ratio is
+W[2h+Δ]/W[P₇], where P₇ is determined by a+32b. No disjointness
+of the two windows is required. At c=8 the weight product has
+just one factor, which is replaced by the incoming factor.
+
+### Why half the states suffice
+
+Let J exchange the two coordinates of a column. Complement all
+three digits and change
+
+    (s,t,y) ↦ (2−s, 2^c−1−t, w−1−y).
+
+This takes T to r−T. On stored states the involution is
+
+    (a,u,h,e,l) ↦ (31−a, 5−u, h, e, 1−l).
+
+Use choices (1−b,z xor e) on the other side. This is a bijection
+of the four choices independent of i,k. The transition equations
+show the children correspond under the same involution. Both
+the incoming and departing change windows stay fixed. Conjugating
+the column matrices by J interchanges them. On each mesh J
+acts up to sign by ray index j ↦ −j modulo 64, since the lists
+are reflected and the ray lengths are symmetric. Evenness
+handles the endpoint sign. The exact convex interpolation
+therefore commutes with this action in all three slots.
+
+Define the test table for a≥16 by the involution and J on each
+ray of the stored half. It suffices to bound the exact operator
+at a<16. If b=1 the child lies in the omitted half, so the code
+changes the child state to its partner and reflects the **output
+indices of each interpolation stencil**. The nonnegative weights
+stay attached to their own indices. This gives an upper test at
+every stored entry by the [integer rounding argument](fourth_slope.md#integer-bounds-for-nonuniform-meshes).
+The symmetry concerns the exact transfer and does not require
+rounding errors to be symmetric.
+
+The table has 16·6·16·4=6144 stored states. With 48 trial
+iterations the checker tests 1,610,612,736 entries in integer
+arithmetic. The resulting integer upper bound in the reference
+run was 24.851267. Positivity and the transfer bound imply the rate
+bound by the same induction as for unlinked windows, with a
+depth-zero constant that can depend on the first differing bit.
 
 ## Reproduction and handoff
 
 Run from this directory with a C++17 compiler supporting
-signed 128-bit integers and Python 3.9 or later.
+signed 128-bit integers, 64-bit size_t and Python 3.9 or later.
+Use a machine with at least 16 GB of memory. The linked test
+requires two 6 GiB arrays plus scratch space. To split the run,
+replace `--fifth` on check_adaptive by two invocations with
+`--fifth-base` and `--linked`. The sampled ratios printed during
+the trial iterations play no role in acceptance.
 
 ```sh
 g++ -std=c++17 -O3 check_column_order.cpp -o /tmp/check_column_order
@@ -126,10 +209,14 @@ OMP_NUM_THREADS=3 /tmp/check_second --fourth
 python3 check_fifth_states.py
 ```
 
-The remaining cases are deviations from ±1 and ±3 at c≥8.
-The fourth proof's upper bounds 24.8694 and 24.8604 do not
-reach 24.8535. This leaves both classes open. A next test
-could retain longer windows of changes or constrain successive
-guesses of the incoming bit. If D increases, also check every
-intervening residue. The finite comparisons do not settle
-arbitrarily late deviations.
+The [finite checks](check_fifth_states.py) exercise 1,003,520 raw
+delayed updates, 368,640 linked updates and all 98,304
+complement identities on the stored half of the states. The
+shift argument works for every finite first difference, including
+delays beyond the examples. The integer tests bound the
+asymptotic rates. They provide no uniform finite-depth prefactor.
+
+The next candidate from the finite rankings is 15/8. Start with
+a lower test at 15, then check which upper tests remain below
+that new threshold. The present comparison alone leaves the
+sixth minimum open.

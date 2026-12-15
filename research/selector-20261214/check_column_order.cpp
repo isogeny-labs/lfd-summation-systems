@@ -29,7 +29,7 @@ struct Form {
 struct Edge {int l,r; Int u,v;};
 
 void verify(int p,int m,int num,int den,bool lower) {
-    if ((p!=15 && p!=21) || m<1 || m>160 || num<1 || num>5000 || den<1 || den>200)
+    if ((p!=15 && p!=21) || m<1 || m>240 || num<1 || num>5000 || den<1 || den>200)
         throw std::logic_error("parameters");
     int n=4*m, size=n*n;
     auto edge=[=](int x,int y) {
@@ -75,7 +75,7 @@ void verify(int p,int m,int num,int den,bool lower) {
 
     // Bound before the comparison: four triples, factor at most four
     // in push, interpolation weights summing to at most (6m)^2.
-    // (200*16+5000)*(6*160)^2*scale < 2^60.
+    // (200*16+5000)*(6*240)^2*scale < 2^61.
     for (int it=0;it<48;++it) {
         Int top=0;
         for (int t=0;t<=p/2;++t) for (int x=0;x<n;++x) for (int y=0;y<n;++y) {
@@ -109,5 +109,5 @@ void verify(int p,int m,int num,int den,bool lower) {
 
 int main() {
     verify(15,72,4921,198,false);
-    verify(21,144,1019,41,true);
+    verify(21,240,3281,132,true);
 }
