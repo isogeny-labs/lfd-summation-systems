@@ -32,7 +32,9 @@ struct Form {
 struct Ray { int x,y; };
 struct Weights { int i,j,u,v; };
 struct Edge { int next,i,j,k; };
+enum class Test { OneLower, ThreeLower, ThreeUpper, OtherUpper };
 struct Mesh {
+    Test test;
     int n, count, zero;
     Int scale;
     std::vector<std::array<Weights,3>> points;
@@ -51,9 +53,10 @@ struct Mesh {
         return {i,(i+1)%count,r-v,v};
     }
 
-    Mesh(int p, int q, int mesh):n(mesh),count(4*n),zero(q-1),
-        scale(p==q ? 100000000 : 100000000000),edges(p+2*q-1) {
-        if (n<1 || n>64) throw std::logic_error("mesh range");
+    Mesh(int p, int q, int mesh, Test mode):test(mode),n(mesh),count(4*n),zero(q-1),
+        scale(test==Test::OneLower || test==Test::ThreeLower ? 100000000 : 100000000000),
+        edges(p+2*q-1) {
+        if (n<1 || n>(scale==100000000 ? 160 : 16)) throw std::logic_error("mesh range");
         std::vector<Ray> rays;
         for (int i=-n;i<n;++i) rays.push_back({n,i});
         for (int i=-n;i<n;++i) rays.push_back({-i,n});
@@ -87,11 +90,10 @@ struct Mesh {
         return v;
     }
 
-    // Iterates have entries bounded by scale. Before renormalization
-    // the bound is 8*9*(6*64)^2*scale < 2^60. The comparison with 25
-    // adds at most 25*(6*64)^2*scale, so all entries stay below 2^61
-    // in absolute value. At slope 1 the comparison uses 100 Lf - 2507 f
-    // with 1000 times smaller scale. Determinants and rescaling use Wide.
+    // Each interpolation costs a factor (6n)^2, each transfer at most 8*9 more.
+    // Lower tests have entries bounded by (100*72+2507)*(6*160)^2*10^8 < 2^61.
+    // Upper tests use at most (20*72+499)*(6*16)^2*10^11 < 2^61.
+    // Determinants and rescaling use Wide.
     std::vector<Form> candidate(int steps) const {
         std::vector<Form> f(edges.size()*count*count,Form{scale,0,scale}), g(f);
         for (int step=0;step<steps;++step) {
@@ -110,12 +112,11 @@ struct Mesh {
         return f;
     }
 
-    // direction=+1 certifies a root strictly above 25.07, -1 below 25.
-    bool verify(const std::vector<Form>& f, int direction) const {
+    bool verify(const std::vector<Form>& f) const {
         for (auto v:f) if (!v.positive() || v.size()>scale) return false;
         // Only paths ending at carry zero enter the exact congruence.
         // At that state det/trace > 2*scale / 65536 suffices.
-        if (direction<0) {
+        if (test==Test::ThreeUpper || test==Test::OtherUpper) {
             for (int j=zero*count*count;j<(zero+1)*count*count;++j) {
                 auto [a,b,c]=f[j];
                 if (65536*(Wide(a)*c-Wide(b)*b) <= Wide(2)*scale*(a+c))
@@ -127,7 +128,13 @@ struct Mesh {
                 for (int j=0;j<int(points.size());++j) {
                     Form lhs=transfer(f,c,i,j);
                     Form rhs=eval(f,c,points[i][2],points[j][2]);
-                    Form diff=direction>0 ? lhs*100 + rhs*(-2507) : rhs*25 + lhs*(-1);
+                    Form diff{};
+                    switch (test) {
+                    case Test::OneLower:   diff=lhs*100 + rhs*(-2507); break;
+                    case Test::ThreeLower: diff=lhs*25 + rhs*(-624); break;
+                    case Test::ThreeUpper: diff=rhs*25 + lhs*(-1); break;
+                    case Test::OtherUpper: diff=rhs*499 + lhs*(-20); break;
+                    }
                     if (!diff.positive()) return false;
                 }
         return true;
@@ -135,6 +142,11 @@ struct Mesh {
 };
 
 int main() {
+    Mesh lower(3,1,160,Test::ThreeLower);
+    if (!lower.verify(lower.candidate(48))) {
+        std::cerr<<"failed 3/1 lower bound\n";
+        return 1;
+    }
     int checked=0;
     // Optional -fopenmp parallelizes independent slope checks.
 #ifdef _OPENMP
@@ -142,11 +154,11 @@ int main() {
 #endif
     for (int p=1;p<=31;p+=2) for (int q=1;q<=31;q+=2) {
         if (std::gcd(p,q)!=1) continue;
-        int direction=(p==q ? 1 : -1);
-        int n=(p==q ? 64 : (p==3 && q==1 ? 16 : 8));
-        Mesh mesh(p,q,n);
+        bool three=(p==3 && q==1);
+        int n=(p==q ? 64 : three ? 16 : p==5 && q==1 ? 12 : 8);
+        Mesh mesh(p,q,n,p==q ? Test::OneLower : three ? Test::ThreeUpper : Test::OtherUpper);
         auto f=mesh.candidate(48);
-        if (!mesh.verify(f,direction)) {
+        if (!mesh.verify(f)) {
 #ifdef _OPENMP
             #pragma omp critical
 #endif
@@ -156,5 +168,5 @@ int main() {
         ++checked;
     }
     if (checked!=213) return 1;
-    std::cout<<"h=2: pressure above 25.07 at 1, below 25 at 212 other odd pairs\n";
+    std::cout<<"h=2: R(1) > 25.07, 25 > R(3) > 24.96, 211 other odd pairs below 24.95\n";
 }
