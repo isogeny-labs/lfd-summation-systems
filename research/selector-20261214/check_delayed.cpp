@@ -102,7 +102,7 @@ struct Delayed {
         }
     }
 
-    bool verify(int steps,Int limit) {
+    bool verify(int steps,Int limit,Int lower=0) {
         // For 0 <= F <= scale, a sum over the four triples including potential
         // factors and the ceiling increment is at most
         // 4*45^4*10^7*10^4+10^4 < 2^61. The rescaling and test use __int128.
@@ -117,15 +117,19 @@ struct Delayed {
             F.swap(G);
         }
         transfer(F,G);
-        Int ceiling=0;
+        Int ceiling=0, floor=limit;
         for (std::size_t p=0;p<F.size();++p) {
             Int den=F[p]*m*m*m*m;
             if (F[p]<=0 || __int128(1000000)*G[p]>=__int128(limit)*den) return false;
+            // The exact cleared transfer lies in (G[p]-1,G[p]].
+            // A lower bound here concerns the relaxed operator only.
+            if (G[p]<=0) return false;
+            floor=std::min(floor,Int(__int128(1000000)*(G[p]-1)/den));
             ceiling=std::max(ceiling,Int(__int128(1000000)*G[p]/den)+1);
         }
         std::cout<<"center "<<center<<", "<<F.size()<<" entries, minimum "<<*std::min_element(F.begin(),F.end())
-                 <<", transfer < "<<ceiling<<"/1000000\n";
-        return true;
+                 <<", "<<floor<<"/1000000 < relaxed transfer ratio < "<<ceiling<<"/1000000"<<std::endl;
+        return floor>=lower;
     }
 };
 }
@@ -134,10 +138,11 @@ int main(int argc,char** argv) {
     if (argc==1)
         return !Delayed<12,1,2>{{10000,9704,9861,9841,9930,9773,9910,9792}}
                      .verify(36,24950000);
-    if (argc!=2 || std::string(argv[1])!="--third")
-        throw std::logic_error("expected no arguments or --third");
+    bool barrier=argc==2 && std::string(argv[1])=="--barrier";
+    if (!barrier && (argc!=2 || std::string(argv[1])!="--third"))
+        throw std::logic_error("expected no arguments, --third or --barrier");
     if (!Delayed<12,3,8>{{10000,9847,9930,9915,9960,9886,9950,9896}}
-                 .verify(34,24905000)) return 1;
+                 .verify(34,24905000,barrier ? 24880000 : 0)) return 1;
     return !Delayed<15,1,8>{{10000,9695,9861,9831,9920,9773,9900,9792}}
-                 .verify(42,24905000);
+                 .verify(42,24905000,barrier ? 24880000 : 0);
 }
