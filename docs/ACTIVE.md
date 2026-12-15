@@ -28,6 +28,7 @@ Obtain a measured improvement in relation yield per linear system for the linear
 - [x] Check the degree-17 three-block obstruction (Codex, started 2026-12-14, branch codex/degree17-screen-20261214, PR #626)
 - [x] Test three-block projections with exterior terms (Codex, started 2026-12-14, branch codex/three-block-20261214, PR #625)
 - [x] Prove a sharper last fall degree bound for square chains (Codex, started 2026-12-14, branch codex/chain-closure-20261214, PR #624)
+- [x] Check exceptional split-chain degrees and document a proposed bound (Codex, started 2026-12-14, branch codex/ic-evidence-20261214, PR #623)
 
 - [x] Rebuild and validate revised paper artifacts (Codex, started 2026-12-12, branch codex/lfd-paper-rebuild-20261212, PR #621)
 - [x] Refresh Lean audit receipts from the successful CI build (Codex, started 2026-12-12, branch codex/lfd-lean-receipts-20261212, PR #620)
