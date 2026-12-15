@@ -246,5 +246,5 @@ at most 11·13·2 instances of (4), the last factor from S=f+f(·−1).
 Both maxima are therefore at most 2^52 R^(2k) 2^(−k/(96m)).
 For k≥2^30 we have 52≤k/(192m). Repeating this block gives the
 claimed gap 1/(384m). This only controls a late first difference.
-A proof for earlier differences, uniformly over subsequent digits,
-is still missing.
+The [reverse carry argument](reverse.md) handles every finite first
+difference and gives a stronger uniform exponent gap.

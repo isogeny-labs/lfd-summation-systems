@@ -1,17 +1,21 @@
-# Testing the minimizing slope at h=2
+# The minimizing slope at h=2
 
-**Open conjecture.** For every 1<a<2, d(a)>d(1). By
-[the optimization theorem](optimal_decay.md) the irrational
+**Theorem.** For every 1<a<2, d(a)>d(1)+log₂(2507/2506).
+The [reverse carry proof](reverse.md) gives the uniform upper
+bound on competing growth rates, using the lower test here at
+one. In particular the minimizing directions in [1,2] are 1 and
+2. By the
+[optimization theorem](optimal_decay.md) the irrational
 slopes already satisfy this inequality. For a rational a use
 D_a=d(a) in the octave and extend D by dyadic scaling. It
 suffices to consider coprime odd positive p,q, since powers of
 two can be removed from the numerator and denominator.
 
-**Certified result.** For all 212 distinct coprime odd pairs
+**Stronger test for small odd parts.** For all 212 distinct coprime odd pairs
 p,q≤31 with p≠q we have D_(p/q)>D_1. This statement concerns
 the infinite-depth exponents. The verification uses a finite
 system of strict inequalities on the entire real row space.
-It does not rule out a further minimizer with a larger odd part.
+The test in this section alone covers only these pairs.
 
 Write R_(p,q)=λ² λ₂ 2^(−D_(p/q)) for the unnormalized growth
 rate. The [integer certificate](check_minimizer.cpp) proves
@@ -26,7 +30,8 @@ give a limiting gap of at least 1/38,400,000 near the dyadic
 direction and all 212 competitors under explicit real or 2-adic
 conditions. [The 2-adic argument](unit_pruning.md) proves that
 irrational units have exponent one. Together these reduce the
-conjecture to the integer test below.
+original conjecture to the integer test below. The new reverse
+carry argument proves that test without enumerating the residues.
 
 ## The comparison principle
 
@@ -129,7 +134,7 @@ the matrix eigenvalues lie between 1/(2S) and 2S. Interpolation
 on the square preserves those bounds up to the common factor
 from normalization. Thus κ_f≤4S², even if the mesh is refined.
 No fixed S can handle the unbounded sequence. This is an
-obstruction to one proof method. The conjecture remains open.
+obstruction to one proof method. The reverse carry bound avoids it.
 The [earlier local jump](peak_isolation.md) is now quantitative
 at slope one by the separate five-bit bridge argument.
 
@@ -216,8 +221,9 @@ There exists an integer n≥k₀=2^30 such that
     2^23 T_n(r) < T_n(1)     for every odd r mod 2^n
                              with r not congruent to ±1 mod 2^k₀    (A)
 
-**if and only if** the conjecture holds. This is an existence
-criterion. The required depth has no known practical upper bound.
+**if and only if** the conjecture holds. The [uniform proof](reverse.md)
+gives an explicit witness n=2^38. Direct enumeration at that
+depth would be impractical.
 
 Indeed let W_n(r)=max_t S_n(r,t) for the Frobenius model of
 [the neighborhood proof](neighborhoods.md). Norm comparison and
@@ -241,10 +247,11 @@ Submultiplicativity gives a uniform factor below one at that
 multiple. Repetition gives (A) by the same norm comparison.
 
 This criterion also permits separate block lengths in different
-residue classes. The unknown case consists of early differences
-with arbitrarily long continuations. Closing it requires a bound
-that uses multiplication more strongly than a general tree
-permutation, or a certified counterexample.
+residue classes. To see the explicit witness, apply the finite
+bound at the end of [the proof](reverse.md). Off the excluded
+classes, c<k₀, so T_n(r)≤4·640·(40/39)^k₀ 25.06^n. We have
+(40/39)^16<2 and (2507/2506)^2048>2 by direct integer powers.
+Since n/2048=2^27>k₀/16+36, this gives (A) using T_n(1)≥R^n/2.
 
 ## Reproduction
 
@@ -254,6 +261,8 @@ with signed 128-bit integers. OpenMP is optional.
 ```sh
 g++ -std=c++17 -O3 -fopenmp check_minimizer.cpp -o /tmp/check_minimizer
 OMP_NUM_THREADS=3 /tmp/check_minimizer
+g++ -std=c++17 -O3 -fopenmp check_reverse.cpp -o /tmp/check_reverse
+OMP_NUM_THREADS=3 /tmp/check_reverse
 python3 check_minimizer.py
 python3 check_bit_gram.py
 python3 check_neighborhoods.py
