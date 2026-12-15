@@ -1,4 +1,4 @@
-// Optimized rays for the fourth comparison. See fourth_slope.md.
+// Optimized rays for the fourth and fifth comparisons. See fourth_slope.md.
 // The generating iterations use floats. Only integer upper tests can pass.
 #include <algorithm>
 #include <array>
@@ -163,7 +163,7 @@ struct Ordinary: Mesh {
     }
 };
 
-template<class Op> void check(const Op& op,int steps) {
+template<class Op> void check(const Op& op,int steps,Long cap=limit) {
     size_t n=size_t(op.U)*op.states;
     vector<float> a(n,1),b(n);
     for(int t=0;t<steps;++t) {
@@ -188,7 +188,7 @@ template<class Op> void check(const Op& op,int steps) {
         upper=max(upper,Long(1000000)*g[i]/f[i]+1);
     }
     cout<<" nodes "<<n<<" bound "<<upper<<"/1000000"<<endl;
-    if (upper>limit) throw logic_error("upper bound failed");
+    if (upper>cap) throw logic_error("upper bound failed");
 }
 
 
@@ -313,10 +313,43 @@ void ordinary() {
     test(128,21,72,40);
 }
 
+// Fifth comparison. The classes still open are listed in fifth_slope.md.
+void fifth() {
+    constexpr int cap=24853500;
+    auto test=[](int m,int r,int rays,int steps){
+        cout<<r<<" mod "<<m<<flush;
+        check(Ordinary(rays,m,r),steps,cap);
+    };
+    for(int r:{13,19,23,25,27}) test(64,r,36,32);
+    for(int r:{7,9,29}) test(64,r,48,38);
+    for(int r:{31,47,49,61}) test(128,r,36,32);
+    test(128,33,48,38);
+    test(128,59,48,36);
+    test(256,125,36,36);
+    for(int r:{43,63,65,111,113}) test(256,r,48,38);
+    test(256,127,48,40);
+    test(512,85,48,36);
+
+    cout<<"delay 21"<<flush;
+    check(Delayed(21,1,6,{10000000,9900000}),32,cap);
+    for(int p:{15,17}) {
+        cout<<"delay "<<p<<flush;
+        check(Delayed(p,1,7,{10000000,9900000}),38,cap);
+    }
+    cout<<"delay 5"<<flush;
+    check(Delayed(5,1,6,{10000000,9880000}),36,cap);
+    cout<<"delay 1/3"<<flush;
+    check(Delayed(1,3,8,{10000000,9897000}),46,cap);
+}
+
 int main(int argc,char** argv) {
+    if (argc==2 && string(argv[1])=="--fifth") {
+        fifth();
+        return 0;
+    }
     string mode=argc==1 ? "all" : argv[1];
     if (argc>2 || (mode!="all" && mode!="one" && mode!="other" && mode!="ordinary"))
-        throw logic_error("use one, other, ordinary or all");
+        throw logic_error("use one, other, ordinary, all or --fifth");
     if (mode=="all" || mode=="one") one();
     if (mode=="all" || mode=="other") other();
     if (mode=="all" || mode=="ordinary") ordinary();
