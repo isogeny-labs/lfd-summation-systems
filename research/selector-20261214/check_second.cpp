@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -62,12 +63,12 @@ struct Mesh {
         }
     }
 
-    // modulus=0 designates deviations from 3 at bit c>=5.
+    // modulus=0 designates deviations from 3 or 5 at bit c>=5.
     // For that case m=12 and 4*36^4*scale*200^2 < 2^62.
     // Ordinary lifts cost at most 4*60^4*scale < 2^49.
     void transfer(const Table& f, Table& g, int modulus, int r) const {
         const bool delayed=modulus==0;
-        int states=delayed ? 24 : modulus/2;
+        int states=delayed ? 2*(r+9) : modulus/2;
 #ifdef _OPENMP
         #pragma omp parallel for
 #endif
@@ -95,9 +96,10 @@ struct Mesh {
                 for (int p=0;p<size;++p) {
                     Int value=left[p]+right[p];
                     if (delayed) {
-                        // Integer numerator for alpha=197/200.
-                        value=(197*value+3*std::max(left[p],right[p]))
-                              * (d%2==b ? 197 : 200);
+                        // alpha=197/200 at 3 and 99/100 at 5.
+                        int A=r==3 ? 197 : 99, B=r==3 ? 200 : 100;
+                        value=(A*value+(B-A)*std::max(left[p],right[p]))
+                              * (d%2==b ? A : B);
                     }
                     out[p]=std::max(out[p],value);
                 }
@@ -105,13 +107,13 @@ struct Mesh {
         }
     }
 
-    void verify(int modulus,int r,int steps=26) const {
+    void verify(int modulus,int r,int steps=26,Int limit=24950000) const {
         bool delayed=modulus==0;
         if (delayed) {
-            if (m!=12 || r!=3) throw std::logic_error("delay");
+            if (m!=12 || (r!=3 && r!=5)) throw std::logic_error("delay");
         } else if (modulus<4 || modulus>512 || (modulus&(modulus-1)) ||
             r<=0 || r>=modulus/2 || r%2!=1) throw std::logic_error("class");
-        Table f(size*(delayed ? 24 : modulus/2),scale),g(f.size());
+        Table f(size*(delayed ? 2*(r+9) : modulus/2),scale),g(f.size());
         for (int n=0;n<steps;++n) {
             transfer(f,g,modulus,r);
             Int top=*std::max_element(g.begin(),g.end());
@@ -123,19 +125,31 @@ struct Mesh {
         Int ceiling=0;
         for (std::size_t p=0;p<f.size();++p) {
             if (f[p]<=0) throw std::logic_error("zero candidate");
-            Int den=f[p]*m*m*m*m*(delayed ? 197*200 : 1);
+            Int den=f[p]*m*m*m*m*(delayed ? (r==3 ? 197*200 : 99*100) : 1);
             ceiling=std::max(ceiling,Int(Wide(1000000)*g[p]/den)+1);
         }
-        if (delayed) std::cout<<"delayed 3";
+        if (delayed) std::cout<<"delayed "<<r;
         else std::cout<<"r = +/-"<<r<<" mod "<<modulus;
         std::cout<<", mesh "<<m
                  <<", upper "<<ceiling<<"/1000000"<<std::endl;
-        if (ceiling>24950000) throw std::logic_error("upper test failed");
+        if (ceiling>limit) throw std::logic_error("upper test failed");
     }
 };
 
-int main() {
+int main(int argc,char** argv) {
     Mesh standard(9);
+    if (argc==2 && std::string(argv[1])=="--third") {
+        constexpr Int target=24905000;
+        standard.verify(32,13,26,target);
+        for (int r:{7,9,15,17,23,25,29,31}) standard.verify(64,r,24,target);
+        for (int r:{53,61,63}) standard.verify(128,r,24,target);
+        Mesh fine(12);
+        for (int r:{11,21}) fine.verify(128,r,24,target);
+        for (int r:{43,85}) fine.verify(256,r,24,target);
+        fine.verify(0,5,24,target);
+        return 0;
+    }
+    if (argc!=1) throw std::logic_error("expected no arguments or --third");
     standard.verify(16,7);
     standard.verify(32,13);
     standard.verify(32,15);

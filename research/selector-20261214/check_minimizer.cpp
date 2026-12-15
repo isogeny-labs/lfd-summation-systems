@@ -32,7 +32,7 @@ struct Form {
 struct Ray { int x,y; };
 struct Weights { int i,j,u,v; };
 struct Edge { int next,i,j,k; };
-enum class Test { OneLower, ThreeLower, ThreeUpper, OtherUpper };
+enum class Test { OneLower, ThreeLower, ThreeUpper, FiveBoth, FiveUpper, OtherUpper };
 struct Mesh {
     Test test;
     int n, count, zero;
@@ -54,7 +54,7 @@ struct Mesh {
     }
 
     Mesh(int p, int q, int mesh, Test mode):test(mode),n(mesh),count(4*n),zero(q-1),
-        scale(test==Test::OneLower || test==Test::ThreeLower ? 100000000 : 100000000000),
+        scale(test==Test::OneLower || test==Test::ThreeLower || test==Test::FiveBoth ? 100000000 : 100000000000),
         edges(p+2*q-1) {
         if (n<1 || n>(scale==100000000 ? 160 : 16)) throw std::logic_error("mesh range");
         std::vector<Ray> rays;
@@ -91,7 +91,7 @@ struct Mesh {
     }
 
     // Each interpolation costs a factor (6n)^2, each transfer at most 8*9 more.
-    // Lower tests have entries bounded by (100*72+2507)*(6*160)^2*10^8 < 2^61.
+    // Lower tests have entries bounded by (200*72+4983)*(6*160)^2*10^8 < 2^61.
     // Upper tests use at most (20*72+499)*(6*16)^2*10^11 < 2^61.
     // Determinants and rescaling use Wide.
     std::vector<Form> candidate(int steps) const {
@@ -116,7 +116,7 @@ struct Mesh {
         for (auto v:f) if (!v.positive() || v.size()>scale) return false;
         // Only paths ending at carry zero enter the exact congruence.
         // At that state det/trace > 2*scale / 65536 suffices.
-        if (test==Test::ThreeUpper || test==Test::OtherUpper) {
+        if (test==Test::ThreeUpper || test==Test::FiveUpper || test==Test::OtherUpper) {
             for (int j=zero*count*count;j<(zero+1)*count*count;++j) {
                 auto [a,b,c]=f[j];
                 if (65536*(Wide(a)*c-Wide(b)*b) <= Wide(2)*scale*(a+c))
@@ -133,7 +133,12 @@ struct Mesh {
                     case Test::OneLower:   diff=lhs*100 + rhs*(-2507); break;
                     case Test::ThreeLower: diff=lhs*25 + rhs*(-624); break;
                     case Test::ThreeUpper: diff=rhs*25 + lhs*(-1); break;
-                    case Test::OtherUpper: diff=rhs*499 + lhs*(-20); break;
+                    case Test::FiveBoth:
+                        if (!(rhs*4983 + lhs*(-200)).positive()) return false;
+                        diff=lhs*32 + rhs*(-797);
+                        break;
+                    case Test::FiveUpper:  diff=rhs*499 + lhs*(-20); break;
+                    case Test::OtherUpper: diff=rhs*249 + lhs*(-10); break;
                     }
                     if (!diff.positive()) return false;
                 }
@@ -147,6 +152,11 @@ int main() {
         std::cerr<<"failed 3/1 lower bound\n";
         return 1;
     }
+    Mesh five(5,1,160,Test::FiveBoth);
+    if (!five.verify(five.candidate(48))) {
+        std::cerr<<"failed 5/1 enclosure\n";
+        return 1;
+    }
     int checked=0;
     // Optional -fopenmp parallelizes independent slope checks.
 #ifdef _OPENMP
@@ -156,17 +166,19 @@ int main() {
         if (std::gcd(p,q)!=1) continue;
         bool three=(p==3 && q==1);
         int n=(p==q ? 64 : three ? 16 : p==5 && q==1 ? 12 : 8);
-        Mesh mesh(p,q,n,p==q ? Test::OneLower : three ? Test::ThreeUpper : Test::OtherUpper);
-        auto f=mesh.candidate(48);
-        if (!mesh.verify(f)) {
+        Test mode=p==q ? Test::OneLower : three ? Test::ThreeUpper :
+                  p==5 && q==1 ? Test::FiveUpper : Test::OtherUpper;
+        for (;;) {
+            Mesh mesh(p,q,n,mode);
+            if (mesh.verify(mesh.candidate(48))) { ++checked; break; }
+            if (mode==Test::OtherUpper && n<16) { n+=4; continue; }
 #ifdef _OPENMP
             #pragma omp critical
 #endif
             std::cerr<<"failed "<<p<<"/"<<q<<" mesh "<<n<<"\n";
-            continue;
+            break;
         }
-        ++checked;
     }
     if (checked!=213) return 1;
-    std::cout<<"h=2: R(1) > 25.07, 25 > R(3) > 24.96, 211 other odd pairs below 24.95\n";
+    std::cout<<"h=2: R(1) > 25.07, 25 > R(3) > 24.96, 24.90625 < R(5) < 24.915, 210 other odd pairs below 24.90\n";
 }

@@ -36,7 +36,8 @@ The existing upper test checks 25f−Lf positive at radius 16
 with scale 10¹¹. These give the first two bounds in (1).
 Independently of the uniform argument below, the upper tests at
 the other 211 non-dyadic odd pairs through 31 were strengthened
-to 499f−20Lf positive, using radius 12 at (5,1) and 8 elsewhere.
+to 499f−20Lf positive at (5,1) using radius 12, and now to
+249f−10Lf positive elsewhere using radii 8, 12 or 16.
 The mesh interpolation, carry-zero bounds and 48 candidate
 iterations are unchanged. With integer factors cleared the
 entries tested are bounded in magnitude by
@@ -187,9 +188,8 @@ The [Python check](check_second_states.py) tests the partition,
 and the four-step finite estimates from depths 12 and 16. Among
 the 212 tested interior slopes the first two estimates are
 0.983172058 and 0.986335946 for 3/2 and 5/4 in the entrywise model,
-and 0.984043976 and 0.987103142 for the column model. The estimates
-suggest 5/4 as a candidate for the next comparison. This proof does
-not establish that ordering.
+and 0.984043976 and 0.987103142 for the column model. The [third comparison](third_slope.md)
+settles the ordering at 5/4 separately.
 
 ```sh
 g++ -std=c++17 -O3 -fopenmp check_minimizer.cpp -o /tmp/check_minimizer

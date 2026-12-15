@@ -91,13 +91,15 @@ by evenness.
 
 The program generates candidates by 48 transfer iterations
 on the original mesh, rescaling with integer truncation to a
-maximum absolute entry of 10¹¹ for upper tests and 10⁸ for lower
-tests. The generator does not need to converge. The final exact
+maximum absolute entry of 10¹¹ for the original upper tests and
+10⁸ for lower and two-sided tests. The generator does not need to converge. The final exact
 test alone determines success. The test at one uses n=64 and
 100Lf−2507f. The upper test at (3,1) uses 25f−Lf and n=16.
-The other upper tests now use the stronger 499f−20Lf, with n=12
-at (5,1) and n=8 elsewhere. All upper tests also check a lower
-eigenvalue bound at carry zero for the neighborhood proof.
+The upper test at (5,1) uses 499f−20Lf with n=12. Other pairs
+use 249f−10Lf at n=8, 12 or 16. These upper tests also check
+a lower eigenvalue bound at carry zero for the neighborhood proof.
+The [third comparison](third_slope.md) includes a separate
+two-sided test at (5,1).
 
 The [second comparison](second_slope.md) adds a lower test at
 (3,1) with n=160 and 25Lf−624f. Every interpolation has a common
