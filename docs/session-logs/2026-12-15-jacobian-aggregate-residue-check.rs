@@ -117,3 +117,32 @@ fn exact_local_mass_and_controls() {
     assert_ne!(wnum(0,&[11]),wnum(1,&[11]));
     println!("local masses and matched controls passed");
 }
+
+#[test]
+fn extended_modulus_selected_complete_cosets() {
+    // Full enumeration inside each frozen coset, not a global degree-22+
+    // residue sweep. Includes repeated factors, units and nonunits.
+    let primes:Vec<u32>=(2..32768).filter(|&p|irreducible(p)).collect();
+    let modulus=Q.iter().copied().fold(1,mul);
+    let m=deg(modulus);
+    let d=2*Q.iter().map(|&p|(1u128<<(2*deg(p)))-1).product::<u128>();
+    let residues=[0,1,2,3,7,11,13,19,25,31,modulus^1,(1<<22)-1];
+    let mut controls=0;
+    for j in 22..=28 {
+        let scale=1u128<<j;
+        let cap=(m as u128+1)*scale*d;
+        for &a in &residues {
+            assert!(a==0 || deg(a)<m);
+            let mut sum=0u128;
+            for u in (1u32<<(j-m))..(2u32<<(j-m)) {
+                let v=mul(modulus,u)^a;
+                assert_eq!(deg(v),j);assert_eq!(rem(v,modulus),a);
+                sum+=phi(v,&primes);
+            }
+            assert!((sum*d).abs_diff(scale*scale*wnum(a,&Q))<=cap);
+            controls+=1;
+        }
+    }
+    assert_eq!(controls,84);
+    println!("complete selected degree-22+ cosets={controls}");
+}
