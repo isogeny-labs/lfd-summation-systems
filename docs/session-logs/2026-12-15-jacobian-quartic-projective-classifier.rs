@@ -41,7 +41,7 @@ mod projective {
         while !r.is_empty() {
             let next=residue(f,&r,q); f=r; r=next;
         }
-        let n=f.len()-1+usize::from(v==0);
+        let n=f.len()-1+(v==0) as usize;
         Some(match n {3=>0,1=>1,0=>2,_=>panic!("unexpected projective root count {n}")})
     }
     pub fn category(p:u8,v:u8,q:u8)->usize {
