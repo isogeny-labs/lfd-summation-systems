@@ -71,11 +71,6 @@ is one, so the distance of 2^n t from the integers tends to zero.
 Once that distance stays below 1/4 it doubles at each step and
 must be zero. This contradicts the choice of t.
 
-Dyadic frequencies cannot simply be included. At h=1 the conditional
-law is uniform, but for h>1 each π_ℓ is singular. Its integer Fourier
-coefficients cannot all vanish away from zero. The argument only
-forces decay on the non-dyadic orbits stated above.
-
 ## Incompatible changes of scale
 
 Fix a D-unit basis of the row space. Every π_ℓ is bounded as a
@@ -84,7 +79,11 @@ This follows first on cylinders from bounded coordinates and the
 triangle inequality for D, then on all Borel sets. That sum is
 singular for h>1. Under x ↦ 2^n x modulo one, any π_ℓ becomes
 a mixture of such laws by conditioning on the first n digits.
-It remains bounded by the same finite singular measure.
+It remains bounded by the same finite singular measure. In
+particular decay cannot hold for every integer t, even for a
+single starting row. Otherwise the doubling pushforwards would
+converge to Lebesgue probability, which cannot be dominated by
+that singular measure.
 
 By contrast, for irrational a the doubling pushforwards of
 the affine image of any π_ℓ under x ↦ ax+b converge weakly to
