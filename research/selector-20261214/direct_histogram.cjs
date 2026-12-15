@@ -2,7 +2,7 @@
 
 // Independent small-field oracle. Coefficients are stored low degree first.
 // Only for the tiny test fields below. In F9, a+3b labels a+b*i, i^2=-1.
-function direct(Q, d) {
+function direct(Q, d, laws = false) {
   const add = (x, y) => Q !== 9 ? (x + y) % Q :
     (x % 3 + y % 3) % 3 + 3 * ((Math.floor(x / 3) + Math.floor(y / 3)) % 3);
   function mul(x, y) {
@@ -133,7 +133,15 @@ function direct(Q, d) {
         if (!ok || rows[k].least !== end.least) K = k + 1;
         if (!ok || rows[k].all !== end.all) T = k + 1;
       }
-      const key = [K, T].join(",");
+      const values = [K, T];
+      if (laws) {
+        const masks = end.all.split("/").map(Number);
+        const last = masks[masks.length - 1];
+        if (!masks.every(x => (last & x) === x)) throw Error("greatest divisor");
+        values.push(slope, end.cost - stop * slope,
+          options[end.least].a.degree, options[last].a.degree);
+      }
+      const key = values.join(",");
       hist[h].set(key, (hist[h].get(key) || 0n) + 1n);
     }
   }
