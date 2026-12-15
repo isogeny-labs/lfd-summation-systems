@@ -14,7 +14,6 @@
 
 using Int = std::int64_t;
 using Wide = __int128; // GCC or Clang
-constexpr Int scale = 100000000000;
 
 struct Form {
     // a x^2 + 2 b x y + c y^2
@@ -34,7 +33,8 @@ struct Ray { int x,y; };
 struct Weights { int i,j,u,v; };
 struct Edge { int next,i,j,k; };
 struct Mesh {
-    int n, count;
+    int n, count, zero;
+    Int scale;
     std::vector<std::array<Weights,3>> points;
     std::vector<std::vector<Edge>> edges;
 
@@ -51,7 +51,8 @@ struct Mesh {
         return {i,(i+1)%count,r-v,v};
     }
 
-    Mesh(int p, int q, int mesh):n(mesh),count(4*n),edges(p+2*q-1) {
+    Mesh(int p, int q, int mesh):n(mesh),count(4*n),zero(q-1),
+        scale(p==q ? 100000000 : 100000000000),edges(p+2*q-1) {
         if (n<1 || n>64) throw std::logic_error("mesh range");
         std::vector<Ray> rays;
         for (int i=-n;i<n;++i) rays.push_back({n,i});
@@ -89,7 +90,8 @@ struct Mesh {
     // Iterates have entries bounded by scale. Before renormalization
     // the bound is 8*9*(6*64)^2*scale < 2^60. The comparison with 25
     // adds at most 25*(6*64)^2*scale, so all entries stay below 2^61
-    // in absolute value. Determinants and rescaling use Wide.
+    // in absolute value. At slope 1 the comparison uses 100 Lf - 2507 f
+    // with 1000 times smaller scale. Determinants and rescaling use Wide.
     std::vector<Form> candidate(int steps) const {
         std::vector<Form> f(edges.size()*count*count,Form{scale,0,scale}), g(f);
         for (int step=0;step<steps;++step) {
@@ -101,22 +103,31 @@ struct Mesh {
                     top=std::max(top,v.size());
                 }
             if (!top) throw std::logic_error("zero iterate");
-            auto rescale=[top](Int v) {return Int(Wide(v)*scale/top);};
+            auto rescale=[this,top](Int v) {return Int(Wide(v)*scale/top);};
             for (auto& v:g) v={rescale(v.a),rescale(v.b),rescale(v.c)};
             f.swap(g);
         }
         return f;
     }
 
-    // direction=+1 certifies a root strictly above 25, -1 strictly below.
+    // direction=+1 certifies a root strictly above 25.07, -1 below 25.
     bool verify(const std::vector<Form>& f, int direction) const {
         for (auto v:f) if (!v.positive() || v.size()>scale) return false;
+        // Only paths ending at carry zero enter the exact congruence.
+        // At that state det/trace > 2*scale / 65536 suffices.
+        if (direction<0) {
+            for (int j=zero*count*count;j<(zero+1)*count*count;++j) {
+                auto [a,b,c]=f[j];
+                if (65536*(Wide(a)*c-Wide(b)*b) <= Wide(2)*scale*(a+c))
+                    return false;
+            }
+        }
         for (int c=0;c<int(edges.size());++c)
             for (int i=0;i<int(points.size());++i)
                 for (int j=0;j<int(points.size());++j) {
                     Form lhs=transfer(f,c,i,j);
                     Form rhs=eval(f,c,points[i][2],points[j][2]);
-                    Form diff=lhs*direction + rhs*(-25*direction);
+                    Form diff=direction>0 ? lhs*100 + rhs*(-2507) : rhs*25 + lhs*(-1);
                     if (!diff.positive()) return false;
                 }
         return true;
@@ -132,7 +143,7 @@ int main() {
     for (int p=1;p<=31;p+=2) for (int q=1;q<=31;q+=2) {
         if (std::gcd(p,q)!=1) continue;
         int direction=(p==q ? 1 : -1);
-        int n=(p==q ? 32 : (p==3 && q==1 ? 16 : 8));
+        int n=(p==q ? 64 : (p==3 && q==1 ? 16 : 8));
         Mesh mesh(p,q,n);
         auto f=mesh.candidate(48);
         if (!mesh.verify(f,direction)) {
@@ -145,5 +156,5 @@ int main() {
         ++checked;
     }
     if (checked!=213) return 1;
-    std::cout<<"h=2: pressure above 25 at 1, below 25 at 212 other odd pairs\n";
+    std::cout<<"h=2: pressure above 25.07 at 1, below 25 at 212 other odd pairs\n";
 }

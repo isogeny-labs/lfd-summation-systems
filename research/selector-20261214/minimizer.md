@@ -16,10 +16,17 @@ It does not rule out a further minimizer with a larger odd part.
 Write R_(p,q)=λ² λ₂ 2^(−D_(p/q)) for the unnormalized growth
 rate. The [integer certificate](check_minimizer.cpp) proves
 
-    R_(1,1) > 25 > R_(p,q)
+    R_(1,1) > 25.07 > 25 > R_(p,q)
 
 for each of those 212 pairs. In particular no approximation
 to the nonquadratic growth constant λ enters this comparison.
+
+**Extensions.** [Quantitative neighborhoods](neighborhoods.md)
+give a limiting gap of at least 1/38,400,000 near the dyadic
+direction and all 212 competitors under explicit real or 2-adic
+conditions. [The 2-adic argument](unit_pruning.md) proves that
+irrational units have exponent one. Together these reduce the
+conjecture to the integer test below.
 
 ## The comparison principle
 
@@ -43,9 +50,9 @@ proof gives the exact identity
 The powers on the right after removing R_(p,q)^n are bounded
 above and below by fixed positive constants for each p,q.
 Any strictly positive test f as above is comparable to g by
-compactness of the unit triples. If Lf−25f is strictly positive,
-then Lf≥(25+δ)f for some δ>0 by compactness. Iteration and
-the growth comparison imply R_(p,q)≥25+δ. The reversed
+compactness of the unit triples. If Lf−Tf is strictly positive,
+then Lf≥(T+δ)f for some δ>0 by compactness. Iteration and
+the growth comparison imply R_(p,q)≥T+δ. The reversed
 inequality works identically for an upper bound.
 
 ## A finite proof on real cones
@@ -68,7 +75,7 @@ For h=2 the row actions are
 Refine by adjoining for every mesh ray (x,y) its two preimages
 (2x+y,−y) and (−x,2y+x), scaled by two to remain integral.
 On each refined cone both section maps land in individual
-original cones. Thus the signed difference ±(Lf−25f) is also
+original cones. Thus the signed difference ±(Lf−Tf) is also
 bilinear in the first two rows there. The verifier tests the
 matrix difference at **every** pair of refined rays and every
 carry by the leading entry and the determinant. Positive
@@ -79,16 +86,21 @@ by evenness.
 
 The program generates candidates by 48 transfer iterations
 on the original mesh, rescaling with integer truncation to a
-maximum absolute entry of 10¹¹. The generator does not need
-to converge. The final exact test alone determines success.
-It uses n=32 at (1,1), n=16 at (3,1) and n=8 elsewhere.
+maximum absolute entry of 10¹¹ for upper tests and 10⁸ at one.
+The generator does not need to converge. The final exact test
+alone determines success.
+It uses n=64 and 100Lf−2507f at (1,1). The upper tests use
+25f−Lf with n=16 at (3,1) and n=8 elsewhere. They also check
+a lower eigenvalue bound at carry zero for the neighborhood proof.
 Every interpolation has a common factor n² after clearing
 denominators. Each interpolated entry is bounded in magnitude
 by (6·64)²·10¹¹ even on the larger range allowed by the code.
 The transfer multiplies this by at most 8·9, the comparison
 adds at most 25 times the same base bound, and the total
-is below 2^61. Signed 128-bit arithmetic therefore suffices
-for the products in the determinant and the rescaling.
+is below 2^61. At one the comparison costs 100·72+2507 times
+the base bound with scale reduced by 1000. Signed 128-bit arithmetic
+therefore suffices for determinants and rescaling, including
+the factor 65536 on the untransformed terminal determinants.
 
 ## Why this certificate does not immediately cover all slopes
 
@@ -118,8 +130,8 @@ on the square preserves those bounds up to the common factor
 from normalization. Thus κ_f≤4S², even if the mesh is refined.
 No fixed S can handle the unbounded sequence. This is an
 obstruction to one proof method. The conjecture remains open.
-The [local jump](peak_isolation.md) already treats some
-neighborhood of slope one, without an explicit radius.
+The [earlier local jump](peak_isolation.md) is now quantitative
+at slope one by the separate five-bit bridge argument.
 
 ## Finite experiments and a failed ordering argument
 
@@ -160,7 +172,7 @@ Here are the first four directions normalized to [1,2).
 | 1 | 0.976101 | 0.974815 |
 | 3/2 | 0.984044 | 0.983172 |
 | 5/4 | 0.987103 | 0.986336 |
-| 11/8 | 0.989049 | 0.988457 |
+| 11/8 | 0.989049 | 0.988517 |
 
 In the second model an [independent exhaustive scan](check_min_odd.cpp)
 checks all odd multipliers modulo 2^n up to sign. At depth three
@@ -176,6 +188,64 @@ Mixed-radix integer comparison recovers the ordering exactly.
 Direct sums cross-check all multipliers through depth nine.
 Finite rankings do not give a uniform exponential separation.
 
+Call the unnormalized entrywise score T_n(r). A further obstacle
+is that permutations preserving all low-bit congruences are too
+general. At depth five swap 2 with 18 and 14 with 30, fixing the
+other indices. This respects the entire low-bit tree and negation,
+but raises Σ v_k C(π(k)) from 144,999,424 to 145,004,800.
+It fixes 1, so it cannot be a nonidentity multiplication.
+
+Put c(r)=max(v₂(r−1),v₂(r+1)). The extended scan verifies
+
+    T_n(r) < (199/200)^(n−c(r)−1) T_n(1)   for 4≤n≤22, c(r)<n,
+    T_n(1) > 630 T_(n−2)(1)                for 13≤n≤22,
+    T_n(r) < 624 T_(n−2)(r)                for 13≤n≤22, c(r)<n−2.
+
+The first check rounds its right side down after every ratio step.
+For the latter checks the code multiplies mixed-radix digits with
+an explicit overflow check. The last inequality fails at n=12,
+r=3, where the numerator is 834434366978025856 and the denominator
+is 1336338261002240. An eventual uniform two-step bound below
+25.07² for every c(r)<n−2 would suffice for the conjecture.
+No such bound is proved.
+
+## An equivalent finite certificate
+
+There exists an integer n≥k₀=2^30 such that
+
+    2^23 T_n(r) < T_n(1)     for every odd r mod 2^n
+                             with r not congruent to ±1 mod 2^k₀    (A)
+
+**if and only if** the conjecture holds. This is an existence
+criterion. The required depth has no known practical upper bound.
+
+Indeed let W_n(r)=max_t S_n(r,t) for the Frobenius model of
+[the neighborhood proof](neighborhoods.md). Norm comparison and
+the Fourier bound give
+
+    W_n(r) ≤ 2 T_n(r),       T_n(r) ≤ 4 W_n(r),
+    R^n/2 ≤ T_n(1) ≤ 2^22 R^n.
+
+For the last line use submultiplicativity W_n(1)≥R^n and the
+five-bit bridge bound on S_n(1,0). Thus (A) implies W_n(r)<R^n
+on every tested residue, sufficient by repetition. The explicit
+punctured unit neighborhoods handle every other unit except ±1.
+
+Conversely if the conjecture holds, every unit outside those
+neighborhoods and ±1 has exponent strictly above D₁ by rational
+comparison and the irrational-unit theorem. The complement of
+the two congruence classes is compact. At each point there is
+a length j with W_j(r)<R^j, valid on its whole cylinder. Take
+a finite subcover, and use a common multiple of these lengths.
+Submultiplicativity gives a uniform factor below one at that
+multiple. Repetition gives (A) by the same norm comparison.
+
+This criterion also permits separate block lengths in different
+residue classes. The unknown case consists of early differences
+with arbitrarily long continuations. Closing it requires a bound
+that uses multiplication more strongly than a general tree
+permutation, or a certified counterexample.
+
 ## Reproduction
 
 From this directory use Python 3.9 or later and a C++17 compiler
@@ -185,14 +255,13 @@ with signed 128-bit integers. OpenMP is optional.
 g++ -std=c++17 -O3 -fopenmp check_minimizer.cpp -o /tmp/check_minimizer
 OMP_NUM_THREADS=3 /tmp/check_minimizer
 python3 check_minimizer.py
+python3 check_bit_gram.py
+python3 check_neighborhoods.py
 g++ -std=c++17 -O3 check_min_odd.cpp -o /tmp/check_min_odd
 /tmp/check_min_odd --extended
 ```
 
 Omit `-fopenmp` for serial verification. Omitting `--extended`
-stops the multiplier scan at depth 16. The first program is
-the infinite-depth comparison for the specified finite set of
-slopes. An all-slope proof still needs control for arbitrarily
-large odd parts. A possible next step is to combine quantitative
-neighborhood bounds at the dyadic slopes with an interval cover
-of the remaining real slopes by strict finite block estimates.
+stops the multiplier scan at depth 16. The cone, Gram and row
+verifiers jointly support the infinite-depth neighborhood bounds.
+The finite scans only test the proposed further inequalities.

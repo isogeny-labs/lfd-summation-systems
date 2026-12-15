@@ -66,8 +66,37 @@ struct Field {
     }
 };
 
+// Mixed-radix floor(199 x / 200). Multiply from the least significant
+// end then divide from the most significant end, retaining the carry.
+Digits reduceScore(Digits x) {
+    i64 carry=0;
+    for (int i=4;i>=0;i--) {
+        i64 y=199*x[i]+carry;
+        x[i]=y%primes[4-i];
+        carry=y/primes[4-i];
+    }
+    for (int i=0;i<5;i++) {
+        i64 y=x[i]+primes[4-i]*carry;
+        x[i]=y/200;
+        carry=y%200;
+    }
+    return x;
+}
+
+// Exact small-factor multiplication with a carry beyond the top digit.
+Digits scale(Digits x,i64 factor) {
+    i64 carry=0;
+    for (int i=4;i>=0;i--) {
+        i64 y=factor*x[i]+carry;
+        x[i]=y%primes[4-i];
+        carry=y/primes[4-i];
+    }
+    check(carry==0,"radix overflow");
+    return x;
+}
+
 struct Matrix { i64 a,b,c,d; };
-void run(int n) {
+void run(int n, std::vector<Digits>& earlier) {
     int N=1<<n;
     Vec U(N), X(N);
     {
@@ -132,6 +161,32 @@ void run(int n) {
     int second=N/8;
     check(out[second]<out[0],"winner");
     for (int j=1; j<N/4; j++) if (j!=second) check(out[j]<out[second],"second");
+    // For r=5^j the first nonidentity bit modulo sign occurs at
+    // c=2+v2(j). Check (199/200)^(n-c-1) penalization relative to 1.
+    auto limit=out[0];
+    for (int c=n-1;c>=2;c--) {
+        int stride=1<<(c-2), lead=stride;
+        for (int j=stride;j<N/4;j+=2*stride) {
+            check(out[j]<limit,"first-difference envelope");
+            if (out[j]>out[lead]) lead=j;
+        }
+        i64 r=1;
+        for (int j=0;j<lead;j++) r=r*5%N;
+        int odd=std::min(r,N-r);
+        if (n>=12) check(std::abs(odd-(1<<c))==1,"sparse leader");
+        if (c==2) check(odd==3,"first-layer leader");
+        limit=reduceScore(limit);
+    }
+    if (n>=13) {
+        // The same multiplier 5^j modulo N/4 has exponent j mod N/16.
+        check(int(earlier.size())==N/16,"earlier size");
+        check(out[0]>scale(earlier[0],630),"identity growth");
+        for (int j=0; j<N/4; j++) {
+            int i=j%(N/16);
+            if (i) check(out[j]<scale(earlier[i],624),"nonidentity growth");
+        }
+    }
+    earlier.swap(out);
     std::cout<<"depth "<<n<<" classes "<<N/4<<" best 1 second "<<N/2-1<<'\n';
 }
 
@@ -141,5 +196,6 @@ int main(int argc,char** argv) {
         Field{primes[i],generators[i]}.verify();
         for (int j=0; j<i; j++) check(primes[j]!=primes[i],"duplicate modulus");
     }
-    for (int n=3; n<=(argc==2 ? 22 : 16); n++) run(n);
+    std::vector<Digits> history[2];
+    for (int n=3; n<=(argc==2 ? 22 : 16); n++) run(n,history[n%2]);
 }
