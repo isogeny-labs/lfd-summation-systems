@@ -126,7 +126,7 @@ fn extended_modulus_selected_complete_cosets() {
     let modulus=Q.iter().copied().fold(1,mul);
     let m=deg(modulus);
     let d=2*Q.iter().map(|&p|(1u128<<(2*deg(p)))-1).product::<u128>();
-    let residues=[0,1,2,3,7,11,13,19,25,31,modulus^1,(1<<22)-1];
+    let residues=[0,1,2,3,7,11,13,19,25,31,modulus^(1<<22),(1<<22)-1];
     let mut controls=0;
     for j in 22..=28 {
         let scale=1u128<<j;
