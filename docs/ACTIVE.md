@@ -15,6 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
+- [x] Check exceptional split-chain degrees and document a proposed bound (Codex, started 2026-12-14, branch codex/ic-evidence-20261214, PR #623)
 
 - [x] Rebuild and validate revised paper artifacts (Codex, started 2026-12-12, branch codex/lfd-paper-rebuild-20261212, PR #621)
 - [x] Refresh Lean audit receipts from the successful CI build (Codex, started 2026-12-12, branch codex/lfd-lean-receipts-20261212, PR #620)
