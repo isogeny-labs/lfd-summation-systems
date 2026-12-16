@@ -114,6 +114,79 @@ def comparison(p, m, ticks):
     print(p, checks, "expanded comparisons passed")
 
 
+def history_potential(w, replacement):
+    """Return an exact obstruction certificate, or None if the cycle test fails."""
+    m = len(replacement)
+    require(m >= 64 and m & (m-1) == 0 and len(w) == 64)
+    require(min(w) > 0 and min(replacement) > 0)
+    eta = Fraction(1912, 77) / Fraction(2061, 83)
+    require(eta == Fraction(158696, 158697))
+    edges = [(t//2, t % (m//2), Fraction(v, replacement[0]) /
+              (eta * Fraction(w[t % 64], w[0]))) for t, v in enumerate(replacement)]
+    # Paths to zero with at most m/2-1 edges suffice unless some cycle
+    # has product below one. Verify the resulting inequalities directly.
+    h = [Fraction(1)] + [None]*(m//2-1)
+    for _ in range(m//2-1):
+        updated = h.copy()
+        for a, b, ratio in edges:
+            if h[b] is not None:
+                value = ratio*h[b]
+                if updated[a] is None or value < updated[a]:
+                    updated[a] = value
+        if h == updated:
+            break
+        h = updated
+    require(all(x is not None and x > 0 for x in h))
+    return h if all(h[a] <= ratio*h[b] for a, b, ratio in edges) else None
+
+
+def restricted_transitions(source):
+    # Check the weights against the upper verifier, not a fitted approximation.
+    def values(text, start):
+        data = text.split(start, 1)[1].split("};", 1)[0]
+        return tuple(map(int, data.split(",")))
+
+    upper = Path(__file__).with_name("check_linked_quadratic.cpp").read_text()
+    w = values(source, "static constexpr Int w[]={")
+    require(w == values(upper, "const vector<I> w={"))
+    require(len(w) == 64 and w[0] == 10**7 and min(w) > 0 and max(w) == w[0])
+
+    require(history_potential(w, w) is not None)
+    # A seven-change reweighting fails pointwise but telescopes on cycles.
+    lifted = [round(w[t % 64]*Fraction(100000+(t//2) % 32, 100000+t % 32))
+              for t in range(128)]
+    require(min(lifted) >= 9500000 and max(lifted) == lifted[0] == 10000000)
+    require(lifted[1] < Fraction(158696, 158697)*w[1])
+    require(history_potential(w, lifted) is not None)
+    # Reducing the all-ones self-loop escapes this particular obstruction.
+    lifted[-1] = round(lifted[-1]*Fraction(99, 100))
+    require(min(lifted) >= 9500000)
+    require(history_potential(w, lifted) is None)
+
+    def branch(u, h, l, i, k):
+        j = (u+i+k) % 2
+        v = (u-i+j+k)//2
+        pattern = 2*h+(l ^ k)
+        require(v in (0, 1))
+        return j, v, pattern % 32, k, w[pattern]
+
+    checks = 0
+    for u, h, l, i, k in product(range(2), range(32), range(2), range(2), range(2)):
+        j, v, t, r, weight = branch(u, h, l, i, k)
+        require(branch(1-u, h, 1-l, 1-i, 1-k) == (1-j, 1-v, t, 1-r, weight))
+        require(branch(u, h, l, 1-j, k) == (1-i, v, t, r, weight))
+        if u == 0:
+            c = 2*h+l
+            pattern = c ^ k
+            child = 2*(pattern % 32)+k
+            first = 127-(child ^ 1) if k else child
+            packed = 127-(2*t+1-r) if v else 2*t+r
+            require((first if i == 0 else child) == packed)
+            require(weight == w[pattern])
+        checks += 1
+    print(checks, "restricted linked transitions checked")
+
+
 def close_pair():
     # Evaluate all target carries directly, independently of the folded grid.
     from check_sixth_states import direct, recurse
@@ -134,6 +207,7 @@ def close_pair():
 if __name__ == "__main__":
     close_pair()
     source = Path(__file__).with_name("check_close.cpp").read_text()
+    restricted_transitions(source)
     data = source.split("vector<int> t={", 1)[1].split("};", 1)[0]
     count, refined, _ = geometry(768, [int(a) for a in data.split(",")])
     require((count, len(refined)) == (1066, 2490))

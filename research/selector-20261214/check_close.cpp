@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdint>
 #include <iostream>
+#include <iterator>
 #include <numeric>
 #include <set>
 #include <string>
@@ -72,12 +73,13 @@ vector<int> grid() {
     return t;
 }
 
-template<int p,int radius=768,bool split=false,Int scale=100000000> struct Probe {
+template<int p,int radius=768,bool split=false,Int scale=100000000,bool restricted=false>
+struct Probe {
     static_assert(scale>0 && scale<=5000000000LL);
     static_assert(radius>0 && radius<=768);
     static constexpr int m=radius;
-    static_assert(p==7 || p==43 || p==63 || p==65 || p==9 || p==85);
-    static constexpr int half=(p+1)/2;
+    static_assert(restricted ? p==1 : p==7 || p==43 || p==63 || p==65 || p==9 || p==85);
+    static constexpr int half=restricted ? 64 : (p+1)/2;
     static vector<int> directions() {
         if(m==768) return grid();
         vector<int> ticks(4*m);
@@ -137,7 +139,7 @@ template<int p,int radius=768,bool split=false,Int scale=100000000> struct Probe
     Form eval(int c,Edge x,Edge y) const {
         bool flip=c>=half;
         if(flip) {
-            c=p-c;
+            c=2*half-1-c;
             x.l=x.l ? n-x.l : 0;
             x.r=x.r ? n-x.r : 0;
             y.l=y.l ? n-y.l : 0;
@@ -148,9 +150,37 @@ template<int p,int radius=768,bool split=false,Int scale=100000000> struct Probe
               +(a[index(x.r,y.l)]*y.u + a[index(x.r,y.r)]*y.v)*x.v;
         return flip ? Form{z.c,z.b,z.a} : z;
     }
+    // Restrict the linked operator to a=e=b=z=0. The internal
+    // complement takes (u,h,l) to (1-u,h,1-l). Store u=0 only.
+    Form restricted_step(int c,int x,int y) const {
+        static constexpr Int w[]={
+        10000000,9649456,9828623,9817709,9880936,9765731,9884589,9762122,
+        9942317,9705440,9894279,9752561,9932064,9715459,9892508,9754307,
+        9952542,9695469,9839178,9807177,9922845,9724485,9883363,9763332,
+        9954471,9693590,9842922,9803447,9926086,9721310,9879573,9767078,
+        9983364,9665536,9842603,9803765,9897163,9749719,9888638,9758124,
+        9959389,9688803,9872748,9773830,9927307,9720115,9879635,9767017,
+        9965750,9682619,9842298,9804068,9909677,9737407,9887544,9759204,
+        9958235,9689926,9857385,9789063,9925223,9722155,9874733,9771865};
+        static_assert(size(w)==64 && w[0]==10000000);
+        Form sum{};
+        for(int k:{0,1}) {
+            // c=2h+l. With i=0 the child carry is k, with i=1 it is 0.
+            int pattern=c^k, child=2*(pattern%32)+k;
+            int first=k ? 127-(child^1) : child;
+            Form v=eval(first,rows[x][0],rows[y][1-k])
+                  +eval(child,rows[x][1],rows[y][k]);
+            Form z=v.push(k);
+            // Subtract 2I for the entrywise signed truncation error.
+            auto weighted=[&](Int t){return Int(__int128(t)*w[pattern]/w[0]);};
+            sum=sum+Form{weighted(z.a)-2,weighted(z.b),weighted(z.c)-2};
+        }
+        return sum;
+    }
     // For i=0 the second digit is j, for i=1 it is 1-j.
     // The J in the second coordinate exchanges these digits.
     Form step(int c,int x,int y) const {
+        if constexpr(restricted) return restricted_step(c,x,y);
         Form sum{};
         for(int k:{0,1}) {
             int j=(c+k)%2;
@@ -345,6 +375,9 @@ template<int p,int radius=768,bool split=false,Int scale=100000000> struct Probe
         }
     }
     void verify(bool lower,int num,int den) const {
+        if constexpr(restricted) {
+            if(!lower) throw logic_error("restricted step rounds down");
+        }
         if(num<=0 || num>248283 || den<=0 || den>10000) throw logic_error("comparison parameters");
         for(Form z:f)
             if(!z.positive() || max({z.a,z.b,-z.b,z.c})>scale) throw logic_error("candidate");
@@ -356,7 +389,9 @@ template<int p,int radius=768,bool split=false,Int scale=100000000> struct Probe
             if((lower ? z*(-1) : z).positive()) ++good;
         }
         if(good!=1LL*half*r*(r+1)/2) throw logic_error("comparison");
-        cout<<"R("<<p<<(lower ? ") > " : ") < ")<<num<<"/"<<den<<", "<<n<<" rays, "<<r<<" refined, "<<good<<" checks"<<endl;
+        if constexpr(restricted) cout<<"Restricted linked rate > ";
+        else cout<<"R("<<p<<(lower ? ") > " : ") < ");
+        cout<<num<<"/"<<den<<", "<<n<<" rays, "<<r<<" refined, "<<good<<" checks"<<endl;
     }
 };
 
@@ -394,6 +429,14 @@ template<int p> void sharpen() {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--obstruction") {
+        Probe<1,96,false,100000000,true> op;
+        op.trial(48);
+        op.trial(20,true);
+        for(int j=0;j<6;++j) op.trial(2,true);
+        op.verify(true,2061,83);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--matrix") {
         Probe<9,132,false,5000000000LL> op;
         op.trial(52);
@@ -414,7 +457,7 @@ int main(int argc,char** argv) {
         bounds<65>(60,3327,134,0,0,0,720,29);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix or --sharpen");
+    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction or --sharpen");
     bounds<7>(48,2583,104,2583,104,12,1366,55);
     Probe<43> op;
     op.trial();

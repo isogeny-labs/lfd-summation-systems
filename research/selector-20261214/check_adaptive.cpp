@@ -148,7 +148,7 @@ struct Mesh {
 struct Ordinary: Mesh {
     int states,r;
     Ordinary(int rays,int modulus,int unit): Mesh(rays),states(modulus/2),r(unit){
-        if (modulus<4 || modulus>2048 || (modulus&(modulus-1)) ||
+        if (modulus<4 || modulus>4096 || (modulus&(modulus-1)) ||
             r%2!=1 || r<=0 || r>=states) throw logic_error("parameters");
     }
     template<class T>

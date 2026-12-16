@@ -24,7 +24,7 @@ the first nine, none of the three defeated candidates can
 be tenth. The global result for 9/8 remains open.
 
 **Bounded-height theorem.** Among all positive coprime odd
-pairs p,q with p+q<512, normalize p/q by powers of two into
+pairs p,q with p+q<4096, normalize p/q by powers of two into
 the octave. The tenth distinct minimum is **9/8**. Outside the
 first nine and 9/8,
 
@@ -213,8 +213,9 @@ qr=±(p+2^c w) for all odd w and finite c>D, with q=1 unless
 specified. At 3 use the four-change weights from the
 [eighth test](check_adaptive.cpp) with 42 iterations and 96
 rays per slot. At 1/3 use 46 iterations with the two-change
-array (10000000,9890603,9954106,9936204). The remaining tests
-use 44 iterations. The other delayed tests use one change
+array (10000000,9890603,9954106,9936204). The three tests
+at 511, 1023 and 2047 use 48 iterations. All remaining
+tests use 44 iterations. The other delayed tests use one change
 with weights (10000000,9925000) at 7 and (10000000,9900000)
 elsewhere.
 
@@ -230,6 +231,9 @@ elsewhere.
 | 129 mod 512 | 64 | 24.823272 |
 | 255 mod 1024 | 64 | 24.825783 |
 | 257 mod 1024 | 64 | 24.826004 |
+| 511 mod 1024 | 96 | 24.827558 |
+| 1023 mod 2048 | 96 | 24.828053 |
+| 2047 mod 4096 | 64 | 24.829461 |
 | Delayed 1/3, D=8 | 96 | 24.828925 |
 | Delayed 3, D=7 | 96 | 24.827657 |
 | Delayed 7, D=6 | 48 | 24.804444 |
@@ -270,22 +274,30 @@ branch is
 Changing r by M changes the child by a multiple of M/2.
 Thus the integer comparison covers all lifts, including the
 exact center, without restricting how late any bit changes.
-The [partition check](check_tenth_classes.py) compares this
-formula directly on 49,152 transitions for the four tests.
-The four integer bounds used 402,653,184 entries in total.
+Three further ordinary tests handle the next three possible
+depths. For r=1+2^c w with w odd and c in {9,10,11}, the
+residue is −(2^c−1) modulo 2^(c+1). The tests for 511, 1023
+and 2047 therefore apply, including the other sign by symmetry.
+Only the modulus limit in the ordinary verifier changes, from
+2,048 to 4,096. Its largest new target expression before
+reduction is below 4·4,096. Array offsets use size_t.
 
-There are now 720 ordinary and 296 delayed residues modulo
-2,048, counting the centers in their classes. The eight
-pending residues are precisely ±1 modulo 512. Since q is
-odd, a pair in these classes satisfies 512 | p−q or
-512 | p+q. For p+q<512 this forces p=q, hence (p,q)=(1,1)
-by coprimality. This is the minimum already at the endpoints.
-All ten candidates occur in the range. There are 26,409
-pairs in total, since at fixed even sum s the admissible p
-are precisely the units modulo s. In particular p,q≤255 gives
-p+q≤510. The partition proof and the strict rate comparison
-therefore give the bounded-height theorem independently of
-the finite rankings.
+The [partition check](check_tenth_classes.py) compares the
+target formula directly on 163,840 transitions for the
+seven tests. The integer bounds used 402,653,184 entries
+for the first four and 1,895,825,408 for the last three.
+
+There are now 1,454 ordinary and 592 delayed residues modulo
+4,096, counting the centers in their classes. The two pending
+residues are precisely ±1 modulo 4,096. Since q is odd,
+a pair in these classes satisfies 4096 | p−q or 4096 | p+q.
+For p+q<4096 this forces p=q, hence (p,q)=(1,1) by coprimality.
+This is the minimum already at the endpoints. All ten candidates
+occur in the range. There are 1,699,019 pairs in total, since
+at fixed even sum s the admissible p are precisely the units
+modulo s. In particular p,q≤255 gives p+q≤510. The partition
+proof and the strict rate comparison therefore give the
+bounded-height theorem independently of the finite rankings.
 
 The [row checker](check_minimizer.cpp) gives R(1/3), R(127)
 and R(255) each below 1167/47 < 24.8301. It uses the
@@ -322,9 +334,11 @@ OMP_NUM_THREADS=1 /tmp/classes10 --centers
 OMP_NUM_THREADS=1 /tmp/classes10 --third
 OMP_NUM_THREADS=4 /tmp/classes10 --three
 OMP_NUM_THREADS=2 /tmp/classes10 --lifts
+OMP_NUM_THREADS=2 /tmp/classes10 --high-lifts
 /tmp/rows10 --tenth
 OMP_NUM_THREADS=4 /tmp/check_close --tenth
 OMP_NUM_THREADS=4 /tmp/check_close --matrix
+OMP_NUM_THREADS=4 /tmp/check_close --obstruction
 OMP_NUM_THREADS=4 /tmp/check_close --sharpen
 ```
 
@@ -342,7 +356,11 @@ depth four.
 To complete the comparison, either prove a uniform rate cap
 below 7474/301 on all remaining slopes or find a competing
 slope. Even 24.83055 would suffice with the improved lower
-bound. Only the classes ±1 modulo 512 remain. For a nontrivial
+bound. Only the classes ±1 modulo 4,096 remain. For a nontrivial
 ratio, choose the sign to write r=1+2^c w with w odd and
-finite c≥9. The previous linked comparison at 1 gives only
-24.83635, too large for this step.
+finite c≥12. The [linked obstruction](linked_obstruction.md)
+rules out the unrestricted predictions with the previous
+weights even on arbitrarily fine meshes. To proceed, change
+the weights beyond the cycle criterion or enforce additional
+consistency between predictions. The obstruction concerns
+the proof method and leaves the true rates open.

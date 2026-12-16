@@ -32,7 +32,16 @@ int main(int argc,char** argv) {
         for(int p:{255,257}) ordinary(1024,p,64);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --centers, --third, --three or --lifts");
+    if(argc==2 && string(argv[1])=="--high-lifts") {
+        for(int p:{511,1023,2047}) {
+            int m=2*(p+1),rays=p==2047 ? 64 : 96;
+            cout<<p<<" mod "<<m<<" rays "<<rays<<flush;
+            check(Ordinary(rays,m,p),48,cap);
+        }
+        return 0;
+    }
+    if(argc!=1)
+        throw logic_error("use no arguments, --centers, --third, --three, --lifts or --high-lifts");
     ordinary(64,13,64);
     ordinary(64,19,64);
     ordinary(64,23,96);

@@ -8,8 +8,9 @@ from check_second_states import require
 
 
 # If r is ±1 modulo 128, separate the first differing bit.
-LIFTS = ((512, 127), (512, 129), (1024, 255), (1024, 257))
-PENDING_MODULUS = 512
+LIFTS = ((512, 127), (512, 129), (1024, 255), (1024, 257),
+         (1024, 511), (2048, 1023), (4096, 2047))
+PENDING_MODULUS = 4096
 
 
 def lift_transitions():
@@ -26,7 +27,7 @@ def lift_transitions():
                         stored = ((d+b*(m//2)-i+j+p*k) % m)//2
                         require(parity == 0 and child % (m//2) == stored)
                         count += 1
-    require(count == 49152)
+    require(count == 163840)
     print(count, "ordinary lift transitions")
 
 
@@ -41,7 +42,7 @@ def partition():
     pending = {(1, 1, PENDING_MODULUS)}
     counts = [0, 0, 0]
     remaining = set()
-    for r in range(1, 2048, 2):
+    for r in range(1, PENDING_MODULUS, 2):
         a = sum(r % m in (p, m-p) for m, p in ordinary)
         b = sum(q*r % (2 << d) in (p, (2 << d)-p) for p, q, d, _ in delayed)
         c = sum(q*r % m in (p, m-p) for p, q, m in pending)
@@ -50,7 +51,7 @@ def partition():
             remaining.add(r)
         for i, v in enumerate((a, b, c)):
             counts[i] += v
-    require(counts == [720, 296, 8])
+    require(counts == [1454, 592, 2])
     print("ordinary, delayed, pending", counts)
     return remaining
 
@@ -63,7 +64,7 @@ def pairs(remaining):
             if gcd(p, q) != 1:
                 continue
             total += 1
-            r = p*pow(q, -1, 2048) % 2048
+            r = p*pow(q, -1, PENDING_MODULUS) % PENDING_MODULUS
             # Independent description without a modular inverse.
             same = (p-q) % PENDING_MODULUS == 0
             opposite = (p+q) % PENDING_MODULUS == 0
@@ -76,7 +77,7 @@ def pairs(remaining):
     # For each even sum s=p+q, the admissible p are the units modulo s.
     by_sum = sum(gcd(p, s) == 1 for s in range(2, PENDING_MODULUS, 2)
                  for p in range(1, s, 2))
-    require(by_sum == 26409)
+    require(by_sum == 1699019)
     require(Fraction(7474, 301) / Fraction(248301, 10000)
             == Fraction(74740000, 74738601) > 1)
     print(by_sum, "coprime odd pairs with sum below", PENDING_MODULUS)
