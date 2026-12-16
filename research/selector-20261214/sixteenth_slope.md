@@ -187,7 +187,10 @@ many pairs of rational coefficients. The height bounds
 are too large to enumerate directly. The [restricted theorem](restricted18.md) covers all
 reduced positive odd pairs through 32767. It leaves the
 exact centers 2^c±1 for 16≤c<354,000 and nonexact
-endpoint deviations for c≥16. The [conditions for failure](rational_limits.md#a-necessary-condition-for-failure-at-rank-17)
+endpoint deviations for c≥16 with w≡±1 modulo 8.
+The [finite enclosure](center_enclosure.md) gives a precision
+bound for testing the remaining exact centers.
+The [conditions for failure](rational_limits.md#a-necessary-condition-for-failure-at-rank-17)
 give a separate obstruction test for ranks 17 and 18.
 
 ## Reproduction

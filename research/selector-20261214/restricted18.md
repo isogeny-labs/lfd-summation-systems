@@ -6,7 +6,7 @@ the reduced odd parts. Exclude only these two sets.
 
 1. The exact odd parts 2^c±1 with 16≤c<354,000.
 2. After choosing sign, r=1+2^c w for finite c≥16,
-   where w is an odd unit different from both 1 and −1.
+   where w≡±1 modulo 8 but w is different from both 1 and −1.
 
 In particular the ranking below holds for **all 217,585,349
 reduced positive odd pairs through 32767**, including the
@@ -52,8 +52,9 @@ The four other residues are ±1 modulo 2048. Apart from the
 endpoints write r=1+2^c w after choosing sign, with c≥11
 finite and w odd. For 11≤c≤15 use the center checks below
 at w=±1 and the [finite deviations](fourteenth_slope.md#ordinary-residues-and-the-first-endpoint-deviations)
-with maximum 24.815199 otherwise. At c≥16 retain only the
-exact signs from 354,000 onward. For real irrationals
+with maximum 24.815199 otherwise. At c≥16 use the [high-register tests](high18.md)
+for w≡3,5 modulo 8 and the exact tail bound from 354,000
+onward. For real irrationals
 the rate is below 24.8.
 
 ## New integer tests

@@ -117,7 +117,12 @@ void compare_high(int depth,int a,int u,int h,int slot,int b,int mu,int p,Wide l
     I weight=weights[label(t,D)];
     // Independently round the rational target by subtracting a ceiling.
     bool lift=w!=R+1;
-    I scale=(lift ? 10000 : 20000)*2583,delta=scale-(lift ? 248212 : 496611)*104;
+#ifdef SELECTOR_EIGHTEENTH
+    constexpr I cap=248169;
+#else
+    constexpr I cap=248212;
+#endif
+    I scale=(lift ? 10000 : 20000)*2583,delta=scale-(lift ? cap : 496611)*104;
     I den=weight-(delta*weight+scale-1)/scale;
     require(rhs.a==Z(2583)*v.a*den && rhs.b==Z(2583)*v.b*den && rhs.c==Z(2583)*v.c*den);
 
@@ -150,7 +155,10 @@ template<int depth,int W=(1<<depth)+1> void run() {
     check_grid(ticks);
     check_grid({0,180,288,360,432,480,540,617,720});
     normalized=W;
-    if(W!=(1<<depth)+1) check_grid(nodes(W==5 ? 96 : 48,false)[0]);
+    if(W!=(1<<depth)+1) {
+        int rays=W==5 ? (depth==3 ? 96 : 36) : 48;
+        check_grid(nodes(rays,false)[0]);
+    }
     High<depth,W> q(ticks);
     static_assert(q.L==L && q.D==D && q.n==N && q.S==S && q.A==A && q.H==H);
     R=1<<depth;
@@ -209,5 +217,7 @@ int main(int argc,char** argv) {
     else if(arg=="6") run<6>();
     else if(arg=="lift5") run<3,5>();
     else if(arg=="lift13") run<3,13>();
-    else throw logic_error("expected 3 through 6, lift5, lift13 or centers18");
+    else if(arg=="lift5mod32") run<4,5>();
+    else if(arg=="lift21mod32") run<4,21>();
+    else throw logic_error("expected 3 through 6, lift5, lift13, lift5mod32, lift21mod32 or centers18");
 }

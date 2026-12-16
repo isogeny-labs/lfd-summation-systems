@@ -8,7 +8,7 @@ void compare_high(int depth,int a,int u,int h,int slot,int b,int mu,int p,Wide l
 #endif
 
 // By default W is the normalized multiplier for the original high-bit tests.
-// At depth three also allow W=5 and W=13, the two lifts of 5 mod 8.
+// Split 5 mod 8 at depth three and 5 mod 16 at depth four.
 template<int depth, int W=(1<<depth)+1>
 struct High : Transfer {
     static_assert(depth>=3 && depth<=6);
@@ -16,8 +16,13 @@ struct High : Transfer {
     static constexpr int L=5, D=8, A=1<<L, H=A/2, n=1<<(D-L), S=n+2;
     static constexpr int states=H*S*H*slots;
     static constexpr bool lift=W!=R+1;
-    static_assert(!lift || (depth==3 && (W==5 || W==13)));
+    static_assert(!lift || (depth==3 && (W==5 || W==13)) ||
+                  (depth==4 && (W==5 || W==21)));
+#ifdef SELECTOR_EIGHTEENTH
+    static constexpr I numerator=lift ? 248169 : 496611;
+#else
     static constexpr I numerator=lift ? 248212 : 496611;
+#endif
     static constexpr I denominator=lift ? 10000 : 20000;
     const vector<I> w={
         10000000,9666192,9844111,9819263,9897486,9766310,9895056,9768708,
@@ -153,6 +158,8 @@ int main(int argc,char** argv) {
     else if(arg=="6") High<6>(grid).check();
     else if(arg=="lift5") High<3,5>(nodes(96,false)[0]).check();
     else if(arg=="lift13") High<3,13>(nodes(48,false)[0]).check();
-    else throw logic_error("expected 3 through 6, lift5 or lift13");
+    else if(arg=="lift5mod32") High<4,5>(nodes(36,false)[0]).check();
+    else if(arg=="lift21mod32") High<4,21>(nodes(48,false)[0]).check();
+    else throw logic_error("expected 3 through 6, lift5, lift13, lift5mod32 or lift21mod32");
 }
 #endif
