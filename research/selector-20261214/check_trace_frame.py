@@ -126,7 +126,7 @@ def check_start(path):
         def read(k):
             return unpack('<%dq' % k, stream.read(8*k))
         ticks, h = read(N), read(N)
-        table, core = read(24768*R), read(D**3)
+        table, core = read(3*N*(N+1)//2*R), read(D**3)
     check(ticks, h)
     weights = coefficients(ticks, h)
     assert sum(weights)*10 < 16*SCALE_START
@@ -152,4 +152,8 @@ def check_start(path):
 
 
 if __name__ == '__main__':
+    if sys.argv[2:] == ["--endpoint208"]:
+        N = 208
+    elif len(sys.argv) != 2:
+        raise SystemExit("usage: check_trace_frame.py CANDIDATE [--endpoint208]")
     check_start(sys.argv[1])

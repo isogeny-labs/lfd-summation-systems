@@ -29,6 +29,14 @@ def build(n):
         1047, 1050, 1056, 1061, 1065, 1080, 1096, 1101, 1106, 1112,
         1120, 1131, 1142, 1152, 1170, 1191, 1200, 1215, 1231, 1260,
         1279, 1293, 1308, 1320, 1332, 1350, 1365, 1380])
+    if n == 208:
+        more = [
+            458, 217, 426, 342, 686, 279, 608, 416,
+            387, 303, 634, 324, 377, 195, 548, 446,
+            622, 591, 259, 404, 507, 99, 587, 561,
+            671, 343, 688, 631, 518, 439, 331, 202,
+            552, 619, 301, 453, 647, 314, 396, 382]
+        ix = np.array(sorted(list(ix)+more+[1440-j for j in more]))
     rays = np.array([(360, i - 360) if i < 720 else (1080 - i, 360) for i in ix], float)
 
     def locate(x, y):
@@ -171,9 +179,9 @@ def balance(A, Q, T, it):
 
 
 def main():
-    if sys.argv[2:] not in ([], ['--fine']):
-        raise SystemExit("usage: fit_third_trace.py OUTPUT [--fine]")
-    n, r = (128 if '--fine' in sys.argv[2:] else 64), 32
+    if len(sys.argv) < 2 or sys.argv[2:] not in ([], ['--fine'], ['--endpoint208']):
+        raise SystemExit("usage: fit_third_trace.py OUTPUT [--fine|--endpoint208]")
+    n, r = (208 if '--endpoint208' in sys.argv[2:] else 128 if '--fine' in sys.argv[2:] else 64), 32
     F, M, G, mu, vv, ix, lam = tucker(n, r)
     b = (17 ** 0.5 - 5) / 2
     T = np.array([[0.5, 1, 0.5], [0.5, 0, -0.5], [0.5, -1, 0.5]]) / np.array([1 + b, (1 - b * b) ** 0.5, 1 - b])[:, None]

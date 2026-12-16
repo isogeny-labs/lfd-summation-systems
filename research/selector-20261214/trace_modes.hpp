@@ -18,6 +18,9 @@ constexpr I S = I(1)<<51, billion = 1000000000;
 #if defined(PARALLEL_TRACE)
 constexpr int n=128;
 constexpr I alpha=1011948634, linear=3104076257572220;
+#elif defined(ENDPOINT_208)
+constexpr int n=208;
+constexpr I alpha=1016510127, linear=3104058614219190;
 #elif defined(FINE_TRACE)
 constexpr int n=128;
 constexpr I alpha=1016505976, linear=3104076257572220;

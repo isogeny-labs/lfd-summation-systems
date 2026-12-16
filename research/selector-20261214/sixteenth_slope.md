@@ -17,7 +17,10 @@ With R=G·2^(−d), the comparisons are
 
 Use the [previous proof](thirteenth_slope.md#ordering-127-and-129)
 for the separation at 124083/5000. The [attainment theorem](sixteenth_attainment.md)
-excludes nonattainment at rank sixteen.
+excludes nonattainment at rank sixteen. The stronger
+[endpoint comparison](endpoint208.md) gives R(127)>1762/71
+and separates both exact endpoint sequences from 127/64
+for c≥2,040,000.
 
 ## Separating 255 and 257
 
@@ -179,8 +182,11 @@ reduces all competing limits above 24.8166 to finitely
 many pairs of rational coefficients. The height bounds
 are too large to enumerate directly. Neither result
 identifies the winners. Ordinary residues, delayed deviations
-and the centers 2^c±1 for c≥9 still need sharper comparisons
-to decide the three ranks.
+and the centers 2^c±1 for 9≤c<2,040,000 still need
+sharper comparisons to decide the three ranks. The
+[conditions for failure](rational_limits.md#a-necessary-condition-for-failure-at-rank-17)
+explain why a proof of the two new candidates as unique winners
+would establish attainment at rank 18.
 
 ## Reproduction
 

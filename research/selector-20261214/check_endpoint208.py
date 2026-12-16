@@ -1,0 +1,51 @@
+"""Independent exact margins for the rank-eighteen endpoint test."""
+from fractions import Fraction as F
+
+from check_center_states import require, transitions
+from check_close_states import comparison, geometry
+from check_counterexample import raw_mesh
+from check_fine_constants import S, lo, log_interval, modes, quadratic, radius, rows, sizes, word_norm
+
+
+def margins():
+    require(3*208*209//2 == 65208)
+    require(2*288 == 289*F(24, 17)**2)
+    require((128*2**14*F(300, 10**6)*S)**2 < 2**121)
+    require((2**14*S)**2 == 2**130)
+    alpha = F(1016510127, 10**9)
+    base = F(3104058614219190, 10**15)**2*quadratic/2
+    error = F(43, 10**6) + F(12, 2**14)*F(300, 10**6)
+    error = error*radius**2 + (F(7600, S)+alpha*modes(3, 135, sizes)
+                                + 8*modes(word_norm, 135, sizes))*radius**3
+    error += alpha*rows(3) + 8*rows(word_norm)
+    eta, lower = F("24.816876"), F(1762, 71)
+    require(error < F(45322, 10**9))
+    require(base**3*(alpha+F(45322, 10**9)/lo) < eta**3)
+    growth = log_interval(lower/(F("1.00000001")*eta))[0]
+    require(5000000*growth > log_interval(F(66))[1])
+    require(2040000*growth > log_interval(F("7.88"))[1])
+    require(275*F("1.21")**3 < F("7.88")**3)
+    H = 165*F("6.655")**6
+    for m, rate in ((7400, F("24.8175")), (7808, lower)):
+        require(m % 8 == 0 and (rate/F("24.8059"))**(12*m) > 27*192*H**2)
+    print("residual < 0.000045322, trace root < 24.816876, both tail cutoffs passed")
+
+
+def lower_check():
+    m, scale = 224, 5*10**9
+    n, refined, edge = geometry(m, list(range(2*m+1)))
+    mesh = raw_mesh(m)
+    require(n == 896 and len(refined) == 2220 and set(refined) == set(mesh))
+    require(64*2220*2221//2 == 157779840)
+    require((4*1762+256*71)*m*m*scale < 2**63)
+    for x, y in mesh.values():
+        for v, cap in (((x, y), 2*m), ((x, x-2*y), 4*m), ((y-2*x, y), 4*m)):
+            require(sum(a for _, a in edge(v)) <= cap)
+    branches = transitions(127)
+    comparison(127, 2, list(range(5)))
+    print(3*len(mesh), "projections,", branches, "branches")
+
+
+if __name__ == "__main__":
+    margins()
+    lower_check()

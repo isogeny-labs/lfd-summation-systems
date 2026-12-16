@@ -70,7 +70,7 @@ void residual(const Vec& G,const Vec& R,[[maybe_unused]] const Vec& Z){
         }
         cout<<"word "<<w<<" checked"<<endl;
     }
-#ifdef FINE_TRACE
+#if defined(FINE_TRACE) || defined(ENDPOINT_208)
     CHECK(small(E.data(),E.size(),sq(S*300/1000000)));
     // Flatten on the first mode. Contract its basis index against
     // every actual row. The remaining 3 x 3 Grams act on quadratics.
@@ -83,8 +83,12 @@ void residual(const Vec& G,const Vec& R,[[maybe_unused]] const Vec& Z){
         Gram[i][j]=Gram[j][i]=v;
     }
     constexpr I scale=1<<14;
+#ifdef ENDPOINT_208
+    #pragma omp parallel for
+#else
     W peak=0;
     #pragma omp parallel for reduction(max:peak)
+#endif
     for(int a=0;a<D;a++){
         I row[k];
         for(int i=0;i<k;i++)row[i]=Z[a*k+i]/(S/scale);
@@ -93,6 +97,21 @@ void residual(const Vec& G,const Vec& R,[[maybe_unused]] const Vec& Z){
             I w=row[i]*row[j];
             for(int b=0;b<3;b++)for(int c=0;c<3;c++)q[b][c]+=Gram[3*i+b][3*j+c]*w;
         }
+#ifdef ENDPOINT_208
+        // The quadratic test vector (x²,24xy/17,y²) kills the
+        // correction identically. Scale the entire test in GMP.
+        const Big unit2=Big(S)*S*scale*scale;
+        Big M[3][3];
+        for(int i=0;i<3;i++)for(int j=0;j<3;j++){
+            int correction=(i+j==2 ? (i==j ? -289 : 288) : 0);
+            int coeff=(i==j ? 288*43*43 : 0)+300*correction;
+            M[i][j]=unit2*coeff-wide(q[i][j])*288*1000000*1000000;
+        }
+        CHECK(M[0][0]>0);
+        for(int i=1;i<3;i++)for(int j=1;j<3;j++)
+            M[i][j]=M[0][0]*M[i][j]-M[i][0]*M[0][j];
+        CHECK(M[1][1]>0 && M[1][1]*M[2][2]>M[1][2]*M[2][1]);
+#else
         W v=0;
         for(int i=0;i<3;i++){
             W u=0;
@@ -100,9 +119,14 @@ void residual(const Vec& G,const Vec& R,[[maybe_unused]] const Vec& Z){
             v=max(v,u);
         }
         peak=max(peak,v);
+#endif
     }
+#ifdef ENDPOINT_208
+    cout<<"quadratic contraction < 0.000043"<<endl;
+#else
     CHECK(peak<=sq(W(S)*scale*48/1000000));
     cout<<"rounded one-row contraction <= 0.000048"<<endl;
+#endif
 #else
     CHECK(small(E.data(),E.size(),sq(S*200/1000000)));
     cout<<"rounded residual norm <= 0.000200"<<endl;

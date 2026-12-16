@@ -253,11 +253,43 @@ can do this by the bound 24.81726, and neither can 257
 by the [sharper twist tests](sixteenth_attainment.md#sharper-bounds-away-from-the-endpoints).
 
 Thus failure requires a sixteenth-place winner other than
-257/256 of height below 2^7411, and both coefficients of
+257/256 of height below 2^7395, and both coefficients of
 any limiting family at B′ must be such winners. In particular
 if 257/256 wins uniquely then the seventeenth minimum exists,
 has finitely many winners and a positive gap. This implication
 does not assume that 255/128 is next.
+
+### The corresponding condition at rank 18
+
+Assume that the seventeenth minimum exists and also has
+finitely many winners. Let B″ be the supremum after removing
+the first seventeen distinct values. At least one of the
+three distinct rates at 257,255,127 survives. Hence
+B″≥R(127)>1762/71 by the [endpoint comparison](endpoint208.md).
+The same argument gives κ(p)≤B″ for every rational unit.
+
+Absence of rank 18, infinitely many winners or lack of a
+positive gap would again give B″=L(p,u)=κ(p)=κ(u).
+The first fifteen and 255 and 257 are now all excluded as
+coefficients. At the endpoints use κ(1)<24.816876, and
+elsewhere on that list use κ<24.8104. Strict κ<R forces
+both coefficients to be other winners at ranks 16 or 17.
+The height of each would be below 2^7803.
+
+The refined height cutoffs in these two conditions follow
+from the [same lattice proof](gram_heights.md) before
+rounding its prefactor to 2²⁰. With H=165·6.655⁶ the
+[integer check](check_endpoint208.py) gives
+
+    (T/24.8059)^(12M) > 27·192·H²
+
+for (T,M)=(24.8175,7400) and (1762/71,7808).
+Use height below 2^(M−5) in each case.
+
+In particular **if 257/256 and 255/128 are the only winners
+at ranks 16 and 17, rank 18 exists with finite multiplicity
+and a positive gap**. This leaves open the hypothesis and
+whether 127/64 would be the eighteenth minimizer.
 
 ## Checks
 
