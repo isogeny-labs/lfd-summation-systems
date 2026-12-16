@@ -2,7 +2,7 @@
 
 from fractions import Fraction as F
 
-from check_center_states import require
+from check_center_states import require, transitions
 from check_retuned_cells import rates
 from check_sixteenth_attainment import CENTERS, margins
 from check_thirteenth_partition import DELAYED
@@ -22,6 +22,17 @@ def check():
     costs[129] = 24804838
     require(max(costs.values()) == 24812434)
     require(F("24.8104") < F(max(costs.values()), 10**6) < F("24.815444842112"))
+    # Include all omitted and retained carries at each tested center.
+    tests = ((511, 4342), (513, 1792), (2047, 288), (2049, 288))
+    require([((p+1)//2)*n*(n+1)//2 for p, n in tests] ==
+            [2413735168, 412877696, 42614784, 42656400])
+    require(sum(transitions(p) for p, _ in tests) == 20496)
+    unit = 4*10**7
+    require(2481512*unit + 100000*16*(9*unit+8) < 2**50)
+    require(24812434*24816200 < 24814317**2)
+    require(24813341 < 24814317 < 24815120 < F(248152219, 10))
+    require(248149736 < 248151200 < 248152219)
+    require(F(248152219, 10**7) < F("24.815444842112"))
     # Each test family uses odd parts p*(2^c-1). They are distinct
     # for c>=1 and outside all exclusions once c>=11.
     for p in early | late.keys():

@@ -48,6 +48,11 @@ At N=16385 the finite delay counts for key 15 are 1821,
 1092 and 1 at j=16,17,18. For key 17 they are 1606, 964
 and 964. The exact centers are omitted from these counts.
 
+The [lower test at 511](isolation22.md#a-witness-after-rank-21)
+gives R(511)>24.8152219, strictly above both rank-22
+caps. Every member of either predicted class therefore
+misses the next true value, if attained.
+
 The [integer test](check_saturated22.py) constructs every
 key at widths 3 through 16. It compares each claimed score
 with all 16,384 scores by cross multiplication and counts

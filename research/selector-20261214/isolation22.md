@@ -105,8 +105,68 @@ many exceptions lie on the two exact endpoint sequences.
 The upper bounds alone do not establish that κ(1) is
 the largest of the excluded Gram rates.
 
-Run the linked proofs, then check the new comparison, the
-thresholds and sixteen delays per odd part.
+## A uniform bound on mixed limits
+
+The [rank-21 gap](full_twenty_first.md) already gives
+κ(u)≤B≤24.8162 for every odd rational u. If just one
+coefficient p represents any of the twenty excluded
+nonendpoint slopes, use the Gram inequality to get
+
+    L(p,u)² ≤ 24.812434 · 24.8162 < 24.814317².
+
+This covers u of arbitrarily large height. In particular
+no fixed family involving one of those twenty coefficients
+can accumulate at a higher rate.
+
+## A witness after rank 21
+
+At delay 9 the odd part 511 is outside the exclusions. Use
+the [sparse comparison](sparse_endpoint.md) with 80 ordinary
+and 30 corrected iterations to get
+
+    R(511) > 248152219/10⁷ > 24.814317.
+
+Consequently the criterion applies unconditionally at this
+rank. There is an isolated twenty-second value of finite
+multiplicity **if and only if B>κ(1)**. In the failure case,
+all sufficiently close competitors outside a finite set
+are normalized members of the two exact endpoint families.
+This does not exclude an actual maximizer at equality.
+
+The estimate 24.8152219 by itself is smaller than the
+verified upper bound on κ(1), so this comparison does
+not resolve the alternative.
+
+The [saturated ranks](saturated22.md) have upper bounds
+24.805303 and 24.813341 on every member of the two
+rank-22 prediction classes. Thus neither prediction can
+attain the next true value, even if it exists. This
+conclusion holds for every box of side N≥16385.
+
+## Other direct comparisons
+
+Use the sparse upper test with 80 ordinary iterations
+at 513. At delay 11 use the [direct comparison](endpoint129.md#smaller-delays)
+on the same 288 rays with 64 sweeps and cap 2481512/100000.
+The absolute difference entries for the latter are bounded
+by 2481512·U+100000·16·(9U+8)<2⁵⁰ for U=4·10⁷,
+so the determinant products fit signed 128 bits.
+
+| Odd part | Test | Rays | Integer comparisons |
+|---:|---|---:|---:|
+| 511 | Lower | 4342 | 2,413,735,168 |
+| 513 | Upper | 1792 | 412,877,696 |
+| 2047 | Upper | 288 | 42,614,784 |
+| 2049 | Upper | 288 | 42,656,400 |
+
+These give R(513)<248149736/10⁷ and both signs at delay 11
+strictly below 24.81512. Thus 511 has the largest rate
+of these four centers. The result leaves other delays,
+including c=12, open.
+
+The independent checks cover all 20,496 unfolded branches
+at these four centers. Run the linked
+proofs and the following tests.
 
 ```sh
 set -e
@@ -114,5 +174,11 @@ g++ -std=c++17 -O3 -march=native -fopenmp -ffp-contract=off check_thirteenth_cla
 OMP_NUM_THREADS=1 /tmp/classes22 --twist129
 g++ -std=c++17 -O2 -fsanitize=undefined -fno-sanitize-recover=undefined check_delay18_sample.cpp -o /tmp/audit22
 /tmp/audit22 --twist129
+python3 -B check_sparse_audit.py
+g++ -std=c++17 -O3 -ffp-contract=off -march=native -mprefer-vector-width=512 -fopenmp check_sparse_endpoint.cpp -o /tmp/sparse22
+OMP_NUM_THREADS=4 /tmp/sparse22 --lower511
+OMP_NUM_THREADS=4 /tmp/sparse22 --upper513
+g++ -std=c++17 -O3 -ffp-contract=off -march=native -fopenmp check_two_centers.cpp -o /tmp/compare22
+OMP_NUM_THREADS=1 /tmp/compare22 --delay11
 python3 -B check_isolation22.py
 ```
