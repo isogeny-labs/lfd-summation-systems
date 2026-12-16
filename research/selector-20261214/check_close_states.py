@@ -155,6 +155,11 @@ def restricted_transitions(source):
     replacement = [999*x//1000 if t % 2 else x for t, x in enumerate(w)]
     require(min(replacement) == 9639806 and replacement[0] == 10**7)
     require(history_potential(w, replacement) is None)
+    extra = Path(__file__).with_name("check_extra.cpp").read_text()
+    lifted_weights = values(extra, "const vector<I> w={")
+    require(len(lifted_weights) == 64 and lifted_weights[0] == w[0])
+    require(all(x >= y for x, y in zip(lifted_weights, w)))
+    require(history_potential(w, lifted_weights) is not None)
     # A seven-change reweighting fails pointwise but telescopes on cycles.
     lifted = [round(w[t % 64]*Fraction(100000+(t//2) % 32, 100000+t % 32))
               for t in range(128)]
@@ -190,6 +195,49 @@ def restricted_transitions(source):
     print(checks, "restricted linked transitions checked")
 
 
+def high_memory():
+    # Reconstruct full one-step witnesses for the restricted low and high
+    # registers. The next free bit of y need not match at consecutive steps.
+    from check_fourth_states import windows
+
+    for depth in range(1, 9):
+        m = 1 << (depth+1)
+        fixed = {(y, w) for y in range(m) for w in range(1, m, 2)
+                 if all(((y+w*k)//2-y) % (m//2) == 0 for k in (0, 1))}
+        require(fixed == {(0, 1), (m-1, m-1)})
+
+    D = 9
+    count = 0
+    for depth, look, sign in product((1, 2, 3, 8, 32), (0, 1, 6), (1, -1)):
+        c = D+look+8
+        mask = (1 << depth)-1
+        offset = 1 << (depth+1)
+        w1 = int(sign == -1)
+        for u, h, l, i, k in product(range(2), range(32), range(2), range(2), range(2)):
+            # Bits D through D+look are zero, including the free prediction.
+            bit = l ^ w1
+            t = bit << (c-1)
+            for r in range(5):
+                bit ^= (h >> r) & 1
+                t += bit << (c-2-r)
+            old = windows(t, c, D, 6)
+            require(old[0] == 0 and old[-1] % 32 == h)
+            require(t % (1 << (D+look+1)) == 0)
+            j = (u+i+k) % 2
+            v = (u-i+j+k)//2
+            for lift in (-1, 0, 1):
+                w = sign+lift*offset
+                y = -w1-lift*offset
+                Y, top = divmod(y+w*k, 2)
+                T = t//2 + (top << (c-1))
+                require(Y & mask == y & mask and top ^ w1 == k)
+                require(T % (1 << (D+look)) == 0)
+                require(windows(T, c, D, 6) == old[1:] + [2*h+(k ^ l)])
+                require(2*(v+T+(Y << c)) == u+t+(y << c)-i+j+(1+(w << c))*k)
+                count += 1
+    print(count, "finite high-memory branches checked")
+
+
 def close_pair():
     # Evaluate all target carries directly, independently of the folded grid.
     from check_sixth_states import direct, recurse
@@ -211,6 +259,7 @@ if __name__ == "__main__":
     close_pair()
     source = Path(__file__).with_name("check_close.cpp").read_text()
     restricted_transitions(source)
+    high_memory()
     data = source.split("vector<int> t={", 1)[1].split("};", 1)[0]
     count, refined, _ = geometry(768, [int(a) for a in data.split(",")])
     require((count, len(refined)) == (1066, 2490))

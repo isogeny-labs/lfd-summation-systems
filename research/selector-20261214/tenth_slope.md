@@ -453,8 +453,10 @@ ratio, choose the sign to write r=1+2^c w with w odd and
 finite c≥12. By the [extra bit theorem](#an-additional-bit-separates-two-infinite-families),
 only w≡1 or 7 modulo 8 still requires a bound. The
 [linked obstruction](linked_obstruction.md)
-rules out the unrestricted predictions with the previous
-weights even on arbitrarily fine meshes. The [replacement weights](linked_obstruction.md#a-replacement-that-handles-constant-b)
+rules out unrestricted predictions with the previous weights.
+The [high-bit argument](linked_obstruction.md#why-more-high-bits-alone-cannot-finish-the-comparison)
+extends the obstruction to the weights in Extra on both
+remaining classes, even on arbitrarily fine meshes. The [replacement weights](linked_obstruction.md#a-replacement-that-handles-constant-b)
 handle constant b with both z predictions available. A separate
 [fourth moment estimate](linked_obstruction.md#a-bound-for-actual-paths)
 bounds the rate below 24.8 on actual paths with at most N/10

@@ -148,6 +148,68 @@ weights are in [9500000,10000000]. They fail the pointwise
 comparison at t=1 but pass the cycle test. Reducing the all-ones
 weight by 1% and rounding gives a failing self-loop.
 
+## Why more high bits alone cannot finish the comparison
+
+The [additional bit theorem](tenth_slope.md#an-additional-bit-separates-two-infinite-families)
+uses a different list of 64 weights U. Direct integer
+comparison gives U[0]=W[0] and U[t]≥W[t] for every t.
+Thus whenever the closed subsystem above persists, its
+lower bound persists too.
+
+For the two stored low bits of y, this yields a sharp
+distinction between the four odd classes modulo 8 for this
+method. The upper test succeeds at 3 and 5. At **1 and 7**
+even a change of mesh or of all trial matrices cannot make
+the analogous test succeed with U and unrestricted b. Here
+the obstruction is for the comparison that takes the low
+and high predictions independently, including when the
+actual windows would overlap.
+
+More generally, store the low s≥1 bits of y and allow
+either value of its next bit before branching on i,k.
+Write ε=1 or −1 and suppose w≡ε modulo 2^(s+1). Set
+d=(1−ε)/2. At every step use
+
+    y ≡ −d mod 2^(s+1).
+
+This fixes the stored bits and the free prediction. Since
+
+    −d + ε k = 2(−d) + (k xor d),
+
+dropping the low bit reproduces −d modulo 2^s for **both**
+branches. The next free prediction can be chosen anew.
+Here w₁=d, so e=0 and the incoming top bit xor w₁ equals k.
+All other transitions on the subsystem are unchanged.
+In particular s=2 gives the two excluded classes above.
+For w=±1 the same high choice even works with exact y=−d.
+
+These are exactly the two congruences giving a common
+fixed high state with one prediction for both branches.
+Put M=2^(s+1) and let Y represent the s+1 chosen bits.
+The k=0 condition floor(Y/2)≡Y modulo M/2 forces
+Y+(Y mod 2)≡0 modulo M. Thus Y is 0 or M−1. For Y=0
+the k=1 condition forces w≡1 modulo M. For Y=M−1 it
+forces w≡−1 modulo M. The finite checker enumerates all
+pairs Y,w for 1≤s≤8. This converse concerns the fixed
+state only. Other invariant sets could exist.
+
+A finite lookahead of the low register also permits this
+restriction if it does not link the low and high windows.
+For example, store J extra digits starting at position D
+and guess the bit at D+J. Take all J+1 digits zero. For
+c≥D+J+7 the six highest bits specifying h,ℓ can be chosen
+independently of those zeros. Each step produces the
+required next J zeros. Thus, for any fixed s,J, the lower
+bound applies at arbitrarily large finite c with U or W.
+This argument also applies to the cycle criterion above
+when the corresponding histories fit independently.
+
+The [one-step checks](check_close_states.py) reconstruct
+46,080 examples for both signs with s in {1,2,3,8,32} and
+J in {0,1,6}. The freedom to choose a new high or low
+prediction is essential. Consecutive one-step witnesses
+need not form a single trajectory at a fixed finite delay.
+
 ## A replacement that handles constant b
 
 For L=6 replace W[t] by V[t]=floor(999 W[t]/1000) for odd
