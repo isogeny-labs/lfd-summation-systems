@@ -112,11 +112,58 @@ def orientations(r, t, positive, negative, delay):
     return finite_bound(t, 16)
 
 
+# For each possible signed key list the two saturated ranks and,
+# where needed, the ranks when the positive center first occurs.
+PROJECTION = {
+    511: ((159, 371), (80, 221)),
+    4095: ((101, 70), (88, 57)),
+    4097: ((103, 69), (94, 60)),
+    8191: ((8, 8), None),
+    8193: ((7, 10), None),
+    16383: ((5, 6), None),
+    16385: ((6, 5), None),
+    32767: ((2, 2), None),
+    1: ((1, 1), None),
+}
+
+
+def small_boxes():
+    # Cancelling any common odd divisor preserves a key.
+    boxes = {}
+    for n, expected in ((511, 15441), (4095, 16365), (4097, 16371)):
+        found = set()
+        for q in range(1, n+1, 2):
+            inv = pow(q, -1, M)
+            for p in range(1, n+1, 2):
+                s = p*inv % M
+                found.add(min(s, M-s))
+        require(len(found) == expected and n in found)
+        boxes[n] = found
+    return boxes
+
+
+def projection(model, hi, den, boxes):
+    slot = int(model == "column")
+    centers = (2**c+s for c in range(12, 16) for s in (-1, 1))
+    possible = {key(p, 1, M) for p in centers} | {511, 1}
+    require(possible == set(PROJECTION))
+    for r, (full, first) in PROJECTION.items():
+        better = {s for s in hi if hi[s]*den[r] > hi[r]*den[s]}
+        require(len(better)+1 == full[slot])
+        if first:
+            require(len(better & boxes[r])+1 == first[slot])
+            require(first[slot] >= 57)
+        else:
+            require(full[slot] <= 10)
+    print(model, "all possible rank-22 keys lie outside ranks 11 through 56")
+
+
 def check():
     require(M == 65536 and N == M//4+1)
     for m in range(3, 17):
         saturation(m)
     print("All", M//4, "keys represented at", N)
+    boxes = small_boxes()
     for model, rows in ROWS.items():
         lo, _ = masses(12, model)
         hi, _ = masses(16, model)
@@ -124,6 +171,7 @@ def check():
         require(set(hi) == set(range(1, M//2, 2)) and min(den.values()) > 0)
         common = {r: gcd(hi[r], den[r]) for r in hi}
         require(len({(hi[r]//common[r], den[r]//common[r]) for r in hi}) == M//4)
+        projection(model, hi, den, boxes)
         # Independently rank each key by integer cross multiplication.
         # The omitted normalization factor is common to the model.
         for rank, (r, t, a, b, delay) in enumerate(rows, 22):

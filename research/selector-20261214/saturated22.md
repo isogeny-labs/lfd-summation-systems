@@ -63,3 +63,60 @@ with all 16,384 scores by cross multiplication and counts
 orientations by reconstructing the denominator at each
 numerator. Run the [base census](finite19.md#reproduction)
 and `python3 -B check_saturated22.py`.
+
+
+## An interval of impossible predictions at every height
+
+At h=2 retain all irrationals and restrict rationals to the
+box of odd parts of side N. For **every N≥1025** the
+infinite-depth twenty-second minimum exists in this set.
+Every minimizer has finite rank **at most 10 or at least 57**
+in each of the two models on the same box. This excludes
+all 46 intervening distinct scores, including every tie.
+The same dichotomy applies to a global rank-22 winner in
+any box containing its odd parts.
+
+Indeed the first 21 real minima are present and so is 511/256.
+There are only finitely many rational slopes in a box and the
+irrational rate is below 24.8. The [residue reduction](classes22.md)
+therefore leaves only 511, the exact signs at delays 12–15
+or ratios congruent to ±1 modulo 65536. These are necessary
+conditions. The table retains all of them even if direct
+comparisons can remove more. Finite rank counts distinct
+scores from largest to smallest, using the ratio of masses
+at widths 16 and 12 as in the [finite census](finite19.md).
+
+| Odd parts or class | Key | Entry at saturation | Column at saturation | Entry at N=p | Column at N=p |
+|---|---:|---:|---:|---:|---:|
+| 511 | 511 | 159 | 371 | 80 | 221 |
+| 4095 | 4095 | 101 | 70 | 88 | 57 |
+| 4097 | 4097 | 103 | 69 | 94 | 60 |
+| 8191 | 8191 | 8 | 8 | | |
+| 8193 | 8193 | 7 | 10 | | |
+| 16383 | 16383 | 5 | 6 | | |
+| 16385 | 16385 | 6 | 5 | | |
+| 32767 and 32769 | 32767 | 2 | 2 | | |
+| ±1 mod 65536 | 1 | 1 | 1 | | |
+
+For fixed key its rank number can only increase as new keys
+enter. Thus the last six rows use just the saturated rank.
+For each of the first three rows the candidate has odd
+parts (p,1). It requires N≥p, so use the two rightmost
+columns at its first possible height. This argument covers
+the models even before saturation.
+
+The [direct C++ calculation](check_tenth_ranks.cpp) uses
+the representatives (r,1) for all 16,384 keys, sorts the
+scores by Euclidean division and records first appearances
+through height 4097 from coprime pairs. The independent
+[packed calculation](check_saturated22.py) uses integer cross
+multiplication and includes unreduced pairs. Cancelling an
+odd common divisor preserves the key and cannot increase
+height. The three boxes have 15,441, 16,365 and 16,371 keys.
+Both calculations give the ranks above.
+
+```sh
+g++ -std=c++17 -O3 -march=native check_tenth_ranks.cpp -o /tmp/projection22
+/tmp/projection22 --projection22
+python3 -B check_saturated22.py
+```
