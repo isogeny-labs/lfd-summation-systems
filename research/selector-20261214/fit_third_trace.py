@@ -1,0 +1,195 @@
+"""Search only. Feed the binary output to check_third_trace.cpp."""
+from itertools import product
+import sys
+
+import numpy as np
+import scipy.sparse as sp
+
+
+def build(n):
+    """Form the three sparse edge operators on unordered pairs."""
+    ix = np.array([
+        0, 77, 115, 136, 180, 216, 241, 270, 285, 300,
+        318, 338, 360, 380, 394, 405, 420, 432, 440, 450,
+        462, 480, 500, 518, 540, 560, 577, 600, 614, 630,
+        652, 680, 720, 760, 788, 810, 826, 840, 863, 880,
+        900, 922, 940, 960, 978, 990, 1000, 1008, 1020, 1035,
+        1046, 1060, 1080, 1102, 1122, 1140, 1155, 1170, 1199, 1224,
+        1260, 1304, 1325, 1363])
+    rays = np.array([(360, i - 360) if i < 720 else (1080 - i, 360) for i in ix], float)
+
+    def locate(x, y):
+        if x + y < 0 or (x + y == 0 and x < 0):
+            x, y = (-x, -y)
+        h = 360 * (1 + y / x if x > y else 3 - x / y)
+        i = (np.searchsorted(ix, h, side='right') - 1) % n
+        v = rays[i]
+        w = rays[i + 1] if i + 1 < n else -rays[0]
+        a, b = np.linalg.solve(np.array([v, w]).T, [x, y])
+        assert min(a, b) > -1e-10
+        return [(j, u) for j, u in [(i, a), ((i + 1) % n, b)] if u > 1e-10]
+    R = [np.zeros((n, n)) for _ in range(2)]
+    for i, (x, y) in enumerate(rays):
+        for d, w in enumerate([locate(x, x - 2 * y), locate(-2 * x + y, y)]):
+            for j, z in w:
+                R[d][i, j] = z
+    v = np.ones(n)
+    for _ in range(100):
+        w = (R[0] + R[1]) @ v
+        lam = w[0]
+        v = w / lam
+    for i in range(2):
+        R[i] *= v[None, :] / (v[:, None] * lam)
+    print(n, lam, lam ** 2 * (1 + 17 ** 0.5) / 2, flush=True)
+    T = []
+    for u in range(-1, 2):
+        rr = []
+        cc = []
+        vv = []
+        pq = n * (n + 1) // 2
+        for carry in range(-1, 2):
+            for i in range(n):
+                for j in range(i + 1):
+                    at = (carry + 1) * pq + i * (i + 1) // 2 + j
+                    for a in [0, 1]:
+                        b = (carry + u + 1 - a) % 2
+                        c = (carry + u + 1 - a - b) // 2
+                        for l in np.nonzero(R[a][i])[0]:
+                            for r in np.nonzero(R[b][j])[0]:
+                                rr.append(at)
+                                cc.append((c + 1) * pq + max(l, r) * (max(l, r) + 1) // 2 + min(l, r))
+                                vv.append(2 * R[a][i, l] * R[b][j, r])
+        T.append(sp.csr_matrix((vv, (rr, cc)), shape=(3 * pq, 3 * pq)))
+    return (T, lam, v, ix)
+
+
+V = np.array([[[1, 2, 1], [0, -2, -2], [0, 0, 4]], [[4, 0, 0], [-2, -2, 0], [1, 2, 1]]]) / (1 + 17 ** 0.5)
+
+
+def apply(G, mats):
+    a = G
+    for B in mats:
+        a = (B @ a.reshape(a.shape[0], -1)).reshape((len(B), a.shape[1], a.shape[2])).transpose(1, 2, 0)
+    return a
+
+
+def cycle(G):
+    return G + G.transpose(1, 2, 0) + G.transpose(2, 0, 1)
+
+
+def tri(G, B):
+    t = np.array([[np.kron(m, v) for m in B] for v in V])
+    return sum((apply(G, [t[x, 1]] * 3) for x in range(2))) + cycle(sum((apply(G, [t[x, x * 2], t[1 - x, 2 - 2 * x], t[1 - x, 1]]) for x in range(2))))
+
+
+def tucker(n, r):
+    """Project the eight-branch power iteration into an adaptive basis."""
+    ops, lam, vv, ix = build(n)
+    base = lam ** 2 * (1 + 17 ** 0.5) / 2
+    A = (ops[0] + 2 * ops[1] + ops[2]) / 4
+    D = A.shape[0]
+    mu = np.ones(D) / D
+    for i in range(80):
+        mu = A.T @ mu
+    mu = 0.75 * mu + 0.25 / D
+    v = mu ** 0.5
+    F = np.ones((len(mu), 1))
+    z = np.array([1, -0.438, 1])
+    G = np.einsum('i,j,k->ijk', z, z, z)
+    for i in range(60):
+        M = np.stack([t @ F for t in ops])
+        d = F.shape[1]
+        if i % 2 == 0 or i > 48:
+            B = F.T * mu @ M
+            L = M.transpose(1, 0, 2).reshape(len(v), -1)
+            Q, R = np.linalg.qr(L * v[:, None], mode='reduced')
+            U = R.reshape(-1, 3, d).transpose(1, 0, 2)
+            Z = np.zeros((3 * len(Q.T), 3 * d, 3 * d))
+            for x in product(range(2), repeat=3):
+                Z += apply(G, [np.kron((B if j else U)[x[j] - x[j - 1] + 1], V[x[j]]) for j in range(3)])
+            # Keep the strongest directions of the first unfolding.
+            A = Z.reshape(len(Q.T), -1)
+            e, D = np.linalg.eigh(A @ A.T)
+            k = min(r, (e > 1e-25 * e[-1]).sum())
+            F = Q @ D[:, ::-1][:, :k] / v[:, None]
+            if F[0, 0] < 0:
+                F[:, 0] *= -1
+        B = F.T * mu @ M
+        H = tri(G, B)
+        lam = H[0, 0, 0]
+        G = H / lam
+        if i % 10 == 0 or i == 59:
+            print(i, lam, base * lam ** (1 / 3), d, flush=True)
+    M = np.stack([t @ F for t in ops])
+    return (F, M, G, mu, vv, ix, lam)
+
+
+def ell(P, C, it=10):
+    """Reweight the rows with large leverage to fit a common ellipsoid."""
+    e, U = np.linalg.eigh(C)
+    t = U * np.maximum(e, e[-1] * 1e-14) ** 0.5
+    D = P @ t
+    w = np.ones(len(P)) / len(P)
+    for i in range(it):
+        a = D.T @ (D * w[:, None])
+        e, U = np.linalg.eigh(a)
+        l = U * np.maximum(e, e[-1] * 1e-14) ** (-0.25)
+        Z = D @ l
+        d = (Z ** 2).sum(axis=1)
+        w *= d ** 1.35
+        w /= w.sum()
+    return t @ l / d.max() ** 0.5
+
+
+def balance(A, Q, T, it):
+    """Balance the three axes of the cyclic residual together."""
+    k = len(Q.T)
+    L = np.eye(k)
+    for j in range(it):
+        a = apply(A, [np.kron(L, T)] * 3)
+        a = a.reshape(k, -1)
+        C = a @ a.T
+        B = ell(Q @ np.linalg.inv(L), C, 25)
+        e, U = np.linalg.eigh(B @ B.T)
+        M = U * e ** 0.25 @ U.T
+        L = np.linalg.solve(M, L)
+        L *= np.linalg.norm(Q @ np.linalg.inv(L), axis=1).max()
+    return L
+
+
+def main():
+    n, r = (64, 32)
+    F, M, G, mu, vv, ix, lam = tucker(n, r)
+    b = (17 ** 0.5 - 5) / 2
+    T = np.array([[0.5, 1, 0.5], [0.5, 0, -0.5], [0.5, -1, 0.5]]) / np.array([1 + b, (1 - b * b) ** 0.5, 1 - b])[:, None]
+    T[1] *= 2 ** 0.5
+    L = np.column_stack([F, M.transpose(1, 0, 2).reshape(len(mu), -1)])
+    Q, R = np.linalg.qr(L * np.sqrt(mu[:, None]))
+    Q /= np.sqrt(mu[:, None])
+    Q /= F[:, :1]
+    # Augment the basis by all its images before subtracting the parent.
+    Y = tri(G, R[:, r:].reshape(4 * r, 3, r).transpose(1, 0, 2))
+    Y[:3 * r, :3 * r, :3 * r] -= lam * apply(G, [np.kron(R[:r, :r], np.eye(3))] * 3)
+    Yfit = balance(Y, Q, T, 9)
+    Zfit = Q @ np.linalg.inv(Yfit)
+    Rfit = Yfit @ R
+    # Separately balance the two nonleading modes of the parent.
+    F0 = F / F[:, :1]
+    h = apply(G, [np.kron(np.eye(r), T)] * 3)
+    P = F0[:, 1:]
+    L = np.eye(r - 1)
+    for a in range(10):
+        M = np.kron(L, np.eye(3))
+        Z = apply(h[3:, 3:, :3], [M, M, np.eye(3)]).reshape(r - 1, -1)
+        B = ell(P @ np.linalg.inv(L), Z @ Z.T, 25)
+        e, U = np.linalg.eigh(B @ B.T)
+        N = U * e ** 0.25 @ U.T
+        L = np.linalg.solve(N, L)
+        L *= np.linalg.norm(P @ np.linalg.inv(L), axis=1).max()
+    Zh = P @ np.linalg.inv(L)
+    with open(sys.argv[1], 'wb') as stream:
+        ix.astype('<i8').tofile(stream)
+        for a in (vv, F, G, Zfit, Rfit, Zh, L):
+            np.rint(np.ascontiguousarray(a) * 2 ** 51).astype('<i8').tofile(stream)
+if __name__ == '__main__':
+    main()

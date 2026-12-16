@@ -31,8 +31,15 @@ thirteen,
 
     d(a) > d(31/16) + log₂(1400000/1399989).
 
-The excluded family contains the tails of both sequences
-2^c±1 starting at c=15. There is an [infinite-depth obstruction](exact_obstruction.md)
+**Extension to both exact tails.** Add back all 2^c±1 with
+c≥131072. The [third trace certificate](third_trace.md) proves
+
+    Λ ≤ t₃^(1/3) < 24.8219,    (1+10⁻⁸) R(2^c±1) < 3500/141.
+
+On this larger set the same ranking holds, with uniform exponent
+gap greater than log₂(1+10⁻⁸). This leaves 15≤c≤131071 for
+the two exact sequences and the general odd multipliers above.
+There is an [infinite-depth obstruction](exact_obstruction.md)
 for the earlier proof technique with its eight-change weights.
 Its restricted growth exceeds 31029/1250, above even R(31).
 No claim of nonattainment follows from this obstruction.
@@ -415,11 +422,10 @@ reproduce the retained bounds. For a global theorem, settle
 the remaining endpoint family against 31/16. See the
 [limit proof and checks](endpoint_limits.md#reproduction-and-remaining-comparison)
 and the [uniform test](endpoint_rows.md#a-sufficient-test-uniform-in-the-odd-multiplier).
-For the two exact sequences, a bound ‖K_m‖₂ < (3500/141)^m
-at a single width would settle all sufficiently late terms.
-Alternatively use the [trace test](endpoint_traces.md#a-test-with-a-fixed-number-of-carries)
-at order three or higher, with a finite table independent of
-the delay. The [dual bound](trace_obstruction.md) proves
+The [third trace](third_trace.md#reproduce-the-certificate) settles
+the limiting comparison and the two exact tails. For earlier
+delays, reduce the finite boundary factor or use a different
+test. The [dual bound](trace_obstruction.md) proves
 √t₂ > 24.82364 > R(31).
 The [second moment cap](collision.md) reduces possible
 accumulation points to rational units u with √P(u)≥3500/141.
@@ -432,6 +438,6 @@ For all multipliers at once, seek B_d < (3500/141)^d in
 the uniform test or use the [affine operator bounds](affine_perron.md).
 For the latter, it suffices to cover odd residues by tests of
 possibly different widths. Another route is to bound the
-affine loss by a subexponential factor and prove Λ<3500/141.
+affine loss by a subexponential factor, since Λ<3500/141.
 The finite delays before any resulting cutoff still need
 separate bounds.

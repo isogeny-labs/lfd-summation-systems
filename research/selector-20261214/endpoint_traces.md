@@ -141,8 +141,9 @@ to unit length by the same degrees. Then
 
 by the [individual upper estimate](endpoint_rows.md#an-upper-estimate-on-each-exact-sequence).
 For η<3500/141 one could find a finite cutoff by comparing
-(3500/(141η))^m with √3 C^(1/k). No table achieving this
-threshold is claimed here.
+(3500/(141η))^m with √3 C^(1/k). The [third trace certificate](third_trace.md) achieves the
+threshold at k=3 with interpolated linear slots and exact
+quadratic pullbacks.
 
 ## Reproduction
 

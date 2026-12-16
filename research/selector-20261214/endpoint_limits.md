@@ -332,9 +332,7 @@ on the stated small widths. The tests illustrate the
 general proofs and do not estimate Λ to the precision
 required for thirteenth place.
 
-In particular a single upper certificate ‖K_m‖₂ < (3500/141)^m
-would separate both **sufficiently late** exact sequences
-from R(31). Conversely a lower bound in (1) exceeding
-31029/1250 would put both sufficiently late sequences above
-R(31). Neither comparison is asserted here. Neither one
-by itself handles varying odd multipliers.
+The [third trace certificate](third_trace.md) now gives
+Λ < 24.8219 and separates both exact sequences from R(31)
+for every m≥131072. Varying odd multipliers still require
+a uniform comparison.
