@@ -4,6 +4,10 @@ At h=2, with the [trace notation](endpoint_traces.md),
 
     Λ ≤ t₃^(1/3) < 24.8219 < 3500/141 < R(31).
 
+The [128-ray refinement](fine_trace.md) lowers the rate bound
+to 24.81725 and the delay cutoff to 9500. The original
+64-ray proof below is independent of that refinement.
+
 This settles the limit comparison. The [second trace](trace_obstruction.md)
 gives a bound on the wrong side of R(31). The third trace also gives
 an **individual** bound for either sign, for all m ≥ 131072,
@@ -11,7 +15,7 @@ an **individual** bound for either sign, for all m ≥ 131072,
     (1 + 10⁻⁸) R(1 ± 2^m) < 3500/141.
 
 The certificate below does not cover arbitrary multipliers w in
-1+2^m w. For the exact signs it leaves m=15 through 131071 to
+1+2^m w. On its own it leaves m=15 through 131071 to
 compare, after the [earlier bounds](thirteenth_slope.md).
 By the [real limit comparison](real_rows.md), any rational multipliers
 of odd denominator tending in the reals to a signed power of two

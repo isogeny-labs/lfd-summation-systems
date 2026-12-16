@@ -332,7 +332,8 @@ on the stated small widths. The tests illustrate the
 general proofs and do not estimate Λ to the precision
 required for thirteenth place.
 
-The [third trace certificate](third_trace.md) now gives
-Λ < 24.8219 and separates both exact sequences from R(31)
-for every m≥131072. Varying odd multipliers still require
-a uniform comparison.
+The [refined trace certificate](fine_trace.md) gives
+Λ < 24.81725 and separates both exact sequences from R(31)
+for every m≥9500. The [finite agreement tests](agreement.md)
+cover some varying multipliers without a height restriction.
+A uniform comparison for the remaining multipliers is open.

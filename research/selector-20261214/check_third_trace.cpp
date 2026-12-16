@@ -13,9 +13,16 @@ using I = int64_t;
 using W = __int128;
 Big wide(W x){ return (Big(I(x/(W(1)<<60)))<<60)+I(x%(W(1)<<60)); }
 using Vec = vector<I>;
-constexpr I S = I(1)<<51, billion = 1000000000, alpha = 1016481678;
-constexpr int n=64, r=32, d=3*r, k=4*r, D=3*n*(n+1)/2;
-constexpr I linear = 3104218227018166, unit = 1000000000000000;
+constexpr I S = I(1)<<51, billion = 1000000000;
+#ifdef FINE_TRACE
+constexpr int n=128;
+constexpr I alpha=1016505976, linear=3104076257572220;
+#else
+constexpr int n=64;
+constexpr I alpha=1016481678, linear=3104218227018166;
+#endif
+constexpr int r=32, d=3*r, k=4*r, D=3*n*(n+1)/2;
+constexpr I unit = 1000000000000000;
 constexpr I quadratic = 5123105626;
 constexpr W sq(W x){ return x*x; }
 void require(bool b, int line){
@@ -206,7 +213,7 @@ void positive(const Vec& G,const Vec& Zh,const Vec& L){
     }
     cout<<"parent tests passed"<<endl;
 }
-void residual(const Vec& G,const Vec& R){
+void residual(const Vec& G,const Vec& R,[[maybe_unused]] const Vec& Z){
     Vec B[4];
     for(int b=0;b<4;b++){
         for(int i=0;i<k;i++)for(int j=0;j<r;j++)B[b].push_back(R[i*k+b*r+j]);
@@ -225,8 +232,43 @@ void residual(const Vec& G,const Vec& R){
         }
         cout<<"word "<<w<<" checked"<<endl;
     }
+#ifdef FINE_TRACE
+    CHECK(small(E.data(),E.size(),sq(S*300/1000000)));
+    // Flatten on the first mode. Contract its basis index against
+    // every actual row. The remaining 3 x 3 Grams act on quadratics.
+    W Gram[m][m]={};
+    constexpr int step=m*m;
+    #pragma omp parallel for schedule(dynamic)
+    for(int i=0;i<m;i++)for(int j=0;j<=i;j++){
+        W v=0;
+        for(int t=0;t<step;t++)v+=W(E[i*step+t])*E[j*step+t];
+        Gram[i][j]=Gram[j][i]=v;
+    }
+    constexpr I scale=1<<14;
+    W peak=0;
+    #pragma omp parallel for reduction(max:peak)
+    for(int a=0;a<D;a++){
+        I row[k];
+        for(int i=0;i<k;i++)row[i]=Z[a*k+i]/(S/scale);
+        W q[3][3]={};
+        for(int i=0;i<k;i++)for(int j=0;j<k;j++){
+            I w=row[i]*row[j];
+            for(int b=0;b<3;b++)for(int c=0;c<3;c++)q[b][c]+=Gram[3*i+b][3*j+c]*w;
+        }
+        W v=0;
+        for(int i=0;i<3;i++){
+            W u=0;
+            for(int j=0;j<3;j++)u+=q[i][j]<0?-q[i][j]:q[i][j];
+            v=max(v,u);
+        }
+        peak=max(peak,v);
+    }
+    CHECK(peak<=sq(W(S)*scale*48/1000000));
+    cout<<"rounded one-row contraction <= 0.000048"<<endl;
+#else
     CHECK(small(E.data(),E.size(),sq(S*200/1000000)));
     cout<<"rounded residual norm <= 0.000200"<<endl;
+#endif
 }
 int main(int argc,char** argv){
     CHECK(argc==2);
@@ -243,5 +285,5 @@ int main(int argc,char** argv){
     mesh(ticks,h);
     fits(F,Z,R,Zh,L);
     positive(G,Zh,L);
-    residual(G,R);
+    residual(G,R,Z);
 }
