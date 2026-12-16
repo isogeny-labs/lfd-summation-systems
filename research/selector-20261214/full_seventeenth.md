@@ -123,6 +123,11 @@ applies. The ratio (8910/359)/m is 22275000/22274873.
 This proves uniqueness and the uniform gap. The bound m
 still exceeds the available lower bound for R(127).
 
+The [two-state obstruction](cycle_obstruction.md)
+shows that the same choice of parent with arbitrary
+positive prefix weights cannot reach 7321/295 at any
+fixed depth uniformly over all sufficiently long queues.
+
 ## Reproduction
 
 Use the [same preparation](signed_difference.md#reproduction)

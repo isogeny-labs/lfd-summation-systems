@@ -5,6 +5,10 @@
 #ifdef SELECTOR_SIXTEENTH
 #define SELECTOR_FOURTEENTH
 #endif
+#ifdef SELECTOR_CYCLE
+#define SELECTOR_SIXTEENTH
+#include <map>
+#endif
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -127,6 +131,9 @@ void branch(Form& out,const Level* const child[2],int r,int parity,int k){
     }
 }
 
+#ifdef SELECTOR_CYCLE
+I cycleCap;
+#endif
 void combine(Matrix& dst,const Matrix& x,const Matrix& y,const Matrix* parent){
     for(int i=0;i<n;i++)for(int j=0;j<n;j++){
         W a=0,b=0;
@@ -135,7 +142,9 @@ void combine(Matrix& dst,const Matrix& x,const Matrix& y,const Matrix* parent){
             if(parent)b+=W(parent->a[i][r])*f[0].a[r][j];
         }
         W v=a/S;
-#ifdef SELECTOR_MIDDLE
+#ifdef SELECTOR_CYCLE
+        if(parent)v=(cycleCap*b)/(2500000*S)-v;
+#elif defined(SELECTOR_MIDDLE)
         if(parent)v=(2481880*b)/(2500000*S)-v;
 #elif defined(SELECTOR_AFTER)
         if(parent)v=(2481848*b)/(2500000*S)-v;
@@ -432,10 +441,50 @@ const Status& certify(int d,int x){
 #endif
 }
 int main(int argc,char** argv){
+#ifdef SELECTOR_CYCLE
+    require(argc==3 && (string(argv[2])=="A" || string(argv[2])=="B"));
+#else
     require(argc==2 || (argc==3 && string(argv[2])=="--sample"));
+#endif
     load(argv[1]);
 #ifdef SELECTOR_FOURTEENTH
     prepareShort();
+#endif
+#ifdef SELECTOR_CYCLE
+    const int factor=string(argv[2])=="A"?4:2;
+    cycleCap=factor==4?2481680:2481711;
+    constexpr int last=24;
+    // The chosen prefix at d drops to the chosen prefix at d-1.
+    // At the shorter depths only a negative direction is needed.
+    map<int,Level> prev;
+    for(int d=0;d<=last;++d){
+        map<int,Level> current;
+        for(int carry=-1;carry<=1;++carry){
+            int x=carry-((factor<<d)/5);
+            Level& out=current[x];
+            out.resize(pairs);
+            const Level* child[2][2];
+            for(int k:{0,1})for(int i:{0,1}){
+                int a=x+1+k-i,y=(a-(a&1))/2;
+                child[k][i]=d?&prev.at(y):&h[y+1];
+            }
+            for(int r=0;r<pairs;r++){
+                Form p,q;
+                branch(p,child[0],r,(x+1)&1,0);
+                branch(q,child[1],r,x&1,1);
+                const Form* t=d?nullptr:&h[x+1][r];
+                combine(out[r].a,p.a,q.a,t?&t->a:nullptr);
+                combine(out[r].b,p.b,q.b,t?&t->b:nullptr);
+                combine(out[r].c,p.c,q.c,t?&t->c:nullptr);
+            }
+            if(d==last)cout.write(reinterpret_cast<const char*>(out.data()),pairs*sizeof(Form));
+            else for(int r=0;r<pairs;r+=41)
+                cout.write(reinterpret_cast<const char*>(&out[r]),sizeof(Form));
+        }
+        prev.swap(current);
+    }
+    require(bool(cout));
+    return 0;
 #endif
 #ifdef SELECTOR_OBSTRUCTION
     // Export both complete groups for exact interval tests in Python.
