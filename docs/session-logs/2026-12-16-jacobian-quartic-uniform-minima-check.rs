@@ -144,7 +144,9 @@ fn uniform_minima_certificate() {
     let c=reduce(12*2,3*225*32);
     let n=reduce(8*1155,3*225*63504);
     assert_eq!(c,(1,900));
-    assert_eq!(n,(77,357210));
+    // Both forms are equal; reduce the proof's noncanonical fraction too.
+    assert_eq!(n,reduce(77,357210));
+    assert_eq!(n,(11,51030));
     let bound=sub(sub((3960808568928,11372223290400),reduce(16,4913*900)),reduce(77*32,4913*357210));
     assert!(bound.0*11372223290400<3960808568928*bound.1);
     assert!(bound.0*1000000/bound.1==348282 || bound.0*1000000/bound.1==348283);
