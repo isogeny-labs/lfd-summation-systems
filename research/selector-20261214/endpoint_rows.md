@@ -143,6 +143,10 @@ all sufficiently late rates **uniformly** below λ.
 Testing widths d and d+1 below their respective powers
 covers every c≥d(d−1) for d≥2.
 
+The [affine operator argument](affine_perron.md) gives
+a submultiplicative version of this test and allows different
+widths for different multiplier residues.
+
 ## Checking all affine substitutions together
 
 For a real function F on the q residues let E_j(F) be the

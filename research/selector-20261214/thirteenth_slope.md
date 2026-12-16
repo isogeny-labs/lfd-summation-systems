@@ -379,5 +379,9 @@ at a single width would settle all sufficiently late terms.
 Alternatively use the [trace test](endpoint_traces.md#a-test-with-a-fixed-number-of-carries)
 at a fixed order, with a finite table independent of the delay.
 For all multipliers at once, seek B_d < (3500/141)^d in
-the uniform test. In either case the finite delays before
-the resulting cutoff still need separate bounds.
+the uniform test or use the [affine operator bounds](affine_perron.md).
+For the latter, it suffices to cover odd residues by tests of
+possibly different widths. Another route is to bound the
+affine loss by a subexponential factor and prove Λ<3500/141.
+The finite delays before any resulting cutoff still need
+separate bounds.
