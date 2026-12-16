@@ -2,7 +2,7 @@
 
 At h=2 put T=119837/4829, δ=1+10⁻⁸. We have
 
-    T < R(129) < 248164/10000,
+    T < R(129) < 248163001/10⁷,
     δ R(2^c±1) < T   for c=9, 11≤c≤17 and c≥22.
 
 The two exact signs at c=7 are 127 and 129 themselves.
@@ -23,6 +23,10 @@ of these centers. It also leaves other families to
 check before identifying the nineteenth minimizers.
 
 ## The center
+
+The [sparse comparison](sparse_endpoint.md) proves the upper
+bound in 104,424,320 integer tests. The following dense test
+proves the lower bound and an independent upper bound.
 
 At radius m=384 use the [folded comparison](check_close.cpp)
 with the [same grid and arithmetic as at 127](nine_cycle.md#independent-upper-bound-at-127).
@@ -99,6 +103,8 @@ The left inequality concerns only the estimate.
 
 First verify the [retuned candidate](retuned208.md#reproduction)
 and the [three-slot test](retuned_cells.md#reproduction).
+Run the [sparse upper test](sparse_endpoint.md#reproduction)
+and the [full signed graph](retuned_graph.md#reproduction).
 For the direct checks run
 
 ```sh

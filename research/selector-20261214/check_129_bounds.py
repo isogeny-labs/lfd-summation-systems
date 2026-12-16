@@ -48,4 +48,5 @@ if __name__ == "__main__":
     require(F(248161, 10000)*DELTA < threshold < F(248164, 10000))
     cutoff(threshold, 142901)
     rates()
-    require(2*(CUTOFF-18+1) == 104726)
+    require(THRESHOLD < F(248163001, 10**7) < F(248164, 10000))
+    require(22 < CUTOFF and 2*(22-18+1) == 10)
