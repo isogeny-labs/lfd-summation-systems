@@ -115,7 +115,7 @@ struct Probe {
         if(v<0 || v>=r || r*t[l]+v*d!=h) throw logic_error("weight");
         return {l,(l+1)%n,r-v,v};
     }
-    Probe(): f(half*pairs,Form{scale,0,scale}) {
+    Probe(): f(static_cast<size_t>(half)*pairs,Form{scale,0,scale}) {
         set<pair<int,int>> seen;
         auto add=[&](int x,int y) {
             if(x+y<0 || (x+y==0 && x<0)) { x=-x; y=-y; }
