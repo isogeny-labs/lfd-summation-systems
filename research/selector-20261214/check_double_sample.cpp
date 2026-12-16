@@ -118,7 +118,11 @@ void compare(int a,int u,int h,int slot,int b,int choice,int p,Wide lhs,Wide rhs
     I weight=weights[label(t,D)];
     if(change(U,J2)) weight-=(weight*loss+base-1)/base;
     // Independently round the rational target by subtracting a ceiling.
+#ifdef SELECTOR_ELEVENTH
+    constexpr I scale=926*2583,delta=scale-22991*104;
+#else
     constexpr I scale=20000*2583,delta=scale-496611*104;
+#endif
     I den=weight-(delta*weight+scale-1)/scale;
     require(rhs.a==Z(2583)*v.a*den && rhs.b==Z(2583)*v.b*den && rhs.c==Z(2583)*v.c*den);
 

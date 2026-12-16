@@ -1,8 +1,10 @@
 // Two linked shifts for arbitrarily late finite changes in both registers.
 #define SELECTOR_CONSTANT
 #include "check_linked_quadratic.cpp"
+#include "selector_cap.hpp"
 
 namespace {
+constexpr auto cap=select_cap({496611,20000,24.83028,64});
 struct DoubleShift : Transfer {
     static constexpr int L=6, D=9, A=1<<L, H=A/2, n=1<<(D-L), S=n+2;
     static constexpr int J=2,Q2=1<<(J-1),B2=Q2+1,slots=4*B2,states=H*S*H*slots;
@@ -84,7 +86,7 @@ struct DoubleShift : Transfer {
                             for(int mu:{0,1}) for(int flip:{0,1}) {
                                 // Round the departing product down and arrivals up.
                                 I base=bit==mu ? den : den*discount/scale;
-                                I right=base*496611*104/(20000*2583);
+                                I right=cap.right(base);
                                 Wide rhs=Wide{v.a,v.b,v.c}*(2583*right);
                                 I x=flip ? (l*discount+scale-1)/scale : l;
                                 I y=flip ? r : (r*discount+scale-1)/scale;
@@ -137,7 +139,7 @@ struct DoubleShift : Transfer {
                     avg+=12.5*t; N++; peak=max(peak,12.5*(t+sqrt(max(0.,t*t-4*e))));
                 }
                 cout<<m<<" rays, trial "<<it<<" sampled "<<fixed<<avg/N<<" "<<peak<<endl;
-                if(final && peak<24.83028) return;
+                if(final && peak<cap.stop) return;
             }
         }
     }
@@ -159,7 +161,7 @@ struct DoubleShift : Transfer {
         vector<Real>().swap(f);
         apply(h,nullptr);
         cout<<states<<" states, "<<size()<<" entries, "<<8*size()<<" comparisons below "
-            <<"496611/20000"<<endl;
+            <<cap.numerator<<"/"<<cap.denominator<<endl;
     }
 };
 }
@@ -167,7 +169,7 @@ struct DoubleShift : Transfer {
 #ifndef SELECTOR_MATRIX_TEST
 int main() {
     DoubleShift coarse({0,180,288,360,432,480,540,617,720});
-    DoubleShift op(nodes(64,false)[0]);
+    DoubleShift op(nodes(cap.rays,false)[0]);
     vector<Real> g(coarse.size(),Real{1,-0.4384471872f,1});
     coarse.iterate(g,64,false);
     auto f=op.refine(coarse,g);

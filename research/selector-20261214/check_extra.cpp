@@ -1,8 +1,10 @@
 // Extra high bit for odd w congruent to 3 or 5 modulo 8.
 #define SELECTOR_CONSTANT
 #include "check_linked_quadratic.cpp"
+#include "selector_cap.hpp"
 
 namespace {
+constexpr auto cap=select_cap({248301,10000,24.82994,64});
 struct Extra : Transfer {
     static constexpr int L=6, D=9, A=1<<L, H=A/2, n=1<<(D-L), S=n+2;
     static constexpr int states=H*S*H*8;
@@ -42,7 +44,7 @@ struct Extra : Transfer {
                 int pattern=0;
                 for(int v=a+A*b,j=0;j<L;++j,v/=2)
                     pattern=2*pattern+((v^(v/2))&1);
-                I den=w[pattern],right=den*248301*104/(10000*2583);
+                I den=w[pattern],right=cap.right(den);
                 const T* src[2][2][2];
                 const Stencil* st[2][2];
                 for(int k:{0,1}) for(int i:{0,1}) {
@@ -127,7 +129,7 @@ struct Extra : Transfer {
                     peak=max(peak,12.5*(t+sqrt(max(0.,t*t-4*e))));
                 }
                 cout<<m<<" rays, trial "<<it<<" sampled "<<fixed<<peak<<endl;
-                if(final && peak<24.82994) return;
+                if(final && peak<cap.stop) return;
             }
         }
     }
@@ -149,7 +151,7 @@ struct Extra : Transfer {
         vector<Real>().swap(f);
         apply(h,nullptr);
         cout<<states<<" states, "<<size()<<" entries, "<<4*size()<<" comparisons below "
-            <<"248301/10000"<<endl;
+            <<cap.numerator<<"/"<<cap.denominator<<endl;
     }
 };
 }
@@ -157,7 +159,7 @@ struct Extra : Transfer {
 #ifndef SELECTOR_MATRIX_TEST
 int main() {
     Extra coarse({0,180,288,360,432,480,540,617,720});
-    Extra op(nodes(64,false)[0]);
+    Extra op(nodes(cap.rays,false)[0]);
     vector<Real> g(coarse.size(),Real{1,-0.4384471872f,1});
     coarse.iterate(g,64,false);
     auto f=op.refine(coarse,g);

@@ -1,8 +1,10 @@
 // One table for both signs of the two exact sequences. See tenth_slope.md.
 #define SELECTOR_CONSTANT
 #include "check_linked_quadratic.cpp"
+#include "selector_cap.hpp"
 
 namespace {
+constexpr auto cap=select_cap({496611,20000,24.83036,64},96);
 struct Exact : Transfer {
     static constexpr int L=8, D=10, A=1<<L, H=A/2;
     static constexpr int n=1<<(D-L), S=n+2, states=H*S*H*2;
@@ -66,7 +68,7 @@ struct Exact : Transfer {
                 int pattern=0;
                 for(int v=a+A*b,j=0;j<L;++j,v/=2)
                     pattern=2*pattern+((v^(v/2))&1);
-                I den=w[pattern],right=den*496611*104/(20000*2583);
+                I den=w[pattern],right=cap.right(den);
                 const T* src[2][2];
                 const Stencil* st[2][2];
                 for(int k:{0,1}) for(int i:{0,1}) {
@@ -160,7 +162,7 @@ struct Exact : Transfer {
                     peak=max(peak,12.5*(t+sqrt(max(0.,t*t-4*e))));
                 }
                 cout<<m<<" rays, trial "<<it<<" sampled "<<fixed<<peak<<endl;
-                if(final && peak<24.83036) return;
+                if(final && peak<cap.stop) return;
             }
         }
     }
@@ -186,7 +188,7 @@ struct Exact : Transfer {
         }
         for(int d=0;d<H/2;++d) pair_step(h,d,nullptr);
         cout<<states<<" states, "<<size()<<" entries, "<<2*size()
-            <<" comparisons below 496611/20000"<<endl;
+            <<" comparisons below "<<cap.numerator<<"/"<<cap.denominator<<endl;
     }
 
 #ifdef SELECTOR_MATRIX_TEST
@@ -205,7 +207,7 @@ struct Exact : Transfer {
 #ifndef SELECTOR_MATRIX_TEST
 int main() {
     Exact coarse({0,180,288,360,432,480,540,617,720});
-    Exact op(nodes(64,false)[0]);
+    Exact op(nodes(cap.rays,false)[0]);
     Exact::Slabs<Real> g;
     for(auto& slab:g) slab.resize(coarse.slab_size(),Real{1,-0.4384471872f,1});
     coarse.iterate(g,72,false);
