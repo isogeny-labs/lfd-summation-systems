@@ -36,10 +36,11 @@ This holds at infinite depth. It includes every one of the
 **Reduction to two sequences.** On the whole closed octave,
 outside the first nine slopes, 9/8 and the two sequences
 
-    1 + 2^(−c),    2 − 2^(1−c),    c≥12 integer,
+    1 + 2^(−c),    2 − 2^(1−c),    c≥17 integer,
 
-the [two-delay theorem](#two-arbitrary-finite-delays) and
-the other comparisons below give
+the [two-delay theorem](#two-arbitrary-finite-delays),
+[exact centers](#exact-centers-through-delay-16) and the
+other comparisons below give
 
     d(a) > d(9/8) + log₂(149480000/149479911).
 
@@ -47,7 +48,8 @@ Indeed a remaining signed odd ratio would have to equal
 1±2^c exactly. Removing the sign and normalizing by powers
 of two gives precisely the displayed slopes. Thus **every
 reduced positive odd pair with q>1** satisfies the gap.
-At p+q=4096 only (4095,1) remains. For irrational a use
+This also covers every coprime odd pair with p+q<131072.
+For irrational a use
 [d(a)=1 and G/2<24.8](reverse.md#reduction-to-four-upper-bounds).
 The exponent gap follows since the largest certified cap
 outside the exceptions is 496611/20000 and R(9)>7474/301.
@@ -611,6 +613,48 @@ Y=0 and both branches keep Y=0, so e=0 is fixed and ℓ′=k.
 This simplifies the remaining operator. The [obstruction](linked_obstruction.md)
 still applies to the earlier weights even with this simplification.
 
+## Exact centers through delay 16
+
+The [direct verifier](check_two_centers.cpp) proves
+R(p)≤248301/10000 at p=2^c±1 for 12≤c≤16. This pushes
+the two remaining sequences out to c≥17.
+
+For each positive odd p use the [integer target](#integer-comparisons)
+from 0 to p. Store only 0≤T≤(p−1)/2. For each i,k take
+j=(T+i+k) mod 2 and V=(T−i+j+pk)/2. If V exceeds (p−1)/2,
+use p−V, reflect both linear images and swap the diagonal
+entries of the child matrix before substitution by A_k.
+These operations implement simultaneous complementation of
+the target, digits and columns. In particular the reflection
+is chosen separately for each child. Exchange of the two
+linear slots in coordinates X,JY preserves j−i.
+
+Use the same upward stencils as the additional bit theorem,
+with 64 rays. There is no free prediction and no window
+weight. At each stored target and unordered pair test
+
+    10000 Σ_(i,k) A_kᵀ (P_(i,1−j) H_child) A_k ≺ 248301 H_parent.
+
+With B=4·10⁷ the absolute entry bound for the difference
+is 248301 B + 10000·16·(9B+8) < 2⁴⁶. As before the determinant
+test uses signed 128 bits. The trial starts at the earlier
+fixed metric and applies 52 sweeps. Its sampled ratios are
+diagnostic. The final integer step checks every matrix and
+every difference for positive definiteness. The same
+convexity induction bounds the sum at target zero, which
+suffices by the factor-two comparison.
+
+All 2,080·Σ_(c=12..16) (2^c+1) = 264,120,480 upper tests
+passed. An [independent checker](check_center_states.py)
+visits all 1,015,848 full target branches, tests the
+symmetries and verifies the three column maps on a basis.
+
+The first possible remaining pair is now (131071,1). Among
+the **1,740,638,809** positive coprime odd pairs with
+p+q<131072, the tenth distinct minimum is 9/8 and the gap
+outside the first ten exceeds log₂(149480000/149479911).
+The count is the sum of φ(n) over even 2≤n<131072.
+
 ## Reproduction and handoff
 
 ```sh
@@ -626,6 +670,9 @@ g++ -std=c++17 -O3 -march=native -fopenmp check_high.cpp -o /tmp/high10
 g++ -std=c++17 -O3 -march=native -fopenmp check_high_sample.cpp -o /tmp/expandedhigh10
 g++ -std=c++17 -O3 -march=native -fopenmp check_double_shift.cpp -o /tmp/double62
 g++ -std=c++17 -O3 -march=native -fopenmp check_double_sample.cpp -o /tmp/ds_sample10
+g++ -std=c++17 -O3 -march=native -fopenmp check_two_centers.cpp -o /tmp/two_centers
+python3 check_center_states.py
+OMP_NUM_THREADS=4 /tmp/two_centers
 python3 check_double_states.py
 OMP_NUM_THREADS=1 /tmp/ds_sample10
 OMP_NUM_THREADS=4 /tmp/double62
@@ -668,9 +715,10 @@ depth four.
 To complete the comparison, either prove a uniform rate cap
 below 7474/301 on all remaining slopes or find a competing
 slope. Even 24.83055 would suffice with the improved lower
-bound. By the [two-delay theorem](#two-arbitrary-finite-delays),
-the remaining cases are exactly the signed ratios r=1±2^c
-with finite c≥12. The [linked obstruction](linked_obstruction.md)
+bound. By the [two-delay theorem](#two-arbitrary-finite-delays)
+and [center checks](#exact-centers-through-delay-16), the
+remaining cases are exactly the signed ratios r=1±2^c
+with finite c≥17. The [linked obstruction](linked_obstruction.md)
 rules out unrestricted predictions with the previous weights.
 The [high-bit argument](linked_obstruction.md#why-more-high-bits-alone-cannot-finish-the-comparison)
 extends the obstruction to the weights in Extra on both
