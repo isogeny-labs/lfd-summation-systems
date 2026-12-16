@@ -3,11 +3,11 @@
 At h=2 retain the endpoints and every irrational real
 slope. For rationals in [1,2] write r for the ratio of
 the reduced odd parts. Exclude only the exact odd
-parts 2^c±1 with 16≤c<354,000. See the
+parts 2^c±1 with 17≤c<353,057. See the
 [full-octave reduction](finite18.md) for the consequences.
 
-In particular the ranking below holds for **all 217,585,349
-reduced positive odd pairs through 32767**, including the
+In particular the ranking below holds for **all 3,481,270,309
+reduced positive odd pairs through 131069**, including the
 entire 8191 box of the two finite models.
 
 **Theorem.** On this set the unique sixteenth, seventeenth
@@ -28,7 +28,7 @@ The [first fifteen](fourteenth_slope.md) remain in the
 set. The [direct comparisons](sixteenth_slope.md) give
 the first two gaps. The [lower bound and endpoint proof](endpoint208.md)
 give R(127)>1762/71 and the last gap for both exact
-sequences at c≥354,000. Otherwise it suffices to prove
+sequences at c≥353,057. Otherwise it suffices to prove
 R≤24.8169, since 24.8169·(1+10⁻⁸)<1762/71.
 
 Use the [partition modulo 4096](thirteenth_slope.md#residue-partition).
@@ -50,7 +50,7 @@ endpoints write r=1+2^c w after choosing sign, with c≥11
 finite and w odd. For 11≤c≤15 use the center checks below
 at w=±1 and the [finite deviations](fourteenth_slope.md#ordinary-residues-and-the-first-endpoint-deviations)
 with maximum 24.815199 otherwise. At c≥16 use the [high-register tests](high18.md)
-for every w≠±1 and the exact tail bound from 354,000
+for every w≠±1 and the exact tail bound from 353,057
 onward. For real irrationals
 the rate is below 24.8.
 
@@ -125,7 +125,7 @@ transitions and 32,320 expanded branches. All 1,067,008
 eight-ray integer maxima matched, including the split at 5.
 The sample also passed with undefined-behavior sanitization.
 
-## Exact centers through delay fifteen
+## Exact centers through delay sixteen
 
 Use the [fixed-center comparison](check_two_centers.cpp)
 with the [same folding and convexity proof](tenth_slope.md#exact-centers-through-delay-16).
@@ -145,25 +145,26 @@ spaced ticks on the square, step six at 1023 and five at
 | 13 | 128, 128 | 33,816,576 | 33,824,832 |
 | 14 | 96, 96 | 38,141,952 | 38,146,608 |
 | 15 | 96, 96 | 76,283,904 | 76,288,560 |
+| 16 | 96, 96 | 152,567,808 | 152,572,464 |
 
 Each parent P and each difference 248169P−10000C is
 positive definite, where C includes the upward rounding
 of the child sum. The [blend bounds](eighth_slope.md#exact-arithmetic)
 give absolute difference entries at most
 248169B+10000·16·(9B+8)<2⁴⁶ with B=4·10⁷.
-The independent checks cover 520,248 unfolded branches
-and 1,504 stencils. All 387,635,184 matrix comparisons
+The independent checks cover 1,044,544 unfolded branches
+and 1,504 stencils. All 692,775,456 matrix comparisons
 are required. Both c=10 tests failed on the 128-ray grid.
 These failures only reject the coarser certificates.
 
 ## Finite scope and reproduction
 
-For an excluded reduced pair (p,q), either the sum or
-difference is divisible by 65536. Equality p=q occurs
-only at the retained endpoint. Thus every pair of sum
-below 65536 is covered. There are 435,156,651 such
-ordered pairs. In the box p,q≤32767 there are 217,585,349.
-The [partition checker](check_restricted18.py) groups
+Every excluded pair has denominator one and numerator
+at least 131071. This covers all 3,481,270,309 ordered
+reduced odd pairs in the box through 131069, as well as
+every reduced odd pair of any height with denominator
+greater than one. There are 1,740,638,809 covered
+pairs of sum below 131072. The [partition checker](check_restricted18.py) groups
 pairs by their exact odd gcd, and compares the 8191 count
 with the independent census. The results here concern
 infinite-depth rates. The finite-model census still uses

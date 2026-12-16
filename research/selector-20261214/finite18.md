@@ -10,9 +10,9 @@ three ranks, including ties. Divide each odd part by the
 unique power of two that puts it in (1,2).
 
     257, 255, 127,
-    2^c−1 and 2^c+1 for 16≤c<354000.
+    2^c−1 and 2^c+1 for 17≤c<353057.
 
-There are 707,971 entries and no duplicates. This result
+There are 706,083 entries and no duplicates. This result
 does not yet order the list.
 
 ## Exhaustion and gaps
@@ -45,6 +45,32 @@ difference, if the set is nonempty, gives a gap together
 with log₂ δ. This argument proves positivity without a
 numerical lower bound on the differences within the list.
 
+## Smaller lists for the earlier ranks
+
+The thresholds above can be separated by rank. Write
+η=24.816760. For each row below, use every exact center
+2^c±1 with 17≤c<C and only the named smaller odd parts.
+
+| Through rank | Smaller odd parts | Threshold T | C | List size |
+|---:|---|---:|---:|---:|
+| 16 | 257 | 9605/387 | 21,108 | 42,183 |
+| 17 | 257, 255 | 9927/400 | 67,372 | 134,712 |
+| 18 | 257, 255, 127 | 1762/71 | 353,057 | 706,083 |
+
+The smaller odd parts in a row already supply the required
+number of distinct rates above its threshold by the
+[direct comparisons](sixteenth_slope.md). For the first
+two rows the omitted smaller odd parts lie strictly below
+the corresponding threshold. In each row the
+[integer checks](check_endpoint208.py) give
+
+    (C−1) log(T/(δ η)) < log(7.45) < C log(T/(δ η)).
+
+Thus δ R(2^c±1)<T for c≥C. The strict comparisons on the
+left only concern the sufficiency of the boundary estimate.
+They give no counterexamples at C−1. The list size is twice
+C−17 plus the number of smaller odd parts.
+
 ## Accumulation and twists
 
 For any sequence of distinct slopes on the octave,
@@ -75,7 +101,8 @@ to the existence of one width n with
     max_{p∈E} U_n(p) < L_n(127).
 
 At every width the uncertainty in each log₂ rate is
-less than 354021/n since b≤354000. This establishes a
+less than 127126/n since b≤353057, using the stronger
+bound (25+9b/25)/n. This establishes a
 finite-witness criterion for the strict conjecture. It
 does not give a practical bound on the required width
 or exclude equality. A reversed strict comparison at a

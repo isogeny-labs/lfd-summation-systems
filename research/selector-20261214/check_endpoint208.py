@@ -37,8 +37,12 @@ def margins():
     eta = F("24.816760")
     require(base**3*(alpha+F(45322, 10**9)/floor) < eta**3)
     require(275*lo*F("1.21")**3 < floor*F("7.45")**3)
-    growth = log_interval(lower/(F("1.00000001")*eta))[0]
-    require(354000*growth > log_interval(F("7.45"))[1])
+
+    for cap, threshold in ((21108, F(9605, 387)), (67372, F(9927, 400)),
+                           (353057, lower)):
+        left, right = log_interval(threshold/(F("1.00000001")*eta))
+        low, high = log_interval(F("7.45"))
+        require((cap-1)*right < low < high < cap*left)
     H = 165*F("6.655")**6
     for m, rate in ((7400, F("24.8175")), (7808, lower)):
         require(m % 8 == 0 and (rate/F("24.8059"))**(12*m) > 27*192*H**2)

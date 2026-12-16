@@ -29,7 +29,9 @@ def enclosure(p, n):
     """Bounds for R(p)^n under the hypothesis R(p) <= 25."""
     loss = 5 << bits(p)
     a = mass(p, n)
-    return 48*4*a/(9*H*loss*25**3), 2*a
+    direct = 48*4*a/(9*H*loss*25**3)
+    aggregate = 30*4*a/(9*H*80*25**3) * Fraction(32, 41)**bits(p)
+    return max(direct, aggregate), 2*a
 
 
 def quadratic_sum():
@@ -107,6 +109,7 @@ def examples():
         for n in range(1, 10):
             lo, hi = enclosure(p, n)
             require(hi/lo < 2**(21+bits(p)))
+            require((hi/lo)**25 < 2**(625+9*bits(p)))
             require(lo < Fraction(1762, 71)**n < hi)
         print(p, "width 9 upper bound for the ninth power", hi)
 

@@ -24,7 +24,7 @@ for the separation at 124083/5000. The [attainment theorem](sixteenth_attainment
 excludes nonattainment at rank sixteen. The stronger
 [endpoint comparison](endpoint208.md) gives R(127)>1762/71
 and separates both exact endpoint sequences from 127/64
-for c≥354,000.
+for c≥353,057.
 
 ## Separating 255 and 257
 
@@ -185,8 +185,8 @@ minimizers and has a positive gap. The [accumulation theorem](rational_limits.md
 reduces all competing limits above 24.8166 to finitely
 many pairs of rational coefficients. The height bounds
 are too large to enumerate directly. The [restricted theorem](restricted18.md) covers all
-reduced positive odd pairs through 32767. It leaves only
-the exact centers 2^c±1 for 16≤c<354,000. The
+reduced positive odd pairs through 131069. It leaves only
+the exact centers 2^c±1 for 17≤c<353,057. The
 [full-octave reduction](finite18.md) proves attainment,
 finite multiplicity and positive gaps at all three ranks,
 resolving the earlier potential obstructions at 17 and 18.

@@ -92,7 +92,7 @@ void check(const Transfer& op,int p,Cap cap) {
 int main(int argc,char** argv) {
     if(argc==2 && string(argv[1])=="--late18") {
         Transfer op(center_grid(96));
-        for(int c=14;c<=15;++c)
+        for(int c=14;c<=16;++c)
             for(int sign:{-1,1}) check(op,(1<<c)+sign,{248169,10000});
         return 0;
     }

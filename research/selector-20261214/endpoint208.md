@@ -3,7 +3,7 @@
 **Theorem.** At h=2, with η=24.816760 and δ=1+10⁻⁸,
 
     κ(1) < η < 1762/71 < R(127),
-    δ R(1±2^c) < 1762/71     for every c≥354,000.
+    δ R(1±2^c) < 1762/71     for every c≥353,057.
 
 Here κ(1) is the [common limit](endpoint_limits.md) of the two
 exact sequences. Thus both families eventually have exponent
@@ -153,7 +153,7 @@ The [adjacent-correlation estimate](fine_trace.md#from-the-trace-to-a-single-del
 gives R(1±2^c)^c < 7.45 η^c for c≥6, since
 275·.482·1.21³ < .568·7.45³. The advertised cutoff follows from
 
-    354000 log((1762/71)/(δ η)) > log 7.45.
+    353057 log((1762/71)/(δ η)) > log 7.45.
 
 ## Reproduction
 
