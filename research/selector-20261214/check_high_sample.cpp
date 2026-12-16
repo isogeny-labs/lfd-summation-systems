@@ -12,7 +12,7 @@ namespace {
 using Z=__int128_t;
 constexpr int M=8;
 constexpr int L=5,D=8,C=D+L+2,A=1<<L,H=A/2,N=1<<(D-L),S=N+2;
-int R;
+int R,normalized;
 vector<Entry> full;
 array<Edge,M> edges[2];
 array<int,M*(M+1)/2> rayX,rayY;
@@ -96,11 +96,11 @@ array<I,3> project(const Entry* src,Edge x,Edge y) {
     return v;
 }
 
-// Realize every packed tuple with w=2^depth+1 and c=D+L+2. One free bit
+// Realize every packed tuple with normalized w and c=D+L+2. One free bit
 // t_(D+1) separates the departing and incoming windows.
 void compare_high(int depth,int a,int u,int h,int slot,int b,int mu,int p,Wide lhs,Wide rhs,bool pass) {
     require(R==(1<<depth));
-    int x=rayX[p],y=rayY[p],P=slot/2,l=slot%2,w=R+1;
+    int x=rayX[p],y=rayY[p],P=slot/2,l=slot%2,w=normalized;
     int s=min(2,u),t=u-s+(a<<(D-L))+(b<<D)+(l<<(C-1)),Y=P+R*mu;
     int high=l;
     for(int j=0;j<L-1;++j) {
@@ -116,7 +116,8 @@ void compare_high(int depth,int a,int u,int h,int slot,int b,int mu,int p,Wide l
     Entry v=full[id(a,u,h,P,l,x,y)];
     I weight=weights[label(t,D)];
     // Independently round the rational target by subtracting a ceiling.
-    constexpr I scale=20000*2583,delta=scale-496611*104;
+    bool lift=w!=R+1;
+    I scale=(lift ? 10000 : 20000)*2583,delta=scale-(lift ? 248212 : 496611)*104;
     I den=weight-(delta*weight+scale-1)/scale;
     require(rhs.a==Z(2583)*v.a*den && rhs.b==Z(2583)*v.b*den && rhs.c==Z(2583)*v.c*den);
 
@@ -144,11 +145,13 @@ void compare_high(int depth,int a,int u,int h,int slot,int b,int mu,int p,Wide l
     ++checks;
 }
 
-template<int depth> void run() {
+template<int depth,int W=(1<<depth)+1> void run() {
     vector<int> ticks={0,138,360,540,720};
     check_grid(ticks);
     check_grid({0,180,288,360,432,480,540,617,720});
-    High<depth> q(ticks);
+    normalized=W;
+    if(W!=(1<<depth)+1) check_grid(nodes(W==5 ? 96 : 48,false)[0]);
+    High<depth,W> q(ticks);
     static_assert(q.L==L && q.D==D && q.n==N && q.S==S && q.A==A && q.H==H);
     R=1<<depth;
     weights=q.w;
@@ -164,7 +167,7 @@ template<int depth> void run() {
     for(int a=0;a<A/2;++a) for(int u=0;u<S;++u) for(int h=0;h<H;++h)
     for(int P=0;P<R;++P) for(int l:{0,1}) {
         // Complement s,t and replace Y by w-1-Y modulo R.
-        int reflected=(R-P)%R;
+        int reflected=(R+W-1-P)%R;
         int p=0;
         for(int y=0;y<M;++y) for(int x=0;x<=y;++x,++p) {
             rayX[p]=x;
@@ -196,5 +199,7 @@ int main(int argc,char** argv) {
     else if(arg=="4") run<4>();
     else if(arg=="5") run<5>();
     else if(arg=="6") run<6>();
-    else throw logic_error("expected 3 through 6");
+    else if(arg=="lift5") run<3,5>();
+    else if(arg=="lift13") run<3,13>();
+    else throw logic_error("expected 3 through 6, lift5 or lift13");
 }

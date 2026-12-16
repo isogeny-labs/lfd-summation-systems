@@ -22,7 +22,9 @@ p≡±q modulo 65536 below this sum forces p=q=1. See the
 
 The two *finite* models disagree with this ranking in the
 4095 box. Both give false predictions at ranks 14 and 15.
-The full-octave rankings remain open.
+The [linked tests](linked_lifts.md) add back every excluded
+w≠±1. The remaining cases are exactly the two sequences
+w=±1 for c≥16.
 
 ## Separating 33
 
@@ -174,10 +176,8 @@ python3 -B check_center_states.py 15
 
 ## Handoff
 
-For a full-octave proof it suffices to handle c≥16.
-The prior linked and exact-sign tests cap R at 9929/400,
+For a full-octave proof it suffices to handle both exact signs
+w=±1 at c≥16. The prior signed test gives only 9929/400,
 which exceeds both new lower bounds. A sufficient target
-for both ranks is 248212/10000. The three cases are exact
-w=±1, finite deviations from those signs within ±1 modulo 8,
-and w≡3 or 5 modulo 8. A failed comparison for a particular
-table does not imply failure of the ranking.
+for both ranks is 248212/10000. Reproduce the additional
+[linked checks](linked_lifts.md#reproduction) for the nonexact cases.

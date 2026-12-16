@@ -42,6 +42,42 @@ def comparison_bounds():
     print("gap ratios", lower/upper, "and 1 + 2^(-134)")
 
 
+def linked_bounds():
+    # At a fixed delay 16 these are all possible low nibbles of w.
+    # In each direction also test longer agreements, including negative w.
+    seen = {5: set(), 13: set(), 1: set()}
+    for w in range(-4095, 4096, 2):
+        normalized = -w if w & 2 else w
+        if normalized % 8 == 5:
+            key = normalized % 16
+            require(key in (5, 13))
+        else:
+            require(normalized % 8 == 1)
+            key = 1
+            if normalized == 1:
+                require(abs(w) == 1)
+            else:
+                d = normalized - 1
+                m = (d & -d).bit_length()-1
+                require(m >= 3 and (d >> m) % 2 == 1)
+        seen[key].add(w % 16)
+    require(seen == {5: {5, 11}, 13: {3, 13}, 1: {1, 7, 9, 15}})
+
+    positive = checks = 0
+    for states, rays, guesses in ((40960, 96, 4), (40960, 48, 4), (122880, 64, 8)):
+        entries = states*rays*(rays+1)//2
+        positive += entries
+        checks += guesses*entries
+    require((positive, checks) == (494469120, 3000238080))
+    top = 10**7*248212*104
+    right = top//(10000*2583)
+    require(top == 258140480000000 < 2**48 and right == 9993824)
+    b = 4*10**7
+    entry = 2583*right*b + 104*16*10**7*(9*b+8)
+    require(entry == 7022962028800000000 < 2**63 and entry**2 < 2**127)
+    print("linked counts", positive, checks, "signed entry bound", entry)
+
+
 def folded_bounds(path):
     # The original executable enforces the older cap. Require the smaller
     # bound on all six final integer maxima, ignoring the sampled iterations.
@@ -61,5 +97,6 @@ def folded_bounds(path):
 if __name__ == "__main__":
     check_33()
     comparison_bounds()
+    linked_bounds()
     if len(argv) > 1:
         folded_bounds(argv[1])

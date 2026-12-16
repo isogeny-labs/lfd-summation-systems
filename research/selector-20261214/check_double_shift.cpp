@@ -1,6 +1,7 @@
 // Two linked shifts for arbitrarily late finite changes in both registers.
 #define SELECTOR_CONSTANT
 #include "check_linked_quadratic.cpp"
+#define SELECTOR_DOUBLE_SHIFT
 #include "selector_cap.hpp"
 
 namespace {
