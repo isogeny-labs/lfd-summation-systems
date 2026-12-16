@@ -1,4 +1,4 @@
-"""Construct positive integer weights from local caps for delay 20 or both delays 20 and 21."""
+"""Construct positive integer weights from local caps for delays 20, 20 and 21 jointly, or all 22 and above."""
 from argparse import ArgumentParser
 
 import numpy as np
@@ -15,13 +15,13 @@ def successors(weights):
     y = N + (np.arange(N+2)-N)//2
     left = np.maximum(weights[y], weights[y+1])
     right = np.maximum(weights[N+1-y], weights[N-y])
-    halves = [a.reshape(N+2, Q//2, 2).max(axis=2) for a in (left, right)]
+    halves = [a.reshape(N+2, -1, 2).max(axis=2) for a in (left, right)]
     return np.hstack((halves[0], halves[1][:, ::-1]))
 
 
 def fit(local, target=TARGET):
     require(24810000 <= target <= TARGET, "invalid target")
-    require(local.shape == (N+2, Q), "wrong dimensions")
+    require(local.shape in ((N+2, Q), (N+2, 512)), "wrong dimensions")
     require(24810000 <= local.min() <= local.max() <= 24824000, "invalid cap")
     weights = np.full(local.shape, 10**10, dtype=np.int64)
     for step in range(1000):
@@ -46,12 +46,14 @@ def load(path, width):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("rows", help="concatenated output of check_suffix20")
+    parser.add_argument("rows", help="concatenated output of check_suffix20 or check_gram22")
     parser.add_argument("local", help="output caps without x tags")
     parser.add_argument("weights", help="output integer weights")
-    parser.add_argument("--delay21", metavar="FILE", help="additional eight-bit rows")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--all-tails", action="store_true", help="use nine-bit rows for all delays from 22")
+    mode.add_argument("--delay21", metavar="FILE", help="additional eight-bit rows")
     args = parser.parse_args()
-    local = load(args.rows, Q)
+    local = load(args.rows, 512 if args.all_tails else Q)
     if args.delay21:
         extra = load(args.delay21, 2*Q).reshape(N+2, Q, 2).max(axis=2)
         print(int((extra > local).sum()), "nodes with higher caps at delay 21")
