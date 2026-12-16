@@ -1,30 +1,55 @@
-# Comparing 129 with the individual endpoint terms
+# Comparing 129 with both infinite endpoint sequences
 
-At h=2 put T=119837/4829, δ=1+10⁻⁸. We have
+**Theorem.** At h=2 put Z = R(2^c±1) with c a positive
+integer. Let D=248162788/248162656. The complete ordering is
+
+| Delays | Minus sign | Plus sign |
+|---|---|---|
+| 1 through 6 | Z > D R(129) | Z > D R(129) |
+| 7 | Z > D R(129) | Z = R(129) |
+| 8 | Z > D R(129) | Z > D R(129) |
+| 9 | D Z < R(129) | D Z < R(129) |
+| 10 | D Z < R(129) | Z > D R(129) |
+| Every c ≥ 11 | D Z < R(129) | D Z < R(129) |
+
+The only equality is 2⁷+1=129 itself. Thus **1025/1024**
+is the sole exponent below that of **129/128** among
+these two sequences at delays c≥9. Since the
+[first eighteen](full_eighteenth.md) also precede it,
+129/128 cannot occupy any of the first nineteen ranks.
+The other families must still be checked to identify
+the nineteenth winners globally.
+
+## Proof
+
+The [first fifteen](fourteenth_slope.md) cover c≤6,
+including both normalized endpoints for odd part 1.
+At c=7 the minus sign is 127, and at c=8 both signs
+outrank 127. All those rates exceed 206006/8301.
+The [rank gaps](full_eighteenth.md) also settle the
+ordering against 127 itself. Its only equality is the
+minus sign at c=7, and every term from c=9 onward
+is strictly below it in rate.
+
+Put T=119837/4829 and δ=1+10⁻⁸. We prove
 
     T < 248162788/10⁷ < R(129) < 248163001/10⁷,
-    δ R(1023) < 248162788/10⁷,
-    δ R(2^c±1) < T   for c=9 and all c≥11.
+    R(1023) < 248162656/10⁷,
+    R(1025) > 248163505/10⁷,
+    Z ≤ 248161/10⁴ < T/δ   for c=9 and all c≥11.
 
-The two exact signs at c=7 are 127 and 129 themselves.
-At c=8 both have higher rate than 129 by the
-[direct ordering](sixteenth_slope.md). The earlier
-positive delays give odd parts already ranked in the
-[first fifteen](fourteenth_slope.md). The minus sign at
-delay 10 also has lower rate than 129.
-Only **1025** remains to compare in these two sequences.
-
-The [center enclosures](center_enclosure.md) give a finite
-witness for a strict ordering, without a stopping guarantee
-at equality. Other families also need checking before
-identifying the nineteenth minimizers.
+Now 248161/10⁴ < 248162656/10⁷ and
+D·248163001/10⁷ < 248163505/10⁷ < 206006/8301.
+This proves the table and a uniform exponent separation
+greater than log₂ D in every strict comparison with 129.
 
 ## The center
 
 The [sparse comparison](sparse_endpoint.md) proves the
 bounds at 129 in 104,424,320 upper and 612,862,445 lower
 integer tests. Its 822,542,336 upper tests at 1023 give
-R(1023)<248162656/10⁷. The following dense test proves
+R(1023)<248162656/10⁷, while 4,836,898,989 lower checks
+at 1025 give R(1025)>248163505/10⁷. The dense test proves
 the weaker lower bound T and an independent upper bound.
 
 At radius m=384 use the [folded comparison](check_close.cpp)

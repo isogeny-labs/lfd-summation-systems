@@ -13,8 +13,9 @@ with the [global eighteenth](full_eighteenth.md) give
 the same three winners on the entire octave.
 
 All five are outside the [first fifteen](fourteenth_slope.md).
-Consequently 127/64 can appear no earlier than rank 18
-and 129/128 no earlier than rank 19. This refutes both
+The [delay-ten comparison](endpoint129.md) puts 1025/1024
+strictly between 127/64 and 129/128. Consequently 129/128
+can appear no earlier than rank 20. This refutes both
 proposed ranks. Other slopes could still intervene after 127/64.
 
 With R=G·2^(−d), the comparisons are
@@ -196,8 +197,8 @@ resolving the earlier potential obstructions at 17 and 18.
 The [integer enclosure](center_enclosure.md) gives a
 precision bound for testing the remaining centers. The [nine-bit test](gram22.md)
 now excludes every one of them, proving uniqueness and a
-numerical gap at rank 18. The [endpoint ordering](endpoint_order.md)
-against 129/128 remains open.
+numerical gap at rank 18. The [endpoint ordering](endpoint129.md)
+against 129/128 is now complete at every positive delay.
 
 ## Reproduction
 

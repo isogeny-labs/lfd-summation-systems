@@ -361,6 +361,6 @@ int main(int argc,char** argv){
     }else if(mode=="--lower1025"){
         Sparse op(1025,true);
         op.search(72);
-        op.verify();
+        require(op.verify()>=248163505);
     }else throw logic_error("unknown comparison");
 }

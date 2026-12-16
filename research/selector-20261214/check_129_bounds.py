@@ -74,8 +74,16 @@ if __name__ == "__main__":
     cutoff(threshold, 142901)
     rates()
     require(THRESHOLD < F(248162788, 10**7) < F(248163001, 10**7) < F(248164, 10000))
-    require(DELTA*248162656 < 248162788)
-    require(DELTA*F(248163001, 10**7) < F(206006, 8301))
+    factor = F(248162788, 248162656)
+    require(DELTA < factor and 248161000 < 248162656)
+    require(factor*F(248163001, 10**7) < F(248163505, 10**7) < F(206006, 8301))
+    require(248163505 - 248163001 == 504 and 248162788 - 248162656 == 132)
+    require([((p+1)//2)*n*(n+1)//2 for p, n in
+             ((129, 1792), (129, 4342), (1023, 1792), (1025, 4342))]
+            == [104424320, 612862445, 822542336, 4836898989])
+    require([(2**c-1, 2**c+1) for c in range(1, 9)] ==
+            [(1, 3), (3, 5), (7, 9), (15, 17), (31, 33), (63, 65), (127, 129), (255, 257)])
+    print("both endpoint sequences separated from 129 except its own term, factor", factor)
     require([13+w.bit_length()-1 for w in FINITE] == [18, 19, 20, 21])
     require(max(a for a, _ in FINITE.values()) == 24815810 < TARGET)
     require(22 < CUTOFF and F(TARGET, 10**6)*DELTA < threshold)

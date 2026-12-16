@@ -95,10 +95,11 @@ Only the endpoint odd part 1 remains. This forces B=Λ.
 The [new 208-ray bound](retuned208.md) proves R(129)>Λ.
 Consequently the nineteenth minimum exists, with finite
 multiplicity and a uniform positive gap. Its winners
-remain unidentified. The
-[uniform comparison test](endpoint_order.md) concerns
-129 against the two exact families. It does not cover
-every other possible competitor.
+remain unidentified. The [individual comparisons](endpoint129.md)
+prove that 1025/1024 is the unique next winner among
+the two exact families after the first eighteen, followed
+by 129/128. Hence 129/128 is at best twentieth on the full
+octave. This argument leaves the other families open.
 
 Run the commands in the linked proofs and
 `python3 -B check_graph22.py "$d/v22" "$d/rows22"`
