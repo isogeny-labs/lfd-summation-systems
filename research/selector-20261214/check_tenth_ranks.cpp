@@ -1,4 +1,4 @@
-// Exact finite rankings at depths 12 and 16. See the tenth through thirteenth comparisons.
+// Exact finite rankings at depths 12 and 16. See the tenth through fourteenth comparisons.
 // g++ -std=c++17 -O3 -march=native check_tenth_ranks.cpp -o /tmp/ranks10
 #include <algorithm>
 #include <array>
@@ -72,7 +72,7 @@ Masses compute(int depth, bool entry, const std::vector<Pair>& pairs) {
     Masses out{{},Wide(W)*W*V};
     for (auto [p,q]:pairs) {
         // K=q*t, I-J=p*t enumerates each K once because q is odd.
-        // p*t and q*t are below 2^27 even when p,q reach 2047.
+        // p*t and q*t are below 2^28 even when p,q reach 4095.
         Wide mass=0;
         for (int t=0; t<N; ++t)
             mass+=Wide(u[(q*t)&(N-1)])*corr[(p*t)&(N-1)];
@@ -219,9 +219,9 @@ void rank(bool entry, const std::vector<Pair>& pairs, bool eleventh) {
 
 // Cache by signed residue at depth 16. A match also holds at depth
 // 12. Since correlation is even, either sign gives the same mass.
-void cached_ranks(const std::vector<Pair>& pairs, bool larger) {
-    require(pairs.size()==(larger ? 850105U : 212447U));
-    int limit=larger ? 2047 : 1023;
+void cached_ranks(const std::vector<Pair>& pairs, int limit) {
+    bool larger=limit==2047, extended=limit==4095;
+    require(pairs.size()==(extended ? 3398953U : larger ? 850105U : 212447U));
     std::vector<int> inverse(limit+1), lookup(32768,-1), classes;
     for (int q=1; q<=limit; q+=2) {
         // Lift the inverse one bit at a time. If bit b is set in
@@ -243,7 +243,7 @@ void cached_ranks(const std::vector<Pair>& pairs, bool larger) {
         classes.push_back(label);
     }
 
-    require(representatives.size()==(larger ? 16315U : 16135U));
+    require(representatives.size()==(extended ? 16365U : larger ? 16315U : 16135U));
     std::vector<int> expected_entry{
         1,3,5,11,21,15,17,255,32513,43,257,32725,7,32511,63,65,32705,32703,85,1023};
     std::vector<int> expected_column{
@@ -253,6 +253,12 @@ void cached_ranks(const std::vector<Pair>& pairs, bool larger) {
                         63,65,32705,32703,85,1023,9,31745};
         expected_column={1,3,5,11,21,32747,15,17,32751,43,32725,7,8197,24571,8187,
                          24581,65,32703,9,63,32705,257,32511,255};
+    }
+    if (extended) {
+        expected_entry={1,3,5,11,32757,21,32747,15,32753,17,32751,8195,24573,8189,24579,
+                        255,32513,43,257,32725,7,32511,63,65};
+        expected_column={1,3,5,11,32757,24573,8195,24579,8189,21,32747,15,32753,17,32751,
+                         43,32725,7,16389,16379,8197,24571,8187,24581};
     }
     for (bool entry:{true,false}) {
         const auto& expected=entry ? expected_entry : expected_column;
@@ -267,7 +273,7 @@ void cached_ranks(const std::vector<Pair>& pairs, bool larger) {
         std::stable_sort(order.begin(),order.end(),[&](int i,int j){return cmp(i,j)>0;});
 
         U same=0, opposite=0;
-        std::vector<int> sizes(larger ? 121 : 32);
+        std::vector<int> sizes(extended ? 456 : larger ? 121 : 32);
         int groups=0;
         std::cout<<(entry ? "entry" : "column")<<", "<<pairs.size()<<" pairs\n";
         for (int start=0; start<int(order.size()); ) {
@@ -291,7 +297,18 @@ void cached_ranks(const std::vector<Pair>& pairs, bool larger) {
             int residue=p0*inverse[q0]%65536;
             residue=std::min(residue,65536-residue);
             if (larger && residue==85) require(groups==(entry ? 20 : 25) && end-start==50);
-            if (groups<int(expected.size()) || (larger && residue==85)) {
+            if (extended) {
+                auto check=[&](int target,int rank1,int rank2,int size) {
+                    if (residue==target)
+                        require(groups+1==(entry ? rank1 : rank2) && end-start==size);
+                };
+                check(31,37,41,133);
+                check(33,42,47,249);
+                check(85,27,35,218);
+                check(127,49,64,195);
+                check(129,48,65,227);
+            }
+            if (groups<int(expected.size()) || ((larger || extended) && residue==85)) {
                 int a=classes[i];
                 long double ratio=static_cast<long double>(hi.values[a])/lo.values[a]
                                  *lo.denominator/hi.denominator;
@@ -309,7 +326,9 @@ void cached_ranks(const std::vector<Pair>& pairs, bool larger) {
             start=end;
         }
         require(groups==int(representatives.size()));
-        if (larger) {
+        if (extended) {
+            require(same==176301092 && opposite==176501314 && sizes[455]==2);
+        } else if (larger) {
             require(same==10985044 && opposite==11087846 && sizes[120]==2);
         } else {
             require(same==662274 && opposite==704826);
@@ -330,14 +349,15 @@ int main(int argc,char** argv) {
     bool eleventh=argc==2 && std::string(argv[1])=="--eleventh";
     bool run12=argc==2 && std::string(argv[1])=="--twelfth";
     bool run13=argc==2 && std::string(argv[1])=="--thirteenth";
-    require(argc==1 || eleventh || run12 || run13);
-    int limit=run13 ? 2047 : run12 ? 1023 : eleventh ? 511 : 255;
+    bool run14=argc==2 && std::string(argv[1])=="--fourteenth";
+    require(argc==1 || eleventh || run12 || run13 || run14);
+    int limit=run14 ? 4095 : run13 ? 2047 : run12 ? 1023 : eleventh ? 511 : 255;
     std::vector<Pair> pairs;
     for (int p=1; p<=limit; p+=2)
         for (int q=1; q<=limit; q+=2)
             if (std::gcd(p,q)==1) pairs.emplace_back(p,q);
-    if (run12 || run13) {
-        cached_ranks(pairs,run13);
+    if (run12 || run13 || run14) {
+        cached_ranks(pairs,limit);
         return 0;
     }
     require(pairs.size()==(eleventh ? 53187U : 13231U));

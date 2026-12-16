@@ -128,8 +128,8 @@ int main(int argc,char**argv){
         cout.write(reinterpret_cast<const char*>(g.data()),sizeof(Word)*g.size());
         return cout?0:1;
     }
-    if(argc!=2 || (string(argv[1])!="14" && string(argv[1])!="15"))
-        throw logic_error("expected 14, 15 or --sample");
-    int c=string(argv[1])=="14"?14:15;
+    int c=0;
+    if(argc==2)for(int j=11;j<=15;j++)if(to_string(j)==argv[1])c=j;
+    if(!c)throw logic_error("expected 11 through 15 or --sample");
     for(int sign:{1,-1})Fold(c,sign).run(44);
 }

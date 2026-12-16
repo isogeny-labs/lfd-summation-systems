@@ -90,6 +90,11 @@ void check(const Transfer& op,int p,Cap cap) {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--fourteenth") {
+        Transfer op(nodes(96,false)[0]);
+        for(int sign:{-1,1}) check(op,(1<<15)+sign,{248212,10000});
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--longer") {
         Transfer op(nodes(64,false)[0]);
         for(int c=18;c<=19;++c)
@@ -120,7 +125,7 @@ int main(int argc,char** argv) {
         return 0;
     }
     bool next=argc==2 && string(argv[1])=="--eleventh";
-    if(argc!=1 && !next) throw logic_error("use no arguments, --eleventh, --thirteenth, --center13, --further, --next or --longer");
+    if(argc!=1 && !next) throw logic_error("use no arguments, --eleventh, --thirteenth, --center13, --further, --next, --longer or --fourteenth");
     Transfer op(nodes(64,false)[0]);
     Cap cap=next ? Cap{24828,1000} : Cap{248301,10000};
     for(int c=next ? 7 : 12;c<=(next ? 11 : 16);++c)

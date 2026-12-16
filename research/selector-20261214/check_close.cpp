@@ -473,6 +473,15 @@ template<int p,bool twelfth=false> void sharpen() {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--fourteenth") {
+        Probe<33,256,false,5000000000LL> op;
+        op.trial(52);
+        op.verify(false,695,28);
+        op.trial(24,true);
+        for(int i=0;i<6;++i) op.trial(2,true);
+        op.verify(true,248212,10000);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--late31") {
         Probe<31,320,false,5000000000LL> op;
         op.trial(52);
@@ -557,7 +566,7 @@ int main(int argc,char** argv) {
         bounds<65>(60,3327,134,0,0,0,720,29);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample, --order127 or --thirteenth");
+    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample, --order127, --thirteenth, --late31 or --fourteenth");
     bounds<7>(48,2583,104,2583,104,12,1366,55);
     Probe<43> op;
     op.trial();
