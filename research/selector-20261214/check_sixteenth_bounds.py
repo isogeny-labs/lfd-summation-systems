@@ -16,6 +16,8 @@ def geometry_checks():
         (129, 160, 1582, 81389945),
         (255, 96, 940, 56610560),
         (257, 96, 940, 57052830),
+        (255, 224, 2220, 315559680),
+        (257, 256, 2554, 420892815),
     ):
         n, refined, edge = geometry(m, list(range(2*m+1)))
         raw = raw_mesh(m)
@@ -30,6 +32,12 @@ def geometry_checks():
         comparison(p, 2, list(range(5)))
     require((4*9927+256*400)*160**2*5*10**9 < 2**64)
     require(9927*8*96**2*5*10**9*2**64 < 2**126)
+    S = 5*10**9
+    require(1284*256**2*S < 2**59 and 257*256**2*S**2 < 2**89)
+    require((4*9605+256*387)*256**2*S < 2**66)
+    require(9605*8*256**2*S*2**64 < 2**129)
+    require(total == 224100825+736452495 and projections == 14586+14322)
+    require(branches == 3144+2056)
     print(total, "packed tests,", projections, "projections,", branches, "branches")
 
 

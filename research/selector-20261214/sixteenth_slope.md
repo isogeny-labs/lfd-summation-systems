@@ -1,22 +1,54 @@
-# Two counterexamples and the census through 8191
+# Ordering five slopes and checking both models through 8191
 
-**127/64 cannot be sixteenth, and 129/128 cannot be
-seventeenth** at h=2. Both 255/128 and 257/256 have
-strictly smaller exponents than 127/64. In the notation
-R=G·2^(−d) we have
+**At h=2, 257/256 beats 255/128.** In increasing exponent
+order the five slopes are
 
-    min(R(255),R(257)) > 9927/400 > R(127)
-                       > 124083/5000 > R(129).
+    257/256, 255/128, 127/64, 129/128, 13/8.
 
-Use the [earlier ordering](thirteenth_slope.md#ordering-127-and-129)
-for the second line. All four slopes are outside the
-[first fifteen](fourteenth_slope.md). Even if the first two
-rates coincide, at least one distinct value intervenes before
-127/64 and two before 129/128. These inequalities leave the
-relative order of 255/128 and 257/256 open. The [attainment theorem](sixteenth_attainment.md)
+All five are outside the [first fifteen](fourteenth_slope.md).
+Consequently 127/64 can appear no earlier than rank 18
+and 129/128 no earlier than rank 19. This refutes both
+proposed ranks. It leaves open whether other slopes intervene.
+
+With R=G·2^(−d), the comparisons are
+
+    R(257) > 9605/387 > R(255) > 9927/400 > R(127)
+           > 124083/5000 > R(129) > 9703/391 > 4963/200 > R(13).
+
+Use the [previous proof](thirteenth_slope.md#ordering-127-and-129)
+for the separation at 124083/5000. The [attainment theorem](sixteenth_attainment.md)
 excludes nonattainment at rank sixteen.
 
-## Integer checks
+## Separating 255 and 257
+
+Use the same folded integer comparison as below, now with
+64 ordinary iterations for each candidate. Only at 257
+take the 24 corrected steps followed by six corrected pairs.
+The `--order255` mode of [the verifier](check_close.cpp)
+compares all refined ray pairs at all folded targets.
+
+| p | m | Refined | Positive difference | Checks |
+|---:|---:|---:|---|---:|
+| 255 | 224 | 2,220 | 9605P−387C | 315,559,680 |
+| 257 | 256 | 2,554 | 387C−9605P | 420,892,815 |
+
+All 736,452,495 strict inequalities passed. The independent
+geometry test covers 14,322 projections and 2,056 branches.
+At 255 the proposed upper threshold 24819/1000 failed on
+the same candidate. This gives no lower bound.
+
+At scale S=5·10⁹ the [earlier arithmetic bounds](effective_delays.md#a-stronger-lower-comparison)
+apply, since 1284m²S<2⁵⁹ and 257m²S²<2⁸⁹. Before checked
+narrowing the absolute entry bound is
+(4·9605+256·387)m²S<2⁶⁶. The smallest eigenvalue of each
+positive difference exceeds 2^(−64) and the parent norm is
+at most 8m²S. Since 9605·8·256²S·2⁶⁴<2¹²⁹, both comparisons
+survive opposite relative shifts by ε=2^(−129). The ratio
+(1+ε)/(1−ε) exceeds 1+2ε, so
+
+    d(255/128) > d(257/256) + log₂(1+2^(−128)).
+
+## Other integer checks
 
 Use the [folded comparison](fourteenth_slope.md#separating-33)
 at scale 5·10⁹. For a fixed odd part p use the full square
@@ -136,20 +168,19 @@ log₂(4851500000/4851495547). The same holds for 13/8
 by its upper bound 4963/200. The three distinct rates
 R(255)>R(127)>R(129) are all outside the first fifteen,
 so none of these deviations can be at ranks 16 through 18.
-Thus **all six finite predictions fail** even without knowing
-the order of 255 and 257.
+Thus **all six finite predictions fail**.
 
 ## What remains
 
 The [attainment proof](sixteenth_attainment.md) shows that
 the sixteenth value exists, has finitely many rational
-minimizers and has a positive gap. The identity and number
-of those minimizers are open. The first comparison to
-tighten is between 255 and 257. Even a strict ordering
-would leave other ordinary residues, delayed deviations
-and the centers 2^c±1 for c≥9 to compare. The attainment
-argument alone gives no numerical gap within its compact
-set and does not settle ranks 17 or 18.
+minimizers and has a positive gap. The [accumulation theorem](rational_limits.md)
+reduces all competing limits above 24.8166 to finitely
+many pairs of rational coefficients. The height bounds
+are too large to enumerate directly. Neither result
+identifies the winners. Ordinary residues, delayed deviations
+and the centers 2^c±1 for c≥9 still need sharper comparisons
+to decide the three ranks.
 
 ## Reproduction
 
@@ -159,6 +190,7 @@ g++ -std=c++17 -O3 -march=native check_tenth_ranks.cpp -o /tmp/ranks16
 python3 -B check_sixteenth.py
 g++ -std=c++17 -O3 -march=native -fopenmp -ffp-contract=off check_close.cpp -o /tmp/close16
 OMP_NUM_THREADS=3 /tmp/close16 --sixteenth
+OMP_NUM_THREADS=4 /tmp/close16 --order255
 g++ -std=c++17 -O3 -march=native -fopenmp check_sixteenth_delay.cpp -o /tmp/delay16
 OMP_NUM_THREADS=1 /tmp/delay16
 python3 -B check_sixteenth_bounds.py
