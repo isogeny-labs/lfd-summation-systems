@@ -498,6 +498,9 @@ int main(int argc,char** argv){
         Large check(15,true);
         check.search(64);
         require(check.verify()>=248526349);
+    }else if(mode=="--upper4095"){
+        Large op(4095,false);
+        require(op.compact_upper(80)<=248152478);
     }else if(mode=="--lower4097"){
         Large op(4097,true);
         op.search(80);

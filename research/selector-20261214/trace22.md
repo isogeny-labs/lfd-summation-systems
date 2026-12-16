@@ -15,7 +15,7 @@ comparison is
 The lower bound is the [sparse test](isolation22.md#a-witness-after-rank-21).
 Every other excluded Gram rate is at most 24.812434.
 Apply the [isolation criterion](isolation22.md). The [comparison at 4097](delay12.md)
-now rules out 511. The
+now rules out 511 and 4095. The
 [finite reduction](cover22.md) gives a terminating search
 for a finite superset of the winners, without a practical
 bound on its cost. The [height theorem](height22.md) gives
@@ -23,6 +23,8 @@ an explicit cutoff and quantitative gap to accumulation.
 The [residue reduction](classes22.md)
 proves that 511/256 is the unique rank-22 slope for
 every box of reduced odd parts of side 1025 through 4094.
+For side 4097 through 8190 the [new theorem](delay12.md)
+gives 4097/4096 uniquely.
 
 ## Two trace certificates
 

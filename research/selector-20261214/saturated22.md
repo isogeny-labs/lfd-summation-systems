@@ -74,7 +74,13 @@ Every minimizer has finite rank **at most 10 or at least 57**
 in each of the two models on the same box. This excludes
 all 46 intervening distinct scores, including every tie.
 The same dichotomy applies to a global rank-22 winner in
-any box containing its odd parts.
+any box containing its odd parts. In fact, from N=4097
+onward, either the winner is 4097/4096 or it scores in the
+top ten in both models. The [delay-12 proof](delay12.md)
+rules out both 511 and 4095 there. In the first case the
+entry and column rank numbers are at least 94 and 60
+respectively. Every remaining candidate agrees with an
+endpoint up to sign at width 12.
 
 Indeed the first 21 real minima are present and so is 511/256.
 There are only finitely many rational slopes in a box and the

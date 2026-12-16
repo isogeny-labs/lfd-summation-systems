@@ -3,7 +3,8 @@
 At h=2 write R=G·2^(−d) and B for the highest rate outside
 the [first 21 ranks](full_twenty_first.md). Then
 
-    B ≥ R(4097) > 24.8152561 > 24.8152434 > R(511).
+    B ≥ R(4097) > 24.8152561,
+    R(4095) < 24.8152478,    R(511) < 24.8152434.
 
 The [upper test at 511](isolation22.md#a-witness-after-rank-21)
 and the lower test below prove that **4097/4096 beats 511/256**
@@ -13,12 +14,34 @@ by an exponent gap greater than
 
 Thus 511/256, the unique rank-22 winner through odd height
 4094 starting at height 1025, cannot win at any height from
-4097 onward or on the full real octave. The [residue proof](classes22.md)
-leaves only the two exact centers 4095 and 4097 at every
-height 4097 through 8190. It leaves eight exact centers on
-the strict sum region x+y<65536. Every possible global winner
-has signed key 1 modulo 4096 in the [finite models](saturated22.md).
-The [new cutoffs](tail22.md) bound both remaining families.
+4097 onward or on the full real octave. The comparison between
+4095 and 511 alone remains open at heights 4095 and 4096.
+
+## A unique winner for heights 4097 through 8190
+
+Retain the real irrationals and all rational slopes of reduced
+odd height at most N. For every 4097≤N≤8190 the unique
+twenty-second minimum is at **4097/4096**. Its exponent gap to
+every larger exponent is greater than
+
+    log₂(248152561/248152478) > log₂(1+3·10⁻⁷).
+
+Indeed the [residue proof](classes22.md) gives a cap of
+24.815207 on all remaining rates except 511, 4095 and 4097
+in this range. Every nonexact high deviation has odd parts
+x+y≥65536, and the next exact center is 8191. The three
+direct bounds above now give the claim. Both the gcd count
+and the [odd-divisor recurrence](check_classes22.py) give
+13,592,333 pairs at N=8190.
+
+On the larger region x+y<65536, containing 435,156,651
+reduced pairs, only seven candidates for rank 22 remain.
+Their odd parts are 4097, 8191, 8193, 16383, 16385, 32767
+and 32769. Every possible global winner has signed key 1
+modulo 4096 in the [finite models](saturated22.md).
+The [new cutoffs](tail22.md) leave 4097, the exact signs
+at delays 13 through 892859 and nonexact perturbations
+at delays 16 through 2761397399.
 
 ## What failure at the next rank would require
 
@@ -60,6 +83,7 @@ infinite-depth exponent.
 | 3 | Lower | 64 | 30 | 12,393,920 | >249729680 |
 | 15 | Lower | 64 | 30 | 49,575,680 | >248526349 |
 | 15 | Upper | 72 | 0 | 7,935,488 | <248526684 |
+| 4095 | Upper | 80 | 0 | 2,031,484,928 | <248152478 |
 | 4097 | Lower | 80 | 30 | 12,697,571,040 | >248152561 |
 
 ### Storage
@@ -104,8 +128,7 @@ at every full target for 511, 513, 4095 and 4097. It checks
 36,880 branches with 110,640 scalar evaluations. These are
 sample checks of the implementation.
 
-The first sample command
-rechecks the original mesh. The other two use the new mesh.
+The first sample command rechecks the original mesh. The other two use the new mesh.
 
 ```sh
 set -e
@@ -116,5 +139,6 @@ export OMP_NUM_THREADS=4
 "$d/sparse" --sample
 "$d/sparse" --sample12
 "$d/sparse" --compact
+"$d/sparse" --upper4095
 "$d/sparse" --lower4097
 ```

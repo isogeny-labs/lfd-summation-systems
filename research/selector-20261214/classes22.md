@@ -9,7 +9,7 @@ odd ratio r of one of the following forms, up to sign.
 3. A nonexact r=1+2^c w with c≥16 finite, w odd and w≠±1.
 
 For rank 22 itself the [delay-12 comparison](delay12.md)
-removes 511. The [height restrictions](tail22.md) reduce the
+removes 511 and 4095. The [height restrictions](tail22.md) reduce the
 second line to c<892860 and the third line to c<2761397400.
 The last exclusion is relative to the unknown remaining supremum B.
 It does not assert a comparison with R(511) for arbitrary w.
@@ -24,8 +24,10 @@ at **511/256**, with gap to every larger exponent greater than
 These are infinite-depth exponents. The largest such box
 contains 3,397,225 reduced positive odd pairs. On all
 435,156,651 reduced positive odd pairs of sum below 65536
-the only candidates are 511 and the eight exact centers
-at delays 12 through 15.
+only 511 and the eight exact centers at delays 12 through
+15 can reach R(511) after the first 21. The [comparison at
+4097](delay12.md) leaves seven rank-22 candidates on this
+region and proves uniqueness at heights 4097 through 8190.
 
 Indeed the first 21 have odd parts of height at most 1025.
 In the third case write r=±x/y with x,y positive and odd.

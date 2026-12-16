@@ -78,9 +78,14 @@ def boxes():
     require(len(exact) == len(set(exact)) == 9)
     require(all(p+1 < 65536 for p in exact))
     require([p for p in exact if p <= 4094] == [511])
+    require([p for p in exact if p <= 8190] == [511, 4095, 4097])
+    require([p for p in exact if p not in (511, 4095)] ==
+            [4097, 8191, 8193, 16383, 16385, 32767, 32769])
+    require(2*8190 < 65536 and 248152070 < 248152434 < 248152478 < 248152561)
     require(2*4094 < 65536 and primitive(32767) == 435156651)
     # Direct count against the recurrence over odd common divisors.
-    for n, target in ((1025, 213247), (2047, 850105), (4094, 3397225)):
+    for n, target in ((1025, 213247), (2047, 850105), (4094, 3397225),
+                      (4097, 3402793), (8190, 13592333)):
         # There are no new odd parts between 4093 and 4094.
         count = sum(gcd(p, q) == 1 for p in range(1, n+1, 2)
                     for q in range(1, n+1, 2))
