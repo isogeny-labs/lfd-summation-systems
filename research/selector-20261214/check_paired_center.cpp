@@ -80,7 +80,7 @@ void sweep(const Transfer& op,int p,Table& f,Table& g){
     f.swap(g);
 }
 
-void verify(const Transfer& op,int p,const Table& f){
+void verify(const Transfer& op,int p,const Table& f,int cap){
     double top=0;
     for(auto& row:f)for(auto v:row)top=max(top,double(max(v.a,v.c)));
     if(!(top>0))throw logic_error("scale");
@@ -111,15 +111,15 @@ void verify(const Transfer& op,int p,const Table& f){
                 Wide sum=m.eval(src,r);
                 auto q=parent[r];
                 Wide h={q.a,q.b,q.c};
-                if(positive(h) && positive(h*248169+sum*(-10000)))++passed;
+                if(positive(h) && positive(h*cap+sum*(-10000)))++passed;
             }
         }
     }
     if(passed!=I((p+1)/2)*op.pairs)throw logic_error("integer bound");
-    cout<<p<<" passed "<<passed<<" comparisons at 248169/10000"<<endl;
+    cout<<p<<" passed "<<passed<<" comparisons at "<<cap<<"/10000"<<endl;
 }
 
-void run(const Transfer& op,int p,int steps,bool test){
+void run(const Transfer& op,int p,int steps,bool test,int cap=248169){
     int n=(p+1)/2;
     Table f(n),g(n);
     for(auto& row:f)row.assign(op.pairs,Real{1,-0.4384471872f,1});
@@ -148,18 +148,27 @@ void run(const Transfer& op,int p,int steps,bool test){
         }
         if(it%8==0||it==steps)cout<<p<<" sweep "<<it<<endl;
     }
-    if(!test)verify(op,p,f);
+    if(!test)verify(op,p,f,cap);
 }
 }
 
 int main(int argc,char** argv){
     if(argc==2 && string(argv[1])=="--sample"){
         Transfer op(center_grid(96));
-        for(int p:{3,5,11,13,31,33,63,65})run(op,p,4,true);
+        Transfer outer(outer_endpoint_grid());
+        for(int p:{3,5,11,13,31,33,63,65}){
+            run(op,p,4,true);
+            run(outer,p,4,true);
+        }
         cout<<"paired rows passed"<<endl;
         return 0;
     }
-    if(argc!=1)throw logic_error("use no arguments or --sample");
+    if(argc==2 && string(argv[1])=="--outer129"){
+        Transfer op(outer_endpoint_grid());
+        for(int sign:{-1,1})run(op,(1<<17)+sign,80,false,248161);
+        return 0;
+    }
+    if(argc!=1)throw logic_error("use no arguments, --outer129 or --sample");
     Transfer op(center_grid(96));
     for(int sign:{-1,1})run(op,(1<<19)+sign,76,false);
 }

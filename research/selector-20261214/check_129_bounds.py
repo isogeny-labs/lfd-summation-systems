@@ -43,8 +43,9 @@ if __name__ == "__main__":
     require(F(124079, 5000)*F("1.00000001") < LOWER)
     require(count((14, 15), 128, 248161, 10000) == 405815424)
     require(count((16,), 128, 248161, 10000) == 541073472)
+    require(count((17,), 128, 248161, 10000) == 1082138688)
     threshold = THRESHOLD
     require(F(248161, 10000)*DELTA < threshold < F(248164, 10000))
     cutoff(threshold, 142901)
     rates()
-    require(2*(CUTOFF-17+1) == 104728)
+    require(2*(CUTOFF-18+1) == 104726)

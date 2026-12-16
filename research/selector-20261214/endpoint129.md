@@ -3,17 +3,17 @@
 At h=2 put T=119837/4829, δ=1+10⁻⁸. We have
 
     T < R(129) < 248164/10000,
-    δ R(2^c±1) < T   for c=9, 11≤c≤16 and c≥52380.
+    δ R(2^c±1) < T   for c=9, 11≤c≤17 and c≥52380.
 
 The two exact signs at c=7 are 127 and 129 themselves.
 At c=8 both have higher rate than 129 by the
 [direct ordering](sixteenth_slope.md). The earlier
 positive delays give odd parts already ranked in the
 [first fifteen](fourteenth_slope.md). Thus only the
-following **104,728 individual comparisons** remain
+following **104,726 individual comparisons** remain
 in the two sequences.
 
-    c=10 or 17≤c≤52379,    either sign.
+    c=10 or 18≤c≤52379,    either sign.
 
 This is a sufficient finite list. The [center enclosures](center_enclosure.md)
 give a finite witness for each strict ordering, without
@@ -61,13 +61,19 @@ for m rays. Both signs are required.
 | 9, 11, 12, 13 | 288 | 56 | 124079/5000 | 618,080,832 |
 | 14, 15 | 128 | 64 | 248161/10000 | 405,815,424 |
 | 16 | 128 | 72 | 248161/10000 | 541,073,472 |
+| 17 | 128 | 80 | 248161/10000 | 1,082,138,688 |
 
 For each fraction a/b the bound
 a B + 16 b (9B+8) < 2⁴⁶ with B=4·10⁷ applies
 before the determinant tests. The geometry checks
 cover 832 interpolation stencils. The counts include
-118,816, 393,232 and 524,296 unfolded branches respectively
-in the independent tests. Both caps times δ are
+118,816, 393,232, 524,296 and 1,048,584 unfolded branches
+respectively in the independent tests. At c=17 the
+[paired sweep](check_paired_center.cpp) stores one candidate
+table and rounds the relevant rows afresh in the final
+integer check. Eight small odd centers on each of the two
+paired grids reproduce the ordinary two-table iteration
+for four sweeps. Both caps times δ are
 below T. At 1023 and 1025 the same 288-ray search
 with 56 sweeps failed to certify 3102/125. These
 failures do not determine the sign of either comparison.
@@ -97,6 +103,9 @@ OMP_NUM_THREADS=1 /tmp/close129 --bounds129
 g++ -std=c++17 -O3 -march=native -ffp-contract=off -fopenmp check_two_centers.cpp -o /tmp/centers129
 OMP_NUM_THREADS=2 /tmp/centers129 --compare129
 OMP_NUM_THREADS=1 /tmp/centers129 --outer129
+g++ -std=c++17 -O3 -march=native -ffp-contract=off -fopenmp check_paired_center.cpp -o /tmp/paired129
+OMP_NUM_THREADS=3 /tmp/paired129 --sample
+OMP_NUM_THREADS=1 /tmp/paired129 --outer129
 g++ -std=c++17 -O2 check_high_sample.cpp -o /tmp/edges129
 /tmp/edges129 compare129
 python3 -B check_129_bounds.py
