@@ -1,0 +1,228 @@
+// Adaptive column comparison for the two closest candidates. See eighth_slope.md.
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <iostream>
+#include <numeric>
+#include <set>
+#include <string>
+#include <stdexcept>
+#include <utility>
+#include <vector>
+
+using Int=std::int64_t;
+constexpr Int scale=100000000;
+
+struct Form {
+    Int a,b,c; // a x^2 + 2 b x y + c y^2
+    Form operator+(Form z) const {return {a+z.a,b+z.b,c+z.c};}
+    Form operator-(Form z) const {return {a-z.a,b-z.b,c-z.c};}
+    Form operator*(Int k) const {return {a*k,b*k,c*k};}
+    Form push(int k) const {
+        return k ? Form{4*a,-2*(a+b),a+2*b+c} : Form{a+2*b+c,-2*(b+c),4*c};
+    }
+    bool positive() const {return a>0 && __int128(a)*c>__int128(b)*b;}
+};
+
+struct Edge {int l,r; Int u,v;};
+
+using namespace std;
+constexpr int m=768;
+
+
+vector<int> grid() {
+    // Positive half of the grid, from the seam through the diagonal.
+    vector<int> t={
+        0,4,8,12,16,18,20,24,28,32,36,40,44,48,52,56,60,64,
+        68,72,76,80,84,88,96,104,112,120,124,128,132,136,144,152,160,168,
+        176,184,192,200,208,216,224,228,232,236,240,244,248,252,256,260,264,268,
+        272,276,280,284,288,292,296,300,304,308,312,316,320,324,328,336,340,344,
+        348,352,356,360,364,368,372,376,380,384,388,392,396,400,404,408,412,416,
+        420,424,428,432,436,440,444,448,452,456,460,464,468,472,476,480,484,488,
+        492,496,500,504,508,512,516,520,524,528,532,536,540,544,548,552,556,560,
+        564,568,572,576,580,584,588,592,596,600,604,608,612,616,620,624,628,632,
+        636,640,644,648,652,656,660,664,668,672,676,680,684,688,692,696,700,704,
+        708,712,716,720,724,728,730,732,734,736,738,740,742,744,746,748,750,752,
+        754,756,758,760,762,764,766,767,768,769,770,772,774,776,778,780,782,784,
+        786,788,790,792,794,796,798,800,802,804,806,808,810,812,814,816,818,820,
+        822,824,826,828,830,832,834,836,838,840,842,844,846,848,850,852,854,856,
+        858,860,862,864,866,868,870,872,874,876,878,880,882,884,886,888,890,892,
+        894,896,898,900,902,904,906,908,910,912,914,916,918,920,922,924,926,928,
+        930,932,934,936,938,940,942,944,946,948,950,952,954,956,958,959,960,961,
+        962,964,966,968,970,972,974,976,978,980,982,984,986,988,990,992,994,996,
+        998,1000,1002,1004,1005,1006,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,
+        1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,
+        1038,1040,1042,1044,1046,1048,1050,1052,1053,1054,1055,1056,1057,1058,1060,1062,1064,1066,
+        1068,1070,1072,1074,1076,1078,1080,1082,1084,1086,1088,1090,1092,1094,1096,1098,1100,1102,
+        1104,1106,1108,1110,1112,1114,1116,1118,1120,1122,1124,1126,1128,1130,1132,1134,1136,1138,
+        1140,1142,1144,1146,1148,1150,1151,1152,1153,1154,1156,1158,1160,1162,1164,1166,1168,1170,
+        1172,1174,1176,1178,1180,1182,1184,1186,1188,1190,1192,1194,1196,1198,1200,1202,1204,1206,
+        1208,1210,1212,1214,1216,1218,1220,1222,1224,1228,1232,1236,1240,1244,1248,1252,1256,1260,
+        1264,1268,1272,1276,1280,1284,1288,1292,1296,1300,1304,1308,1312,1316,1320,1324,1328,1332,
+        1336,1340,1342,1344,1346,1348,1352,1356,1360,1364,1368,1372,1376,1380,1382,1384,1388,1392,
+        1396,1400,1404,1408,1412,1416,1420,1424,1428,1432,1436,1440,1444,1448,1452,1456,1460,1464,
+        1466,1468,1470,1472,1474,1476,1480,1484,1488,1492,1496,1498,1500,1502,1504,1508,1510,1512,
+        1514,1516,1518,1520,1522,1524,1526,1528,1530,1532,1534,1536};
+    for(int j=int(t.size())-2;j>0;--j) t.push_back(4*m-t[j]);
+    if(t.front()!=0 || t[t.size()/2]!=2*m) throw logic_error("grid");
+    for(int i=0;i<int(t.size());++i) {
+        int d=(i+1<int(t.size()) ? t[i+1] : 4*m)-t[i];
+        if(d<=0 || m%d || t[i]%d) throw logic_error("alignment");
+    }
+    return t;
+}
+
+template<int p> struct Probe {
+    static_assert(p==7 || p==43);
+    static constexpr int half=(p+1)/2;
+    static constexpr int num=p==7 ? 2583 : 8966, den=p==7 ? 104 : 361;
+    vector<int> t=grid();
+    int n=int(t.size()), pairs=n*(n+1)/2;
+    vector<array<Edge,3>> rows;
+    vector<Form> f;
+
+    Edge edge(int x,int y,int bound) const {
+        if (x+y<0 || (x+y==0 && x<0)) { x=-x; y=-y; }
+        int r=max(x,y);
+        if(r<=0 || r>bound*m) throw logic_error("edge radius");
+        int h=(x<y ? 3*r-x : r+y)*m;
+        int l=int(upper_bound(t.begin(),t.end(),h/r)-t.begin())-1;
+        if(l<0 || l>=n) throw logic_error("sector");
+        int d=(l+1<n ? t[l+1] : 4*m)-t[l], v=(h-r*t[l])/d;
+        if(v<0 || v>=r || r*t[l]+v*d!=h) throw logic_error("weight");
+        return {l,(l+1)%n,r-v,v};
+    }
+    Probe(): f(half*pairs,Form{scale,0,scale}) {
+        set<pair<int,int>> seen;
+        auto add=[&](int x,int y) {
+            if(x+y<0 || (x+y==0 && x<0)) { x=-x; y=-y; }
+            int d=gcd(x,y);
+            if(seen.emplace(x/d,y/d).second)
+                rows.push_back({edge(x,x-2*y,4),edge(y-2*x,y,4),edge(x,y,2)});
+        };
+        for(int i:t) add(i<2*m ? m : 3*m-i,i<2*m ? i-m : m);
+        if(int(rows.size())!=n) throw logic_error("mesh");
+        for(int i:t) {
+            int x=i<2*m ? m : 3*m-i,y=i<2*m ? i-m : m;
+            add(2*x,x-y);
+            add(y-x,2*y);
+        }
+    }
+    static int index(int x,int y) {
+        if(x>y) swap(x,y);
+        return y*(y+1)/2+x;
+    }
+    // Coordinates are (X,JY,Z). The first two slots are interchangeable.
+    Form eval(int c,Edge x,Edge y) const {
+        bool flip=c>=half;
+        if(flip) {
+            c=p-c;
+            x.l=x.l ? n-x.l : 0;
+            x.r=x.r ? n-x.r : 0;
+            y.l=y.l ? n-y.l : 0;
+            y.r=y.r ? n-y.r : 0;
+        }
+        auto a=f.data()+c*pairs;
+        Form z=(a[index(x.l,y.l)]*y.u + a[index(x.l,y.r)]*y.v)*x.u
+              +(a[index(x.r,y.l)]*y.u + a[index(x.r,y.r)]*y.v)*x.v;
+        return flip ? Form{z.c,z.b,z.a} : z;
+    }
+    // For i=0 the second digit is j, for i=1 it is 1-j.
+    // The J in the second coordinate exchanges these digits.
+    Form step(int c,int x,int y) const {
+        Form sum{};
+        for(int k:{0,1}) {
+            int j=(c+k)%2;
+            Form q=eval((c+j+p*k)/2,rows[x][0],rows[y][1-j])
+                  +eval((c-j+p*k)/2,rows[x][1],rows[y][j]);
+            sum=sum+q.push(k);
+        }
+        return sum;
+    }
+    void trial() {
+        vector<Form> g(f.size());
+        for(int it=0;it<48;++it) {
+            Int top=0;
+            #pragma omp parallel for reduction(max:top) schedule(dynamic)
+            for(int c=0;c<half;++c) for(int y=0;y<n;++y) for(int x=0;x<=y;++x) {
+                auto v=step(c,x,y);
+                g[c*pairs+index(x,y)]=v;
+                top=max({top,v.a,v.b,v.c,-v.a,-v.b,-v.c});
+            }
+            if(top<=0) throw logic_error("trial");
+            auto rescale=[=](Int v){return Int(__int128(v)*scale/top);};
+            #pragma omp parallel for
+            for(int i=0;i<int(g.size());++i) {
+                auto v=g[i];
+                f[i]={rescale(v.a),rescale(v.b),rescale(v.c)};
+            }
+            if(it%12==11) cout<<"trial "<<it+1<<" ratio "<<fixed<<double(top)/scale/m/m<<endl;
+        }
+    }
+    void correct() {
+        // Seek slack by using a slightly higher threshold for the pilot.
+        // No assumption about convergence is needed for verify().
+        constexpr Int unit=100000000;
+        int r=int(rows.size());
+        for(int sweep=0;sweep<12;++sweep) {
+            vector<Int> cuts(f.size());
+            Int failures=0,peak=0;
+            #pragma omp parallel for reduction(+:failures) reduction(max:peak) schedule(dynamic)
+            for(int c=0;c<half;++c) for(int y=0;y<r;++y) for(int x=0;x<=y;++x) {
+                Edge X=rows[x][2],Y=rows[y][2];
+                Form base=eval(c,X,Y)*6383,diff=step(c,x,y)*257-base;
+                if(diff.positive()) continue;
+                ++failures;
+                Int lo=0,hi=unit/2;
+                while(hi-lo>1) {
+                    Int j=(lo+hi)/2;
+                    auto gain=[=](Int v){return Int(__int128(v)*j/unit);};
+                    Form z{gain(base.a),gain(base.b),gain(base.c)};
+                    if((diff+z).positive()) hi=j;
+                    else lo=j;
+                }
+                peak=max(peak,hi);
+                auto mark=[&](int i,int j) {
+                    auto& a=cuts[c*pairs+index(i,j)];
+                    a=max(a,hi+3);
+                };
+                mark(X.l,Y.l);
+                if(Y.v) mark(X.l,Y.r);
+                if(X.v) mark(X.r,Y.l);
+                if(X.v && Y.v) mark(X.r,Y.r);
+            }
+            cout<<"sweep "<<sweep<<" failures "<<failures<<" peak "<<peak<<endl;
+            if(!failures) break;
+            #pragma omp parallel for
+            for(int i=0;i<int(f.size());++i) if(cuts[i]) {
+                Form z=f[i]*(unit-cuts[i]);
+                f[i]={z.a/unit,z.b/unit,z.c/unit};
+            }
+        }
+    }
+    // The edge sums for the parent and images are at most 2m and 4m.
+    // (4*8966+256*361)*m*m*scale < 2^63, also covering trial cuts.
+    void verify() const {
+        for(Form z:f)
+            if(!z.positive() || max({z.a,z.b,-z.b,z.c})>scale) throw logic_error("candidate");
+        int r=int(rows.size());
+        Int good=0;
+        #pragma omp parallel for reduction(+:good) schedule(dynamic)
+        for(int c=0;c<half;++c) for(int y=0;y<r;++y) for(int x=0;x<=y;++x) {
+            Form child=step(c,x,y), parent=eval(c,rows[x][2],rows[y][2]);
+            if((p==7 ? parent*num-child*den : child*den-parent*num).positive()) ++good;
+        }
+        if(good!=1LL*half*r*(r+1)/2) throw logic_error("comparison");
+        cout<<"R("<<p<<(p==7 ? ") < " : ") > ")<<num<<"/"<<den<<", "<<n<<" rays, "<<r<<" refined, "<<good<<" checks"<<endl;
+    }
+};
+
+int main() {
+    Probe<7> small;
+    small.trial();
+    small.verify();
+    Probe<43> op;
+    op.trial();
+    op.correct();
+    op.verify();
+}
