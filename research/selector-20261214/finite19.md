@@ -5,7 +5,7 @@ at widths 12 and 16, take all reduced positive odd pairs p,q≤N.
 The least N giving all 16,384 distinct scores in either model
 is **16,385**. In both models the last class to appear goes
 straight to second place. Every member of this class lies
-outside the first twenty true ranks at h=2.
+outside the first twenty-one true ranks at h=2.
 
 ## Exact ties
 
@@ -61,7 +61,8 @@ After choosing sign, every unit in that class has the form
 1+2¹⁵w with w odd. The [nonexact comparison](fourteenth_slope.md#ordinary-residues-and-the-first-endpoint-deviations)
 gives R≤24.815199 at w≠±1. The [exact comparisons](endpoint129.md)
 give R≤24.8161 at w=±1. The first eighteen rates and the
-two distinct rates at 1025 and 129 all exceed 24.8161.
+three distinct rates at 1025, 129 and 1023 all exceed 24.8161
+by the [sparse tests](sparse_endpoint.md).
 Thus this second-place prediction fails uniformly, even
 when every representative of the tied class is allowed.
 
@@ -92,8 +93,11 @@ All 20,353 other pairs in the table have R≤24.815834 by the
 [same delayed bounds](sixteenth_slope.md#what-the-finite-predictions-imply).
 These bounds also hold for every lift of the indicated keys,
 including the two new predictions at rank 19, apart from
-the exact centers. Thus neither model can predict a true
-winner at rank 19 or 20 in any box with N≥16383.
+the exact centers. Since R(1025)>R(129)>R(1023)>24.8162440,
+these finite deviations lie above at least 21 distinct
+exponents. **Both models miss all of ranks 19–21 in every
+box with N≥16383.** This deduction does not require the
+identification of the three global winners.
 
 ## Reproduction
 

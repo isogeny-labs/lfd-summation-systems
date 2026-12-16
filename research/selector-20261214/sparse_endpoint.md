@@ -2,7 +2,7 @@
 
 For h=2 the [sparse verifier](check_sparse_endpoint.cpp) gives
 
-    R(1023) < 248162656/10⁷ < 248162788/10⁷ < R(129),
+    248162440/10⁷ < R(1023) < 248162656/10⁷ < 248162788/10⁷ < R(129),
     R(129)  < 248163001/10⁷ < 248163505/10⁷ < R(1025) < 248163721/10⁷.
 
 Thus R(129)−R(1023)>132/10⁷ and R(1025)−R(129)>504/10⁷.
@@ -131,6 +131,7 @@ returned numerator is required.
 | Upper | 1023 | 80 | 0 | 822,542,336 | <24.8162656 |
 | Lower | 1025 | 72 | 30 | 4,836,898,989 | >24.8163505 |
 | Upper | 1025 | 80 | 0 | 824,148,864 | <24.8163721 |
+| Lower | 1023 | 80 | 30 | 4,827,470,336 | >24.8162440 |
 
 ```sh
 set -e
@@ -142,6 +143,7 @@ OMP_NUM_THREADS=2 /tmp/sparse --upper1023
 OMP_NUM_THREADS=2 /tmp/sparse --lower129
 OMP_NUM_THREADS=4 /tmp/sparse --lower1025
 OMP_NUM_THREADS=3 /tmp/sparse --upper1025
+OMP_NUM_THREADS=4 /tmp/sparse --lower1023
 ```
 
 The upper test at 1023 first ran in a separate driver.

@@ -67,26 +67,30 @@ Long image(const Word* f,Edge x,Edge y,Edge z) {
     return blend(x,linear(x.l),linear(x.r));
 }
 
-// The second lift of the signed class of 5 is the signed class of 123 mod 256.
-void ordinary5() {
-    for(int t=1;t<4096;t+=2)
-        require((t%128==5 || t%128==123)==
-                (t%256==123 || t%256==133 || t%256==5 || t%256==251));
-    Ordinary op(M,256,123);
-    require(op.states==128 && op.states*48*48*48==14155776);
+// For ±p modulo half, separate the first deviation from later ones.
+void ordinary_lift(int p,int half,int entries) {
+    int modulus=2*half,rep=half-p;
+    for(int t=1;t<4096;t+=2) {
+        bool early=t%modulus==rep || t%modulus==modulus-rep;
+        bool late=t%modulus==p || t%modulus==modulus-p;
+        require(!(early && late));
+        require((t%half==p || t%half==half-p)==(early || late));
+    }
+    Ordinary op(M,modulus,rep);
+    require(op.states==half && op.states*48*48*48==entries);
     vector<Word> f(op.states*op.U),out(f.size());
     for(Long i=0;i<f.size();++i) f[i]=Word((i*7919+i*i*17+23)%scale+1);
     op.apply(f.data(),out.data());
     Long branches=0;
-    for(int state=0;state<128;++state) {
+    for(int state=0;state<half;++state) {
         array<Long,M*M*M> best{};
         for(int b:{0,1}) {
             array<Long,M*M*M> sum{};
-            int target=state+128*b+256*7;
+            int target=state+half*b+modulus*7;
             for(int i:{0,1}) for(int j:{0,1}) for(int k:{0,1}) {
-                int raw=target-i+j+(123+256*3)*k;
+                int raw=target-i+j+(rep+modulus*3)*k;
                 if(raw%2) continue;
-                auto row=f.data()+(raw/2%128)*op.U;
+                auto row=f.data()+(raw/2%half)*op.U;
                 for(int x=0;x<M;++x) for(int y=0;y<M;++y) for(int z=0;z<M;++z)
                     sum[(x*M+y)*M+z]+=image(row,op.linear[i][x],op.linear[j][y],op.square[k][z]);
                 ++branches;
@@ -95,8 +99,8 @@ void ordinary5() {
         }
         for(int r=0;r<op.U;++r) require(out[state*op.U+r]==best[r]);
     }
-    require(branches==1024);
-    cout<<"123 mod 256, "<<branches<<" expanded branches, "<<f.size()
+    require(branches==8*Long(half));
+    cout<<rep<<" mod "<<modulus<<", "<<branches<<" expanded branches, "<<f.size()
         <<" integer maxima matched"<<endl;
 }
 
@@ -184,7 +188,9 @@ void run(int p,int q,int D,vector<Long> weights,int rays,Long production_size) {
 }
 }
 
-int main() {
+int main(int argc,char** argv) {
+    bool next=argc==2 && string(argv[1])=="--nineteenth";
+    require(argc==1 || next);
     array<int,6> counts{};
     for(int t=1;t<8192;t+=2) {
         auto pm=[&](int p,int q,int m){ return (q*t-p)%m==0 || (q*t+p)%m==0; };
@@ -207,9 +213,17 @@ int main() {
         }
         cout<<rays<<" rays, "<<4*rays<<" stencils checked"<<endl;
     }
+    if(next) {
+        run(63,1,8,{10000000,9900000},96,339738624);
+        ordinary_lift(11,512,56623104);
+        run(11,1,9,{10000000,9900000},96,474218496);
+        ordinary_lift(5,256,28311552);
+        run(5,1,8,{10000000,9859449,9947682,9911304},96,495452160);
+        return 0;
+    }
     run(9,1,6,{10000000,9910000},64,22020096);
     run(43,1,7,{10000000,9910000},64,56623104);
-    ordinary5();
+    ordinary_lift(5,128,14155776);
     run(5,1,7,{10000000,9859449,9947682,9911304},96,268959744);
     run(11,1,8,{10000000,9900000},96,247726080);
     run(1,3,9,{10000000,9876766,9948135,9928259},96,948436992);

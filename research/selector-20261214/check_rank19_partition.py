@@ -38,8 +38,14 @@ def residues():
     require(bad == expected.keys() and len(bad) == 64)
     require(Counter(expected.values()) == {5: 32, 11: 16, 63: 16})
     require(max(delayed[r] for r in delayed.keys()-bad) <= CAP)
+    require(384*96**3 == 339738624)
+    for r, p in expected.items():
+        if p == 63:
+            delayed[r] = 24812608
+    bad = {r for r, cost in delayed.items() if cost > CAP}
+    require(Counter(expected[r] for r in bad) == {5: 32, 11: 16})
     print(len(ordinary), "ordinary and", len(delayed)-len(bad), "delayed classes at cap")
-    print("delayed exceptions", Counter(expected.values()))
+    print("delayed exceptions", Counter(expected[r] for r in bad))
 
 
 def high():
@@ -57,12 +63,12 @@ def high():
                         "lift21": [11, 21], "second delay": [1, 7, 9, 15, 17, 23, 25, 31]})
     require(248162*104*10**7//(10000*2583) == 9991811)
     checks = 0
-    for depth, rays, size in ((3, 26, 14376960), (4, 22, 20725760)):
+    for depth, rays, size in ((3, 26, 14376960), (4, 22, 20725760), (4, 48, 96337920)):
         # The transfer uses 10 folded carry positions at D=8 and L=5.
         states = 16*10*16*(2 << depth)
         require(states*rays*(rays+1)//2 == size)
         checks += 4*size
-    require(checks == 140410880)
+    require(checks == 525762560)
     print(classes, checks, "new high comparisons")
 
 
@@ -72,9 +78,11 @@ def gaps():
     require(lower127/outside == F(2060060000, 2060050869) > F(206006000000, 206005925301))
     require(max(248165120, 248163721, 248159590) < outside*10**7)
     require(max(24815982, 24815199, 24816100, 24816000, 24815000, 24800000) <= CAP)
-    require(CAP*10 < 248162656 < 248162788 < 248163001 < 248163505 < 248163721)
+    require(CAP*10 < 248162440 < 248162656 < 248162788 < 248163001 < 248163505 < 248163721)
     require(513*1792*1793//2 == 824148864)
-    for num, den in ((248163505, 248163001), (248162788, 248162656)):
+    require(512*4342*4343//2 == 4827470336)
+    require(24815834 < 24816100 and F(248162440, CAP*10) == F(6204061, 6204050))
+    for num, den in ((248163505, 248163001), (248162788, 248162656), (248162440, CAP*10)):
         print("restricted gap ratio", F(num, den))
 
 
