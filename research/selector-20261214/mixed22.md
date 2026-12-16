@@ -17,6 +17,8 @@ on 384 rays. Write b and d for the respective polygon norms,
 W_b and W_d for the [edge weights](fine_trace.md#a-polygon-for-the-linear-slots),
 and K_b and K_d for their Gram matrices at the same width c.
 The quadratic weight V uses the same J in both cases.
+Use c≥6 for the joint comparison. The [frame verifier](check_trace_frame.py)
+checks convexity of both polygons on the respective candidates.
 
 Put u=max d(X) over b-unit vertices and v=max b(Y) over
 d-unit vertices. Then d≤u b and b≤v d by convexity. For
