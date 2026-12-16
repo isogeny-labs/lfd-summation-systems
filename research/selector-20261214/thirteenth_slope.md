@@ -9,8 +9,13 @@ powers of two into the real octave when writing the slope.
 Since R=G·2^(−d), larger R means smaller exponent.
 The [twelfth theorem](twelfth_slope.md) places 31/16 and
 85/64 outside the first twelve. Thus 31/16 is a genuine
-counterexample, regardless of whether thirteenth place
-is attained on the full octave.
+counterexample.
+
+**Full-octave existence theorem.** The [thirteenth value is
+attained](attainment.md) by finitely many rational slopes and
+has a uniform positive gap to the next larger exponents.
+The proof gives converging upper and lower bounds for its
+rate. Whether 31/16 wins on the full octave remains open.
 
 **Finite set theorem.** On the 850,105 reduced positive odd
 pairs p,q≤2047 the thirteenth distinct minimum of the
@@ -441,29 +446,19 @@ python3 -B check_restricted_blocks.py
 ```
 
 The [earlier commands](eleventh_slope.md#reproduction-and-handoff)
-reproduce the retained bounds. For a global theorem, settle
-the remaining endpoint family against 31/16. See the
-[limit proof and checks](endpoint_limits.md#reproduction-and-remaining-comparison)
-and the [uniform test](endpoint_rows.md#a-sufficient-test-uniform-in-the-odd-multiplier).
-The [refined trace](fine_trace.md#reproduction) settles
-the limiting comparison and the two exact tails from 9500.
-The [agreement estimate](agreement.md) and
-[entropy tests](parallel_trace.md#reproduction) handle further
-multipliers that need not have small height. For earlier
-delays, reduce the finite boundary factor or use a different
-test. The [dual bound](trace_obstruction.md) proves
-√t₂ > 24.82364 > R(31).
-The [second moment cap](collision.md) reduces possible
-accumulation points to rational units u with √P(u)≥3500/141.
-The compact set of these units need not be finite just
-because the maximizers of P are finite. For the remaining
-rational units, try the [weighted comparisons](holder_moments.md)
-at larger widths or prove a sharper bound on their limits.
-For ±1 use 1.02<k<65, or 1.02<k<25 for constant weights.
-For all multipliers at once, seek B_d < (3500/141)^d in
-the uniform test or use the [affine operator bounds](affine_perron.md).
-For the latter, it suffices to cover odd residues by tests of
-possibly different widths. Another route is to bound the
-affine loss by a subexponential factor, since Λ<3500/141.
-The finite delays before any resulting cutoff still need
-separate bounds.
+reproduce the retained bounds. For later extensions run the
+[three-window](three_windows.md#reproduction), [twisted
+trace](twisted_trace.md#reproduction), [effective delay](effective_delays.md#reproduction)
+and [attainment](attainment.md#finite-checks) checks.
+
+**Remaining comparison.** Compare the compact set E in the
+[attainment theorem](attainment.md) with 31/16. For exact
+w=±1 the open range is c=15 through 9030. For other w start
+at c=14. From c=5504 apply the lattice test first. From
+c=1,900,000 only exact rational multipliers of bounded height
+can remain, and c≥230,000,000 is settled unconditionally.
+No further limit comparison is needed. An efficient finite
+test still needs to reduce the boundary losses or control
+intermediate delays directly. The [second trace](trace_obstruction.md)
+and [eight-change](exact_obstruction.md) obstructions limit
+two possible approaches.
