@@ -72,8 +72,11 @@ and v₂(w−σ)−c tends to infinity for one sign σ.
 The [three-window bound](three_windows.md) covers **all**
 relative speeds of approach to a rational unit when the
 multiplier differs from its limit. It reduces arbitrarily late
-deviations to eleven fixed-multiplier comparisons. The
-comparison with R(31) for the full family remains open.
+deviations to eleven fixed-multiplier comparisons.
+The [twisted trace certificates](twisted_trace.md) settle
+all eleven. This gives a uniform strict gap for **all sufficiently
+late deviations**, with no height restriction. Intermediate
+delays remain open.
 
 ## Exact comparisons at 31 and 33
 

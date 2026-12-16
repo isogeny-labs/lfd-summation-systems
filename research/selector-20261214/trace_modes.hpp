@@ -1,4 +1,4 @@
-// Shared local checks and fixed-point contractions for both trace tests.
+// Shared local checks and fixed-point contractions for the trace tests.
 // All fixed-point arrays use unit 1/S.
 #pragma once
 #include <algorithm>
@@ -25,7 +25,12 @@ constexpr I alpha=1016505976, linear=3104076257572220;
 constexpr int n=64;
 constexpr I alpha=1016481678, linear=3104218227018166;
 #endif
-constexpr int r=32, d=3*r, k=4*r, D=3*n*(n+1)/2;
+#ifdef TWISTED_TRACE
+constexpr int first=0;
+#else
+constexpr int first=-1;
+#endif
+constexpr int r=32, d=3*r, k=(3-first)*r, D=(2-first)*n*(n+1)/2;
 constexpr I unit = 1000000000000000;
 constexpr I quadratic = 5123105626;
 constexpr W sq(W x){ return x*x; }
@@ -86,24 +91,25 @@ void mesh(const Vec& ticks,const Vec& h){
 }
 int row(int s,int i,int j){
     if(i<j)swap(i,j);
-    return (1+s)*n*(n+1)/2+i*(i+1)/2+j;
+    return (s-first)*n*(n+1)/2+i*(i+1)/2+j;
 }
 // Each exact M weight differs from its downward truncation by <1/S.
 void fits(const Vec& F,const Vec& Z,const Vec& R,const Vec& Zh,const Vec& L){
-    for(int s=-1;s<=1;s++)for(int i=0;i<n;i++)for(int j=0;j<=i;j++){
+    for(int s=first;s<=1;s++)for(int i=0;i<n;i++)for(int j=0;j<=i;j++){
         int a=row(s,i,j);
         I h=F[a*r];
         CHECK(h>S*97/100 && h<S*102/100);
         CHECK(small(&Z[a*k],k,sq(S+S/100000)));
         CHECK(small(&Zh[a*(r-1)],r-1,sq(S+S/100000)));
-        for(int block=0;block<=4;block++){
-            // 0 = parent, 1..3 = images for -1,0,+1, 4 = parent tail.
+        constexpr int tail=k/r;
+        for(int block=0;block<=tail;block++){
+            // 0 = parent, then images for digits first through 1, then parent tail.
             array<W,r> sum{};
-            if(block==0 || block==4){
+            if(block==0 || block==tail){
                 for(int t=0;t<r;t++)sum[t]=W(S)*F[a*r+t];
             }else for(int u:{0,1}){
-                int b=s+block-1-u, v=(b+4)%2, c=(b-v)/2;
-                CHECK(-1<=c && c<=1);
+                int b=s+block+first-u, v=(b+4)%2, c=(b-v)/2;
+                CHECK(first<=c && c<=1);
                 for(auto& l:arcs[u][i])for(auto& m:arcs[v][j]){
                     Big z=(Big(2)*S*l.num*m.num)/(l.den*m.den);
                     CHECK(z>=0 && z<4*S);
@@ -117,9 +123,9 @@ void fits(const Vec& F,const Vec& Z,const Vec& R,const Vec& Zh,const Vec& L){
                 CHECK(-25*S<val && val<25*S);
                 budget-=sq(val);
                 CHECK(budget>=0);
-                if(block==4 && t==0)continue;
+                if(block==tail && t==0)continue;
                 W fit=0;
-                if(block==4){
+                if(block==tail){
                     for(int l=0;l<r-1;l++)fit+=W(Zh[a*(r-1)+l])*L[l*(r-1)+t-1];
                 }else{
                     for(int l=0;l<k;l++)fit+=W(Z[a*k+l])*R[l*k+block*r+t];
