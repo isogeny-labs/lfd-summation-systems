@@ -1,4 +1,4 @@
-// Optimized rays for the fourth through seventh comparisons. See fourth_slope.md.
+// Optimized rays for the fourth through eighth comparisons. See fourth_slope.md.
 // The generating iterations use floats. Only integer upper tests can pass.
 #include <algorithm>
 #include <array>
@@ -40,6 +40,9 @@ Grid nodes(int count,bool refined) {
     case 64: return {{
         0,77,115,136,180,216,241,270,285,300,318,338,360,380,394,405,420,432,440,450,462,480,500,518,540,560,577,600,614,630,652,680,720}, {
         0,40,77,120,154,180,216,240,273,288,315,339,349,360,370,381,396,420,440,450,470,480,500,522,540,560,576,600,617,648,678,700,720}};
+    case 96: return {{
+        0,60,102,120,147,180,210,236,253,270,277,288,298,313,324,331,341,344,360,374,377,390,397,406,413,422,432,442,450,457,466,480,495,508,514,525,540,556,573,585,600,615,628,646,660,670,687,690,720}, {
+        0,28,58,98,120,152,180,206,240,270,288,294,308,322,331,344,353,360,367,374,385,391,400,412,423,432,441,450,456,466,473,480,487,495,506,514,527,540,554,576,600,617,624,640,658,670,691,706,720}};
     case 72: return {{
         0,1,2,77,78,80,135,144,160,180,202,216,245,258,273,300,318,338,360,380,400,420,440,461,480,500,520,540,560,580,600,630,640,652,680,681,720}, {
         0,1,62,72,80,120,140,144,160,180,206,221,240,273,288,300,315,341,360,380,396,420,440,463,480,500,522,540,560,576,600,617,630,648,680,686,720}};
@@ -66,7 +69,7 @@ vector<Edge> build(vector<int> indices,int bit,bool squared) {
         rays.push_back({x,y,l});
     }
     int m=int(indices.size())-1;
-    if (m>72) throw logic_error("grid size");
+    if (m>96) throw logic_error("grid size");
     vector<Edge> result;
     for (int i=0;i<m;++i) {
         auto [x,y,l]=rays[i];
@@ -615,10 +618,67 @@ void remaining(int rank,Long cap) {
     check(Delayed(1,3,8,{10000000,9897000},sixth?64:48),46,cap);
 }
 
-#ifndef SELECTOR_SMALL_TEST
+void eighth_base() {
+    constexpr Long cap=24836538;
+    auto test=[](int m,int r,int rays,int steps) {
+        cout<<r<<" mod "<<m<<flush;
+        check(Ordinary(rays,m,r),steps,cap);
+    };
+    for(int r:{25,27}) test(64,r,36,32);
+    for(int r:{13,19}) test(64,r,48,40);
+    test(64,23,64,40);
+    for(int r:{49,61}) test(128,r,36,32);
+    test(128,59,48,36);
+    for(int r:{29,35,47,55,57}) test(128,r,48,40);
+    for(int r:{31,33}) test(128,r,64,40);
+    test(128,9,96,40);
+    test(256,125,36,36);
+    for(int r:{111,113}) test(256,r,48,38);
+    for(int r:{63,65}) test(256,r,64,40);
+    test(256,127,96,40);
+    test(512,85,64,40);
+    test(512,255,96,40);
+
+    cout<<"delay 5"<<flush;
+    check(Delayed(5,1,6,{10000000,9859449,9947682,9911304},48),40,cap);
+    cout<<"delay 1/3"<<flush;
+    check(Delayed(1,3,8,{10000000,9897916,9956819,9940841},64),46,cap);
+    cout<<"delay 7"<<flush;
+    check(Delayed(7,1,6,{10000000,9900000},64),40,cap);
+    cout<<"delay 11"<<flush;
+    check(Delayed(11,1,5,{10000000,9900000},64),40,cap);
+    cout<<"delay 21"<<flush;
+    check(Delayed(21,1,6,{10000000,9900000}),32,cap);
+    for(int p:{15,17,43}) {
+        cout<<"delay "<<p<<flush;
+        check(Delayed(p,1,7,{10000000,9900000}),p==43 ? 40 : 38,cap);
+    }
+}
+
+void eighth_three() {
+    cout<<"delay 3"<<flush;
+    check(Delayed(3,1,7,{
+        10000000,9779693,9896844,9881628,9940830,9837904,9935473,9843208,
+        9974495,9804700,9920097,9858465,9955657,9823253,9924572,9854020},64),42,24836538);
+}
+
+#if !defined(SELECTOR_SMALL_TEST) && !defined(SELECTOR_QUADRATIC)
 int main(int argc,char** argv) {
     string mode=argc==1 ? "all" : argv[1];
     if (argc==2) {
+        if (mode=="--eighth-lifts") {
+            check(Ordinary(64,1024,511),44,24836538);
+            check(Ordinary(64,2048,1023),46,24836538);
+            return 0;
+        }
+        if (mode=="--eighth-base") {
+            eighth_base();
+            return 0;
+        }
+        if (mode=="--eighth-three") {
+            eighth_three();
+            return 0;
+        }
         if (mode=="--seventh-linked") {
             Folded().check(72,24847000);
             return 0;
@@ -640,7 +700,7 @@ int main(int argc,char** argv) {
         }
     }
     if (argc>2 || (mode!="all" && mode!="one" && mode!="other" && mode!="ordinary"))
-        throw logic_error("use one, other, ordinary, all, --fifth, --sixth, --seventh-linked or --seventh-base");
+        throw logic_error("use one, other, ordinary, all, --fifth, --sixth, --seventh-linked --seventh-base, --eighth-base, --eighth-lifts or --eighth-three");
     if (mode=="all" || mode=="one") one();
     if (mode=="all" || mode=="other") other();
     if (mode=="all" || mode=="ordinary") ordinary();

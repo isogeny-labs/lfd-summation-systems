@@ -21,7 +21,7 @@ The new comparison gives
 All other rates in the finite set outside the first seven
 are below 149/6 by the row tests below. The gap follows from
 (8966/361)/(2583/104)=932464/932463. This also puts 7/4 ninth
-in this set. Comparison with arbitrary larger odd parts is open.
+in this set. The global comparison is reduced to two odd residue classes below.
 
 ## Two-sided comparisons
 
@@ -154,6 +154,78 @@ coefficients 149 and 6 allow 30 times the scale while testing
 a stricter bound. Failure of the first trial alone gives no
 lower bound for R(29/47).
 
+## A partition at the new threshold
+
+For odd 2-adic units we use the [low-bit recurrence](reverse.md#the-exact-recurrence).
+Write T for its target, i,j,k for the digits, and X,Y,Z for
+the columns. Use the [ordinary test](reverse.md#three-residue-tests)
+and the [common delayed test](fourth_slope.md#a-common-delayed-test)
+with the new parameters below. In both, the [adaptive checker](check_adaptive.cpp)
+enforces 24.836538, strictly below 2583/104. The [integer
+bounds](fourth_slope.md#integer-bounds-for-nonuniform-meshes)
+on the stencils are unchanged. The 96-ray lists are on the same
+square and the same coefficient-sum checks apply.
+
+### Ordinary residues
+
+Each representative includes its negative. Every lift of that
+residue is covered, using the same choice of target lift for the
+four branches in a sum.
+
+| Modulus | Representatives | Rays per slot | Steps |
+|---:|---|---:|---:|
+| 64 | 25,27 | 36 | 32 |
+| 64 | 13,19 | 48 | 40 |
+| 64 | 23 | 64 | 40 |
+| 128 | 49,61 | 36 | 32 |
+| 128 | 59 | 48 | 36 |
+| 128 | 29,35,47,55,57 | 48 | 40 |
+| 128 | 31,33 | 64 | 40 |
+| 128 | 9 | 96 | 40 |
+| 256 | 125 | 36 | 36 |
+| 256 | 111,113 | 48 | 38 |
+| 256 | 63,65 | 64 | 40 |
+| 256 | 127 | 96 | 40 |
+| 512 | 85 | 64 | 40 |
+| 512 | 255 | 96 | 40 |
+| 1,024 | 511 | 64 | 44 |
+| 2,048 | 1023 | 64 | 46 |
+
+The largest ordinary upper bound in the reference run was
+24.836334 at ±47 modulo 128. The last two tests cover first
+differences from ±1 at c=9 and c=10. They returned 24.831059
+and 24.831548 respectively.
+
+### Delayed residues
+
+After choosing sign write qr=p+2^c w with w odd and c>D
+finite. Use L consecutive changes in the shift weight. The
+arrays W for L>1 are listed in `eighth_base` and `eighth_three`.
+For L=1 use (10000000,9900000).
+
+| p/q | D | L | Rays per slot | Steps | Reference upper |
+|---|---:|---:|---:|---:|---:|
+| 3 | 7 | 4 | 64 | 42 | 24.831036 |
+| 5 | 6 | 2 | 48 | 40 | 24.829990 |
+| 1/3 | 8 | 2 | 64 | 46 | 24.834095 |
+| 7 | 6 | 1 | 64 | 40 | 24.835581 |
+| 11 | 5 | 1 | 64 | 40 | 24.826790 |
+| 21 | 6 | 1 | 48 | 32 | 24.827263 |
+| 15 | 7 | 1 | 48 | 38 | 24.823946 |
+| 17 | 7 | 1 | 48 | 38 | 24.816993 |
+| 43 | 7 | 1 | 48 | 40 | 24.833688 |
+
+At 3 the previous L=3 weights on 96 rays gave 24.837014,
+which missed the new threshold. The L=4 test verifies
+402,653,184 entries. At 43 the test covers every deviation
+in the old ordinary class ±43 modulo 256. Among the exact
+centers, 7 and 1/3 are bounded by the finite comparisons.
+The others belong to the first eight.
+
+These ordinary and delayed families account for 790 and 232
+of the 1,024 odd residues modulo 2,048, including the centers
+in their respective families. The remaining two are ±1 modulo 2,048.
+
 ## Finite examples and handoff
 
 Use a C++17 compiler supporting signed 128-bit integers and
@@ -163,11 +235,16 @@ Python 3.9 or later. OpenMP is optional.
 g++ -std=c++17 -O3 check_column_order.cpp -o /tmp/check_column_order
 g++ -std=c++17 -O3 -march=native -fopenmp check_minimizer.cpp -o /tmp/check_minimizer
 g++ -std=c++17 -O3 -march=native -fopenmp check_close.cpp -o /tmp/check_close
+g++ -std=c++17 -O3 -march=native -fopenmp check_adaptive.cpp -o /tmp/check_adaptive
 /tmp/check_column_order --eighth
 OMP_NUM_THREADS=4 /tmp/check_close
 python3 check_close_states.py
 OMP_NUM_THREADS=4 /tmp/check_minimizer --eighth
 python3 check_eighth_states.py
+python3 check_eighth_classes.py
+OMP_NUM_THREADS=3 /tmp/check_adaptive --eighth-base
+OMP_NUM_THREADS=3 /tmp/check_adaptive --eighth-three
+OMP_NUM_THREADS=1 /tmp/check_adaptive --eighth-lifts
 ```
 
 The [finite checks](check_eighth_states.py) compare depth-16
@@ -194,9 +271,17 @@ all targets and ordered pairs. Three evaluation vectors recover
 the full quadratic including its mixed term. The integer cone
 tests above establish the ordering at infinite depth.
 
-For a global result it suffices to bound R by 2583/104 outside
-the first eight centers. The [seventh proof](seventh_slope.md)
-only gives 24.847 there. Test ordinary lifts and every finite
-first difference from the centers, including ±43, at a lower
-threshold. No failure of a relaxed upper test by itself implies
-a counterexample.
+The [class checks](check_eighth_classes.py) partition all
+odd residues modulo 2,048. They test 1,184,256 raw transitions
+for the nine delayed families in the table. They also check the
+proposed D=10, L=6 linked shift at 1 on 6,094,848 examples
+using c=11 through 15. This last check establishes consistency
+of the transitions on these examples only.
+
+The exponent gap above 43/32 now holds on the open octave
+outside the listed exceptions, except possibly when the odd
+parts give r≡±1 modulo 2,048. For irrational slopes use d=1
+and G/2<24.8. For the remaining family the unresolved rate
+test is R(1+2^c w)≤2583/104 for every finite c≥11 and w odd.
+The shift must handle arbitrarily late deviations. A numerical
+iteration alone cannot establish this.
