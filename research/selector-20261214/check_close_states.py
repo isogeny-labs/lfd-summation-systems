@@ -120,6 +120,16 @@ if __name__ == "__main__":
     count, refined, _ = geometry(768, [int(a) for a in data.split(",")])
     require((count, len(refined)) == (1066, 2490))
     print(count, "base rays and", len(refined), "refined directions checked")
+    ticks = [int(a) for a in data.split(",")]
+    dense = []
+    for x, y in zip(ticks, ticks[1:]):
+        dense.append(x)
+        if y - x > 1:
+            require((x+y) % 2 == 0)
+            dense.append((x+y)//2)
+    count, refined, _ = geometry(768, dense + ticks[-1:])
+    require((count, len(refined)) == (2032, 4796))
+    print(count, "subdivided rays and", len(refined), "refined directions checked")
     for m, r in ((96, 940), (132, 1286)):
         count, refined, _ = geometry(m, list(range(2*m+1)))
         require((count, len(refined)) == (4*m, r))

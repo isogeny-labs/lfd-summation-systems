@@ -72,7 +72,7 @@ vector<int> grid() {
     return t;
 }
 
-template<int p,int radius=768> struct Probe {
+template<int p,int radius=768,bool split=false> struct Probe {
     static_assert(radius>0 && radius<=768);
     static constexpr int m=radius;
     static_assert(p==7 || p==43 || p==63 || p==65 || p==9 || p==85);
@@ -83,7 +83,20 @@ template<int p,int radius=768> struct Probe {
         iota(ticks.begin(),ticks.end(),0);
         return ticks;
     }
-    vector<int> t=directions();
+    static vector<int> refined_grid() {
+        auto ticks=directions();
+        vector<int> g;
+        for(int i=0;i<int(ticks.size());i++) {
+            int x=ticks[i],y=i+1<int(ticks.size()) ? ticks[i+1] : 4*m;
+            g.push_back(x);
+            if(y-x>1) {
+                if((y-x)%2) throw logic_error("odd interval");
+                g.push_back((x+y)/2);
+            }
+        }
+        return g;
+    }
+    vector<int> t=split ? refined_grid() : directions();
     int n=int(t.size()), pairs=n*(n+1)/2;
     vector<array<Edge,3>> rows;
     vector<Form> f;
@@ -145,6 +158,25 @@ template<int p,int radius=768> struct Probe {
             sum=sum+q.push(k);
         }
         return sum;
+    }
+    void prolong(const vector<Form>& input) {
+        auto ticks=directions();
+        int a=ticks.size(),stride=a*(a+1)/2;
+        if(input.size()!=size_t(stride)*half) throw logic_error("coarse size");
+        vector<Edge> es;
+        for(int t0:t) {
+            int i=upper_bound(ticks.begin(),ticks.end(),t0)-ticks.begin()-1;
+            int r=ticks[i]<t0;
+            es.push_back({i,(i+1)%a,2-r,r});
+        }
+        #pragma omp parallel for
+        for(int c=0;c<half;++c)for(int y=0;y<n;++y)for(int x=0;x<=y;++x){
+            Edge X=es[x],Y=es[y];
+            auto b=&input[c*stride];
+            Form v=(b[index(X.l,Y.l)]*Y.u+b[index(X.l,Y.r)]*Y.v)*X.u+
+                   (b[index(X.r,Y.l)]*Y.u+b[index(X.r,Y.r)]*Y.v)*X.v;
+            f[c*pairs+index(x,y)]={v.a/4,v.b/4,v.c/4};
+        }
     }
     void trial(int steps=48) {
         vector<Form> g(f.size());
@@ -210,9 +242,10 @@ template<int p,int radius=768> struct Probe {
         }
     }
     // The edge sums for the parent and images are at most 2m and 4m.
-    // (4*8966+256*361)*m*m*scale < 2^63, also covering trial cuts.
+    // Form the scaled difference in 128 bits, checking that it fits
+    // in 64 bits before using the signed 128-bit determinant test.
     void verify(bool lower,int num,int den) const {
-        if(num<=0 || num>8966 || den<=0 || den>361) throw logic_error("comparison parameters");
+        if(num<=0 || num>248283 || den<=0 || den>10000) throw logic_error("comparison parameters");
         for(Form z:f)
             if(!z.positive() || max({z.a,z.b,-z.b,z.c})>scale) throw logic_error("candidate");
         int r=int(rows.size());
@@ -220,7 +253,13 @@ template<int p,int radius=768> struct Probe {
         #pragma omp parallel for reduction(+:good) schedule(dynamic)
         for(int c=0;c<half;++c) for(int y=0;y<r;++y) for(int x=0;x<=y;++x) {
             Form child=step(c,x,y), parent=eval(c,rows[x][2],rows[y][2]);
-            if((lower ? child*den-parent*num : parent*num-child*den).positive()) ++good;
+            auto diff=[&](Int u,Int v) {
+                __int128 a=__int128(u)*den-__int128(v)*num;
+                if(!lower)a=-a;
+                if(a<=-(__int128(1)<<63)||a>=(__int128(1)<<63)) throw logic_error("diff");
+                return Int(a);
+            };
+            if(Form{diff(child.a,parent.a),diff(child.b,parent.b),diff(child.c,parent.c)}.positive()) ++good;
         }
         if(good!=1LL*half*r*(r+1)/2) throw logic_error("comparison");
         cout<<"R("<<p<<(lower ? ") > " : ") < ")<<num<<"/"<<den<<", "<<n<<" rays, "<<r<<" refined, "<<good<<" checks"<<endl;
@@ -239,7 +278,22 @@ void bounds(int steps,int hi,int hi_den,int pilot,int pilot_den,int sweeps,int l
     op.verify(true,lo,lo_den);
 }
 
+void sharpen63() {
+    constexpr int p=63;
+    Probe<p> coarse;
+    coarse.trial(60);
+    Probe<p,768,true> fine;
+    fine.prolong(coarse.f);
+    vector<Form>().swap(coarse.f);
+    fine.trial(28);
+    fine.verify(false,248283,10000);
+}
+
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--sharpen") {
+        sharpen63();
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--tenth") {
         bounds<9,132>(48,1912,77,1465,59,15,1316,53);
         bounds<85,96>(48,422,17,695,28,7,273,11);
@@ -247,7 +301,7 @@ int main(int argc,char** argv) {
         bounds<65>(60,3327,134,0,0,0,720,29);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments or --tenth");
+    if(argc!=1) throw logic_error("use no arguments, --tenth or --sharpen");
     bounds<7>(48,2583,104,2583,104,12,1366,55);
     Probe<43> op;
     op.trial();

@@ -1,0 +1,29 @@
+// Additional upper comparisons after the ninth proof. See tenth_slope.md.
+#define SELECTOR_QUADRATIC
+#include "check_adaptive.cpp"
+
+int main(int argc,char** argv) {
+    constexpr Long cap=24830100;
+    if(argc==2 && string(argv[1])=="--centers") {
+        for(int p:{63,65}) {
+            cout<<"delay "<<p<<" D 7"<<flush;
+            check(Delayed(p,1,7,{10000000,9900000},96),44,cap);
+        }
+        return 0;
+    }
+    if(argc!=1) throw logic_error("use no arguments or --centers");
+    auto ordinary=[](int modulus,int p,int rays) {
+        cout<<p<<" mod "<<modulus<<" rays "<<rays<<flush;
+        check(Ordinary(rays,modulus,p),44,cap);
+    };
+    ordinary(64,13,64);
+    ordinary(64,19,64);
+    ordinary(64,23,96);
+    ordinary(128,49,48);
+    ordinary(128,47,96);
+    ordinary(128,33,96);
+    cout<<"delay 9"<<flush;
+    check(Delayed(9,1,6,{10000000,9900000},96),44,cap);
+    cout<<"delay 43"<<flush;
+    check(Delayed(43,1,7,{10000000,9900000},96),44,cap);
+}

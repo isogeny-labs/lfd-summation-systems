@@ -13,10 +13,10 @@ R(p/q)=G 2^(−d(p/q)). The following are strict rational bounds.
 |---:|---:|---:|
 | 9 | 1316/53 | 1912/77 |
 | 65 | 720/29 | 3327/134 |
-| 63 | 720/29 | 8243/332 |
+| 63 | 720/29 | 248283/10000 |
 | 85 | 273/11 | 422/17 |
 
-Indeed 422/17 < 720/29 and both 3327/134 and 8243/332
+Indeed 422/17 < 720/29 and both 3327/134 and 248283/10000
 are below 1316/53. The intervals for 63 and 65 overlap.
 Since the ninth theorem already places all four outside
 the first nine, none of the three defeated candidates can
@@ -65,6 +65,26 @@ gain of half the parent term, the corresponding bound
 (6·6383+256·257)·768²·10⁸ is below 2⁶³. Rescaling products,
 the trial gain and determinant tests use signed 128 bits.
 
+### Sharper upper comparison for 63
+
+The preceding tests give R(63)<8243/332. To lower the bound
+to 248283/10000, bisect each interval wider than one tick
+in the adaptive grid. The widths are 1, 2, 4 and 8, so each
+new width still divides m and its left endpoint. This also
+preserves the reflection symmetry. There are 2,032 base rays
+and 4,796 refined directions after adding the two inverse images.
+
+Initialize the new table from the preceding 60-step candidate
+by averaging at the inserted midpoints in each linear slot,
+truncating the signed coefficients after both slots. Run 28
+more iterations. Only the independent final check matters.
+It verifies positivity of 248283 f−10000 Bf in all 368,102,592
+comparisons. For this larger multiplier the verifier computes
+each scaled difference in signed 128-bit arithmetic, bounded
+in magnitude by (4·248283+256·10000)·768²·10⁸ < 2⁶⁸.
+Each result is checked to fit in signed 64 bits before the
+128-bit determinant test.
+
 ## Exhaustive finite examples through 255
 
 The [finite scan](check_tenth_ranks.cpp) enumerates all 13,231
@@ -101,24 +121,98 @@ In particular even the proven eighth and ninth positions
 are displaced in the entry model. This scan does not give
 infinite-depth enclosures for all 13,231 pairs.
 
+## Partial uniform comparison
+
+Set the new cap to 24.8301, strictly below 1316/53. Reuse
+the [ninth partition](ninth_slope.md#the-smaller-cap) and
+the actual printed bounds in `check_ninth_bounds.py`.
+Retain the ordinary representatives 25,27 modulo 64,
+29,31,35,55,57,59,61 modulo 128, 111,113,125 modulo 256 and
+85 modulo 512. Keep the delayed comparisons at 5, 11, 15,
+17 and 21. Their largest printed bound together with these
+ordinary tests was 24.829990 at 5.
+
+The [additional tests](check_tenth_classes.cpp) use 44
+iterations and the same integer acceptance rule. Include
+each representative's negative. Each ordinary test covers
+all lifts, and each delayed test covers r=±(p+2^c w) for
+all odd w and finite c>D. At all new delayed centers use the
+single-change weight array (10000000,9900000).
+
+| Test | Rays per slot | Upper bound |
+|---|---:|---:|
+| 13 mod 64 | 64 | 24.823635 |
+| 19 mod 64 | 64 | 24.822124 |
+| 23 mod 64 | 96 | 24.828443 |
+| 49 mod 128 | 48 | 24.819075 |
+| 47 mod 128 | 96 | 24.822882 |
+| 33 mod 128 | 96 | 24.829888 |
+| Delayed 9, D=6 | 96 | 24.818991 |
+| Delayed 43, D=7 | 96 | 24.818271 |
+| Delayed 63, D=7 | 96 | 24.820352 |
+| Delayed 65, D=7 | 96 | 24.823504 |
+
+In particular the previous ordinary class at 9 modulo 128
+splits into the exact center and all deviations covered by
+the new shift. For the classes at 63 and 65 modulo 256,
+the delayed tests bound every finite deviation. The direct
+column comparisons bound the exact centers by less than
+24.8301. Thus on the covered classes, outside the first nine
+and 9/8,
+
+    d(a) > d(9/8) + log₂((1316/53)/24.8301).
+
+The [partition check](check_tenth_classes.py) counts 696
+ordinary and 240 delayed residues modulo 2,048, counting
+the centers in their classes. The 88 pending residues
+are precisely the following families up to sign.
+
+* 1, 3 or 127 modulo 256
+* 7 modulo 128
+* 3r congruent to 1 modulo 512
+
+Among the 13,231 pairs through 255, 1,061 lie in these
+pending classes, including exact centers. The enclosures
+already control some individual slopes within these families.
+
+The [row checker](check_minimizer.cpp) gives R(1/3), R(127)
+and R(255) each below 1167/47 < 24.8301. It uses the
+[row cone comparison](minimizer.md#a-finite-proof-on-real-cones)
+at radius 12 for 48 iterations with scale 6·10¹⁰. The entry
+bound (47·72+1167)·(6·12)²·6·10¹⁰ is below 2⁶¹.
+
+Trials at 63 and 65 modulo 256 and at delayed 7 with D=6
+using 96 rays gave 24.831968, 24.831695 and 24.831697.
+A delayed trial at 127 with D=7 and the same single-change
+weights gave 24.839806. These failed trials do not give
+lower bounds.
+
 ## Reproduction and handoff
 
 ```sh
 g++ -std=c++17 -O3 -march=native check_tenth_ranks.cpp -o /tmp/rank10
 g++ -std=c++17 -O3 -march=native -fopenmp check_close.cpp -o /tmp/check_close
+g++ -std=c++17 -O3 -march=native -fopenmp check_adaptive.cpp -o /tmp/adaptive10
+g++ -std=c++17 -O3 -march=native check_minimizer.cpp -o /tmp/rows10
+g++ -std=c++17 -O3 -march=native -fopenmp check_tenth_classes.cpp -o /tmp/classes10
 /tmp/rank10
 python3 check_close_states.py
+python3 check_tenth_classes.py
+OMP_NUM_THREADS=2 python3 check_ninth_bounds.py /tmp/adaptive10
+OMP_NUM_THREADS=1 /tmp/classes10
+OMP_NUM_THREADS=1 /tmp/classes10 --centers
+/tmp/rows10 --tenth
 OMP_NUM_THREADS=4 /tmp/check_close --tenth
+OMP_NUM_THREADS=4 /tmp/check_close --sharpen
 ```
 
 The independent geometry check reconstructs both uniform grids
-and the adaptive grid. On a smaller nonuniform grid it checks
+and both adaptive grids. On a smaller nonuniform grid it checks
 3,240, 27,864, 20,736 and 21,384 expanded comparisons at 9, 85,
 63 and 65 respectively.
 
 To complete the comparison, separate R(63) and R(65), and
 either prove a uniform rate cap below 1316/53 on all remaining
 slopes or find a competing slope. A cap of 24.8301 would
-suffice. This needs a separate delayed test for deviations
-from 9, new ordinary tests and tighter estimates on earlier
-delayed classes, especially near ±1.
+suffice. The delayed test at 9 is complete. The pending
+classes require tighter estimates, especially near ±1.
