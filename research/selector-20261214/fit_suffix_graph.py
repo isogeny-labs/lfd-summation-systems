@@ -7,6 +7,7 @@ from check_suffix_graph import N, Q, TARGET, require
 
 
 COMMON_TARGET = 24816790
+TAIL_TARGET = 24817001
 
 
 def successors(weights):
@@ -20,13 +21,13 @@ def successors(weights):
 
 
 def fit(local, target=TARGET):
-    require(24810000 <= target <= TARGET, "invalid target")
+    require(24810000 <= target <= TAIL_TARGET, "invalid target")
     require(local.shape in ((N+2, Q), (N+2, 512)), "wrong dimensions")
     require(24810000 <= local.min() <= local.max() <= 24824000, "invalid cap")
     weights = np.full(local.shape, 10**10, dtype=np.int64)
     for step in range(1000):
         require(1 <= weights.min() <= weights.max() <= 10**11, "range exceeded")
-        # 24824000 * 10^11 + TARGET < 2^62.
+        # 24824000 * 10^11 + TAIL_TARGET < 2^62.
         needed = (local*successors(weights)+target-1)//target
         if np.all(needed <= weights):
             print(step, "updates, largest weight", weights.max())
@@ -61,7 +62,8 @@ def main():
         # Also pay the all-length upper bounds at the two witness nodes.
         for x, q, cap in ((-768, 71, 24817800), (-256, 24, 24818000)):
             local[N+x, q] = max(local[N+x, q], cap)
-    weights = fit(local, COMMON_TARGET if args.delay21 else TARGET)
+    target = COMMON_TARGET if args.delay21 else TARGET
+    weights = fit(local, TAIL_TARGET if args.all_tails else target)
     print(local.size, "caps from", local.min(), "to", local.max())
     np.savetxt(args.local, local, fmt="%d")
     np.savetxt(args.weights, weights, fmt="%d")

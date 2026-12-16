@@ -1,9 +1,12 @@
 # One finite graph for every delay from 22 onward
 
 Use the [seven-bit argument](suffix20.md) with **nine**
-observed bits. This note gives the verification procedure
-and direct checks at five nodes. The global comparison
-requires a complete run and a feasible graph.
+observed bits. For both signs and every c≥22 we get
+
+    R(2^c±1) ≤ 24.817001.
+
+This proves the last comparison for the
+[full eighteenth theorem](full_eighteenth.md).
 
 ## From local bounds to a rate
 
@@ -27,12 +30,12 @@ the column shifts separately. This is a graph of
 
 Find integer costs mᵢ with 10⁶ LU≤mᵢ U at each node
 for every ray pair and twist. If positive integer weights
-v satisfy mᵢ vⱼ≤24817000 vᵢ on every arc, then
+v satisfy mᵢ vⱼ≤24817001 vᵢ on every arc, then
 
-    L(vU) ≤ 24.817 vU,
+    L(vU) ≤ 24.817001 vU,
 
 by positivity of each pullback. This suffices for
-R(2^c±1)≤24.817 by the [growth argument](signed_difference.md#consequence-for-rates).
+R(2^c±1)≤24.817001 by the [growth argument](signed_difference.md#consequence-for-rates).
 The weights can distinguish prefixes of W that have
 the same P and marker. In particular the [nine-state obstruction](nine_cycle.md)
 requires control of weight changes on replacing the
@@ -164,6 +167,61 @@ maximizing range is below 2⁻²⁶ by γ₂. More negative
 values cannot increase the bound. Adding 2⁻²⁰ before
 the final ceiling covers this and the rounding of the
 addition. All subsequent weight arithmetic is integral.
+
+## Full verification and obstruction
+
+All 4,098 groups passed, covering 69,290,164,224
+combinations of group, unordered ray pair, angular
+corner and nine-bit word. Each covers both twists
+and every continuation, including the empty one.
+The 2,098,176 costs range from 24814813 to 24819538.
+The [weight search](fit_suffix_graph.py) takes 39
+simultaneous updates from 10¹⁰ at threshold 24817001.
+Its largest weight is 10001029566. The independent
+checker uses 393,216 transitions at delay 22 and
+786,432 for longer queues, each with 256 fillings.
+All 8,392,704 inequalities passed with minimum slack
+zero. A second direct enumeration found 2,181
+zero-slack arcs.
+
+The smaller threshold 24817000, also used as the
+**nominal** rate of the local expansion, is impossible
+for this cost table. Here is a directed cycle in order,
+returning from the last entry to the first.
+
+| x | q | mᵢ |
+|---:|---:|---:|
+| −127 | 254 | 24816194 |
+| −64 | 508 | 24816356 |
+| −4064 | 7 | 24817337 |
+| −2032 | 15 | 24816501 |
+| −1015 | 31 | 24817585 |
+| −508 | 63 | 24816439 |
+| −254 | 127 | 24818519 |
+| −126 | 254 | 24816176 |
+| −62 | 508 | 24816300 |
+| −4065 | 7 | 24817337 |
+| −2033 | 15 | 24816488 |
+| −1017 | 31 | 24817619 |
+| −509 | 63 | 24816434 |
+| −255 | 127 | 24818729 |
+
+The product of the fourteen costs is strictly above
+24817000¹⁴. Multiplying the arc inequalities cancels
+all positive weights, including real weights. This
+proves optimality in integer millionths for these costs
+and the maximum-child test only. The obstruction gives
+no lower bound on the actual rates. Tighter enclosures
+could also change the optimal threshold.
+
+SHA-256 digests for the run below are
+`79890ecadb90018900cd8c477fe61bc3764e906bb835da89c943a7ccfe71a863`
+for rows22 and
+`4f2aed0d1bfe2d658aec5273bf8f99a517554fb627d814f2a86e13aa17f8f22f`
+for v22. The local error analysis permits different
+rounding choices with and without fused operations.
+The obstruction test refers to the resulting particular
+table and is separate from the rate bound.
 
 ## Reproduction
 

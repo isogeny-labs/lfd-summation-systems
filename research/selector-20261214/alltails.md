@@ -11,8 +11,8 @@ U satisfies
 At the [second failed node](suffix20.md#the-delay-20-weights-themselves-fail-at-every-later-delay)
 x=−256, q=24, the same conclusion holds with 24.818000.
 Both bounds are local. The [common weights](suffix21.md)
-pay for both caps. Extending this comparison globally at
-c≥22 still requires controlling all other nodes.
+pay for both caps. The [nine-bit verifier](gram22.md)
+extends this comparison to every node with new weights.
 
 ## One test for all continuations
 

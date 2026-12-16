@@ -39,7 +39,8 @@ the witnesses against the old weights. In particular at
 and at (−256,24) they give 24817425 and 24817363. The extra
 costs exceed all four finite bounds. The graph remains
 valid for every c≥22 because d is still the eighth old bit.
-We have no comparable all-length claim at other nodes.
+The [nine-bit proof](gram22.md) uses a different graph to
+control every node at all delays from 22 on.
 
 ## A sharp integer threshold for this table
 

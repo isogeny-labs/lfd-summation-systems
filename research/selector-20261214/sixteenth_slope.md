@@ -8,13 +8,14 @@ order the five slopes are
 The [restricted theorem](restricted18.md) proves that
 the first three occupy ranks 16–18 on the octave with
 the indicated exact centers excluded. The [global sixteenth](full_sixteenth.md)
-and [global seventeenth](full_seventeenth.md) are now
-settled. Rank 18 remains open.
+and [global seventeenth](full_seventeenth.md) together
+with the [global eighteenth](full_eighteenth.md) give
+the same three winners on the entire octave.
 
 All five are outside the [first fifteen](fourteenth_slope.md).
 Consequently 127/64 can appear no earlier than rank 18
 and 129/128 no earlier than rank 19. This refutes both
-proposed ranks. Other slopes could still intervene after 255/128.
+proposed ranks. Other slopes could still intervene after 127/64.
 
 With R=G·2^(−d), the comparisons are
 
@@ -179,7 +180,7 @@ R(255)>R(127)>R(129) are all outside the first fifteen,
 so none of these deviations can be at ranks 16 through 18.
 Thus **all six finite predictions fail**.
 
-## What remains
+## Extending to the full octave
 
 The [attainment proof](sixteenth_attainment.md) shows that
 the sixteenth value exists, has finitely many rational
@@ -193,8 +194,10 @@ the exact centers 2^c±1 for 22≤c<49,130. The
 finite multiplicity and positive gaps at all three ranks,
 resolving the earlier potential obstructions at 17 and 18.
 The [integer enclosure](center_enclosure.md) gives a
-precision bound for testing the remaining centers. The
-global winner, ties and numerical gap at rank 18 remain open.
+precision bound for testing the remaining centers. The [nine-bit test](gram22.md)
+now excludes every one of them, proving uniqueness and a
+numerical gap at rank 18. The [endpoint ordering](endpoint_order.md)
+against 129/128 remains open.
 
 ## Reproduction
 

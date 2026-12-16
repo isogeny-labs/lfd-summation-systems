@@ -22,7 +22,8 @@ for every remaining a in the set outside the first
 eighteen. The [full sixteenth theorem](full_sixteenth.md)
 now handles the excluded centers for rank 16. The
 [full seventeenth theorem](full_seventeenth.md) handles
-them for rank 17. They remain candidates for rank 18.
+them for rank 17. The [full eighteenth theorem](full_eighteenth.md)
+handles them for rank 18 as well.
 
 ## Exhaustion
 

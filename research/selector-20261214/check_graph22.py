@@ -10,7 +10,7 @@ from fractions import Fraction
 from itertools import product
 
 N, Q = 4096, 512
-TARGET = 24817000
+TARGET = 24817001
 
 
 def require(ok, message):
@@ -95,8 +95,29 @@ def check(weights, costs):
     require(total == 8392704, 'edge count')
     ratio = Fraction(206006, 8301) / Fraction(TARGET, 10**6)
     require(ratio > Fraction(100000001, 100000000), 'insufficient gap')
+    require(ratio == Fraction(206006000000, 206005925301), 'rank 18 ratio')
+    require(Fraction(8910, 359)/Fraction(248171, 10000) == Fraction(8100000, 8099399),
+            'rank 17 ratio')
+    require(Fraction(24815307, 10**6) < Fraction(9703, 391), 'twist separation')
+    require((N+2)*Q*8256*4 == 69290164224, 'local count')
     print(n, m, 'prefix transitions,', total, 'edges, minimum slack', worst)
     print('threshold ratio', ratio)
+
+
+def obstruction(costs):
+    cycle = [(-127, 254), (-64, 508), (-4064, 7), (-2032, 15),
+             (-1015, 31), (-508, 63), (-254, 127), (-126, 254),
+             (-62, 508), (-4065, 7), (-2033, 15), (-1017, 31),
+             (-509, 63), (-255, 127)]
+    steps, _ = transitions(False)
+    shifts = columns()
+    value = 1
+    for (x, q), (y, r) in zip(cycle, cycle[1:]+cycle[:1]):
+        require(any(b == N+y and shifts[q, d] == r
+                    for b, d in steps[N+x][q >> 8]), 'missing cycle arc')
+        value *= costs[N+x][q]
+    require((TARGET-1)**len(cycle) < value <= TARGET**len(cycle), 'cycle bounds')
+    print(len(cycle), 'cycle arcs exclude threshold', TARGET-1)
 
 
 if __name__ == '__main__':
@@ -104,4 +125,6 @@ if __name__ == '__main__':
     parser.add_argument('weights')
     parser.add_argument('rows', nargs='+')
     args = parser.parse_args()
-    check(read([args.weights], False), read(args.rows, True))
+    table = read(args.rows, True)
+    check(read([args.weights], False), table)
+    obstruction(table)

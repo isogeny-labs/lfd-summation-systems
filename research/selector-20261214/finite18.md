@@ -16,8 +16,8 @@ There are 98,219 entries and no duplicates. The
 [uniform signed comparison](full_sixteenth.md) now
 identifies 257/256 as the unique winner of this list.
 The [mixed comparison](full_seventeenth.md) then
-places 255/128 uniquely at rank 17. Rank 18 is open with
-98,217 candidates including 127.
+places 255/128 uniquely at rank 17. The [full eighteenth theorem](full_eighteenth.md)
+now selects 127/64 uniquely from the final 98,217 candidates.
 
 ## Exhaustion and gaps
 
@@ -95,7 +95,7 @@ The normalized slopes are distinct, since the odd parts
 This excludes the earlier hypothetical obstructions to
 attainment at ranks 17 and 18.
 
-## The remaining comparison
+## The last finite comparison
 
 Let E be the exact centers in the list, excluding 257,255,127.
 These three are the unique winners in that order if and
@@ -111,6 +111,6 @@ bound (25+9b/25)/n. This establishes a
 finite-witness criterion for the strict conjecture. It
 does not give a practical bound on the required width
 or exclude equality. A reversed strict comparison at a
-single center refutes the conjecture. The first two comparisons are
-settled. The last comparison and the numerical gap at
-rank 18 remain open.
+single center refutes the conjecture. The [nine-bit test](gram22.md) instead
+settles the last comparison simultaneously over all delays
+from 22 onward, including the entire finite list.
