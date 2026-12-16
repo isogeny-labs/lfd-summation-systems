@@ -5,6 +5,10 @@ order the five slopes are
 
     257/256, 255/128, 127/64, 129/128, 13/8.
 
+The [restricted theorem](restricted18.md) proves that
+the first three occupy ranks 16–18 on the octave with
+three specified exclusions. The global ranking remains open.
+
 All five are outside the [first fifteen](fourteenth_slope.md).
 Consequently 127/64 can appear no earlier than rank 18
 and 129/128 no earlier than rank 19. This refutes both
@@ -180,13 +184,11 @@ the sixteenth value exists, has finitely many rational
 minimizers and has a positive gap. The [accumulation theorem](rational_limits.md)
 reduces all competing limits above 24.8166 to finitely
 many pairs of rational coefficients. The height bounds
-are too large to enumerate directly. Neither result
-identifies the winners. Ordinary residues, delayed deviations
-and the centers 2^c±1 for 9≤c<2,040,000 still need
-sharper comparisons to decide the three ranks. The
-[conditions for failure](rational_limits.md#a-necessary-condition-for-failure-at-rank-17)
-explain why a proof of the two new candidates as unique winners
-would establish attainment at rank 18.
+are too large to enumerate directly. The [restricted theorem](restricted18.md) handles all
+ordinary residues. It leaves five classes of deviations,
+the exact centers 2^c±1 for 9≤c<2,040,000 and nonexact
+endpoint deviations for c≥16. The [conditions for failure](rational_limits.md#a-necessary-condition-for-failure-at-rank-17)
+give a separate obstruction test for ranks 17 and 18.
 
 ## Reproduction
 
