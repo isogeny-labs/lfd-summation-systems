@@ -1,25 +1,69 @@
-# Comparing candidates for thirteenth place at h=2
+# A counterexample to 85/64 at h=2
 
-**Theorem.** The exponent at 85/64 is strictly smaller than
-at the ten normalized centers with odd parts 2^c±1 for
-7≤c≤11. In particular this separates 85/64 from 127/64
-and 129/128. The same strict comparison holds for all 410
-pairs at distinct finite ranks 13 through 16 in the column
-model through 2047. For each of these competitors a,
+**85/64 cannot be the thirteenth distinct minimum.** In fact
 
-    d(a) > d(85/64) + log₂(248215/248212).
+    49643/2000 < R(85) < 9929/400 < 3500/141 < R(31) < 31029/1250.
 
-The [twelfth theorem](twelfth_slope.md) places 85/64 outside
-the first twelve. This comparison does not decide thirteenth
-place on the whole octave.
+Here r denotes the ratio of reduced odd parts, normalized by
+powers of two into the real octave when writing the slope.
+Since R=G·2^(−d), larger R means smaller exponent.
+The [twelfth theorem](twelfth_slope.md) places 31/16 and
+85/64 outside the first twelve. Thus 31/16 is a genuine
+counterexample, regardless of whether thirteenth place
+is attained on the full octave.
 
-## A lower comparison at 85
+**Restricted theorem.** Exclude only the following finite
+deviations. In each line choose the sign of r so the
+equality holds, with w odd (both numerator and denominator
+odd in lowest terms).
+
+    r = 3 + 2^c w,    c ≥ 10
+    r = 1 + 2^c w,    c ≥ 11
+
+Keep all exact centers, including both endpoints, and all
+irrationals. On this set the thirteenth distinct minimum
+is **31/16**. For every remaining slope a outside the first
+thirteen,
+
+    d(a) > d(31/16) + log₂(1400000/1399989).
+
+The final family contains the tails of both sequences
+2^c±1. There is an [infinite-depth obstruction](exact_obstruction.md)
+for the earlier proof technique with its eight-change weights.
+No claim of nonattainment follows from this obstruction.
+
+## Exact comparisons at 31 and 33
+
+Use the [refined comparison](tenth_slope.md#matrix-corrections-at-9)
+at scale S=5·10⁹ with a uniform square of radius m.
+For the upper bounds use 52 ordinary iterations.
+At 31 run a further 24 steps with a frozen matrix correction
+and six two-step blocks with a new correction each time.
+The [integer verifier](check_close.cpp) tests positivity
+of all base forms and the following strict matrix differences
+at every folded target and unordered refined pair. P is
+the interpolated parent and C the exact child sum.
+
+| Center | m | Rays | Refined | Positive difference | Checks |
+|---:|---:|---:|---:|---|---:|
+| 31 | 192 | 768 | 1,900 | 31029 P − 1250 C | 28,895,200 |
+| 31 | 192 | 768 | 1,900 | 141 C − 3500 P | 28,895,200 |
+| 33 | 128 | 512 | 1,274 | 12411 P − 500 C | 13,806,975 |
+
+For these checks the entry bound before checked narrowing is
+(4·31029+256·1250)m²S < 2⁶⁷. Differences and determinant
+products are computed in signed 128 bits. The [independent
+test](check_counterexample.py) reconstructs the grid, checks
+14,268 raw projections and 608 direct carry examples through
+depth four, and compares folded and expanded sums on a small
+grid for 31, 33 and 85.
+
+## Two-sided comparison at 85
 
 The [integer comparison](check_close.cpp) proves
 
-    49643/2000 < R(85) < 422/17,
+    49643/2000 < R(85) < 9929/400.
 
-where the upper bound comes from the [tenth comparison](tenth_slope.md).
 Take the uniform square of radius m=160 with 640 rays.
 The two inverse images give 1,582 refined directions in all.
 Use scale S=5·10⁹. Apply 52 ordinary iterations, then 24 with
@@ -27,11 +71,11 @@ a single [matrix correction](tenth_slope.md#matrix-corrections-at-9)
 computed at the start of that block. Run six further blocks
 of two iterations, rebuilding the correction before each block.
 
-Check every candidate for positive definiteness and verify
-2000 C−49643 P positive definite for the unnormalized image
+After the ordinary steps verify 9929 P−400 C. After the
+correction blocks verify 2000 C−49643 P positive definite for the unnormalized image
 C and interpolated parent P at all 43 folded targets and
 all unordered refined direction pairs. All 53,842,579 integer
-comparisons passed. As before the entry bound before the
+comparisons passed on each side. As before the entry bound before the
 signed 64-bit range check is at most
 
     (4·49643+256·2000)m²S < 2⁶⁷.
@@ -67,7 +111,7 @@ gives R≤24.820324 for every such pair.
 | 16 | 24581 | 103 |
 
 The larger of these caps is 24.8212. Dividing the strict
-lower bound at 85 by this cap gives the claimed gap ratio.
+lower bound at 85 by this cap gives a gap of more than log₂(248215/248212) relative to 85.
 
 ## Exhaustive finite examples
 
@@ -90,10 +134,95 @@ multiplicity of 120. The group at ±85 has 25 pairs of
 each sign. It ranks 21st in the entry model and 26th in
 the column model, counting distinct scores.
 
-The entry model puts ±257 at rank 13, with 54 pairs.
-The exact center (257,1) is covered above. The other
-53 need separate comparisons, since a finite congruence
-does not force equality at infinite depth.
+The entry model puts ±257 at rank 13. The following
+[delay census](check_thirteenth.py) chooses the signed
+numerator b in [−2047,2047] for each positive odd denominator
+q≤2047 and class p, with b≡pq modulo 65536. Such b is unique
+when it exists. Discard nonreduced pairs. For b≠pq the
+delay is the valuation of pq−b.
+
+| p | Center | c=16 | c=17 | c=18 | c=19 |
+|---:|---:|---:|---:|---:|---:|
+| 257 | 1 | 23 | 14 | 8 | 8 |
+| 255 | 1 | 31 | 14 | 8 | 0 |
+| 127 | 1 | 26 | 16 | 0 | 0 |
+| 129 | 1 | 26 | 16 | 16 | 0 |
+| 85 | 1 | 25 | 24 | 0 | 0 |
+
+All 255 noncenters are covered by the delayed bounds below.
+The four centers other than 85 are covered by the direct
+comparisons. In particular **all 54** pairs at entry rank 13
+have larger exponents than 85/64. The class at 31 consists
+only of (31,1) and ranks 28th and 32nd in the two models.
+The 63 pairs at ±33 rank 33rd and 37th respectively.
+
+## Residue partition
+
+Use the [ordinary rule](eighth_slope.md#ordinary-residues)
+and the [delayed rule](eighth_slope.md#delayed-residues).
+The [partition checker](check_thirteenth_partition.py)
+records all upper bounds in millionths, including the
+[retained bounds](eleventh_slope.md#a-uniform-comparison-away-from-1-modulo-2048).
+The [new tests](check_thirteenth_classes.cpp) use 44 steps except at 1/3
+and the same integer arithmetic with cap 24.8212. The
+ordinary tests use 48 rays per slot except at 171 modulo
+1024 which uses 64 rays. All include both
+signs and every lift.
+
+| Modulus | New ordinary representatives |
+|---:|---|
+| 64 | 25, 27 |
+| 128 | 19, 45, 51, 53 |
+| 256 | 35, 47, 81, 93, 97, 107, 115, 117, 125 |
+| 512 | 191, 223, 225, 235, 241, 245, 253 |
+| 1024 | 171, 509 |
+
+The new one-change tests apply to r=p+2^c w after choosing
+sign, with finite c>D. Use one change and W=(10⁷,W₁).
+This includes arbitrarily late deviations. In particular
+every finite deviation in the class ±31 modulo 512 is
+separated from the actual center.
+
+| p | D | Rays | W₁ | Largest bound |
+|---|---:|---:|---:|---:|
+| 13 | 7 | 36 | 9925000 | 24.808884 |
+| 31, 33, 85 | 8 | 36 | 9925000 | 24.810894 |
+| 11, 15, 21 | 8 | 64 | 9900000 | 24.819708 |
+| 65, 127, 129 | 8 | 48 | 9930000 | 24.815307 |
+| 255, 257 | 9 | 48 | 9930000 | 24.814507 |
+| 511, 513 | 10 | 48 | 9930000 | 24.811193 |
+| 1023, 1025 | 11 | 48 | 9930000 | 24.811281 |
+
+For 3r=1+2^c w with finite c≥10 use two changes, D=9,
+64 rays and 46 iterations. The weights (10000000,9876766,
+9948135,9928259) are the same as in the eleventh proof.
+All 281,018,368 entries passed at 24.818696.
+
+Among the 2,048 odd residues modulo 4096 the ordinary
+classes cover 1,536 and the delayed classes 500, including
+their centers. The other 12 are exactly the two families
+in the statement with their centers restored. The checker
+compares direct congruences with lifts by modular inversion
+and tests the ordinary and delayed carry formulas.
+
+For the exact centers use the first twelve, the bounds at
+31, 33 and 85, and the ten direct comparisons. The same
+direct test at 13 passes 32,592 inequalities at 24.8212.
+At 1/3 the [row comparison](check_minimizer.cpp) gives
+R(1/3)<695/28 with radius 12, 48 iterations and scale
+6·10¹⁰. Its arithmetic bound decreases from the eleventh
+comparison. For irrational slopes use
+[d=1 and G/2<24.8](reverse.md#reduction-to-four-upper-bounds).
+All these rates outside the first thirteen are below
+9929/400. Dividing 3500/141 by this cap gives the stated
+gap ratio.
+
+The restricted theorem already ranks 31/16 thirteenth
+at infinite depth among **845,793** of the 850,105 reduced
+pairs in the finite examples. The [census](check_thirteenth.py)
+counts all pairs by congruence and keeps the exact centers.
+This leaves 3,288 finite deviations at 3 and 1,024 at 1 outside this count.
+Some have separate bounds, for instance the center 2047.
 
 ## Reproduction and handoff
 
@@ -105,11 +234,27 @@ g++ -std=c++17 -O3 -march=native -fopenmp check_two_centers.cpp -o /tmp/centers1
 python3 -B check_thirteenth.py
 OMP_NUM_THREADS=4 /tmp/close13 --thirteenth
 OMP_NUM_THREADS=1 /tmp/centers13 --thirteenth
+OMP_NUM_THREADS=4 /tmp/close13 --counterexample
+OMP_NUM_THREADS=4 /tmp/close13 --exact-obstruction
+OMP_NUM_THREADS=1 /tmp/centers13 --center13
+g++ -std=c++17 -O3 -march=native check_minimizer.cpp -o /tmp/rows13
+/tmp/rows13 --thirteenth
+g++ -std=c++17 -O3 -march=native -fopenmp check_thirteenth_classes.cpp -o /tmp/classes13
+export OMP_NUM_THREADS=4
+/tmp/classes13
+/tmp/classes13 --centers
+/tmp/classes13 --small
+/tmp/classes13 --middle
+/tmp/classes13 --third
+/tmp/classes13 --lifts
+python3 -B check_counterexample.py
+python3 -B check_thirteenth_partition.py
+python3 -B check_restricted_exact.py
+python3 -B check_restricted_blocks.py
 ```
 
-For a global theorem, separate the center 85 from every
-finite deviation in its ordinary class, tighten the other
-bounds above the proposed separator, and handle both
-sequences 2^c±1 at arbitrary c. The earlier uniform upper
-bound exceeds the new lower bound at 85. Existence of
-a thirteenth minimum is still open.
+The [earlier commands](eleventh_slope.md#reproduction-and-handoff)
+reproduce the retained bounds. For a global theorem, settle
+the two remaining families against 31/16. The finite
+examples and the failure of the eight-change method leave
+the full-octave rank open.

@@ -38,14 +38,68 @@ def rankings(groups):
         order = sorted(groups, key=score.get, reverse=True)
         require(order[rank-1] == 85 and order[12] == r)
         require(sum(groups[r].values()) == size)
+        ranks = tuple(order.index(p)+1 for p in (31, 33))
+        require(ranks == ((28, 33) if model == "entry" else (32, 37)))
+        require(groups[31] == {False: 1} and groups[33] == {False: 32, True: 31})
+        print(model, "ranks of 31 and 33", ranks)
         if model == "column":
             require(order[12:16] == [8197, 24571, 8187, 24581])
             require(sum(sum(groups[p].values()) for p in order[12:16]) == 410)
             for p in order[12:16]:
-                require(key(p, 1, 16384) in (8197, 8187))
+                require(key(p, 1, 16384) == 8187)
                 require(any((s*p-5) % 16384 == 8192 for s in (1, -1)))
         print(model, "first 24", [(p, sum(groups[p].values())) for p in order[:24]])
         print("rank of 85", rank)
+
+
+def deviations(groups):
+    # For each odd denominator reconstruct the unique signed numerator
+    # in the centered interval with the specified ratio modulo 65536.
+    expected = {
+        257: (1, 23, 14, 8, 8), 255: (1, 31, 14, 8, 0),
+        127: (1, 26, 16, 0, 0), 129: (1, 26, 16, 16, 0),
+        85: (1, 25, 24, 0, 0),
+    }
+    total = 0
+    for center, counts in expected.items():
+        signs, delays = Counter(), Counter()
+        for q in range(1, 2048, 2):
+            signed = (center*q+32768) % 65536 - 32768
+            if abs(signed) > 2047 or gcd(signed, q) != 1:
+                continue
+            signs[signed < 0] += 1
+            diff = center*q - signed
+            if diff == 0:
+                require((signed, q) == (center, 1))
+                delays[0] += 1
+            else:
+                delay = (diff & -diff).bit_length()-1
+                require(16 <= delay <= 19 and (diff >> delay) % 2 == 1)
+                delays[delay] += 1
+        require(signs == groups[center])
+        require(tuple(delays[c] for c in (0, 16, 17, 18, 19)) == counts)
+        total += sum(counts)
+    require(total == 260)
+    print(total, "pairs in five classes, including five exact centers")
+
+
+def restricted_counts(groups):
+    from check_thirteenth_partition import partition
+
+    table = partition()
+    pending = Counter()
+    for r, signs in groups.items():
+        kind, p, q, m = table[r % 4096]
+        if kind == "pending":
+            pending[p, q] += sum(signs.values())
+    for p, q in list(pending):
+        # Each exact center occurs as one reduced pair.
+        require(gcd(p, q) == 1 and max(p, q) <= 2047)
+        require(table[p*pow(q, -1, 4096) % 4096][1:3] == (p, q))
+        pending[p, q] -= 1
+    require(pending == {(3, 1): 3288, (1, 1): 1024})
+    require(850105-sum(pending.values()) == 845793)
+    print("pending pairs", pending, "restricted pairs", 850105-sum(pending.values()))
 
 
 def centers():
@@ -53,6 +107,8 @@ def centers():
     require(count == 31784 and count//8 * 4656 == 18498288)
     lower, cap = Fraction(49643, 2000), Fraction(248212, 10000)
     require(Fraction(24820324, 10**6) < cap < lower < Fraction(422, 17))
+    require(transitions(13) == 56 and 7*4656 == 32592)
+    require(cap < Fraction(695, 28) < lower)
     require(lower/cap == Fraction(248215, 248212))
     require((4*49643+256*2000)*160**2*(5*10**9) < 2**67)
     require(248212*40000000 + 10000*16*(9*40000000+8) < 2**46)
@@ -61,5 +117,8 @@ def centers():
 
 
 if __name__ == "__main__":
-    rankings(census())
+    groups = census()
+    restricted_counts(groups)
+    rankings(groups)
+    deviations(groups)
     centers()

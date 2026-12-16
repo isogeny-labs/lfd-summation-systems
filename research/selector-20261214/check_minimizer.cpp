@@ -33,7 +33,7 @@ struct Form {
 struct Ray { int x,y; };
 struct Weights { int i,j,u,v; };
 struct Edge { int next,i,j,k; };
-enum class Test { OneLower, ThreeLower, ThreeUpper, FiveBoth, FiveUpper, OtherUpper, ElevenBoth, FourthUpper, FifthUpper, SeventhUpper, EighthUpper, TenthUpper, EleventhUpper };
+enum class Test { OneLower, ThreeLower, ThreeUpper, FiveBoth, FiveUpper, OtherUpper, ElevenBoth, FourthUpper, FifthUpper, SeventhUpper, EighthUpper, TenthUpper, EleventhUpper, ThirteenthUpper };
 struct Mesh {
     Test test;
     int n, count, zero;
@@ -56,7 +56,7 @@ struct Mesh {
 
     Mesh(int p, int q, int mesh, Test mode):test(mode),n(mesh),count(4*n),zero(q-1),
         scale(100000000),edges(p+2*q-1) {
-        if (test==Test::TenthUpper || test==Test::EleventhUpper) {
+        if (test==Test::TenthUpper || test==Test::EleventhUpper || test==Test::ThirteenthUpper) {
             if(n!=12) throw std::logic_error("upper mesh must have radius 12");
             scale=60000000000LL;
         } else if (test==Test::EighthUpper) {
@@ -112,7 +112,7 @@ struct Mesh {
     // Lower tests have entries bounded by (200*72+4983)*(6*160)^2*10^8 < 2^61.
     // Upper tests use at most (20*72+499)*(6*16)^2*10^11 < 2^61.
     // FifthUpper uses the same bound, reducing the scale at 24 and 96.
-    // TenthUpper and EleventhUpper: (47*72+1167)*(6*12)^2*6*10^10 < 2^61.
+    // TenthUpper, EleventhUpper and ThirteenthUpper: (47*72+1167)*(6*12)^2*6*10^10 < 2^61.
     // EighthUpper: (6*72+149)*(6*8)^2*3*10^12 < 2^62.
     // SeventhUpper: (200*72+4969)*(6*8)^2*10^11 < 2^62,
     // with smaller scales at larger radii.
@@ -168,6 +168,7 @@ struct Mesh {
                         if (!(rhs*4951 + lhs*(-199)).positive()) return false;
                         diff=lhs*23 + rhs*(-572);
                         break;
+                    case Test::ThirteenthUpper: diff=rhs*695 + lhs*(-28); break;
                     case Test::EleventhUpper: diff=rhs*720 + lhs*(-29); break;
                     case Test::TenthUpper: diff=rhs*1167 + lhs*(-47); break;
                     case Test::EighthUpper: diff=rhs*149 + lhs*(-6); break;
@@ -253,6 +254,12 @@ int eighth_pairs() {
 }
 
 int main(int argc,char** argv) {
+    if (argc==2 && std::string(argv[1])=="--thirteenth") {
+        Mesh mesh(1,3,12,Test::ThirteenthUpper);
+        if(!mesh.verify(mesh.candidate(48))) return 1;
+        std::cout<<"R(1/3) < 695/28\n";
+        return 0;
+    }
     if (argc==2 && std::string(argv[1])=="--eleventh") {
         Mesh mesh(1,3,12,Test::EleventhUpper);
         if(!mesh.verify(mesh.candidate(48))) return 1;
@@ -271,7 +278,7 @@ int main(int argc,char** argv) {
     if (argc==2 && std::string(argv[1])=="--seventh") return small_pairs(true);
     if (argc==2 && std::string(argv[1])=="--fifth") return small_pairs(false);
     if (argc==2 && std::string(argv[1])=="--fourth") return fourth();
-    if (argc!=1) throw std::logic_error("expected no arguments, --fourth, --fifth, --seventh, --eighth, --tenth or --eleventh");
+    if (argc!=1) throw std::logic_error("expected no arguments, --fourth, --fifth, --seventh, --eighth, --tenth, --eleventh or --thirteenth");
     Mesh lower(3,1,160,Test::ThreeLower);
     if (!lower.verify(lower.candidate(48))) {
         std::cerr<<"failed 3/1 lower bound\n";

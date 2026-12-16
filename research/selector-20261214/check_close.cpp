@@ -73,13 +73,15 @@ vector<int> grid() {
     return t;
 }
 
-template<int p,int radius=768,bool split=false,Int scale=100000000,bool restricted=false>
+template<int p,int radius=768,bool split=false,Int scale=100000000,int changes=0>
 struct Probe {
     static_assert(scale>0 && scale<=5000000000LL);
     static_assert(radius>0 && radius<=768);
     static constexpr int m=radius;
-    static_assert(restricted ? p==1 : p==7 || p==43 || p==63 || p==65 || p==9 || p==85);
-    static constexpr int half=restricted ? 64 : (p+1)/2;
+    static_assert(changes==0 || changes==6 || changes==8);
+    static constexpr bool restricted=changes!=0;
+    static_assert(restricted ? p==1 : p==7 || p==43 || p==63 || p==65 || p==9 || p==85 || p==31 || p==33);
+    static constexpr int half=restricted ? (1<<changes) : (p+1)/2;
     static vector<int> directions() {
         if(m==768) return grid();
         vector<int> ticks(4*m);
@@ -162,17 +164,54 @@ struct Probe {
         9959389,9688803,9872748,9773830,9927307,9720115,9879635,9767017,
         9965750,9682619,9842298,9804068,9909677,9737407,9887544,9759204,
         9958235,9689926,9857385,9789063,9925223,9722155,9874733,9771865};
-        static_assert(size(w)==64 && w[0]==10000000);
+        // Independent copy of the eight-change certificate data. The
+        // state checker verifies identity with the upper verifier.
+        static constexpr Int eight[]={
+        10000000,9644038,9822118,9818694,9874874,9766239,9877726,9763419,
+        9933460,9708639,9893099,9748247,9930037,9711986,9893005,9748340,
+        9946380,9696028,9832274,9808553,9925199,9716720,9876291,9764837,
+        9947512,9694924,9833565,9807265,9926065,9715872,9874231,9766874,
+        9968546,9674468,9846881,9794002,9897807,9743610,9888520,9752762,
+        9958637,9684094,9862044,9778944,9921529,9720314,9872507,9768580,
+        9965463,9677461,9844240,9796630,9901673,9739806,9888615,9752668,
+        9957033,9685654,9857915,9783040,9921101,9720733,9869554,9771503,
+        9977570,9665718,9821578,9819235,9893775,9747582,9879817,9761353,
+        9939292,9702942,9874647,9766463,9932600,9709479,9880493,9760685,
+        9963014,9679840,9832834,9807994,9903747,9737767,9873205,9767889,
+        9946603,9695810,9847023,9793861,9919498,9722304,9879290,9761874,
+        9976818,9666446,9822287,9818525,9895423,9745958,9880304,9760872,
+        9944059,9698290,9869243,9771811,9930579,9711456,9878702,9762454,
+        9964057,9678826,9833057,9807772,9903120,9738383,9874798,9766314,
+        9947561,9694877,9852380,9788536,9919433,9722368,9878207,9762943,
+        9991754,9651997,9826147,9814668,9882768,9758438,9882463,9758739,
+        9938037,9704168,9884906,9756328,9930476,9711556,9885623,9755620,
+        9951551,9690990,9834106,9806725,9917719,9724048,9876423,9764707,
+        9948763,9693706,9837566,9803276,9921666,9720180,9873448,9767649,
+        9978725,9664599,9837795,9803048,9893998,9747362,9884080,9757143,
+        9950381,9692129,9869712,9771346,9922357,9719503,9876816,9764319,
+        9964939,9677970,9838441,9802405,9903400,9738108,9885171,9756065,
+        9950266,9692241,9854067,9786861,9923110,9718765,9872991,9768102,
+        9985302,9658234,9825889,9814927,9886752,9754506,9882525,9758678,
+        9940313,9701946,9878698,9762458,9929264,9712742,9881809,9759385,
+        9956990,9685696,9832823,9808005,9910966,9730674,9876228,9764899,
+        9949064,9693412,9843626,9797241,9920867,9720963,9875363,9765755,
+        9979026,9664308,9830172,9810650,9893603,9747750,9880711,9760469,
+        9944694,9697671,9871477,9769600,9926808,9715144,9879986,9761185,
+        9961968,9680856,9833307,9807522,9903322,9738185,9878811,9762346,
+        9947696,9694745,9851781,9789131,9922169,9719687,9874506,9766603};
+        static_assert(size(w)==64 && size(eight)==256);
+        constexpr const Int* weight=changes==8 ? eight : w;
+        static_assert(weight[0]==10000000);
         Form sum{};
         for(int k:{0,1}) {
             // c=2h+l. With i=0 the child carry is k, with i=1 it is 0.
-            int pattern=c^k, child=2*(pattern%32)+k;
-            int first=k ? 127-(child^1) : child;
+            int pattern=c^k, child=2*(pattern%(half/2))+k;
+            int first=k ? 2*half-1-(child^1) : child;
             Form v=eval(first,rows[x][0],rows[y][1-k])
                   +eval(child,rows[x][1],rows[y][k]);
             Form z=v.push(k);
             // Subtract 2I for the entrywise signed truncation error.
-            auto weighted=[&](Int t){return Int(__int128(t)*w[pattern]/w[0]);};
+            auto weighted=[&](Int t){return Int(__int128(t)*weight[pattern]/weight[0]);};
             sum=sum+Form{weighted(z.a)-2,weighted(z.b),weighted(z.c)-2};
         }
         return sum;
@@ -434,9 +473,22 @@ template<int p,bool twelfth=false> void sharpen() {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--counterexample") {
+        Probe<33,128,false,5000000000LL> other;
+        other.trial(52);
+        other.verify(false,12411,500);
+        Probe<31,192,false,5000000000LL> op;
+        op.trial(52);
+        op.verify(false,31029,1250);
+        op.trial(24,true);
+        for(int i=0;i<6;++i) op.trial(2,true);
+        op.verify(true,3500,141);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--thirteenth") {
         Probe<85,160,false,5000000000LL> op;
         op.trial(52);
+        op.verify(false,9929,400);
         op.trial(24,true);
         for(int i=0;i<6;++i) op.trial(2,true);
         op.verify(true,49643,2000);
@@ -446,8 +498,16 @@ int main(int argc,char** argv) {
         sharpen<63,true>();
         return 0;
     }
+    if(argc==2 && string(argv[1])=="--exact-obstruction") {
+        Probe<1,80,false,5000000000LL,8> op;
+        op.trial(48);
+        op.trial(20,true);
+        for(int j=0;j<6;++j) op.trial(2,true);
+        op.verify(true,24823,1000);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--obstruction") {
-        Probe<1,96,false,100000000,true> op;
+        Probe<1,96,false,100000000,6> op;
         op.trial(48);
         op.trial(20,true);
         for(int j=0;j<6;++j) op.trial(2,true);
@@ -474,7 +534,7 @@ int main(int argc,char** argv) {
         bounds<65>(60,3327,134,0,0,0,720,29);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --sharpen, --twelfth or --thirteenth");
+    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample or --thirteenth");
     bounds<7>(48,2583,104,2583,104,12,1366,55);
     Probe<43> op;
     op.trial();
