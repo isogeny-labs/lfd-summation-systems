@@ -48,7 +48,12 @@ denominators. The [twisted Gram bound](twisted_rows.md)
 also covers 2-adically converging multipliers of subexponential
 height. For these sequences the [Fourier reduction](shifted_cycles.md)
 gives a sharper upper bound with a uniform trace approximation.
-The comparison with R(31) remains open.
+The [second moment theorem](collision.md) proves a limiting
+cap strictly below 24.70 whenever the odd multipliers tend
+to an irrational 2-adic unit. It has **no height restriction**.
+Only rational 2-adic limits can occur along a sequence
+challenging the cutoff. The comparison with R(31) for the
+full family remains open.
 
 ## Exact comparisons at 31 and 33
 
@@ -413,6 +418,10 @@ For the two exact sequences, a bound ‖K_m‖₂ < (3500/141)^m
 at a single width would settle all sufficiently late terms.
 Alternatively use the [trace test](endpoint_traces.md#a-test-with-a-fixed-number-of-carries)
 at a fixed order, with a finite table independent of the delay.
+The [second moment cap](collision.md) reduces possible
+accumulation points to rational units u with √P(u)≥3500/141.
+The compact set of these units need not be finite just
+because the maximizers of P are finite.
 For all multipliers at once, seek B_d < (3500/141)^d in
 the uniform test or use the [affine operator bounds](affine_perron.md).
 For the latter, it suffices to cover odd residues by tests of

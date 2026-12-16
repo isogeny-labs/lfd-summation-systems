@@ -138,6 +138,10 @@ upper bounds in the covering, and M=max(1,D_j/η^j for
 the remainder by D_j. This gives R(1+2^c w)^c≤M η^c
 uniformly, so any c with (λ/η)^c>M suffices.
 
+The [second moment comparison](collision.md) now proves
+the strict test at some width for every irrational 2-adic
+u. The unresolved case is rational u, including ±1.
+
 ## Certifying an unrounded Perron vector
 
 Run `python3 -B check_affine_perron.py`. The [checker](check_affine_perron.py)
