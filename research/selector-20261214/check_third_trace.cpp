@@ -137,7 +137,11 @@ void positive(const Vec& G,const Vec& Zh,const Vec& L){
             else hi=mid;
         }
         parent_floor[a]=10*lo-3*pair_cost[a]-triple_cost[a]-14;
+#ifdef RETUNED_208
+        CHECK(parent_floor[a]>=5410);
+#else
         CHECK(parent_floor[a]>=5680);
+#endif
         if(cells::path)cells::capture(a,K,10*lo-parent_floor[a]);
 #endif
 #endif
@@ -311,7 +315,11 @@ void residual(const Vec& G,const Vec& R,[[maybe_unused]] const Vec& Z){
 }
 int main(int argc,char** argv){
 #ifdef THREE_QUADRATICS
+#ifdef RETUNED_208
+    CHECK(argc==4);
+#else
     CHECK(argc>=2 && argc<=4);
+#endif
     if(argc>=3)dump_path=argv[2];
     if(argc==4)cells::path=argv[3];
 #else
@@ -339,7 +347,11 @@ int main(int argc,char** argv){
         Big value=u*u*u*parent_floor[a];
         if(value<terminal)terminal=value;
     }
+#ifdef RETUNED_208
+    CHECK(1000000*terminal>=543300*den);
+#else
     CHECK(1000000*terminal>=541535*den);
+#endif
     cout<<"terminal millionths "<<1000000*terminal/den<<endl;
 #endif
     residual(G,R,Z);

@@ -15,7 +15,8 @@ the size of that gap. For the comparison with 129 only
 finitely many terms of each exact sequence remain.
 The cutoff does not predict a failure at the previous
 delay. The [stronger lower test](endpoint129.md) reduces
-the cutoff to 142901.
+the cutoff to 142901. Keeping [three angular inputs and
+the boundary columns](retuned_cells.md) reduces it to 52380.
 
 ## A new 208-ray test
 

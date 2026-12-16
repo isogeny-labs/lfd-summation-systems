@@ -19,8 +19,8 @@ constexpr I S = I(1)<<51, billion = 1000000000;
 constexpr int n=128;
 constexpr I alpha=1011948634, linear=3104076257572220;
 #elif defined(RETUNED_208)
-#if !defined(ENDPOINT_208) || !defined(TWO_QUADRATICS) || defined(THREE_QUADRATICS)
-#error "Retuned certificate requires ENDPOINT_208 with TWO_QUADRATICS only"
+#if !defined(ENDPOINT_208) || !defined(TWO_QUADRATICS)
+#error "Retuned certificate requires ENDPOINT_208 with two or three quadratic slots"
 #endif
 constexpr int n=208;
 constexpr I alpha=1016511693, linear=3104004580798059;

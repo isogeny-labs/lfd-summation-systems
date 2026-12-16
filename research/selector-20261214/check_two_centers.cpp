@@ -92,8 +92,8 @@ void check(const Transfer& op,int p,Cap cap,int steps=52) {
 int main(int argc,char** argv) {
     if(argc==2 && string(argv[1])=="--outer129") {
         Transfer op(outer_endpoint_grid());
-        for(int c:{14,15})for(int sign:{-1,1})
-            check(op,(1<<c)+sign,{248161,10000},64);
+        for(int c:{14,15,16})for(int sign:{-1,1})
+            check(op,(1<<c)+sign,{248161,10000},c==16?72:64);
         return 0;
     }
     if(argc==2 && string(argv[1])=="--compare129") {

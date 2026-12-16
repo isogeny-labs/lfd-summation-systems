@@ -13,9 +13,8 @@ RATIO = F(".000022452535")
 CUTOFFS = ((F(9605, 387), 12452), (F(9927, 400), 29181), (F(206006, 8301), 49130))
 
 
-def bounds():
-    margins()
-    require(LAMBDA == 1200000 and CAP == -1358118)
+def cell_bounds():
+    require(LAMBDA == 1200000)
     require(65208*32**3 == 2136735744)
     require(2**31*1000021**2 < 2**72)
     require(2**30*LAMBDA*24**3 < 2**65)
@@ -24,6 +23,12 @@ def bounds():
     trunc = (1+F(1000021, 10**6)**2)*F(5, 4)**3
     trunc += F(LAMBDA, 2**24)*F(29, 17)**3 + F(3, 2)**3
     require(trunc < 8)
+
+
+def bounds():
+    margins()
+    cell_bounds()
+    require(CAP == -1358118)
     require(F("3.26")+1/F("3.26") > F(57, 16))
     require(F("3.26")*F("1.188") < 4 and F("1.188") < F("1.2029"))
     require(F("120.774018")*(F("1.188")*F(".57361"))**3 < F(".541535")*FRAME**3)

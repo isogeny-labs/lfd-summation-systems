@@ -32,6 +32,7 @@ void three_quadratics(const Vec& E,const Vec& Z){
         }
     }
     cout<<"quartic Gram built"<<endl;
+#ifndef RETUNED_208
     constexpr int dirs[8][2]={{1,0},{5,1},{5,2},{3,2},{1,1},{2,3},{2,5},{1,5}};
     array<I,5> powers[16];
     I den[16];
@@ -46,6 +47,7 @@ void three_quadratics(const Vec& E,const Vec& Z){
         }
     }
     vector<I> peak(D);
+#endif
     if(cells::path)cells::poly.resize(D);
     #pragma omp parallel for
     for(int a=0;a<D;a++){
@@ -69,6 +71,7 @@ void three_quadratics(const Vec& E,const Vec& Z){
             c[t]=I(z);
         }
         if(cells::path)copy_n(c,125,cells::poly[a].begin());
+#ifndef RETUNED_208
         for(int i=0;i<16;i++){
             I a1[25]={};
             for(int h=0;h<5;h++)for(int j=0;j<25;j++)a1[j]+=powers[i][h]*c[h*25+j];
@@ -83,7 +86,9 @@ void three_quadratics(const Vec& E,const Vec& Z){
                 }
             }
         }
+#endif
     }
+#ifndef RETUNED_208
     constexpr I limits[]={501790,579403,587160,600326};
     for(int j=0;j<4;j++){
         I value=0;int at=-1;
@@ -110,5 +115,6 @@ void three_quadratics(const Vec& E,const Vec& Z){
             <<" parent "<<parent_floor[leader]<<" peak "<<peak[leader]<<endl;
         cout<<"tier "<<j<<" max "<<value<<" at "<<at<<endl;
     }
+#endif
     if(cells::path)cells::finish(Z);
 }

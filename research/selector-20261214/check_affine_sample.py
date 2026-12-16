@@ -95,16 +95,16 @@ EXPECTED = {
 }
 
 
-def check(mesh_path, residual_path):
+def check(mesh_path, residual_path, records=EXPECTED, raw=-1326530):
     mesh = np.fromfile(mesh_path, '<i8')
     a = parent(mesh)
-    states = sorted({j for j, _ in EXPECTED.values()})
+    states = sorted({j for j, _ in records.values()})
     total = 0
     for index, row in contract(mesh_path, residual_path, states).items():
         k24, u, loss = local(mesh, a, index)
         q = quartic(row)
         c = [trunc(q[t], 2**90) for t in TRIPLES]
-        for indices, (j, expected) in EXPECTED.items():
+        for indices, (j, expected) in records.items():
             if j != index:
                 continue
             cell, t = zip(*(divmod(i, 4) for i in indices))
@@ -112,7 +112,7 @@ def check(mesh_path, residual_path):
             assert values[t] == expected
             total += ceil(values[t])
             print(index, indices, values[t], ceil(values[t]), flush=True)
-    assert total == -1326530
+    assert total == raw
 
 
 if __name__ == '__main__':

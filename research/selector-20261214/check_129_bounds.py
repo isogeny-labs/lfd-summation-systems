@@ -5,6 +5,7 @@ from check_center_states import require, transitions
 from check_close_states import comparison, geometry
 from check_counterexample import raw_mesh
 from check_retuned208 import DELTA, LOWER, cutoff
+from check_retuned_cells import CUTOFF, THRESHOLD, rates
 
 
 def center():
@@ -41,7 +42,9 @@ if __name__ == "__main__":
     require(count((9, 11, 12, 13), 288, 124079, 5000) == 618080832)
     require(F(124079, 5000)*F("1.00000001") < LOWER)
     require(count((14, 15), 128, 248161, 10000) == 405815424)
-    threshold = F(119837, 4829)
+    require(count((16,), 128, 248161, 10000) == 541073472)
+    threshold = THRESHOLD
     require(F(248161, 10000)*DELTA < threshold < F(248164, 10000))
-    require(2*(142901-16+1) == 285772)
     cutoff(threshold, 142901)
+    rates()
+    require(2*(CUTOFF-17+1) == 104728)

@@ -3,17 +3,17 @@
 At h=2 put T=119837/4829, δ=1+10⁻⁸. We have
 
     T < R(129) < 248164/10000,
-    δ R(2^c±1) < T   for c=9, 11≤c≤15 and c≥142901.
+    δ R(2^c±1) < T   for c=9, 11≤c≤16 and c≥52380.
 
 The two exact signs at c=7 are 127 and 129 themselves.
 At c=8 both have higher rate than 129 by the
 [direct ordering](sixteenth_slope.md). The earlier
 positive delays give odd parts already ranked in the
 [first fifteen](fourteenth_slope.md). Thus only the
-following **285,772 individual comparisons** remain
+following **104,728 individual comparisons** remain
 in the two sequences.
 
-    c=10 or 16≤c≤142900,    either sign.
+    c=10 or 17≤c≤52379,    either sign.
 
 This is a sufficient finite list. The [center enclosures](center_enclosure.md)
 give a finite witness for each strict ordering, without
@@ -60,12 +60,13 @@ for m rays. Both signs are required.
 |---|---:|---:|---:|---:|
 | 9, 11, 12, 13 | 288 | 56 | 124079/5000 | 618,080,832 |
 | 14, 15 | 128 | 64 | 248161/10000 | 405,815,424 |
+| 16 | 128 | 72 | 248161/10000 | 541,073,472 |
 
 For each fraction a/b the bound
 a B + 16 b (9B+8) < 2⁴⁶ with B=4·10⁷ applies
 before the determinant tests. The geometry checks
 cover 832 interpolation stencils. The counts include
-118,816 and 393,232 unfolded branches respectively
+118,816, 393,232 and 524,296 unfolded branches respectively
 in the independent tests. Both caps times δ are
 below T. At 1023 and 1025 the same 288-ray search
 with 56 sweeps failed to certify 3102/125. These
@@ -73,19 +74,20 @@ failures do not determine the sign of either comparison.
 
 ## Every sufficiently long delay
 
-The [new trace estimate](retuned208.md) gives
-R(2^c±1)^c < 7.58 η^c for both signs at c≥6 with
-η=24.815759. The rational logarithm checks give
+The [paired trace estimate](retuned208.md) and the stronger
+lower bound T give the sufficient cutoff 142901. The
+[joint angular and boundary estimates](retuned_cells.md)
+give R(2^c±1)^c < 4.077747 η^c for both signs at c≥6
+with η=24.81544485. The rational logarithm checks give
 
-    142900 log(T/(δ η)) < log 7.58 < 142901 log(T/(δ η)).
+    52379 log(T/(δ η)) < log 4.077747 < 52380 log(T/(δ η)).
 
-This improves the sufficient cutoff 515381 by using
-the stronger lower bound at 129. The left inequality
-concerns only the estimate.
+The left inequality concerns only the estimate.
 
 ## Reproduction
 
-First verify the [retuned candidate](retuned208.md#reproduction).
+First verify the [retuned candidate](retuned208.md#reproduction)
+and the [three-slot test](retuned_cells.md#reproduction).
 For the direct checks run
 
 ```sh
@@ -103,5 +105,5 @@ python3 -B check_129_bounds.py
 The wide center run also tried intermediate upper
 thresholds before accepting 248164/10000. These extra
 read-only checks leave the candidates unchanged. The
-outer two delays were tested in a separate driver using
+outer delays were tested in separate drivers using
 the same grid and comparison kernel.

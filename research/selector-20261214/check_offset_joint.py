@@ -1,18 +1,19 @@
 """Joint comparison for the two linear columns and one quadratic column."""
 from fractions import Fraction
 from itertools import product
+import sys
 
-from check_offset_linear import BOUNDS, UNIT
+from check_offset_linear import BOUNDS, RETUNED_BOUNDS, RETUNED_R, RETUNED_S, UNIT
 from check_quadratic_row import certify, mul, row_forms, sub
 
 
-def check(beta=Fraction("0.57361"), ratio=Fraction("1.2029")**2):
+def check(beta=Fraction("0.57361"), ratio=Fraction("1.2029")**2, bounds=BOUNDS):
     assert Fraction(1, 2) < beta < 1 and ratio > 1
     a, b = ratio.numerator, ratio.denominator
     p, q = beta.numerator, beta.denominator
     forms = [(mul(x, x), mul(y, y), mul(x, y)) for x, y in row_forms()]
-    assert len(BOUNDS) == 64 and max(BOUNDS) <= UNIT
-    caps = [u+BOUNDS[-i] for i, u in enumerate(BOUNDS)]
+    assert len(bounds) == 64 and max(bounds) <= UNIT
+    caps = [u+bounds[-i] for i, u in enumerate(bounds)]
     count = 0
     for signs in product((-1, 1), repeat=7):
         g = [a**(7+sum(signs[:i]))*b**(7-sum(signs[:i])) for i in range(8)]
@@ -29,4 +30,11 @@ def check(beta=Fraction("0.57361"), ratio=Fraction("1.2029")**2):
 
 
 if __name__ == "__main__":
-    check()
+    if sys.argv[1:] == ["--retuned208"]:
+        # The weight is a product of C and f_j, with separate ratio bounds.
+        check(Fraction(".568"), Fraction(RETUNED_R, UNIT)*Fraction(RETUNED_S, 1000),
+              RETUNED_BOUNDS)
+    elif len(sys.argv) == 1:
+        check()
+    else:
+        raise SystemExit("usage: check_offset_joint.py [--retuned208]")
