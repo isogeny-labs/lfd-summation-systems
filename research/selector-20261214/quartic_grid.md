@@ -5,11 +5,9 @@ At h=2 put η=24.8164055 and δ=1+10⁻⁸. We prove
     κ(1) < η,
     δ R(1±2^c) < 206006/8301 < R(127)   for every c≥82478.
 
-Thus the [full-octave list](finite18.md) for rank 18 now
-has **164,917** entries, including 127. There are still
-82,458 delays with two signs each to compare. No assertion
-of sharpness at the cutoff or of a unique global winner
-at this rank follows from the bound.
+The [rowwise comparison](rowwise_grid.md) sharpens this
+bound on the same grid. See the [full-octave list](finite18.md)
+for the current remaining cases.
 
 ## A sharper lower test
 

@@ -87,6 +87,25 @@ void three_quadratics(const Vec& E,const Vec& Z){
         I value=0;int at=-1;
         for(int a=0;a<D;a++)if(tier[a]==j && peak[a]>value){value=peak[a];at=a;}
         CHECK(value<=limits[j]);
+        // In the geometric mean over cyclic placements each row supplies
+        // its own squared norm. Keep the joint maximum, including rounding.
+        I joint=0;
+        int leader=-1;
+        for(int a=0;a<D;a++)if(tier[a]==j){
+            W norm=0;
+            for(int i=0;i<k;i++)norm+=sq(Z[a*k+i]);
+            I u=I((norm*1000000+sq(S)-1)/sq(S));
+            CHECK(0<=u && u<=1000021);
+            constexpr I den=1000000000000LL;
+            I bound=((peak[a]+2)*u*u+den-1)/den;
+            I divisor=I(parent_floor[a])*parent_floor[a];
+            I ratio=(bound*100000000+divisor-1)/divisor;
+            if(ratio>joint){joint=ratio;leader=a;}
+        }
+        constexpr I joint_limits[]={851068,1443064,1263625,1167699};
+        CHECK(leader>=0 && joint<=joint_limits[j]);
+        cout<<"tier "<<j<<" joint "<<joint<<" at "<<leader
+            <<" parent "<<parent_floor[leader]<<" peak "<<peak[leader]<<endl;
         cout<<"tier "<<j<<" max "<<value<<" at "<<at<<endl;
     }
 }

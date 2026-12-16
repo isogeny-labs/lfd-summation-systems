@@ -147,6 +147,8 @@ def check_start(path):
                 total += g*x*cols[k]
     initial = Fraction(total, S*(289*S*SCALE_START**2)**3)
     terminal = Fraction(482, 1000)*Fraction(97, 100)**3
+    if N == 208:
+        assert initial < Fraction('120.774018')
     assert 0 < initial < 275*terminal
     print("trace boundary factor below 275")
 

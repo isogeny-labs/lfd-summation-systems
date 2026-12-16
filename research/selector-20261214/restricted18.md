@@ -3,11 +3,11 @@
 At h=2 retain the endpoints and every irrational real
 slope. For rationals in [1,2] write r for the ratio of
 the reduced odd parts. Exclude only the exact odd
-parts 2^c±1 with 20≤c<82,478. See the
+parts 2^c±1 with 21≤c<77,320. See the
 [full-octave reduction](finite18.md) for the consequences.
 
-In particular the ranking below holds for **all 222,806,983,723
-reduced positive odd pairs through 1048573**, including the
+In particular the ranking below holds for **all 891,229,037,535
+reduced positive odd pairs through 2097149**, including the
 entire 8191 box of the two finite models.
 
 **Theorem.** On this set the unique sixteenth, seventeenth
@@ -28,9 +28,11 @@ them for rank 17. They remain candidates for rank 18.
 
 The [first fifteen](fourteenth_slope.md) remain in the
 set. The [direct comparisons](sixteenth_slope.md) give
-the first two gaps. The [lower bound and endpoint proof](quartic_grid.md)
+the first two gaps. The [lower bound and endpoint proof](rowwise_grid.md)
 give R(127)>206006/8301 and the last gap for both exact
-sequences at c≥82,478. Otherwise it suffices to prove
+sequences at c≥77,320. At c=20 the [suffix weights](suffix20.md)
+give R≤24.817, with 24.817·(1+10⁻⁸)<206006/8301.
+For the other comparisons it suffices to prove
 R≤24.8169, since 24.8169·(1+10⁻⁸)<1762/71<206006/8301.
 
 Use the [partition modulo 4096](thirteenth_slope.md#residue-partition).
@@ -53,8 +55,8 @@ finite and w odd. For 11≤c≤15 use the center checks below
 at w=±1 and the [finite deviations](fourteenth_slope.md#ordinary-residues-and-the-first-endpoint-deviations)
 with maximum 24.815199 otherwise. At c≥16 use the [high-register tests](high18.md)
 for every w≠±1. For w=±1 use the direct tests through
-c=19 and the exact tail bound from 82,478 onward. For real irrationals
-the rate is below 24.8.
+c=19, the separate check at c=20 and the exact tail bound
+from 77,320 onward. For real irrationals the rate is below 24.8.
 
 ## New integer tests
 
@@ -193,18 +195,19 @@ No accuracy assumption about a floating-point sweep is needed.
 ## Finite scope and reproduction
 
 Every excluded pair has denominator one and numerator
-at least 1048575. This covers all 222,806,983,723 ordered
-reduced odd pairs in the box through 1048573, as well as
+at least 2097151. This covers all 891,229,037,535 ordered
+reduced odd pairs in the box through 2097149, as well as
 every reduced odd pair of any height with denominator
-greater than one. There are 111,403,611,235 covered
-pairs of sum below 1048576. The [partition checker](check_restricted18.py) groups
+greater than one. There are 445,614,686,193 covered
+pairs of sum below 2097152. The [partition checker](check_restricted18.py) groups
 pairs by their exact odd gcd, and compares the 8191 count
 with the independent census. The results here concern
 infinite-depth rates. The finite-model census still uses
 the original box through 8191.
 
-In addition to the [direct checks](sixteenth_slope.md#reproduction)
-and [endpoint checks](quartic_grid.md#reproduction), run
+In addition to the [direct checks](sixteenth_slope.md#reproduction),
+[delay 20](suffix20.md#reproduction) and the
+[endpoint checks](rowwise_grid.md#reproduction), run
 
 ```sh
 g++ -std=c++17 -O3 -march=native check_minimizer.cpp -o /tmp/third18

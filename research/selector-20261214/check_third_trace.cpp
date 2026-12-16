@@ -16,6 +16,11 @@ Vec tensor(const Vec& G, const Vec* B, int word){
     return A;
 }
 #ifdef ENDPOINT_208
+#ifdef THREE_QUADRATICS
+// Upper bounds for the two contractions and lower bound for the
+// normalized parent contribution, all in ten-thousandths.
+int pair_cost[D], triple_cost[D], parent_floor[D];
+#endif
 // Keep the first fitted tail row instead of spending the full Frobenius
 // budget. The first quadratic coordinate is still summed out in the Gram.
 void tail_bound(const Vec& A,const Vec& Zh,int begin,int end,int numerator) {
@@ -41,6 +46,15 @@ void tail_bound(const Vec& A,const Vec& Zh,int begin,int end,int numerator) {
         for(int i=0;i<count;i++)for(int j=0;j<count;j++)
             total+=gram[i][j]*v[i]*v[j];
         CHECK(0<=total && total<=cap);
+#ifdef THREE_QUADRATICS
+        int lo=0,hi=numerator;
+        while(hi-lo>1){
+            int mid=(lo+hi)/2;
+            if(total<=sq(W(scale)*S*mid/10000))hi=mid;
+            else lo=mid;
+        }
+        (begin==0?pair_cost:triple_cost)[a]=hi;
+#endif
     }
 }
 #endif
@@ -103,6 +117,16 @@ void positive(const Vec& G,const Vec& Zh,const Vec& L){
             tier[a]=j;
             break;
         }
+#ifdef THREE_QUADRATICS
+        int lo=floors[tier[a]],hi=1300;
+        while(hi-lo>1){
+            int mid=(hi+lo)/2;
+            if(passes(1,mid))lo=mid;
+            else hi=mid;
+        }
+        parent_floor[a]=10*lo-3*pair_cost[a]-triple_cost[a]-14;
+        CHECK(parent_floor[a]>=5680);
+#endif
 #endif
     }
 #ifdef TWO_QUADRATICS
@@ -292,5 +316,17 @@ int main(int argc,char** argv){
     mesh(ticks,h);
     fits(F,Z,R,Zh,L);
     positive(G,Zh,L);
+#ifdef THREE_QUADRATICS
+    // Pair the lower bound for each row with its own terminal factor.
+    Big den=Big(10000)*S*S*S;
+    Big terminal=den;
+    for(int a=0;a<D;a++){
+        Big u=F[a*r];
+        Big value=u*u*u*parent_floor[a];
+        if(value<terminal)terminal=value;
+    }
+    CHECK(1000000*terminal>=541535*den);
+    cout<<"terminal millionths "<<1000000*terminal/den<<endl;
+#endif
     residual(G,R,Z);
 }
