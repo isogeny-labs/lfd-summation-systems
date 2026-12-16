@@ -1,9 +1,9 @@
 # Both endpoint limits are below the rate at 127
 
-**Theorem.** At h=2, with η=24.816876 and δ=1+10⁻⁸,
+**Theorem.** At h=2, with η=24.816760 and δ=1+10⁻⁸,
 
     κ(1) < η < 1762/71 < R(127),
-    δ R(1±2^c) < 1762/71     for every c≥2,040,000.
+    δ R(1±2^c) < 1762/71     for every c≥354,000.
 
 Here κ(1) is the [common limit](endpoint_limits.md) of the two
 exact sequences. Thus both families eventually have exponent
@@ -37,7 +37,7 @@ to 3·208·209/2=65,208. Set
 
 Keep the same pivot tests and the .062 and .031 tail
 budgets for the parent. The normalized parent remains
-between .482 I and 1.518 I. The rounded residual tensor E
+between .482 I and 1.518 I. We strengthen this below. The rounded residual tensor E
 again has Frobenius norm at most .000300. After flattening
 on the first mode, contract its row Gram matrix against
 each fitted row truncated toward zero to multiples of
@@ -82,13 +82,60 @@ of the contracted cores have not changed. The
 [rational bounds](check_endpoint208.py) give
 
     residual < .000045322,
-    base³ (α + .000045322/.482) < η³.
+    base³ (α + .000045322/.482) < 24.816876³.
 
-Applying the positive inequality proves the limiting
-comparison by the third trace. With the [ordinary boundary
-factors](third_trace.md#a-finite-bound-at-both-signs) we
-also get R(1±2^c)^c < 66 η^c. This alone proves the
-individual comparisons from c=5,000,000.
+This gives the earlier rate bound 24.816876 by the
+third trace. The refinement below keeps the residual
+unchanged and improves the parent instead.
+
+## Contracting one fitted row of the parent
+
+In the [parent test](third_trace.md#integer-error-budget)
+the verifier now tests the stronger lower pivot threshold
+.727 in place of .70, retaining the upper threshold 1.30.
+For the blocks with two or three tail indices, retain
+the Frobenius bounds .062 and .031. We charge less than
+these amounts by contracting the first tail index against
+the actual fitted row.
+
+Let A be either rounded block, cyclically placed so the
+first two indices are tails. Separate the first basis
+index i from its quadratic index. Form the 31 by 31 Gram
+matrix G of slices Aᵢ, summing over everything else,
+including the first quadratic index. For a row z of Zh,
+set v=trunc(1024 z) componentwise. The [test](check_third_trace.cpp)
+checks for each of the 65,208 rows
+
+    vᵀ (S² G) v ≤ floor(1024 S b)²,
+
+with b=.0456 for the two-tail block and .0208 for the
+three-tail block. All entries of v have magnitude at most
+1024. By Cauchy–Schwarz the absolute sum, including every
+intermediate sum of products, is at most
+
+    (31 · 1024 · .062 S)² < 2¹²⁷.
+
+Form the cap in signed 128-bit arithmetic before division.
+The contraction by v/1024 therefore has Frobenius norm at
+most b. Restoring z costs at most 6/1024 times the original
+block norm since √31<6. Each remaining tail row costs at
+most ρ=1.00001. The exact tensor is cyclic, so charge the
+two-tail estimate three times with the corresponding first
+row at each placement. The earlier mode errors still cover
+using rounded blocks for these placements.
+
+Let E be the parent mode error and U the row replacement
+error from the [original calculation](check_third_constants.py).
+The [rational checker](check_endpoint208.py) verifies
+
+    3(.0456 + .062·6/1024)ρ + (.0208 + .031·6/1024)ρ²
+        + (1+ρ)³ E + U < .159.
+
+Consequently the normalized parent exceeds .568 I and
+
+    base³ (α + .000045322/.568) < η³.
+
+The positive comparison gives the new bound for κ(1).
 
 ## The shorter cutoff
 
@@ -98,13 +145,15 @@ and perimeter. The rank, quadratic coordinates and gauge
 units are unchanged. The [frame checker](check_trace_frame.py)
 verifies the supporting lines, the symmetrized gauge and
 the initial contraction on this very same candidate. The
-boundary factor is below 275. All 2,457,600 linked
-comparisons passed with upper bound 1.207379<1.21.
+old boundary factor is below 275, using the terminal
+lower bound .482·.97³. The same initial contraction now
+has boundary factor below 275·.482/.568. All 2,457,600
+linked comparisons passed with upper bound 1.207379<1.21.
 The [adjacent-correlation estimate](fine_trace.md#from-the-trace-to-a-single-delay)
-therefore gives R(1±2^c)^c < 7.88 η^c for c≥6.
-The advertised cutoff follows from
+gives R(1±2^c)^c < 7.45 η^c for c≥6, since
+275·.482·1.21³ < .568·7.45³. The advertised cutoff follows from
 
-    2040000 log((1762/71)/(δ η)) > log 7.88.
+    354000 log((1762/71)/(δ η)) > log 7.45.
 
 ## Reproduction
 

@@ -10,6 +10,35 @@ Vec tensor(const Vec& G, const Vec* B, int word){
     }
     return A;
 }
+#ifdef ENDPOINT_208
+// Keep the first fitted tail row instead of spending the full Frobenius
+// budget. The first quadratic coordinate is still summed out in the Gram.
+void tail_bound(const Vec& A,const Vec& Zh,int begin,int end,int numerator) {
+    constexpr int count=r-1;
+    constexpr I scale=1024;
+    W gram[count][count]={};
+    for(int i=0;i<count;i++)for(int j=0;j<=i;j++){
+        W sum=0;
+        for(int b=0;b<3;b++)for(int y=3;y<d;y++)for(int z=begin;z<end;z++){
+            int offset=(b*d+y)*d+z;
+            sum+=W(A[3*(i+1)*d*d+offset])*A[3*(j+1)*d*d+offset];
+        }
+        gram[i][j]=gram[j][i]=sum;
+    }
+    W cap=sq(W(scale)*S*numerator/10000);
+    for(int a=0;a<D;a++){
+        I v[count];
+        for(int i=0;i<count;i++){
+            v[i]=Zh[a*count+i]/(S/scale);
+            CHECK(-scale<=v[i] && v[i]<=scale);
+        }
+        W total=0;
+        for(int i=0;i<count;i++)for(int j=0;j<count;j++)
+            total+=gram[i][j]*v[i]*v[j];
+        CHECK(0<=total && total<=cap);
+    }
+}
+#endif
 void positive(const Vec& G,const Vec& Zh,const Vec& L){
     Vec B(r*r);
     B[0]=S;
@@ -22,6 +51,13 @@ void positive(const Vec& G,const Vec& Zh,const Vec& L){
         budget-=sq(A[(i*d+j)*d+l]);
         CHECK(budget>=0);
     }
+#ifdef ENDPOINT_208
+    tail_bound(A,Zh,0,3,456);
+    tail_bound(A,Zh,3,d,208);
+    constexpr int lower=727;
+#else
+    constexpr int lower=700;
+#endif
     // Only use the canonical order for each cyclic orbit of leading slots.
     // Central term plus three times the first-slot deviation, at every row.
     for(int a=0;a<D;a++){
@@ -36,8 +72,8 @@ void positive(const Vec& G,const Vec& Zh,const Vec& L){
             for(int i=0;i<8;i++)for(int j=0;j<8;j++){
                 int x=(i&1)+(j&1), y=((i>>1)&1)+((j>>1)&1), z=(i>>2)+(j>>2);
                 Big u=wide(K[x][y][z])*(x==1?12:17)*(y==1?12:17)*(z==1?12:17);
-                M[i][j]=sign*100*u;
-                if(i==j)M[i][j]-=Big(sign==1?70:-130)*17*17*17*S*S;
+                M[i][j]=sign*1000*u;
+                if(i==j)M[i][j]-=Big(sign==1?lower:-1300)*17*17*17*S*S;
             }
             // Fraction-free positive pivots (Bareiss).
             Big prev=1;

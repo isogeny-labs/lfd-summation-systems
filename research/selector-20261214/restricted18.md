@@ -4,7 +4,7 @@ At h=2 retain the endpoints and every irrational real
 slope. For rationals in [1,2] write r for the ratio of
 the reduced odd parts. Exclude only these two sets.
 
-1. The exact odd parts 2^c±1 with 16≤c<2,040,000.
+1. The exact odd parts 2^c±1 with 16≤c<354,000.
 2. After choosing sign, r=1+2^c w for finite c≥16,
    where w is an odd unit different from both 1 and −1.
 
@@ -31,7 +31,7 @@ The [first fifteen](fourteenth_slope.md) remain in the
 set. The [direct comparisons](sixteenth_slope.md) give
 the first two gaps. The [lower bound and endpoint proof](endpoint208.md)
 give R(127)>1762/71 and the last gap for both exact
-sequences at c≥2,040,000. Otherwise it suffices to prove
+sequences at c≥354,000. Otherwise it suffices to prove
 R≤24.8169, since 24.8169·(1+10⁻⁸)<1762/71.
 
 Use the [partition modulo 4096](thirteenth_slope.md#residue-partition).
@@ -53,7 +53,7 @@ endpoints write r=1+2^c w after choosing sign, with c≥11
 finite and w odd. For 11≤c≤15 use the center checks below
 at w=±1 and the [finite deviations](fourteenth_slope.md#ordinary-residues-and-the-first-endpoint-deviations)
 with maximum 24.815199 otherwise. At c≥16 retain only the
-exact signs from 2,040,000 onward. For real irrationals
+exact signs from 354,000 onward. For real irrationals
 the rate is below 24.8.
 
 ## New integer tests

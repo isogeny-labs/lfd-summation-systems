@@ -24,7 +24,7 @@ for the separation at 124083/5000. The [attainment theorem](sixteenth_attainment
 excludes nonattainment at rank sixteen. The stronger
 [endpoint comparison](endpoint208.md) gives R(127)>1762/71
 and separates both exact endpoint sequences from 127/64
-for c≥2,040,000.
+for c≥354,000.
 
 ## Separating 255 and 257
 
@@ -186,7 +186,7 @@ reduces all competing limits above 24.8166 to finitely
 many pairs of rational coefficients. The height bounds
 are too large to enumerate directly. The [restricted theorem](restricted18.md) covers all
 reduced positive odd pairs through 32767. It leaves the
-exact centers 2^c±1 for 16≤c<2,040,000 and nonexact
+exact centers 2^c±1 for 16≤c<354,000 and nonexact
 endpoint deviations for c≥16. The [conditions for failure](rational_limits.md#a-necessary-condition-for-failure-at-rank-17)
 give a separate obstruction test for ranks 17 and 18.
 
