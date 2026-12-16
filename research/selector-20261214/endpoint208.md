@@ -2,8 +2,8 @@
 
 **Theorem.** At h=2, with η=24.816760 and δ=1+10⁻⁸,
 
-    κ(1) < η < 1762/71 < R(127),
-    δ R(1±2^c) < 1762/71     for every c≥353,057.
+    κ(1) < η < 1762/71 < 7321/295 < R(127),
+    δ R(1±2^c) < 7321/295     for every c≥263,825.
 
 Here κ(1) is the [common limit](endpoint_limits.md) of the two
 exact sequences. Thus both families eventually have exponent
@@ -21,6 +21,14 @@ All 157,779,840 tests of 71C−1762P passed. The entry
 bound before narrowing is (4·1762+256·71)·224²·5·10⁹<2⁶³.
 The larger thresholds 24817/1000 and 7321/295 failed on
 this candidate. Neither failure proves an upper bound.
+
+Use the same schedule and scale at radius 320. There are
+1,280 directions and 3,182 refined directions. All
+324,105,792 strict comparisons of 295C−7321P passed.
+The [radius 320 bounds](effective_delays.md#a-stronger-lower-comparison)
+apply to the search. The absolute entry bound before
+checked narrowing is (4·7321+256·295)·320²·5·10⁹<2⁶⁶.
+The trial at 24817/1000 again missed the threshold.
 
 ## A quadratic constraint in the third trace
 
@@ -153,20 +161,21 @@ The [adjacent-correlation estimate](fine_trace.md#from-the-trace-to-a-single-del
 gives R(1±2^c)^c < 7.45 η^c for c≥6, since
 275·.482·1.21³ < .568·7.45³. The advertised cutoff follows from
 
-    353057 log((1762/71)/(δ η)) > log 7.45.
+    263825 log((7321/295)/(δ η)) > log 7.45.
 
 ## Reproduction
 
 Use the [third trace environment](third_trace.md#reproduce-the-certificate).
 The candidate has 106,857,800 bytes. Both the C++ trace
 check and the frame check must read that same file.
-The separate Python check includes 6,660 projections,
-512 branches and 25,088 expanded small-grid comparisons
-for the lower bound.
+The independent Python check covers 6,660 and 9,546
+projections, 512 branches per run and 25,088 expanded
+small-grid comparisons per run.
 
 ```sh
 g++ -std=c++17 -O3 -march=native -fopenmp -ffp-contract=off check_close.cpp -o /tmp/close208
 OMP_NUM_THREADS=3 /tmp/close208 --lower127
+OMP_NUM_THREADS=1 /tmp/close208 --lower127fine
 OPENBLAS_NUM_THREADS=1 python3 -B fit_third_trace.py /tmp/mesh208.bin --endpoint208
 g++ -std=c++17 -O3 -march=native -fopenmp -DENDPOINT_208 check_third_trace.cpp -lgmpxx -lgmp -o /tmp/cert208
 OMP_NUM_THREADS=4 /tmp/cert208 /tmp/mesh208.bin

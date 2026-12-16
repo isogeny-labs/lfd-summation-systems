@@ -39,23 +39,24 @@ def margins():
     require(275*lo*F("1.21")**3 < floor*F("7.45")**3)
 
     for cap, threshold in ((21108, F(9605, 387)), (67372, F(9927, 400)),
-                           (353057, lower)):
+                           (353057, lower), (263825, F(7321, 295))):
         left, right = log_interval(threshold/(F("1.00000001")*eta))
         low, high = log_interval(F("7.45"))
         require((cap-1)*right < low < high < cap*left)
+    require(F("24.8169")*F("1.00000001") < lower < F(7321, 295))
     H = 165*F("6.655")**6
     for m, rate in ((7400, F("24.8175")), (7808, lower)):
         require(m % 8 == 0 and (rate/F("24.8059"))**(12*m) > 27*192*H**2)
     print("residual < 0.000045322, trace root < 24.816760, all tail cutoffs passed")
 
 
-def lower_check():
-    m, scale = 224, 5*10**9
+def lower_check(m, r, count, num, den, bits):
+    scale = 5*10**9
     n, refined, edge = geometry(m, list(range(2*m+1)))
     mesh = raw_mesh(m)
-    require(n == 896 and len(refined) == 2220 and set(refined) == set(mesh))
-    require(64*2220*2221//2 == 157779840)
-    require((4*1762+256*71)*m*m*scale < 2**63)
+    require(n == 4*m and len(refined) == r and set(refined) == set(mesh))
+    require(64*r*(r+1)//2 == count)
+    require((4*num+256*den)*m*m*scale < 2**bits)
     for x, y in mesh.values():
         for v, cap in (((x, y), 2*m), ((x, x-2*y), 4*m), ((y-2*x, y), 4*m)):
             require(sum(a for _, a in edge(v)) <= cap)
@@ -66,4 +67,5 @@ def lower_check():
 
 if __name__ == "__main__":
     margins()
-    lower_check()
+    lower_check(224, 2220, 157779840, 1762, 71, 63)
+    lower_check(320, 3182, 324105792, 7321, 295, 66)

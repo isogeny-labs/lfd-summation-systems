@@ -50,13 +50,13 @@ void step(const Transfer& op,int p,const vector<T>& f,vector<Real>* trial,Cap ca
     if(failures) throw logic_error("fixed-center upper bound");
 }
 
-void check(const Transfer& op,int p,Cap cap) {
+void check(const Transfer& op,int p,Cap cap,int steps=52) {
     vector<Real> f(size_t((p+1)/2)*op.pairs,Real{1,-0.4384471872f,1});
     {
         vector<Real> g(f.size());
-        for(int it=1;it<=52;++it) {
+        for(int it=1;it<=steps;++it) {
             step(op,p,f,&g,cap);
-            if(it%8==0 || it==52) {
+            if(it%8==0 || it==steps) {
                 double peak=0;
                 for(size_t i=0;i<f.size();i+=127) {
                     double x=f[i].a,y=f[i].b,z=f[i].c;
@@ -92,8 +92,8 @@ void check(const Transfer& op,int p,Cap cap) {
 int main(int argc,char** argv) {
     if(argc==2 && string(argv[1])=="--late18") {
         Transfer op(center_grid(96));
-        for(int c=14;c<=16;++c)
-            for(int sign:{-1,1}) check(op,(1<<c)+sign,{248169,10000});
+        for(int c=14;c<=17;++c)
+            for(int sign:{-1,1}) check(op,(1<<c)+sign,{248169,10000},c==17 ? 60 : 52);
         return 0;
     }
     if(argc==2 && string(argv[1])=="--early18") {
