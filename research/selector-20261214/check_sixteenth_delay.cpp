@@ -15,6 +15,19 @@ int main(int argc,char** argv) {
         }
         return 0;
     }
+    if(argc==2 && string(argv[1])=="--wide19") {
+        check(Delayed(11,1,8,{10000000,9900000},128),44,24815030);
+        check(Delayed(5,1,7,{10000000,9859449,9947682,9911304},128),46,24815046);
+        return 0;
+    }
+    if(argc==2 && string(argv[1])=="--split19") {
+        // One extra bit at 96 rays did not give a sufficient cap.
+        check(Ordinary(48,1024,501),48,24774361);
+        check(Delayed(11,1,9,{10000000,9900000},96),46,24816366);
+        check(Ordinary(48,512,251),48,24791140);
+        check(Delayed(5,1,8,{10000000,9859449,9947682,9911304},96),48,24816369);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--fine63") {
         check(Delayed(63,1,8,{10000000,9900000},96),44,24812608);
         return 0;
@@ -34,6 +47,6 @@ int main(int argc,char** argv) {
         check(Delayed(1,3,9,{10000000,9876766,9948135,9928259},96),46,cap);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --ordinary, --late63, --fine63 or --remaining");
+    if(argc!=1) throw logic_error("use no arguments, --ordinary, --late63, --fine63, --wide19, --split19 or --remaining");
     check(Delayed(17,1,8,{10000000,9900000},64),44,24815834);
 }

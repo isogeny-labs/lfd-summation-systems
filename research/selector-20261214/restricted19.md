@@ -1,4 +1,4 @@
-# The next three ranks outside three families
+# The next three ranks outside the two-shift family
 
 **Full octave.** At h=2 the gap from the eighteenth
 distinct minimum to every larger exponent exceeds
@@ -16,11 +16,9 @@ outside the first eighteen.
 **Restricted octave.** Retain the endpoints and all irrational
 slopes. For rational slopes let r be the reduced ratio of
 odd parts, allowing a choice of sign. Exclude only the
-following cases, with finite delays and w an odd 2-adic
-unit (here a rational with odd numerator and denominator).
-
-* r=5+2^c w at c≥8 or r=11+2^c w at c≥9.
-* r=1+2^c w at c≥16, where w≡±1 modulo 8 but w≠±1.
+family r=1+2^c w at finite c≥16, where w≡±1 modulo 8
+but w≠±1. Here w is an odd 2-adic unit, a rational with
+odd numerator and denominator.
 
 The exact centers are retained. On this set the unique
 winners at ranks 19–21 are **1025/1024, 129/128 and 1023/512**.
@@ -42,8 +40,8 @@ satisfy R≤24.8162.
    finds exactly 64 whose previous caps exceed 24.8162.
    They are the 32 residues ±5 modulo 256, the 16 residues
    ±11 modulo 512 and the 16 residues ±63 modulo 512.
-   The test below settles all 16 at 63. Only 48
-   delayed residues remain, excluded at finite deviations.
+   The tests below settle all 64, including arbitrary
+   lifts at each finite deviation.
    The earlier splits at 5, 17 and 63 are included.
 2. Among exact centers in these classes, use the
    [direct comparisons](sixteenth_slope.md) at 13,
@@ -65,8 +63,7 @@ Finally the [sparse comparisons](sparse_endpoint.md) give
 
 This proves all three restricted ranks and the indicated gaps.
 The [finite model predictions](finite19.md) concern different
-scores. None of the exclusions has been shown to contain a
-counterexample to the proposed full ranking.
+scores. The remaining family requires a separate comparison.
 
 ## A finer test at 63
 
@@ -80,6 +77,48 @@ covered by the [96-ray arithmetic](restricted18.md#five-delayed-families).
 The [independent test](check_delay18_sample.cpp) checks
 49,152 overlaps at the short delays, expands 6,144 branches
 and reproduces all 196,608 maxima on eight rays.
+
+## The remaining delayed residues
+
+Use the [same delayed rule](restricted18.md#five-delayed-families)
+with the same weights and depths at 5 and 11. Choose the sign
+of r so that r=p+2^c w with w an odd rational unit and c>D
+finite. Exact equality r=p was covered among the earlier
+winners. Keep 128 rays in all three slots. In both linear slots
+use the outer endpoint grid at 129. For the third slot use the
+[new square grid](check_adaptive.cpp). The search exchanged
+ticks to decrease the measured growth of the sum of the two
+quadratic interpolation operators on a single slot. Only
+the final list of ticks and the integer tests enter the proof.
+
+| p | D | Weights | Sweeps | Entries | Upper bound |
+|---:|---:|---|---:|---:|---:|
+| 11 | 8 | 10000000, 9900000 | 44 | 587,202,560 | 24.815030 |
+| 5 | 7 | 10000000, 9859449, 9947682, 9911304 | 46 | 637,534,208 | 24.815046 |
+
+These bounds cover every finite delay in the 48 remaining
+residues. The old arithmetic applies without enlarging the
+integer word sizes. The ray coordinates have the same bounds
+and the sums of upward-rounded weights in units of 2⁻²⁵
+are still at most three in a linear slot and nine in the
+quadratic slot. Each of the four terms is at most 81·10⁷
+and the weighted ceiling is at most 3,410,526,316 < 2³².
+The largest table contains 304·128³ entries.
+
+The [independent checker](check_delay18_sample.cpp) verifies
+all 512 stencils of the new grid. On eight rays at 11 and 5
+it checks 106,496 short-window overlaps, 9,344 expanded
+branches and 299,008 integer maxima. These runs passed
+undefined-behavior sanitization.
+
+The additional `--split19` test records a failed attempt to
+improve the bounds at 96 rays. At 11 split off the first
+deviation, ±501 modulo 1024, using 48 rays and 48 sweeps.
+At 5 split off ±251 modulo 512 in the same way. The ordinary
+tests give 24.774361 and 24.791140 respectively. The remaining
+delays use D=9 at 11 and D=8 at 5, with the same weights and
+46 and 48 sweeps. Their caps remain 24.816366 and 24.816369.
+They do not establish the required bound of 24.8162.
 
 ## Three high-register comparisons
 
@@ -120,6 +159,8 @@ for src in check_high_sample check_high; do
 done
 g++ -std=c++17 -O3 -march=native -fopenmp -ffp-contract=off check_sixteenth_delay.cpp -o /tmp/delay19
 OMP_NUM_THREADS=2 /tmp/delay19 --fine63
+OMP_NUM_THREADS=2 /tmp/delay19 --wide19
+OMP_NUM_THREADS=2 /tmp/delay19 --split19
 g++ -std=c++17 -O2 -fsanitize=undefined -fno-sanitize-recover=undefined check_delay18_sample.cpp -o /tmp/dsample19
 /tmp/dsample19 --nineteenth
 python3 -B check_rank19_partition.py

@@ -23,7 +23,15 @@ using Grid=vector<vector<int>>;
 
 // Half of each square arc, including the first corner and the midpoint.
 // Reflect in x=y to complete the arc. Axes 0,1 share the first grid.
+vector<int> outer_endpoint_grid();
+
 Grid nodes(int count,bool refined) {
+    if (count==128 && !refined) return {outer_endpoint_grid(), {
+        0,28,57,88,105,120,144,160,180,206,226,240,254,270,
+        278,288,293,300,308,316,323,331,344,347,353,360,367,374,
+        385,391,395,400,406,412,423,432,438,443,450,458,466,473,
+        480,487,494,504,514,524,531,540,554,566,576,587,600,607,
+        617,630,640,649,658,670,691,706,720}};
     if (count==48 && refined) return {{
         0,108,148,180,236,270,295,328,360,390,408,420,433,450,454,480,510,525,540,573,600,625,660,666,720}, {
         0,58,120,180,240,270,294,324,344,360,374,390,420,432,450,467,480,506,540,576,600,624,660,691,720}};
@@ -114,7 +122,7 @@ vector<Edge> build(vector<int> indices,int bit,bool squared) {
     }
     int m=int(indices.size())-1;
     // The fixed-center verifier also uses finer linear grids.
-    if (m>(squared ? 96 : 288)) throw logic_error("grid size");
+    if (m>(squared ? 128 : 288)) throw logic_error("grid size");
     vector<Edge> result;
     for (int i=0;i<m;++i) {
         auto [x,y,l]=rays[i];

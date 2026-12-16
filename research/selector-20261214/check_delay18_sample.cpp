@@ -204,7 +204,8 @@ int main(int argc,char** argv) {
     }
     require(counts==array<int,6>{128,64,64,64,32,16});
     cout<<"368 disjoint sign classes mod 16384"<<endl;
-    for(int rays:{8,48,64,96}) {
+    for(int rays:{8,48,64,96,128}) {
+        if(!next && rays==128) continue;
         Mesh op(rays);
         auto grid=nodes(rays,false);
         for(int bit:{0,1}) {
@@ -215,6 +216,8 @@ int main(int argc,char** argv) {
     }
     if(next) {
         run(63,1,8,{10000000,9900000},96,339738624);
+        run(11,1,8,{10000000,9900000},128,587202560);
+        run(5,1,7,{10000000,9859449,9947682,9911304},128,637534208);
         ordinary_lift(11,512,56623104);
         run(11,1,9,{10000000,9900000},96,474218496);
         ordinary_lift(5,256,28311552);

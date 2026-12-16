@@ -39,11 +39,13 @@ def residues():
     require(Counter(expected.values()) == {5: 32, 11: 16, 63: 16})
     require(max(delayed[r] for r in delayed.keys()-bad) <= CAP)
     require(384*96**3 == 339738624)
+    require(280*128**3 == 587202560 and 304*128**3 == 637534208)
+    require((4*81*10**7*10**7+9500000-1)//9500000 == 3410526316 < 2**32)
     for r, p in expected.items():
-        if p == 63:
-            delayed[r] = 24812608
+        delayed[r] = {5: 24815046, 11: 24815030, 63: 24812608}[p]
+    require(max(delayed.values()) <= CAP)
     bad = {r for r, cost in delayed.items() if cost > CAP}
-    require(Counter(expected[r] for r in bad) == {5: 32, 11: 16})
+    require(not bad)
     print(len(ordinary), "ordinary and", len(delayed)-len(bad), "delayed classes at cap")
     print("delayed exceptions", Counter(expected[r] for r in bad))
 
