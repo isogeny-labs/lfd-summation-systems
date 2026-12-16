@@ -11,7 +11,12 @@ int main(int argc,char** argv) {
         }
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments or --centers");
+    if(argc==2 && string(argv[1])=="--third") {
+        cout<<"delay 1/3"<<flush;
+        check(Delayed(1,3,8,{10000000,9890603,9954106,9936204},96),46,cap);
+        return 0;
+    }
+    if(argc!=1) throw logic_error("use no arguments, --centers or --third");
     auto ordinary=[](int modulus,int p,int rays) {
         cout<<p<<" mod "<<modulus<<" rays "<<rays<<flush;
         check(Ordinary(rays,modulus,p),44,cap);
@@ -22,6 +27,8 @@ int main(int argc,char** argv) {
     ordinary(128,49,48);
     ordinary(128,47,96);
     ordinary(128,33,96);
+    cout<<"delay 7"<<flush;
+    check(Delayed(7,1,6,{10000000,9925000},48),44,cap);
     cout<<"delay 9"<<flush;
     check(Delayed(9,1,6,{10000000,9900000},96),44,cap);
     cout<<"delay 43"<<flush;

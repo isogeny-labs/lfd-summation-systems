@@ -1,6 +1,7 @@
 // Exact column comparisons. See eighth_slope.md and tenth_slope.md.
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstdint>
 #include <iostream>
 #include <numeric>
@@ -11,7 +12,6 @@
 #include <vector>
 
 using Int=std::int64_t;
-constexpr Int scale=100000000;
 
 struct Form {
     Int a,b,c; // a x^2 + 2 b x y + c y^2
@@ -72,7 +72,8 @@ vector<int> grid() {
     return t;
 }
 
-template<int p,int radius=768,bool split=false> struct Probe {
+template<int p,int radius=768,bool split=false,Int scale=100000000> struct Probe {
+    static_assert(scale>0 && scale<=5000000000LL);
     static_assert(radius>0 && radius<=768);
     static constexpr int m=radius;
     static_assert(p==7 || p==43 || p==63 || p==65 || p==9 || p==85);
@@ -178,13 +179,59 @@ template<int p,int radius=768,bool split=false> struct Probe {
             f[c*pairs+index(x,y)]={v.a/4,v.b/4,v.c/4};
         }
     }
-    void trial(int steps=48) {
+    // Estimate how much interpolation of Bf overstates Bf on each
+    // refined cell. Charge a positive part of the residual matrix
+    // to every incident vertex. This only generates a candidate.
+    void losses(vector<Form>& loss) const {
+        #pragma omp parallel for schedule(dynamic)
+        for(int c=0;c<half;++c) {
+            vector<Form> g(pairs);
+            for(int y=0;y<n;++y) for(int x=0;x<=y;++x) {
+                Form q=step(c,x,y);
+                g[index(x,y)]={q.a/(m*m),q.b/(m*m),q.c/(m*m)};
+            }
+            int r=int(rows.size());
+            for(int y=n;y<r;++y) for(int x=0;x<=y;++x) {
+                Edge X=rows[x][2],Y=rows[y][2];
+                auto blend=[&](int i){return g[index(i,Y.l)]*Y.u+g[index(i,Y.r)]*Y.v;};
+                Form e=blend(X.l)*X.u+blend(X.r)*X.v-step(c,x,y);
+                Int den=(X.u+X.v)*(Y.u+Y.v);
+                auto mark=[&](int i,int j){
+                    Form& l=loss[c*pairs+index(i,j)];
+                    Form z=e-l*den;
+                    if(z.a<=0 && z.c<=0 && __int128(z.a)*z.c>=__int128(z.b)*z.b) return;
+                    double a=double(z.a)/den,b=double(z.b)/den,d=double(z.c)/den;
+                    double mid=(a+d)*0.5,h=(a-d)*0.5,rad=sqrt(h*h+b*b);
+                    if(mid<rad) {
+                        double t=(mid+rad)/(2*rad);
+                        a=t*(rad+h);
+                        b=t*b;
+                        d=t*(rad-h);
+                    }
+                    l=l+Form{llround(a)+1,llround(b),llround(d)+1};
+                    if(max({abs(l.a),abs(l.b),abs(l.c)})>scale)
+                        throw logic_error("loss");
+                };
+                mark(X.l,Y.l);
+                if(Y.v) mark(X.l,Y.r);
+                if(X.v) mark(X.r,Y.l);
+                if(X.v && Y.v) mark(X.r,Y.r);
+            }
+        }
+    }
+    void trial(int steps=48,bool adjust=false) {
+        vector<Form> loss;
+        if(adjust) {
+            loss.resize(f.size());
+            losses(loss);
+        }
         vector<Form> g(f.size());
         for(int it=0;it<steps;++it) {
             Int top=0;
             #pragma omp parallel for reduction(max:top) schedule(dynamic)
             for(int c=0;c<half;++c) for(int y=0;y<n;++y) for(int x=0;x<=y;++x) {
                 auto v=step(c,x,y);
+                if(adjust) v=v-loss[c*pairs+index(x,y)]*(m*m);
                 g[c*pairs+index(x,y)]=v;
                 top=max({top,v.a,v.b,v.c,-v.a,-v.b,-v.c});
             }
@@ -199,6 +246,7 @@ template<int p,int radius=768,bool split=false> struct Probe {
         }
     }
     void correct(int pilot_num,int pilot_den,int sweeps) {
+        static_assert(scale<=100000000);
         if(pilot_num<=0 || pilot_num>6383 || pilot_den<=0 || pilot_den>257)
             throw logic_error("correction parameters");
         // Seek slack by using a slightly higher threshold for the pilot.
@@ -290,6 +338,14 @@ void sharpen63() {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--matrix") {
+        Probe<9,132,false,5000000000LL> op;
+        op.trial(52);
+        op.trial(24,true);
+        for(int i=0;i<6;++i) op.trial(2,true);
+        op.verify(true,7474,301);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--sharpen") {
         sharpen63();
         return 0;
@@ -301,7 +357,7 @@ int main(int argc,char** argv) {
         bounds<65>(60,3327,134,0,0,0,720,29);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --tenth or --sharpen");
+    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix or --sharpen");
     bounds<7>(48,2583,104,2583,104,12,1366,55);
     Probe<43> op;
     op.trial();
