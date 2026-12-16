@@ -187,8 +187,8 @@ minimizers and has a positive gap. The [accumulation theorem](rational_limits.md
 reduces all competing limits above 24.8166 to finitely
 many pairs of rational coefficients. The height bounds
 are too large to enumerate directly. The [restricted theorem](restricted18.md) covers all
-reduced positive odd pairs through 524285. It leaves only
-the exact centers 2^c±1 for 19≤c<263,825. The
+reduced positive odd pairs through 1048573. It leaves only
+the exact centers 2^c±1 for 20≤c<263,825. The
 [full-octave reduction](finite18.md) proves attainment,
 finite multiplicity and positive gaps at all three ranks,
 resolving the earlier potential obstructions at 17 and 18.

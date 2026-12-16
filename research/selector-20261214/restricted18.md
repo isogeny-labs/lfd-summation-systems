@@ -3,11 +3,11 @@
 At h=2 retain the endpoints and every irrational real
 slope. For rationals in [1,2] write r for the ratio of
 the reduced odd parts. Exclude only the exact odd
-parts 2^c±1 with 19≤c<263,825. See the
+parts 2^c±1 with 20≤c<263,825. See the
 [full-octave reduction](finite18.md) for the consequences.
 
-In particular the ranking below holds for **all 55,701,461,811
-reduced positive odd pairs through 524285**, including the
+In particular the ranking below holds for **all 222,806,983,723
+reduced positive odd pairs through 1048573**, including the
 entire 8191 box of the two finite models.
 
 **Theorem.** On this set the unique sixteenth, seventeenth
@@ -53,7 +53,7 @@ finite and w odd. For 11≤c≤15 use the center checks below
 at w=±1 and the [finite deviations](fourteenth_slope.md#ordinary-residues-and-the-first-endpoint-deviations)
 with maximum 24.815199 otherwise. At c≥16 use the [high-register tests](high18.md)
 for every w≠±1. For w=±1 use the direct tests through
-c=18 and the exact tail bound from 263,825 onward. For real irrationals
+c=19 and the exact tail bound from 263,825 onward. For real irrationals
 the rate is below 24.8.
 
 ## New integer tests
@@ -127,11 +127,12 @@ transitions and 32,320 expanded branches. All 1,067,008
 eight-ray integer maxima matched, including the split at 5.
 The sample also passed with undefined-behavior sanitization.
 
-## Exact centers through delay eighteen
+## Exact centers through delay nineteen
 
 Use the [fixed-center comparison](check_two_centers.cpp)
 with the [same folding and convexity proof](tenth_slope.md#exact-centers-through-delay-16).
-Use 52 sweeps for c≤16 then 60 for c=17 and 68 for c=18. At p=2^c±1 there are
+Use 52 sweeps for c≤16 then 60 for c=17, 68 for c=18 and
+76 for c=19. At p=2^c±1 there are
 (p+1)/2 folded targets and m(m+1)/2 unordered ray pairs.
 For the 128-ray grid use the linear directions of the
 [fine trace](fine_trace.md). At c=10 instead take equally
@@ -150,25 +151,53 @@ spaced ticks on the square, step six at 1023 and five at
 | 16 | 96, 96 | 152,567,808 | 152,572,464 |
 | 17 | 96, 96 | 305,135,616 | 305,140,272 |
 | 18 | 96, 96 | 610,271,232 | 610,275,888 |
+| 19 | 96, 96 | 1,220,542,464 | 1,220,547,120 |
 
 Each parent P and each difference 248169P−10000C is
 positive definite, where C includes the upward rounding
 of the child sum. The [blend bounds](eighth_slope.md#exact-arithmetic)
 give absolute difference entries at most
 248169B+10000·16·(9B+8)<2⁴⁶ with B=4·10⁷.
-The independent checks cover 4,190,288 unfolded branches
-and 1,504 stencils. All 2,523,598,464 matrix comparisons
+The independent checks cover 8,384,600 unfolded branches
+and 1,504 stencils. All 4,964,688,048 matrix comparisons
 are required. Both c=10 tests failed on the 128-ray grid.
 These failures only reject the coarser certificates.
+
+### Paired rows at delay nineteen
+
+The [paired sweep](check_paired_center.cpp) fits a single table
+of floating-point candidates in about 14.65 GB. With p=2n−1
+there are n folded targets. Process targets 2u and 2u+1
+together, omitting the odd target if it exceeds n−1.
+The source index is obtained by folding (t−i+j+pk)/2,
+where j≡t+i+k mod 2. Thus the sources are
+
+* u, n−1−u and n−u for 2u, folding n to n−1 at u=0,
+* u, n−1−u and u+1 for 2u+1.
+
+Compute the outputs before reusing the storage of u and
+n−1−u. Save the old right row for the next pair. Each thread
+handles consecutive pairs, copying its two exterior neighbors
+when present before a barrier. At the middle pair a neighbor
+may coincide with a row already on hand. The sample compares
+each coefficient after each sweep with an immutable copy
+on eight smaller odd centers.
+
+For the proof the final table is read-only. Convert the four
+source rows and parent to integers on demand, reusing the
+same scale and deterministic conversion for every occurrence
+of a given entry. The verification uses the integer rounded
+stencils and the same positive-definiteness tests as before.
+No accuracy assumption about a floating-point sweep is needed.
 
 ## Finite scope and reproduction
 
 Every excluded pair has denominator one and numerator
-at least 524287. This covers all 55,701,461,811 ordered
-reduced odd pairs in the box through 524285, as well as
+at least 1048575. This covers all 222,806,983,723 ordered
+reduced odd pairs in the box through 1048573, as well as
 every reduced odd pair of any height with denominator
-greater than one. There are 27,850,812,569 covered
-pairs of sum below 524288. The [partition checker](check_restricted18.py) groups
+greater than one. There are 111,403,611,235 covered
+pairs of sum below 1048576. The [partition checker](check_restricted18.py) groups
 pairs by their exact odd gcd, and compares the 8191 count
 with the independent census. The results here concern
 infinite-depth rates. The finite-model census still uses
@@ -190,6 +219,9 @@ g++ -std=c++17 -O3 -march=native -fopenmp -ffp-contract=off check_two_centers.cp
 OMP_NUM_THREADS=2 /tmp/centers18 --early18
 OMP_NUM_THREADS=2 /tmp/centers18 --late18
 OMP_NUM_THREADS=4 /tmp/centers18 --delay18
+g++ -std=c++17 -O3 -march=native -fopenmp -ffp-contract=off check_paired_center.cpp -o /tmp/paired19
+for t in 1 2 3 4; do OMP_NUM_THREADS=$t /tmp/paired19 --sample; done
+OMP_NUM_THREADS=4 /tmp/paired19
 g++ -std=c++17 -O2 check_high_sample.cpp -o /tmp/edges18
 /tmp/edges18 centers18
 python3 -B check_restricted18.py
