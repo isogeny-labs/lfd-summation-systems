@@ -305,6 +305,10 @@ The [block comparisons](endpoint_rows.md) give the sharper
 estimates (‖K_m‖₂/28⁴)^(1/(m+3)) ≤ Λ ≤ ‖K_m‖₂^(1/m) for
 the two exact sequences and a separate test uniform in w.
 
+The [cyclic trace bounds](endpoint_traces.md) also approach
+Λ from above and below. At each fixed trace order the digit
+calculation uses a carry set independent of m.
+
 ## Reproduction and remaining comparison
 
 Run these from this directory with Python 3.
@@ -313,6 +317,7 @@ Run these from this directory with Python 3.
 python3 -B check_width3_guard.py
 python3 -B check_row_joins.py
 python3 -B check_row_products.py
+python3 -B check_endpoint_traces.py
 ```
 
 The [incidence check](check_width3_guard.py) uses determinants
