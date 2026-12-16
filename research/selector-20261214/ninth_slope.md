@@ -1,15 +1,16 @@
-# The ninth minimum through odd parts 127 at h=2
+# The ninth distinct minimum at h=2
 
-**Finite-set theorem.** Normalize positive coprime odd pairs p,q
-by a power of two into [1,2). Among all pairs with p+q<2048,
-including every pair through 127, the ninth distinct minimum
-is 7/4. Every normalized a in this set outside
-
-    {1,3/2,5/4,11/8,21/16,15/8,17/16,43/32,7/4}
-
-satisfies
+**Theorem.** For every real 1<a<2 outside
+{3/2,5/4,11/8,21/16,15/8,17/16,43/32,7/4},
 
     d(a) > d(7/4) + log₂(5464000/5463997).
+
+The first eight values on the closed octave are ordered by
+the [eighth proof](eighth_slope.md), including the shared
+minimum at 1 and 2. This computer-assisted comparison places
+7/4 ninth. A smaller part of the proof already suffices for
+all positive coprime odd pairs p,q with p+q<2048, including
+every pair through 127, after normalization by powers of two.
 
 ## The smaller cap
 
@@ -59,7 +60,7 @@ For delays c=6 through 12 the counts are respectively
 105, 212, 233, 113, 41, 17 and 3. Each delay is computed from
 the exact numerator after cross multiplication.
 
-## Testing arbitrary delays
+## A uniform bound for arbitrary delays
 
 Keep the [linked matrix construction](eighth_slope.md#a-matrix-comparison-for-every-finite-delay-at-1)
 for r=±(1+2^c w), c≥11 finite and w odd. In the notation there,
@@ -91,6 +92,25 @@ comparisons agreed, including 53,755 positives and 10,563,077
 failures. The same test in the original mode still gives
 53,760 positives.
 
+### Result
+
+The full run reached the integer test after 72 coarse and
+32 fine sweeps. It checked positive definiteness at all
+343,277,568 stored entries and **all 1,373,110,272 comparisons
+passed at 496727/20000**. This is an inequality of quadratic
+forms for every third column. Only the first two columns
+need interpolation. The sampled value 24.836168 was used
+to stop the pilot and plays no role in the bound.
+
+By the [linked induction](eighth_slope.md#a-quadratic-form-on-the-entire-third-slot)
+the rate is at most ρ for every odd w and finite c≥11.
+The prefactor in the induction can depend on c. Thus the
+bound includes every remaining rational in the open octave
+since exact ±1 cannot occur after removing powers of two.
+For irrational a use d(a)=1 and G/2<24.8 as in the eighth
+proof. Together these give G 2^(−d(a))≤ρ throughout the
+required set and hence the strict gap.
+
 ## Reproduction and finite-depth examples
 
 Use the same compiler and memory as in the eighth proof.
@@ -117,5 +137,8 @@ once. At depths 12 to 16 both the entry and column models put
 10 to 14 even ninth place is unstable. The entry model puts
 7/4 thirteenth. These are examples of finite behavior only.
 
-The global ninth comparison remains open until the exact
-matrix test passes for the two remaining residues.
+For tenth place, compare 63/32, 65/64, 9/8 and 85/64 by
+rigorous rate enclosures. Neither finite model proves that
+these candidates exhaust the possibilities. A global comparison
+must also lower the ordinary and delayed caps, including the
+test at ±47 modulo 128 and arbitrarily late deviations from ±1.
