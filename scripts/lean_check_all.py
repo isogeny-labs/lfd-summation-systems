@@ -34,7 +34,19 @@ ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 PROHIBITED = re.compile(r'\b(?:sorry|admit|axiom|unsafe|native_decide|implemented_by|extern)\b')
 # Built alone before the rest: with parallel jobs it exhausted 15 GB in the cold build of
 # 2026-11-12 (experiments/ic-lean/BUILD-COLD-20261112.md).
-HEAVY_FIRST = ['ICFallDegrees.GeneratedPrimeUpper']
+#
+# GeneratedPrimeLower belongs here too, despite being 147 lines against Upper's 910:
+# elaborating it alone, with imports preloaded, peaks at 7.8 GB over 18m46s
+#   /usr/bin/time -v lake env lean -o /tmp/gpl.olean \
+#       ICFallDegrees/GeneratedPrimeLower.lean
+#   Maximum resident set size: 7798196 kbytes, Exit status: 0
+# and it is the module that died with `Lean exited with code 137` (SIGKILL, OOM) in a
+# full parallel `lake build` on a loaded machine, with all 6924 modules otherwise
+# elaborating cleanly.
+HEAVY_FIRST = [
+    'ICFallDegrees.GeneratedPrimeUpper',
+    'ICFallDegrees.GeneratedPrimeLower',
+]
 HEADLINE = [
     'ICFallDegrees.GrowthFixedE6PrimeSequence.exists_actual_growing_prime_theta_sequence',
 ]
