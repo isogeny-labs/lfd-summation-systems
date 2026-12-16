@@ -2,13 +2,13 @@
 #define TWISTED_TRACE
 #include "trace_modes.hpp"
 
-void parent(const Vec& G,const Vec& Zh,const Vec& L,bool extra){
+void parent(const Vec& G,const Vec& Zh,const Vec& L,bool extra,bool three){
     Vec B(r*r);
     B[0]=S;
     for(int i=1;i<r;i++)for(int j=1;j<r;j++)B[i*r+j]=L[(i-1)*(r-1)+j-1];
     CHECK(small(B.data(),B.size(),sq(400*S)));
     Vec A=mode(mode(G,B,2),B,2);
-    W budget=sq(S*110/1000);
+    W budget=sq(S*(three ? 96 : 110)/1000);
     for(int i=3;i<d;i++)for(int j=3;j<d;j++){
         budget-=sq(A[i*d+j]);
         CHECK(budget>=0);
@@ -31,7 +31,7 @@ void parent(const Vec& G,const Vec& Zh,const Vec& L,bool extra){
                 lower+=(i==j || v<0) ? v : -v;
             }
             CHECK(100*upper<121*17*17*sq(S));
-            CHECK(100*lower>(extra ? 60 : 73)*17*17*sq(S));
+            CHECK(100*lower>(three ? 78 : extra ? 60 : 73)*17*17*sq(S));
         }
     }
 }
@@ -57,16 +57,20 @@ void residual(const vector<Vec>& G, const Vec& R, int u, I scale){
 }
 
 int main(int argc,char** argv){
-    bool extra=argc==3 && string(argv[2])=="--sixteenth";
-    CHECK(argc==2 || extra);
-    const vector<int> multipliers=extra ? vector<int>{31,33,85}
-        : vector<int>{3,5,7,9,11,15,17,21,43,63,65};
+    const string mode=argc==3 ? argv[2] : "";
+    const bool pair_test=mode=="--order255";
+    const bool extra=mode=="--sixteenth" || pair_test;
+    const bool sharpen=mode=="--sharpen";
+    CHECK(argc==2 || (argc==3 && (extra || sharpen)));
+    const vector<int> multipliers=pair_test ? vector<int>{255,257}
+        : extra ? vector<int>{31,33,85} : vector<int>{3,5,7,9,11,15,17,21,43,63,65};
     ifstream f(argv[1],ios::binary);
     Vec ticks=load(f,n), h=load(f,n), F=load(f,D*r);
     mesh(ticks,h);
     for(int u:multipliers){
         I scale=load(f,1)[0];
-        CHECK(0<scale && scale<=(extra ? 1002200000 : 1005600000));
+        const I cap=extra ? 1002200000 : (sharpen && u!=3) ? 1004500000 : 1005600000;
+        CHECK(0<scale && scale<=cap);
         vector<Vec> G(2*u,Vec(d*d));
         for(auto& core:G){
             Vec raw=load(f,d*d);
@@ -77,7 +81,7 @@ int main(int argc,char** argv){
         }
         Vec Z=load(f,D*k), R=load(f,k*k,128), Zh=load(f,D*(r-1)), L=load(f,(r-1)*(r-1),128);
         fits(F,Z,R,Zh,L);
-        for(auto& core:G)parent(core,Zh,L,extra);
+        for(auto& core:G)parent(core,Zh,L,extra,sharpen && u==3);
         residual(G,R,u,scale);
         cout<<"u="<<u<<" alpha*10^9="<<scale<<" passed "<<2*u<<" coarse carries"<<endl;
     }

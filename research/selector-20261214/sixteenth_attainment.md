@@ -187,15 +187,44 @@ strictly smaller maximum. Combining the finitely many margins,
 the bound B/δ and the irrational bound gives a uniform positive
 exponent gap on the real octave.
 
+## Sharper bounds away from the endpoints
+
+For all the nonendpoint members of P and also for 255 and
+257, we can improve (2) to **κ(p)<24.8104**. The same
+integer proof works with the following margins, retaining
+the residual ceiling .00321.
+
+| p | Maximum α | Parent lower bound | Strict root cap |
+|---|---:|---:|---:|
+| 3 | 1.0056 | .683 | 24.8104 |
+| 5,7,9,11,15,17,21,43,63,65 | 1.0045 | .61 | 24.804 |
+| 31,33,85,255,257 | 1.0022 | .48 | 24.7931 |
+
+At 3 the sharpened test checks .78 in the diagonal condition
+and .096 for the tail. This saves .014·1.00001² in the
+parent error from the original .110 test. The remaining ten
+earlier twists have a smaller verified α. For 255 and 257
+the new files use the same tests as at 31,33,85. The two
+values of 10⁹α are 1001939920 and 1001951709, with 510 and
+514 coarse carries. In every row the square of the listed
+cap exceeds base²(α+.00321/parent lower bound).
+
+In particular none of these sixteen odd parts can occur as
+either coefficient, up to sign, of a family with limiting
+rate ≥24.8166. Indeed 24.8104·24.8212<24.8166² by the
+[limit theorem](rational_limits.md). This conclusion concerns
+limits. It does not exclude exceptional finite terms.
+
 ## Reproduction
 
 Use the [earlier environment](twisted_trace.md#reproduction).
-The new search wrote 35,960,880 bytes. The integer verifier
-uses the original format with only the three new twists, in
-table order. The old commands still use the original bounds.
+The three-twist search wrote 35,960,880 bytes and the pair
+search wrote 85,179,424 bytes. The integer verifier uses
+the original format in the listed order. The old commands
+still use the original bounds.
 The [rational check](check_sixteenth_attainment.py) bounds
 logarithms by the positive atanh series with a geometric tail.
-It also checks 4,768 trace transitions and 209,712 paths,
+It also checks 21,152 trace transitions and 349,520 paths,
 plus 105,120 accepted sample transitions and 5,040 cyclic
 sums for the generalized Gram factors at widths 1 through 3.
 
@@ -203,5 +232,9 @@ sums for the generalized Gram factors at widths 1 through 3.
 OPENBLAS_NUM_THREADS=1 python3 -B fit_kappa.py /tmp/extra.bin --sixteenth
 g++ -O3 -std=c++17 -march=native -fopenmp check_kappa.cpp -lgmpxx -lgmp -o /tmp/kappa16
 OMP_NUM_THREADS=2 /tmp/kappa16 /tmp/extra.bin --sixteenth
+OPENBLAS_NUM_THREADS=1 python3 -B fit_kappa.py /tmp/earlier.bin
+OMP_NUM_THREADS=2 /tmp/kappa16 /tmp/earlier.bin --sharpen
+OPENBLAS_NUM_THREADS=1 python3 -B fit_kappa.py /tmp/pair.bin --order255
+OMP_NUM_THREADS=2 /tmp/kappa16 /tmp/pair.bin --order255
 python3 -B check_sixteenth_attainment.py
 ```

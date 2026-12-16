@@ -101,10 +101,13 @@ def search(F, B, Q, R, u):
 
 
 def main():
-    extra = sys.argv[2:] == ["--sixteenth"]
-    if len(sys.argv) != 2 and not extra:
-        raise SystemExit("usage: fit_kappa.py OUTPUT [--sixteenth]")
-    multipliers = (31, 33, 85) if extra else MULTIPLIERS
+    modes = {"--sixteenth": (31, 33, 85), "--order255": (255, 257)}
+    if len(sys.argv) == 2:
+        multipliers = MULTIPLIERS
+    elif len(sys.argv) == 3 and sys.argv[2] in modes:
+        multipliers = modes[sys.argv[2]]
+    else:
+        raise SystemExit("usage: fit_kappa.py OUTPUT [--sixteenth|--order255]")
     F, B, Q, R, h, ticks = basis(64, 32)
     with open(sys.argv[1], 'wb') as stream:
         def emit(*arrays):

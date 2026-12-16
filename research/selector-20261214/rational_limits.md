@@ -232,6 +232,35 @@ prove nonattainment. It would supply a specific competing
 sequence whose limit must be compared with individual
 rates.
 
+### A necessary condition for failure at rank 17
+
+Let E be the finite nonempty set of sixteenth-place slopes.
+Write B′ for the supremum of rates after excluding the
+first sixteen values. By [the two strict comparisons](sixteenth_slope.md),
+B′≥R(255)>24.8175 since 257 beats 255. Every rational unit
+p has κ(p)≤B′ by taking the limit along p(1−2^c), which
+eventually avoids the finite exclusions.
+
+Suppose the seventeenth value is absent, has infinitely
+many winners, or has no uniform positive gap to larger
+exponents. In each case there are distinct remaining
+slopes with rates tending to B′. Hence B′=L(p,u) for
+some p,u. The Gram inequality forces κ(p)=κ(u)=B′.
+Both coefficients must represent excluded slopes because
+[κ(p)<R(p)](shifted_cycles.md#strict-comparison-with-the-multiplier-itself)
+for every rational odd unit. None of the first fifteen
+can do this by the bound 24.81726, and neither can 257
+by the [sharper twist tests](sixteenth_attainment.md#sharper-bounds-away-from-the-endpoints).
+
+Thus failure requires a sixteenth-place winner other than
+257/256 of height below 2^7411, and both coefficients of
+any limiting family at B′ must be such winners. In particular
+if 257/256 wins uniquely then the seventeenth minimum exists,
+has finitely many winners and a positive gap. This implication
+does not assume that 255/128 is next.
+
+## Checks
+
 Run `python3 -B check_accumulation.py` for the
 [integer examples and rational constants](check_accumulation.py).
 The script checks the lattice counts and energies on
