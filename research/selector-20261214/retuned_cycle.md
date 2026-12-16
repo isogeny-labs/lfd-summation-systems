@@ -9,7 +9,8 @@ condition now permits the target 24.8161 for comparison
 with [129](endpoint129.md). The conclusion concerns the
 fourteen inequalities alone. Other cycles can impose larger
 thresholds, and a lower bound on the threshold of a table
-gives no lower bound on the exact rate.
+gives no lower bound on the exact rate. The [full graph check](retuned_graph.md)
+finds a stronger obstruction and verifies all arcs at 24.815959.
 
 ## Signed parent on 208 rays
 

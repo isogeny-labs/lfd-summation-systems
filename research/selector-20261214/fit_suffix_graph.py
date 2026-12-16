@@ -22,7 +22,8 @@ def successors(weights):
 
 def fit(local, target=TARGET):
     require(24810000 <= target <= TAIL_TARGET, "invalid target")
-    require(local.shape in ((N+2, Q), (N+2, 512)), "wrong dimensions")
+    require(local.shape[0] == N+2 and local.shape[1] in (32, 64, Q, 256, 512),
+            "wrong dimensions")
     require(24810000 <= local.min() <= local.max() <= 24824000, "invalid cap")
     weights = np.full(local.shape, 10**10, dtype=np.int64)
     for step in range(1000):
@@ -53,7 +54,18 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--all-tails", action="store_true", help="use nine-bit rows for all delays from 22")
     mode.add_argument("--delay21", metavar="FILE", help="additional eight-bit rows")
+    mode.add_argument("--retuned208", choices=("finite", "long"))
     args = parser.parse_args()
+    if args.retuned208:
+        from check_retuned_graph import FINITE_TARGET, TARGET as long_target
+        retuned = FINITE_TARGET if args.retuned208 == "finite" else long_target
+        widths = (32, 64, 128, 256) if args.retuned208 == "finite" else (512,)
+        local = load(args.rows, sum(widths))
+        parts = np.split(local, np.cumsum(widths)[:-1], axis=1)
+        weights = np.hstack([fit(part, retuned) for part in parts])
+        np.savetxt(args.local, local, fmt="%d")
+        np.savetxt(args.weights, weights, fmt="%d")
+        return
     local = load(args.rows, 512 if args.all_tails else Q)
     if args.delay21:
         extra = load(args.delay21, 2*Q).reshape(N+2, Q, 2).max(axis=2)

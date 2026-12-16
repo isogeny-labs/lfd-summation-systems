@@ -3,17 +3,17 @@
 At h=2 put T=119837/4829, δ=1+10⁻⁸. We have
 
     T < R(129) < 248164/10000,
-    δ R(2^c±1) < T   for c=9, 11≤c≤17 and c≥52380.
+    δ R(2^c±1) < T   for c=9, 11≤c≤17 and c≥22.
 
 The two exact signs at c=7 are 127 and 129 themselves.
 At c=8 both have higher rate than 129 by the
 [direct ordering](sixteenth_slope.md). The earlier
 positive delays give odd parts already ranked in the
 [first fifteen](fourteenth_slope.md). Thus only the
-following **104,726 individual comparisons** remain
+following **ten individual comparisons** remain
 in the two sequences.
 
-    c=10 or 18≤c≤52379,    either sign.
+    c=10 or 18≤c≤21,    either sign.
 
 This is a sufficient finite list. The [center enclosures](center_enclosure.md)
 give a finite witness for each strict ordering, without
@@ -78,7 +78,12 @@ below T. At 1023 and 1025 the same 288-ray search
 with 56 sweeps failed to certify 3102/125. These
 failures do not determine the sign of either comparison.
 
-## Every sufficiently long delay
+## Every delay from 22 onward
+
+The [retuned nine-bit test](retuned_graph.md) gives the
+uniform upper bound 24.815959 at both signs for every
+c≥22. This is below T/δ. The following independent trace
+calculation avoids the large graph at sufficiently long delays.
 
 The [paired trace estimate](retuned208.md) and the stronger
 lower bound T give the sufficient cutoff 142901. The
