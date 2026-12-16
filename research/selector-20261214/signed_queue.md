@@ -5,7 +5,9 @@ encode the entire delayed word. The two rate tests differ by
 one diagonal involution at the boundary. This note proves the
 reduction, gives a rational pair of noncommuting matrices of
 size 12 and bounds their products at **all** lengths. It leaves
-the local comparison against the desired rate open.
+the local comparison against the desired rate open. The
+[positive parent](signed_parent.md) now passes uniformly.
+For that candidate the difference comparison requires d≥7.
 
 The [eight-change obstruction](exact_obstruction.md) assumes
 a particular product of scalar weights. Here neither the product
