@@ -18,7 +18,9 @@ Apply the [isolation criterion](isolation22.md). This proof
 does not decide whether 511 is a winner. The
 [finite reduction](cover22.md) gives a terminating search
 for a finite superset of the winners, without a practical
-bound on its cost. The [residue reduction](classes22.md)
+bound on its cost. The [height theorem](height22.md) gives
+an explicit cutoff and quantitative gap to accumulation.
+The [residue reduction](classes22.md)
 proves that 511/256 is the unique rank-22 slope for
 every box of reduced odd parts of side 1025 through 4094.
 

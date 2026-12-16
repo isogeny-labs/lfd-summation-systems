@@ -124,7 +124,11 @@ At delay 9 the odd part 511 is outside the exclusions. Use
 the [sparse comparison](sparse_endpoint.md) with 80 ordinary
 and 30 corrected iterations to get
 
-    R(511) > 248152219/10⁷ > 24.814317.
+    248152434/10⁷ > R(511) > 248152219/10⁷ > 24.814317.
+
+The upper comparison uses the same 80 ordinary iterations
+with no correction, testing the original 1,792 rays. This
+encloses the rate in an interval of width 0.0000215.
 
 Consequently the criterion applies unconditionally at this
 rank. There is an isolated twenty-second value of finite
@@ -157,6 +161,7 @@ so the determinant products fit signed 128 bits.
 
 | Odd part | Test | Rays | Integer comparisons |
 |---:|---|---:|---:|
+| 511 | Upper | 1792 | 411,271,168 |
 | 511 | Lower | 4342 | 2,413,735,168 |
 | 513 | Upper | 1792 | 412,877,696 |
 | 2047 | Upper | 288 | 42,614,784 |
@@ -179,6 +184,7 @@ g++ -std=c++17 -O2 -fsanitize=undefined -fno-sanitize-recover=undefined check_de
 /tmp/audit22 --twist129
 python3 -B check_sparse_audit.py
 g++ -std=c++17 -O3 -ffp-contract=off -march=native -mprefer-vector-width=512 -fopenmp check_sparse_endpoint.cpp -o /tmp/sparse22
+OMP_NUM_THREADS=4 /tmp/sparse22 --upper511
 OMP_NUM_THREADS=4 /tmp/sparse22 --lower511
 OMP_NUM_THREADS=4 /tmp/sparse22 --upper513
 g++ -std=c++17 -O3 -ffp-contract=off -march=native -fopenmp check_two_centers.cpp -o /tmp/compare22

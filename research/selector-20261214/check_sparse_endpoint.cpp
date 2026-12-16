@@ -340,7 +340,11 @@ struct Sparse {
 int main(int argc,char** argv){
     require(argc==2);
     string mode=argv[1];
-    if(mode=="--upper513"){
+    if(mode=="--upper511"){
+        Sparse op(511,false);
+        op.search(80);
+        require(op.verify()<=248152434);
+    }else if(mode=="--upper513"){
         Sparse op(513,false);
         op.search(80);
         require(op.verify()<=248149736);
