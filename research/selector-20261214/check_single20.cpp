@@ -1,4 +1,4 @@
-// Check two inputs of the suffix test by ungrouped transitions.
+// Check three inputs of the suffix test by ungrouped transitions.
 // Outputs the coefficient matrix for one direction, in 2^-58 units.
 #define SELECTOR_CYCLE
 #define main signed_main
@@ -6,12 +6,13 @@
 #undef main
 
 int main(int argc,char** argv){
-    require(argc==2 || (argc==3 && string(argv[2])=="--next"));
-    bool next=argc==3;
+    bool next=argc==3 && string(argv[2])=="--next";
+    bool both=argc==3 && string(argv[2])=="--both";
+    require(argc==2 || next || both);
     load(argv[1]);
-    cycleCap=next?24817127:24817170;
+    cycleCap=both?24817307:next?24817127:24817170;
     cycleDen=25000000;
-    int P=next?768:3000,R=next?0:5670;
+    int P=both?256:next?768:3000,R=(next || both)?0:5670;
     // Starting carry zero. At step 12 the old marker is the current bit.
     using State=std::array<Level,3>;
     State child,now;
@@ -53,13 +54,13 @@ int main(int argc,char** argv){
         }
         child.swap(now);
     }
-    require(checked==(next?121778:82642));
+    require(checked==(both?117552:next?121778:82642));
     cerr<<checked<<" ungrouped rows"<<endl;
-    // At delay 21 use (1,-1) instead of the first axis.
+    // At delay 21 test (1,-1) for --next and the second axis for --both.
     const Form& f=child[1][R];
     for(int i=0;i<n;i++){
         for(int j=0;j<n;j++){
-            I t=f.a.a[i][j];
+            I t=both?f.c.a[i][j]:f.a.a[i][j];
             if(next)t+=f.c.a[i][j]-2*f.b.a[i][j];
             cout<<t<<" ";
         }

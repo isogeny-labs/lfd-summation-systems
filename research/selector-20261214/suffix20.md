@@ -159,7 +159,50 @@ strictly between −868/10⁹ and −867/10⁹. Decreasing the rate
 only worsens this by positivity of U. This rules out extending
 the same weights by this maximum-child argument. Other
 weights and a comparison that treats the children separately
-remain possible. Both signs at delay 21 remain undecided.
+are outside this particular argument. The stronger obstruction
+below also treats the children separately.
+
+### The delay-20 weights themselves fail at every later delay
+
+Keep the exact weights produced at delay 20 and define V=vU with
+U=L¹²h as before. At every c≥21 and for both twists, the inequality
+LV ≤ 24.817 V fails. This concerns these particular weights and
+gives no lower bound on the rate.
+
+Use carry zero, value(P)=256, marker zero, ray pair zero, input
+(0,1) and suffix starting 0011000. Then x=−256 and q=24.
+The weight at table row 3840, column 24 is 10000123303. Every
+possible child is in rows 3968 or 3969 and columns 48 or 49.
+All four weights equal 10¹⁰, so LV=10¹⁰ LU at this state even
+when evaluating the children separately. The proposed inequality
+would imply LU ≤ λ U for
+
+    λ = 24.817307 > 24.817·10000123303/10¹⁰.
+
+The [ungrouped calculation](check_single20.cpp) uses 117,552 rows
+at this λ. Let A be its matrix for the second diagonal at scale
+2⁵⁸ with entrywise error below Δ=781001 ticks. Put Q=00110000.
+For c=21 use suffix Q. For c=22 use 001100010 at twist zero
+and 001100001 at twist one. For 23≤c≤36 use Q followed by
+c−21 ones. The [checker](check_old_weights.py) verifies negativity
+of the trace in every case, allowing Δ times the entrywise
+absolute sum of the integer suffix product.
+
+For c≥37 take suffix Q followed by eight ones, an arbitrary
+word of length c−37, then eight ones. Let H be the integer
+product for Q and the first eight ones, T that for the last
+eight, and G the middle product divided by its positive top
+left entry. By cyclicity, after removing positive scales the
+trace is centered at tr(BG) with B=T J^ε A H. The [same block
+bounds](full_sixteenth.md#a-persistent-obstruction-for-the-same-parent)
+allow the empty middle word and give the upper bound
+
+    B₀₀ + .25 ‖B₀₁‖ + .26 ‖B₁₀‖ + 3.382 ‖B₁₁‖_F
+        + 41 Δ (maxᵢ Σⱼ |Tᵢⱼ|) (maxⱼ Σᵢ |Hᵢⱼ|).
+
+Indeed each entry error in B is bounded by Δ times the two
+maximum sums, and the entrywise absolute sum of G is below 41.
+The checker verifies a strictly negative bound for both twists.
 
 ## Reproduction
 
@@ -189,4 +232,6 @@ g++ -std=c++17 -O3 -march=native -fopenmp check_single20.cpp -o "$d/single"
 python3 -B check_single20.py "$d/axis"
 "$d/single" /tmp/diff.bin --next > "$d/next"
 python3 -B check_single20.py "$d/next" "$d/v"
+"$d/single" /tmp/diff.bin --both > "$d/both"
+python3 -B check_old_weights.py "$d/both" "$d/v"
 ```
