@@ -13,7 +13,10 @@ struct SelectorCap {
 };
 
 constexpr SelectorCap select_cap(SelectorCap original, int rays=64) {
-#if defined(SELECTOR_FOURTEENTH) && defined(SELECTOR_DOUBLE_SHIFT)
+#if defined(SELECTOR_EIGHTEENTH) && defined(SELECTOR_DOUBLE_SHIFT)
+    (void)original;
+    return {248169,10000,24.81672,rays};
+#elif defined(SELECTOR_FOURTEENTH) && defined(SELECTOR_DOUBLE_SHIFT)
     (void)original;
     return {248212,10000,24.82095,rays};
 #elif defined(SELECTOR_THIRTEENTH)

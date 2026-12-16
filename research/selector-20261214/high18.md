@@ -3,7 +3,7 @@
 Write r=1+2^c w after choosing sign, with c≥16 finite
 and w an odd unit. At h=2 the following tests give
 
-    R(r) ≤ 248169/10000    for w≡3,5 modulo 8.
+    R(r) ≤ 248169/10000    for every w other than 1 and −1.
 
 This bound is uniform over all higher digits and both
 signs of w. It does not require that w be rational.
@@ -48,6 +48,28 @@ were 29,751, 59,161 and 59,179 on those synthetic tables.
 The [state check](check_high_states.py) covers 3,276,800
 packed branches and 1,332,288 raw transitions.
 
+## The last nonexact family
+
+For w≡±1 modulo 8 let W be w or −w, chosen to agree
+with 1 modulo 8. The exclusion w≠±1 makes m=v₂(W−1)
+finite, with m≥3. Apply the [two-shift proof](tenth_slope.md#two-arbitrary-finite-delays)
+with D=9, L=6, the same 64 weights and second discount
+995/1000. This includes m=3. The two products of weights
+are positive for every fixed c,m. The constants used for
+the initial comparison may depend on those delays, while
+the final rate bound is uniform over both.
+
+The [second test](check_double_shift.cpp) took 64 sweeps
+at 16 rays followed by 36 at 64 rays, stopping the search
+at a sampled peak below 24.81672. The full integer pass
+checked 122,880 states and 255,590,400 positive matrices.
+All **2,044,723,200** strict comparisons, eight per entry,
+passed. The [independent expansion](check_double_sample.cpp)
+matched 35,389,440 decisions with 178,488 positive cases.
+The transitions are unchanged from the [earlier check](linked_lifts.md#final-tests).
+At W=1 the second shift would be infinite, so neither
+exact endpoint sequence is covered by this argument.
+
 ## Final arithmetic
 
 Use the [integer comparison](linked_lifts.md#final-tests)
@@ -77,4 +99,8 @@ do
     /tmp/highsample18 "$arg" || exit 1
 done
 python3 -B -c 'from check_high_states import check; check(4,5); check(4,21); check(3,13)'
+g++ -std=c++17 -O3 -march=native -fopenmp -ffp-contract=off -DSELECTOR_EIGHTEENTH check_double_shift.cpp -o /tmp/double18
+OMP_NUM_THREADS=2 /tmp/double18
+g++ -std=c++17 -O2 -DSELECTOR_EIGHTEENTH check_double_sample.cpp -o /tmp/doublesample18
+/tmp/doublesample18
 ```

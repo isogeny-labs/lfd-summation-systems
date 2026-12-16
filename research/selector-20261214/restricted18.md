@@ -2,11 +2,9 @@
 
 At h=2 retain the endpoints and every irrational real
 slope. For rationals in [1,2] write r for the ratio of
-the reduced odd parts. Exclude only these two sets.
-
-1. The exact odd parts 2^c±1 with 16≤c<354,000.
-2. After choosing sign, r=1+2^c w for finite c≥16,
-   where w≡±1 modulo 8 but w is different from both 1 and −1.
+the reduced odd parts. Exclude only the exact odd
+parts 2^c±1 with 16≤c<354,000. See the
+[full-octave reduction](finite18.md) for the consequences.
 
 In particular the ranking below holds for **all 217,585,349
 reduced positive odd pairs through 32767**, including the
@@ -21,8 +19,7 @@ and eighteenth minimizers are respectively **257/256,
     d(a) > d(127/64) + log₂(1+10⁻⁸)
 
 for every remaining a in the set outside the first
-eighteen. The exclusions are unresolved for the full
-ranking. This theorem does not say that the excluded
+eighteen. The excluded centers remain unresolved. This theorem does not say that the excluded
 slopes beat any of these three candidates.
 
 ## Exhaustion
@@ -53,7 +50,7 @@ endpoints write r=1+2^c w after choosing sign, with c≥11
 finite and w odd. For 11≤c≤15 use the center checks below
 at w=±1 and the [finite deviations](fourteenth_slope.md#ordinary-residues-and-the-first-endpoint-deviations)
 with maximum 24.815199 otherwise. At c≥16 use the [high-register tests](high18.md)
-for w≡3,5 modulo 8 and the exact tail bound from 354,000
+for every w≠±1 and the exact tail bound from 354,000
 onward. For real irrationals
 the rate is below 24.8.
 
