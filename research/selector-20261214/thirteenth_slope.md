@@ -38,8 +38,10 @@ c≥9500. The [refined third trace](fine_trace.md) proves
 
 On this larger set the same ranking holds, with uniform exponent
 gap greater than log₂(1+10⁻⁸). The same gap holds on adding
-the [nine neighborhoods](agreement.md) with unrestricted
-higher digits. This leaves 15≤c≤9499 for the two exact
+the [nine neighborhoods](agreement.md) and the
+[conditional entropy classes](history.md) with unrestricted
+higher digits. For example, for c≥82000 it suffices that
+w≡±1 modulo 2^(2c). This leaves 15≤c≤9499 for the two exact
 sequences, and odd multipliers outside the covered classes.
 There is an [infinite-depth obstruction](exact_obstruction.md)
 for the earlier proof technique with its eight-change weights.
@@ -62,8 +64,12 @@ cap strictly below 24.70 whenever the odd multipliers tend
 to an irrational 2-adic unit. It has **no height restriction**.
 Only rational 2-adic limits can occur along a sequence
 challenging the cutoff. The [second trace lower certificate](trace_obstruction.md)
-proves that the second moment alone fails for ±1. The
-comparison with R(31) for the full family remains open.
+proves that the second moment alone fails for ±1.
+But the [upper certificate](parallel_trace.md) proves
+√t₂<24.82916. Using both traces, the [two-step bound](history.md)
+gives limsup R(1+2^c w)<24.8221 when c tends to infinity
+and v₂(w−σ)−c tends to infinity for one sign σ.
+The comparison with R(31) for the full family remains open.
 
 ## Exact comparisons at 31 and 33
 
@@ -426,7 +432,8 @@ the remaining endpoint family against 31/16. See the
 and the [uniform test](endpoint_rows.md#a-sufficient-test-uniform-in-the-odd-multiplier).
 The [refined trace](fine_trace.md#reproduction) settles
 the limiting comparison and the two exact tails from 9500.
-The [agreement estimate](agreement.md) handles further
+The [agreement estimate](agreement.md) and
+[entropy tests](parallel_trace.md#reproduction) handle further
 multipliers that need not have small height. For earlier
 delays, reduce the finite boundary factor or use a different
 test. The [dual bound](trace_obstruction.md) proves

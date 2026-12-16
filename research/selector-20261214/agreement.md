@@ -3,6 +3,10 @@
 Let r=1+2^c w for an arbitrary odd 2-adic unit w. Write
 τ=(3500/141)/(1+10⁻⁸). There is no height bound in these tests.
 
+The [conditional entropy proof](history.md) strengthens the
+relative precision estimates below and gives additional
+finite tests using two consecutive correlations.
+
 **Explicit neighborhoods.** In any row of the table, for either
 sign σ=±1, if c≥c₀ and w≡σ modulo 2^((k−1)c), then R(r)<τ.
 
