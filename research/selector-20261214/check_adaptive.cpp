@@ -50,6 +50,22 @@ Grid nodes(int count,bool refined) {
     }
 }
 
+// Linear grids for the fixed centers in restricted18.md.
+vector<int> center_grid(int m) {
+    if(m==96) return nodes(96,false)[0];
+    if(m==128) return {
+        0,60,75,90,108,120,132,147,161,180,209,225,
+        240,249,270,288,298,309,320,328,334,339,344,360,
+        375,379,384,390,393,400,408,412,420,432,437,442,
+        450,455,462,466,480,495,499,504,510,516,520,525,
+        531,540,556,566,576,583,600,616,628,640,654,660,
+        666,675,682,690,720};
+    if(m!=240 && m!=288) throw logic_error("center grid");
+    vector<int> ticks;
+    for(int t=0;t<=720;t+=1440/m) ticks.push_back(t);
+    return ticks;
+}
+
 struct Edge {int l,r; Long u,v;};
 
 vector<Edge> build(vector<int> indices,int bit,bool squared) {
@@ -69,7 +85,8 @@ vector<Edge> build(vector<int> indices,int bit,bool squared) {
         rays.push_back({x,y,l});
     }
     int m=int(indices.size())-1;
-    if (m>96) throw logic_error("grid size");
+    // The fixed-center verifier also uses finer linear grids.
+    if (m>(squared ? 96 : 288)) throw logic_error("grid size");
     vector<Edge> result;
     for (int i=0;i<m;++i) {
         auto [x,y,l]=rays[i];

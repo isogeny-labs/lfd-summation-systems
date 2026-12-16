@@ -195,11 +195,19 @@ template<int depth,int W=(1<<depth)+1> void run() {
 int main(int argc,char** argv) {
     if(argc!=2) throw logic_error("expected high-bit count");
     string arg=argv[1];
+    if(arg=="centers18") {
+        for(int m:{96,128,240,288}) {
+            auto ticks=center_grid(m);
+            require(int(ticks.size())==m/2+1);
+            check_grid(ticks);
+        }
+        return 0;
+    }
     if(arg=="3") run<3>();
     else if(arg=="4") run<4>();
     else if(arg=="5") run<5>();
     else if(arg=="6") run<6>();
     else if(arg=="lift5") run<3,5>();
     else if(arg=="lift13") run<3,13>();
-    else throw logic_error("expected 3 through 6, lift5 or lift13");
+    else throw logic_error("expected 3 through 6, lift5, lift13 or centers18");
 }

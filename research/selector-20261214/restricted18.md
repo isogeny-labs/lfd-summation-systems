@@ -2,16 +2,15 @@
 
 At h=2 retain the endpoints and every irrational real
 slope. For rationals in [1,2] write r for the ratio of
-the reduced odd parts. Exclude only the following sets.
+the reduced odd parts. Exclude only these two sets.
 
-1. For any (p,q,D) in the list below, qr≡±p modulo
-   2^(D+1) but qr≠±p. The five centers themselves stay in.
-
-       (1,3,9), (5,1,6), (9,1,6), (11,1,8), (43,1,7).
-
-2. The exact odd parts 2^c±1 with 9≤c<2,040,000.
-3. After choosing sign, r=1+2^c w for finite c≥16,
+1. The exact odd parts 2^c±1 with 16≤c<2,040,000.
+2. After choosing sign, r=1+2^c w for finite c≥16,
    where w is an odd unit different from both 1 and −1.
+
+In particular the ranking below holds for **all 217,585,349
+reduced positive odd pairs through 32767**, including the
+entire 8191 box of the two finite models.
 
 **Theorem.** On this set the unique sixteenth, seventeenth
 and eighteenth minimizers are respectively **257/256,
@@ -33,31 +32,29 @@ set. The [direct comparisons](sixteenth_slope.md) give
 the first two gaps. The [lower bound and endpoint proof](endpoint208.md)
 give R(127)>1762/71 and the last gap for both exact
 sequences at c≥2,040,000. Otherwise it suffices to prove
-R≤24.8166, since 24.8166·(1+10⁻⁸)<1762/71.
+R≤24.8169, since 24.8169·(1+10⁻⁸)<1762/71.
 
 Use the [partition modulo 4096](thirteenth_slope.md#residue-partition).
 All 1,536 ordinary residues now have cap 24.815982.
 This follows from the retained integer bounds and five
-new comparisons below. Among the 508 delayed residues,
-184 correspond to the five groups in exclusion 1. Keep
-their exact centers. For all other finite deviations in
-the delayed part the largest bound is 24.816512, using
-the refinements at 17 and 63 below.
+new comparisons below. In the 508 delayed residues,
+every finite deviation has cap 24.816512. The new tests
+cover the 184 residues at 1/3, 5, 9, 11 and 43 as well as
+the earlier refinements at 17 and 63.
 
 The exact centers in this part of the partition are the
 fourteen nonendpoint winners from the first fifteen, the
-three claimed winners, 13, 129, 1/3, and the four excluded
-centers 511,513,1023,1025. At 13 and 129 use the
-[direct bounds](sixteenth_slope.md), and at 1/3 use the
-new bound below.
+three claimed winners, 13, 129, 1/3, 511, 513, 1023 and
+1025. At 13 and 129 use the [direct bounds](sixteenth_slope.md).
+The other required upper bounds appear below.
 
 The four other residues are ±1 modulo 2048. Apart from the
 endpoints write r=1+2^c w after choosing sign, with c≥11
-finite and w odd. The two exact signs were treated above
-or excluded. For nonexact w use the [bounds for finite
-deviations at 11≤c≤15](fourteenth_slope.md#ordinary-residues-and-the-first-endpoint-deviations),
-whose maximum is 24.815199. The third exclusion covers
-the rest. For real irrationals the rate is below 24.8.
+finite and w odd. For 11≤c≤15 use the center checks below
+at w=±1 and the [finite deviations](fourteenth_slope.md#ordinary-residues-and-the-first-endpoint-deviations)
+with maximum 24.815199 otherwise. At c≥16 retain only the
+exact signs from 2,040,000 onward. For real irrationals
+the rate is below 24.8.
 
 ## New integer tests
 
@@ -97,20 +94,82 @@ absolute entry bound is (125·72+3102)·72²·6·10¹⁰<2⁶².
 This proves R(1/3)<24.816 and also passed a build with
 undefined-behavior sanitization.
 
+## Five delayed families
+
+Use the [delayed rule](eighth_slope.md#delayed-residues)
+for qr=p+2^c w with w odd and c>D finite, after choosing
+the sign. One change uses weights (10000000,9910000)
+at 9 and 43, and (10000000,9900000) at 11. Use two
+changes with (10000000,9859449,9947682,9911304) at 5
+and (10000000,9876766,9948135,9928259) at 1/3.
+
+| p/q | D | Rays | Sweeps | Entries | Bound in millionths |
+|---:|---:|---:|---:|---:|---:|
+| 9 | 6 | 64 | 44 | 22,020,096 | 24805036 |
+| 43 | 7 | 64 | 44 | 56,623,104 | 24804558 |
+| 5 | 7 | 96 | 46 | 268,959,744 | 24816369 |
+| 11 | 8 | 96 | 44 | 247,726,080 | 24816366 |
+| 1/3 | 9 | 96 | 46 | 948,436,992 | 24815207 |
+
+At 5 the unsplit D=6 candidate reached only 24.817012.
+A deviation at exactly bit seven gives ±123 modulo 256.
+Its ordinary check with 48 rays and 48 sweeps gave
+24.785916 on 14,155,776 entries. All later finite
+deviations use the D=7 row. The six runs together check
+1,557,921,792 entries and require an upper bound at most
+24.8166. Each of the four terms is at most 81·10⁷ by
+the earlier interpolation bounds. After weighting and
+division the ceiling is at most 3,410,526,316, below 2³².
+
+The [independent sample](check_delay18_sample.cpp) tests
+864 interpolation stencils, 372,736 overlapping-window
+transitions and 32,320 expanded branches. All 1,067,008
+eight-ray integer maxima matched, including the split at 5.
+The sample also passed with undefined-behavior sanitization.
+
+## Exact centers through delay fifteen
+
+Use the [fixed-center comparison](check_two_centers.cpp)
+with the [same folding and convexity proof](tenth_slope.md#exact-centers-through-delay-16).
+The new modes take 52 sweeps. At p=2^c±1 there are
+(p+1)/2 folded targets and m(m+1)/2 unordered ray pairs.
+For the 128-ray grid use the linear directions of the
+[fine trace](fine_trace.md). At c=10 instead take equally
+spaced ticks on the square, step six at 1023 and five at
+1025. The 96-ray grid is unchanged.
+
+| c | Rays at −, + | Comparisons at − | Comparisons at + |
+|---:|---:|---:|---:|
+| 9 | 128, 128 | 2,113,536 | 2,121,792 |
+| 10 | 240, 288 | 14,807,040 | 21,349,008 |
+| 11 | 128, 128 | 8,454,144 | 8,462,400 |
+| 12 | 128, 128 | 16,908,288 | 16,916,544 |
+| 13 | 128, 128 | 33,816,576 | 33,824,832 |
+| 14 | 96, 96 | 38,141,952 | 38,146,608 |
+| 15 | 96, 96 | 76,283,904 | 76,288,560 |
+
+Each parent P and each difference 248169P−10000C is
+positive definite, where C includes the upward rounding
+of the child sum. The [blend bounds](eighth_slope.md#exact-arithmetic)
+give absolute difference entries at most
+248169B+10000·16·(9B+8)<2⁴⁶ with B=4·10⁷.
+The independent checks cover 520,248 unfolded branches
+and 1,504 stencils. All 387,635,184 matrix comparisons
+are required. Both c=10 tests failed on the 128-ray grid.
+These failures only reject the coarser certificates.
+
 ## Finite scope and reproduction
 
-Of the 13,600,523 coprime positive odd pairs through
-8191, the theorem covers **12,378,638**. In this box
-exclusion 3 cannot occur since the sum of the odd parts
-is less than 65536. There are nine excluded exact centers
-from 511 through 8191. To count exclusion 1, count all
-pairs in each signed progression and subtract the primitive
-counts in boxes scaled down by each odd common divisor
-greater than one. Odd rescaling preserves every congruence.
-Restore the five exact centers. The [partition checker](check_restricted18.py)
-compares this computation to the independent census modulo
-65536. In the smaller box through 257, 1,165 pairs remain
-excluded.
+For an excluded reduced pair (p,q), either the sum or
+difference is divisible by 65536. Equality p=q occurs
+only at the retained endpoint. Thus every pair of sum
+below 65536 is covered. There are 435,156,651 such
+ordered pairs. In the box p,q≤32767 there are 217,585,349.
+The [partition checker](check_restricted18.py) groups
+pairs by their exact odd gcd, and compares the 8191 count
+with the independent census. The results here concern
+infinite-depth rates. The finite-model census still uses
+the original box through 8191.
 
 In addition to the [direct checks](sixteenth_slope.md#reproduction)
 and [endpoint checks](endpoint208.md#reproduction), run
@@ -121,5 +180,13 @@ g++ -std=c++17 -O3 -march=native check_minimizer.cpp -o /tmp/third18
 g++ -std=c++17 -O3 -march=native -fopenmp check_sixteenth_delay.cpp -o /tmp/res18
 OMP_NUM_THREADS=3 /tmp/res18 --ordinary
 OMP_NUM_THREADS=2 /tmp/res18 --late63
+OMP_NUM_THREADS=2 /tmp/res18 --remaining
+g++ -std=c++17 -O2 -fsanitize=undefined -fno-sanitize-recover=all check_delay18_sample.cpp -o /tmp/delay18sample
+/tmp/delay18sample
+g++ -std=c++17 -O3 -march=native -fopenmp -ffp-contract=off check_two_centers.cpp -o /tmp/centers18
+OMP_NUM_THREADS=2 /tmp/centers18 --early18
+OMP_NUM_THREADS=2 /tmp/centers18 --late18
+g++ -std=c++17 -O2 check_high_sample.cpp -o /tmp/edges18
+/tmp/edges18 centers18
 python3 -B check_restricted18.py
 ```

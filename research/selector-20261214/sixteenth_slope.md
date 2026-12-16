@@ -7,7 +7,7 @@ order the five slopes are
 
 The [restricted theorem](restricted18.md) proves that
 the first three occupy ranks 16–18 on the octave with
-three specified exclusions. The global ranking remains open.
+two specified exclusions. The global ranking remains open.
 
 All five are outside the [first fifteen](fourteenth_slope.md).
 Consequently 127/64 can appear no earlier than rank 18
@@ -184,9 +184,9 @@ the sixteenth value exists, has finitely many rational
 minimizers and has a positive gap. The [accumulation theorem](rational_limits.md)
 reduces all competing limits above 24.8166 to finitely
 many pairs of rational coefficients. The height bounds
-are too large to enumerate directly. The [restricted theorem](restricted18.md) handles all
-ordinary residues. It leaves five classes of deviations,
-the exact centers 2^c±1 for 9≤c<2,040,000 and nonexact
+are too large to enumerate directly. The [restricted theorem](restricted18.md) covers all
+reduced positive odd pairs through 32767. It leaves the
+exact centers 2^c±1 for 16≤c<2,040,000 and nonexact
 endpoint deviations for c≥16. The [conditions for failure](rational_limits.md#a-necessary-condition-for-failure-at-rank-17)
 give a separate obstruction test for ranks 17 and 18.
 

@@ -19,6 +19,17 @@ int main(int argc,char** argv) {
         check(Delayed(63,1,8,{10000000,9900000},64),44,24816600);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --ordinary or --late63");
+    if(argc==2 && string(argv[1])=="--remaining") {
+        constexpr Long cap=24816600;
+        check(Delayed(9,1,6,{10000000,9910000},64),44,cap);
+        check(Delayed(43,1,7,{10000000,9910000},64),44,cap);
+        // At 5 split off the deviation at bit seven before increasing D.
+        check(Ordinary(48,256,123),48,cap);
+        check(Delayed(5,1,7,{10000000,9859449,9947682,9911304},96),46,cap);
+        check(Delayed(11,1,8,{10000000,9900000},96),44,cap);
+        check(Delayed(1,3,9,{10000000,9876766,9948135,9928259},96),46,cap);
+        return 0;
+    }
+    if(argc!=1) throw logic_error("use no arguments, --ordinary, --late63 or --remaining");
     check(Delayed(17,1,8,{10000000,9900000},64),44,24815834);
 }

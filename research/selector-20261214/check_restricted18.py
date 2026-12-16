@@ -2,81 +2,80 @@
 from functools import lru_cache
 from fractions import Fraction
 
-from check_row_products import require
+from check_center_states import primitive, require, transitions
 from check_sixteenth import census
 from check_thirteenth_partition import DELAYED, ORDINARY, partition
 
 
 NEW = {(128, 49): 24808836, (128, 59): 24808253, (128, 61): 24807211,
        (256, 47): 24807535, (256, 81): 24809209}
-OPEN = {(1, 3, 9), (5, 1, 6), (9, 1, 6), (11, 1, 8), (43, 1, 7)}
+REFINED = {(1, 3, 9): 24815207, (9, 1, 6): 24805036,
+           (11, 1, 8): 24816366, (43, 1, 7): 24804558}
+SPLIT = {5: (128, 24816369, 24785916), 17: (256, 24805303, 24780191),
+         63: (256, 24816512, 24804068)}
 
 
 def classes():
-    table = partition()
-    omitted = set()
     bounds = []
-    for r, (kind, p, q, m) in table.items():
+    for r, (kind, p, q, m) in partition().items():
         if kind == "ordinary":
             require(q == 1)
             bounds.append(NEW.get((m, p), ORDINARY[m][p]))
         elif kind == "delayed":
             key = p, q, m.bit_length()-2
-            if key in OPEN:
-                omitted.add(r)
-            elif p in (17, 63):
-                require((m, q) == (256, 1))
-                k = min(r % 512, -r % 512)
-                bounds.append({17: 24805303, 63: 24816512,
-                               239: 24780191, 193: 24804068}[k])
+            if p in SPLIT:
+                modulus, late, first = SPLIT[p]
+                require((m, q) == (modulus, 1))
+                k = min(r % (2*m), -r % (2*m))
+                bounds.append({p: late, m-p: first}[k])
             else:
-                bounds.append(DELAYED[key])
-    require((len(bounds), len(omitted), max(bounds)) == (1860, 184, 24816512))
-    require(omitted == {r for r in range(1, 4096, 2)
-                        if any((q*r-s*p) % (2 << d) == 0
-                               for p, q, d in OPEN for s in (-1, 1))})
+                bounds.append(REFINED.get(key, DELAYED[key]))
+        else:
+            require(kind == "pending" and r % 2048 in (1, 2047))
+    require((len(bounds), max(bounds)) == (2044, 24816512))
     require(sum(m//2*64**3 for m, _ in NEW) == 117440512)
     require(512*48**3 == 56623104)
     require(2*(128+63+1)*64**3 == 100663296)
     require((125*72+3102)*(6*12)**2*6*10**10 < 2**62)
-    require(Fraction(24816600, 10**6)*Fraction(100000001, 100000000)
+    require((84+216)*64**3 + 128*48**3 + (304+280+1072)*96**3 == 1557921792)
+    print(len(bounds), "residues covered apart from the exact centers")
+
+
+def centers():
+    checks = branches = 0
+    for c in range(9, 16):
+        for sign in (-1, 1):
+            p = (1 << c)+sign
+            m = 128 if c < 14 else 96
+            if c == 10:
+                m = 240 if sign < 0 else 288
+            checks += (p+1)*m*(m+1)//4
+            branches += transitions(p)
+    require((checks, branches) == (387635184, 520248))
+    require(Fraction(248169, 10000)*Fraction(100000001, 100000000)
             < Fraction(1762, 71))
-    print(len(bounds), "covered residues,", len(omitted), "unresolved deviations")
-    return omitted
+    unit = 40000000
+    require(3*2**25*(3*unit+2) < 2**63)
+    require(248169*unit + 10000*16*(9*unit+8) < 2**46)
+    print(checks, "center comparisons,", branches, "unfolded branches")
 
 
-def boxes(omitted):
-    groups = census()
-    @lru_cache(None)
-    def primitive(n):
-        # Count numerators in each progression without modular inversion.
-        # The omitted classes are invariant under common odd rescaling.
-        total = 0
-        for p, q, d in OPEN:
-            modulus = 2 << d
-            for y in range(1, n+1, 2):
-                # q is 1 or 3. For q=3 solve q*x = ±p*y mod modulus
-                # by selecting one of q consecutive lifts.
-                for sign in (-1, 1):
-                    a = sign*p*y % modulus
-                    x = next((a+modulus*i)//q for i in range(q)
-                             if (a+modulus*i) % q == 0)
-                    total += (n+modulus-x)//modulus
-        return total-sum(primitive(n//g) for g in range(3, n+1, 2))
+@lru_cache(None)
+def box(n):
+    # Group ordered odd pairs by their exact odd gcd.
+    return ((n+1)//2)**2 - sum(box(n//g) for g in range(3, n+1, 2))
 
-    for n, expected in ((257, 1165), (8191, 1221885)):
-        require(2*n < 2**16)
-        hits = primitive(n)
-        if n == 8191:
-            require(hits == sum(sum(g) for r, g in groups.items() if r % 4096 in omitted))
-        # Restore the five center pairs. Remove exactly the remaining
-        # powers of two plus or minus 1 in the box.
-        missing = [2**c+s for c in range(9, 16) for s in (-1, 1) if 2**c+s <= n]
-        require(all(p % 4096 not in omitted for p in missing))
-        require(all(p <= n and q <= n for p, q, d in OPEN))
-        require(hits-len(OPEN)+len(missing) == expected)
-        print(n, "excluded", expected, "centers", missing)
+
+def boxes():
+    # A distinct positive pair congruent up to sign modulo 65536
+    # has sum at least 65536. The diagonal primitive pair is (1,1).
+    require(box(8191) == sum(map(sum, census().values())) == 13600523)
+    require(2*32767 < 2**16 and box(32767) == 217585349)
+    require(primitive(32767) == 435156651)
+    print(box(32767), "in the box,", primitive(32767), "below sum 65536")
 
 
 if __name__ == "__main__":
-    boxes(classes())
+    classes()
+    centers()
+    boxes()
