@@ -121,6 +121,9 @@ void fits(const Vec& F,const Vec& Z,const Vec& R,const Vec& Zh,const Vec& L){
                 }
             }
             W budget=sq(24*S);
+#ifdef TWO_QUADRATICS
+            if(block!=tail)budget=sq((block==0?185:119)*S/10);
+#endif
             for(int t=0;t<r;t++){
                 W val=sum[t]/h;
                 CHECK(-25*S<val && val<25*S);

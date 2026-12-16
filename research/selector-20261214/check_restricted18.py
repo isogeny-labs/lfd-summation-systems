@@ -75,7 +75,7 @@ def boxes():
     require(box(262141) == 13925314607 and primitive(131071) == 6962678997)
     require(box(524285) == 55701461811 and primitive(262143) == 27850812569)
     require(box(1048573) == 222806983723 and primitive(524287) == 111403611235)
-    for c, extra, size in ((21108, 1, 42177), (67372, 2, 134706), (263825, 3, 527613)):
+    for c, extra, size in ((18955, 1, 37871), (49445, 2, 98852), (109029, 3, 218021)):
         require(2*(c-20)+extra == size)
     print(box(1048573), "in the box,", primitive(524287), "below sum 1048576")
 

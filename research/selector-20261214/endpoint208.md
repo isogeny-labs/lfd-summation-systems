@@ -11,6 +11,9 @@ greater than d(127/64) by more than log₂ δ. This leaves a
 finite interval of delays to compare directly. The assertion
 does not give a uniform cutoff for arbitrary odd multipliers.
 
+The [paired comparison](two_quadratics.md) improves the
+limiting bound to 24.8164918 and the cutoff to 109,029.
+
 ## The lower bound
 
 Use the [folded verifier](check_close.cpp) at p=127 with

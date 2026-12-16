@@ -39,6 +39,13 @@ void tail_bound(const Vec& A,const Vec& Zh,int begin,int end,int numerator) {
     }
 }
 #endif
+#ifdef TWO_QUADRATICS
+// Match a residual cap (in 10^-7) to a certified lower pivot
+// threshold (in 10^-3) at the same local row.
+constexpr int floors[]={727,733,765,779};
+constexpr int caps[]={255,263,265,283};
+int tier[D]={};
+#endif
 void positive(const Vec& G,const Vec& Zh,const Vec& L){
     Vec B(r*r);
     B[0]=S;
@@ -67,26 +74,102 @@ void positive(const Vec& G,const Vec& Zh,const Vec& L){
             for(int t=1;t<r;t++)y+=W(3)*Zh[a*(r-1)+t-1]*A[((3*t+i)*d+j)*d+l];
             K[i][j][l]=y;
         }
-        for(int sign:{1,-1}){
+        auto passes=[&](int sign,int threshold){
             Big M[8][8];
             for(int i=0;i<8;i++)for(int j=0;j<8;j++){
                 int x=(i&1)+(j&1), y=((i>>1)&1)+((j>>1)&1), z=(i>>2)+(j>>2);
                 Big u=wide(K[x][y][z])*(x==1?12:17)*(y==1?12:17)*(z==1?12:17);
                 M[i][j]=sign*1000*u;
-                if(i==j)M[i][j]-=Big(sign==1?lower:-1300)*17*17*17*S*S;
+                if(i==j)M[i][j]-=Big(sign==1?threshold:-1300)*17*17*17*S*S;
             }
             // Fraction-free positive pivots (Bareiss).
             Big prev=1;
             for(int i=0;i<8;i++){
-                CHECK(M[i][i]>0);
+                if(M[i][i]<=0)return false;
                 for(int j=i+1;j<8;j++)for(int l=i+1;l<8;l++)
                     M[j][l]=(M[i][i]*M[j][l]-M[j][i]*M[i][l])/prev;
                 prev=M[i][i];
             }
+            return true;
+        };
+        CHECK(passes(1,lower) && passes(-1,lower));
+#ifdef TWO_QUADRATICS
+        for(int j=3;j>0;--j)if(passes(1,floors[j])){
+            tier[a]=j;
+            break;
         }
+#endif
     }
+#ifdef TWO_QUADRATICS
+    for(int j=0;j<4;++j)
+        cout<<"floor "<<floors[j]<<" cap "<<caps[j]<<" rows "<<count(tier,tier+D,j)<<endl;
+#endif
     cout<<"parent tests passed"<<endl;
 }
+#ifdef TWO_QUADRATICS
+#ifndef ENDPOINT_208
+#error "TWO_QUADRATICS requires ENDPOINT_208"
+#endif
+// Keep both quadratic indices in the Gram test. The other three
+// indices are the second basis row and the entire last slot.
+void two_quadratics(const Vec& E,const Vec& Z){
+    constexpr int m=3*k, stride=k*m, scale=1<<21;
+    Vec rows(E.size());
+    for(int i=0;i<m;i++)for(int j=0;j<m;j++)
+        copy_n(E.data()+(i*m+j)*m,m,rows.data()+(3*i+j%3)*stride+(j/3)*m);
+    // For each pair of basis indices retain the lower triangle of
+    // the nine-by-nine matrix. The opposite triangle follows after
+    // contracting both basis indices against the same row.
+    using Triangle=array<W,45>;
+    vector<Triangle> gram(k*k);
+    #pragma omp parallel for schedule(dynamic)
+    for(int i=0;i<k;++i)for(int j=0;j<k;++j){
+        int t=0;
+        for(int a=0;a<9;++a)for(int b=0;b<=a;++b){
+            const I *u=rows.data()+(9*i+a)*stride,*v=rows.data()+(9*j+b)*stride;
+            W sum=0;
+            for(int l=0;l<stride;++l)sum+=W(u[l])*v[l];
+            gram[i*k+j][t++]=sum;
+        }
+    }
+    cout<<"two quadratic Gram built"<<endl;
+    #pragma omp parallel for
+    for(int r0=0;r0<D;++r0){
+        I row[k];
+        for(int i=0;i<k;++i){
+            row[i]=Z[r0*k+i]/(S/scale);
+            CHECK(-scale-21<=row[i] && row[i]<=scale+21);
+        }
+        Triangle q{};
+        for(int i=0;i<k;++i)for(int j=0;j<k;++j){
+            I w=row[i]*row[j];
+            for(int t=0;t<45;++t)q[t]+=gram[i*k+j][t]*w;
+        }
+        const int cap=caps[tier[r0]];
+        const Big unit2=Big(S)*S*scale*scale;
+        auto nullform=[](int i,int j){return i+j==2?(i==j?-289:288):0;};
+        Big M[9][9];
+        int t=0;
+        for(int a=0;a<9;++a)for(int b=0;b<=a;++b){
+            constexpr int A[3][3]={{51,31,196},{31,109,12},{196,12,-118}};
+            constexpr int B[3][3]={{49,-6,120},{-6,40,-49},{120,-49,-112}};
+            int correction=nullform(a/3,b/3)*A[a%3][b%3]
+                          +B[a/3][b/3]*nullform(a%3,b%3);
+            int coeff=(a==b?288*cap*cap:0)+100*correction;
+            M[a][b]=unit2*coeff-wide(q[t++])*288*10000000*10000000;
+        }
+        Big prev=1;
+        for(int i=0;i<9;++i){
+            CHECK(M[i][i]>0);
+            for(int j=i+1;j<9;++j)for(int l=i+1;l<=j;++l){
+                M[j][l]=(M[j][l]*M[i][i]-M[j][i]*M[l][i])/prev;
+            }
+            prev=M[i][i];
+        }
+    }
+    cout<<D<<" paired parent and residual tests passed"<<endl;
+}
+#endif
 void residual(const Vec& G,const Vec& R,[[maybe_unused]] const Vec& Z){
     Vec B[4];
     for(int b=0;b<4;b++){
@@ -108,6 +191,9 @@ void residual(const Vec& G,const Vec& R,[[maybe_unused]] const Vec& Z){
     }
 #if defined(FINE_TRACE) || defined(ENDPOINT_208)
     CHECK(small(E.data(),E.size(),sq(S*300/1000000)));
+#ifdef TWO_QUADRATICS
+    two_quadratics(E,Z);
+#else
     // Flatten on the first mode. Contract its basis index against
     // every actual row. The remaining 3 x 3 Grams act on quadratics.
     W Gram[m][m]={};
@@ -162,6 +248,7 @@ void residual(const Vec& G,const Vec& R,[[maybe_unused]] const Vec& Z){
 #else
     CHECK(peak<=sq(W(S)*scale*48/1000000));
     cout<<"rounded one-row contraction <= 0.000048"<<endl;
+#endif
 #endif
 #else
     CHECK(small(E.data(),E.size(),sq(S*200/1000000)));
