@@ -421,7 +421,9 @@ at a fixed order, with a finite table independent of the delay.
 The [second moment cap](collision.md) reduces possible
 accumulation points to rational units u with √P(u)≥3500/141.
 The compact set of these units need not be finite just
-because the maximizers of P are finite.
+because the maximizers of P are finite. For the remaining
+rational units, try the [weighted comparisons](holder_moments.md)
+at larger widths or prove a sharper bound on their limits.
 For all multipliers at once, seek B_d < (3500/141)^d in
 the uniform test or use the [affine operator bounds](affine_perron.md).
 For the latter, it suffices to cover odd residues by tests of

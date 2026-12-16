@@ -98,6 +98,11 @@ resulting zero-shift term at u=1 contains h(z)/h(x).
 Interchanging x and z and using the arithmetic-geometric
 mean shows this term is at least tr(K_m²) for every h.
 
+The [weighted Hölder bounds](holder_moments.md) allow
+other powers while retaining a width limit. They supply
+a sufficient test of the remaining rational units, with
+converging two-sided estimates at each fixed rational.
+
 ## An integer upper certificate for T
 
 Complement the two negatively signed words in the equal
