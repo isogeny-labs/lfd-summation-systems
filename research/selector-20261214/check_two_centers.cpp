@@ -90,6 +90,16 @@ void check(const Transfer& op,int p,Cap cap,int steps=52) {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--delay13") {
+        Transfer op(endpoint_grid());
+        for(int p:{8191,8193}) check(op,p,{248150,10000},64);
+        return 0;
+    }
+    if(argc==2 && string(argv[1])=="--delay14") {
+        Transfer op(endpoint_grid());
+        for(int p:{16383,16385}) check(op,p,{2481525,100000},72);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--delay11") {
         Transfer op(endpoint_grid());
         for(int p:{2047,2049}) check(op,p,{2481512,100000},64);
