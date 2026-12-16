@@ -69,7 +69,11 @@ But the [upper certificate](parallel_trace.md) proves
 √t₂<24.82916. Using both traces, the [two-step bound](history.md)
 gives limsup R(1+2^c w)<24.8221 when c tends to infinity
 and v₂(w−σ)−c tends to infinity for one sign σ.
-The comparison with R(31) for the full family remains open.
+The [three-window bound](three_windows.md) covers **all**
+relative speeds of approach to a rational unit when the
+multiplier differs from its limit. It reduces arbitrarily late
+deviations to eleven fixed-multiplier comparisons. The
+comparison with R(31) for the full family remains open.
 
 ## Exact comparisons at 31 and 33
 
