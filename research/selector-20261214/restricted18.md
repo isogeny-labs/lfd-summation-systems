@@ -20,8 +20,9 @@ and eighteenth minimizers are respectively **257/256,
 
 for every remaining a in the set outside the first
 eighteen. The [full sixteenth theorem](full_sixteenth.md)
-now handles the excluded centers for rank 16. They
-remain candidates for the following two ranks.
+now handles the excluded centers for rank 16. The
+[full seventeenth theorem](full_seventeenth.md) handles
+them for rank 17. They remain candidates for rank 18.
 
 ## Exhaustion
 

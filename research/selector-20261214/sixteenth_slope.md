@@ -8,12 +8,13 @@ order the five slopes are
 The [restricted theorem](restricted18.md) proves that
 the first three occupy ranks 16–18 on the octave with
 the indicated exact centers excluded. The [global sixteenth](full_sixteenth.md)
-is now settled. Ranks 17 and 18 remain open.
+and [global seventeenth](full_seventeenth.md) are now
+settled. Rank 18 remains open.
 
 All five are outside the [first fifteen](fourteenth_slope.md).
 Consequently 127/64 can appear no earlier than rank 18
 and 129/128 no earlier than rank 19. This refutes both
-proposed ranks. Other slopes could still intervene after 257/256.
+proposed ranks. Other slopes could still intervene after 255/128.
 
 With R=G·2^(−d), the comparisons are
 
@@ -193,7 +194,7 @@ finite multiplicity and positive gaps at all three ranks,
 resolving the earlier potential obstructions at 17 and 18.
 The [integer enclosure](center_enclosure.md) gives a
 precision bound for testing the remaining centers. The
-global winners, ties and numerical gaps remain open.
+global winner, ties and numerical gap at rank 18 remain open.
 
 ## Reproduction
 

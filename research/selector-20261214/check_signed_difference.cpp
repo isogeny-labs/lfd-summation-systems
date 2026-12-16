@@ -1,5 +1,5 @@
 // Default c >= 20, SELECTOR_FOURTEENTH c >= 16, SELECTOR_SIXTEENTH c >= 18.
-#ifdef SELECTOR_OBSTRUCTION
+#if defined(SELECTOR_OBSTRUCTION) || defined(SELECTOR_MIDDLE) || defined(SELECTOR_AFTER)
 #define SELECTOR_SIXTEENTH
 #endif
 #ifdef SELECTOR_SIXTEENTH
@@ -22,7 +22,11 @@ using I=int64_t;
 using W=__int128;
 using U=uint64_t;
 constexpr I scale=I(1)<<58, S=10000000;
-#ifdef SELECTOR_SIXTEENTH
+#ifdef SELECTOR_MIDDLE
+constexpr int n=12, pairs=8256, depth=11, first=9;
+#elif defined(SELECTOR_AFTER)
+constexpr int n=12, pairs=8256, depth=14, first=11;
+#elif defined(SELECTOR_SIXTEENTH)
 constexpr int n=12, pairs=8256, depth=14, first=9;
 #elif defined(SELECTOR_FOURTEENTH)
 constexpr int n=12, pairs=8256, depth=10;
@@ -131,7 +135,11 @@ void combine(Matrix& dst,const Matrix& x,const Matrix& y,const Matrix* parent){
             if(parent)b+=W(parent->a[i][r])*f[0].a[r][j];
         }
         W v=a/S;
-#ifdef SELECTOR_OBSTRUCTION
+#ifdef SELECTOR_MIDDLE
+        if(parent)v=(2481880*b)/(2500000*S)-v;
+#elif defined(SELECTOR_AFTER)
+        if(parent)v=(2481848*b)/(2500000*S)-v;
+#elif defined(SELECTOR_OBSTRUCTION)
         if(parent)v=(2481810*b)/(2500000*S)-v;
 #elif defined(SELECTOR_SIXTEENTH)
         if(parent)v=(2481912*b)/(2500000*S)-v;
@@ -441,7 +449,9 @@ int main(int argc,char** argv){
 #endif
     if(argc==3){
         // Text samples for an independent unfolding of short prefixes.
-#ifdef SELECTOR_SIXTEENTH
+#ifdef SELECTOR_MIDDLE
+        for(int d:{0,1,2,9,10,11})for(int x:{-(1<<d),0,1}){
+#elif defined(SELECTOR_SIXTEENTH)
         for(int d:{0,1,2,9,12,14})for(int x:{-(1<<d),0,1}){
 #elif defined(SELECTOR_FOURTEENTH)
         for(int d:{0,1,2,10})for(int x:{-(1<<d),0,1}){
@@ -463,9 +473,18 @@ int main(int argc,char** argv){
     }
     double start=omp_get_wtime();
 #ifdef SELECTOR_SIXTEENTH
+#ifdef SELECTOR_AFTER
+    int x;
+    while(cin>>x){
+#else
     for(int x=-(1<<depth);x<=1;x++){
+#endif
         if(!certify(depth,x).done)cout<<"unresolved "<<x<<endl;
+#ifdef SELECTOR_MIDDLE
+        if(x%16==0||x==1)
+#elif !defined(SELECTOR_AFTER)
         if(x%256==0||x==1)
+#endif
             cout<<x<<" tested "<<tested[first]<<" visits "<<totals[first].visits
                 <<" pending "<<totals[first].failures<<" last "<<totals[depth].failures
                 <<" elapsed "<<omp_get_wtime()-start<<endl;
@@ -475,10 +494,20 @@ int main(int argc,char** argv){
         cout<<"depth "<<d<<" groups "<<calls[d]<<" computed "<<groups[d]
             <<" tested "<<tested[d]<<" visits "<<t.visits<<" deepest "<<t.deepest
             <<" pending "<<t.failures<<endl;
+#ifndef SELECTOR_AFTER
         require(calls[d]==(1LL<<d)+2);
+#endif
     }
+#ifdef SELECTOR_AFTER
+    require(cin.eof() && calls[depth]>0);
+#else
     require(tested[first]==((1LL<<first)+2)*pairs);
+#endif
+#ifdef SELECTOR_MIDDLE
+    cout<<"partial coverage"<<endl;
+#else
     require(!totals[depth].failures);
+#endif
 #else
     for(int x=-(1<<depth);x<=1;x++){
         get(depth,x);

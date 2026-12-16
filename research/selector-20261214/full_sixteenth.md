@@ -151,8 +151,8 @@ On the rest of the octave the [restricted theorem](restricted18.md)
 already gives uniqueness and the smaller stated gap,
 using the [comparison with 255/128](sixteenth_slope.md#separating-255-and-257).
 This argument accounts for every slope, including all
-irrationals and both endpoints. It leaves the ordering
-of the next two ranks open.
+irrationals and both endpoints. The [next comparison](full_seventeenth.md) uses
+sharper bounds on selected queue states to settle rank 17.
 
 ## A persistent obstruction for the same parent
 

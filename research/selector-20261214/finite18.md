@@ -15,7 +15,8 @@ unique power of two that puts it in (1,2).
 There are 527,617 entries and no duplicates. The
 [uniform signed comparison](full_sixteenth.md) now
 identifies 257/256 as the unique winner of this list.
-The remaining two ranks are open.
+The [mixed comparison](full_seventeenth.md) then
+places 255/128 uniquely at rank 17. Rank 18 is open.
 
 ## Exhaustion and gaps
 
@@ -108,5 +109,6 @@ bound (25+9b/25)/n. This establishes a
 finite-witness criterion for the strict conjecture. It
 does not give a practical bound on the required width
 or exclude equality. A reversed strict comparison at a
-single center refutes the conjecture. The comparison with 257/256 is
-now settled. The next two ranks and their global gaps remain open.
+single center refutes the conjecture. The first two comparisons are
+settled. The last comparison and the numerical gap at
+rank 18 remain open.
