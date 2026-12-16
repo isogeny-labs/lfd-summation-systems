@@ -16,6 +16,24 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
 - [ ] Serialize `ICFallDegrees.GeneratedPrimeLower` in `scripts/lean_check_all.py`'s `HEAVY_FIRST`: elaborating that single file needs **7.8 GB** peak RSS and 18m46s (`/usr/bin/time -v lake env lean` with imports preloaded), but only `GeneratedPrimeUpper` is built alone before the parallel phase, so `Lower` is the module that OOM-dies under load — observed as `Lean exited with code 137` at build.log:758 on a full `lake build` (Claude Code, started 2026-12-12, branch claude/heavy-first-generated-lower-20261212)
+- [x] Prove recovery of arbitrary polynomial coefficients in Lean (Codex, started 2026-12-14, branch codex/coefficient-recovery-20261214, PR #636)
+- [x] Verify finite interpolation identities with the Lean kernel (Codex, started 2026-12-14, branch codex/interpolation-check-20261214, PR #635)
+- [x] Rebuild five-variable witness tensors directly in Lean (Codex, started 2026-12-14, branch codex/lean-tensor-20261214, PR #634)
+- [x] Derive witness descent from accepted coefficient checks (Codex, started 2026-12-14, branch codex/checked-descent-20261214, PR #633)
+- [x] Verify the sixteen shift witnesses in Lean (Codex, started 2026-12-14, branch codex/witness-check-20261214, PR #632)
+- [x] Prove the five-block support calculation at every depth in Lean (Codex, started 2026-12-14, branch codex/carry-support-20261214, PR #631)
+- [x] Prove direct two-witness descent in Lean (Codex, started 2026-12-14, branch codex/witness-descent-20261214, PR #630)
+- [x] Certify the exceptional products with explicit shift witnesses (Codex, started 2026-12-14, branch codex/direct-witnesses-20261214, PR #629)
+- [x] Formalize the linear product descent in Lean (Codex, started 2026-12-14, branch codex/linear-descent-20261214, PR #628)
+- [x] Test the depth-five square rule for the fourth descent (Codex, started 2026-12-14, branch codex/square-test-20261214, PR #627)
+- [x] Check the degree-17 three-block obstruction (Codex, started 2026-12-14, branch codex/degree17-screen-20261214, PR #626)
+- [x] Test three-block projections with exterior terms (Codex, started 2026-12-14, branch codex/three-block-20261214, PR #625)
+- [x] Prove a sharper last fall degree bound for square chains (Codex, started 2026-12-14, branch codex/chain-closure-20261214, PR #624)
+- [x] Check exceptional split-chain degrees and document a proposed bound (Codex, started 2026-12-14, branch codex/ic-evidence-20261214, PR #623)
+
+- [x] Rebuild and validate revised paper artifacts (Codex, started 2026-12-12, branch codex/lfd-paper-rebuild-20261212, PR #621)
+- [x] Refresh Lean audit receipts from the successful CI build (Codex, started 2026-12-12, branch codex/lfd-lean-receipts-20261212, PR #620)
+- [x] Fix publication page-count checker for the current submission sheet (Codex, started 2026-12-12, branch codex/lfd-publication-page-count-20261212, PR #619)
 
 - [ ] LFD-ECC2K130-JACOBIAN: real-unit signature certificate (GPT-6.2, started 2026-12-10, branch research/jacobian-unit-signature-20261210; successor to merged #521; PR #522; cyclic proof 56b0cce808d05857ce032b56ce05d6e9a92085c1; canonical checkpoint 969c27251551f75bcf1c494cf0d72c4b5fc42a01; workspace #432 index 6f632664d2e2935ad9f38ea79dd6e842c5a6055d; exact hand proper-subfield ranks, conditional polarization count two or >=8192; Rust checker unexecuted; full Phi65 gcd, independent review and geometry pending; bounded writer released; no target dispatch)
 

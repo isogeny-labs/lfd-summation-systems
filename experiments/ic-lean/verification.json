@@ -3386,6 +3386,56 @@
       "Classical.choice",
       "Quot.sound",
       "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.actual_spread_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.actual_fei": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.GrowthEllipticSpread.actual_fei_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.HigherSummandGrowth.e0_discriminant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.HigherSummandGrowth.e0_good_characteristic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.HigherSummandGrowth.inputs_lfd_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.HigherSummandGrowth.e0_inputs_lfd_gt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.HigherSummandGrowth.exists_prime_growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.HigherSummandGrowth.exists_lastFallDegree_of_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ICFallDegrees.HigherSummandGrowth.exists_prime_lfd_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ]
   },
   "allowed_foundational_axioms": [
@@ -3516,9 +3566,21 @@
     "split_lower": "Every base-F2 normalized split chain with m>=4 and either target bit has LFD>=4; upper4 remains written"
   },
   "source_sha256": {
-    "formal/ICFallDegrees.lean": "7ba14b9d4826c0bd043b4de5d5989494c85205a89df56364f4d0ec14963457aa",
+    "formal/ICFallDegrees.lean": "5ec2ab8a4d8b2db5d267cb1501c28fbed413f0a4f2905bc7f1b12ef7f584408e",
     "formal/N10PaddedInterchangeProbe.lean": "da12321091ea184113b65339f8869a0761aeeb05d1934fd95baa00ef66fecead",
     "formal/N11PaddedInterchangeDescent.lean": "a93f3f07d87a6846550b7b48387466e485b9513fa705ec5dd09c70ecd44308da",
+    "formal/N12SummationRecursion.lean": "24ed87b4aa813087b6db6333361f79e80cbce8e17b1f195cb884ae1084521267",
+    "formal/N13PaddedPowerEvaluation.lean": "fb2a4687c4ecac00b846584f3a79437bea4a5489d9c0920f9fd3a1c043b49dfb",
+    "formal/N14SummationGrouping.lean": "d921742378a127706ad0c9a6ecdfa00c842cbe12216932f6f0f7b0a49878cf69",
+    "formal/N16SummationSymmetry.lean": "5d566f037aa8d259fa364da73ba028f373373696266ef7c4dc03675b5518430b",
+    "formal/N17PaddedDegreeReduction.lean": "33177eb52181f68f2244e53e2c9f835e33e138a5f1f5ca892fc76552d6276864",
+    "formal/N18S3Nonvanishing.lean": "76f9fa63a69e874ff06f5943440a8009e4454e9a830a63fdf7d9f4f9ad792ef3",
+    "formal/N19NativeRecursionBridge.lean": "c7e0e4cb974e55c9642d9e7d824875eb2bb312989d7957cde3a43e4e3fde88fe",
+    "formal/N20SummationNonvanishing.lean": "62ad0a566c897d57ec757ca0b4f147747b0795bfa79e7f8fc7ba510a54c96a91",
+    "formal/N21SummationPairSpecialization.lean": "24354c7cedfaafe8e3b6f8a52ece42dac073b3835ee9e3de28d1ffd677a6fcf7",
+    "formal/N22FiniteFieldTarget.lean": "87baafa59585409eb58abcd46c5eb8fc7e78e6d79c836ed839462d156ffbce10",
+    "formal/N24PrimeProgression.lean": "c8ed8d5bc4d826d36326232a66ec652b7176b105aaac22238712cb1b7ce70a9e",
+    "formal/N26OrderTwoTargetTransport.lean": "7cbb47d109f2b7d5e74431dc5c76bc96b34638450f4117956e1bd31df032b47e",
     "formal/N8ActualCircuitSpreadAudit.lean": "1de48da30f3a0f1f40888cfc04d305a641f4341833ce7f03bfca43fd23b9de15",
     "formal/N8ActualCofactorCrossAudit.lean": "c719879862b7a7f488eebdce8ee9f31afafad3e7d5734741199e0314e82c73ef",
     "formal/N8ActualCofactorNonzeroAudit.lean": "ade9264de4c0a358052f11409a285ec66bb1ce4d1748f0bd48b812f4b5408f1d",
@@ -3571,7 +3633,7 @@
     "formal/N8S4SymmetryProbe.lean": "b097ad5ba37565d6aad2c62dad6a022643e8409260a4b48b8fd0fa3933a08a4e",
     "formal/N9PaddedRootProduct.lean": "ee9dfd2a7457ed74ee90702c8fe8cf45e8c2cdd33c804757f458795bd89b5e4d",
     "formal/ICFallDegrees/AffineTransport.lean": "1c0ab711a9c71e406278fcdd178c18b5f6674e22f57ddd1c3d7e4fc4c2b42698",
-    "formal/ICFallDegrees/Audit.lean": "c7cc0a22cc8969d64ef824b43cfd5d0e40d8086af5e8e082c1bee4e259848ccd",
+    "formal/ICFallDegrees/Audit.lean": "b23a8eebc9be6bfe5befec5b778f3cc5d03f4d1517e1a42e146884b9158ba84f",
     "formal/ICFallDegrees/BinaryDescent.lean": "c7314353211179ca0b8c26c38232eca258be0bef99794c36a60f05b02f0e4aeb",
     "formal/ICFallDegrees/BinaryDimensionTwoBases.lean": "9e634c9166e5cdbe37da6af2771964f4bd406495a0e36053df5ebe5c98c76212",
     "formal/ICFallDegrees/BinaryDimensionTwoCurves.lean": "1f1470946768011ab5537f5587da16b2b7f7b59fa701dba7f6415c214b670ff0",
@@ -3604,6 +3666,10 @@
     "formal/ICFallDegrees/DepthReductionBridge.lean": "bdb7ee7b1a3a5d3432542785dd01563e1bc39f606ebd28e850d1ea264d78fb88",
     "formal/ICFallDegrees/DepthRestriction.lean": "24512a550db22ab40bbc731e48d41826f4dc629d871201959f5b148ef2900a22",
     "formal/ICFallDegrees/DepthRestrictionM2.lean": "42586e3cc05ee7b573def6b19f23924d3b8b2d51c2cf7b5ce83208414733f5ef",
+    "formal/ICFallDegrees/DifferentialValuation.lean": "cc8a36e4dc8669dbf972790df7a7d9814ed39dcec522d431223dd4e358ccfdfb",
+    "formal/ICFallDegrees/DifferentialWronskian.lean": "9e70c0789a276946f8fba5a08b463c5ab1324a5890cf4a20ac71b570f54866a1",
+    "formal/ICFallDegrees/DifferentialWronskianCofactors.lean": "7fcadac80fdc800595f3e1225ceb25209755b09dfd8aa21d4f663d04857ee613",
+    "formal/ICFallDegrees/DifferentialWronskianValuation.lean": "0432bd9d3b68ccaa79cf9a7367b3edc9afe82e23cccd1b56adf625b56491019b",
     "formal/ICFallDegrees/ExactK6Cert.lean": "63a05ae91ed1de339dedc3b0afec6f41a82f1547bbfc0dea3c52bbb5ab0e6104",
     "formal/ICFallDegrees/ExactK6DataP1153.lean": "5508fd6c5e407f106cdc364ad207682aa2722e75f3d16b09b2544d8dffe9089d",
     "formal/ICFallDegrees/ExactK6Deeper.lean": "4d7c588f52820a0b47d4cd72a7871b60c230d3d73859b90162604c243f57ccbb",
@@ -3613,6 +3679,7 @@
     "formal/ICFallDegrees/ExactK6LowerSound.lean": "77ac4aad4175db2cf4e1cfb8e7794c5b15fe7c8e8bcc38f9173be3480989ee8a",
     "formal/ICFallDegrees/ExactK6UpperSound.lean": "24f55a10973c0e16192d48e4a3d518bc24c6edafbd9c9d1c873b8953a8a7d2aa",
     "formal/ICFallDegrees/FilteredSpan.lean": "36f601a9562642ae812bfaea6954d2b18978452c1de4faf731337020c599f570",
+    "formal/ICFallDegrees/FiniteCofactorHeight.lean": "f5ab12e77897ab11ca8acf4fc889c45a129c88f47feacf1575d6aba74233e2f9",
     "formal/ICFallDegrees/FiniteQuotient.lean": "64cd12dedad27c12589bb16c3ed40b44225412926b0e17e149b92c5d59aa1c3d",
     "formal/ICFallDegrees/FirstFall.lean": "08316e11f33443b1f04db9c2cbcb69e82713c4b95f70b868e9f38d4d6aa90176",
     "formal/ICFallDegrees/GeneralQuadraticClassification.lean": "2694ecda2209e35625adf4c47b828e9beb4dda8cf91cf6fcf112fe5eff9aae68",
@@ -3647,6 +3714,20 @@
     "formal/ICFallDegrees/GrowthConcreteClosureStep.lean": "b9f58851b8aca2595ec6ed1ac54f1671dd6aeffe687028d73f89122b6366561a",
     "formal/ICFallDegrees/GrowthCounting.lean": "84dab8039d5377a5cc5ff54f88430945e44733fecc6dd047c4a40861ff1ab7cc",
     "formal/ICFallDegrees/GrowthCriterion.lean": "0e19bb24709fa825d1b663e728cbb124563d6f1a2a1c197d7b641836acfdc5bd",
+    "formal/ICFallDegrees/GrowthEllipticBaseChange.lean": "5f8e186bc6f4c98f552afdd8d5979f36a6cee2c552b31ee4e6acc0fb80e4025e",
+    "formal/ICFallDegrees/GrowthEllipticBranchLocal.lean": "9cb58c2bf5968cfd83382e03a9f5407ac345fe3cd83c00e7ffa0f1a7ae0d607e",
+    "formal/ICFallDegrees/GrowthEllipticCofactorHeight.lean": "82b46d3c01b869ec16241f11888ddd1460fa695773f24960259abb53fd2b5ac8",
+    "formal/ICFallDegrees/GrowthEllipticConjugationValuation.lean": "1ddcd430d9163f9798937998df9b4bd64e147a8e9e542244356929b0bccf0290",
+    "formal/ICFallDegrees/GrowthEllipticCoordinateSupport.lean": "dacd643bb14be89daee3313293bd5b010f4ddfde098e489dd0edd2a8c19d1d87",
+    "formal/ICFallDegrees/GrowthEllipticDerivation.lean": "6a76bddf9c0423f62b7a8249cb1d6dd5b7c90fbef913625c483ada37702fb479",
+    "formal/ICFallDegrees/GrowthEllipticDerivationInfinity.lean": "9e8cd7c7c960c1ed32929f57431c91b3274811b25c592079448b41860e560e63",
+    "formal/ICFallDegrees/GrowthEllipticDerivationLocal.lean": "869acbefc1edb1305baa184221a6ef3a792a2fcc80c598a9b6920fd7ba8408a4",
+    "formal/ICFallDegrees/GrowthEllipticFrobenius.lean": "7a3a4e8e77d1744f34f3743ee57fd0086d1150cfd899d1ba1158e72d3ec2e19a",
+    "formal/ICFallDegrees/GrowthEllipticNormFiber.lean": "a9ce4107d42f06de61b7c1c55c50b7b42a98350f4ea4ae6cde45f707c9e92904",
+    "formal/ICFallDegrees/GrowthEllipticPlaces.lean": "c754474102d9e6449a88443b2f398f072dfa0b070adb7523e5e8019d4335b893",
+    "formal/ICFallDegrees/GrowthEllipticProductFormula.lean": "19a08decab99391255c7f6fb963f5dcfa1e4c8e2e8bca3d50605ff5796066240",
+    "formal/ICFallDegrees/GrowthEllipticSpread.lean": "c52fff451da118ed9919c064421b74e5511c26620cf4a23c8acf91e7367adcb6",
+    "formal/ICFallDegrees/GrowthEllipticWronskian.lean": "337e143cfbc1508671426cec5fb639cf9870e5583aad2e1cccbb78ff002a8ced",
     "formal/ICFallDegrees/GrowthExistence.lean": "c9ac869f0a19e63d0d874cd0821951002abf17503dd37430e0143a867ea9b6dc",
     "formal/ICFallDegrees/GrowthExplicitPrimeBound.lean": "4313525e8ba13cab06b0babd6a4a9ffbb6cebe80f6224d9de4e87ecb9f77c1a7",
     "formal/ICFallDegrees/GrowthFermatDiagonalObstruction.lean": "bc2f0b45897c3557ae9971c99c60e5ef7f5c503078652b4e1046f2b6a2da25a9",
@@ -3739,6 +3820,7 @@
     "formal/ICFallDegrees/GrowthSecantFactorization.lean": "046b6b94f175cd2ff5aa1921f2b94d25a4054417cff3609cde4e7922dda2ebe1",
     "formal/ICFallDegrees/GrowthSharpPrimeBound.lean": "1b06f6a1e507d3c0bf9a3cb19fc105d4d1d0d5ac63c42170c1159217ecb6ddee",
     "formal/ICFallDegrees/GrowthSlice.lean": "4aa2d99ef9cf5e4d0cc651b87bba8ff8648e976ec3ddb59c8cc86516efe280d0",
+    "formal/ICFallDegrees/GrowthSliceGridUnit.lean": "0e8764ab1695900e581f5b1f9b379545684ea0cb99532cc3bacbe6b9f128ddb4",
     "formal/ICFallDegrees/GrowthSpread.lean": "33a35cd316f8f202b51c6775deb3ea2ea97ad47fbf0dbdc99c3d448471e93725",
     "formal/ICFallDegrees/GrowthTwoTorsion.lean": "ce799ecc2e7b8bff8e506669b4201a4b85c99a57d80fce5c56ef11972d2ed36b",
     "formal/ICFallDegrees/GrowthTwoTorsionFamily.lean": "b10c4a1bca9877537685ab7ed4bf641bcf10711a483bf8fbe268b7d6035d2ba3",
@@ -3747,6 +3829,10 @@
     "formal/ICFallDegrees/GrowthWronskianDegree.lean": "31ef297d3cab593d785c2e85e0c2105b5074a406da2c6a266cdd7e5509cf068f",
     "formal/ICFallDegrees/GrowthWronskianDeterminant.lean": "8923d6050b41017d142a042a90cce7f1db1aef7a312820e71c57cdd78767f005",
     "formal/ICFallDegrees/GrowthWronskianTightDegree.lean": "da487de2acfc8c30ab9ef8d06e53c1a7e0a76fd607ff0684de1e036de1125a53",
+    "formal/ICFallDegrees/HigherSummandFunctionField.lean": "5158565cfd3b2845dbfea9709c7aece4afa4b3a1bdcfafded255712321f874c5",
+    "formal/ICFallDegrees/HigherSummandGrowth.lean": "e90cd4246c787127b419f4ba7420a1de7f2ab7843908743a0410d2a2cda0a840",
+    "formal/ICFallDegrees/HigherSummandRaw.lean": "275a2174bb3458b4b84effb0fa804a2ef1001235902f133f4dd1e31bc9787ae4",
+    "formal/ICFallDegrees/HigherSummandUnit.lean": "1518b1a8ff5e5e2b97b8da67dd2e247f05c242031c51c24266b82d85621b1e51",
     "formal/ICFallDegrees/HomogeneousFirstFall.lean": "f45d13d993547d2b67f290b993e38e6c114a757be32c45985c155efd0d9a9718",
     "formal/ICFallDegrees/LocalReductionBound.lean": "fd4ce056280a247cd8003323ee3c5600c72cd8d1324045d9ee688de94b56bb7e",
     "formal/ICFallDegrees/LowDegreeCoefficients.lean": "8cd19097006bb0211b73ade48c8382aaa9cad5510fad8bbd83ab25e59d91dc30",
@@ -3769,6 +3855,7 @@
     "formal/ICFallDegrees/N5CertWitnessInstanceP40961.lean": "c254cbbd5d7ac064d21e5c4ede6b5d43f45f0db758e282718d4339ee0aeec55e",
     "formal/ICFallDegrees/NormalFormBound.lean": "dc0dd6b452b590a1b37fb198a473fdc9dc1fdbec2239d6470c8de6477936054d",
     "formal/ICFallDegrees/PointIdeal.lean": "15ffc327d6de4830fac09625a9c217ddb232caaff2562d3e8561633c861f6002",
+    "formal/ICFallDegrees/PolynomialValuationMultiplicity.lean": "b3d7d03e8ad6fa34a328117f579ab929f58bf28cfde4125d862a2a0952a4ba86",
     "formal/ICFallDegrees/PowerIdeals.lean": "a31e80050508539ebae65219e86a293cd757cd440705be1c0362b1d882a0bd27",
     "formal/ICFallDegrees/PresentationTransport.lean": "bab249ea4a348f6ac824996f08eb71a8eda7ac58039f93f90014cd01e65fe9e5",
     "formal/ICFallDegrees/Prime257Counterexample.lean": "e747f665e250e2e3a0f37b3a78a6aa1f5404cbc0623746081b25e8e10a172ab0",
@@ -3808,8 +3895,9 @@
     "formal/ICFallDegrees/TruncatedFirstFall.lean": "1952e0d9afeaed2864a16d69fd02d66acbbf8bfd3219224703f04b07a2188bc8",
     "formal/ICFallDegrees/UnitInstance.lean": "7f3f799aa01a3fd1fe3c1f9cbdd1b873403692efc2f9eaeeed470d8f04bd067b",
     "formal/ICFallDegrees/VariableClosure.lean": "f07aa209c215186c0a4bc5e6345c2b914109c1712c0b2ecea3a27e8c4891dbb3",
+    "formal/ICFallDegrees/WeierstrassConjugation.lean": "935864f0f0b494fa0d05b68ce861025633aeb16530d365a82bbbb463eafa2ecb",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
-    "formal/lakefile.toml": "3154dd0b93c15834d46e4d0a649f1418d74324957b39dc325e850663df92a4ec",
+    "formal/lakefile.toml": "e786bc2b58ecce430b21db0064957865c3510778fe36744d762b163e22bcb186",
     "formal/lake-manifest.json": "98e57d45224a5d6b50996badf5fa6485cb52820f41e815f7c05d49f21eca4547",
     "scripts/verify_lean_fall_degrees.py": "30e73945f10dfbdaabe076874579f272a06a545d8312b8165576839682a5b1f3"
   },
