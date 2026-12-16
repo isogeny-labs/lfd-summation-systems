@@ -62,10 +62,12 @@ def finite_bound(center, minimum):
         # The first split covers delay 8, the later bound needs j>8.
         require(modulus == 256 and minimum > 8 and bound == 24805303)
         return bound
-    d = 9 if p == 3 else 8
-    require(minimum > d)
-    bound = DELAYED[p, 1, d]
-    require(bound == {3: 24815834, 15: 24812264, 21: 24813341}[p])
+    if p == 3:
+        require(minimum > 9)
+        return 24812457  # check_three22.cpp
+    require(minimum > 8)
+    bound = DELAYED[p, 1, 8]
+    require(bound == {15: 24812264, 21: 24813341}[p])
     return bound
 
 

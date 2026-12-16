@@ -3,6 +3,12 @@
 #include "check_adaptive.cpp"
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--rank22") {
+        check(Ordinary(96,128,41),44,24812520);
+        check(Ordinary(96,128,45),44,24802220);
+        check(Ordinary(96,1024,171),44,24811772);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--ordinary") {
         for(int p:{49,59,61,47,81}) {
             int m=(p==47 || p==81) ? 256 : 128;
@@ -47,6 +53,6 @@ int main(int argc,char** argv) {
         check(Delayed(1,3,9,{10000000,9876766,9948135,9928259},96),46,cap);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --ordinary, --late63, --fine63, --wide19, --split19 or --remaining");
+    if(argc!=1) throw logic_error("use no arguments, --rank22, --ordinary, --late63, --fine63, --wide19, --split19 or --remaining");
     check(Delayed(17,1,8,{10000000,9900000},64),44,24815834);
 }

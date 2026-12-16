@@ -33,7 +33,7 @@ struct Form {
 struct Ray { int x,y; };
 struct Weights { int i,j,u,v; };
 struct Edge { int next,i,j,k; };
-enum class Test { OneLower, ThreeLower, ThreeUpper, FiveBoth, FiveUpper, OtherUpper, ElevenBoth, FourthUpper, FifthUpper, SeventhUpper, EighthUpper, TenthUpper, EleventhUpper, ThirteenthUpper, FourteenthUpper, SixteenthUpper };
+enum class Test { OneLower, ThreeLower, ThreeUpper, FiveBoth, FiveUpper, OtherUpper, ElevenBoth, FourthUpper, FifthUpper, SeventhUpper, EighthUpper, TenthUpper, EleventhUpper, ThirteenthUpper, FourteenthUpper, SixteenthUpper, Rank22Upper };
 struct Mesh {
     Test test;
     int n, count, zero;
@@ -56,7 +56,7 @@ struct Mesh {
 
     Mesh(int p, int q, int mesh, Test mode):test(mode),n(mesh),count(4*n),zero(q-1),
         scale(100000000),edges(p+2*q-1) {
-        if (test==Test::TenthUpper || test==Test::EleventhUpper || test==Test::ThirteenthUpper || test==Test::FourteenthUpper || test==Test::SixteenthUpper) {
+        if (test==Test::TenthUpper || test==Test::EleventhUpper || test==Test::ThirteenthUpper || test==Test::FourteenthUpper || test==Test::SixteenthUpper || test==Test::Rank22Upper) {
             if(n!=12) throw std::logic_error("upper mesh must have radius 12");
             scale=60000000000LL;
         } else if (test==Test::EighthUpper) {
@@ -113,6 +113,7 @@ struct Mesh {
     // Upper tests use at most (20*72+499)*(6*16)^2*10^11 < 2^61.
     // FifthUpper uses the same bound, reducing the scale at 24 and 96.
     // TenthUpper, EleventhUpper and ThirteenthUpper: (47*72+1167)*(6*12)^2*6*10^10 < 2^61.
+    // Rank22Upper: (200*72+4963)*(6*12)^2*6*10^10 < 2^63.
     // SixteenthUpper: (125*72+3102)*(6*12)^2*6*10^10 < 2^62.
     // FourteenthUpper: (50*72+1241)*(6*12)^2*6*10^10 < 2^61.
     // EighthUpper: (6*72+149)*(6*8)^2*3*10^12 < 2^62.
@@ -170,6 +171,7 @@ struct Mesh {
                         if (!(rhs*4951 + lhs*(-199)).positive()) return false;
                         diff=lhs*23 + rhs*(-572);
                         break;
+                    case Test::Rank22Upper: diff=rhs*4963 + lhs*(-200); break;
                     case Test::SixteenthUpper: diff=rhs*3102 + lhs*(-125); break;
                     case Test::FourteenthUpper: diff=rhs*1241 + lhs*(-50); break;
                     case Test::ThirteenthUpper: diff=rhs*695 + lhs*(-28); break;
@@ -258,6 +260,12 @@ int eighth_pairs() {
 }
 
 int main(int argc,char** argv) {
+    if (argc==2 && std::string(argv[1])=="--rank22") {
+        Mesh mesh(1,3,12,Test::Rank22Upper);
+        if(!mesh.verify(mesh.candidate(48))) return 1;
+        std::cout<<"R(1/3) < 4963/200\n";
+        return 0;
+    }
     if (argc==2 && std::string(argv[1])=="--sixteenth") {
         Mesh mesh(1,3,12,Test::SixteenthUpper);
         if(!mesh.verify(mesh.candidate(48))) return 1;
