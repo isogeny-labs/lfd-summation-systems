@@ -8,8 +8,8 @@ odd ratio r of one of the following forms, up to sign.
 2. An exact center 2^c±1 with 12≤c<2210541.
 3. A nonexact r=1+2^c w with c≥16 finite, w odd and w≠±1.
 
-For rank 22 itself the third line also has c<2³⁴ by the
-[uniform exclusions](trace22.md#uniform-exclusions).
+For rank 22 itself the third line also has c<6880778651 by the
+[height restrictions](tail22.md).
 That exclusion is relative to the unknown remaining supremum B.
 It does not assert a comparison with R(511) for arbitrary w.
 

@@ -93,7 +93,8 @@ The second line allows any of the 21 excluded positive odd
 parts p and **any odd 2-adic unit w**. Simultaneous negation
 gives the corresponding assertion at −p. The cutoffs are
 sufficient conditions. No change of ordering just below
-them is asserted.
+them is asserted. For the special center p=1 the
+[height restrictions](tail22.md) improve C₂ to 6,880,778,651.
 
 | n | C₁ for the two signs | C₂ for arbitrary w |
 |---:|---:|---:|
