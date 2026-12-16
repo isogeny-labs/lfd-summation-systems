@@ -17,6 +17,10 @@ void delay(int p,int d,int rays=48,Long w=9930000) {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--twist129") {
+        check(Delayed(129,1,8,{10000000,9930000},64),44,24804838);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--centers") {
         for(int p:{257,255}) delay(p,9);
         for(int p:{127,129}) delay(p,8);
@@ -65,7 +69,7 @@ int main(int argc,char** argv) {
         }
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --centers, --lifts, --middle, --third, --three, --endpoint, --endpoint12, --endpoint13 or --small");
+    if(argc!=1) throw logic_error("use no arguments, --centers, --lifts, --middle, --third, --three, --twist129, --endpoint, --endpoint12, --endpoint13 or --small");
     for(int p:{25,27}) ordinary(64,p);
     for(int p:{51,19,45,53}) ordinary(128,p);
     for(int p:{97,35,93,47,81,125,107,115,117}) ordinary(256,p);

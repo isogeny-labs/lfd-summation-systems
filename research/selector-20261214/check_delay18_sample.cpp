@@ -189,6 +189,10 @@ void run(int p,int q,int D,vector<Long> weights,int rays,Long production_size) {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--twist129") {
+        run(129,1,8,{10000000,9930000},64,135266304);
+        return 0;
+    }
     bool next=argc==2 && string(argv[1])=="--nineteenth";
     require(argc==1 || next);
     array<int,6> counts{};
