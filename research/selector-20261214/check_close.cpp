@@ -80,7 +80,7 @@ struct Probe {
     static constexpr int m=radius;
     static_assert(changes==0 || changes==6 || changes==8);
     static constexpr bool restricted=changes!=0;
-    static_assert(restricted ? p==1 : p==7 || p==43 || p==63 || p==65 || p==9 || p==85 || p==31 || p==33);
+    static_assert(restricted ? p==1 : p==7 || p==43 || p==63 || p==65 || p==9 || p==85 || p==31 || p==33 || p==127 || p==129);
     static constexpr int half=restricted ? (1<<changes) : (p+1)/2;
     static vector<int> directions() {
         if(m==768) return grid();
@@ -473,6 +473,19 @@ template<int p,bool twelfth=false> void sharpen() {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--order127") {
+        {
+            Probe<129,160,false,5000000000LL> upper;
+            upper.trial(60);
+            upper.verify(false,124083,5000);
+        }
+        Probe<127,160,false,5000000000LL> lower;
+        lower.trial(60);
+        lower.trial(24,true);
+        for(int i=0;i<6;++i) lower.trial(2,true);
+        lower.verify(true,124083,5000);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--counterexample") {
         Probe<33,128,false,5000000000LL> other;
         other.trial(52);
@@ -534,7 +547,7 @@ int main(int argc,char** argv) {
         bounds<65>(60,3327,134,0,0,0,720,29);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample or --thirteenth");
+    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample, --order127 or --thirteenth");
     bounds<7>(48,2583,104,2583,104,12,1366,55);
     Probe<43> op;
     op.trial();

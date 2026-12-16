@@ -100,6 +100,35 @@ blocks a local correction trial at the same threshold began
 with 787 failed comparisons and still had 291 entering its
 sixth sweep. This supplies no upper bound on R(85).
 
+## Ordering 127 and 129
+
+The two exact centers at delay seven satisfy
+
+    R(129) < 124083/5000 < R(127) < 248212/10000 < R(85).
+
+In increasing exponent order this gives 31/16, 85/64, 127/64,
+129/128 among these four. The upper bound at 127 follows
+in the next section.
+
+For the middle comparison use the same m=160, S=5·10⁹ and
+1,582 refined directions as at 85. Run 60 ordinary iterations.
+At 129 test 124083 P−5000 C. At 127 apply the 24 corrected
+steps and six two-step correction blocks as at 85, then test
+5000 C−124083 P. There are 65 and 64 folded targets respectively.
+The verifier passed all 81,389,945 and 80,137,792 strict tests.
+The bound before checked narrowing is
+
+    (4·124083+256·5000)m²S < 2⁶⁸.
+
+The [independent checker](check_counterexample.py) adds 9,492 raw
+edge projections, 1,032 direct carry checks and 50,568 expanded
+comparisons on a small mesh for these centers. As in the
+[eleventh comparison](eleventh_slope.md#an-explicit-gap-at-the-close-comparison),
+each positive difference has integer determinant at least one
+and trace below 2⁶⁴. Since 124083·8m²S·2⁶⁴ < 2¹³², the comparison
+survives a relative shift of 2^(−132) on both sides. In particular
+R(127)/R(129) > 1+2^(−131).
+
 ## Centers and delayed competitors
 
 For the ten odd parts 2^c±1 with 7≤c≤11 use the [direct integer comparison](tenth_slope.md#exact-centers-through-delay-16)
@@ -344,6 +373,7 @@ python3 -B check_thirteenth.py
 OMP_NUM_THREADS=4 /tmp/close13 --thirteenth
 OMP_NUM_THREADS=1 /tmp/centers13 --thirteenth
 OMP_NUM_THREADS=4 /tmp/close13 --counterexample
+OMP_NUM_THREADS=4 /tmp/close13 --order127
 OMP_NUM_THREADS=4 /tmp/close13 --exact-obstruction
 OMP_NUM_THREADS=1 /tmp/centers13 --center13
 OMP_NUM_THREADS=1 /tmp/centers13 --further

@@ -1,4 +1,4 @@
-"""Independent geometry, counts and folded transfer checks for 31, 33 and 85."""
+"""Independent geometry, counts and folded transfer checks for 31, 33, 85, 127 and 129."""
 
 from fractions import Fraction
 from math import gcd
@@ -25,7 +25,9 @@ def check():
     projections = 0
     for p, m, r, count in ((31, 192, 1900, 28895200),
                            (33, 128, 1274, 13806975),
-                           (85, 160, 1582, 53842579)):
+                           (85, 160, 1582, 53842579),
+                           (127, 160, 1582, 80137792),
+                           (129, 160, 1582, 81389945)):
         half = (p+1)//2
         n, refined, edge = geometry(m, list(range(2*m+1)))
         raw = raw_mesh(m)
@@ -47,8 +49,12 @@ def check():
         require(257*m*m*s*s < 2**89)
         require((4*31029+256*1250)*m*m*s < 2**67)
         require((4*49643+256*2000)*m*m*s < 2**68)
+        if p in (127, 129):
+            require((4*124083+256*5000)*m*m*s < 2**68)
+            require(124083*8*m*m*s*2**64 < 2**132)
         print(p, n, "rays,", r, "refined,", count, "packed tests per side")
-    require(total == 608 and projections == 14268)
+    require(total == 1640 and projections == 23760)
+    require(Fraction(124083, 5000) < Fraction(248212, 10000) < Fraction(49643, 2000))
     require(Fraction(49643, 2000) < Fraction(12411, 500) < Fraction(9929, 400)
             < Fraction(3500, 141) < Fraction(31029, 1250))
     require(Fraction(3500, 141)/Fraction(9929, 400) == Fraction(1400000, 1399989))
