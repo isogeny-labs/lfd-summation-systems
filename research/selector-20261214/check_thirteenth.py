@@ -99,15 +99,33 @@ def restricted_counts(groups):
         pending[p, q] -= 1
     require(pending == {(1, 1): 1024})
     require(850105-sum(pending.values()) == 849081)
+    delays = Counter()
     for p in range(1, 2048, 2):
         q = 2048-p
         require(gcd(p, q) == 1 and table[p*pow(q, -1, 4096) % 4096][0] == "pending")
-    print("pending pairs", pending, "restricted pairs", 850105-sum(pending.values()))
+        center, signed = (2047, p) if q % 4 == 1 else (2049, -p)
+        diff = center*q-signed
+        require(diff == 2048*(q+1 if signed < 0 else q-1))
+        require(signed*pow(q, -1, 8192) % 8192 == center)
+        if diff == 0:
+            require((p, q) == (2047, 1))
+        else:
+            c = (diff & -diff).bit_length()-1
+            require(c >= 13)
+            delays[center, c] += 1
+    expected = {(p, c): 1 << (21-c) for p in (2047, 2049) for c in range(13, 22)}
+    expected[2049, 22] = 1
+    require(delays == expected and sum(delays.values()) == 1023)
+    require(849081 + 1 + sum(delays.values()) == 850105)
+    print("849081 pairs before endpoint lift, 1 center and 1023 deviations, 850105 total")
 
 
 def centers():
     count = sum(transitions((1 << c)+s) for c in range(7, 12) for s in (-1, 1))
     require(count == 31784 and count//8 * 4656 == 18498288)
+    further = [2049]+[(1 << c)+s for c in range(12, 15) for s in (-1, 1)]
+    extra = sum(transitions(p) for p in further)
+    require(extra == 237600 and extra//8 * 4656 == 138283200)
     lower, cap = Fraction(49643, 2000), Fraction(248212, 10000)
     require(Fraction(24820324, 10**6) < cap < lower < Fraction(422, 17))
     require(transitions(13) == 56 and 7*4656 == 32592)
@@ -116,7 +134,7 @@ def centers():
     require((4*49643+256*2000)*160**2*(5*10**9) < 2**67)
     require(248212*40000000 + 10000*16*(9*40000000+8) < 2**46)
     require(43*1582*1583//2 == 53842579)
-    print(count, "full target branches")
+    print(count, "original and", extra, "additional full target branches")
 
 
 if __name__ == "__main__":

@@ -83,11 +83,34 @@ def lift_transitions():
     print(count, "ordinary lift transitions")
 
 
+ENDPOINTS = {
+    (2047, 1, 12): 24821443, (2049, 1, 12): 24821946,
+}
+
+
+def endpoint_lifts():
+    # These refinements have their own slightly larger cap.
+    require(max(ENDPOINTS.values()) <= 24822000)
+    require(Fraction(24822000, 10**6) < Fraction(9929, 400))
+    modulus = 8192
+    counts = Counter()
+    for r in range(1, modulus, 2):
+        hits = [p for p, q, d in ENDPOINTS if (q*r) % (2 << d) in (p, (2 << d)-p)]
+        tail = r % 4096 in (1, 4095)
+        require(len(hits)+tail == int(r % 2048 in (1, 2047)))
+        if tail:
+            counts[1] += 1
+        elif hits:
+            counts[hits[0]] += 1
+    require(counts == {2047: 2, 2049: 2, 1: 4})
+    print("endpoint lifts and tail", counts)
+
+
 def delayed_carries():
     # For a single change, the only history is h=0. The two
     # possible changes are selected by the unknown high digit xor k.
     count = 0
-    for (p, q, d) in DELAYED:
+    for p, q, d in (*DELAYED, *ENDPOINTS):
         if p in (3, 5) or q == 3:  # multiple changes
             continue
         n = 1 << (d-1)
@@ -106,13 +129,14 @@ def delayed_carries():
                             require(bit == 0 and 0 <= v <= p+1)
                             require(v+t//2 == (u-i+j+p*k)//2 + (n//2)*a)
                             count += 1
-    require(count == 148944)
+    require(count == 148944 + 16*(4096+4098) - 32)
     print(count, "delayed carry checks")
 
 
 if __name__ == "__main__":
     partition()
     lift_transitions()
+    endpoint_lifts()
     delayed_carries()
     from check_eighth_classes import shifts
     shifts(1, 3, 9, 2)

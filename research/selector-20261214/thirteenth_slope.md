@@ -12,22 +12,27 @@ The [twelfth theorem](twelfth_slope.md) places 31/16 and
 counterexample, regardless of whether thirteenth place
 is attained on the full octave.
 
-**Restricted theorem.** Exclude only finite deviations from the endpoints.
+**Finite set theorem.** On the 850,105 reduced positive odd
+pairs p,q≤2047 the thirteenth distinct minimum of the
+infinite-depth exponent is **31/16**, attained only by
+(31,1) after normalization. Both finite rankings miss it.
+
+**Restricted octave theorem.** Exclude only late deviations from the endpoints.
 More precisely, exclude those r for which, after choosing
 sign, the following holds with w odd (both numerator and
 denominator odd in lowest terms).
 
-    r = 1 + 2^c w,    c ≥ 11
+    r = 1 + 2^c w,    c ≥ 12,    except w=±1 for 12≤c≤14.
 
-Keep all exact centers, including both endpoints, and all
-irrationals. On this set the thirteenth distinct minimum
+Keep both endpoints, all exact centers of the residue
+partition and all irrationals. On this set the thirteenth distinct minimum
 is **31/16**. For every remaining slope a outside the first
 thirteen,
 
     d(a) > d(31/16) + log₂(1400000/1399989).
 
 The excluded family contains the tails of both sequences
-2^c±1. There is an [infinite-depth obstruction](exact_obstruction.md)
+2^c±1 starting at c=15. There is an [infinite-depth obstruction](exact_obstruction.md)
 for the earlier proof technique with its eight-change weights.
 Its restricted growth exceeds 31029/1250, above even R(31).
 No claim of nonattainment follows from this obstruction.
@@ -213,7 +218,7 @@ on all 2,359,296 integer maxima.
 Among the 2,048 odd residues modulo 4096 the ordinary
 classes cover 1,536 and the delayed classes 508, including
 their centers. The other four are ±1 modulo 2048,
-including the endpoints. The checker
+including the endpoints. We refine these below. The checker
 compares direct congruences with lifts by modular inversion
 and tests the ordinary and delayed carry formulas.
 
@@ -229,15 +234,55 @@ All these rates outside the first thirteen are below
 9929/400. Dividing 3500/141 by this cap gives the stated
 gap ratio.
 
-The restricted theorem already ranks 31/16 thirteenth
+## The first endpoint deviations
+
+For r=1+2¹¹ w and w odd up to sign, the only possibilities
+modulo 8192 up to sign are 2047 and 2049. For each use
+the one-change rule with D=12, W=(10000000,9930000),
+36 rays, 44 iterations and cap 24.822. This cap is still
+below 9929/400.
+
+| Center | Entries | Upper bound on finite deviations |
+|---:|---:|---:|
+| 2047 | 382,205,952 | 24.821443 |
+| 2049 | 382,392,576 | 24.821946 |
+
+At the centers themselves, use the direct comparison for
+2047 above. Use the same 96 rays, 52 iterations and cap
+24.8212 at 2049 and both signs of 2^c±1 for c=12,13,14.
+These seven additional tests passed 138,283,200 integer
+comparisons. The independent checker verifies 237,600
+target branches. Together the direct tests cover both
+sequences for every 7≤c≤14. For the earlier terms c=1
+through 6 the odd parts are 1, 3, 5, 7, 9, 15, 17, 31,
+33, 63 and 65. All are covered by the earlier rankings
+or the direct comparisons here.
+
+## Proof on the full finite set
+
+Before the endpoint refinement the restricted theorem ranks 31/16 thirteenth
 at infinite depth among **849,081** of the 850,105 reduced
 pairs in the finite examples. The [census](check_thirteenth.py)
 counts all pairs by congruence and keeps the exact centers.
 The 1,024 pairs outside this count have p+q=2048. Indeed
 |p−q|<2048 and p=q gives the retained center. The sum is
 positive and below 4096, so only 2048 is possible. Conversely
-all odd p with q=2048−p are coprime to q. The direct comparison
-at 2047 already handles one member of this family.
+all odd p with q=2048−p are coprime to q. For q≡1 modulo 4 choose the positive numerator and for
+q≡3 choose its negative. Then
+
+    2047q − p = 2048(q−1)   if q≡1,
+    2049q + p = 2048(q+1)   if q≡3.
+
+The first difference vanishes only at (2047,1).
+Each nonzero difference has valuation at least 13,
+so the new delayed tests apply to all 1,023 other pairs.
+For each center the counts are 2^(21−c) at each delay
+13≤c≤21. At 2049 there is one more pair at c=22.
+This accounts for all 850,105 pairs. The first twelve
+and 31 are represented with denominator one. A slope
+normalized to 31/16 can only have reduced odd parts 31,1.
+The uniform gap on the restricted octave thus proves the
+finite set theorem, including uniqueness.
 
 ## Reproduction and handoff
 
@@ -252,6 +297,7 @@ OMP_NUM_THREADS=1 /tmp/centers13 --thirteenth
 OMP_NUM_THREADS=4 /tmp/close13 --counterexample
 OMP_NUM_THREADS=4 /tmp/close13 --exact-obstruction
 OMP_NUM_THREADS=1 /tmp/centers13 --center13
+OMP_NUM_THREADS=1 /tmp/centers13 --further
 g++ -std=c++17 -O3 -march=native check_minimizer.cpp -o /tmp/rows13
 /tmp/rows13 --thirteenth
 g++ -std=c++17 -O3 -march=native -fopenmp check_thirteenth_classes.cpp -o /tmp/classes13
@@ -265,6 +311,7 @@ export OMP_NUM_THREADS=4
 g++ -std=c++17 -O3 -march=native check_thirteenth_three.cpp -o /tmp/sample13
 /tmp/sample13
 /tmp/classes13 --lifts
+/tmp/classes13 --endpoint
 python3 -B check_counterexample.py
 python3 -B check_thirteenth_partition.py
 python3 -B check_restricted_exact.py

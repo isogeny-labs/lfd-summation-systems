@@ -80,8 +80,9 @@ Allow a further positive scalar depending on the departing
 pattern, as in the [twelfth comparison](twelfth_slope.md#optimal-rescaling-by-the-departing-pattern).
 Require the M-step inequality at factor ρ^M for each
 reachable starting decomposition and **all** input mesh
-ray pairs and third columns there. It can use exact
-transforms or upper interpolation on the block.
+ray pairs and third columns there. Use nonnegative upper interpolation either on the exact
+terminal transforms or within the block. Alternatively
+test an exact inequality on all continuous inputs.
 
 Take c≥D+M+10 and write R=2^c. For each restricted state
 choose s=u. Encode ℓ xor ε and the seven changes h in
@@ -110,7 +111,7 @@ top c bits of K, complemented for ε=1, give t.
 Hence its carry is u. Prepending zero triples leaves the
 initial decomposition unchanged and aligns the prefix
 length with the block boundary. The [finite check](check_restricted_blocks.py)
-tests M=1,2,3 for both signs, including 3,072 such prefixes
+tests M=1,2,3 for both signs, including 4,608 aligned prefixes
 and 172,032 paths in all.
 
 ## Why block tests still fail
@@ -126,6 +127,46 @@ Applying the block inequality at the chosen witnesses
 gives by induction F_(mM) at most K₀ ρ^(mM) times the
 upper form on the rays. This contradicts the lower bound
 if ρ≤31029/1250.
+
+## Necessary window coverage
+
+The same obstruction gives a lower bound on the amount of
+register information needed by this proof method. Allow the
+boundary form to depend on s and **all** bits at positions
+0 through d and the top E bits, where d≥D and E≥8. Retain
+the same product V. For each fixed delay c it is necessary
+for a successful comparison at ρ≤31029/1250 that
+
+    (d+1) + E + M ≥ c.
+
+In fact if c≥d+E+M+2, use arbitrary top E bits, set bit
+d+M+1 to one and make the other bits zero. The same prefix
+proof reaches each such state. At the next boundary all
+bits through d are still zero. The new top E bits are
+determined by the initial top E bits and the inserted digits.
+They therefore index another state in this restricted set.
+Projecting the top E bits to the top eight recovers exactly
+the operator above, including the weights. Pull back the
+lower functions F_j along this projection. The same
+contradiction follows on the enlarged table, since the
+constant K₀ can be chosen uniformly over its finitely many
+states for this fixed c. The window sizes and M may thus
+even depend on c. The inequality is only necessary.
+
+For the positive sequence alone the necessary condition
+strengthens to (d+1)+E+M ≥ c+1. At equality c=d+E+M+1
+in the previous bound there is no spare bit. Simply omit
+it. For ε=0 and t>0 the prefix construction still works.
+For ε=0 and t=0 use K=1 and λ=R+1. Then 0<λ<N and the
+top c digits of K are zero. Both choices of u are reached.
+This last construction does not extend to the negative
+sequence. For r=1−R and any length with word modulus N,
+rK−I+J ≥ −R(N−1)>−RN, so target −R is unreachable.
+
+With d=D+2 and E=10 the [additional check](check_restricted_blocks.py)
+tests all choices of the two extra top bits. It verifies
+12,288 aligned prefixes and 344,064 paths, including the
+whole terminal window.
 
 The induction reuses a different witnessing register at
 each block boundary with the same stored state. At a fixed
