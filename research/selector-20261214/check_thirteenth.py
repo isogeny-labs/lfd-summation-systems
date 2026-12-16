@@ -123,9 +123,9 @@ def restricted_counts(groups):
 def centers():
     count = sum(transitions((1 << c)+s) for c in range(7, 12) for s in (-1, 1))
     require(count == 31784 and count//8 * 4656 == 18498288)
-    further = [2049]+[(1 << c)+s for c in range(12, 15) for s in (-1, 1)]
+    further = [(1 << c)+s for c in range(12, 15) for s in (-1, 1)]
     extra = sum(transitions(p) for p in further)
-    require(extra == 237600 and extra//8 * 4656 == 138283200)
+    require(extra == 229400 and extra//8 * 4656 == 133510800)
     lower, cap = Fraction(49643, 2000), Fraction(248212, 10000)
     require(Fraction(24820324, 10**6) < cap < lower < Fraction(422, 17))
     require(transitions(13) == 56 and 7*4656 == 32592)

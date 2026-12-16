@@ -85,25 +85,65 @@ def lift_transitions():
 
 ENDPOINTS = {
     (2047, 1, 12): 24821443, (2049, 1, 12): 24821946,
+    (4095, 1, 13): 24821665, (4097, 1, 13): 24822074,
+    (8191, 1, 14): 24821379, (8193, 1, 14): 24821728,
 }
 
 
 def endpoint_lifts():
-    # These refinements have their own slightly larger cap.
-    require(max(ENDPOINTS.values()) <= 24822000)
-    require(Fraction(24822000, 10**6) < Fraction(9929, 400))
-    modulus = 8192
+    # At c the two lifts have odd parts 2^c ± 1 up to sign.
+    require(max(ENDPOINTS.values()) < 24822500)
+    require(Fraction(24822500, 10**6) == Fraction(9929, 400))
+    cutoff = max(d for _, _, d in ENDPOINTS)
+    modulus = 2 << cutoff
     counts = Counter()
     for r in range(1, modulus, 2):
         hits = [p for p, q, d in ENDPOINTS if (q*r) % (2 << d) in (p, (2 << d)-p)]
-        tail = r % 4096 in (1, 4095)
+        tail = r % (modulus//2) in (1, modulus//2-1)
         require(len(hits)+tail == int(r % 2048 in (1, 2047)))
         if tail:
             counts[1] += 1
         elif hits:
             counts[hits[0]] += 1
-    require(counts == {2047: 2, 2049: 2, 1: 4})
+    require(counts[1] == 4)
+    for p, q, d in ENDPOINTS:
+        require(q == 1 and abs(p-(1 << (d-1))) == 1)
+        require(counts[p] == modulus >> d)
+        states = 2*((1 << (d-1))+p+1)
+        require(states <= 32772 and states*36**3 <= 1529010432 < 2**31)
     print("endpoint lifts and tail", counts)
+
+
+def larger_boxes():
+    # A noncentral ratio in the tail requires p+q >= 2^cutoff.
+    # Count the square boxes independently by totients and by
+    # decomposing all pairs according to their odd gcd.
+    from functools import lru_cache
+
+    @lru_cache(None)
+    def primitive(n):
+        return ((n+1)//2)**2 - sum(primitive(n//g) for g in range(3, n+1, 2))
+
+    boxes = {2047: 850105, 4095: 3398953, 8191: 13600523}
+    require(2*max(boxes) < (1 << max(d for _, _, d in ENDPOINTS)))
+    @lru_cache(None)
+    def triangle(s):
+        # All odd pairs with sum < s, minus those with gcd g > 1.
+        n = (s-1)//2
+        return n*(n+1)//2 - sum(triangle((s+g-1)//g) for g in range(3, s, 2))
+
+    sums = {8192: 6796991, 16384: 27194505}
+    require(max(sums) == 1 << max(d for _, _, d in ENDPOINTS))
+    phi = list(range(max(sums)))
+    for p in range(2, len(phi)):
+        if phi[p] == p:
+            for j in range(p, len(phi), p):
+                phi[j] -= phi[j]//p
+    for n, count in boxes.items():
+        require(primitive(n) == sum(phi[1:n+1:2]) == count)
+    for s, count in sums.items():
+        require(triangle(s) == sum(phi[2:s:2]) == count)
+    print("reduced odd pairs by box", boxes, "and sum cutoff", sums)
 
 
 def delayed_carries():
@@ -129,7 +169,7 @@ def delayed_carries():
                             require(bit == 0 and 0 <= v <= p+1)
                             require(v+t//2 == (u-i+j+p*k)//2 + (n//2)*a)
                             count += 1
-    require(count == 148944 + 16*(4096+4098) - 32)
+    require(count == 148944 + sum(16*((1 << (d-1))+p) for p, q, d in ENDPOINTS))
     print(count, "delayed carry checks")
 
 
@@ -137,6 +177,7 @@ if __name__ == "__main__":
     partition()
     lift_transitions()
     endpoint_lifts()
+    larger_boxes()
     delayed_carries()
     from check_eighth_classes import shifts
     shifts(1, 3, 9, 2)

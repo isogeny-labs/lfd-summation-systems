@@ -213,7 +213,10 @@ struct Delayed: Mesh {
     Delayed(int num,int den,int D,vector<Long> weights,int rays=48):
         Mesh(rays,num==1 && den==1),W(weights),p(num),q(den),A(int(W.size())),H(A/2),
         n((1<<D)/A),S(n+p+2*q-1),states(A*S*H) {
-        if (A<2 || A>64 || (A&(A-1)) || n<2 || states>12288)
+        // A 36-ray, one-change endpoint table fits with up to 32772 states.
+        // Each of the two live arrays has fewer than 1.53 billion entries.
+        int max_states=(rays==36 && A==2) ? 32772 : 12288;
+        if (A<2 || A>64 || (A&(A-1)) || n<2 || states>max_states)
             throw logic_error("memory");
         for (auto w:W) if (w<9500000 || w>10000000) throw logic_error("weight");
     }

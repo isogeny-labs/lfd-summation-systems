@@ -57,7 +57,15 @@ int main(int argc,char** argv) {
         }
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --centers, --lifts, --middle, --third, --three, --endpoint or --small");
+    if(argc==2 && (string(argv[1])=="--endpoint12" || string(argv[1])=="--endpoint13")) {
+        int c=string(argv[1])=="--endpoint12" ? 12 : 13;
+        for(int p:{(1<<c)+1,(1<<c)-1}) {
+            cout<<p<<" D "<<c+1<<" rays 36"<<flush;
+            check(Delayed(p,1,c+1,{10000000,9930000},36),44,24822500);
+        }
+        return 0;
+    }
+    if(argc!=1) throw logic_error("use no arguments, --centers, --lifts, --middle, --third, --three, --endpoint, --endpoint12, --endpoint13 or --small");
     for(int p:{25,27}) ordinary(64,p);
     for(int p:{51,19,45,53}) ordinary(128,p);
     for(int p:{97,35,93,47,81,125,107,115,117}) ordinary(256,p);

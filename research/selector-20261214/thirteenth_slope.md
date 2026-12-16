@@ -22,7 +22,7 @@ More precisely, exclude those r for which, after choosing
 sign, the following holds with w odd (both numerator and
 denominator odd in lowest terms).
 
-    r = 1 + 2^c w,    c ≥ 12,    except w=±1 for 12≤c≤14.
+    r = 1 + 2^c w,    c ≥ 14,    except w=±1 at c=14.
 
 Keep both endpoints, all exact centers of the residue
 partition and all irrationals. On this set the thirteenth distinct minimum
@@ -94,7 +94,7 @@ sixth sweep. This supplies no upper bound on R(85).
 
 ## Centers and delayed competitors
 
-For the ten odd parts use the [direct integer comparison](tenth_slope.md#exact-centers-through-delay-16)
+For the ten odd parts 2^c±1 with 7≤c≤11 use the [direct integer comparison](tenth_slope.md#exact-centers-through-delay-16)
 at 96 rays, 52 iterations and upper cap 248212/10000. The
 [verifier](check_two_centers.cpp) checked all 3,973·4,656 =
 18,498,288 inequalities. The earlier bound for each entry
@@ -168,8 +168,9 @@ and the [delayed rule](eighth_slope.md#delayed-residues).
 The [partition checker](check_thirteenth_partition.py)
 records all upper bounds in millionths, including the
 [retained bounds](eleventh_slope.md#a-uniform-comparison-away-from-1-modulo-2048).
-The [new tests](check_thirteenth_classes.cpp) use 44 steps except at 3 and 1/3
-and the same integer arithmetic with cap 24.8212. The
+The [new tests](check_thirteenth_classes.cpp) in this section
+use 44 steps except at 3 and 1/3, with cap 24.8212.
+The later endpoint tests use separate caps. The
 ordinary tests use 48 rays per slot except at 171 modulo
 1024 which uses 64 rays. All include both
 signs and every lift.
@@ -236,27 +237,67 @@ gap ratio.
 
 ## The first endpoint deviations
 
-For r=1+2¹¹ w and w odd up to sign, the only possibilities
-modulo 8192 up to sign are 2047 and 2049. For each use
-the one-change rule with D=12, W=(10000000,9930000),
-36 rays, 44 iterations and cap 24.822. This cap is still
-below 9929/400.
+Suppose r=1+2^c w with w odd after choosing sign.
+Since w≡±1 modulo 4, up to sign the two possibilities
+modulo 2^(c+2) are 2^c−1 and 2^c+1. For each p in this
+pair take D=c+1. Apart from the direct center, the signed
+ratio is p+2^j z for some finite j>D with z odd. Use
+the one-change test with W=(10000000,9930000), 36 rays
+and 44 iterations. Each reported bound is strictly below
+9929/400.
 
-| Center | Entries | Upper bound on finite deviations |
-|---:|---:|---:|
-| 2047 | 382,205,952 | 24.821443 |
-| 2049 | 382,392,576 | 24.821946 |
+| c | Center | Entries | Upper bound on finite deviations |
+|---:|---:|---:|---:|
+| 11 | 2047 | 382,205,952 | 24.821443 |
+| 11 | 2049 | 382,392,576 | 24.821946 |
+| 12 | 4095 | 764,411,904 | 24.821665 |
+| 12 | 4097 | 764,598,528 | 24.822074 |
+| 13 | 8191 | 1,528,823,808 | 24.821379 |
+| 13 | 8193 | 1,529,010,432 | 24.821728 |
 
-At the centers themselves, use the direct comparison for
-2047 above. Use the same 96 rays, 52 iterations and cap
-24.8212 at 2049 and both signs of 2^c±1 for c=12,13,14.
-These seven additional tests passed 138,283,200 integer
-comparisons. The independent checker verifies 237,600
+For these tests there are 2(2^(D−1)+p+1) states.
+The [adaptive checker](check_adaptive.cpp) increases the
+state limit only for 36 rays and one change. Each array
+is indexed using the state times 36³ plus the ray offset.
+Only the number of states grows. The entry arithmetic
+is unchanged. The largest test has 32,772 states.
+Its two four-byte arrays use 12,232,083,456 bytes together.
+Run these tests sequentially. The three refinements leave
+only ±1 modulo 16384, or four residues modulo 32768,
+before separating the exact centers.
+
+At the centers themselves, use the direct comparisons for
+2047 and 2049 above. Use the same 96 rays, 52 iterations and
+cap 24.8212 at both signs of 2^c±1 for c=12,13,14.
+These six additional tests passed 133,510,800 integer
+comparisons. The independent checker verifies 229,400
 target branches. Together the direct tests cover both
 sequences for every 7≤c≤14. For the earlier terms c=1
 through 6 the odd parts are 1, 3, 5, 7, 9, 15, 17, 31,
 33, 63 and 65. All are covered by the earlier rankings
 or the direct comparisons here.
+
+## Larger finite sets
+
+For reduced positive odd parts p,q with p+q<16384, the only
+way to have p≡±q modulo 16384 is p=q=1. Thus the restricted
+octave theorem applies to all **27,194,505** pairs in this
+range, including all **13,600,523** reduced positive odd
+pairs through 8191.
+
+For an odd box limit N, count the pairs by their larger
+coordinate m. For m>1 the φ(m) units split equally between
+odd and even representatives by reflection about m/2.
+The odd half gives both orientations, hence φ(m) pairs.
+The count at m=1 is one. The [partition checker](check_thirteenth_partition.py)
+compares the resulting sum over odd m with a recurrence
+that removes pairs by their exact odd gcd. For a fixed even
+sum m, the count is φ(m) since choosing a unit p modulo m
+forces p and m−p odd and coprime. Summing over even m
+below the cutoff gives the triangular count. A second
+recurrence checks this count by subtracting pairs by gcd.
+This extension concerns infinite-depth ordering. The two finite models
+above were evaluated through 2047.
 
 ## Proof on the full finite set
 
@@ -312,6 +353,8 @@ g++ -std=c++17 -O3 -march=native check_thirteenth_three.cpp -o /tmp/sample13
 /tmp/sample13
 /tmp/classes13 --lifts
 /tmp/classes13 --endpoint
+/tmp/classes13 --endpoint12
+/tmp/classes13 --endpoint13
 python3 -B check_counterexample.py
 python3 -B check_thirteenth_partition.py
 python3 -B check_restricted_exact.py
