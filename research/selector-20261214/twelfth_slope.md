@@ -1,4 +1,17 @@
-# Comparing candidates for twelfth place at h=2
+# The twelfth distinct minimum at h=2
+
+**Theorem.** On the real octave, the twelfth distinct minimizing
+slope is **63/32**. For every real 1<a<2 outside
+{3/2,5/4,11/8,21/16,15/8,17/16,43/32,7/4,9/8,65/64,63/32},
+
+    d(a) > d(63/32) + log₂(247501/247500).
+
+The [eleventh proof](eleventh_slope.md) orders the preceding
+values with the endpoints sharing one minimum. The global
+argument uses a [lower comparison at 63](#an-improved-lower-comparison-at-63),
+an [optimal rescaling](#optimal-rescaling-by-the-departing-pattern)
+for the rounding factors and a [uniform upper comparison](#uniform-upper-comparison).
+The finite rankings provide separate examples.
 
 **Finite shortlist theorem.** Pool all the pairs in the first 19 distinct scores
 of either finite model at depths 12 and 16, allowing coprime
@@ -183,11 +196,7 @@ for this system of inequalities. The cycle concerns the
 relaxed pattern graph. It supplies no lower bound on the
 rate of an actual slope.
 
-## Reduction to the two exact sequences
-
-Outside the first eleven slopes, 63/32 and the signed
-ratios r=1±2^c for finite c≥11, the exponent exceeds
-d(63/32) by more than log₂(247501/247500).
+## Uniform upper comparison
 
 Use the [partition modulo 2048](eleventh_slope.md#a-uniform-comparison-away-from-1-modulo-2048).
 Its 726 ordinary and 296 delayed residues retain their
@@ -210,16 +219,19 @@ pass at λ determines acceptance.
 |---|---:|---:|---:|---:|
 | [3,5 mod 8](tenth_slope.md#an-additional-bit-separates-two-infinite-families) | 64 | 64 + 16 | 170,393,600 | 681,574,400 |
 | [±1 mod 8 except ±1](tenth_slope.md#two-arbitrary-finite-delays) | 64 | 64 + 8 | 255,590,400 | 2,044,723,200 |
+| [Exactly ±1](tenth_slope.md#uniform-comparison-on-both-exact-sequences) | 96 | 72 + 32 | 915,406,848 | 1,830,813,696 |
 
 All positivity tests and upper inequalities in the table
-passed. The independent eight-ray tests for these two
-cases matched 11,796,480 and 35,389,440 expanded comparisons,
+passed. In the third row the same table covers both signs
+at every c≥11, including overlapping bit windows. The
+independent eight-ray tests for the first two cases matched
+11,796,480 and 35,389,440 expanded comparisons,
 including 59,623 and 179,506 positive cases respectively.
 The exact-sequence sample also matched all 14,155,776
 decisions with 71,791 positive cases.
 
-For every covered slope outside the first twelve the
-rate is therefore below λ·781249983/781250000. The
+The cases exhaust the odd multipliers. For every slope
+outside the first twelve the rate is therefore below λ·781249983/781250000. The
 improved lower comparison gives the claimed exponent gap,
 since
 
@@ -228,10 +240,6 @@ since
 
 Using λ alone in the denominator would not give this last
 inequality.
-
-The remaining task is to certify the bound at λ on both
-exact sequences. The last full-size command below runs
-that test. The small sample alone cannot certify the result.
 
 ## Reproduction and handoff
 
@@ -253,3 +261,8 @@ done
 Run the full checks sequentially. The 96-ray table by itself
 uses about 10.3 GiB for matrix entries. The [earlier commands](eleventh_slope.md#reproduction-and-handoff)
 reproduce the retained bounds.
+
+The next open comparison concerns thirteenth place. The
+current argument separates 85/64 from 63/32. It does not
+order 85/64 relative to all later slopes or establish that
+the remaining infimum is attained.
