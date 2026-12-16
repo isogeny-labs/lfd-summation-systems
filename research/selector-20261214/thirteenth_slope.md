@@ -39,6 +39,13 @@ thirteen,
 
     d(a) > d(31/16) + log₂(1400000/1399989).
 
+**Two more complete delays.** The [folded comparisons](folded_delay.md)
+add back every w at c=14,15 and both exact signs at c=16,17
+with the same gap. In particular the infinite-depth ranking
+now holds on all **435,156,651** reduced positive odd pairs
+with p+q<65536, including the **217,585,349** pairs through
+32767. The finite model census remains through 2047.
+
 **Uniform extension.** Add back every c≥230,000,000 and both
 exact sequences w=±1 for c≥9031. The [effective delay bound](effective_delays.md)
 proves the same ranking with a uniform exponent gap greater
@@ -452,17 +459,20 @@ The [earlier commands](eleventh_slope.md#reproduction-and-handoff)
 reproduce the retained bounds. For later extensions run the
 [three-window](three_windows.md#reproduction), [twisted
 trace](twisted_trace.md#reproduction), [effective delay](effective_delays.md#reproduction),
-[attainment](attainment.md#finite-checks) and [height](height_bound.md#reproduction)
+[attainment](attainment.md#finite-checks), [height](height_bound.md#reproduction),
+[folded delay](folded_delay.md#reproduction) and [signed queue](signed_queue.md#reproduction)
 checks.
 
 **Remaining comparison.** Compare the compact set E in the
 [attainment theorem](attainment.md) with 31/16. For exact
-w=±1 the open range is c=15 through 9030. For other w start
-at c=14. From c=5504 apply the lattice test first. From
+w=±1 the open range is c=18 through 9030. For other w start
+at c=16. From c=5504 apply the lattice test first. From
 c=1,900,000 only exact rational multipliers of bounded height
 can remain, and c≥230,000,000 is settled unconditionally.
 No further limit comparison is needed. An efficient finite
 test still needs to reduce the boundary losses or control
 intermediate delays directly. The [second trace](trace_obstruction.md)
 and [eight-change](exact_obstruction.md) obstructions limit
-two possible approaches.
+two possible approaches. The [signed matrix test](signed_queue.md)
+controls all remaining word lengths for a fixed pair of matrices.
+The local rate inequalities are still to be verified.

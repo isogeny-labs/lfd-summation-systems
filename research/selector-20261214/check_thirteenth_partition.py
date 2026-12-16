@@ -87,6 +87,8 @@ ENDPOINTS = {
     (2047, 1, 12): 24821443, (2049, 1, 12): 24821946,
     (4095, 1, 13): 24821665, (4097, 1, 13): 24822074,
     (8191, 1, 14): 24821379, (8193, 1, 14): 24821728,
+    (16383, 1, 15): 24814789, (16385, 1, 15): 24815074,
+    (32767, 1, 16): 24814896, (32769, 1, 16): 24815154,
 }
 
 
@@ -110,7 +112,11 @@ def endpoint_lifts():
         require(q == 1 and abs(p-(1 << (d-1))) == 1)
         require(counts[p] == modulus >> d)
         states = 2*((1 << (d-1))+p+1)
-        require(states <= 32772 and states*36**3 <= 1529010432 < 2**31)
+        if d <= 14:
+            require(states <= 32772 and states*36**3 <= 1529010432 < 2**31)
+        else:
+            packed = (states//2) * (32*33//2) * 32
+            require(packed <= 1107330048 < 2**31)
     print("endpoint lifts and tail", counts)
 
 
@@ -124,7 +130,8 @@ def larger_boxes():
     def primitive(n):
         return ((n+1)//2)**2 - sum(primitive(n//g) for g in range(3, n+1, 2))
 
-    boxes = {2047: 850105, 4095: 3398953, 8191: 13600523}
+    boxes = {2047: 850105, 4095: 3398953, 8191: 13600523,
+             16383: 54396641, 32767: 217585349}
     require(2*max(boxes) < (1 << max(d for _, _, d in ENDPOINTS)))
     @lru_cache(None)
     def triangle(s):
@@ -132,7 +139,7 @@ def larger_boxes():
         n = (s-1)//2
         return n*(n+1)//2 - sum(triangle((s+g-1)//g) for g in range(3, s, 2))
 
-    sums = {8192: 6796991, 16384: 27194505}
+    sums = {8192: 6796991, 16384: 27194505, 32768: 108785651, 65536: 435156651}
     require(max(sums) == 1 << max(d for _, _, d in ENDPOINTS))
     phi = list(range(max(sums)))
     for p in range(2, len(phi)):
