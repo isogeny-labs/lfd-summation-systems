@@ -77,11 +77,16 @@ struct Transfer {
         9959389,9688803,9872748,9773830,9927307,9720115,9879635,9767017,
         9965750,9682619,9842298,9804068,9909677,9737407,9887544,9759204,
         9958235,9689926,9857385,9789063,9925223,9722155,9874733,9771865};
+    // Tighten only the right side of the integer comparison for rank nine.
+    bool ninth;
+    I right_weight(I den) const {
+        return ninth ? den*496727*104/(20000*2583) : den;
+    }
     vector<int> ticks;
     int m,pairs;
     vector<Stencil> maps[2][2][2];
 
-    explicit Transfer(vector<int> grid):ticks(grid),m(2*(int(grid.size())-1)),pairs(m*(m+1)/2) {
+    explicit Transfer(vector<int> grid,bool tighter=false):ninth(tighter),ticks(grid),m(2*(int(grid.size())-1)),pairs(m*(m+1)/2) {
         if(w.size()!=64) throw logic_error("weights");
         for(I a:w) if(a<9500000 || a>10000000) throw logic_error("weight");
         auto left=build(ticks,0,false),right=build(ticks,1,false);
@@ -119,7 +124,7 @@ struct Transfer {
                 int pattern=0;
                 for(int v=a+64*b,j=0;j<6;++j,v/=2)
                     pattern=2*pattern+((v^(v/2))&1);
-                I den=w[pattern];
+                I den=w[pattern],right=right_weight(den);
                 const T* src[2][2][2];
                 const Stencil* st[2][2];
                 for(int k:{0,1}) for(int i:{0,1}) {
@@ -151,7 +156,7 @@ struct Transfer {
                             out=b ? majorant(out,y)*0.04f : y;
                         } else {
                             auto v=f[id];
-                            Wide rhs=Wide{v.a,v.b,v.c}*(2583*den);
+                            Wide rhs=Wide{v.a,v.b,v.c}*(2583*right);
                             for(int z:{0,1}) {
                                 Wide lhs=sum[z][0]*l+sum[z][1]*r;
 #ifdef SELECTOR_MATRIX_TEST
@@ -223,17 +228,20 @@ struct Transfer {
         }
         vector<Real>().swap(f);
         apply(h,nullptr);
-        cout<<states<<" states, "<<size()<<" entries, "<<4*size()<<" comparisons below 2583/104"<<endl;
+        cout<<states<<" states, "<<size()<<" entries, "<<4*size()<<" comparisons below "
+            <<(ninth ? "496727/20000" : "2583/104")<<endl;
     }
 };
 }
 
 #ifndef SELECTOR_MATRIX_TEST
-int main() {
+int main(int argc,char** argv) {
+    bool ninth=argc==2 && string(argv[1])=="--ninth";
+    if(argc!=1 && !ninth) throw logic_error("use no arguments or --ninth");
     Transfer coarse({0,180,288,360,432,480,540,617,720});
     vector<Real> g(coarse.size(),Real{1,-0.4384471872f,1});
     coarse.iterate(g,72,false);
-    Transfer op(nodes(96,false)[0]);
+    Transfer op(nodes(96,false)[0],ninth);
     auto f=op.refine(coarse,g);
     vector<Real>().swap(g);
     op.iterate(f,56,true);

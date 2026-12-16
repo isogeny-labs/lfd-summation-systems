@@ -11,6 +11,7 @@ vector<Entry> full;
 array<Edge,M> edges[2];
 array<int,M*(M+1)/2> rayX,rayY;
 vector<I> weights;
+bool ninth;
 atomic<int> checks{0},passes{0};
 
 void require(bool ok) {
@@ -107,6 +108,8 @@ void compare(int a,int u,int h,int slot,int b,int z,int p,Wide lhs,Wide rhs,bool
     };
     Entry v=full[id(a,u,h,e,l,x,y)];
     I den=weights[label(t,10)];
+    // Equivalent to flooring 922493/922500 of the departing weight.
+    if(ninth) den-=(7*den+922499)/922500;
     require(rhs.a==Z(2583)*v.a*den && rhs.b==Z(2583)*v.b*den && rhs.c==Z(2583)*v.c*den);
 
     array<Z,3> out{};
@@ -131,12 +134,14 @@ void compare(int a,int u,int h,int slot,int b,int z,int p,Wide lhs,Wide rhs,bool
 }
 }
 
-int main() {
+int main(int argc,char** argv) {
+    ninth=argc==2 && string(argv[1])=="--ninth";
+    require(argc==1 || ninth);
     vector<int> ticks={0,138,360,540,720};
     check_grid(ticks);
     check_grid({0,180,288,360,432,480,540,617,720});
     check_grid(nodes(96,false)[0]);
-    Transfer q(ticks);
+    Transfer q(ticks,ninth);
     weights=q.w;
     for(int i:{0,1}) {
         auto map=build(ticks,i,false);
