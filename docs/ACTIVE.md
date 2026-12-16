@@ -15,7 +15,7 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
-- [ ] Classify selector ranks 22–25 at h two and test the obstruction to isolation (Codex, started 2026-12-16, branch codex/selector-ranks-22-25-20261216)
+- [ ] Classify selector ranks 22–25 at h two and test the obstruction to isolation (Codex, started 2026-12-16, branch codex/selector-ranks-22-25-20261216, PR #685)
 - [x] Identify selector minima 19–21 at h two and sharpen the gap at rank 18 (Codex, started 2026-12-16, branch codex/selector-nineteenth-through-twenty-first-20261216, PR #684)
 - [x] Prove unique minimizing slopes 16–18 at h two and compare 129/128 with both endpoint sequences (Codex, started 2026-12-16, branch codex/selector-sixteenth-through-eighteenth-20261216, PR #683)
 - [x] Prove recovery of arbitrary polynomial coefficients in Lean (Codex, started 2026-12-14, branch codex/coefficient-recovery-20261214, PR #636)
