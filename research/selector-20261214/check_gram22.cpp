@@ -133,14 +133,22 @@ void verify(int x){
     auto& b=eng[1].eval(12,x);
     Row worst;
     worst.fill(-1000000);
-    for(int r=0;r<pairs;r++){
-        Block m;
-        int k=0;
-        for(int u:{-1,1})for(int v:{-1,1}){
-            m.fill(k++,a[r],u,v,nullptr);
-            m.fill(k++,a[r],u,v,&b[r]);
+    #pragma omp parallel if(pairs>8256)
+    {
+        Row part;
+        part.fill(-1000000);
+        #pragma omp for schedule(static)
+        for(int r=0;r<pairs;r++){
+            Block m;
+            int k=0;
+            for(int u:{-1,1})for(int v:{-1,1}){
+                m.fill(k++,a[r],u,v,nullptr);
+                m.fill(k++,a[r],u,v,&b[r]);
+            }
+            update(m,part);
         }
-        update(m,worst);
+        #pragma omp critical
+        for(int i=0;i<width;i++)worst[i]=max(worst[i],part[i]);
     }
     cout<<x;
     for(double v:worst){

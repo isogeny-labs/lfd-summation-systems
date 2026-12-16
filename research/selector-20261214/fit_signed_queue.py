@@ -25,7 +25,7 @@ def shape(f):
     return .75 * (a + signs[:, None] * a * signs[None, :])
 
 
-def search(f):
+def search(f, retuned=False):
     # Balance the two queue matrices in the stationary covariance.
     cov = np.eye(12)
     for _ in range(120):
@@ -34,7 +34,7 @@ def search(f):
     u = np.linalg.cholesky(cov)
     inv = np.linalg.inv(u)
     g = inv @ f @ u
-    ops, _, gauge, ticks = build(128)
+    ops, _, gauge, ticks = build(208, True) if retuned else build(128)
     n = ops[0].shape[0]
     x = np.zeros((n, 3, 12, 12))
     x[:, :, 0, 0] = [1, -.4384471872, 1]
@@ -53,7 +53,9 @@ def search(f):
 
 if __name__ == "__main__":
     f = np.array(F, dtype=float) / S
-    table, ticks, gauge = search(f)
+    if len(sys.argv) != 2 and sys.argv[2:] != ["--retuned208"]:
+        raise SystemExit("usage: fit_signed_queue.py OUTPUT [--retuned208]")
+    table, ticks, gauge = search(f, sys.argv[2:] == ["--retuned208"])
     with open(sys.argv[1], "wb") as stream:
         for a, scale in [(shape(f), 7_500_000), (shape(f.transpose(0, 2, 1)), 8_200_000),
                          (table, 10**12), (ticks, 1), (gauge, 10**12)]:

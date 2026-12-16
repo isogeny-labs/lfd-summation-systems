@@ -20,6 +20,9 @@ struct Engine{
         }
         auto& out=slot.level;
         out.resize(pairs);
+#ifdef RETUNED_208
+        #pragma omp parallel for schedule(static)
+#endif
         for(int r=0;r<pairs;r++){
             Form p,q;
             branch(p,child[0],r,(x+1)&1,0);

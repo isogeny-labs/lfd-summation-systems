@@ -26,16 +26,22 @@ using I=int64_t;
 using W=__int128;
 using U=uint64_t;
 constexpr I scale=I(1)<<58, S=10000000;
-#ifdef SELECTOR_MIDDLE
-constexpr int n=12, pairs=8256, depth=11, first=9;
-#elif defined(SELECTOR_AFTER)
-constexpr int n=12, pairs=8256, depth=14, first=11;
-#elif defined(SELECTOR_SIXTEENTH)
-constexpr int n=12, pairs=8256, depth=14, first=9;
-#elif defined(SELECTOR_FOURTEENTH)
-constexpr int n=12, pairs=8256, depth=10;
+#ifdef RETUNED_208
+constexpr int rays=208;
 #else
-constexpr int n=12, pairs=8256, depth=9;
+constexpr int rays=128;
+#endif
+constexpr int n=12, pairs=rays*(rays+1)/2;
+#ifdef SELECTOR_MIDDLE
+constexpr int depth=11, first=9;
+#elif defined(SELECTOR_AFTER)
+constexpr int depth=14, first=11;
+#elif defined(SELECTOR_SIXTEENTH)
+constexpr int depth=14, first=9;
+#elif defined(SELECTOR_FOURTEENTH)
+constexpr int depth=10;
+#else
+constexpr int depth=9;
 #endif
 void require(bool ok){if(!ok)throw runtime_error("signed comparison");}
 

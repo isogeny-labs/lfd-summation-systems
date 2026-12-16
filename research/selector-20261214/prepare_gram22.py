@@ -17,8 +17,8 @@ def emit(y, d, bits, limit):
     print(*z.flat)
 
 
-def main(path):
-    u = read_candidate(path)[0][0]
+def main(path, n=128):
+    u = read_candidate(path, n)[0][0]
     for m, cap in [(LEFT, 11), (RIGHT, 18)]:
         require(max(sum(map(abs, r)) for r in m) < cap*256)
         for r in m:
@@ -45,4 +45,6 @@ if __name__ == "__main__":
     require(6*781001 < 5*2**20)
     require((1 + Q(10, 3)*Q(26, 100))*(1 + Q(10, 3)*Q(25, 100))
             + 11*Q(99, 1000) < 5)
-    main(sys.argv[1])
+    if len(sys.argv) != 2 and sys.argv[2:] != ["--retuned208"]:
+        raise SystemExit("usage: prepare_gram22.py CANDIDATE [--retuned208]")
+    main(sys.argv[1], 208 if sys.argv[2:] else 128)
