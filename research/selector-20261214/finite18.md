@@ -10,9 +10,9 @@ three ranks, including ties. Divide each odd part by the
 unique power of two that puts it in (1,2).
 
     257, 255, 127,
-    2^c−1 and 2^c+1 for 20≤c<109029.
+    2^c−1 and 2^c+1 for 20≤c<82478.
 
-There are 218,021 entries and no duplicates. The
+There are 164,919 entries and no duplicates. The
 [uniform signed comparison](full_sixteenth.md) now
 identifies 257/256 as the unique winner of this list.
 The [mixed comparison](full_seventeenth.md) then
@@ -20,8 +20,8 @@ places 255/128 uniquely at rank 17. Rank 18 is open.
 
 ## Exhaustion and gaps
 
-Write δ=1+10⁻⁸ and T=7321/295. By the
-[restricted ranking](restricted18.md), the [endpoint bound](two_quadratics.md)
+Write δ=1+10⁻⁸ and T=206006/8301. By the
+[restricted ranking](restricted18.md), the [endpoint bound](quartic_grid.md)
 and the [two-delay tests](high18.md), every slope outside
 the first fifteen ranks and the displayed list has
 
@@ -51,21 +51,21 @@ numerical lower bound on the differences within the list.
 ## Smaller lists for the earlier ranks
 
 The thresholds above can be separated by rank. Write
-η=24.8164918. For each row below, use every exact center
+η=24.8164055. For each row below, use every exact center
 2^c±1 with 20≤c<C and only the named smaller odd parts.
 
 | Through rank | Smaller odd parts | Threshold T | C | List size |
 |---:|---|---:|---:|---:|
-| 16 | 257 | 9605/387 | 18,955 | 37,871 |
-| 17 | 257, 255 | 9927/400 | 49,445 | 98,852 |
-| 18 | 257, 255, 127 | 7321/295 | 109,029 | 218,021 |
+| 16 | 257 | 9605/387 | 18,353 | 36,667 |
+| 17 | 257, 255 | 9927/400 | 45,546 | 91,054 |
+| 18 | 257, 255, 127 | 206006/8301 | 82,478 | 164,919 |
 
 The smaller odd parts in a row already supply the required
 number of distinct rates above its threshold by the
 [direct comparisons](sixteenth_slope.md). For the first
 two rows the omitted smaller odd parts lie strictly below
 the corresponding threshold. In each row the
-[integer checks](check_two_quadratics.py) give
+[integer checks](check_quartic_grid.py) give
 
     (C−1) log(T/(δ η)) < log(7.45) < C log(T/(δ η)).
 
@@ -83,7 +83,7 @@ For any sequence of distinct slopes on the octave,
 After discarding a finite set, only the exact endpoint
 tails might exceed this cap. Along any infinite subsequence
 of those tails, c tends to infinity and both signs have
-the same limit κ(1)<24.8164918. Thus the bound follows
+the same limit κ(1)<24.8164055. Thus the bound follows
 even though the individual tail comparison used T/δ.
 
 Consequently κ(p)≤24.8169 for every rational odd unit p.
@@ -104,7 +104,7 @@ to the existence of one width n with
     max_{p∈E} U_n(p) < L_n(127).
 
 At every width the uncertainty in each log₂ rate is
-less than 39276/n since b≤109029, using the stronger
+less than 29718/n since b≤82478, using the stronger
 bound (25+9b/25)/n. This establishes a
 finite-witness criterion for the strict conjecture. It
 does not give a practical bound on the required width

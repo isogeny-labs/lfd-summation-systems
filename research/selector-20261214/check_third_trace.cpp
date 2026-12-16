@@ -1,4 +1,9 @@
 // Verify the candidate from fit_third_trace.py. See third_trace.md.
+#ifdef THREE_QUADRATICS
+#define TWO_QUADRATICS
+#define ENDPOINT_208
+#include <cstdio>
+#endif
 #include "trace_modes.hpp"
 
 Vec tensor(const Vec& G, const Vec* B, int word){
@@ -102,7 +107,7 @@ void positive(const Vec& G,const Vec& Zh,const Vec& L){
     }
 #ifdef TWO_QUADRATICS
     for(int j=0;j<4;++j)
-        cout<<"floor "<<floors[j]<<" cap "<<caps[j]<<" rows "<<count(tier,tier+D,j)<<endl;
+        cout<<"floor "<<floors[j]<<" rows "<<count(tier,tier+D,j)<<endl;
 #endif
     cout<<"parent tests passed"<<endl;
 }
@@ -170,6 +175,10 @@ void two_quadratics(const Vec& E,const Vec& Z){
     cout<<D<<" paired parent and residual tests passed"<<endl;
 }
 #endif
+#ifdef THREE_QUADRATICS
+#include "quartic_grid.hpp"
+const char* dump_path=nullptr;
+#endif
 void residual(const Vec& G,const Vec& R,[[maybe_unused]] const Vec& Z){
     Vec B[4];
     for(int b=0;b<4;b++){
@@ -191,7 +200,15 @@ void residual(const Vec& G,const Vec& R,[[maybe_unused]] const Vec& Z){
     }
 #if defined(FINE_TRACE) || defined(ENDPOINT_208)
     CHECK(small(E.data(),E.size(),sq(S*300/1000000)));
-#ifdef TWO_QUADRATICS
+#ifdef THREE_QUADRATICS
+    if(dump_path){
+        FILE* f=fopen(dump_path,"wbx");
+        CHECK(f!=nullptr);
+        CHECK(fwrite(E.data(),sizeof(I),E.size(),f)==E.size());
+        CHECK(fclose(f)==0);
+    }
+    three_quadratics(E,Z);
+#elif defined(TWO_QUADRATICS)
     two_quadratics(E,Z);
 #else
     // Flatten on the first mode. Contract its basis index against
@@ -256,7 +273,12 @@ void residual(const Vec& G,const Vec& R,[[maybe_unused]] const Vec& Z){
 #endif
 }
 int main(int argc,char** argv){
+#ifdef THREE_QUADRATICS
+    CHECK(argc==2 || argc==3);
+    if(argc==3)dump_path=argv[2];
+#else
     CHECK(argc==2);
+#endif
     ifstream f(argv[1],ios::binary);
     Vec ticks=load(f,n), h=load(f,n), F=load(f,D*r), G=load(f,d*d*d);
     Vec Z=load(f,D*k), R=load(f,k*k), Zh=load(f,D*(r-1)), L=load(f,(r-1)*(r-1),256);

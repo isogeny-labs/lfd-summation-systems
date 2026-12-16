@@ -11,6 +11,9 @@ excludes both exact sequences from rank 18 for every
 indicated delay. The remaining comparison is described
 in the [finite list](finite18.md).
 
+The [three-slot grid](quartic_grid.md) strengthens these
+bounds and reduces the cutoff to 82,478.
+
 ## Two quadratic slots
 
 Use the exact [three-edge comparison](third_trace.md#a-signed-test-and-its-residual)

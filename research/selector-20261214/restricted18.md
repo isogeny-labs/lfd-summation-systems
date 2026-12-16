@@ -3,7 +3,7 @@
 At h=2 retain the endpoints and every irrational real
 slope. For rationals in [1,2] write r for the ratio of
 the reduced odd parts. Exclude only the exact odd
-parts 2^c±1 with 20≤c<109,029. See the
+parts 2^c±1 with 20≤c<82,478. See the
 [full-octave reduction](finite18.md) for the consequences.
 
 In particular the ranking below holds for **all 222,806,983,723
@@ -28,10 +28,10 @@ them for rank 17. They remain candidates for rank 18.
 
 The [first fifteen](fourteenth_slope.md) remain in the
 set. The [direct comparisons](sixteenth_slope.md) give
-the first two gaps. The [lower bound and endpoint proof](two_quadratics.md)
-give R(127)>7321/295 and the last gap for both exact
-sequences at c≥109,029. Otherwise it suffices to prove
-R≤24.8169, since 24.8169·(1+10⁻⁸)<1762/71<7321/295.
+the first two gaps. The [lower bound and endpoint proof](quartic_grid.md)
+give R(127)>206006/8301 and the last gap for both exact
+sequences at c≥82,478. Otherwise it suffices to prove
+R≤24.8169, since 24.8169·(1+10⁻⁸)<1762/71<206006/8301.
 
 Use the [partition modulo 4096](thirteenth_slope.md#residue-partition).
 All 1,536 ordinary residues now have cap 24.815982.
@@ -53,7 +53,7 @@ finite and w odd. For 11≤c≤15 use the center checks below
 at w=±1 and the [finite deviations](fourteenth_slope.md#ordinary-residues-and-the-first-endpoint-deviations)
 with maximum 24.815199 otherwise. At c≥16 use the [high-register tests](high18.md)
 for every w≠±1. For w=±1 use the direct tests through
-c=19 and the exact tail bound from 109,029 onward. For real irrationals
+c=19 and the exact tail bound from 82,478 onward. For real irrationals
 the rate is below 24.8.
 
 ## New integer tests
@@ -204,7 +204,7 @@ infinite-depth rates. The finite-model census still uses
 the original box through 8191.
 
 In addition to the [direct checks](sixteenth_slope.md#reproduction)
-and [endpoint checks](two_quadratics.md#reproduction), run
+and [endpoint checks](quartic_grid.md#reproduction), run
 
 ```sh
 g++ -std=c++17 -O3 -march=native check_minimizer.cpp -o /tmp/third18

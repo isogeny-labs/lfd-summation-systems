@@ -24,9 +24,9 @@ With R=G·2^(−d), the comparisons are
 Use the [previous proof](thirteenth_slope.md#ordering-127-and-129)
 for the separation at 124083/5000. The [attainment theorem](sixteenth_attainment.md)
 excludes nonattainment at rank sixteen. The stronger
-[endpoint comparison](two_quadratics.md) gives R(127)>7321/295
+[endpoint comparison](quartic_grid.md) gives R(127)>206006/8301
 and separates both exact endpoint sequences from 127/64
-for c≥109,029.
+for c≥82,478.
 
 ## Separating 255 and 257
 
@@ -188,7 +188,7 @@ reduces all competing limits above 24.8166 to finitely
 many pairs of rational coefficients. The height bounds
 are too large to enumerate directly. The [restricted theorem](restricted18.md) covers all
 reduced positive odd pairs through 1048573. It leaves only
-the exact centers 2^c±1 for 20≤c<109,029. The
+the exact centers 2^c±1 for 20≤c<82,478. The
 [full-octave reduction](finite18.md) proves attainment,
 finite multiplicity and positive gaps at all three ranks,
 resolving the earlier potential obstructions at 17 and 18.
