@@ -35,7 +35,8 @@ maximum is attained at finitely many rational units with
 a positive gap to the rest. None of this ensures that its
 square root is below 3500/141. At u=1 the second moment
 equals the second [trace rate](endpoint_traces.md), as
-explained below. This test alone may be too large.
+explained below. The [dual certificate](trace_obstruction.md)
+shows that this test alone is too large at u=±1.
 
 ## From the affine bound to a single energy
 

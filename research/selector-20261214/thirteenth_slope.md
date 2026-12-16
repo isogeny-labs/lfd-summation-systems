@@ -52,8 +52,9 @@ The [second moment theorem](collision.md) proves a limiting
 cap strictly below 24.70 whenever the odd multipliers tend
 to an irrational 2-adic unit. It has **no height restriction**.
 Only rational 2-adic limits can occur along a sequence
-challenging the cutoff. The comparison with R(31) for the
-full family remains open.
+challenging the cutoff. The [second trace lower certificate](trace_obstruction.md)
+proves that the second moment alone fails for ±1. The
+comparison with R(31) for the full family remains open.
 
 ## Exact comparisons at 31 and 33
 
@@ -417,13 +418,16 @@ and the [uniform test](endpoint_rows.md#a-sufficient-test-uniform-in-the-odd-mul
 For the two exact sequences, a bound ‖K_m‖₂ < (3500/141)^m
 at a single width would settle all sufficiently late terms.
 Alternatively use the [trace test](endpoint_traces.md#a-test-with-a-fixed-number-of-carries)
-at a fixed order, with a finite table independent of the delay.
+at order three or higher, with a finite table independent of
+the delay. The [dual bound](trace_obstruction.md) proves
+√t₂ > 24.82364 > R(31).
 The [second moment cap](collision.md) reduces possible
 accumulation points to rational units u with √P(u)≥3500/141.
 The compact set of these units need not be finite just
 because the maximizers of P are finite. For the remaining
 rational units, try the [weighted comparisons](holder_moments.md)
 at larger widths or prove a sharper bound on their limits.
+For ±1 use 1.02<k<65, or 1.02<k<25 for constant weights.
 For all multipliers at once, seek B_d < (3500/141)^d in
 the uniform test or use the [affine operator bounds](affine_perron.md).
 For the latter, it suffices to cover odd residues by tests of

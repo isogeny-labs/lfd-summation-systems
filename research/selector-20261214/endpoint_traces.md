@@ -17,7 +17,9 @@ The following bounds converge to the same Λ as k increases.
 
 In particular the upper comparison with 3500/141 can be
 attempted at fixed k with a carry set independent of the
-delay. This concerns the two exact sequences. Arbitrarily
+delay. The [second trace obstruction](trace_obstruction.md)
+rules out orders one and two for this cutoff.
+This concerns the two exact sequences. Arbitrarily
 varying odd multipliers require a separate argument.
 
 ## Two inequalities between widths

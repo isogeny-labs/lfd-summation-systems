@@ -36,6 +36,8 @@ As in the [affine bound](affine_perron.md#a-fixed-multiplier-suffices-for-the-wo
 this would yield a strict uniform bound for all sufficiently
 late delays. Earlier delays would still need checking.
 The examples below do not establish (1) for u=1.
+The [dual lower bound](trace_obstruction.md) restricts the
+possible orders there to 1.02<k<65, or 1.02<k<25 if η=1.
 
 ## The row inequality
 
