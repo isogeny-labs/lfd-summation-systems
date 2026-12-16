@@ -6,7 +6,7 @@ import numpy as np
 import scipy.sparse as sp
 
 
-def build(n):
+def build(n, retuned=False):
     """Form the three sparse edge operators on unordered pairs."""
     ix = np.array([
         0, 77, 115, 136, 180, 216, 241, 270, 285, 300,
@@ -29,7 +29,19 @@ def build(n):
         1047, 1050, 1056, 1061, 1065, 1080, 1096, 1101, 1106, 1112,
         1120, 1131, 1142, 1152, 1170, 1191, 1200, 1215, 1231, 1260,
         1279, 1293, 1308, 1320, 1332, 1350, 1365, 1380])
-    if n == 208:
+    if retuned:
+        half = [
+            0, 19, 21, 39, 60, 75, 90, 108, 120, 132, 147, 161,
+            180, 195, 208, 216, 225, 240, 252, 260, 270, 280, 287, 294,
+            300, 308, 314, 320, 324, 328, 334, 339, 342, 344, 349, 350,
+            355, 360, 365, 370, 375, 379, 382, 387, 390, 393, 396, 400,
+            405, 408, 412, 417, 420, 423, 427, 432, 438, 442, 446, 450,
+            454, 458, 462, 466, 471, 475, 476, 480, 484, 485, 489, 490,
+            495, 499, 504, 510, 516, 519, 525, 531, 540, 548, 556, 560,
+            566, 576, 585, 592, 600, 609, 616, 623, 630, 639, 647, 654,
+            660, 666, 675, 682, 687, 690, 700, 710, 720]
+        ix = np.array(half+[1440-j for j in half[-2:0:-1]])
+    elif n == 208:
         more = [
             458, 217, 426, 342, 686, 279, 608, 416,
             387, 303, 634, 324, 377, 195, 548, 446,
@@ -103,9 +115,9 @@ def tri(G, B):
     return sum((apply(G, [t[x, 1]] * 3) for x in range(2))) + cycle(sum((apply(G, [t[x, x * 2], t[1 - x, 2 - 2 * x], t[1 - x, 1]]) for x in range(2))))
 
 
-def tucker(n, r):
+def tucker(n, r, retuned=False):
     """Project the eight-branch power iteration into an adaptive basis."""
-    ops, lam, vv, ix = build(n)
+    ops, lam, vv, ix = build(n, retuned)
     base = lam ** 2 * (1 + 17 ** 0.5) / 2
     A = (ops[0] + 2 * ops[1] + ops[2]) / 4
     D = A.shape[0]
@@ -179,10 +191,12 @@ def balance(A, Q, T, it):
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[2:] not in ([], ['--fine'], ['--endpoint208']):
-        raise SystemExit("usage: fit_third_trace.py OUTPUT [--fine|--endpoint208]")
-    n, r = (208 if '--endpoint208' in sys.argv[2:] else 128 if '--fine' in sys.argv[2:] else 64), 32
-    F, M, G, mu, vv, ix, lam = tucker(n, r)
+    if len(sys.argv) < 2 or sys.argv[2:] not in ([], ['--fine'], ['--endpoint208'], ['--retuned208']):
+        raise SystemExit("usage: fit_third_trace.py OUTPUT [--fine|--endpoint208|--retuned208]")
+    flag = sys.argv[2] if len(sys.argv) > 2 else ''
+    n = {'': 64, '--fine': 128, '--endpoint208': 208, '--retuned208': 208}[flag]
+    r = 32
+    F, M, G, mu, vv, ix, lam = tucker(n, r, flag == '--retuned208')
     b = (17 ** 0.5 - 5) / 2
     T = np.array([[0.5, 1, 0.5], [0.5, 0, -0.5], [0.5, -1, 0.5]]) / np.array([1 + b, (1 - b * b) ** 0.5, 1 - b])[:, None]
     T[1] *= 2 ** 0.5

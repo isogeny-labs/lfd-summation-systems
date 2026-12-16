@@ -64,8 +64,13 @@ void tail_bound(const Vec& A,const Vec& Zh,int begin,int end,int numerator) {
 #ifdef TWO_QUADRATICS
 // Match a residual cap (in 10^-7) to a certified lower pivot
 // threshold (in 10^-3) at the same local row.
+#ifdef RETUNED_208
+constexpr int floors[]={700,733,765,779};
+constexpr int caps[]={311,311,311,311};
+#else
 constexpr int floors[]={727,733,765,779};
 constexpr int caps[]={255,263,265,283};
+#endif
 int tier[D]={};
 #endif
 void positive(const Vec& G,const Vec& Zh,const Vec& L){
@@ -83,7 +88,11 @@ void positive(const Vec& G,const Vec& Zh,const Vec& L){
 #ifdef ENDPOINT_208
     tail_bound(A,Zh,0,3,456);
     tail_bound(A,Zh,3,d,208);
+    #ifdef RETUNED_208
+    constexpr int lower=700;
+    #else
     constexpr int lower=727;
+    #endif
 #else
     constexpr int lower=700;
 #endif

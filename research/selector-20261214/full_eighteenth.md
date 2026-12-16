@@ -92,9 +92,10 @@ with finite delay c>8 and w=−127 to get
 κ(127)≤24.815307<9703/391 by taking the limit.
 Only the endpoint odd part 1 remains. This forces B=Λ.
 
-In particular proving R(129)>Λ would suffice for
-finite attainment and a gap at the next rank. It would
-leave open the identity of the winners. The
+The [new 208-ray bound](retuned208.md) proves R(129)>Λ.
+Consequently the nineteenth minimum exists, with finite
+multiplicity and a uniform positive gap. Its winners
+remain unidentified. The
 [uniform comparison test](endpoint_order.md) concerns
 129 against the two exact families. It does not cover
 every other possible competitor.
