@@ -28,6 +28,9 @@ Grid nodes(int count,bool refined) {
         0,108,148,180,236,270,295,328,360,390,408,420,433,450,454,480,510,525,540,573,600,625,660,666,720}, {
         0,58,120,180,240,270,294,324,344,360,374,390,420,432,450,467,480,506,540,576,600,624,660,691,720}};
     switch(count) {
+#ifdef SELECTOR_SMALL_TEST
+    case 8: return {{0,138,360,540,720},{0,180,360,565,720}};
+#endif
     case 36: return {{
         0,1,2,154,160,216,272,288,312,360,398,440,480,528,560,602,617,643,720}, {
         0,70,78,131,160,206,257,288,338,360,400,443,480,520,554,617,640,681,720}};
@@ -207,7 +210,7 @@ struct Delayed: Mesh {
     Delayed(int num,int den,int D,vector<Long> weights,int rays=48):
         Mesh(rays,num==1 && den==1),W(weights),p(num),q(den),A(int(W.size())),H(A/2),
         n((1<<D)/A),S(n+p+2*q-1),states(A*S*H) {
-        if (A<2 || A>32 || (A&(A-1)) || n<2 || states>3072)
+        if (A<2 || A>64 || (A&(A-1)) || n<2 || states>12288)
             throw logic_error("memory");
         for (auto w:W) if (w<9500000 || w>10000000) throw logic_error("weight");
     }
@@ -362,6 +365,177 @@ struct Linked: Delayed {
     }
 };
 
+// The linked transfer at 1 with D=8, L=6. Store only x<=y in the
+// coordinates (x,Jy,z) of seventh_slope.md and only a<32 by reflection.
+struct Folded: Delayed {
+#ifdef SELECTOR_SMALL_TEST
+    static constexpr int m=8;
+#else
+    static constexpr int m=64;
+#endif
+    static constexpr int pairs=m*(m+1)/2;
+    static constexpr size_t slab=6*32*4*pairs*m;
+    template<class T> using Table=array<vector<T>,32>;
+    Mesh reflected;
+    Folded(): Delayed(1,1,8,{
+        10000000,9655760,9832425,9820324,9886265,9766843,9890259,9762899,
+        9944822,9709334,9892937,9760256,9935811,9718140,9893639,9759564,
+        9957998,9696486,9844768,9808011,9923404,9730290,9888724,9764414,
+        9957030,9697430,9847294,9805495,9926918,9726845,9884630,9768459,
+        9982476,9672710,9843474,9809301,9901257,9752055,9892078,9761104,
+        9958614,9695887,9873239,9779728,9929965,9723860,9881687,9771367,
+        9969083,9685705,9845008,9807773,9911718,9741762,9891203,9761967,
+        9960084,9694456,9860610,9792254,9927485,9726290,9877378,9775630},m), reflected(m) {
+        for (auto maps:{&reflected.linear,&reflected.square})
+            for (auto& map:*maps) for (auto& edge:map) {
+                edge.l=(m-edge.l)%m;
+                edge.r=(m-edge.r)%m;
+            }
+    }
+    static int row(int x,int y) {
+        if (x>y) swap(x,y);
+        return (y*(y+1)/2+x)*m;
+    }
+    static size_t offset(int u,int h,int slot) {
+        if (u<0 || u>=6 || h<0 || h>=32 || slot<0 || slot>=4)
+            throw logic_error("folded state");
+        return size_t((u*32+h)*4+slot)*pairs*m;
+    }
+    template<class T>
+    static T blend(Edge map,T left,T right) {
+        if constexpr(is_same_v<T,float>)
+            return float(double(map.u)/Q)*left+float(double(map.v)/Q)*right;
+        else
+            return Word((map.u*left+map.v*right+Q-1)/Q);
+    }
+
+    // For fixed k and prediction z, sum the two linear interpolants
+    // over i before applying the common quadratic stencil.
+    template<class T>
+    static void project(const T* const* src,T* out,const Mesh& mesh,
+                        int x,int y,int parity,int k) {
+        T tmp[m];
+        for(int i:{0,1}) {
+            int j=parity^i;
+            Edge X=mesh.linear[i][x],Y=mesh.linear[1-j][y];
+            auto ll=src[i]+row(X.l,Y.l), lr=src[i]+row(X.l,Y.r);
+            auto rl=src[i]+row(X.r,Y.l), rr=src[i]+row(X.r,Y.r);
+            for(int t=0;t<m;++t) {
+                T val=blend(X,blend(Y,ll[t],lr[t]),blend(Y,rl[t],rr[t]));
+                tmp[t]=i ? tmp[t]+val : val;
+            }
+        }
+        const auto& map=mesh.square[k];
+        for(int t=0;t<m;++t)
+            out[t]=blend(map[t],tmp[map[t].l],tmp[map[t].r]);
+    }
+
+    template<class T>
+    void apply(const Table<T>& f,int a,vector<T>& g) const {
+#ifdef _OPENMP
+        #pragma omp parallel for
+#endif
+        for(int index=0;index<6*16*4;++index) {
+            int slot=index%4, e=slot/2, guess=e^(slot%2);
+            int low=(index/4)%16,u=index/64;
+            for(int b:{0,1}) {
+                const Mesh& mesh=b ? reflected : static_cast<const Mesh&>(*this);
+                Long den=W[old(a+64*b)];
+                const T* src[2][2][2];
+                for(int z:{0,1}) for(int k:{0,1}) for(int i:{0,1}) {
+                    int j=(u+i+k)%2, v=(u-i+j+k)/2+2*(a%2);
+                    int h=2*low+(guess^k), pair=2*(z^(e&k))+(e^k);
+                    src[z][k][i]=b ? f[31-a/2].data()+offset(5-v,h,pair^1)
+                                   : f[a/2].data()+offset(v,h,pair);
+                }
+                for(int y=0;y<m;++y) for(int x=0;x<=y;++x) {
+                    T sum[2][2][m];
+                    for(int z:{0,1}) for(int k:{0,1})
+                        project(src[z][k],sum[z][k],mesh,x,y,(u+k)%2,k);
+                    for(int h=low;h<32;h+=16) {
+                        auto out=g.data()+offset(u,h,slot)+row(x,y);
+                        Long l=W[2*h+guess],r=W[2*h+(guess^1)];
+                        for(int t=0;t<m;++t) {
+                            T value;
+                            if constexpr(is_same_v<T,float>) {
+                                float L=float(double(l)/den),R=float(double(r)/den);
+                                value=max(L*sum[0][0][t]+R*sum[0][1][t],
+                                          L*sum[1][0][t]+R*sum[1][1][t]);
+                            } else {
+                                Long num=max(l*sum[0][0][t]+r*sum[0][1][t],
+                                             l*sum[1][0][t]+r*sum[1][1][t]);
+                                value=Word((num+den-1)/den);
+                            }
+                            out[t]=b ? max(out[t],value) : value;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    void check(int steps,Long cap) const {
+        Table<float> trial;
+        for(auto& v:trial) v.assign(slab,1);
+        {
+            vector<float> even(slab),odd(slab);
+            for(int step=1;step<=steps;++step) {
+                Table<float> next;
+                constexpr size_t stride=4051;
+                vector<float> sample;
+                if(step%4==0)
+                    for(const auto& v:trial)
+                        for(size_t j=0;j<slab;j+=stride) sample.push_back(v[j]);
+                // Only these two outputs read slabs d and 31-d.
+                for(int d=0;d<16;++d) {
+                    apply(trial,2*d,even);
+                    apply(trial,2*d+1,odd);
+                    for(auto& v:even) v*=0.04f;
+                    for(auto& v:odd) v*=0.04f;
+                    next[2*d].swap(even);
+                    next[2*d+1].swap(odd);
+                    even.swap(trial[d]);
+                    odd.swap(trial[31-d]);
+                }
+                trial.swap(next);
+                if(!sample.empty()) {
+                    double peak=0;
+                    size_t pos=0;
+                    for(const auto& v:trial)
+                        for(size_t j=0;j<slab;j+=stride)
+                            peak=max(peak,25.0*v[j]/sample[pos++]);
+                    cout<<" trial "<<step<<" sampled ratio "<<peak<<endl;
+                    if(peak<24.846) break;
+                }
+            }
+        }
+        float top=0;
+        for(const auto& v:trial) top=max(top,*max_element(v.begin(),v.end()));
+        Table<Word> f;
+        for(int a=0;a<32;++a) {
+            f[a].resize(slab);
+            for(size_t j=0;j<slab;++j) {
+                double y=double(trial[a][j])*scale/top;
+                if (!(1<=y && y<=scale)) throw logic_error("candidate");
+                f[a][j]=Word(y);
+            }
+            vector<float>().swap(trial[a]);
+        }
+        vector<Word> g(slab);
+        Long upper=0;
+        for(int a=0;a<32;++a) {
+            apply(f,a,g);
+            for(size_t j=0;j<slab;++j) {
+                Word v=f[a][j];
+                if(!v || v>scale) throw logic_error("candidate size");
+                upper=max(upper,Long(1000000)*g[j]/v+1);
+            }
+        }
+        cout<<" nodes "<<32*slab<<" bound "<<upper<<"/1000000"<<endl;
+        if(upper>cap) throw logic_error("folded upper bound failed");
+    }
+};
+
 void one() {
     cout<<"delay 1"<<flush;
     check(Delayed(1,1,7,{
@@ -441,11 +615,16 @@ void remaining(int rank,Long cap) {
     check(Delayed(1,3,8,{10000000,9897000},sixth?64:48),46,cap);
 }
 
+#ifndef SELECTOR_SMALL_TEST
 int main(int argc,char** argv) {
     string mode=argc==1 ? "all" : argv[1];
     if (argc==2) {
+        if (mode=="--seventh-linked") {
+            Folded().check(72,24847000);
+            return 0;
+        }
         if (mode=="--seventh-base") {
-            // Excludes the open family near ±1 in seventh_slope.md.
+            // Excludes the linked family near ±1 in seventh_slope.md.
             remaining(7,24847000);
             return 0;
         }
@@ -461,8 +640,9 @@ int main(int argc,char** argv) {
         }
     }
     if (argc>2 || (mode!="all" && mode!="one" && mode!="other" && mode!="ordinary"))
-        throw logic_error("use one, other, ordinary, all, --fifth, --sixth or --seventh-base");
+        throw logic_error("use one, other, ordinary, all, --fifth, --sixth, --seventh-linked or --seventh-base");
     if (mode=="all" || mode=="one") one();
     if (mode=="all" || mode=="other") other();
     if (mode=="all" || mode=="ordinary") ordinary();
 }
+#endif

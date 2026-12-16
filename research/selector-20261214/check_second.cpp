@@ -138,6 +138,10 @@ struct Mesh {
 
 int main(int argc,char** argv) {
     Mesh standard(9);
+    if (argc==2 && std::string(argv[1])=="--seventh") {
+        Mesh(12).verify(0,11,24,24847000);
+        return 0;
+    }
     if (argc==2 && std::string(argv[1])=="--fourth") {
         constexpr Int target=24868000;
         Mesh fine(12);
@@ -158,7 +162,7 @@ int main(int argc,char** argv) {
         fine.verify(0,5,24,target);
         return 0;
     }
-    if (argc!=1) throw std::logic_error("expected no arguments, --third or --fourth");
+    if (argc!=1) throw std::logic_error("expected no arguments, --third, --fourth or --seventh");
     standard.verify(16,7);
     standard.verify(32,13);
     standard.verify(32,15);
