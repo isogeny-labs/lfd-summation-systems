@@ -132,7 +132,7 @@ void branch(Form& out,const Level* const child[2],int r,int parity,int k){
 }
 
 #ifdef SELECTOR_CYCLE
-I cycleCap;
+I cycleCap,cycleDen;
 #endif
 void combine(Matrix& dst,const Matrix& x,const Matrix& y,const Matrix* parent){
     for(int i=0;i<n;i++)for(int j=0;j<n;j++){
@@ -143,7 +143,7 @@ void combine(Matrix& dst,const Matrix& x,const Matrix& y,const Matrix* parent){
         }
         W v=a/S;
 #ifdef SELECTOR_CYCLE
-        if(parent)v=(cycleCap*b)/(2500000*S)-v;
+        if(parent)v=(cycleCap*b)/(cycleDen*S)-v;
 #elif defined(SELECTOR_MIDDLE)
         if(parent)v=(2481880*b)/(2500000*S)-v;
 #elif defined(SELECTOR_AFTER)
@@ -442,7 +442,7 @@ const Status& certify(int d,int x){
 }
 int main(int argc,char** argv){
 #ifdef SELECTOR_CYCLE
-    require(argc==3 && (string(argv[2])=="A" || string(argv[2])=="B"));
+    require(argc==3 && string(argv[2]).size()==1);
 #else
     require(argc==2 || (argc==3 && string(argv[2])=="--sample"));
 #endif
@@ -451,8 +451,22 @@ int main(int argc,char** argv){
     prepareShort();
 #endif
 #ifdef SELECTOR_CYCLE
-    const int factor=string(argv[2])=="A"?4:2;
-    cycleCap=factor==4?2481680:2481711;
+    const char label=argv[2][0];
+    int factor,divisor;
+    if(label=='A' || label=='B'){
+        factor=label=='A'?4:2;
+        divisor=5;
+        cycleCap=label=='A'?2481680:2481711;
+        cycleDen=2500000;
+    }else{
+        require('0'<=label && label<='8');
+        constexpr int offsets[]={581,-113,239,-461,755,-84,98,142,331};
+        const int index=label-'0';
+        factor=512>>index;
+        divisor=513;
+        cycleCap=24816940+offsets[index];
+        cycleDen=25000000;
+    }
     constexpr int last=24;
     // The chosen prefix at d drops to the chosen prefix at d-1.
     // At the shorter depths only a negative direction is needed.
@@ -460,7 +474,7 @@ int main(int argc,char** argv){
     for(int d=0;d<=last;++d){
         map<int,Level> current;
         for(int carry=-1;carry<=1;++carry){
-            int x=carry-((factor<<d)/5);
+            int x=carry-int((I(factor)<<d)/divisor);
             Level& out=current[x];
             out.resize(pairs);
             const Level* child[2][2];

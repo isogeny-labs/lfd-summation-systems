@@ -35,8 +35,8 @@ all sufficiently large c. This concerns comparisons of a
 specific positive test on the whole state space. It gives
 **no lower bound on the true endpoint rate**. Other
 parents, weights depending on W and depths close to the
-queue length remain possible. The actual R(127) may also
-exceed the obstruction threshold.
+queue length remain possible. The [nine-state cycle](nine_cycle.md) strengthens the
+obstruction beyond the actual R(127) for c≥d+33.
 
 ## Two prefix values
 

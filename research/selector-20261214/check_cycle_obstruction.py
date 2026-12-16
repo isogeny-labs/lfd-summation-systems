@@ -1,4 +1,4 @@
-"""Independent integer checks for the two prefix classes and both twists."""
+"""Independent integer checks for prefix cycles and both twists."""
 from fractions import Fraction as Q
 from math import isqrt
 from struct import Struct
@@ -66,8 +66,8 @@ def fails(bounds, all_directions):
     return u > 0 or w > 0 or u*w < max(0,abs(b)-db)**2
 
 
-def check(path, prefix):
-    require(len(prefix) == 20)
+def check(path, prefix, test_short=True):
+    require(len(prefix) == (20 if test_short else 32))
     words = list(products(prefix))
     pt = columns(words[-1])
     error = 41000*DELTA*max(sum(map(abs,col)) for col in pt)
@@ -85,7 +85,7 @@ def check(path, prefix):
                 found = False
                 pending = {key for key in short if key[0] >= max(10,18-d) or
                            (d <= 12 and key[0] >= 18-d)}
-                if d == DEPTH:
+                if d == DEPTH or not test_short:
                     pending.clear()
                 for r in range(0,PAIRS,1 if d == DEPTH else STRIDE):
                     row = [BLOCK.unpack(stream.read(BLOCK.size)) for _ in range(3)]
