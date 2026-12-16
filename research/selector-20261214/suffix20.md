@@ -139,6 +139,28 @@ The negative value refutes the proposed local inequality.
 It gives no lower bound on the growth rate. The final test
 uses 24.817193 at this node.
 
+### The same weights fail a sufficient test at delay 21
+
+Suppose we keep these weights, use the first seven suffix
+bits to index the same graph and require a single rate per
+node for every continuation. For x=−768 and q=71 the weight
+is 10000344525. The largest child weight among rows 384,385
+(indexed by 4096+y after reflection) and columns 112,113 is
+10000293751. Hence the graph requires a local rate below
+24.817127 even allowing real rates.
+
+For carry zero, prefix value 768, marker zero, suffix 10001110
+in queue order, twist zero, ray pair zero and input (1,−1),
+the local inequality already fails at 24.817127. The
+ungrouped test uses 121,778 rows. The input combines the
+three matrices with coefficients (1,−2,1), so multiply the
+entrywise allowance by four. The normalized coefficient is
+strictly between −868/10⁹ and −867/10⁹. Decreasing the rate
+only worsens this by positivity of U. This rules out extending
+the same weights by this maximum-child argument. Other
+weights and a comparison that treats the children separately
+remain possible. Both signs at delay 21 remain undecided.
+
 ## Reproduction
 
 Use the [signed preparation](signed_difference.md#reproduction)
@@ -165,4 +187,6 @@ python3 -B check_suffix_graph.py "$d/v" --covers "$d/rates"
 g++ -std=c++17 -O3 -march=native -fopenmp check_single20.cpp -o "$d/single"
 "$d/single" /tmp/diff.bin > "$d/axis"
 python3 -B check_single20.py "$d/axis"
+"$d/single" /tmp/diff.bin --next > "$d/next"
+python3 -B check_single20.py "$d/next" "$d/v"
 ```

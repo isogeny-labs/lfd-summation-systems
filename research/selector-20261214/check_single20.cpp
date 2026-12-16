@@ -1,16 +1,17 @@
-// Check one input of a seven-bit suffix test by ungrouped transitions.
-// Outputs the first-axis coefficient matrix, in 2^-58 units.
+// Check two inputs of the suffix test by ungrouped transitions.
+// Outputs the coefficient matrix for one direction, in 2^-58 units.
 #define SELECTOR_CYCLE
 #define main signed_main
 #include "check_signed_difference.cpp"
 #undef main
 
 int main(int argc,char** argv){
-    require(argc==2);
+    require(argc==2 || (argc==3 && string(argv[2])=="--next"));
+    bool next=argc==3;
     load(argv[1]);
-    cycleCap=24817170;
+    cycleCap=next?24817127:24817170;
     cycleDen=25000000;
-    constexpr int P=3000, R=5670;
+    int P=next?768:3000,R=next?0:5670;
     // Starting carry zero. At step 12 the old marker is the current bit.
     using State=std::array<Level,3>;
     State child,now;
@@ -52,10 +53,16 @@ int main(int argc,char** argv){
         }
         child.swap(now);
     }
-    require(checked==82642);
+    require(checked==(next?121778:82642));
     cerr<<checked<<" ungrouped rows"<<endl;
-    for(auto& row:child[1][R].a.a){
-        for(I t:row)cout<<t<<" ";
+    // At delay 21 use (1,-1) instead of the first axis.
+    const Form& f=child[1][R];
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            I t=f.a.a[i][j];
+            if(next)t+=f.c.a[i][j]-2*f.b.a[i][j];
+            cout<<t<<" ";
+        }
         cout<<"\n";
     }
 }
