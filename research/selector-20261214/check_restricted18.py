@@ -43,7 +43,7 @@ def classes():
 
 def centers():
     checks = branches = 0
-    for c in range(9, 18):
+    for c in range(9, 19):
         for sign in (-1, 1):
             p = (1 << c)+sign
             m = 128 if c < 14 else 96
@@ -51,7 +51,7 @@ def centers():
                 m = 240 if sign < 0 else 288
             checks += (p+1)*m*(m+1)//4
             branches += transitions(p)
-    require((checks, branches) == (1303051344, 2093128))
+    require((checks, branches) == (2523598464, 4190288))
     require(Fraction(248169, 10000)*Fraction(100000001, 100000000)
             < Fraction(1762, 71))
     unit = 40000000
@@ -67,13 +67,14 @@ def box(n):
 
 
 def boxes():
-    # Every excluded center has denominator 1 and numerator >= 262143.
+    # Every excluded center has denominator 1 and numerator >= 524287.
     require(box(8191) == sum(map(sum, census().values())) == 13600523)
     require(2*32767 < 2**16 and box(32767) == 217585349)
     require(primitive(32767) == 435156651)
     require(box(131069) == 3481270309 and primitive(65535) == 1740638809)
     require(box(262141) == 13925314607 and primitive(131071) == 6962678997)
-    print(box(262141), "in the box,", primitive(131071), "below sum 262144")
+    require(box(524285) == 55701461811 and primitive(262143) == 27850812569)
+    print(box(524285), "in the box,", primitive(262143), "below sum 524288")
 
 
 if __name__ == "__main__":

@@ -3,11 +3,11 @@
 At h=2 retain the endpoints and every irrational real
 slope. For rationals in [1,2] write r for the ratio of
 the reduced odd parts. Exclude only the exact odd
-parts 2^c±1 with 18≤c<263,825. See the
+parts 2^c±1 with 19≤c<263,825. See the
 [full-octave reduction](finite18.md) for the consequences.
 
-In particular the ranking below holds for **all 13,925,314,607
-reduced positive odd pairs through 262141**, including the
+In particular the ranking below holds for **all 55,701,461,811
+reduced positive odd pairs through 524285**, including the
 entire 8191 box of the two finite models.
 
 **Theorem.** On this set the unique sixteenth, seventeenth
@@ -52,8 +52,8 @@ endpoints write r=1+2^c w after choosing sign, with c≥11
 finite and w odd. For 11≤c≤15 use the center checks below
 at w=±1 and the [finite deviations](fourteenth_slope.md#ordinary-residues-and-the-first-endpoint-deviations)
 with maximum 24.815199 otherwise. At c≥16 use the [high-register tests](high18.md)
-for every w≠±1 and the exact tail bound from 263,825
-onward. For real irrationals
+for every w≠±1. For w=±1 use the direct tests through
+c=18 and the exact tail bound from 263,825 onward. For real irrationals
 the rate is below 24.8.
 
 ## New integer tests
@@ -127,11 +127,11 @@ transitions and 32,320 expanded branches. All 1,067,008
 eight-ray integer maxima matched, including the split at 5.
 The sample also passed with undefined-behavior sanitization.
 
-## Exact centers through delay seventeen
+## Exact centers through delay eighteen
 
 Use the [fixed-center comparison](check_two_centers.cpp)
 with the [same folding and convexity proof](tenth_slope.md#exact-centers-through-delay-16).
-Use 52 sweeps for c≤16 and 60 for c=17. At p=2^c±1 there are
+Use 52 sweeps for c≤16 then 60 for c=17 and 68 for c=18. At p=2^c±1 there are
 (p+1)/2 folded targets and m(m+1)/2 unordered ray pairs.
 For the 128-ray grid use the linear directions of the
 [fine trace](fine_trace.md). At c=10 instead take equally
@@ -149,25 +149,26 @@ spaced ticks on the square, step six at 1023 and five at
 | 15 | 96, 96 | 76,283,904 | 76,288,560 |
 | 16 | 96, 96 | 152,567,808 | 152,572,464 |
 | 17 | 96, 96 | 305,135,616 | 305,140,272 |
+| 18 | 96, 96 | 610,271,232 | 610,275,888 |
 
 Each parent P and each difference 248169P−10000C is
 positive definite, where C includes the upward rounding
 of the child sum. The [blend bounds](eighth_slope.md#exact-arithmetic)
 give absolute difference entries at most
 248169B+10000·16·(9B+8)<2⁴⁶ with B=4·10⁷.
-The independent checks cover 2,093,128 unfolded branches
-and 1,504 stencils. All 1,303,051,344 matrix comparisons
+The independent checks cover 4,190,288 unfolded branches
+and 1,504 stencils. All 2,523,598,464 matrix comparisons
 are required. Both c=10 tests failed on the 128-ray grid.
 These failures only reject the coarser certificates.
 
 ## Finite scope and reproduction
 
 Every excluded pair has denominator one and numerator
-at least 262143. This covers all 13,925,314,607 ordered
-reduced odd pairs in the box through 262141, as well as
+at least 524287. This covers all 55,701,461,811 ordered
+reduced odd pairs in the box through 524285, as well as
 every reduced odd pair of any height with denominator
-greater than one. There are 6,962,678,997 covered
-pairs of sum below 262144. The [partition checker](check_restricted18.py) groups
+greater than one. There are 27,850,812,569 covered
+pairs of sum below 524288. The [partition checker](check_restricted18.py) groups
 pairs by their exact odd gcd, and compares the 8191 count
 with the independent census. The results here concern
 infinite-depth rates. The finite-model census still uses
@@ -188,6 +189,7 @@ g++ -std=c++17 -O2 -fsanitize=undefined -fno-sanitize-recover=all check_delay18_
 g++ -std=c++17 -O3 -march=native -fopenmp -ffp-contract=off check_two_centers.cpp -o /tmp/centers18
 OMP_NUM_THREADS=2 /tmp/centers18 --early18
 OMP_NUM_THREADS=2 /tmp/centers18 --late18
+OMP_NUM_THREADS=4 /tmp/centers18 --delay18
 g++ -std=c++17 -O2 check_high_sample.cpp -o /tmp/edges18
 /tmp/edges18 centers18
 python3 -B check_restricted18.py

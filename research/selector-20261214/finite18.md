@@ -10,9 +10,9 @@ three ranks, including ties. Divide each odd part by the
 unique power of two that puts it in (1,2).
 
     257, 255, 127,
-    2^c−1 and 2^c+1 for 18≤c<263825.
+    2^c−1 and 2^c+1 for 19≤c<263825.
 
-There are 527,617 entries and no duplicates. The
+There are 527,615 entries and no duplicates. The
 [uniform signed comparison](full_sixteenth.md) now
 identifies 257/256 as the unique winner of this list.
 The [mixed comparison](full_seventeenth.md) then
@@ -52,13 +52,13 @@ numerical lower bound on the differences within the list.
 
 The thresholds above can be separated by rank. Write
 η=24.816760. For each row below, use every exact center
-2^c±1 with 18≤c<C and only the named smaller odd parts.
+2^c±1 with 19≤c<C and only the named smaller odd parts.
 
 | Through rank | Smaller odd parts | Threshold T | C | List size |
 |---:|---|---:|---:|---:|
-| 16 | 257 | 9605/387 | 21,108 | 42,181 |
-| 17 | 257, 255 | 9927/400 | 67,372 | 134,710 |
-| 18 | 257, 255, 127 | 7321/295 | 263,825 | 527,617 |
+| 16 | 257 | 9605/387 | 21,108 | 42,179 |
+| 17 | 257, 255 | 9927/400 | 67,372 | 134,708 |
+| 18 | 257, 255, 127 | 7321/295 | 263,825 | 527,615 |
 
 The smaller odd parts in a row already supply the required
 number of distinct rates above its threshold by the
@@ -72,7 +72,7 @@ the corresponding threshold. In each row the
 Thus δ R(2^c±1)<T for c≥C. The strict comparisons on the
 left only concern the sufficiency of the boundary estimate.
 They give no counterexamples at C−1. The list size is twice
-(C−18) plus the number of smaller odd parts.
+(C−19) plus the number of smaller odd parts.
 
 ## Accumulation and twists
 
