@@ -404,6 +404,90 @@ All 11,796,480 comparisons matched, including 59,688
 positive cases on the test table. It also checks the
 interpolation stencils on the two production grids.
 
+## Four more depths in the high register
+
+**Theorem.** For 3≤j≤6 let M=2^j. For every finite c≥9
+and w≡M±1 modulo 2M,
+
+    R(1+2^c w) ≤ 496611/20000 < 7474/301.
+
+The cap 24.83055 gives an exponent gap above 9/8 exceeding
+log₂(149480000/149479911). This is smaller than the gap
+from the 24.8301 cap in the bounded-height theorem.
+
+For c≥12, combine this with the additional bit theorem at
+j=2. Every odd w except ±1 modulo 128 is covered. Indeed
+unless w≡±1 modulo 128 there is a unique j in {2,…,6}
+equal to max(v₂(w−1),v₂(w+1)). At p+q=4096, choose
+r=−p/q so that w=−1/q. Inversion permutes odd classes
+modulo 128. This covers **1,984 of the 2,048 pairs** at
+that sum, leaving q≡±1 modulo 128.
+
+### One modular addition
+
+Keep the linked decomposition T=s+t+2^c y. Use D=8 and
+five successive changes per pattern, so n=8, a=floor(t/8)
+mod 32, u=s+(t mod 8), and h stores the four most recent
+changes at the high end of t. Write η for bit 1 of w.
+Take ℓ=t_(c−1) xor η. Define U modulo 2M by
+
+    U(y) = y for η=0,    U(y) = −1−y for η=1.
+
+In the first case w≡M+1, and in the second −w≡M+1.
+Thus U(y+wk)=U(y)+(M+1)k modulo 2M. Digitwise
+complementation commutes with dropping the low bit,
+including for signed representatives. Store P=U(y) mod M
+and guess μ=floor(U(y)/M) using the representative from
+0 through 2M−1. For a common choice b=t₈ and μ, put
+e=P mod 2. The high updates are
+
+    P′ = floor((P+Mμ+(M+1)k)/2) mod M,   ℓ′ = e xor k,
+    t_in = 2h+(ℓ xor e xor k),           h′ = t_in mod 16.
+
+With low digit i and third digit k, set j₀=(u+i+k) mod 2.
+The low updates are a′=floor(a/2)+16b and
+u′=(u−i+j₀+k)/2+4(a mod 2). The departing pattern t_out
+uses the five differences of a+32b, newest at the low end.
+Overlapping windows can only reduce the available choices.
+
+The original complement sends y to w−1−y. Direct substitution
+gives U(w−1−y)=M−U(y) modulo 2M in both cases. Hence P
+goes to −P modulo M and μ goes to μ xor [P=0]. The other
+entries transform as (a,u,h,ℓ,b) ↦ (31−a,9−u,h,1−ℓ,1−b).
+This justifies the reflected child lookup for b=1. Exchange
+of the first two linear slots again preserves the state.
+
+### Exact upper inequalities
+
+The [verifier](check_high.cpp) stores a<16 and slot 2P+ℓ,
+with 136 unordered pairs of 16 rays per state. Use its
+32 listed weights W. For each b,μ the upper inequality
+is the one in the preceding section with right multiplier
+
+    2583 floor(W[t_out]·496611·104/(20000·2583)).
+
+The product of normalized window weights telescopes exactly
+as before. All integer bounds and the convexity induction
+still apply. In particular 496611·104 < 20000·2583. The
+trial uses 40 sweeps, then checks positivity of every
+truncated matrix and verifies the four inequalities by
+integer arithmetic independently of the trial.
+
+| j | w modulo 2M | States | Matrices | Inequalities |
+|---:|:---|---:|---:|---:|
+| 3 | 7, 9 mod 16 | 40,960 | 5,570,560 | 22,282,240 |
+| 4 | 15, 17 mod 32 | 81,920 | 11,141,120 | 44,564,480 |
+| 5 | 31, 33 mod 64 | 163,840 | 22,282,240 | 89,128,960 |
+| 6 | 63, 65 mod 128 | 327,680 | 44,564,480 | 178,257,920 |
+
+All 334,233,600 inequalities passed. The [state checks](check_high_states.py)
+verify the carry bit by bit on 9,830,400 packed branches,
+compare 1,776,384 actual transitions, and enumerate the
+pairs at sum 4096. On an eight-ray sample the [expanded
+test](check_high_sample.cpp) reconstructs the integer targets
+for c=15 and w=M+1. All 88,473,600 comparisons matched,
+including both signs of the test outcome at every depth.
+
 ## Reproduction and handoff
 
 ```sh
@@ -415,6 +499,14 @@ g++ -std=c++17 -O3 -march=native -fopenmp check_tenth_classes.cpp -o /tmp/classe
 /tmp/rank10
 g++ -std=c++17 -O3 -march=native -fopenmp check_extra.cpp -o /tmp/extra10
 g++ -std=c++17 -O3 -march=native -fopenmp check_extra_sample.cpp -o /tmp/extra_sample10
+g++ -std=c++17 -O3 -march=native -fopenmp check_high.cpp -o /tmp/high10
+g++ -std=c++17 -O3 -march=native -fopenmp check_high_sample.cpp -o /tmp/expandedhigh10
+python3 check_high_states.py
+for j in 3 4 5 6
+do
+    OMP_NUM_THREADS=1 /tmp/expandedhigh10 "$j"
+    OMP_NUM_THREADS=2 /tmp/high10 "$j"
+done
 python3 check_extra_states.py
 OMP_NUM_THREADS=1 /tmp/extra_sample10
 OMP_NUM_THREADS=4 /tmp/extra10
@@ -450,8 +542,9 @@ below 7474/301 on all remaining slopes or find a competing
 slope. Even 24.83055 would suffice with the improved lower
 bound. Only the classes ±1 modulo 4,096 remain. For a nontrivial
 ratio, choose the sign to write r=1+2^c w with w odd and
-finite c≥12. By the [extra bit theorem](#an-additional-bit-separates-two-infinite-families),
-only w≡1 or 7 modulo 8 still requires a bound. The
+finite c≥12. By the [additional bit](#an-additional-bit-separates-two-infinite-families)
+and [longer register](#four-more-depths-in-the-high-register)
+theorems, only w≡±1 modulo 128 still requires a bound. The
 [linked obstruction](linked_obstruction.md)
 rules out unrestricted predictions with the previous weights.
 The [high-bit argument](linked_obstruction.md#why-more-high-bits-alone-cannot-finish-the-comparison)
