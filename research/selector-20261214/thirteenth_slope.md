@@ -12,12 +12,11 @@ The [twelfth theorem](twelfth_slope.md) places 31/16 and
 counterexample, regardless of whether thirteenth place
 is attained on the full octave.
 
-**Restricted theorem.** Exclude only the following finite
-deviations. In each line choose the sign of r so the
-equality holds, with w odd (both numerator and denominator
-odd in lowest terms).
+**Restricted theorem.** Exclude only finite deviations from the endpoints.
+More precisely, exclude those r for which, after choosing
+sign, the following holds with w odd (both numerator and
+denominator odd in lowest terms).
 
-    r = 3 + 2^c w,    c ≥ 10
     r = 1 + 2^c w,    c ≥ 11
 
 Keep all exact centers, including both endpoints, and all
@@ -27,9 +26,10 @@ thirteen,
 
     d(a) > d(31/16) + log₂(1400000/1399989).
 
-The final family contains the tails of both sequences
+The excluded family contains the tails of both sequences
 2^c±1. There is an [infinite-depth obstruction](exact_obstruction.md)
 for the earlier proof technique with its eight-change weights.
+Its restricted growth exceeds 31029/1250, above even R(31).
 No claim of nonattainment follows from this obstruction.
 
 ## Exact comparisons at 31 and 33
@@ -163,7 +163,7 @@ and the [delayed rule](eighth_slope.md#delayed-residues).
 The [partition checker](check_thirteenth_partition.py)
 records all upper bounds in millionths, including the
 [retained bounds](eleventh_slope.md#a-uniform-comparison-away-from-1-modulo-2048).
-The [new tests](check_thirteenth_classes.cpp) use 44 steps except at 1/3
+The [new tests](check_thirteenth_classes.cpp) use 44 steps except at 3 and 1/3
 and the same integer arithmetic with cap 24.8212. The
 ordinary tests use 48 rays per slot except at 171 modulo
 1024 which uses 64 rays. All include both
@@ -198,10 +198,22 @@ For 3r=1+2^c w with finite c≥10 use two changes, D=9,
 9948135,9928259) are the same as in the eleventh proof.
 All 281,018,368 entries passed at 24.818696.
 
+For r=3+2^c w with finite c≥10 take four changes, D=9,
+64 rays, 46 iterations and the weights from the
+[tenth proof](check_tenth_classes.cpp). The 4,608 states
+give 1,207,959,552 entries. The integer maximum gives
+24.815834. At scale 10⁷ a pair of terms at fixed k is at
+most 2·3·3·9·10⁷. The weighted numerator including upward
+rounding is below 2⁵⁵. Dividing by the minimum weight
+9,779,693 gives a ceiling below 2³². The
+[eight-ray check](check_thirteenth_three.cpp) expands all
+choices of b,g,i,k and agrees with the shared evaluation
+on all 2,359,296 integer maxima.
+
 Among the 2,048 odd residues modulo 4096 the ordinary
-classes cover 1,536 and the delayed classes 500, including
-their centers. The other 12 are exactly the two families
-in the statement with their centers restored. The checker
+classes cover 1,536 and the delayed classes 508, including
+their centers. The other four are ±1 modulo 2048,
+including the endpoints. The checker
 compares direct congruences with lifts by modular inversion
 and tests the ordinary and delayed carry formulas.
 
@@ -218,11 +230,14 @@ All these rates outside the first thirteen are below
 gap ratio.
 
 The restricted theorem already ranks 31/16 thirteenth
-at infinite depth among **845,793** of the 850,105 reduced
+at infinite depth among **849,081** of the 850,105 reduced
 pairs in the finite examples. The [census](check_thirteenth.py)
 counts all pairs by congruence and keeps the exact centers.
-This leaves 3,288 finite deviations at 3 and 1,024 at 1 outside this count.
-Some have separate bounds, for instance the center 2047.
+The 1,024 pairs outside this count have p+q=2048. Indeed
+|p−q|<2048 and p=q gives the retained center. The sum is
+positive and below 4096, so only 2048 is possible. Conversely
+all odd p with q=2048−p are coprime to q. The direct comparison
+at 2047 already handles one member of this family.
 
 ## Reproduction and handoff
 
@@ -246,6 +261,9 @@ export OMP_NUM_THREADS=4
 /tmp/classes13 --small
 /tmp/classes13 --middle
 /tmp/classes13 --third
+/tmp/classes13 --three
+g++ -std=c++17 -O3 -march=native check_thirteenth_three.cpp -o /tmp/sample13
+/tmp/sample13
 /tmp/classes13 --lifts
 python3 -B check_counterexample.py
 python3 -B check_thirteenth_partition.py
@@ -255,6 +273,6 @@ python3 -B check_restricted_blocks.py
 
 The [earlier commands](eleventh_slope.md#reproduction-and-handoff)
 reproduce the retained bounds. For a global theorem, settle
-the two remaining families against 31/16. The finite
+the remaining endpoint family against 31/16. The finite
 examples and the failure of the eight-change method leave
 the full-octave rank open.

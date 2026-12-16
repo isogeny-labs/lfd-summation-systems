@@ -24,6 +24,7 @@ ORDINARY = {
 # Delayed bounds apply at all finite deviations. Exact centers require
 # separate comparisons or an explicit rank exception.
 DELAYED = {
+    (3, 1, 9): 24815834,
     (1, 3, 9): 24818696,
     (5, 1, 6): 24820324, (7, 1, 6): 24804444, (9, 1, 6): 24818991,
     (11, 1, 8): 24819708, (15, 1, 8): 24812264, (21, 1, 8): 24813341,
@@ -34,7 +35,7 @@ DELAYED = {
     (511, 1, 10): 24810287, (513, 1, 10): 24811193,
     (1023, 1, 11): 24810747, (1025, 1, 11): 24811281,
 }
-PENDING = {(3, 1, 9), (1, 1, 10)}
+PENDING = {(1, 1, 10)}
 
 
 def partition():
@@ -58,7 +59,7 @@ def partition():
         hits = [(k, p, q, m) for k, p, q, m in groups if q*r % m in (p, m-p)]
         require(len(hits) == 1 and table[r] == hits[0] == table[4096-r])
     counts = Counter(row[0] for row in table.values())
-    target = (1536, 500, 12)
+    target = (1536, 508, 4)
     require(tuple(counts[key] for key in ("ordinary", "delayed", "pending")) == target)
     print("ordinary, delayed, pending", target)
     return table
@@ -87,7 +88,7 @@ def delayed_carries():
     # possible changes are selected by the unknown high digit xor k.
     count = 0
     for (p, q, d) in DELAYED:
-        if p == 5 or q == 3:  # two-change tests
+        if p in (3, 5) or q == 3:  # multiple changes
             continue
         n = 1 << (d-1)
         require(q == 1)
@@ -115,3 +116,4 @@ if __name__ == "__main__":
     delayed_carries()
     from check_eighth_classes import shifts
     shifts(1, 3, 9, 2)
+    shifts(3, 1, 9, 4)

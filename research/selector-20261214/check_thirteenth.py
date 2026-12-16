@@ -97,8 +97,11 @@ def restricted_counts(groups):
         require(gcd(p, q) == 1 and max(p, q) <= 2047)
         require(table[p*pow(q, -1, 4096) % 4096][1:3] == (p, q))
         pending[p, q] -= 1
-    require(pending == {(3, 1): 3288, (1, 1): 1024})
-    require(850105-sum(pending.values()) == 845793)
+    require(pending == {(1, 1): 1024})
+    require(850105-sum(pending.values()) == 849081)
+    for p in range(1, 2048, 2):
+        q = 2048-p
+        require(gcd(p, q) == 1 and table[p*pow(q, -1, 4096) % 4096][0] == "pending")
     print("pending pairs", pending, "restricted pairs", 850105-sum(pending.values()))
 
 

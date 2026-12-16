@@ -43,7 +43,14 @@ int main(int argc,char** argv) {
         check(Delayed(1,3,9,{10000000,9876766,9948135,9928259},64),46,cap13);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --centers, --lifts, --middle, --third or --small");
+    if(argc==2 && string(argv[1])=="--three") {
+        cout<<"3 D 9 rays 64"<<flush;
+        check(Delayed(3,1,9,{
+            10000000,9779693,9896844,9881628,9940830,9837904,9935473,9843208,
+            9974495,9804700,9920097,9858465,9955657,9823253,9924572,9854020},64),46,cap13);
+        return 0;
+    }
+    if(argc!=1) throw logic_error("use no arguments, --centers, --lifts, --middle, --third, --three or --small");
     for(int p:{25,27}) ordinary(64,p);
     for(int p:{51,19,45,53}) ordinary(128,p);
     for(int p:{97,35,93,47,81,125,107,115,117}) ordinary(256,p);

@@ -2,9 +2,10 @@
 
 **Theorem.** The [exact sequence test](tenth_slope.md#uniform-comparison-on-both-exact-sequences)
 with its [256 weights W](check_exact.cpp) has a restricted
-operator of growth strictly greater than 24823/1000.
+operator of growth strictly greater than 31029/1250.
 In particular, this test cannot lower its upper bound to
-the [rate at 85](thirteenth_slope.md), which is below 9929/400.
+the [rate at 31](thirteenth_slope.md), which is below 31029/1250.
+This also rules out the lower threshold of 9929/400 at 85.
 The obstruction holds for any cutoff D>8 and any finite mesh.
 It also holds for fixed-length block tests under the boundary
 conditions below, even if they test only reachable states.
@@ -37,16 +38,16 @@ Put d=2(p mod 128)+k. For i=1 the child code is d.
 For i=0 the child carry is k, giving code d for k=0 and
 511−(d xor 1) for k=1 before reflection in the evaluator.
 
-The [integer verifier](check_close.cpp) uses radius m=80,
-320 rays and 782 directions after adding inverse images.
+The [integer verifier](check_close.cpp) uses radius m=96,
+384 rays and 940 directions after adding inverse images.
 At scale S=5·10⁹ run 48 ordinary steps, 20 steps with one
 fixed matrix correction, then six two-step blocks each with
-a fresh correction. The verifier checks all 256·320·321/2
+a fresh correction. The verifier checks all 256·384·385/2
 base forms for positive definiteness. Let f be their
-piecewise bilinear extension, quadratic in Z. All 78,375,168
+piecewise bilinear extension, quadratic in Z. All 113,221,120
 refined comparisons passed for
 
-    1000 Bf − 24823 f ≻ 0.
+    1250 Bf − 31029 f ≻ 0.
 
 For each k sum the two transformed forms and multiply by
 W[p]/W[0]. After truncation toward zero subtract 2I.
@@ -61,7 +62,7 @@ rounding. Entries before weighting have absolute value
 at most 128m²S per k. The product with W[p] is below 2⁷⁶.
 The final difference has entries of magnitude at most
 
-    (4·24823 + 256·1000)m²S + 4000 < 2⁶⁴.
+    (4·31029 + 256·1250)m²S + 5000 < 2⁶⁵.
 
 The code computes in signed 128 bits and checks that each
 entry lies strictly between −2⁶³ and 2⁶³ before multiplying
@@ -116,7 +117,7 @@ and 172,032 paths in all.
 
 Set F₀=‖X‖₂‖Y‖₂‖Z‖₂² and F_j=B^j F₀. By compactness
 on normalized triples F₀≥C f and Bf≥β f for C>0 and
-β>24823/1000. Thus F_j≥C β^j f. On the upper rays
+β>31029/1250. Thus F_j≥C β^j f. On the upper rays
 F₀ is bounded by K₀ times the corresponding upper form
 for some common K₀. Each F_j is separately even, convex
 and homogeneous of degree one in X and Y, so positive
@@ -124,7 +125,7 @@ interpolation bounds it from above on transformed inputs.
 Applying the block inequality at the chosen witnesses
 gives by induction F_(mM) at most K₀ ρ^(mM) times the
 upper form on the rays. This contradicts the lower bound
-if ρ≤24823/1000.
+if ρ≤31029/1250.
 
 The induction reuses a different witnessing register at
 each block boundary with the same stored state. At a fixed

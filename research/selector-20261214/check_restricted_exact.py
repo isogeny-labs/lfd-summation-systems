@@ -168,11 +168,15 @@ def expanded(w):
 
 
 def check():
-    m = 80
+    m = 96
     w = weights()
     states(w)
     n, refined, _ = geometry(m, list(range(2*m+1)))
     r = len(refined)
+    require((n, r, A*r*(r+1)//2) == (384, 940, 113221120))
+    scale = 5*10**9
+    require(128*m*m*scale*max(w) < 2**76)
+    require((4*31029+256*1250)*m*m*scale+5000 < 2**65)
     print(n, "base rays,", r, "refined directions,", A*r*(r+1)//2, "packed comparisons")
     expanded(w)
 

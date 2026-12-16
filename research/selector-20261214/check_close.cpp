@@ -499,11 +499,11 @@ int main(int argc,char** argv) {
         return 0;
     }
     if(argc==2 && string(argv[1])=="--exact-obstruction") {
-        Probe<1,80,false,5000000000LL,8> op;
+        Probe<1,96,false,5000000000LL,8> op;
         op.trial(48);
         op.trial(20,true);
         for(int j=0;j<6;++j) op.trial(2,true);
-        op.verify(true,24823,1000);
+        op.verify(true,31029,1250);
         return 0;
     }
     if(argc==2 && string(argv[1])=="--obstruction") {
