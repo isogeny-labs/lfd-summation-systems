@@ -46,6 +46,7 @@ void three_quadratics(const Vec& E,const Vec& Z){
         }
     }
     vector<I> peak(D);
+    if(cells::path)cells::poly.resize(D);
     #pragma omp parallel for
     for(int a=0;a<D;a++){
         I row[k];
@@ -67,6 +68,7 @@ void three_quadratics(const Vec& E,const Vec& Z){
             CHECK(z>=-2147483648LL && z<=2147483647LL);
             c[t]=I(z);
         }
+        if(cells::path)copy_n(c,125,cells::poly[a].begin());
         for(int i=0;i<16;i++){
             I a1[25]={};
             for(int h=0;h<5;h++)for(int j=0;j<25;j++)a1[j]+=powers[i][h]*c[h*25+j];
@@ -108,4 +110,5 @@ void three_quadratics(const Vec& E,const Vec& Z){
             <<" parent "<<parent_floor[leader]<<" peak "<<peak[leader]<<endl;
         cout<<"tier "<<j<<" max "<<value<<" at "<<at<<endl;
     }
+    if(cells::path)cells::finish(Z);
 }

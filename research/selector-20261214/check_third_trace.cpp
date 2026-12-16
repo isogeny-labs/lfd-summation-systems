@@ -5,6 +5,9 @@
 #include <cstdio>
 #endif
 #include "trace_modes.hpp"
+#ifdef THREE_QUADRATICS
+#include "affine_cells.hpp"
+#endif
 
 Vec tensor(const Vec& G, const Vec* B, int word){
     Vec A=G;
@@ -126,6 +129,7 @@ void positive(const Vec& G,const Vec& Zh,const Vec& L){
         }
         parent_floor[a]=10*lo-3*pair_cost[a]-triple_cost[a]-14;
         CHECK(parent_floor[a]>=5680);
+        if(cells::path)cells::capture(a,K,10*lo-parent_floor[a]);
 #endif
 #endif
     }
@@ -298,8 +302,9 @@ void residual(const Vec& G,const Vec& R,[[maybe_unused]] const Vec& Z){
 }
 int main(int argc,char** argv){
 #ifdef THREE_QUADRATICS
-    CHECK(argc==2 || argc==3);
-    if(argc==3)dump_path=argv[2];
+    CHECK(argc>=2 && argc<=4);
+    if(argc>=3)dump_path=argv[2];
+    if(argc==4)cells::path=argv[3];
 #else
     CHECK(argc==2);
 #endif
