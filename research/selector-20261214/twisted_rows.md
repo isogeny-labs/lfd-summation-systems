@@ -65,6 +65,11 @@ then the infimum over d. This includes some sequences
 unbounded in real magnitude. In contrast the real convergence
 bound has no restriction on the rational heights.
 
+The [shifted cycle reduction](shifted_cycles.md) improves
+this asymptotic upper bound to L(u), given by one unshifted
+matrix per width. It also supplies a uniform estimate of
+the error from using a fixed trace order.
+
 ## Exact finite comparisons
 
 For m=3 through 10 and u≠±1 modulo 2^m,

@@ -46,7 +46,9 @@ also applies to varying w. The [real dilation bound](real_rows.md)
 handles converging real multipliers even with unbounded
 denominators. The [twisted Gram bound](twisted_rows.md)
 also covers 2-adically converging multipliers of subexponential
-height. The comparison with R(31) remains open.
+height. For these sequences the [Fourier reduction](shifted_cycles.md)
+gives a sharper upper bound with a uniform trace approximation.
+The comparison with R(31) remains open.
 
 ## Exact comparisons at 31 and 33
 
