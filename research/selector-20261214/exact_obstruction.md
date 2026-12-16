@@ -10,6 +10,11 @@ The obstruction holds for any cutoff D>8 and any finite mesh.
 It also holds for fixed-length block tests under the boundary
 conditions below, even if they test only reachable states.
 
+The [linear observation theorem](linear_observations.md)
+extends this to arbitrary fixed parity observations and
+gives sharp rank thresholds for the two signs. A single
+nonlinearly selected bit can escape this particular test.
+
 This is a limitation of this comparison. The restricted
 growth is **not** a lower bound for either actual sequence.
 
