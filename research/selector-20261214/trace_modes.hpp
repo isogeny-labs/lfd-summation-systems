@@ -15,7 +15,12 @@ using W = __int128;
 Big wide(W x){ return (Big(I(x/(W(1)<<60)))<<60)+I(x%(W(1)<<60)); }
 using Vec = vector<I>;
 constexpr I S = I(1)<<51, billion = 1000000000;
-#if defined(PARALLEL_TRACE)
+#if defined(ISOLATION_RAYS)
+static_assert(ISOLATION_RAYS==352 || ISOLATION_RAYS==384);
+constexpr int n=ISOLATION_RAYS;
+constexpr I alpha=n==352 ? 1016513889 : 1016514082;
+constexpr I linear=n==352 ? 3103989364184835 : 3103988163184336;
+#elif defined(PARALLEL_TRACE)
 constexpr int n=128;
 constexpr I alpha=1011948634, linear=3104076257572220;
 #elif defined(RETUNED_208)

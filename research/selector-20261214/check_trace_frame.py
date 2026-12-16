@@ -156,6 +156,8 @@ def check_start(path, retuned=False):
 if __name__ == '__main__':
     if sys.argv[2:] in (["--endpoint208"], ["--retuned208"]):
         N = 208
+    elif sys.argv[2:] in (["--isolation352"], ["--isolation384"]):
+        N = int(sys.argv[2][-3:])
     elif len(sys.argv) != 2:
-        raise SystemExit("usage: check_trace_frame.py CANDIDATE [--endpoint208|--retuned208]")
+        raise SystemExit("usage: check_trace_frame.py CANDIDATE [--endpoint208|--retuned208|--isolation352|--isolation384]")
     check_start(sys.argv[1], sys.argv[2:] == ["--retuned208"])

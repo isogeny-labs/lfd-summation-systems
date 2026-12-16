@@ -133,14 +133,17 @@ all sufficiently close competitors outside a finite set
 are normalized members of the two exact endpoint families.
 This does not exclude an actual maximizer at equality.
 
-The estimate 24.8152219 by itself is smaller than the
-verified upper bound on κ(1), so this comparison does
-not resolve the alternative.
+The 208-ray upper bound alone leaves the alternative open.
+The [352- and 384-ray tests](trace22.md) now prove
+κ(1)<24.815198478. Thus the twenty-second minimum exists
+with finite multiplicity and a positive gap on the full
+real octave. The [finite reduction](cover22.md) gives
+a terminating search for a finite list of candidates.
 
 The [saturated ranks](saturated22.md) have upper bounds
 24.805303 and 24.813341 on every member of the two
 rank-22 prediction classes. Thus neither prediction can
-attain the next true value, even if it exists. This
+attain the twenty-second value. This
 conclusion holds for every box of side N≥16385.
 
 ## Other direct comparisons
@@ -162,7 +165,7 @@ so the determinant products fit signed 128 bits.
 These give R(513)<248149736/10⁷ and both signs at delay 11
 strictly below 24.81512. Thus 511 has the largest rate
 of these four centers. The result leaves other delays,
-including c=12, open.
+including c=12, open below the new [tail cutoff](trace22.md#uniform-exclusions).
 
 The independent checks cover all 20,496 unfolded branches
 at these four centers. Run the linked

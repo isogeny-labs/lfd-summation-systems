@@ -1,4 +1,8 @@
 // Verify the candidate from fit_third_trace.py. See third_trace.md.
+#ifdef ISOLATION_RAYS
+#define THREE_QUADRATICS
+#define RETUNED_208
+#endif
 #ifdef THREE_QUADRATICS
 #define TWO_QUADRATICS
 #define ENDPOINT_208
@@ -98,6 +102,7 @@ void positive(const Vec& G,const Vec& Zh,const Vec& L){
 #endif
     // Only use the canonical order for each cyclic orbit of leading slots.
     // Central term plus three times the first-slot deviation, at every row.
+    #pragma omp parallel for
     for(int a=0;a<D;a++){
         W K[3][3][3];
         for(int i=0;i<3;i++)for(int j=0;j<3;j++)for(int l=0;l<3;l++){
@@ -347,7 +352,9 @@ int main(int argc,char** argv){
         Big value=u*u*u*parent_floor[a];
         if(value<terminal)terminal=value;
     }
-#ifdef RETUNED_208
+#ifdef ISOLATION_RAYS
+    CHECK(1000000*terminal>=542000*den);
+#elif defined(RETUNED_208)
     CHECK(1000000*terminal>=543300*den);
 #else
     CHECK(1000000*terminal>=541535*den);

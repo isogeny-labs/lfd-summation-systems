@@ -51,7 +51,7 @@ and 964. The exact centers are omitted from these counts.
 The [lower test at 511](isolation22.md#a-witness-after-rank-21)
 gives R(511)>24.8152219, strictly above both rank-22
 caps. Every member of either predicted class therefore
-misses the next true value, if attained.
+misses the [twenty-second minimum](trace22.md).
 
 The [integer test](check_saturated22.py) constructs every
 key at widths 3 through 16. It compares each claimed score
