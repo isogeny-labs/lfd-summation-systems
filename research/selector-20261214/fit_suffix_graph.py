@@ -57,12 +57,12 @@ def main():
     mode.add_argument("--retuned208", choices=("finite", "long"))
     args = parser.parse_args()
     if args.retuned208:
-        from check_retuned_graph import FINITE_TARGET, TARGET as long_target
-        retuned = FINITE_TARGET if args.retuned208 == "finite" else long_target
+        from check_retuned_graph import FINITE, TARGET as long_target
         widths = (32, 64, 128, 256) if args.retuned208 == "finite" else (512,)
         local = load(args.rows, sum(widths))
         parts = np.split(local, np.cumsum(widths)[:-1], axis=1)
-        weights = np.hstack([fit(part, retuned) for part in parts])
+        weights = np.hstack([fit(part, FINITE[w][0] if w in FINITE else long_target)
+                             for part, w in zip(parts, widths)])
         np.savetxt(args.local, local, fmt="%d")
         np.savetxt(args.weights, weights, fmt="%d")
         return

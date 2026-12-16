@@ -3,17 +3,15 @@
 At h=2 put T=119837/4829, δ=1+10⁻⁸. We have
 
     T < R(129) < 248163001/10⁷,
-    δ R(2^c±1) < T   for c=9, 11≤c≤17 and c≥22.
+    δ R(2^c±1) < T   for c=9 and all c≥11.
 
 The two exact signs at c=7 are 127 and 129 themselves.
 At c=8 both have higher rate than 129 by the
 [direct ordering](sixteenth_slope.md). The earlier
 positive delays give odd parts already ranked in the
 [first fifteen](fourteenth_slope.md). Thus only the
-following **ten individual comparisons** remain
-in the two sequences.
-
-    c=10 or 18≤c≤21,    either sign.
+two comparisons at **delay 10** remain in the two
+sequences, for the odd parts 1023 and 1025.
 
 This is a sufficient finite list. The [center enclosures](center_enclosure.md)
 give a finite witness for each strict ordering, without
@@ -82,6 +80,13 @@ below T. At 1023 and 1025 the same 288-ray search
 with 56 sweeps failed to certify 3102/125. These
 failures do not determine the sign of either comparison.
 
+## Delays 18 through 21
+
+The [four finite suffix tests](retuned_finite.md) give the
+uniform bound 24.815810 for both signs on this range.
+Each unweighted parent fails at 24.8161. Positive integer
+weights on the four graphs give the stronger result.
+
 ## Every delay from 22 onward
 
 The [retuned nine-bit test](retuned_graph.md) gives the
@@ -104,7 +109,8 @@ The left inequality concerns only the estimate.
 First verify the [retuned candidate](retuned208.md#reproduction)
 and the [three-slot test](retuned_cells.md#reproduction).
 Run the [sparse upper test](sparse_endpoint.md#reproduction)
-and the [full signed graph](retuned_graph.md#reproduction).
+and both the [finite](retuned_finite.md#reproduction) and
+[uniform](retuned_graph.md#reproduction) signed graph tests.
 For the direct checks run
 
 ```sh

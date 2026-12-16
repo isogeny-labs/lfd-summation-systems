@@ -6,6 +6,7 @@ from check_close_states import comparison, geometry
 from check_counterexample import raw_mesh
 from check_retuned208 import DELTA, LOWER, cutoff
 from check_retuned_cells import CUTOFF, THRESHOLD, rates
+from check_retuned_graph import FINITE, TARGET
 
 
 def center():
@@ -49,4 +50,6 @@ if __name__ == "__main__":
     cutoff(threshold, 142901)
     rates()
     require(THRESHOLD < F(248163001, 10**7) < F(248164, 10000))
-    require(22 < CUTOFF and 2*(22-18+1) == 10)
+    require([13+w.bit_length()-1 for w in FINITE] == [18, 19, 20, 21])
+    require(max(a for a, _ in FINITE.values()) == 24815810 < TARGET)
+    require(22 < CUTOFF and F(TARGET, 10**6)*DELTA < threshold)
