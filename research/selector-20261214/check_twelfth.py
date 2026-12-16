@@ -69,6 +69,11 @@ def shortlist(groups):
     count = sum(len(groups[r]) for r in union)
     require(count == 152)
     print(count, "pairs in the two first-19 lists")
+    # Once R(63)>15170/611, the old bound at 1023 suffices as well.
+    extended = set(EXPECTED["entry"]) | set(EXPECTED["column"])
+    require(extended == union | {1023} and len(groups[1023]) == 16)
+    require(Fraction(24828053, 10**6) < Fraction(15170, 611))
+    print(count+len(groups[1023]), "pairs in the two first-20 lists")
 
 
 if __name__ == "__main__":

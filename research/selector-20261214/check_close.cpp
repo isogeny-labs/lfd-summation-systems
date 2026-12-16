@@ -407,7 +407,7 @@ void bounds(int steps,int hi,int hi_den,int pilot,int pilot_den,int sweeps,int l
     op.verify(true,lo,lo_den);
 }
 
-template<int p> void sharpen() {
+template<int p,bool twelfth=false> void sharpen() {
     Probe<p> coarse;
     coarse.trial(60);
     Probe<p,768,true> fine;
@@ -418,7 +418,12 @@ template<int p> void sharpen() {
     precise.f.swap(fine.f);
     vector<Form>().swap(fine.f);
     for(auto& z:precise.f) z=z*50;
-    if constexpr(p==63) {
+    if constexpr(twelfth) {
+        static_assert(p==63);
+        precise.trial(24,true);
+        precise.verify(true,15170,611);
+        precise.verify(true,15468,623);
+    } else if constexpr(p==63) {
         precise.trial(16);
         precise.verify(false,22991,926);
     } else {
@@ -429,6 +434,10 @@ template<int p> void sharpen() {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--twelfth") {
+        sharpen<63,true>();
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--obstruction") {
         Probe<1,96,false,100000000,true> op;
         op.trial(48);
@@ -457,7 +466,7 @@ int main(int argc,char** argv) {
         bounds<65>(60,3327,134,0,0,0,720,29);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction or --sharpen");
+    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --sharpen or --twelfth");
     bounds<7>(48,2583,104,2583,104,12,1366,55);
     Probe<43> op;
     op.trial();
