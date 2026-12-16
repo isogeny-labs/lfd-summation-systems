@@ -80,7 +80,7 @@ struct Probe {
     static constexpr int m=radius;
     static_assert(changes==0 || changes==6 || changes==8);
     static constexpr bool restricted=changes!=0;
-    static_assert(restricted ? p==1 : p==7 || p==43 || p==63 || p==65 || p==9 || p==85 || p==31 || p==33 || p==127 || p==129);
+    static_assert(restricted ? p==1 : p==7 || p==43 || p==63 || p==65 || p==9 || p==85 || p==31 || p==33 || p==127 || p==129 || p==13 || p==255 || p==257);
     static constexpr int half=restricted ? (1<<changes) : (p+1)/2;
     static vector<int> directions() {
         if(m==768) return grid();
@@ -472,7 +472,26 @@ template<int p,bool twelfth=false> void sharpen() {
     }
 }
 
+template<int p,int radius>
+void center16(bool lower,int numerator,int denominator,int steps=60) {
+    Probe<p,radius,false,5000000000LL> op;
+    op.trial(steps);
+    if(lower) {
+        op.trial(24,true);
+        for(int i=0;i<6;++i) op.trial(2,true);
+    }
+    op.verify(lower,numerator,denominator);
+}
+
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--sixteenth") {
+        center16<13,48>(false,4963,200);
+        center16<127,96>(false,9927,400);
+        center16<129,160>(true,9703,391,52);
+        center16<255,96>(true,9927,400);
+        center16<257,96>(true,9927,400);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--fourteenth") {
         Probe<33,256,false,5000000000LL> op;
         op.trial(52);
@@ -566,7 +585,7 @@ int main(int argc,char** argv) {
         bounds<65>(60,3327,134,0,0,0,720,29);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample, --order127, --thirteenth, --late31 or --fourteenth");
+    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample, --order127, --thirteenth, --late31, --fourteenth or --sixteenth");
     bounds<7>(48,2583,104,2583,104,12,1366,55);
     Probe<43> op;
     op.trial();

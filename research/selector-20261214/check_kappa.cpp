@@ -1,8 +1,8 @@
-// Test the second trace for eleven twisted Gram matrices.
+// Test the second trace for twisted Gram matrices. See also sixteenth_slope.md.
 #define TWISTED_TRACE
 #include "trace_modes.hpp"
 
-void parent(const Vec& G,const Vec& Zh,const Vec& L){
+void parent(const Vec& G,const Vec& Zh,const Vec& L,bool extra){
     Vec B(r*r);
     B[0]=S;
     for(int i=1;i<r;i++)for(int j=1;j<r;j++)B[i*r+j]=L[(i-1)*(r-1)+j-1];
@@ -31,7 +31,7 @@ void parent(const Vec& G,const Vec& Zh,const Vec& L){
                 lower+=(i==j || v<0) ? v : -v;
             }
             CHECK(100*upper<121*17*17*sq(S));
-            CHECK(100*lower>73*17*17*sq(S));
+            CHECK(100*lower>(extra ? 60 : 73)*17*17*sq(S));
         }
     }
 }
@@ -57,13 +57,16 @@ void residual(const vector<Vec>& G, const Vec& R, int u, I scale){
 }
 
 int main(int argc,char** argv){
-    CHECK(argc==2);
+    bool extra=argc==3 && string(argv[2])=="--sixteenth";
+    CHECK(argc==2 || extra);
+    const vector<int> multipliers=extra ? vector<int>{31,33,85}
+        : vector<int>{3,5,7,9,11,15,17,21,43,63,65};
     ifstream f(argv[1],ios::binary);
     Vec ticks=load(f,n), h=load(f,n), F=load(f,D*r);
     mesh(ticks,h);
-    for(int u:{3,5,7,9,11,15,17,21,43,63,65}){
+    for(int u:multipliers){
         I scale=load(f,1)[0];
-        CHECK(0<scale && scale<=1005600000);
+        CHECK(0<scale && scale<=(extra ? 1002200000 : 1005600000));
         vector<Vec> G(2*u,Vec(d*d));
         for(auto& core:G){
             Vec raw=load(f,d*d);
@@ -74,7 +77,7 @@ int main(int argc,char** argv){
         }
         Vec Z=load(f,D*k), R=load(f,k*k,128), Zh=load(f,D*(r-1)), L=load(f,(r-1)*(r-1),128);
         fits(F,Z,R,Zh,L);
-        for(auto& core:G)parent(core,Zh,L);
+        for(auto& core:G)parent(core,Zh,L,extra);
         residual(G,R,u,scale);
         cout<<"u="<<u<<" alpha*10^9="<<scale<<" passed "<<2*u<<" coarse carries"<<endl;
     }
