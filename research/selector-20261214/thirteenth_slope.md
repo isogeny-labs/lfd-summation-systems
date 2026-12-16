@@ -31,7 +31,15 @@ thirteen,
 
     d(a) > d(31/16) + log₂(1400000/1399989).
 
-**Extension to both exact tails.** Add back all 2^c±1 with
+**Uniform extension.** Add back every c≥230,000,000 and both
+exact sequences w=±1 for c≥9031. The [effective delay bound](effective_delays.md)
+proves the same ranking with a uniform exponent gap greater
+than log₂(1+10⁻⁸). Already from c≥1,900,000 only exact rational
+w=a/b with max(|a|,b)<2^5499 could remain, and from c≥5504
+a lattice test covers additional multipliers. The new comparison
+also improves the lower estimate to R(31)>11493/463.
+
+**Earlier extension to both exact tails.** Add back all 2^c±1 with
 c≥9500. The [refined third trace](fine_trace.md) proves
 
     Λ ≤ t₃^(1/3) < 24.81725,    (1+10⁻⁸) R(2^c±1) < 3500/141.
@@ -41,7 +49,7 @@ gap greater than log₂(1+10⁻⁸). The same gap holds on adding
 the [nine neighborhoods](agreement.md) and the
 [conditional entropy classes](history.md) with unrestricted
 higher digits. For example, for c≥82000 it suffices that
-w≡±1 modulo 2^(2c). This leaves 15≤c≤9499 for the two exact
+w≡±1 modulo 2^(2c). That argument alone leaves 15≤c≤9499 for the two exact
 sequences, and odd multipliers outside the covered classes.
 There is an [infinite-depth obstruction](exact_obstruction.md)
 for the earlier proof technique with its eight-change weights.
