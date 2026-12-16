@@ -42,8 +42,11 @@ No claim of nonattainment follows from this obstruction.
 of finite matrix norms with converging two-sided bounds.
 More generally the two signs have a common limit for each
 fixed odd rational w. A [block test](endpoint_rows.md)
-also applies to varying w. The comparison with R(31)
-remains open.
+also applies to varying w. The [real dilation bound](real_rows.md)
+handles converging real multipliers even with unbounded
+denominators. The [twisted Gram bound](twisted_rows.md)
+also covers 2-adically converging multipliers of subexponential
+height. The comparison with R(31) remains open.
 
 ## Exact comparisons at 31 and 33
 
