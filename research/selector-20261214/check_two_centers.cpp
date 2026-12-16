@@ -3,8 +3,10 @@
 #include "check_linked_quadratic.cpp"
 
 namespace {
+struct Cap { int num,den; };
+
 template<class T>
-void step(const Transfer& op,int p,const vector<T>& f,vector<Real>* trial) {
+void step(const Transfer& op,int p,const vector<T>& f,vector<Real>* trial,Cap cap) {
     constexpr bool pilot=is_same_v<T,Real>;
     using V=conditional_t<pilot,Real,Wide>;
     int states=(p+1)/2;
@@ -40,7 +42,7 @@ void step(const Transfer& op,int p,const vector<T>& f,vector<Real>* trial) {
                 (*trial)[id]=sum*0.04f;
             } else {
                 auto v=f[id];
-                Wide diff=Wide{v.a,v.b,v.c}*248301+sum*(-10000);
+                Wide diff=Wide{v.a,v.b,v.c}*cap.num+sum*(-cap.den);
                 if(!positive(diff)) ++failures;
             }
         }
@@ -48,12 +50,12 @@ void step(const Transfer& op,int p,const vector<T>& f,vector<Real>* trial) {
     if(failures) throw logic_error("fixed-center upper bound");
 }
 
-void check(const Transfer& op,int p) {
+void check(const Transfer& op,int p,Cap cap) {
     vector<Real> f(size_t((p+1)/2)*op.pairs,Real{1,-0.4384471872f,1});
     {
         vector<Real> g(f.size());
         for(int it=1;it<=52;++it) {
-            step(op,p,f,&g);
+            step(op,p,f,&g,cap);
             if(it%8==0 || it==52) {
                 double peak=0;
                 for(size_t i=0;i<f.size();i+=127) {
@@ -82,13 +84,16 @@ void check(const Transfer& op,int p) {
         h[i]=v;
     }
     vector<Real>().swap(f);
-    step(op,p,h,nullptr);
-    cout<<p<<" passed "<<h.size()<<" comparisons at 248301/10000"<<endl;
+    step(op,p,h,nullptr,cap);
+    cout<<p<<" passed "<<h.size()<<" comparisons at "<<cap.num<<"/"<<cap.den<<endl;
 }
 }
 
-int main() {
+int main(int argc,char** argv) {
+    bool next=argc==2 && string(argv[1])=="--eleventh";
+    if(argc!=1 && !next) throw logic_error("use no arguments or --eleventh");
     Transfer op(nodes(64,false)[0]);
-    for(int c=12;c<=16;++c)
-        for(int sign:{-1,1}) check(op,(1<<c)+sign);
+    Cap cap=next ? Cap{24828,1000} : Cap{248301,10000};
+    for(int c=next ? 7 : 12;c<=(next ? 11 : 16);++c)
+        for(int sign:{-1,1}) check(op,(1<<c)+sign,cap);
 }

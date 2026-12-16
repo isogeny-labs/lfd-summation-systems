@@ -1,4 +1,4 @@
-// Exact finite rankings at depths 12 and 16. See tenth_slope.md.
+// Exact finite rankings at depths 12 and 16. See tenth_slope.md and eleventh_slope.md.
 // g++ -std=c++17 -O3 -march=native check_tenth_ranks.cpp -o /tmp/ranks10
 #include <algorithm>
 #include <array>
@@ -9,6 +9,7 @@
 #include <iostream>
 #include <numeric>
 #include <stdexcept>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -71,7 +72,7 @@ Masses compute(int depth, bool entry, const std::vector<Pair>& pairs) {
     Masses out{{},Wide(W)*W*V};
     for (auto [p,q]:pairs) {
         // K=q*t, I-J=p*t enumerates each K once because q is odd.
-        // p*t and q*t are below 2^24.
+        // p*t and q*t are below 2^25 even when p,q reach 511.
         Wide mass=0;
         for (int t=0; t<N; ++t)
             mass+=Wide(u[(q*t)&(N-1)])*corr[(p*t)&(N-1)];
@@ -97,7 +98,73 @@ int compare(Wide a, Wide b, Wide c, Wide d) {
     }
 }
 
-void rank(bool entry, const std::vector<Pair>& pairs) {
+// With p,q up to 511, multiple reduced ratios can represent the
+// same multiplier modulo 65536, with either sign. Such ratios give
+// identical masses at both depths because correlation is even.
+// Check the converse inside each equal-score group, including all
+// nonadjacent pairs. Indices are stable in lexicographic pair order.
+void extended(bool entry, const std::vector<Pair>& pairs, const std::vector<int>& order,
+              const Masses& lo, const Masses& hi) {
+    // First pair and multiplicity at each distinct finite score.
+    struct Group { Pair first; int size; };
+    const std::array<Group,18> expected_entry{{
+        {{1,1},1},{{3,1},1},{{5,1},1},{{11,1},1},{{21,1},1},{{15,1},1},
+        {{17,1},1},{{1,257},4},{{127,129},3},{{43,1},1},{{1,255},4},{{7,1},1},
+        {{127,383},3},{{63,1},1},{{65,1},1},{{57,505},8},{{85,1},1},{{9,1},1}}};
+    const std::array<Group,18> expected_column{{
+        {{1,1},1},{{3,1},1},{{5,1},1},{{11,1},1},{{21,1},1},{{15,1},1},
+        {{17,1},1},{{43,1},1},{{7,1},1},{{65,1},1},{{57,505},8},{{9,1},1},
+        {{63,1},1},{{1,255},4},{{127,383},3},{{1,257},4},{{127,129},3},{{85,1},1}}};
+    const auto& expected=entry ? expected_entry : expected_column;
+    int groups=0;
+    U same=0, opposite=0;
+    std::array<int,9> sizes{};
+    std::cout<<(entry ? "entry" : "column")<<", "<<pairs.size()<<" pairs\n";
+    for (int start=0; start<int(order.size()); ) {
+        int i=order[start], end=start+1;
+        while (end<int(order.size())) {
+            int j=order[end];
+            int result=compare(hi.values[i],lo.values[i],hi.values[j],lo.values[j]);
+            require(result>=0);
+            if (result>0) break;
+            ++end;
+        }
+        int size=end-start;
+        require(size<=8);
+        ++sizes[size];
+        for (int j=start; j<end; ++j) {
+            auto [p,q]=pairs[order[j]];
+            for (int k=start; k<j; ++k) {
+                auto [r,s]=pairs[order[k]];
+                bool plus=(p*s-q*r)%65536==0;
+                bool minus=(p*s+q*r)%65536==0;
+                require(plus!=minus);
+                same+=plus;
+                opposite+=minus;
+            }
+        }
+        if (groups<int(expected.size())) {
+            require(pairs[i]==expected[groups].first && size==expected[groups].size);
+            long double ratio=static_cast<long double>(hi.values[i])/lo.values[i]
+                             *lo.denominator/hi.denominator;
+            std::cout<<"distinct "<<groups+1<<", positions "<<start+1<<"-"<<end
+                     <<", "<<std::fixed<<std::setprecision(10)<<-std::log2(ratio)/4;
+            for (int j=start; j<end; ++j) {
+                auto [p,q]=pairs[order[j]];
+                std::cout<<"  "<<p<<'/'<<q;
+            }
+            std::cout<<'\n';
+        }
+        ++groups;
+        start=end;
+    }
+    require(groups==15441 && same==32152 && opposite==45100);
+    require(sizes==std::array<int,9>{0,1893,782,4348,6090,1802,382,128,16});
+    std::cout<<groups<<" distinct scores, tied pairs "<<same<<" same sign, "
+             <<opposite<<" opposite signs\n";
+}
+
+void rank(bool entry, const std::vector<Pair>& pairs, bool eleventh) {
     Masses lo=compute(12,entry,pairs), hi=compute(16,entry,pairs);
     // The factors from normalizing each depth are common to all pairs.
     auto cmp=[&](int i,int j) {
@@ -105,7 +172,8 @@ void rank(bool entry, const std::vector<Pair>& pairs) {
     };
     std::vector<int> order(pairs.size());
     std::iota(order.begin(),order.end(),0);
-    std::sort(order.begin(),order.end(),[&](int i,int j){return cmp(i,j)>0;});
+    std::stable_sort(order.begin(),order.end(),[&](int i,int j){return cmp(i,j)>0;});
+    if (eleventh) return extended(entry,pairs,order,lo,hi);
 
     // At depth 16, distinct reduced pairs cannot be congruent with
     // equal sign (the cross difference has magnitude below 65536).
@@ -150,11 +218,14 @@ void rank(bool entry, const std::vector<Pair>& pairs) {
 }
 }
 
-int main() {
+int main(int argc,char** argv) {
+    bool eleventh=argc==2 && std::string(argv[1])=="--eleventh";
+    require(argc==1 || eleventh);
+    int limit=eleventh ? 511 : 255;
     std::vector<Pair> pairs;
-    for (int p=1; p<=255; p+=2)
-        for (int q=1; q<=255; q+=2)
+    for (int p=1; p<=limit; p+=2)
+        for (int q=1; q<=limit; q+=2)
             if (std::gcd(p,q)==1) pairs.emplace_back(p,q);
-    require(pairs.size()==13231);
-    for (bool entry:{true,false}) rank(entry,pairs);
+    require(pairs.size()==(eleventh ? 53187U : 13231U));
+    for (bool entry:{true,false}) rank(entry,pairs,eleventh);
 }
