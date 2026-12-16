@@ -117,7 +117,9 @@ void compare_high(int depth,int a,int u,int h,int slot,int b,int mu,int p,Wide l
     I weight=weights[label(t,D)];
     // Independently round the rational target by subtracting a ceiling.
     bool lift=w!=R+1;
-#ifdef SELECTOR_EIGHTEENTH
+#ifdef SELECTOR_NINETEENTH
+    constexpr I cap=248162;
+#elif defined(SELECTOR_EIGHTEENTH)
     constexpr I cap=248169;
 #else
     constexpr I cap=248212;
@@ -154,6 +156,10 @@ template<int depth,int W=(1<<depth)+1> void run() {
     vector<int> ticks={0,138,360,540,720};
     check_grid(ticks);
     check_grid({0,180,288,360,432,480,540,617,720});
+#ifdef SELECTOR_NINETEENTH
+    check_grid(grid13);
+    check_grid(grid5);
+#endif
     normalized=W;
     if(W!=(1<<depth)+1) {
         int rays=W==5 ? (depth==3 ? 96 : 36) : 48;

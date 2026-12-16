@@ -354,6 +354,10 @@ int main(int argc,char** argv){
         Sparse op(129,true);
         op.search(72);
         require(op.verify()>=248162788);
+    }else if(mode=="--upper1025"){
+        Sparse op(1025,false);
+        op.search(80);
+        require(op.verify()<=248163721);
     }else if(mode=="--upper1023"){
         Sparse op(1023,false);
         op.search(80);
