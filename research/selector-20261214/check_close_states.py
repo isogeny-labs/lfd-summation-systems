@@ -120,6 +120,10 @@ if __name__ == "__main__":
     count, refined, _ = geometry(768, [int(a) for a in data.split(",")])
     require((count, len(refined)) == (1066, 2490))
     print(count, "base rays and", len(refined), "refined directions checked")
-    for center in (7, 43):
+    for m, r in ((96, 940), (132, 1286)):
+        count, refined, _ = geometry(m, list(range(2*m+1)))
+        require((count, len(refined)) == (4*m, r))
+        print(count, "uniform rays and", len(refined), "refined directions checked")
+    for center in (7, 43, 9, 63, 65, 85):
         comparison(center, 4, [0, 2, 4, 5, 6, 8])
     require(Fraction(8966, 361)/Fraction(2583, 104) == Fraction(932464, 932463))

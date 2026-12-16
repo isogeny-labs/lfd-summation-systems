@@ -1,4 +1,4 @@
-// Adaptive column comparison for the two closest candidates. See eighth_slope.md.
+// Exact column comparisons. See eighth_slope.md and tenth_slope.md.
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -72,10 +72,18 @@ vector<int> grid() {
     return t;
 }
 
-template<int p> struct Probe {
-    static_assert(p==7 || p==43);
+template<int p,int radius=768> struct Probe {
+    static_assert(radius>0 && radius<=768);
+    static constexpr int m=radius;
+    static_assert(p==7 || p==43 || p==63 || p==65 || p==9 || p==85);
     static constexpr int half=(p+1)/2;
-    vector<int> t=grid();
+    static vector<int> directions() {
+        if(m==768) return grid();
+        vector<int> ticks(4*m);
+        iota(ticks.begin(),ticks.end(),0);
+        return ticks;
+    }
+    vector<int> t=directions();
     int n=int(t.size()), pairs=n*(n+1)/2;
     vector<array<Edge,3>> rows;
     vector<Form> f;
@@ -138,9 +146,9 @@ template<int p> struct Probe {
         }
         return sum;
     }
-    void trial() {
+    void trial(int steps=48) {
         vector<Form> g(f.size());
-        for(int it=0;it<48;++it) {
+        for(int it=0;it<steps;++it) {
             Int top=0;
             #pragma omp parallel for reduction(max:top) schedule(dynamic)
             for(int c=0;c<half;++c) for(int y=0;y<n;++y) for(int x=0;x<=y;++x) {
@@ -158,13 +166,14 @@ template<int p> struct Probe {
             if(it%12==11) cout<<"trial "<<it+1<<" ratio "<<fixed<<double(top)/scale/m/m<<endl;
         }
     }
-    void correct() {
+    void correct(int pilot_num,int pilot_den,int sweeps) {
+        if(pilot_num<=0 || pilot_num>6383 || pilot_den<=0 || pilot_den>257)
+            throw logic_error("correction parameters");
         // Seek slack by using a slightly higher threshold for the pilot.
         // No assumption about convergence is needed for verify().
         constexpr Int unit=100000000;
-        constexpr int pilot_num=p==7 ? 2583 : 6383, pilot_den=p==7 ? 104 : 257;
         int r=int(rows.size());
-        for(int sweep=0;sweep<12;++sweep) {
+        for(int sweep=0;sweep<sweeps;++sweep) {
             vector<Int> cuts(f.size());
             Int failures=0,peak=0;
             #pragma omp parallel for reduction(+:failures) reduction(max:peak) schedule(dynamic)
@@ -202,10 +211,8 @@ template<int p> struct Probe {
     }
     // The edge sums for the parent and images are at most 2m and 4m.
     // (4*8966+256*361)*m*m*scale < 2^63, also covering trial cuts.
-    void verify(bool lower) const {
-        if(!lower && p!=7) throw logic_error("upper comparison only for 7");
-        int num=p==43 ? 8966 : (lower ? 1366 : 2583);
-        int den=p==43 ? 361 : (lower ? 55 : 104);
+    void verify(bool lower,int num,int den) const {
+        if(num<=0 || num>8966 || den<=0 || den>361) throw logic_error("comparison parameters");
         for(Form z:f)
             if(!z.positive() || max({z.a,z.b,-z.b,z.c})>scale) throw logic_error("candidate");
         int r=int(rows.size());
@@ -220,14 +227,30 @@ template<int p> struct Probe {
     }
 };
 
-int main() {
-    Probe<7> small;
-    small.trial();
-    small.verify(false);
-    small.correct();
-    small.verify(true);
+
+// The adaptive mesh is used by default. The wider comparisons can
+// use a uniform square of smaller radius.
+template<int p,int radius=768>
+void bounds(int steps,int hi,int hi_den,int pilot,int pilot_den,int sweeps,int lo,int lo_den) {
+    Probe<p,radius> op;
+    op.trial(steps);
+    op.verify(false,hi,hi_den);
+    if(sweeps) op.correct(pilot,pilot_den,sweeps);
+    op.verify(true,lo,lo_den);
+}
+
+int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--tenth") {
+        bounds<9,132>(48,1912,77,1465,59,15,1316,53);
+        bounds<85,96>(48,422,17,695,28,7,273,11);
+        bounds<63>(60,8243,332,0,0,0,720,29);
+        bounds<65>(60,3327,134,0,0,0,720,29);
+        return 0;
+    }
+    if(argc!=1) throw logic_error("use no arguments or --tenth");
+    bounds<7>(48,2583,104,2583,104,12,1366,55);
     Probe<43> op;
     op.trial();
-    op.correct();
-    op.verify(true);
+    op.correct(6383,257,12);
+    op.verify(true,8966,361);
 }
