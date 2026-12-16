@@ -20,6 +20,7 @@ larger one.
 | Witness | Exact signs | κ above 24.815 | κ above 24.815207 | All excluded |
 |---|---:|---:|---:|---:|
 | [511](isolation22.md#a-witness-after-rank-21) | 2210541 | 644319895 | 4170356832 | 6880778651 |
+| [4097](delay12.md) | 892860 | 503618425 | 1485015078 | 2761397400 |
 
 In column 3 the [Gram restriction](height22.md#a-smaller-set-for-testing-failure-of-isolation)
 therefore forces the numerator and denominator of w to agree

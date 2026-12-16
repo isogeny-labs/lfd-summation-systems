@@ -1,4 +1,4 @@
-// Sparse comparison on nested square meshes. See sparse_endpoint.md.
+// Sparse comparison on nested square meshes. See sparse_endpoint.md and delay12.md.
 // Only the integer test in verify() is a proof. No rounding direction
 // or convergence guarantee is required of the floating-point search.
 #include <algorithm>
@@ -10,13 +10,16 @@
 #include <set>
 #include <stdexcept>
 #include <string>
+#include <type_traits>
 #include "sparse_knots.hpp"
+#include "delay12.hpp"
 
 namespace {
 using namespace std;
 using Int=int64_t;
 using Wide=__int128;
 constexpr int m=aligned::radius;
+static_assert(delay12::radius==m);
 constexpr double normalizer=24.81625;
 constexpr Int denominator=10000000;
 void require(bool ok){
@@ -69,19 +72,26 @@ Edge<Int> project(int x,int y,const vector<int>& ticks,int limit){
     return {i,(i+1)%n,s-w,w};
 }
 
-struct Sparse {
+template<bool large>
+struct SparseGrid {
+    // Only the provisional correction is compressed for the larger targets.
+    using Loss=conditional_t<large,float,double>;
     const int p,h;
     const bool lower;
-    vector<int> fineTicks=reflect(aligned::fine_half);
-    vector<int> coarseTicks=reflect(aligned::coarse_half);
+    vector<int> fineTicks=reflect(large?delay12::fine_half:aligned::fine_half);
+    vector<int> coarseTicks=reflect(large?delay12::coarse_half:aligned::coarse_half);
     const int n=int(fineTicks.size())-1,b=int(coarseTicks.size())-1;
     vector<int> embed;
     vector<pair<int,int>> points;
     Map<double> fine,coarse;
-    vector<F> f,g,loss;
+    template<class T> using Table=vector<vector<Form<T>>>;
+    Table<double> f,g;
+    vector<Form<Loss>> loss;
 
-    Sparse(int odd,bool below):p(odd),h((p+1)/2),lower(below){
-        require(1<=p && p<=1025 && p%2 && b==192 && n==1792);
+    SparseGrid(int odd,bool below):p(odd),h((p+1)/2),lower(below){
+        require(p>=1 && p%2);
+        if(large)require(p<=4097 && b==136 && n==1408);
+        else require(p<=1025 && b==192 && n==1792);
         for(int t:coarseTicks){
             int i=int(lower_bound(fineTicks.begin(),fineTicks.end(),t)-fineTicks.begin());
             require(i<=n && fineTicks[i]==t);
@@ -100,7 +110,8 @@ struct Sparse {
             if(pass==0)add(x,y);
             else{add(2*x,x-y);add(y-x,2*y);}
         }
-        require(points.size()==size_t(lower?4342:n));
+        require(points.size()==size_t(lower?(large?3520:4342):n));
+        schedule();
         fine=approximate(stencils(fineTicks));
         coarse=approximate(stencils(coarseTicks));
     }
@@ -128,7 +139,7 @@ struct Sparse {
     // The coarse-coarse overlap is symmetric. In integer mode all
     // three terms below have a common factor m^2.
     template<class T>
-    Form<T> eval(const vector<Form<T>>& data,const Map<T>& fi,const Map<T>& co,
+    Form<T> eval(const Table<T>& data,const Map<T>& fi,const Map<T>& co,
                  int c,int i,int j,int u,int v)const{
         bool flip=c>=h;
         auto x=fi[i][u],y=fi[j][v],X=co[i][u],Y=co[j][v];
@@ -136,7 +147,7 @@ struct Sparse {
             c=p-c;
             x=x.flip(n);y=y.flip(n);X=X.flip(b);Y=Y.flip(b);
         }
-        auto q=data.data()+c*b*n;
+        auto q=data[c].data();
         auto get=[&](Edge<T> a,Edge<T> d){
             auto left=q+a.i*b,right=q+a.j*b;
             return (left[d.i]*d.a+left[d.j]*d.b)*a.a+
@@ -150,7 +161,7 @@ struct Sparse {
     }
 
     template<class T>
-    Form<T> step(const vector<Form<T>>& data,const Map<T>& fi,const Map<T>& co,
+    Form<T> step(const Table<T>& data,const Map<T>& fi,const Map<T>& co,
                  int c,int x,int y)const{
         Form<T> sum{};
         for(int k:{0,1}){
@@ -179,7 +190,7 @@ struct Sparse {
             a.digit=u;
             a.flip=child>=h;
             if(a.flip)child=p-child;
-            auto q=a.row=f.data()+child*b*n;
+            auto q=a.row=f[child].data();
             a.image.resize(b);
             a.correction.resize(b*b);
             for(int t=0;t<b;t++){
@@ -208,7 +219,7 @@ struct Sparse {
                 }
             }
             for(int l=0;l<b;l++){
-                g[(c*n+i)*b+l]=((tmp[l]+tmp[b+l]).push(0)+
+                g[c][i*b+l]=((tmp[l]+tmp[b+l]).push(0)+
                                  (tmp[2*b+l]+tmp[3*b+l]).push(1))*(1./normalizer);
             }
         }
@@ -221,7 +232,7 @@ struct Sparse {
         for(int j=n;j<int(fine.size());j++){
             E x=fine[j][2];
             for(int t=0;t<b;t++){
-                F e=g[(c*n+x.i)*b+t]*x.a+g[(c*n+x.j)*b+t]*x.b
+                F e=g[c][x.i*b+t]*x.a+g[c][x.j*b+t]*x.b
                     -step(f,fine,coarse,c,j,embed[t])*(1./normalizer);
                 e=e*(1./(x.a+x.b));
                 auto mark=[&](F& v){
@@ -237,33 +248,71 @@ struct Sparse {
         }
         for(int i=0;i<n;i++)for(int t=0;t<b;t++){
             E x=coarse[i][2];
-            loss[(c*n+i)*b+t]=local[i*b+t]+local[embed[t]*b+x.i]*x.a+
+            F v=local[i*b+t]+local[embed[t]*b+x.i]*x.a+
                               local[embed[t]*b+x.j]*x.b;
+            loss[(c*n+i)*b+t]={Loss(v.a),Loss(v.b),Loss(v.c)};
+        }
+    }
+
+    // Reuse each row only after the batch containing its last read.
+    vector<vector<int>> release,children;
+    void schedule(){
+        vector<int> last(h,-1);
+        release.resize(h);
+        children.resize(h);
+        for(int c=0;c<h;c++){
+            set<int> used;
+            for(int k:{0,1})for(int sign:{-1,1}){
+                int d=(c+sign*((c+k)%2)+p*k)/2;
+                used.insert(min(d,p-d));
+            }
+            for(int d:used){
+                last[d]=c;
+                children[c].push_back(d);
+            }
+        }
+        for(int d=0;d<h;d++){
+            require(last[d]>=0);
+            release[last[d]].push_back(d);
         }
     }
 
     void search(int steps){
-        f.assign(h*n*b,F{1,0,1});
-        g=f;
-        if(lower)loss.resize(f.size());
+        f.assign(h,vector<F>(n*b,F{1,0,1}));
+        g.resize(h);
+        if(lower)loss.resize(h*n*b);
+        vector<vector<F>> pool;
         int total=steps+(lower?30:0);
         for(int j=0;j<total;j++){
-            #pragma omp parallel for
-            for(int c=0;c<h;c++){
-                update(c);
-                if(lower && (j==steps || j>=total-6))adjust(c);
-            }
-            if(j>=steps){
+            for(int start=0;start<h;start+=32){
+                int end=min(h,start+32);
+                for(int c=start;c<end;c++){
+                    if(pool.empty())g[c].resize(n*b);
+                    else{
+                        g[c].swap(pool.back());
+                        pool.pop_back();
+                    }
+                }
                 #pragma omp parallel for
-                for(size_t i=0;i<g.size();i++)g[i]=g[i]-loss[i];
+                for(int c=start;c<end;c++){
+                    update(c);
+                    if(lower && (j==steps || j>=total-6))adjust(c);
+                    if(j>=steps)for(int t=0;t<n*b;t++){
+                        auto a=loss[c*n*b+t];
+                        g[c][t]=g[c][t]-F{a.a,a.b,a.c};
+                    }
+                }
+                for(int c=start;c<end;c++)for(int d:release[c]){
+                    pool.emplace_back();
+                    pool.back().swap(f[d]);
+                }
             }
             f.swap(g);
             if((j+1)%8==0)cout<<p<<" sweep "<<j+1<<endl;
         }
-        vector<F>().swap(g);
-        vector<F>().swap(loss);
+        vector<Form<Loss>>().swap(loss);
         for(int c=0;c<h;c++)for(int i=0;i<b;i++)for(int j=0;j<i;j++)
-            f[(c*n+embed[i])*b+j]=f[(c*n+embed[j])*b+i];
+            f[c][embed[i]*b+j]=f[c][embed[j]*b+i];
     }
 
     static bool positive(Z z){
@@ -282,10 +331,124 @@ struct Sparse {
         return positive({sub(P.a,Q.a)-2,sub(P.b,Q.b),sub(P.c,Q.c)-2});
     }
 
+    void check_row(const Table<Int>& z,const Map<Int>& fi,const Map<Int>& co,
+                   int c,Int& cap,Int& count)const{
+        for(int i=0;i<b;i++)for(int j=0;j<i;j++){
+            Z a=z[c][embed[i]*b+j],q=z[c][embed[j]*b+i];
+            require(a.a==q.a && a.b==q.b && a.c==q.c);
+        }
+        const int r=int(points.size());
+        for(int i=0;i<r;i++)for(int j=0;j<=i;j++){
+            Z P=eval(z,fi,co,c,i,j,2,2),Q=step(z,fi,co,c,i,j);
+            require(positive(P));
+            if(!accepts(P,Q,cap)){
+                Int pass=lower?240000000:260000000;
+                require(accepts(P,Q,pass));
+                while(abs(pass-cap)>1){
+                    Int mid=(cap+pass)/2;
+                    if(accepts(P,Q,mid))pass=mid;
+                    else cap=mid;
+                }
+                // Weakening a cap preserves previous exact comparisons
+                // since the parent is positive definite.
+                cap=pass;
+            }
+            ++count;
+        }
+    }
+
+    // Optional upper search. Store only one table of fixed-point
+    // proposals and expand the four child rows of each carry on demand.
+    // Every check after the search still uses signed 64-bit entries.
+    Int compact_upper(int steps){
+        require(!lower);
+        constexpr int scale=1<<28;
+        using Small=Form<int32_t>;
+        Table<int32_t> old(h,vector<Small>(n*b,Small{scale,0,scale})),next(h);
+        vector<vector<Small>> pool;
+        f.resize(h);
+        g.resize(h);
+        auto round_entry=[](double v){
+            require(abs(v)<2147483647.);
+            return int32_t(nearbyint(v));
+        };
+        for(int j=0;j<steps;j++){
+            for(int start=0;start<h;start+=16){
+                int end=min(h,start+16);
+                set<int> needed;
+                for(int c=start;c<end;c++){
+                    if(pool.empty())next[c].resize(n*b);
+                    else{
+                        next[c].swap(pool.back());
+                        pool.pop_back();
+                    }
+                    needed.insert(children[c].begin(),children[c].end());
+                }
+                vector<int> expand(needed.begin(),needed.end());
+                #pragma omp parallel for
+                for(int d:expand){
+                    require(int(old[d].size())==n*b);
+                    f[d].resize(n*b);
+                    for(int i=0;i<n*b;i++){
+                        auto a=old[d][i];
+                        f[d][i]={double(a.a),double(a.b),double(a.c)};
+                    }
+                }
+                #pragma omp parallel for
+                for(int c=start;c<end;c++){
+                    g[c].resize(n*b);
+                    update(c);
+                    for(int i=0;i<n*b;i++){
+                        auto a=g[c][i];
+                        next[c][i]={round_entry(a.a),round_entry(a.b),round_entry(a.c)};
+                    }
+                    vector<F>().swap(g[c]);
+                }
+                for(int d:expand)vector<F>().swap(f[d]);
+                for(int c=start;c<end;c++)for(int d:release[c]){
+                    pool.emplace_back();
+                    pool.back().swap(old[d]);
+                }
+            }
+            old.swap(next);
+            if((j+1)%8==0)cout<<p<<" sweep "<<j+1<<endl;
+        }
+        for(auto& row:old)for(int i=0;i<b;i++)for(int j=0;j<i;j++)
+            row[embed[i]*b+j]=row[embed[j]*b+i];
+
+        auto fi=stencils(fineTicks),co=stencils(coarseTicks);
+        const int r=int(points.size());
+        Int count=0,top=248000000;
+        #pragma omp parallel reduction(+:count)
+        {
+            Int cap=248000000;
+            Table<Int> z(h);
+            #pragma omp for
+            for(int c=0;c<h;c++){
+                set<int> rows(children[c].begin(),children[c].end());
+                rows.insert(c);
+                for(int d:rows){
+                    z[d].resize(n*b);
+                    for(int i=0;i<n*b;i++){
+                        Small a=old[d][i];
+                        z[d][i]={a.a,a.b,a.c};
+                    }
+                }
+                check_row(z,fi,co,c,cap,count);
+                for(int d:rows)vector<Z>().swap(z[d]);
+            }
+            #pragma omp critical
+            top=max(top,cap);
+        }
+        require(count==Int(h)*r*(r+1)/2);
+        cout<<"R("<<p<<") < "<<top<<"/"<<denominator<<" at "<<count<<" pairs"<<endl;
+        return top;
+    }
+
     Int verify(){
         auto fi=stencils(fineTicks),co=stencils(coarseTicks);
         double mx=0;
-        for(F v:f)mx=max({mx,abs(v.a),abs(v.b),abs(v.c)});
+        for(auto& row:f)for(F v:row)mx=max({mx,abs(v.a),abs(v.b),abs(v.c)});
         const Int scale=lower?1000000000LL:4000000000LL;
         auto rounded=[&](double x){
             require(isfinite(x) && mx>0);
@@ -293,15 +456,14 @@ struct Sparse {
             require(a>=-scale && a<=scale);
             return a;
         };
-        vector<Z> z(f.size());
-        for(size_t i=0;i<f.size();i++){
-            auto a=f[i];
-            z[i]={rounded(a.a),rounded(a.b),rounded(a.c)};
-        }
-        vector<F>().swap(f);
-        for(int c=0;c<h;c++)for(int i=0;i<b;i++)for(int j=0;j<i;j++){
-            Z a=z[(c*n+embed[i])*b+j],q=z[(c*n+embed[j])*b+i];
-            require(a.a==q.a && a.b==q.b && a.c==q.c);
+        Table<Int> z(h);
+        for(int c=0;c<h;c++){
+            z[c].resize(n*b);
+            for(int i=0;i<n*b;i++){
+                auto a=f[c][i];
+                z[c][i]={rounded(a.a),rounded(a.b),rounded(a.c)};
+            }
+            vector<F>().swap(f[c]);
         }
         const int r=int(points.size());
         Int count=0,top=lower?260000000:248000000;
@@ -309,23 +471,7 @@ struct Sparse {
         {
             Int cap=lower?260000000:248000000;
             #pragma omp for
-            for(int c=0;c<h;c++)for(int i=0;i<r;i++)for(int j=0;j<=i;j++){
-                Z P=eval(z,fi,co,c,i,j,2,2),Q=step(z,fi,co,c,i,j);
-                require(positive(P));
-                if(!accepts(P,Q,cap)){
-                    Int pass=lower?240000000:260000000;
-                    require(accepts(P,Q,pass));
-                    while(abs(pass-cap)>1){
-                        Int mid=(cap+pass)/2;
-                        if(accepts(P,Q,mid))pass=mid;
-                        else cap=mid;
-                    }
-                    // Weakening a cap preserves previous exact comparisons
-                    // since the parent is positive definite.
-                    cap=pass;
-                }
-                ++count;
-            }
+            for(int c=0;c<h;c++)check_row(z,fi,co,c,cap,count);
             #pragma omp critical
             top=lower?min(top,cap):max(top,cap);
         }
@@ -338,9 +484,25 @@ struct Sparse {
 }
 
 int main(int argc,char** argv){
+    using Sparse=SparseGrid<false>;
+    using Large=SparseGrid<true>;
     require(argc==2);
     string mode=argv[1];
-    if(mode=="--upper511"){
+    if(mode=="--compact"){
+        Large op(15,false);
+        require(op.compact_upper(72)<=248526684);
+    }else if(mode=="--sample12"){
+        Large down(3,true);
+        down.search(64);
+        require(down.verify()>=249729680);
+        Large check(15,true);
+        check.search(64);
+        require(check.verify()>=248526349);
+    }else if(mode=="--lower4097"){
+        Large op(4097,true);
+        op.search(80);
+        require(op.verify()>=248152561);
+    }else if(mode=="--upper511"){
         Sparse op(511,false);
         op.search(80);
         require(op.verify()<=248152434);
@@ -383,4 +545,5 @@ int main(int argc,char** argv){
         op.search(72);
         require(op.verify()>=248163505);
     }else throw logic_error("unknown comparison");
+    return 0;
 }

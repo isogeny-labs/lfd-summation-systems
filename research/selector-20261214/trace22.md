@@ -14,8 +14,8 @@ comparison is
 
 The lower bound is the [sparse test](isolation22.md#a-witness-after-rank-21).
 Every other excluded Gram rate is at most 24.812434.
-Apply the [isolation criterion](isolation22.md). This proof
-does not decide whether 511 is a winner. The
+Apply the [isolation criterion](isolation22.md). The [comparison at 4097](delay12.md)
+now rules out 511. The
 [finite reduction](cover22.md) gives a terminating search
 for a finite superset of the winners, without a practical
 bound on its cost. The [height theorem](height22.md) gives
@@ -94,7 +94,7 @@ parts p and **any odd 2-adic unit w**. Simultaneous negation
 gives the corresponding assertion at −p. The cutoffs are
 sufficient conditions. No change of ordering just below
 them is asserted. For the special center p=1 the
-[height restrictions](tail22.md) improve C₂ to 6,880,778,651.
+[height restrictions](tail22.md) improve C₂ to 2,761,397,400.
 
 | n | C₁ for the two signs | C₂ for arbitrary w |
 |---:|---:|---:|

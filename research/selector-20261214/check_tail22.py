@@ -51,3 +51,7 @@ if __name__ == "__main__":
     first = ranges(F("24.8152219"))
     require(first == (2210541, 644319895, 4170356832, 6880778651))
     print("511", first)
+    second = ranges(F("24.8152561"))
+    require(second == (892860, 503618425, 1485015078, 2761397400))
+    require(all(x < y for x, y in zip(second, first)))
+    print("4097", second)

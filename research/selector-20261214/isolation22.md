@@ -169,8 +169,8 @@ so the determinant products fit signed 128 bits.
 
 These give R(513)<248149736/10⁷ and both signs at delay 11
 strictly below 24.81512. Thus 511 has the largest rate
-of these four centers. The result leaves other delays,
-including c=12, open below the new [tail cutoff](trace22.md#uniform-exclusions).
+of these four centers. The [next comparison](delay12.md) shows
+that 4097 has still larger rate.
 
 The independent checks cover all 20,496 unfolded branches
 at these four centers. Run the linked
