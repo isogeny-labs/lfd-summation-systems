@@ -203,7 +203,7 @@ struct Probe {
         #pragma omp parallel for
         for(int c=0;c<half;++c)for(int y=0;y<n;++y)for(int x=0;x<=y;++x){
             Edge X=es[x],Y=es[y];
-            auto b=&input[c*stride];
+            auto b=&input[static_cast<size_t>(c)*stride];
             Form v=(b[index(X.l,Y.l)]*Y.u+b[index(X.l,Y.r)]*Y.v)*X.u+
                    (b[index(X.r,Y.l)]*Y.u+b[index(X.r,Y.r)]*Y.v)*X.v;
             f[c*pairs+index(x,y)]={v.a/4,v.b/4,v.c/4};
