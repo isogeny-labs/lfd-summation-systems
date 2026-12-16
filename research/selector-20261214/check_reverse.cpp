@@ -113,7 +113,7 @@ struct Mesh {
     // Use signed 128-bit arithmetic for rescaling and final comparison.
     bool verify(int r,int steps) const {
         if (r!=0 && r!=3 && r!=5 && r!=7) throw std::logic_error("class");
-        std::vector<Int> F((r==0 ? 24 : 8)*size,scale),G(F.size());
+        std::vector<Int> F(static_cast<size_t>(r==0 ? 24 : 8)*size,scale),G(F.size());
         for (int t=0;t<steps;++t) {
             transfer(F,G,r);
             Int top=*std::max_element(G.begin(),G.end());

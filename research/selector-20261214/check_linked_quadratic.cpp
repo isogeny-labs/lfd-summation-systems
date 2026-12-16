@@ -147,7 +147,7 @@ struct Transfer {
                         sum[z][k]=t.push(k);
                     }
                     for(int h=low;h<32;h+=16) {
-                        size_t id=offset+(h-low)*4*pairs+p;
+                        size_t id=offset+static_cast<size_t>(h-low)*4*pairs+p;
                         I l=w[2*h+g],r=w[2*h+(g^1)];
                         if constexpr(pilot) {
                             float L=float(l)/den,R=float(r)/den;
