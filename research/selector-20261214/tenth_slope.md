@@ -33,6 +33,25 @@ first nine and 9/8,
 This holds at infinite depth. It includes every one of the
 13,231 pairs through 255 in the finite experiment below.
 
+**Reduction to two sequences.** On the whole closed octave,
+outside the first nine slopes, 9/8 and the two sequences
+
+    1 + 2^(−c),    2 − 2^(1−c),    c≥12 integer,
+
+the [two-delay theorem](#two-arbitrary-finite-delays) and
+the other comparisons below give
+
+    d(a) > d(9/8) + log₂(149480000/149479911).
+
+Indeed a remaining signed odd ratio would have to equal
+1±2^c exactly. Removing the sign and normalizing by powers
+of two gives precisely the displayed slopes. Thus **every
+reduced positive odd pair with q>1** satisfies the gap.
+At p+q=4096 only (4095,1) remains. For irrational a use
+[d(a)=1 and G/2<24.8](reverse.md#reduction-to-four-upper-bounds).
+The exponent gap follows since the largest certified cap
+outside the exceptions is 496611/20000 and R(9)>7474/301.
+
 ## Integer comparisons
 
 Use the [folded column comparison](eighth_slope.md#separating-the-overlapping-intervals)
@@ -488,6 +507,110 @@ test](check_high_sample.cpp) reconstructs the integer targets
 for c=15 and w=M+1. All 88,473,600 comparisons matched,
 including both signs of the test outcome at every depth.
 
+## Two arbitrary finite delays
+
+**Theorem.** For c≥10 and odd 2-adic w≡±1 modulo 8, with
+w different from both 1 and −1, one has
+
+    R(1+2^c w) ≤ 496611/20000.
+
+Together with the additional bit theorem this leaves only
+**w=1 and w=−1** for c≥12. Here c is finite throughout.
+The second shift below works for every finite position of
+the first change in w after sign normalization. No passage
+to a limit in the exponent is used.
+
+### Two shifts and their carries
+
+In the linked decomposition T=s+t+2^c y, normalize the
+high part by setting (Y,W)=(y,w) for w≡1 modulo 8 and
+(Y,W)=(−1−y,−w) otherwise. Set η=w₁. The bit inserted
+in t is ((Y+Wk) mod 2) xor η. After removing this bit
+in the original coordinates, the normalized high value is
+floor((Y+Wk)/2) since complementation commutes with shifting.
+
+Write W=1+2^m v, m≥3 finite, v odd. Decompose
+
+    Y = σ+x+2^m z,    σ in {0,1},    0≤x<2^m.
+
+We may start at σ=0. At each branch use
+
+    σ′ = floor((σ+x₀+k)/2),
+    x′ = floor(x/2)+2^(m−1) ((z+k) mod 2),
+    z′ = floor((z+vk)/2).
+
+These give the shifted Y exactly. In particular v odd is
+essential to the shared prediction of the top bit of x′.
+
+For the first register use D=9, L=6, with a,u,h as in the
+additional bit theorem. Store ℓ=t_(c−1) xor η. For the second
+register store d=σ+x₀ in {0,1,2} and A=x₁. The four branches
+at a state use three common guesses
+
+    b=t₉,    μ=x₂,    f=x_(m−1) xor z₀.
+
+With e=d mod 2 the additional bit theorem's low update and
+incoming pattern still apply. Replace its high update by
+
+    ℓ′=e xor k,    d′=floor((d+k)/2)+A,    A′=μ.
+
+The triple (A,d,ℓ) has 12 possibilities and is stored as
+2(3A+d)+ℓ. Under complementation Y goes to W−1−Y, so we can
+use (1−σ,2^m−1−x,v−1−z). This replaces the triple by
+(1−A,2−d,1−ℓ) and complements all three guesses. It flips f
+because v−1 is even. Exchanging the first two linear slots
+preserves the whole update.
+
+### The second weight
+
+Use the 64 first-register weights from [DoubleShift](check_double_shift.cpp).
+Multiply the first window product by
+
+    ∏_(2≤j<m) α^(x_j xor x_(j−1)),    α=995/1000.
+
+The ratio of the new second product to the old one is
+α^(f xor k) / α^(A xor μ). This holds also at m=3. Neither
+the possible overlap of predicted digits nor constraints on
+their past can invalidate a bound checked at all eight triples.
+Both products are positive with a lower bound for fixed c,m.
+The prefactor in the convexity induction may depend on c,m.
+The rate bound does not.
+
+Write B_in,B_out for the first weights on the arriving and
+departing patterns, respectively. Use the preceding matrix
+test with the replacements
+
+    B_in  ↦ ceil(B_in α^(f xor k)),
+    B_out ↦ floor(B_out α^(A xor μ)).
+
+Round the departing weight down before applying the floor
+for the 496611/20000 rate. All adjusted weights are at most
+10⁷. Upward interpolation and substitution preserve positive
+semidefinite order, so these roundings strengthen the test
+and the prior arithmetic bounds apply. The trial combines
+the two choices of f first, followed by μ and then b.
+
+The trial used 64 sweeps at 16 rays and eight sweeps at 64 rays.
+All 122,880·2,080 = 255,590,400 matrices passed positivity.
+All **2,044,723,200 integer comparisons** passed. The
+[independent state checks](check_double_states.py) verify
+1,966,080 packed branches, 15,872 second-register transitions
+and 346,752 first-register transitions. On an eight-ray
+test table the [independent expansion](check_double_sample.cpp)
+uses actual targets at c=17, m=4, v=1. All 35,389,440
+comparisons matched, including 179,711 positive cases.
+
+### What remains at exact w
+
+At w=±1 the normalized multiplier is exactly one. The odd
+v required by the second weight does not exist. In fact we
+can work at T=0 using the [uniform factor two](reverse.md#reduction-to-four-upper-bounds)
+between the zero-target and maximal sums. For w=1 take
+(s,t,y)=(0,0,0). For w=−1 take (1,2^c−1,−1). Both start at
+Y=0 and both branches keep Y=0, so e=0 is fixed and ℓ′=k.
+This simplifies the remaining operator. The [obstruction](linked_obstruction.md)
+still applies to the earlier weights even with this simplification.
+
 ## Reproduction and handoff
 
 ```sh
@@ -501,6 +624,11 @@ g++ -std=c++17 -O3 -march=native -fopenmp check_extra.cpp -o /tmp/extra10
 g++ -std=c++17 -O3 -march=native -fopenmp check_extra_sample.cpp -o /tmp/extra_sample10
 g++ -std=c++17 -O3 -march=native -fopenmp check_high.cpp -o /tmp/high10
 g++ -std=c++17 -O3 -march=native -fopenmp check_high_sample.cpp -o /tmp/expandedhigh10
+g++ -std=c++17 -O3 -march=native -fopenmp check_double_shift.cpp -o /tmp/double62
+g++ -std=c++17 -O3 -march=native -fopenmp check_double_sample.cpp -o /tmp/ds_sample10
+python3 check_double_states.py
+OMP_NUM_THREADS=1 /tmp/ds_sample10
+OMP_NUM_THREADS=4 /tmp/double62
 python3 check_high_states.py
 for j in 3 4 5 6
 do
@@ -540,19 +668,16 @@ depth four.
 To complete the comparison, either prove a uniform rate cap
 below 7474/301 on all remaining slopes or find a competing
 slope. Even 24.83055 would suffice with the improved lower
-bound. Only the classes ±1 modulo 4,096 remain. For a nontrivial
-ratio, choose the sign to write r=1+2^c w with w odd and
-finite c≥12. By the [additional bit](#an-additional-bit-separates-two-infinite-families)
-and [longer register](#four-more-depths-in-the-high-register)
-theorems, only w≡±1 modulo 128 still requires a bound. The
-[linked obstruction](linked_obstruction.md)
+bound. By the [two-delay theorem](#two-arbitrary-finite-delays),
+the remaining cases are exactly the signed ratios r=1±2^c
+with finite c≥12. The [linked obstruction](linked_obstruction.md)
 rules out unrestricted predictions with the previous weights.
 The [high-bit argument](linked_obstruction.md#why-more-high-bits-alone-cannot-finish-the-comparison)
 extends the obstruction to the weights in Extra on both
-remaining classes, even on arbitrarily fine meshes. The [replacement weights](linked_obstruction.md#a-replacement-that-handles-constant-b)
+remaining sequences, even on arbitrarily fine meshes. The [replacement weights](linked_obstruction.md#a-replacement-that-handles-constant-b)
 handle constant b with both z predictions available. A separate
 [fourth moment estimate](linked_obstruction.md#a-bound-for-actual-paths)
 bounds the rate below 24.8 on actual paths with at most N/10
 changes or at most N/10 repetitions of b. The remaining task
 is to bound the sum over paths in the middle range for these
-two classes of w.
+two values of w.
