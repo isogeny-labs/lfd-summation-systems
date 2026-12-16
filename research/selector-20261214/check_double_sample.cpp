@@ -118,7 +118,9 @@ void compare(int a,int u,int h,int slot,int b,int choice,int p,Wide lhs,Wide rhs
     I weight=weights[label(t,D)];
     if(change(U,J2)) weight-=(weight*loss+base-1)/base;
     // Independently round the rational target by subtracting a ceiling.
-#if defined(SELECTOR_EIGHTEENTH)
+#if defined(SELECTOR_NINETEENTH)
+    constexpr I scale=10000*2583,delta=scale-248162*104;
+#elif defined(SELECTOR_EIGHTEENTH)
     constexpr I scale=10000*2583,delta=scale-248169*104;
 #elif defined(SELECTOR_FOURTEENTH)
     constexpr I scale=10000*2583,delta=scale-248212*104;

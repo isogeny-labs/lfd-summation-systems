@@ -175,7 +175,11 @@ int main() {
     coarse.iterate(g,64,false);
     auto f=op.refine(coarse,g);
     vector<Real>().swap(g);
+#ifdef SELECTOR_NINETEENTH
+    op.iterate(f,76,true);
+#else
     op.iterate(f,52,true);
+#endif
     op.check(f);
 }
 #endif

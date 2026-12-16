@@ -63,7 +63,8 @@ Finally the [sparse comparisons](sparse_endpoint.md) give
 
 This proves all three restricted ranks and the indicated gaps.
 The [finite model predictions](finite19.md) concern different
-scores. The remaining family requires a separate comparison.
+scores. The [two-shift comparison](full_twenty_first.md) now covers
+the remaining family and strengthens the gap at rank 18.
 
 ## A finer test at 63
 

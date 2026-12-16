@@ -94,8 +94,9 @@ Only the endpoint odd part 1 remains. This forces B=Λ.
 
 The [new 208-ray bound](retuned208.md) proves R(129)>Λ.
 Consequently the nineteenth minimum exists, with finite
-multiplicity and a uniform positive gap. Its winners
-remain unidentified. The [individual comparisons](endpoint129.md)
+multiplicity and a uniform positive gap. The [next theorem](full_twenty_first.md)
+identifies the unique winners at ranks 19–21 and sharpens
+the rank-18 gap. The [individual comparisons](endpoint129.md)
 prove that 1025/1024 is the unique next winner among
 the two exact families after the first eighteen, followed
 by 129/128. Hence 129/128 is at best twentieth on the full

@@ -1,4 +1,4 @@
-"""Check the residual families and the new gap ratios at h=2."""
+"""Check the full partition and the new gap ratios at h=2."""
 
 from collections import Counter
 from fractions import Fraction as F
@@ -47,7 +47,7 @@ def residues():
     bad = {r for r, cost in delayed.items() if cost > CAP}
     require(not bad)
     print(len(ordinary), "ordinary and", len(delayed)-len(bad), "delayed classes at cap")
-    print("delayed exceptions", Counter(expected[r] for r in bad))
+    require(len(ordinary)+len(delayed)+len(pending) == 2048)
 
 
 def high():
@@ -71,6 +71,12 @@ def high():
         require(states*rays*(rays+1)//2 == size)
         checks += 4*size
     require(checks == 525762560)
+    states = 32*10*32*12
+    entries = states*64*65//2
+    require(states == 122880 and entries == 255590400 and 8*entries == 2044723200)
+    require(10**7*248162*104 == 258088480000000 < 2**48)
+    require(248162*104 < 10000*2583)
+    print(8*entries, "two-shift comparisons")
     print(classes, checks, "new high comparisons")
 
 
@@ -84,8 +90,13 @@ def gaps():
     require(513*1792*1793//2 == 824148864)
     require(512*4342*4343//2 == 4827470336)
     require(24815834 < 24816100 and F(248162440, CAP*10) == F(6204061, 6204050))
-    for num, den in ((248163505, 248163001), (248162788, 248162656), (248162440, CAP*10)):
-        print("restricted gap ratio", F(num, den))
+    ratios = (lower127/F(248163721, 10**7), F(248163505, 248163001),
+              F(248162788, 248162656), F(248162440, CAP*10))
+    require(ratios == (F(2060060000000, 2060007048021), F(248163505, 248163001),
+                       F(62040697, 62040664), F(6204061, 6204050)))
+    for rank, ratio in enumerate(ratios, 18):
+        require(ratio > 1)
+        print(rank, "gap ratio", ratio)
 
 
 if __name__ == "__main__":

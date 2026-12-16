@@ -40,7 +40,8 @@ missed five keys. Four of them appear by 16383.
 | 1025 | 43 | 48 |
 | 129 | 59 | 77 |
 
-The last three rows give the candidate centers for comparison.
+The last three rows give the [infinite-depth winners](full_twenty_first.md)
+at ranks 21, 19 and 20 respectively.
 
 ## The last class
 
