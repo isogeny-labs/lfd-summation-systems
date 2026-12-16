@@ -16,7 +16,7 @@ the first eight satisfies
 Indeed the rate R on odd parts satisfies R(p/q)=G 2^(−d(p/q)).
 The new comparison gives
 
-    149/6 < 4967/200 < R(7) < 2583/104 < 8966/361 < R(43) < 2285/92.
+    149/6 < 4967/200 < 1366/55 < R(7) < 2583/104 < 8966/361 < R(43) < 2285/92.
 
 All other rates in the finite set outside the first seven
 are below 149/6 by the row tests below. The gap follows from
@@ -53,7 +53,7 @@ signed 128-bit integers.
 ## Separating the overlapping intervals
 
 The [adaptive column comparison](check_close.cpp) gives
-R(7)<2583/104 and R(43)>8966/361. It uses the same linear
+1366/55<R(7)<2583/104 and R(43)>8966/361. It uses the same linear
 column recurrence B but changes the mesh and stores fewer
 entries by symmetry.
 
@@ -110,18 +110,24 @@ code never assumes an index order on the appended preimages.
 ### Final checks and arithmetic
 
 The candidates start with 48 iterations at scale S=10⁸. At
-43 perform twelve [correction sweeps](sixth_slope.md#a-lower-comparison-with-local-corrections)
-with P=6383 f, D=257 Bf−P, unit 10⁸ and a three-unit allowance
-on each requested cut. This higher trial threshold gives slack
-for rounding. An attempted final comparison at 6383/257 still
-failed after 60 sweeps. That failure describes a trial table
-only. The accepted lower test uses 8966/361.
+each p perform twelve [correction sweeps](sixth_slope.md#a-lower-comparison-with-local-corrections)
+with unit 10⁸ and a three-unit allowance on each requested cut.
+At p=7 first check the upper inequality, then take P=2583 f
+and D=104 Bf−P. At p=43 use P=6383 f and D=257 Bf−P.
+
+These trial thresholds give slack for rounding. The pilot at 7
+still had 11,517,293 failed trial comparisons at the start of
+the last sweep. Indeed the upper certificate rules out that
+trial threshold as a strict lower bound. At 43 an attempted final
+comparison at 6383/257 failed after 60 sweeps. A failure on a
+particular table by itself gives no rate bound.
 
 The independent final pass checks every stored candidate form
 positive definite and compares on all (p+1)/2 targets and
-2,490·2,491/2 unordered pairs. It verifies 2583 f−104 Bf
-positive definite in 12,405,180 comparisons for 7 and
-361 Bf−8966 f positive definite in 68,228,490 comparisons for 43.
+2,490·2,491/2 unordered pairs. At 7 it verifies positivity of
+2583 f−104 Bf before correction and 55 Bf−1366 f after correction,
+with 12,405,180 comparisons each. At 43 it verifies positivity
+of 361 Bf−8966 f in 68,228,490 comparisons.
 The common denominator m² is cleared on both sides.
 
 The edge sums in the parent and child slots are checked to be
@@ -226,16 +232,155 @@ These ordinary and delayed families account for 790 and 232
 of the 1,024 odd residues modulo 2,048, including the centers
 in their respective families. The remaining two are ±1 modulo 2,048.
 
+The largest integer bound printed by the three adaptive commands
+is 24836334/10⁶. Since this is smaller than 1366/55, the same
+runs put the rates of every covered deviation below R(7).
+Here a deviation excludes the exact centers in the delayed
+families. This sharper observation uses the actual reported
+bounds. The 24.836538 cutoff alone would be insufficient.
+
+## A matrix comparison for every finite delay at 1
+
+Choose the sign so that r=1+2^c w for odd w and finite c≥11.
+Use the [linked predictions](seventh_slope.md#linked-predictions-for-every-finite-delay-c9)
+with D=10 and L=6. In T=s+t+2^c y take 0≤s≤2, 0≤t<2^c.
+Every target has such a decomposition, for instance with s=0.
+If δ_j=t_j xor t_(j−1), let P_j store δ_j through δ_(j−5)
+in order from low to high bits. Store
+
+    a=floor(t/16) mod 64,   u=s+(t mod 16),    h=P_(c−1) mod 32,
+    e=y₀ xor w₁,            l=t_(c−1) xor w₁.
+
+For each common choice b=t₁₀ and z=y₁ xor w₁, use four branches
+i,k with
+
+    j=(u+i+k) mod 2,             Δ=k xor e xor l,
+    u'=(u−i+j+k)/2+8(a mod 2),  a'=floor(a/2)+32b,
+    h'=(2h+Δ) mod 32,           e'=z xor (e k),   l'=e xor k.
+
+Indeed s'=(s+t₀−i+j+k)/2 lies in [0,2] by parity. Shift t
+down, inserting y₀ xor k at the top, and remove the low bit of
+y+wk to obtain y'. The carry from y₀+k contributes y₀ k to
+the new low bit of y'. This gives the claimed e' and preserves
+the target recurrence. Use the 64 weights W in
+[`Transfer`](check_linked_quadratic.cpp) and put
+
+    V(t) = ∏_(10≤j<c) (W[P_j]/10⁷).
+
+The shift drops P₁₀, determined by the seven bits of a+64b,
+and adds 2h+Δ. Consequently V(t')/V(t)=W[2h+Δ]/W[P₁₀].
+This holds even at c=11 when the product has one factor.
+Overlapping windows merely restrict the choices of b,z, so
+checking all four choices covers every possible target.
+
+### A quadratic form on the entire third slot
+
+Use the two symmetries from the [seventh proof](seventh_slope.md#two-symmetries).
+In the coordinates X,JY,Z the first two digits are i,1−j.
+Swapping those two slots and taking (i,j) to (1−j,1−i)
+preserves the child and both weights. Complementation acts by
+
+    (a,u,h,e,l) ↦ (63−a,17−u,h,e,1−l),   (b,z) ↦ (1−b,z xor e).
+
+It applies J to all three columns. Store only a<32 and unordered
+pairs of linear rays. For b=1 complement the child, negate both
+output ray indices modulo 96, and exchange the diagonal entries
+of its matrix before substituting A_k. Sorting the indices at
+each lookup implements the exchange symmetry. Exact interpolation
+respects both symmetries since J exchanges A₀ and A₁ by conjugation
+and permutes the normalized rays up to sign.
+
+Let H be a table of positive definite symmetric 2×2 matrices on
+these states and ray pairs. Let P_(i,1−j) interpolate the first
+two slots of the child table at the transformed rays. For each
+choice of b,z at every stored entry test
+
+    Σ_(i,k) W[2h+Δ] A_kᵀ (P_(i,1−j) H_child) A_k
+        ≺ ρ W[P₁₀] H_parent.
+
+Here ≺ means the difference is positive definite. The same
+inequalities then hold on the full table. The use of a matrix
+keeps the third column Z arbitrary. In particular no sampling of
+its direction is needed.
+
+For fixed c the minimum of V is positive. At depth zero finiteness
+and positive definiteness give a constant C such that the
+[exact column sum](reverse.md#the-exact-recurrence) on every
+linear ray pair is bounded by C V(t) ZᵀH Z. At depth n the
+bound acquires a factor ρ^n. To prove the induction step, apply
+separate convexity and homogeneity of the exact child sum in
+the linear slots, use the previous bound at the rays, and apply
+the displayed inequality with the actual b,z. The table itself
+needs no convexity. Both basis directions occur up to scaling.
+Thus the Frobenius sum has the same growth bound and R(r)≤ρ.
+The constant C may depend on c, while ρ is independent of c.
+
+### Exact arithmetic
+
+The [adaptive stencils](check_adaptive.cpp) round nonnegative
+coefficients upward to multiples of 1/Q, Q=2²⁵. Increasing them
+preserves the matrix upper bound by positive definiteness.
+Interpolate the second slot, then the first. At each blend
+truncate all three signed entries towards zero and add 2 to
+both diagonal entries. Each truncation error has absolute row
+sums less than 2, so the result dominates the exact blend.
+Nonnegative combinations and congruence preserve this order.
+It suffices to check the rounded inequalities at stored entries
+even if the rounding breaks symmetry.
+
+With B=4·10⁷ the input entries have magnitude ≤B. The stencil
+sums are ≤3Q, so the two blend bounds are 3B+2 and 9B+8.
+Each substitution by A_k costs at most a factor four in absolute
+entry size. For ρ=2583/104, clearing the denominator gives the
+signed entry bound
+
+    10⁷ (2583 B + 104·16·(9B+8)) = 7023600133120000000 < 2⁶³.
+
+The blend numerators also fit in signed 64 bits. Positivity
+compares the product of the diagonal entries with the square of
+the mixed entry in signed 128 bits and checks the leading entry
+is positive.
+
+### Results
+
+The pilot starts with diagonal entries 1 and mixed entry
+−0.4384471872. It runs 64 sweeps on 16 rays, interpolates to
+96 rays, then runs up to 44 sweeps. Every fourth sweep it
+can stop if a sample falls below 24.83632. At each step it
+combines two competing forms by adding the positive part of
+their difference in a fixed metric to the second form. This
+is only a heuristic for proposing entries. Neither this step
+nor the choice of weights enters the exact acceptance rule.
+
+After normalization and truncation the verifier checks all
+73,728·4,656=343,277,568 matrices positive definite. It then
+tests all four choices per entry. Of 1,373,110,272 comparisons,
+370,696,400 missed ρ=2583/104 after 44 sweeps in the reference
+run. Each miss passed at **ρ=1565/63**. The other comparisons
+already pass at the smaller threshold and H is positive definite.
+The same arithmetic bounds hold since both coefficients decrease.
+This proves R(1+2^c w)≤1565/63 uniformly in c≥11 and odd w.
+A failed trial at 2583/104 supplies no lower bound.
+
+**Consequence for the seventh minimum.** Outside the first
+seven centers all other rates are below 1565/63 or bounded
+by it, including R(43)<2285/92<1565/63. Hence the exponent
+gap in the [seventh theorem](seventh_slope.md) can be increased
+to log₂(133056/133025), using (2112/85)/(1565/63).
+
 ## Finite examples and handoff
 
 Use a C++17 compiler supporting signed 128-bit integers and
-Python 3.9 or later. OpenMP is optional.
+Python 3.9 or later. OpenMP is optional. Allow 9 GiB of memory
+for the full matrix check alone.
 
 ```sh
 g++ -std=c++17 -O3 check_column_order.cpp -o /tmp/check_column_order
 g++ -std=c++17 -O3 -march=native -fopenmp check_minimizer.cpp -o /tmp/check_minimizer
 g++ -std=c++17 -O3 -march=native -fopenmp check_close.cpp -o /tmp/check_close
 g++ -std=c++17 -O3 -march=native -fopenmp check_adaptive.cpp -o /tmp/check_adaptive
+g++ -std=c++17 -O3 -march=native -fopenmp check_linked_quadratic.cpp -o /tmp/check_linked_quadratic
+g++ -std=c++17 -O3 -fopenmp check_quadratic_sample.cpp -o /tmp/check_quadratic_sample
 /tmp/check_column_order --eighth
 OMP_NUM_THREADS=4 /tmp/check_close
 python3 check_close_states.py
@@ -245,6 +390,8 @@ python3 check_eighth_classes.py
 OMP_NUM_THREADS=3 /tmp/check_adaptive --eighth-base
 OMP_NUM_THREADS=3 /tmp/check_adaptive --eighth-three
 OMP_NUM_THREADS=1 /tmp/check_adaptive --eighth-lifts
+OMP_NUM_THREADS=1 /tmp/check_quadratic_sample
+OMP_NUM_THREADS=4 /tmp/check_linked_quadratic
 ```
 
 The [finite checks](check_eighth_states.py) compare depth-16
@@ -274,9 +421,20 @@ tests above establish the ordering at infinite depth.
 The [class checks](check_eighth_classes.py) partition all
 odd residues modulo 2,048. They test 1,184,256 raw transitions
 for the nine delayed families in the table. They also check the
-proposed D=10, L=6 linked shift at 1 on 6,094,848 examples
+D=10, L=6 linked shift at 1 on 6,094,848 examples
 using c=11 through 15. This last check establishes consistency
 of the transitions on these examples only.
+
+The [expanded check](check_quadratic_sample.cpp) independently
+reconstructs the signed-square geometry for 8, 16 and 96 rays,
+checking 240 image stencils including reflection and rounding.
+It expands an eight-ray table into the original coordinates at
+c=18, w=1, computes the substitutions on three vectors, and
+checks the rounded blends against rational interpolation.
+All 10,616,832 comparisons on the random test table matched
+the packed implementation, including 53,748 positives and
+10,563,084 failures. This checks the implementation on both
+sides of the test.
 
 The exponent gap above 43/32 now holds on the open octave
 outside the listed exceptions, except possibly when the odd

@@ -75,7 +75,6 @@ vector<int> grid() {
 template<int p> struct Probe {
     static_assert(p==7 || p==43);
     static constexpr int half=(p+1)/2;
-    static constexpr int num=p==7 ? 2583 : 8966, den=p==7 ? 104 : 361;
     vector<int> t=grid();
     int n=int(t.size()), pairs=n*(n+1)/2;
     vector<array<Edge,3>> rows;
@@ -163,6 +162,7 @@ template<int p> struct Probe {
         // Seek slack by using a slightly higher threshold for the pilot.
         // No assumption about convergence is needed for verify().
         constexpr Int unit=100000000;
+        constexpr int pilot_num=p==7 ? 2583 : 6383, pilot_den=p==7 ? 104 : 257;
         int r=int(rows.size());
         for(int sweep=0;sweep<12;++sweep) {
             vector<Int> cuts(f.size());
@@ -170,7 +170,7 @@ template<int p> struct Probe {
             #pragma omp parallel for reduction(+:failures) reduction(max:peak) schedule(dynamic)
             for(int c=0;c<half;++c) for(int y=0;y<r;++y) for(int x=0;x<=y;++x) {
                 Edge X=rows[x][2],Y=rows[y][2];
-                Form base=eval(c,X,Y)*6383,diff=step(c,x,y)*257-base;
+                Form base=eval(c,X,Y)*pilot_num,diff=step(c,x,y)*pilot_den-base;
                 if(diff.positive()) continue;
                 ++failures;
                 Int lo=0,hi=unit/2;
@@ -202,7 +202,10 @@ template<int p> struct Probe {
     }
     // The edge sums for the parent and images are at most 2m and 4m.
     // (4*8966+256*361)*m*m*scale < 2^63, also covering trial cuts.
-    void verify() const {
+    void verify(bool lower) const {
+        if(!lower && p!=7) throw logic_error("upper comparison only for 7");
+        int num=p==43 ? 8966 : (lower ? 1366 : 2583);
+        int den=p==43 ? 361 : (lower ? 55 : 104);
         for(Form z:f)
             if(!z.positive() || max({z.a,z.b,-z.b,z.c})>scale) throw logic_error("candidate");
         int r=int(rows.size());
@@ -210,19 +213,21 @@ template<int p> struct Probe {
         #pragma omp parallel for reduction(+:good) schedule(dynamic)
         for(int c=0;c<half;++c) for(int y=0;y<r;++y) for(int x=0;x<=y;++x) {
             Form child=step(c,x,y), parent=eval(c,rows[x][2],rows[y][2]);
-            if((p==7 ? parent*num-child*den : child*den-parent*num).positive()) ++good;
+            if((lower ? child*den-parent*num : parent*num-child*den).positive()) ++good;
         }
         if(good!=1LL*half*r*(r+1)/2) throw logic_error("comparison");
-        cout<<"R("<<p<<(p==7 ? ") < " : ") > ")<<num<<"/"<<den<<", "<<n<<" rays, "<<r<<" refined, "<<good<<" checks"<<endl;
+        cout<<"R("<<p<<(lower ? ") > " : ") < ")<<num<<"/"<<den<<", "<<n<<" rays, "<<r<<" refined, "<<good<<" checks"<<endl;
     }
 };
 
 int main() {
     Probe<7> small;
     small.trial();
-    small.verify();
+    small.verify(false);
+    small.correct();
+    small.verify(true);
     Probe<43> op;
     op.trial();
     op.correct();
-    op.verify();
+    op.verify(true);
 }
