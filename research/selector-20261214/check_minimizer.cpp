@@ -33,7 +33,7 @@ struct Form {
 struct Ray { int x,y; };
 struct Weights { int i,j,u,v; };
 struct Edge { int next,i,j,k; };
-enum class Test { OneLower, ThreeLower, ThreeUpper, FiveBoth, FiveUpper, OtherUpper, ElevenBoth, FourthUpper, FifthUpper, SeventhUpper };
+enum class Test { OneLower, ThreeLower, ThreeUpper, FiveBoth, FiveUpper, OtherUpper, ElevenBoth, FourthUpper, FifthUpper, SeventhUpper, EighthUpper };
 struct Mesh {
     Test test;
     int n, count, zero;
@@ -56,8 +56,11 @@ struct Mesh {
 
     Mesh(int p, int q, int mesh, Test mode):test(mode),n(mesh),count(4*n),zero(q-1),
         scale(100000000),edges(p+2*q-1) {
-        if (test==Test::SeventhUpper) {
-            if (n>48) throw std::logic_error("seventh upper mesh");
+        if (test==Test::EighthUpper) {
+            if(n>48) throw std::logic_error("eighth upper mesh");
+            scale=n<=8 ? 3000000000000LL : n<=24 ? 300000000000LL : 30000000000LL;
+        } else if (test==Test::SeventhUpper) {
+            if (n>48) throw std::logic_error("small-pair upper mesh");
             scale=n<=8 ? 100000000000 : n<=24 ? 10000000000 : 1000000000;
         } else if (test==Test::FifthUpper) {
             scale=n<=16 ? 100000000000 : n<=32 ? 10000000000 : 100000000;
@@ -106,6 +109,7 @@ struct Mesh {
     // Lower tests have entries bounded by (200*72+4983)*(6*160)^2*10^8 < 2^61.
     // Upper tests use at most (20*72+499)*(6*16)^2*10^11 < 2^61.
     // FifthUpper uses the same bound, reducing the scale at 24 and 96.
+    // EighthUpper: (6*72+149)*(6*8)^2*3*10^12 < 2^62.
     // SeventhUpper: (200*72+4969)*(6*8)^2*10^11 < 2^62,
     // with smaller scales at larger radii.
     // FourthUpper uses at most (50*72+1243)*(6*16)^2*10^11 < 2^62.
@@ -160,6 +164,7 @@ struct Mesh {
                         if (!(rhs*4951 + lhs*(-199)).positive()) return false;
                         diff=lhs*23 + rhs*(-572);
                         break;
+                    case Test::EighthUpper: diff=rhs*149 + lhs*(-6); break;
                     case Test::SeventhUpper: diff=rhs*4969 + lhs*(-200); break;
                     case Test::FifthUpper: diff=rhs*497 + lhs*(-20); break;
                     case Test::FourthUpper: diff=rhs*1243 + lhs*(-50); break;
@@ -217,11 +222,36 @@ int small_pairs(bool seventh) {
     return 0;
 }
 
+int eighth_pairs() {
+    int checked=0;
+#ifdef _OPENMP
+    #pragma omp parallel for reduction(+:checked) schedule(dynamic)
+#endif
+    for (int p=1;p<=63;p+=2) for (int q=1;q<=63;q+=2) {
+        if (std::gcd(p,q)!=1) continue;
+        // Seven previous centers and the two column comparisons.
+        if (q==1 && (p==1 || p==3 || p==5 || p==7 || p==11 ||
+                     p==15 || p==17 || p==21 || p==43)) continue;
+        for (int n:{8,12,24,48}) {
+            Mesh mesh(p,q,n,Test::EighthUpper);
+            if (mesh.verify(mesh.candidate(48))) {
+                ++checked;
+                break;
+            }
+            if (n==48) std::cerr<<"failed "<<p<<"/"<<q<<" at mesh "<<n<<"\n";
+        }
+    }
+    if (checked!=816) return 1;
+    std::cout<<checked<<" other odd pairs below 149/6\n";
+    return 0;
+}
+
 int main(int argc,char** argv) {
+    if (argc==2 && std::string(argv[1])=="--eighth") return eighth_pairs();
     if (argc==2 && std::string(argv[1])=="--seventh") return small_pairs(true);
     if (argc==2 && std::string(argv[1])=="--fifth") return small_pairs(false);
     if (argc==2 && std::string(argv[1])=="--fourth") return fourth();
-    if (argc!=1) throw std::logic_error("expected no arguments, --fourth, --fifth or --seventh");
+    if (argc!=1) throw std::logic_error("expected no arguments, --fourth, --fifth, --seventh or --eighth");
     Mesh lower(3,1,160,Test::ThreeLower);
     if (!lower.verify(lower.candidate(48))) {
         std::cerr<<"failed 3/1 lower bound\n";

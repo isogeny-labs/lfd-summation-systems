@@ -30,7 +30,7 @@ struct Form {
 struct Edge {int l,r; Int u,v;};
 
 void verify(int p,int m,int num,int den,bool lower) {
-    if ((p!=15 && p!=17 && p!=21) || m<1 || m>240 || num<1 || num>5000 || den<1 || den>200)
+    if ((p!=7 && p!=43 && p!=15 && p!=17 && p!=21) || m<1 || m>240 || num<1 || num>6400 || den<1 || den>260)
         throw std::logic_error("parameters");
     int n=4*m, size=n*n;
     auto edge=[=](int x,int y) {
@@ -76,7 +76,7 @@ void verify(int p,int m,int num,int den,bool lower) {
 
     // Bound before the comparison: four triples, factor at most four
     // in push, interpolation weights summing to at most (6m)^2.
-    // (200*16+5000)*(6*240)^2*scale < 2^61.
+    // (260*16+6400)*(6*240)^2*scale < 2^61.
     for (int it=0;it<48;++it) {
         Int top=0;
         for (int t=0;t<=p/2;++t) for (int x=0;x<n;++x) for (int y=0;y<n;++y) {
@@ -96,9 +96,9 @@ void verify(int p,int m,int num,int den,bool lower) {
     }
     for (auto z:f) if (!z.positive()) throw std::logic_error("candidate");
     int count=int(rows.size());
-    // For the lower tests at 15 and 17, reduce the vertex forms near each failed lower
+    // For the corrected lower tests, reduce the vertex forms near each failed lower
     // comparison. The final independent test below checks every cone.
-    if (lower && (p==15 || p==17)) {
+    if (lower && (p==7 || p==43 || p==15 || p==17)) {
         constexpr Int unit=10000000;
         for (int sweep=0;sweep<52;++sweep) {
             std::vector<Int> cuts(f.size());
@@ -149,13 +149,20 @@ void verify(int p,int m,int num,int den,bool lower) {
 }
 
 int main(int argc,char** argv) {
+    if (argc==2 && std::string(argv[1])=="--eighth") {
+        verify(7,216,6383,257,false);
+        verify(7,96,4967,200,true);
+        verify(43,96,2285,92,false);
+        verify(43,96,4967,200,true);
+        return 0;
+    }
     if (argc==2 && std::string(argv[1])=="--seventh") {
         verify(17,96,1963,79,false);
         verify(17,144,2112,85,true);
         return 0;
     }
     if (argc>2 || (argc==2 && std::string(argv[1])!="--sixth"))
-        throw std::logic_error("expected no arguments, --sixth or --seventh");
+        throw std::logic_error("expected no arguments, --sixth, --seventh or --eighth");
     verify(15,72,4921,198,false);
     if (argc==2) {
         verify(15,156,2187,88,true);
