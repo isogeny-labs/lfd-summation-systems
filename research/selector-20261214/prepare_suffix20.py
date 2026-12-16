@@ -1,4 +1,5 @@
-"""Check scalar error bounds and emit the ordered delay-20 word table."""
+"""Check scalar error bounds and emit the ordered delay-20 or delay-21 word table."""
+from argparse import ArgumentParser
 from fractions import Fraction as Q
 from itertools import product
 
@@ -15,11 +16,12 @@ def bounds():
     require(2**25*4*2**25 == 2**52)
     require(14000*(2**44 + 2*2**21) < 2**58)
     require(4098*128*8256*2 == 8661270528)
+    require(4098*256*8256*2 == 17322541056)
     require(Q(206006, 8301)/Q(24817, 1000) == Q(2482000, 2481999))
 
 
-def words():
-    for bits in product((0, 1), repeat=7):
+def words(length=7):
+    for bits in product((0, 1), repeat=length):
         g = word(bits)
         a = g[0][0]
         require(a > 0 and sum(abs(t) for row in g for t in row) < 4*a)
@@ -30,5 +32,8 @@ def words():
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--delay21", action="store_true")
+    args = parser.parse_args()
     bounds()
-    words()
+    words(8 if args.delay21 else 7)

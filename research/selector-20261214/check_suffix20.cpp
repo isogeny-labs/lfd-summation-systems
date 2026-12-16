@@ -1,4 +1,4 @@
-// Local signed differences at depth 12, all seven-bit words and both twists.
+// Local signed differences at depth 12, all seven- or eight-bit words and both twists.
 // Reuse the cycle verifier's variable numerator and fixed-point kernels.
 #include <limits>
 static_assert(std::numeric_limits<double>::radix==2 && std::numeric_limits<double>::digits>=53);
@@ -40,7 +40,11 @@ struct Engine{
         return out;
     }
 } eng[2];
+#ifdef SELECTOR_DELAY21
+constexpr int width=256;
+#else
 constexpr int width=128;
+#endif
 constexpr int low=24810000,high=24824000,span=high-low;
 alignas(64) double coef[144][width];
 void prep(const char* words){

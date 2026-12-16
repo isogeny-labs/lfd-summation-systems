@@ -5,6 +5,9 @@ At h=2 write η=24.8163719438 and δ=1+10⁻⁸. Then
     κ(1) < η,
     δ R(1±2^c) < 206006/8301 < R(127)   for c≥77320.
 
+The [common angular comparison](affine_cells.md) strengthens
+both bounds using the same candidate.
+
 The second inequality uses the [lower test at 127](quartic_grid.md#a-sharper-lower-test).
 For the upper bounds we reuse the [three-input grid](quartic_grid.md),
 including the same mesh, residual, 65,208 local states and

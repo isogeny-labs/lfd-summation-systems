@@ -67,7 +67,7 @@ def box(n):
 
 
 def boxes():
-    # Every excluded center has denominator 1 and numerator >= 2097151.
+    # Every excluded center has denominator 1 and numerator >= 4194303.
     require(box(8191) == sum(map(sum, census().values())) == 13600523)
     require(2*32767 < 2**16 and box(32767) == 217585349)
     require(primitive(32767) == 435156651)
@@ -76,9 +76,10 @@ def boxes():
     require(box(524285) == 55701461811 and primitive(262143) == 27850812569)
     require(box(1048573) == 222806983723 and primitive(524287) == 111403611235)
     require(box(2097149) == 891229037535 and primitive(1048575) == 445614686193)
-    for c, extra, size in ((17939, 1, 35837), (43727, 2, 87414), (77320, 3, 154601)):
-        require(2*(c-21)+extra == size)
-    print(box(2097149), "in the box,", primitive(1048575), "below sum 2097152")
+    require(box(4194301) == 3564919519941 and primitive(2097151) == 1782460188033)
+    for c, extra, size in ((12452, 1, 24861), (29181, 2, 58320), (49130, 3, 98219)):
+        require(2*(c-22)+extra == size)
+    print(box(4194301), "in the box,", primitive(2097151), "below sum 4194304")
 
 
 if __name__ == "__main__":
