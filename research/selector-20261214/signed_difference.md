@@ -19,8 +19,9 @@ parent fails the difference comparison after six steps. We
 make no assertion of minimality for nine.
 
 There is also a [finite agreement bound](#other-multipliers)
-for other odd multipliers. The identity of the thirteenth
-winner on the full octave remains open.
+for other odd multipliers. The [full-octave theorem](full_thirteenth.md)
+combines this exact-sign result with two more tests for the
+other multipliers.
 
 ## The table and the symmetry
 

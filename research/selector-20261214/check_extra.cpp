@@ -4,7 +4,11 @@
 #include "selector_cap.hpp"
 
 namespace {
+#ifdef SELECTOR_THIRTEENTH
+constexpr auto cap=select_cap({248301,10000,24.82994,64},96);
+#else
 constexpr auto cap=select_cap({248301,10000,24.82994,64});
+#endif
 struct Extra : Transfer {
     static constexpr int L=6, D=9, A=1<<L, H=A/2, n=1<<(D-L), S=n+2;
     static constexpr int states=H*S*H*8;

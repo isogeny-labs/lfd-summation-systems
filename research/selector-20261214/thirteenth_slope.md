@@ -1,4 +1,15 @@
-# A counterexample to 85/64 at h=2
+# The thirteenth distinct minimum at h=2
+
+**[Full-octave theorem](full_thirteenth.md).** The unique
+thirteenth minimizer is **31/16**. Every real slope a in [1,2]
+outside the first thirteen satisfies
+
+    d(a) > d(31/16) + log₂(4597200/4597127).
+
+The final proof combines the residue partition and center
+comparisons below with two linked tests and the signed
+endpoint bound. The earlier restricted results and limits
+of other methods are retained here.
 
 **85/64 cannot be the thirteenth distinct minimum.** In fact
 
@@ -17,8 +28,7 @@ has a uniform positive gap to the next larger exponents.
 The proof gives converging upper and lower bounds for its
 rate. The [height theorem](height_bound.md) gives an explicit
 finite search bound and a gap above that height. The bound
-is too large for direct enumeration. Whether 31/16 wins on
-the full octave remains open.
+is too large for direct enumeration. The final proof avoids this enumeration.
 
 **Finite set theorem.** On the 850,105 reduced positive odd
 pairs p,q≤2047 the thirteenth distinct minimum of the
@@ -104,8 +114,8 @@ multiplier differs from its limit. It reduces arbitrarily late
 deviations to eleven fixed-multiplier comparisons.
 The [twisted trace certificates](twisted_trace.md) settle
 all eleven. This gives a uniform strict gap for **all sufficiently
-late deviations**, with no height restriction. Intermediate
-delays remain open.
+late deviations**, with no height restriction. The [final proof](full_thirteenth.md) covers intermediate
+delays as well.
 
 ## Exact comparisons at 31 and 33
 
@@ -470,15 +480,9 @@ trace](twisted_trace.md#reproduction), [effective delay](effective_delays.md#rep
 [parent](signed_parent.md#reproduction) and
 [signed difference](signed_difference.md#reproduction) checks.
 
-**Remaining comparison.** Compare the compact set E in the
-[attainment theorem](attainment.md) with 31/16. The exact
-signs are settled. It suffices to check r=1+2^c w up to sign
-with w odd and 16≤c<230,000,000. Put
-d=max(v₂(w−1),v₂(w+1)). For c<5000 it suffices to take
-d<3000c+1,300,000. For c≥5000 take d<5000 by the
-[three-window bound](three_windows.md). From c=5504 apply
-the lattice test first. From c=1,900,000 only exact rational
-multipliers of bounded height can remain. These restrictions
-still permit infinitely many multipliers at small delays.
-The [height bound](height_bound.md) for winners is too large
-for direct enumeration.
+**Handoff.** The [final checks](full_thirteenth.md#reproduction)
+complete the octave. For a subsequent ranking, the largest
+unresolved competitors include 85 and 33. The 9929/400
+upper bound does not separate them, and it is above the
+present lower bound for 85. The two finite rankings do
+not settle this comparison.
