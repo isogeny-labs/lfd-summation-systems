@@ -1,17 +1,15 @@
-# The eighth distinct minimum through odd parts 63 at h=2
+# The eighth distinct minimum at h=2
 
-**Open question.** After the [seventh comparison](seventh_slope.md),
-does 43/32 give the next distinct minimum? Seek a uniform positive
-gap for every real 1<a<2 outside
-
-    {3/2,5/4,11/8,21/16,15/8,17/16,43/32}.
-
-**Finite-set theorem.** Among all 825 coprime positive odd pairs
-p,q≤63, normalized to [1,2) by powers of two, 43/32 is the
-unique eighth minimum. Every slope a in this set other than
-the first eight satisfies
+**Theorem.** For every real 1<a<2 outside
+{3/2,5/4,11/8,21/16,15/8,17/16,43/32},
 
     d(a) > d(43/32) + log₂(932464/932463).
+
+The [seventh comparison](seventh_slope.md) orders the first
+seven values, with {1,2} giving the first on the closed octave.
+This computer-assisted proof puts 43/32 eighth. Among the 825
+coprime positive odd pairs p,q≤63, normalized to [1,2) by powers
+of two, it also puts 7/4 ninth.
 
 Indeed the rate R on odd parts satisfies R(p/q)=G 2^(−d(p/q)).
 The new comparison gives
@@ -21,7 +19,7 @@ The new comparison gives
 All other rates in the finite set outside the first seven
 are below 149/6 by the row tests below. The gap follows from
 (8966/361)/(2583/104)=932464/932463. This also puts 7/4 ninth
-in this set. The global comparison is reduced to two odd residue classes below.
+in this set. The rest of the proof handles every other slope.
 
 ## Two-sided comparisons
 
@@ -344,23 +342,36 @@ is positive.
 ### Results
 
 The pilot starts with diagonal entries 1 and mixed entry
-−0.4384471872. It runs 64 sweeps on 16 rays, interpolates to
-96 rays, then runs up to 44 sweeps. Every fourth sweep it
-can stop if a sample falls below 24.83632. At each step it
+−0.4384471872. It runs 72 sweeps on 16 rays, interpolates to
+96 rays, then runs up to 56 sweeps. Every fourth fine sweep it
+can stop if a sample falls below 24.83627. At each step it
 combines two competing forms by adding the positive part of
-their difference in a fixed metric to the second form. This
-is only a heuristic for proposing entries. Neither this step
-nor the choice of weights enters the exact acceptance rule.
+their difference in a fixed metric to the second form. The
+verifier uses the listed integer weights directly. It makes no
+assumptions about how the weights or candidate matrices were
+obtained.
 
 After normalization and truncation the verifier checks all
 73,728·4,656=343,277,568 matrices positive definite. It then
-tests all four choices per entry. Of 1,373,110,272 comparisons,
-370,696,400 missed ρ=2583/104 after 44 sweeps in the reference
-run. Each miss passed at **ρ=1565/63**. The other comparisons
-already pass at the smaller threshold and H is positive definite.
-The same arithmetic bounds hold since both coefficients decrease.
-This proves R(1+2^c w)≤1565/63 uniformly in c≥11 and odd w.
-A failed trial at 2583/104 supplies no lower bound.
+tests all four choices per entry. **All 1,373,110,272 integer
+comparisons passed at ρ=2583/104** after 32 fine sweeps.
+This proves R(1+2^c w)≤2583/104 for every finite c≥11 and odd w.
+An earlier set of weights passed at 1565/63, but missed the
+tighter bound in 370,696,400 comparisons after 44 sweeps.
+The successful weights were calibrated on a 32-ray pilot.
+
+### Conclusion
+
+For a rational slope strictly inside the octave the odd parts
+give a positive ratio r≠1. The partition now covers all 1,024
+odd residues. In the delayed classes either the deviation is
+finite or the ratio equals the center up to sign. The exact
+centers still needed are 7 and 1/3. Their rates are below
+2583/104 by the finite tests. For an irrational slope d=1
+and G/2<24.8 by the [row estimate](neighborhoods.md#arbitrary-translates-and-rounding).
+Hence in every required case G 2^(−d(a))≤2583/104. Dividing
+the strict lower bound on R(43) by this quantity proves the
+claimed uniform gap.
 
 **Consequence for the seventh minimum.** Outside the first
 seven centers all other rates are below 1565/63 or bounded
@@ -432,14 +443,13 @@ It expands an eight-ray table into the original coordinates at
 c=18, w=1, computes the substitutions on three vectors, and
 checks the rounded blends against rational interpolation.
 All 10,616,832 comparisons on the random test table matched
-the packed implementation, including 53,748 positives and
-10,563,084 failures. This checks the implementation on both
+the packed implementation, including 53,760 positives and
+10,563,072 failures. This checks the implementation on both
 sides of the test.
 
-The exponent gap above 43/32 now holds on the open octave
-outside the listed exceptions, except possibly when the odd
-parts give r≡±1 modulo 2,048. For irrational slopes use d=1
-and G/2<24.8. For the remaining family the unresolved rate
-test is R(1+2^c w)≤2583/104 for every finite c≥11 and w odd.
-The shift must handle arbitrarily late deviations. A numerical
-iteration alone cannot establish this.
+For a ninth-place comparison the remaining issue is to move
+the linked bound strictly below 1366/55 with a uniform margin.
+The largest ordinary or other delayed bound, 24.836334, is
+already below this threshold. The sampled value 24.836168
+at the last fine sweep suggests retesting with a smaller cap.
+Only the exact matrix inequalities can certify that improvement.

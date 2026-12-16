@@ -69,14 +69,14 @@ void compare(int a,int u,int h,int slot,int b,int z,int p,Wide lhs,Wide rhs,bool
 struct Transfer {
     static constexpr int D=10, n=1<<(D-6), S=n+2, states=32*S*32*4;
     const vector<I> w={
-        10000000,9652543,9830567,9818908,9882612,9767198,9885838,9764011,
-        9943254,9707630,9894565,9755399,9932927,9717723,9893432,9756517,
-        9954042,9697110,9841498,9808002,9923438,9727015,9885394,9764449,
-        9955127,9696052,9844828,9804684,9926876,9723647,9881370,9768426,
-        9983733,9668271,9843619,9805888,9898718,9751307,9889657,9760241,
-        9959702,9691598,9873521,9776192,9928568,9721989,9880995,9768797,
-        9966619,9684872,9843291,9806215,9910685,9739532,9888818,9761069,
-        9958955,9692325,9858811,9790779,9926355,9724156,9876178,9773561};
+        10000000,9649456,9828623,9817709,9880936,9765731,9884589,9762122,
+        9942317,9705440,9894279,9752561,9932064,9715459,9892508,9754307,
+        9952542,9695469,9839178,9807177,9922845,9724485,9883363,9763332,
+        9954471,9693590,9842922,9803447,9926086,9721310,9879573,9767078,
+        9983364,9665536,9842603,9803765,9897163,9749719,9888638,9758124,
+        9959389,9688803,9872748,9773830,9927307,9720115,9879635,9767017,
+        9965750,9682619,9842298,9804068,9909677,9737407,9887544,9759204,
+        9958235,9689926,9857385,9789063,9925223,9722155,9874733,9771865};
     vector<int> ticks;
     int m,pairs;
     vector<Stencil> maps[2][2][2];
@@ -110,8 +110,8 @@ struct Transfer {
     void apply(const vector<T>& f, vector<Real>* trial) const {
         constexpr bool pilot=is_same_v<T,Real>;
         using V=conditional_t<pilot,Real,Wide>;
-        I failures=0,misses=0;
-        #pragma omp parallel for reduction(+:failures,misses)
+        I failures=0;
+        #pragma omp parallel for reduction(+:failures)
         for(int q=0;q<states/2;++q) {
             int slot=q%4,low=q/4%16,u=q/64%S,a=q/64/S;
             int e=slot/2,g=e^(slot%2);
@@ -157,10 +157,7 @@ struct Transfer {
 #ifdef SELECTOR_MATRIX_TEST
                                 compare(a,u,h,slot,b,z,p,lhs,rhs,positive(rhs+lhs*(-104)));
 #else
-                                if(!positive(rhs+lhs*(-104))) {
-                                    ++misses;
-                                    if(!positive(Wide{v.a,v.b,v.c}*(1565*den)+lhs*(-63))) ++failures;
-                                }
+                                if(!positive(rhs+lhs*(-104))) ++failures;
 #endif
                             }
                         }
@@ -168,12 +165,7 @@ struct Transfer {
                 }
             }
         }
-        if(misses) cout<<misses<<" missed 2583/104, "<<failures<<" missed 1565/63"<<endl;
         if(failures) throw logic_error("matrix upper bound");
-#ifndef SELECTOR_MATRIX_TEST
-        if constexpr(!pilot)
-            cout<<"verified upper rate "<<(misses ? "1565/63" : "2583/104")<<endl;
-#endif
     }
 
     vector<Real> refine(const Transfer& coarse,const vector<Real>& f) const {
@@ -210,7 +202,7 @@ struct Transfer {
                     peak=max(peak,12.5*(t+sqrt(max(0.,t*t-4*e))));
                 }
                 cout<<m<<" rays, trial "<<it<<" sampled "<<fixed<<peak<<endl;
-                if(final && peak<24.83632) return;
+                if(final && peak<24.83627) return;
             }
         }
     }
@@ -231,7 +223,7 @@ struct Transfer {
         }
         vector<Real>().swap(f);
         apply(h,nullptr);
-        cout<<states<<" states, "<<size()<<" entries, "<<4*size()<<" matrix comparisons"<<endl;
+        cout<<states<<" states, "<<size()<<" entries, "<<4*size()<<" comparisons below 2583/104"<<endl;
     }
 };
 }
@@ -240,11 +232,11 @@ struct Transfer {
 int main() {
     Transfer coarse({0,180,288,360,432,480,540,617,720});
     vector<Real> g(coarse.size(),Real{1,-0.4384471872f,1});
-    coarse.iterate(g,64,false);
+    coarse.iterate(g,72,false);
     Transfer op(nodes(96,false)[0]);
     auto f=op.refine(coarse,g);
     vector<Real>().swap(g);
-    op.iterate(f,44,true);
+    op.iterate(f,56,true);
     op.check(f);
 }
 #endif
