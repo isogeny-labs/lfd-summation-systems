@@ -1,0 +1,107 @@
+# Comparing 129 with the individual endpoint terms
+
+At h=2 put T=119837/4829, δ=1+10⁻⁸. We have
+
+    T < R(129) < 248164/10000,
+    δ R(2^c±1) < T   for c=9, 11≤c≤15 and c≥142901.
+
+The two exact signs at c=7 are 127 and 129 themselves.
+At c=8 both have higher rate than 129 by the
+[direct ordering](sixteenth_slope.md). The earlier
+positive delays give odd parts already ranked in the
+[first fifteen](fourteenth_slope.md). Thus only the
+following **285,772 individual comparisons** remain
+in the two sequences.
+
+    c=10 or 16≤c≤142900,    either sign.
+
+This is a sufficient finite list. The [center enclosures](center_enclosure.md)
+give a finite witness for each strict ordering, without
+a stopping guarantee at equality. In particular the
+proof leaves room for a larger rate or a tie at one
+of these centers. It also leaves other families to
+check before identifying the nineteenth minimizers.
+
+## The center
+
+At radius m=384 use the [folded comparison](check_close.cpp)
+with the [same grid and arithmetic as at 127](nine_cycle.md#independent-upper-bound-at-127).
+The scale is S=5·10⁹. Use 64 ordinary iterations for
+the upper bound and then 24 iterations with a frozen
+correction and six refreshed two-step blocks for the
+lower bound. The candidates must pass the integer tests
+
+    248164 P − 10000 C ≻ 0,    4829 C − 119837 P ≻ 0,
+
+where P denotes the respective interpolated parent
+and C its child sum. At each of 65 folded targets
+test every unordered pair of 3,820 refined directions
+from the 1,536-ray mesh. This gives 474,377,150 strict
+checks per bound. Before checked narrowing the absolute
+difference entries are below
+(4·248164+256·10000)m² S < 2⁷². The iteration bounds
+1284m² S < 2⁶⁰ and 257m² S² < 2⁹⁰ are unchanged.
+The [independent test](check_129_bounds.py) checks
+11,460 projections, 520 unfolded branches and 25,480
+expanded comparisons on a small mesh.
+
+## Smaller delays
+
+Apply the [direct upper test](restricted18.md#exact-centers-through-delay-nineteen)
+with the new [nonuniform linear meshes](check_adaptive.cpp).
+The mesh searches tried symmetric exchanges of rays on
+the square to lower the dominant eigenvalue of the
+single linear transfer. The proof uses only the resulting
+grids and the integer tests on all folded rows. At
+p=2^c±1 the number of comparisons is (p+1)m(m+1)/4
+for m rays. Both signs are required.
+
+| Delays | Rays | Sweeps | Rate cap | Comparisons |
+|---|---:|---:|---:|---:|
+| 9, 11, 12, 13 | 288 | 56 | 124079/5000 | 618,080,832 |
+| 14, 15 | 128 | 64 | 248161/10000 | 405,815,424 |
+
+For each fraction a/b the bound
+a B + 16 b (9B+8) < 2⁴⁶ with B=4·10⁷ applies
+before the determinant tests. The geometry checks
+cover 832 interpolation stencils. The counts include
+118,816 and 393,232 unfolded branches respectively
+in the independent tests. Both caps times δ are
+below T. At 1023 and 1025 the same 288-ray search
+with 56 sweeps failed to certify 3102/125. These
+failures do not determine the sign of either comparison.
+
+## Every sufficiently long delay
+
+The [new trace estimate](retuned208.md) gives
+R(2^c±1)^c < 7.58 η^c for both signs at c≥6 with
+η=24.815759. The rational logarithm checks give
+
+    142900 log(T/(δ η)) < log 7.58 < 142901 log(T/(δ η)).
+
+This improves the sufficient cutoff 515381 by using
+the stronger lower bound at 129. The left inequality
+concerns only the estimate.
+
+## Reproduction
+
+First verify the [retuned candidate](retuned208.md#reproduction).
+For the direct checks run
+
+```sh
+set -e
+g++ -std=c++17 -O3 -march=native -ffp-contract=off -fopenmp check_close.cpp -o /tmp/close129
+OMP_NUM_THREADS=1 /tmp/close129 --bounds129
+g++ -std=c++17 -O3 -march=native -ffp-contract=off -fopenmp check_two_centers.cpp -o /tmp/centers129
+OMP_NUM_THREADS=2 /tmp/centers129 --compare129
+OMP_NUM_THREADS=1 /tmp/centers129 --outer129
+g++ -std=c++17 -O2 check_high_sample.cpp -o /tmp/edges129
+/tmp/edges129 compare129
+python3 -B check_129_bounds.py
+```
+
+The wide center run also tried intermediate upper
+thresholds before accepting 248164/10000. These extra
+read-only checks leave the candidates unchanged. The
+outer two delays were tested in a separate driver using
+the same grid and comparison kernel.

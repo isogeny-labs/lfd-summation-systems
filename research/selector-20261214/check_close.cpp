@@ -484,6 +484,15 @@ void center16(bool lower,int numerator,int denominator,int steps=60) {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--bounds129") {
+        Probe<129,384,false,5000000000LL> op;
+        op.trial(64);
+        op.verify(false,248164,10000);
+        op.trial(24,true);
+        for(int i=0;i<6;++i) op.trial(2,true);
+        op.verify(true,119837,4829);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--lower127wide") {
         center16<127,448>(true,206006,8301,64);
         return 0;
@@ -610,7 +619,7 @@ int main(int argc,char** argv) {
         bounds<65>(60,3327,134,0,0,0,720,29);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample, --order127, --thirteenth, --late31, --fourteenth, --sixteenth, --order255, --lower127, --lower127fine, --lower127wide, --upper127fine or --lower255fine");
+    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample, --order127, --thirteenth, --late31, --fourteenth, --sixteenth, --order255, --lower127, --lower127fine, --lower127wide, --upper127fine, --lower255fine or --bounds129");
     bounds<7>(48,2583,104,2583,104,12,1366,55);
     Probe<43> op;
     op.trial();

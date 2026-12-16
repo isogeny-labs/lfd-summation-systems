@@ -10,7 +10,7 @@ ordering of T against *every* Z_c^± with c≥9, with
 no advance choice of which side wins. The examples
 below do not yet establish this ordering. The
 [new limit comparison](retuned208.md) separately proves
-T>Λ and hence reduces the problem to finite delays. At c=7 the
+T>Λ and hence reduces the problem to [finite delays](endpoint129.md). At c=7 the
 two odd parts are 127 and 129, and at c=8 they are
 255 and 257. Their ordering is [already strict](sixteenth_slope.md).
 

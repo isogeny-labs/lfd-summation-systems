@@ -14,7 +14,8 @@ does not determine the nineteenth value, its ties or
 the size of that gap. For the comparison with 129 only
 finitely many terms of each exact sequence remain.
 The cutoff does not predict a failure at the previous
-delay.
+delay. The [stronger lower test](endpoint129.md) reduces
+the cutoff to 142901.
 
 ## A new 208-ray test
 
