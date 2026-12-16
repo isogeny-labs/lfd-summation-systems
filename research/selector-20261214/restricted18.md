@@ -19,8 +19,9 @@ and eighteenth minimizers are respectively **257/256,
     d(a) > d(127/64) + log₂(1+10⁻⁸)
 
 for every remaining a in the set outside the first
-eighteen. The excluded centers remain unresolved. This theorem does not say that the excluded
-slopes beat any of these three candidates.
+eighteen. The [full sixteenth theorem](full_sixteenth.md)
+now handles the excluded centers for rank 16. They
+remain candidates for the following two ranks.
 
 ## Exhaustion
 

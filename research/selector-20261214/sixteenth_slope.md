@@ -7,12 +7,13 @@ order the five slopes are
 
 The [restricted theorem](restricted18.md) proves that
 the first three occupy ranks 16–18 on the octave with
-the indicated exact centers excluded. The global ranking remains open.
+the indicated exact centers excluded. The [global sixteenth](full_sixteenth.md)
+is now settled. Ranks 17 and 18 remain open.
 
 All five are outside the [first fifteen](fourteenth_slope.md).
 Consequently 127/64 can appear no earlier than rank 18
 and 129/128 no earlier than rank 19. This refutes both
-proposed ranks. It leaves open whether other slopes intervene.
+proposed ranks. Other slopes could still intervene after 257/256.
 
 With R=G·2^(−d), the comparisons are
 

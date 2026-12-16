@@ -12,8 +12,10 @@ unique power of two that puts it in (1,2).
     257, 255, 127,
     2^c−1 and 2^c+1 for 18≤c<263825.
 
-There are 527,617 entries and no duplicates. This result
-does not yet order the list.
+There are 527,617 entries and no duplicates. The
+[uniform signed comparison](full_sixteenth.md) now
+identifies 257/256 as the unique winner of this list.
+The remaining two ranks are open.
 
 ## Exhaustion and gaps
 
@@ -106,5 +108,5 @@ bound (25+9b/25)/n. This establishes a
 finite-witness criterion for the strict conjecture. It
 does not give a practical bound on the required width
 or exclude equality. A reversed strict comparison at a
-single center refutes the conjecture. The actual ordering
-and explicit gaps within the list remain open.
+single center refutes the conjecture. The comparison with 257/256 is
+now settled. The next two ranks and their global gaps remain open.
