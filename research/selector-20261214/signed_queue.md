@@ -4,10 +4,10 @@ For either sign in r=1±2^c, the same two small matrices can
 encode the entire delayed word. The two rate tests differ by
 one diagonal involution at the boundary. This note proves the
 reduction, gives a rational pair of noncommuting matrices of
-size 12 and bounds their products at **all** lengths. It leaves
-the local comparison against the desired rate open. The
-[positive parent](signed_parent.md) now passes uniformly.
-For that candidate the difference comparison requires d≥7.
+size 12 and bounds their products at **all** lengths. The
+[positive parent](signed_parent.md) passes uniformly. The
+[signed difference](signed_difference.md) passes at depth
+nine for its symmetrization, settling both exact sequences.
 
 The [eight-change obstruction](exact_obstruction.md) assumes
 a particular product of scalar weights. Here neither the product
@@ -148,9 +148,9 @@ margin, this finite test eventually passes since δ_L tends to
 zero and the local list is finite. The two outer words need
 not be enumerated to the same depth in a sharper implementation.
 
-This gives a specific remaining verification obligation. Find
-H,d and λ with λ·base below R(31), and verify the two local
-inequalities. The word bounds alone imply no such comparison.
+The [completed comparison](signed_difference.md) uses
+ellipsoids and adaptive subdivision of the first bits of W
+to verify the local inequalities.
 
 ## Reproduction
 

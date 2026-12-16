@@ -47,8 +47,13 @@ now holds on all **435,156,651** reduced positive odd pairs
 with p+q<65536, including the **217,585,349** pairs through
 32767. The finite model census remains through 2047.
 
-**Uniform extension.** Add back every c≥230,000,000 and both
-exact sequences w=±1 for c≥9031. The [effective delay bound](effective_delays.md)
+**Exact sequences settled.** The [signed difference proof](signed_difference.md)
+adds both signs w=±1 at **every** c≥20 with the original
+gap. More generally, agreement of w with either sign for
+16,300,000 bits suffices at every c≥16 with a uniform gap
+greater than log₂(1+10⁻⁸).
+
+**Uniform extension.** Add back every c≥230,000,000. The [effective delay bound](effective_delays.md)
 proves the same ranking with a uniform exponent gap greater
 than log₂(1+10⁻⁸). Already from c≥1,900,000 only exact rational
 w=a/b with max(|a|,b)<2^5499 could remain, and from c≥5504
@@ -461,21 +466,19 @@ reproduce the retained bounds. For later extensions run the
 [three-window](three_windows.md#reproduction), [twisted
 trace](twisted_trace.md#reproduction), [effective delay](effective_delays.md#reproduction),
 [attainment](attainment.md#finite-checks), [height](height_bound.md#reproduction),
-[folded delay](folded_delay.md#reproduction), [signed queue](signed_queue.md#reproduction)
-and [parent](signed_parent.md#reproduction) checks.
+[folded delay](folded_delay.md#reproduction), [signed queue](signed_queue.md#reproduction),
+[parent](signed_parent.md#reproduction) and
+[signed difference](signed_difference.md#reproduction) checks.
 
 **Remaining comparison.** Compare the compact set E in the
-[attainment theorem](attainment.md) with 31/16. For exact
-w=±1 the open range is c=20 through 9030. For other w start
-at c=16. From c=5504 apply the lattice test first. From
-c=1,900,000 only exact rational multipliers of bounded height
-can remain, and c≥230,000,000 is settled unconditionally.
-No further limit comparison is needed. An efficient finite
-test still needs to reduce the boundary losses or control
-intermediate delays directly. The [second trace](trace_obstruction.md)
-and [eight-change](exact_obstruction.md) obstructions limit
-two possible approaches. The [signed matrix test](signed_queue.md)
-controls all remaining word lengths for a fixed pair of matrices.
-The [local parent](signed_parent.md) is positive at all
-remaining lengths. The difference inequality fails for that
-candidate at depths zero through six. Test d≥7.
+[attainment theorem](attainment.md) with 31/16. The exact
+signs are settled. It suffices to check r=1+2^c w up to sign
+with w odd and 16≤c<230,000,000. Put
+d=max(v₂(w−1),v₂(w+1)). For c<5000 it suffices to take
+d<3000c+1,300,000. For c≥5000 take d<5000 by the
+[three-window bound](three_windows.md). From c=5504 apply
+the lattice test first. From c=1,900,000 only exact rational
+multipliers of bounded height can remain. These restrictions
+still permit infinitely many multipliers at small delays.
+The [height bound](height_bound.md) for winners is too large
+for direct enumeration.

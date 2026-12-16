@@ -14,7 +14,9 @@ no factors l or q. We obtain three results.
 * For the remaining difference test at depth d<c one can
   replace the 3·2^d carry and prefix pairs by 2^d+2 indices.
 
-The lower bound on d is specific to the checked candidate.
+The [difference test](signed_difference.md) now passes at
+depth nine for a symmetrized version of this table and
+every c≥20. The lower bound on d is specific to the original candidate.
 It gives no lower bound on R(r). In fact the [direct checks](#direct-checks)
 prove the desired upper bound on both signs at c=18,19.
 
@@ -170,9 +172,9 @@ including multiplication on the left by F_k, are independent
 of the prefix. Induct down to d=0 where x is the carry.
 All integers in [−2^d,1] occur. For example at d=9 this
 requires 514 groups per next bit. The [checker](check_signed_prefix.py)
-compares 98,280 branches through d=12. A uniform rate proof
-still needs to verify the difference for every group, ray
-pair and remaining word. The parent plus the witness place
+compares 98,280 branches through d=12. The [uniform rate proof](signed_difference.md)
+verifies the difference for every group, ray pair and
+remaining word of length at least ten. The parent plus the witness place
 no upper bound on the required depth.
 
 ## Direct checks
