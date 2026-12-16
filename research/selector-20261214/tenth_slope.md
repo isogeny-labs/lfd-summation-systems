@@ -317,6 +317,93 @@ At 3 the same four-change weights and 42 iterations gave
 24.831036 with 64 rays and 24.832753 with 72 rays. These
 failed trials do not give lower bounds.
 
+## An additional bit separates two infinite families
+
+**Theorem.** For every finite c≥10 and every odd 2-adic w
+congruent to 3 or 5 modulo 8,
+
+    R(1+2^c w) ≤ 248301/10000.
+
+This controls **all paths** for half the odd multipliers
+at each such delay. For example, it handles r=12289 and
+r=20481 at c=12. At p+q=4096 all 2,048 odd pairs are
+coprime, and taking r=−p/q gives w=−1/q≡−q modulo 8.
+Thus 1,024 of these pairs also satisfy the rate cap.
+It leaves w≡1,7 modulo 8 untreated by this theorem.
+
+### High digits
+
+Use the [linked state](eighth_slope.md#a-matrix-comparison-for-every-finite-delay-at-1)
+with D=9, L=6, n=8. Thus a=floor(t/8) mod 64 and u=s+(t mod 8).
+Keep h,e,ℓ as before
+and now store z=y₁ xor w₁. Choose the common predictions
+b=t₉ and λ=y₂ xor w₁ before branching on i,k. Set
+m=w₁ xor w₂, which equals one precisely in the two classes
+of the theorem. The updated high bits are
+
+    e′ = z xor (e k),   ℓ′ = e xor k,
+    z′ = λ xor (k (m xor (e z))).
+
+Indeed y′ results from dropping the low bit of y+wk. For k=1
+the carry into bit 2 is the majority of y₁,w₁,y₀. This equals
+w₁ xor (e z), since both other digits must disagree with w₁
+to change the majority. For k=0 there is no carry. This proves
+the extra update. The distinction matters even when e=z=λ=0
+and k=1, since then z′=m.
+
+The low update uses j=(u+i+k) mod 2,
+
+    a′ = floor(a/2)+32b,   u′ = (u−i+j+k)/2+4(a mod 2),
+    t_in = 2h+(k xor e xor ℓ),   h′ = t_in mod 32.
+
+Let t_out be the pattern of six successive differences of
+a+64b with the newest change at the low end. As before
+the product of the normalized window weights changes by
+W[t_in]/W[t_out], now for the 64 weights in
+[Extra](check_extra.cpp). Overlap of windows only restricts
+the predictions.
+
+Complementing s,t,y to 2−s,2^c−1−t,w−1−y and all three
+branch digits to their opposites acts by
+
+    (a,u,h,z,e,ℓ) ↦ (63−a,9−u,h,z xor e,e,1−ℓ),
+    (b,λ) ↦ (1−b, λ xor m xor (e OR z)).
+
+The high formulas follow by subtraction modulo 8, also
+checked for every y and odd w modulo 8. Both difference
+patterns are unchanged. Exchange of the first two columns
+in the X,JY coordinates keeps j−i fixed and preserves the
+state, as in the eighth proof.
+
+### Integer certificate
+
+Store a<32, 0≤u<10, h<32 and slot 4z+2e+ℓ. The 81,920
+states each use 2,080 unordered pairs of 64 rays. At every
+entry and each b,λ check
+
+    104 Σ_(i,k) W[t_in] A_kᵀ (P_(i,1−j) H_child) A_k
+        ≺ 2583 floor(W[t_out]·248301·104/(10000·2583)) H_parent.
+
+The floor only tightens the test. After 64 trial sweeps on
+16 rays and 12 on 64 rays, all 170,393,600 integer matrices
+passed positivity and all 681,574,400 strict comparisons
+passed. The [arithmetic bounds](eighth_slope.md#exact-arithmetic)
+apply unchanged since both the weights and the adjusted
+right factor inside the floor are at most 10⁷. The same
+[convexity induction](eighth_slope.md#a-quadratic-form-on-the-entire-third-slot)
+works for the enlarged table. The rate is uniform in c,w,
+though the initial bound on the inverse window product can
+depend on c.
+
+The [state checks](check_extra_states.py) verify 1,310,720
+packed branches, 690,816 direct target transitions with
+signed examples, and the count at p+q=4096. The
+[expanded sample](check_extra_sample.cpp) reconstructs
+targets for w=5, c=17 on a separate eight-ray test.
+All 11,796,480 comparisons matched, including 59,688
+positive cases on the test table. It also checks the
+interpolation stencils on the two production grids.
+
 ## Reproduction and handoff
 
 ```sh
@@ -326,6 +413,11 @@ g++ -std=c++17 -O3 -march=native -fopenmp check_adaptive.cpp -o /tmp/adaptive10
 g++ -std=c++17 -O3 -march=native check_minimizer.cpp -o /tmp/rows10
 g++ -std=c++17 -O3 -march=native -fopenmp check_tenth_classes.cpp -o /tmp/classes10
 /tmp/rank10
+g++ -std=c++17 -O3 -march=native -fopenmp check_extra.cpp -o /tmp/extra10
+g++ -std=c++17 -O3 -march=native -fopenmp check_extra_sample.cpp -o /tmp/extra_sample10
+python3 check_extra_states.py
+OMP_NUM_THREADS=1 /tmp/extra_sample10
+OMP_NUM_THREADS=4 /tmp/extra10
 python3 check_close_states.py
 python3 check_tenth_classes.py
 OMP_NUM_THREADS=2 python3 check_ninth_bounds.py /tmp/adaptive10
@@ -358,11 +450,14 @@ below 7474/301 on all remaining slopes or find a competing
 slope. Even 24.83055 would suffice with the improved lower
 bound. Only the classes ±1 modulo 4,096 remain. For a nontrivial
 ratio, choose the sign to write r=1+2^c w with w odd and
-finite c≥12. The [linked obstruction](linked_obstruction.md)
+finite c≥12. By the [extra bit theorem](#an-additional-bit-separates-two-infinite-families),
+only w≡1 or 7 modulo 8 still requires a bound. The
+[linked obstruction](linked_obstruction.md)
 rules out the unrestricted predictions with the previous
 weights even on arbitrarily fine meshes. The [replacement weights](linked_obstruction.md#a-replacement-that-handles-constant-b)
 handle constant b with both z predictions available. A separate
 [fourth moment estimate](linked_obstruction.md#a-bound-for-actual-paths)
 bounds the rate below 24.8 on actual paths with at most N/10
 changes or at most N/10 repetitions of b. The remaining task
-is to bound the sum over paths in the middle range.
+is to bound the sum over paths in the middle range for these
+two classes of w.
