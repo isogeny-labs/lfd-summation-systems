@@ -5,6 +5,9 @@ minimum**. It is attained by a nonempty finite set of rational
 slopes. There is a uniform positive exponent gap from this
 value to every larger exponent. This result does not identify
 the full set of winners or give a numerical size for that gap.
+The [height theorem](height_bound.md) gives an explicit finite
+list containing all winners, a gap outside that list and a
+width sufficient for a prescribed rate error.
 
 The [comparison at 31](effective_delays.md) and the
 [twelfth bound](twelfth_slope.md#uniform-upper-comparison)

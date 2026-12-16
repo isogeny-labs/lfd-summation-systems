@@ -15,7 +15,10 @@ counterexample.
 attained](attainment.md) by finitely many rational slopes and
 has a uniform positive gap to the next larger exponents.
 The proof gives converging upper and lower bounds for its
-rate. Whether 31/16 wins on the full octave remains open.
+rate. The [height theorem](height_bound.md) gives an explicit
+finite search bound and a gap above that height. The bound
+is too large for direct enumeration. Whether 31/16 wins on
+the full octave remains open.
 
 **Finite set theorem.** On the 850,105 reduced positive odd
 pairs p,q≤2047 the thirteenth distinct minimum of the
@@ -448,8 +451,9 @@ python3 -B check_restricted_blocks.py
 The [earlier commands](eleventh_slope.md#reproduction-and-handoff)
 reproduce the retained bounds. For later extensions run the
 [three-window](three_windows.md#reproduction), [twisted
-trace](twisted_trace.md#reproduction), [effective delay](effective_delays.md#reproduction)
-and [attainment](attainment.md#finite-checks) checks.
+trace](twisted_trace.md#reproduction), [effective delay](effective_delays.md#reproduction),
+[attainment](attainment.md#finite-checks) and [height](height_bound.md#reproduction)
+checks.
 
 **Remaining comparison.** Compare the compact set E in the
 [attainment theorem](attainment.md) with 31/16. For exact
