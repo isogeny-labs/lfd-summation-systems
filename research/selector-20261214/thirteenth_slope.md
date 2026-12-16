@@ -37,6 +37,14 @@ for the earlier proof technique with its eight-change weights.
 Its restricted growth exceeds 31029/1250, above even R(31).
 No claim of nonattainment follows from this obstruction.
 
+**Endpoint limit theorem.** Both exact sequences have the
+[same limiting rate](endpoint_limits.md), given by an infimum
+of finite matrix norms with converging two-sided bounds.
+More generally the two signs have a common limit for each
+fixed odd rational w. A [block test](endpoint_rows.md)
+also applies to varying w. The comparison with R(31)
+remains open.
+
 ## Exact comparisons at 31 and 33
 
 Use the [refined comparison](tenth_slope.md#matrix-corrections-at-9)
@@ -363,6 +371,11 @@ python3 -B check_restricted_blocks.py
 
 The [earlier commands](eleventh_slope.md#reproduction-and-handoff)
 reproduce the retained bounds. For a global theorem, settle
-the remaining endpoint family against 31/16. The finite
-examples and the failure of the eight-change method leave
-the full-octave rank open.
+the remaining endpoint family against 31/16. See the
+[limit proof and checks](endpoint_limits.md#reproduction-and-remaining-comparison)
+and the [uniform test](endpoint_rows.md#a-sufficient-test-uniform-in-the-odd-multiplier).
+For the two exact sequences, a bound ‖K_m‖₂ < (3500/141)^m
+at a single width would settle all sufficiently late terms.
+For all multipliers at once, seek B_d < (3500/141)^d in
+the uniform test. In either case the finite delays before
+the resulting cutoff still need separate bounds.
