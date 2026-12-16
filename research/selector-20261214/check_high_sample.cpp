@@ -117,7 +117,9 @@ void compare_high(int depth,int a,int u,int h,int slot,int b,int mu,int p,Wide l
     I weight=weights[label(t,D)];
     // Independently round the rational target by subtracting a ceiling.
     bool lift=w!=R+1;
-#ifdef SELECTOR_NINETEENTH
+#ifdef SELECTOR_RANK22
+    constexpr I cap=248152;
+#elif defined(SELECTOR_NINETEENTH)
     constexpr I cap=248162;
 #elif defined(SELECTOR_EIGHTEENTH)
     constexpr I cap=248169;
@@ -156,8 +158,9 @@ template<int depth,int W=(1<<depth)+1> void run() {
     vector<int> ticks={0,138,360,540,720};
     check_grid(ticks);
     check_grid({0,180,288,360,432,480,540,617,720});
-#ifdef SELECTOR_NINETEENTH
+#if defined(SELECTOR_NINETEENTH) || defined(SELECTOR_RANK22)
     check_grid(grid13);
+    check_grid(nodes(64,false)[0]);
     check_grid(grid5);
 #endif
     normalized=W;
@@ -210,6 +213,7 @@ int main(int argc,char** argv) {
     if(argc!=2) throw logic_error("expected high-bit count");
     string arg=argv[1];
     if(arg=="compare129") {
+        check_grid(delay15_grid());
         auto ticks=endpoint_grid();
         require(ticks.size()==145);
         check_grid(ticks);

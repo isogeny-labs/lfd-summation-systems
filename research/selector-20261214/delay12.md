@@ -45,6 +45,9 @@ at delays 16 through 2761397399.
 
 ## What failure at the next rank would require
 
+The [nonexact comparison](nonexact22.md) now excludes
+the obstruction below and proves rank 23 is isolated.
+
 Remove **all** rank-22 winners. They are a finite set by
 [isolation](trace22.md). The new supremum is at least R(511)
 because the strict comparison leaves 511 available.

@@ -54,8 +54,12 @@ gives R(511)>24.8152219, strictly above both rank-22
 caps. In fact no member of any of the eight classes can
 realize the [twenty-second minimum](trace22.md). Centers
 15 and 17 belong to earlier ranks. All finite deviations
-in the table have rate below R(511). This alone does not
-decide predictions for the true ranks 23–25.
+in the table have rate below R(511). The [isolation proof](nonexact22.md) shows rank 23 also
+exists and has rate at least R(511). Thus every tie at
+either rank misses all eight classes in both models.
+For N≥4097 both witnesses 4097 and 511 are in the box
+with strictly ordered rates, so the same conclusion
+holds for both box ranks whenever the table is saturated.
 
 The [integer test](check_saturated22.py) constructs every
 key at widths 3 through 16. It compares each claimed score
@@ -73,7 +77,10 @@ infinite-depth twenty-second minimum exists in this set.
 Every minimizer has finite rank **at most 10 or at least 57**
 in each of the two models on the same box. This excludes
 all 46 intervening distinct scores, including every tie.
-The same dichotomy applies to a global rank-22 winner in
+The same dichotomy holds at rank 23 for N≥4097. Both
+4097 and 511 are present, so the twenty-third rate is at
+least R(511) and every tie is again in the table below.
+The dichotomy also applies to a global rank-22 winner in
 any box containing its odd parts. In fact, from N=4097
 onward, either the winner is 4097/4096 or it scores in the
 top ten in both models. The [delay-12 proof](delay12.md)

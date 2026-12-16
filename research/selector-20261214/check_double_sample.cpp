@@ -118,7 +118,9 @@ void compare(int a,int u,int h,int slot,int b,int choice,int p,Wide lhs,Wide rhs
     I weight=weights[label(t,D)];
     if(change(U,J2)) weight-=(weight*loss+base-1)/base;
     // Independently round the rational target by subtracting a ceiling.
-#if defined(SELECTOR_NINETEENTH)
+#if defined(SELECTOR_RANK22)
+    constexpr I scale=10000*2583,delta=scale-248152*104;
+#elif defined(SELECTOR_NINETEENTH)
     constexpr I scale=10000*2583,delta=scale-248162*104;
 #elif defined(SELECTOR_EIGHTEENTH)
     constexpr I scale=10000*2583,delta=scale-248169*104;
@@ -172,6 +174,9 @@ int main() {
     check_grid(ticks);
     check_grid({0,180,288,360,432,480,540,617,720});
     check_grid(nodes(64,false)[0]);
+#ifdef SELECTOR_RANK22
+    check_grid(double22_grid());
+#endif
     DoubleShift q(ticks);
     static_assert(q.L==L && q.D==D && q.n==N && q.S==S && q.A==A && q.H==H);
     static_assert(q.J==J2 && q.Q2==Q2 && q.B2==Q2+1);
