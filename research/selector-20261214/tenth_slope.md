@@ -3,8 +3,9 @@
 **Four-candidate theorem.** The [ninth comparison](ninth_slope.md)
 leaves 63/32 and 65/64 as the tenth-place estimates in two
 finite models through odd parts 127. Neither can be tenth.
-Among 9/8, 63/32, 65/64 and 85/64, **9/8 has strictly the
-smallest exponent** and 85/64 has strictly the largest.
+The infinite-depth exponents are strictly ordered.
+
+    d(9/8) < d(65/64) < d(63/32) < d(85/64).
 
 The rate R on positive odd parts satisfies
 R(p/q)=G 2^(−d(p/q)). The following are strict rational bounds.
@@ -12,12 +13,12 @@ R(p/q)=G 2^(−d(p/q)). The following are strict rational bounds.
 | p | Lower bound for R(p) | Upper bound for R(p) |
 |---:|---:|---:|
 | 9 | 7474/301 | 1912/77 |
-| 65 | 720/29 | 3327/134 |
-| 63 | 720/29 | 248283/10000 |
+| 65 | 22991/926 | 3327/134 |
+| 63 | 720/29 | 22991/926 |
 | 85 | 273/11 | 422/17 |
 
-Indeed 422/17 < 720/29 and both 3327/134 and 248283/10000
-are below 7474/301. The intervals for 63 and 65 overlap.
+Indeed 422/17 < 720/29, R(63) < 22991/926 < R(65)
+and 3327/134 < 7474/301. Higher rates give lower exponents.
 Since the ninth theorem already places all four outside
 the first nine, none of the three defeated candidates can
 be tenth. The global result for 9/8 remains open.
@@ -101,25 +102,52 @@ room for rounding. The adjusted raw image is bounded by
 comparison differences use signed 128 bits and are checked
 to fit in signed 64 bits before the determinant test.
 
-### Sharper upper comparison for 63
+### Separating 63 and 65
 
-The preceding tests give R(63)<8243/332. To lower the bound
-to 248283/10000, bisect each interval wider than one tick
-in the adaptive grid. The widths are 1, 2, 4 and 8, so each
-new width still divides m and its left endpoint. This also
-preserves the reflection symmetry. There are 2,032 base rays
-and 4,796 refined directions after adding the two inverse images.
+The coarse tests give R(63)<8243/332 and R(65)>720/29.
+Bisect each interval wider than one tick in the adaptive grid.
+The widths are 1, 2, 4 and 8, so each new width still divides
+m and its left endpoint. This also preserves reflection symmetry.
+There are 2,032 base rays and 4,796 refined directions after
+adding the two inverse images.
 
-Initialize the new table from the preceding 60-step candidate
-by averaging at the inserted midpoints in each linear slot,
+For each p, initialize the new table from its 60-step candidate
+by averaging at inserted midpoints in each linear slot,
 truncating the signed coefficients after both slots. Run 28
-more iterations. Only the independent final check matters.
-It verifies positivity of 248283 f−10000 Bf in all 368,102,592
-comparisons. For this larger multiplier the verifier computes
-each scaled difference in signed 128-bit arithmetic, bounded
-in magnitude by (4·248283+256·10000)·768²·10⁸ < 2⁶⁸.
-Each result is checked to fit in signed 64 bits before the
-128-bit determinant test.
+ordinary iterations on this grid at scale 10⁸. Multiply the
+entries by 50 and use S=5·10⁹ from here on.
+
+* At 63 run 16 ordinary iterations. Check 22991 f−926 Bf
+  positive definite in all 368,102,592 comparisons.
+* At 65 use one fixed matrix correction table for 24 iterations.
+  Then apply the local corrections below and check
+  926 Bf−22991 f positive definite in all 379,605,798 comparisons.
+
+The extra precision matters. The 28-step candidate at 63
+certified only the weaker bound 248283/10000 in the earlier
+test. At 22991/926 it failed 10 comparisons. At 65 the
+matrix pilot still failed 448 comparisons before the local
+corrections. After one sweep two failed, and after two none
+failed. A separate final pass checks every inequality and
+every candidate form independently of those counts.
+
+For a local sweep freeze f and start with zero matrices C
+at all vertices. At each failed pair compute E=22991 f−926 Bf
+and let k be 22991 times the product of the parent coefficient
+sums. At every incident vertex take A=E/k−C. Skip if its
+largest eigenvalue is at most −2. For a nonscalar A, replace
+negative eigenvalues by zero. Leave a scalar A unchanged.
+Round the entries to nearest, add four times the identity,
+and accumulate this increment into C. Subtract C from f
+after the sweep. Allow at most six sweeps. As with the
+initial matrix corrections, only the final integer test
+certifies the result.
+
+The scaled differences are bounded in magnitude by
+(4·22991+256·926)·768²·S < 2⁷⁰ before the signed 64-bit
+range check. Since k≥22991 and C is checked against S,
+the entries of A have magnitude below 2⁴⁹. The code checks
+the corrected table against S after each sweep.
 
 ## Exhaustive finite examples through 255
 
@@ -172,10 +200,13 @@ The [additional tests](check_tenth_classes.cpp) use the same
 integer acceptance rule. Include each representative's negative.
 Each ordinary test covers all lifts. Each delayed test covers
 qr=±(p+2^c w) for all odd w and finite c>D, with q=1 unless
-specified. Use 44 iterations and a single-change weight array
-(10000000,9925000) at 7 or (10000000,9900000) at the other
-integer centers. At 1/3 use 46 iterations with the two-change
-array (10000000,9890603,9954106,9936204).
+specified. At 3 use the four-change weights from the
+[eighth test](check_adaptive.cpp) with 42 iterations and 96
+rays per slot. At 1/3 use 46 iterations with the two-change
+array (10000000,9890603,9954106,9936204). The remaining tests
+use 44 iterations. The other delayed tests use one change
+with weights (10000000,9925000) at 7 and (10000000,9900000)
+elsewhere.
 
 | Test | Rays per slot | Upper bound |
 |---|---:|---:|
@@ -186,6 +217,7 @@ array (10000000,9890603,9954106,9936204).
 | 47 mod 128 | 96 | 24.822882 |
 | 33 mod 128 | 96 | 24.829888 |
 | Delayed 1/3, D=8 | 96 | 24.828925 |
+| Delayed 3, D=7 | 96 | 24.827657 |
 | Delayed 7, D=6 | 48 | 24.804444 |
 | Delayed 9, D=6 | 96 | 24.818991 |
 | Delayed 43, D=7 | 96 | 24.818271 |
@@ -203,13 +235,19 @@ and 9/8,
     d(a) > d(9/8) + log₂((7474/301)/24.8301).
 
 The [partition check](check_tenth_classes.py) counts 696
-ordinary and 280 delayed residues modulo 2,048, counting
-the centers in their classes. The 48 pending residues
-are precisely ±1, ±3 and ±127 modulo 256.
+ordinary and 296 delayed residues modulo 2,048, counting
+the centers in their classes. The 32 pending residues
+are precisely ±1 and ±127 modulo 256, or equivalently ±1
+modulo 128. For positive odd p,q this means 128 divides
+p−q or p+q. In particular the comparison gives a uniform
+gap outside the first ten candidates for every coprime odd
+pair with p+q<128, since p=q then forces p=q=1.
 
-Among the 13,231 pairs through 255, 562 lie in these
-pending classes, including exact centers. The enclosures
-already control some individual slopes within these families.
+Among the 13,231 pairs through 255, 363 lie in these
+pending classes, including exact centers. The direct count
+has one pair with p=q and 128 with |p−q|=128. The three
+sums 128, 256 and 384 contribute 64, 128 and 42 pairs
+respectively. These cases are disjoint since p and q are odd.
 
 The [row checker](check_minimizer.cpp) gives R(1/3), R(127)
 and R(255) each below 1167/47 < 24.8301. It uses the
@@ -221,9 +259,13 @@ Trials at 63 and 65 modulo 256 and at delayed 7 with D=6
 and weights (10000000,9900000) gave 24.831968, 24.831695
 and 24.831697 respectively, all using 96 rays. A delayed
 trial at 127 with D=7 and the same weights gave 24.839806.
+At 127 changing the second weight to 9975000 and using 48
+iterations still gave 24.831036, above even 7474/301.
 At 1/3 the previous weights (10000000,9897916,9956819,9940841)
 gave 24.830758 on the same grid as the successful test.
-These failed trials do not give lower bounds.
+At 3 the same four-change weights and 42 iterations gave
+24.831036 with 64 rays and 24.832753 with 72 rays. These
+failed trials do not give lower bounds.
 
 ## Reproduction and handoff
 
@@ -240,19 +282,26 @@ OMP_NUM_THREADS=2 python3 check_ninth_bounds.py /tmp/adaptive10
 OMP_NUM_THREADS=1 /tmp/classes10
 OMP_NUM_THREADS=1 /tmp/classes10 --centers
 OMP_NUM_THREADS=1 /tmp/classes10 --third
+OMP_NUM_THREADS=4 /tmp/classes10 --three
 /tmp/rows10 --tenth
 OMP_NUM_THREADS=4 /tmp/check_close --tenth
 OMP_NUM_THREADS=4 /tmp/check_close --matrix
 OMP_NUM_THREADS=4 /tmp/check_close --sharpen
 ```
 
+Run the large tests separately. At 3 the trial holds two
+arrays of 1,358,954,496 floats, about 10.1 GiB in total
+before temporary buffers.
+
 The independent geometry check reconstructs both uniform grids
 and both adaptive grids. On a smaller nonuniform grid it checks
 3,240, 27,864, 20,736 and 21,384 expanded comparisons at 9, 85,
-63 and 65 respectively.
+63 and 65 respectively. A further 520 tests compare direct digit
+sums with the recursion at all targets for 63 and 65 through
+depth four.
 
-To complete the comparison, separate R(63) and R(65), and
-either prove a uniform rate cap below 7474/301 on all remaining
-slopes or find a competing slope. A cap of 24.8301 would
-suffice. The delayed test at 9 is complete. The pending
-classes require tighter estimates, especially near ±1.
+To complete the comparison, either prove a uniform rate cap
+below 7474/301 on all remaining slopes or find a competing
+slope. Even 24.83055 would suffice with the improved lower
+bound. The delayed test at 9 is complete. The pending classes
+require tighter estimates, especially near ±1.

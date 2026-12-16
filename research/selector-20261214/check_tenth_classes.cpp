@@ -16,7 +16,14 @@ int main(int argc,char** argv) {
         check(Delayed(1,3,8,{10000000,9890603,9954106,9936204},96),46,cap);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --centers or --third");
+    if(argc==2 && string(argv[1])=="--three") {
+        cout<<"delay 3"<<flush;
+        check(Delayed(3,1,7,{
+            10000000,9779693,9896844,9881628,9940830,9837904,9935473,9843208,
+            9974495,9804700,9920097,9858465,9955657,9823253,9924572,9854020},96),42,cap);
+        return 0;
+    }
+    if(argc!=1) throw logic_error("use no arguments, --centers, --third or --three");
     auto ordinary=[](int modulus,int p,int rays) {
         cout<<p<<" mod "<<modulus<<" rays "<<rays<<flush;
         check(Ordinary(rays,modulus,p),44,cap);

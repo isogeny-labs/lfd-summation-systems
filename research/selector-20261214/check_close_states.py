@@ -114,7 +114,25 @@ def comparison(p, m, ticks):
     print(p, checks, "expanded comparisons passed")
 
 
+def close_pair():
+    # Evaluate all target carries directly, independently of the folded grid.
+    from check_sixth_states import direct, recurse
+
+    count = 0
+    for p in (63, 65):
+        for depth in range(1, 5):
+            for t in range(p+1):
+                args = (p, depth, t, (1, -3), (-2, 1), (2, 5))
+                require(direct(*args) == recurse(*args))
+                count += 1
+    print(count, "direct versus recursive comparisons at 63 and 65")
+    require(Fraction(422, 17) < Fraction(720, 29) < Fraction(22991, 926)
+            < Fraction(3327, 134) < Fraction(7474, 301))
+    require(Fraction(24830550, 1000000) < Fraction(7474, 301))
+
+
 if __name__ == "__main__":
+    close_pair()
     source = Path(__file__).with_name("check_close.cpp").read_text()
     data = source.split("vector<int> t={", 1)[1].split("};", 1)[0]
     count, refined, _ = geometry(768, [int(a) for a in data.split(",")])

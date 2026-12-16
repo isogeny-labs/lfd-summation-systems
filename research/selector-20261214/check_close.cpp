@@ -289,9 +289,61 @@ template<int p,int radius=768,bool split=false,Int scale=100000000> struct Probe
             }
         }
     }
-    // The edge sums for the parent and images are at most 2m and 4m.
-    // Form the scaled difference in 128 bits, checking that it fits
-    // in 64 bits before using the signed 128-bit determinant test.
+    // Form num*f - den*Bf in 128 bits. A sign change then gives
+    // the lower comparison. Require 64-bit entries for determinants.
+    Form difference(int c,int x,int y,int num,int den) const {
+        Form child=step(c,x,y), parent=eval(c,rows[x][2],rows[y][2]);
+        auto diff=[&](Int u,Int v) {
+            __int128 a=__int128(v)*num-__int128(u)*den;
+            if(a<=-(__int128(1)<<63)||a>=(__int128(1)<<63)) throw logic_error("diff");
+            return Int(a);
+        };
+        return {diff(child.a,parent.a),diff(child.b,parent.b),diff(child.c,parent.c)};
+    }
+    // Reduce vertices incident to a failed lower comparison.
+    void polish(int num,int den,int sweeps) {
+        if(num!=22991 || den!=926) throw logic_error("cut parameters");
+        int r=int(rows.size());
+        for(int iter=0;iter<sweeps;++iter) {
+            vector<Form> cuts(f.size());
+            Int missed=0;
+            #pragma omp parallel for schedule(dynamic) reduction(+:missed)
+            for(int c=0;c<half;++c) for(int y=0;y<r;++y) for(int x=0;x<=y;++x) {
+                Edge X=rows[x][2],Y=rows[y][2];
+                Form e=difference(c,x,y,num,den);
+                if((e*(-1)).positive()) continue;
+                ++missed;
+                Int k=Int(num)*(X.u+X.v)*(Y.u+Y.v);
+                auto mark=[&](int i,int j) {
+                    Form& l=cuts[c*pairs+index(i,j)];
+                    double a=double(e.a)/k-l.a,b=double(e.b)/k-l.b,d=double(e.c)/k-l.c;
+                    double mid=(a+d)*0.5,h=(a-d)*0.5,rad=sqrt(h*h+b*b);
+                    if(mid+rad<=-2) return;
+                    if(mid<rad && rad>0) {
+                        double t=max(0.,mid+rad)/(2*rad);
+                        a=t*(rad+h);
+                        b=t*b;
+                        d=t*(rad-h);
+                    }
+                    l=l+Form{llround(a)+4,llround(b),llround(d)+4};
+                    if(max({abs(l.a),abs(l.b),abs(l.c)})>scale)
+                        throw logic_error("cut");
+                };
+                mark(X.l,Y.l);
+                if(Y.v) mark(X.l,Y.r);
+                if(X.v) mark(X.r,Y.l);
+                if(X.v && Y.v) mark(X.r,Y.r);
+            }
+            cout<<"polish "<<iter<<" missed "<<missed<<endl;
+            if(!missed) break;
+            for(int i=0;i<int(f.size());++i) {
+                Form z=f[i]-cuts[i];
+                if(max({abs(z.a),abs(z.b),abs(z.c)})>scale)
+                    throw logic_error("cut result");
+                f[i]=z;
+            }
+        }
+    }
     void verify(bool lower,int num,int den) const {
         if(num<=0 || num>248283 || den<=0 || den>10000) throw logic_error("comparison parameters");
         for(Form z:f)
@@ -300,14 +352,8 @@ template<int p,int radius=768,bool split=false,Int scale=100000000> struct Probe
         Int good=0;
         #pragma omp parallel for reduction(+:good) schedule(dynamic)
         for(int c=0;c<half;++c) for(int y=0;y<r;++y) for(int x=0;x<=y;++x) {
-            Form child=step(c,x,y), parent=eval(c,rows[x][2],rows[y][2]);
-            auto diff=[&](Int u,Int v) {
-                __int128 a=__int128(u)*den-__int128(v)*num;
-                if(!lower)a=-a;
-                if(a<=-(__int128(1)<<63)||a>=(__int128(1)<<63)) throw logic_error("diff");
-                return Int(a);
-            };
-            if(Form{diff(child.a,parent.a),diff(child.b,parent.b),diff(child.c,parent.c)}.positive()) ++good;
+            Form z=difference(c,x,y,num,den);
+            if((lower ? z*(-1) : z).positive()) ++good;
         }
         if(good!=1LL*half*r*(r+1)/2) throw logic_error("comparison");
         cout<<"R("<<p<<(lower ? ") > " : ") < ")<<num<<"/"<<den<<", "<<n<<" rays, "<<r<<" refined, "<<good<<" checks"<<endl;
@@ -326,15 +372,25 @@ void bounds(int steps,int hi,int hi_den,int pilot,int pilot_den,int sweeps,int l
     op.verify(true,lo,lo_den);
 }
 
-void sharpen63() {
-    constexpr int p=63;
+template<int p> void sharpen() {
     Probe<p> coarse;
     coarse.trial(60);
     Probe<p,768,true> fine;
     fine.prolong(coarse.f);
     vector<Form>().swap(coarse.f);
     fine.trial(28);
-    fine.verify(false,248283,10000);
+    Probe<p,768,true,5000000000LL> precise;
+    precise.f.swap(fine.f);
+    vector<Form>().swap(fine.f);
+    for(auto& z:precise.f) z=z*50;
+    if constexpr(p==63) {
+        precise.trial(16);
+        precise.verify(false,22991,926);
+    } else {
+        precise.trial(24,true);
+        precise.polish(22991,926,6);
+        precise.verify(true,22991,926);
+    }
 }
 
 int main(int argc,char** argv) {
@@ -347,7 +403,8 @@ int main(int argc,char** argv) {
         return 0;
     }
     if(argc==2 && string(argv[1])=="--sharpen") {
-        sharpen63();
+        sharpen<63>();
+        sharpen<65>();
         return 0;
     }
     if(argc==2 && string(argv[1])=="--tenth") {
