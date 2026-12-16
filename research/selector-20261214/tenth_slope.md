@@ -1,4 +1,16 @@
-# Comparing candidates for the tenth distinct minimum at h=2
+# The tenth distinct minimum at h=2
+
+**Theorem.** The tenth distinct minimizing slope is **9/8**.
+For every real 1<a<2 outside
+{3/2,5/4,11/8,21/16,15/8,17/16,43/32,7/4,9/8},
+
+    d(a) > d(9/8) + log₂(149480000/149479911).
+
+The endpoints 1 and 2 share the minimum. The [ninth proof](ninth_slope.md)
+orders all preceding values. The key step here is a
+[single comparison for two infinite sequences](#uniform-comparison-on-both-exact-sequences).
+It bounds all their paths at once, even where the older
+weights fail. The proof uses finite integer certificates.
 
 **Four-candidate theorem.** The [ninth comparison](ninth_slope.md)
 leaves 63/32 and 65/64 as the tenth-place estimates in two
@@ -21,7 +33,7 @@ Indeed 422/17 < 720/29, R(63) < 22991/926 < R(65)
 and 3327/134 < 7474/301. Higher rates give lower exponents.
 Since the ninth theorem already places all four outside
 the first nine, none of the three defeated candidates can
-be tenth. The global result for 9/8 remains open.
+be tenth.
 
 **Bounded-height theorem.** Among all positive coprime odd
 pairs p,q with p+q<4096, normalize p/q by powers of two into
@@ -33,7 +45,7 @@ first nine and 9/8,
 This holds at infinite depth. It includes every one of the
 13,231 pairs through 255 in the finite experiment below.
 
-**Reduction to two sequences.** On the whole closed octave,
+**Intermediate reduction to two sequences.** On the whole closed octave,
 outside the first nine slopes, 9/8 and the two sequences
 
     1 + 2^(−c),    2 − 2^(1−c),    c≥17 integer,
@@ -216,7 +228,7 @@ In particular even the proven eighth and ninth positions
 are displaced in the entry model. This scan does not give
 infinite-depth enclosures for all 13,231 pairs.
 
-## Partial uniform comparison
+## Ordinary and delayed classes
 
 Set the new cap to 24.8301, strictly below 7474/301. Reuse
 the [ninth partition](ninth_slope.md#the-smaller-cap) and
@@ -309,7 +321,7 @@ seven tests. The integer bounds used 402,653,184 entries
 for the first four and 1,895,825,408 for the last three.
 
 There are now 1,454 ordinary and 592 delayed residues modulo
-4,096, counting the centers in their classes. The two pending
+4,096, counting the centers in their classes. The two linked
 residues are precisely ±1 modulo 4,096. Since q is odd,
 a pair in these classes satisfies 4096 | p−q or 4096 | p+q.
 For p+q<4096 this forces p=q, hence (p,q)=(1,1) by coprimality.
@@ -602,7 +614,7 @@ test table the [independent expansion](check_double_sample.cpp)
 uses actual targets at c=17, m=4, v=1. All 35,389,440
 comparisons matched, including 179,711 positive cases.
 
-### What remains at exact w
+### Why the second shift stops at exact w
 
 At w=±1 the normalized multiplier is exactly one. The odd
 v required by the second weight does not exist. In fact we
@@ -649,11 +661,133 @@ passed. An [independent checker](check_center_states.py)
 visits all 1,015,848 full target branches, tests the
 symmetries and verifies the three column maps on a basis.
 
-The first possible remaining pair is now (131071,1). Among
+The first pair beyond this finite check is (131071,1). Among
 the **1,740,638,809** positive coprime odd pairs with
 p+q<131072, the tenth distinct minimum is 9/8 and the gap
 outside the first ten exceeds log₂(149480000/149479911).
 The count is the sum of φ(n) over even 2≤n<131072.
+
+## Uniform comparison on both exact sequences
+
+**Theorem.** For each integer c≥11 and either sign,
+
+    R(1±2^c) ≤ 496611/20000.
+
+The previous reductions only need c≥17. The finite center
+tests above give an independent overlap and a tighter bound
+at those ten centers.
+
+### Fixed high state
+
+Write r=1+(1−2ε)2^c with ε a bit. In the target recurrence
+take T=s+t−ε·2^c with 0≤s≤2, 0≤t<2^c. Start at T=0
+by choosing (s,t)=(ε,ε·(2^c−1)). By the [target comparison](reverse.md#reduction-to-four-upper-bounds),
+it suffices to bound the sum starting at zero. For bits i,k
+take j=(s+t+i+k) mod 2. The steps
+
+    s′ = (s+(t mod 2)−i+j+k)/2,
+    t′ = floor(t/2)+2^(c−1)(k xor ε)
+
+give 2(s′+t′−ε·2^c)=T−i+j+rk. The numerator defining s′
+is even and lies between −1 and 5. Thus s′ remains in range.
+The high value −ε is fixed for both choices of k.
+
+For the [linked comparison](eighth_slope.md#a-matrix-comparison-for-every-finite-delay-at-1)
+use D=10 and L=8. Let P_j(t) encode the last eight adjacent
+changes up to bit j, with the change at j in the low bit.
+Define
+
+    a = floor(t/4) mod 256,   u = s+(t mod 4),
+    h = P_(c−1)(t) mod 128,   ℓ = t_(c−1) xor ε.
+
+Only one common prediction b=t₁₀ is needed. The child is
+
+    j = (u+i+k) mod 2,         v = (u−i+j+k)/2+2(a mod 2),
+    a′ = floor(a/2)+128b,      u′ = v,
+    t_in = 2h+(ℓ xor k),       h′ = t_in mod 128,   ℓ′ = k.
+
+Both signs have identical rules. With the 256 integer
+weights W in [Exact](check_exact.cpp), set
+
+    V(t) = ∏_(10≤j<c) (W[P_j(t)]/10⁷).
+
+Here each factor is normalized separately. The outgoing
+pattern t_out=P₁₀(t) is determined by a+256b. Thus
+V(t′)/V(t)=W[t_in]/W[t_out]. This uses only shifting,
+including when c=11 or when the two windows overlap.
+The weights differ from the [obstructed choices](linked_obstruction.md).
+
+### Symmetries and arithmetic
+
+Complement s,t to 2−s,2^c−1−t and flip all three digits.
+This sends (a,u,h,ℓ,b) to (255−a,5−u,h,1−ℓ,1−b),
+leaving the weight ratio unchanged. In coordinates X,JY,Z
+the exchange of the first two slots, accompanied by
+(i,j)↦(1−j,1−i), preserves the child and both patterns.
+Store a<128 and unordered pairs of rays. For b=1 take the
+complemented child, reflect the two ray indices, and swap
+the two diagonals of its matrix before substitution by A_k.
+
+At each stored entry and each b the verifier tests
+
+    104 Σ_(i,k) W[t_in] A_kᵀ (P_(i,1−j) H_child) A_k
+        ≺ 2583 floor(W[t_out]·496611·104/(20000·2583)) H_parent.
+
+The interpolation operator here acts on the linear columns.
+The [upward rounding and integer bounds](eighth_slope.md#exact-arithmetic)
+hold unchanged, since all weights and the adjusted departing
+factor are at most 10⁷. Each candidate is positive definite.
+The [induction on the actual sums](eighth_slope.md#a-quadratic-form-on-the-entire-third-slot)
+now gives the claimed uniform rate. Its initial constant
+may depend on c since it uses the positive minimum of V.
+
+### Reproduction details
+
+Storage is split into 128 arrays indexed by a. The outputs
+2d and 2d+1 together use only input arrays d and 127−d,
+for 0≤d<64. These input pairs partition the table, so the
+two arrays can be reused as scratch space after their only
+use in a sweep. This implements a synchronous update.
+
+A floating trial starts at the earlier fixed metric, runs
+72 sweeps on 16 rays, interpolates and runs 28 sweeps
+on 64 rays. The sampled stopping rule does not certify the
+result. The final integer pass checks all 196,608·2,080 =
+408,944,640 matrices for positive definiteness and verifies
+**817,889,280 inequalities**. All passed.
+
+The [state checker](check_exact_states.py) verifies both
+symmetries, input and output addressing, 1,572,864 folded
+branches and 69,960 signed transitions with window updates.
+The [expanded sample](check_exact_sample.cpp) reconstructs
+both signs using actual target arithmetic at c=20 on eight
+rays. All 14,155,776 comparisons agreed with the folded
+implementation, including 71,880 positive cases on the
+sample table. It also verifies the production stencils.
+
+### Combining the comparisons
+
+By the [partition check](check_tenth_classes.py), outside the
+ranked exceptions the ordinary and delayed classes have
+rate at most 24.8301. This includes the exact centers 1/3,
+63 and 65. In either remaining residue class take the sign
+with r≡1 modulo 4096. The equality r=1 gives the endpoints.
+Otherwise r=1+2^c w with finite c≥12 and w odd.
+
+* For w≡3 or 5 modulo 8 use the additional bit.
+* For w≡±1 modulo 8 with w≠±1 use the two finite shifts.
+* For w=±1 use the exact sequence comparison above.
+
+These cases exhaust the signed rational ratios and give
+R≤496611/20000 in all three cases. In particular the direct
+checks at c=12 through 16 are optional for the global claim.
+On irrational slopes d=1 and G/2<24.8. The strict lower
+bound R(9)>7474/301 therefore gives the claimed gap, since
+
+    (7474/301)/(496611/20000) = 149480000/149479911 > 1.
+
+No finite-depth ranking and no uniformity in the initial
+constants as the delays grow are required.
 
 ## Reproduction and handoff
 
@@ -671,6 +805,11 @@ g++ -std=c++17 -O3 -march=native -fopenmp check_high_sample.cpp -o /tmp/expanded
 g++ -std=c++17 -O3 -march=native -fopenmp check_double_shift.cpp -o /tmp/double62
 g++ -std=c++17 -O3 -march=native -fopenmp check_double_sample.cpp -o /tmp/ds_sample10
 g++ -std=c++17 -O3 -march=native -fopenmp check_two_centers.cpp -o /tmp/two_centers
+g++ -std=c++17 -O3 -march=native -fopenmp check_exact.cpp -o /tmp/exact_fine
+g++ -std=c++17 -O3 -march=native -fopenmp check_exact_sample.cpp -o /tmp/samfine8
+python3 -B check_exact_states.py
+OMP_NUM_THREADS=1 /tmp/samfine8
+OMP_NUM_THREADS=4 /tmp/exact_fine
 python3 check_center_states.py
 OMP_NUM_THREADS=4 /tmp/two_centers
 python3 check_double_states.py
@@ -712,20 +851,9 @@ and both adaptive grids. On a smaller nonuniform grid it checks
 sums with the recursion at all targets for 63 and 65 through
 depth four.
 
-To complete the comparison, either prove a uniform rate cap
-below 7474/301 on all remaining slopes or find a competing
-slope. Even 24.83055 would suffice with the improved lower
-bound. By the [two-delay theorem](#two-arbitrary-finite-delays)
-and [center checks](#exact-centers-through-delay-16), the
-remaining cases are exactly the signed ratios r=1±2^c
-with finite c≥17. The [linked obstruction](linked_obstruction.md)
-rules out unrestricted predictions with the previous weights.
-The [high-bit argument](linked_obstruction.md#why-more-high-bits-alone-cannot-finish-the-comparison)
-extends the obstruction to the weights in Extra on both
-remaining sequences, even on arbitrarily fine meshes. The [replacement weights](linked_obstruction.md#a-replacement-that-handles-constant-b)
-handle constant b with both z predictions available. A separate
-[fourth moment estimate](linked_obstruction.md#a-bound-for-actual-paths)
-bounds the rate below 24.8 on actual paths with at most N/10
-changes or at most N/10 repetitions of b. The remaining task
-is to bound the sum over paths in the middle range for these
-two values of w.
+The [earlier obstruction](linked_obstruction.md) concerns a
+specific choice of weights. The eight-change weights avoid
+it without a restriction on prediction paths. The strict
+ordering at 65 and 63 is a starting point for eleventh
+place. The cap 496611/20000 is too large to establish that
+rank, and the finite rankings do not establish it either.

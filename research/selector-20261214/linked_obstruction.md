@@ -309,8 +309,10 @@ is bounded uniformly in T by
 The rate in brackets is **below 124/5**, by raising to the
 20th power. The prefactor depends on d. This argument applies
 to actual paths irrespective of the weights used above.
-It leaves the contribution from paths with both more than
-N/10 changes and more than N/10 repetitions unresolved.
+This estimate alone leaves out paths with both more than
+N/10 changes and more than N/10 repetitions. The separate
+[eight-change comparison](tenth_slope.md#uniform-comparison-on-both-exact-sequences)
+covers all paths on both exact sequences.
 
 The [finite checks](check_prediction_paths.py) verify the
 quartic identity, the direct moment sums through depth 12,
