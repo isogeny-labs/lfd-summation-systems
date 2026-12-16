@@ -1,0 +1,99 @@
+// Fixed integer centers in the two remaining sequences.
+#define SELECTOR_CONSTANT
+#include "check_linked_quadratic.cpp"
+
+namespace {
+struct Cap { int num,den; };
+
+template<class T>
+void step(const Transfer& op,int p,const vector<T>& f,vector<Real>* trial,Cap cap) {
+    constexpr bool pilot=is_same_v<T,Real>;
+    using V=conditional_t<pilot,Real,Wide>;
+    int states=(p+1)/2;
+    if(f.size()!=size_t(states)*op.pairs) throw logic_error("size");
+    I failures=0;
+    #pragma omp parallel for reduction(+:failures)
+    for(int t=0;t<states;++t) {
+        const T* src[2][2];
+        const Stencil* st[2][2];
+        bool flip[2][2];
+        for(int k:{0,1}) for(int i:{0,1}) {
+            int j=(t+i+k)%2,v=(t-i+j+p*k)/2;
+            bool b=v>=states;
+            flip[k][i]=b;
+            if(b) v=p-v;
+            if(v<0 || v>=states) throw logic_error("child");
+            src[k][i]=f.data()+size_t(v)*op.pairs;
+            st[k][i]=op.maps[b][i][j].data();
+        }
+        for(int r=0;r<op.pairs;++r) {
+            V sum{};
+            for(int k:{0,1}) {
+                V pair{};
+                for(int i:{0,1}) {
+                    V v=st[k][i][r](src[k][i]);
+                    if(flip[k][i]) swap(v.a,v.c);
+                    pair=pair+v;
+                }
+                sum=sum+pair.push(k);
+            }
+            size_t id=size_t(t)*op.pairs+r;
+            if constexpr(pilot) {
+                (*trial)[id]=sum*0.04f;
+            } else {
+                auto v=f[id];
+                Wide diff=Wide{v.a,v.b,v.c}*cap.num+sum*(-cap.den);
+                if(!positive(diff)) ++failures;
+            }
+        }
+    }
+    if(failures) throw logic_error("fixed-center upper bound");
+}
+
+void check(const Transfer& op,int p,Cap cap) {
+    vector<Real> f(size_t((p+1)/2)*op.pairs,Real{1,-0.4384471872f,1});
+    {
+        vector<Real> g(f.size());
+        for(int it=1;it<=52;++it) {
+            step(op,p,f,&g,cap);
+            if(it%8==0 || it==52) {
+                double peak=0;
+                for(size_t i=0;i<f.size();i+=127) {
+                    double x=f[i].a,y=f[i].b,z=f[i].c;
+                    double a=g[i].a,b=g[i].b,c=g[i].c;
+                    double d=x*z-y*y,t=(a*z+c*x-2*b*y)/d;
+                    double e=(a*c-b*b)/d;
+                    peak=max(peak,12.5*(t+sqrt(max(0.,t*t-4*e))));
+                }
+                cout<<p<<" trial "<<it<<" sampled "<<fixed<<peak<<endl;
+            }
+            f.swap(g);
+        }
+    }
+    double top=0;
+    for(auto t:f) top=max(top,double(max(t.a,t.c)));
+    auto integer=[&](double a) {
+        double v=a*unit/top;
+        if(!(abs(v)<=unit)) throw logic_error("range");
+        return int32_t(v);
+    };
+    vector<Entry> h(f.size());
+    for(size_t i=0;i<f.size();++i) {
+        Entry v{integer(f[i].a),integer(f[i].b),integer(f[i].c)};
+        if(!positive({v.a,v.b,v.c})) throw logic_error("positivity");
+        h[i]=v;
+    }
+    vector<Real>().swap(f);
+    step(op,p,h,nullptr,cap);
+    cout<<p<<" passed "<<h.size()<<" comparisons at "<<cap.num<<"/"<<cap.den<<endl;
+}
+}
+
+int main(int argc,char** argv) {
+    bool next=argc==2 && string(argv[1])=="--eleventh";
+    if(argc!=1 && !next) throw logic_error("use no arguments or --eleventh");
+    Transfer op(nodes(64,false)[0]);
+    Cap cap=next ? Cap{24828,1000} : Cap{248301,10000};
+    for(int c=next ? 7 : 12;c<=(next ? 11 : 16);++c)
+        for(int sign:{-1,1}) check(op,(1<<c)+sign,cap);
+}
