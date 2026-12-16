@@ -25,8 +25,8 @@ jobs:
           proof=docs/session-logs/2026-12-16-jacobian-quartic-uniform-minima.md
           git rev-parse HEAD > "$out/head.txt"
           git hash-object "$src" | tee "$out/source-blob.txt"
-          test "$(git hash-object "$src")" = 57fed78a33d4360cb7f9b50a0b5d50281f858795
-          test "$(git rev-parse "HEAD:$src")" = 57fed78a33d4360cb7f9b50a0b5d50281f858795
+          test "$(git hash-object "$src")" = 3890e984ec3617f26b25883a5d6f6f57d31da23d
+          test "$(git rev-parse "HEAD:$src")" = 3890e984ec3617f26b25883a5d6f6f57d31da23d
           test "$(git hash-object "$proof")" = 889e2d07d00326cbf71575ef2bf0a54cc64c4718
           test "$(git rev-parse "HEAD:$proof")" = 889e2d07d00326cbf71575ef2bf0a54cc64c4718
           sha256sum "$src" "$proof" > "$out/source.sha256"
