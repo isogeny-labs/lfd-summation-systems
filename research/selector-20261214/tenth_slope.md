@@ -360,7 +360,9 @@ bound. Only the classes ±1 modulo 4,096 remain. For a nontrivial
 ratio, choose the sign to write r=1+2^c w with w odd and
 finite c≥12. The [linked obstruction](linked_obstruction.md)
 rules out the unrestricted predictions with the previous
-weights even on arbitrarily fine meshes. To proceed, change
-the weights beyond the cycle criterion or enforce additional
-consistency between predictions. The obstruction concerns
-the proof method and leaves the true rates open.
+weights even on arbitrarily fine meshes. The [replacement weights](linked_obstruction.md#a-replacement-that-handles-constant-b)
+handle constant b with both z predictions available. A separate
+[fourth moment estimate](linked_obstruction.md#a-bound-for-actual-paths)
+bounds the rate below 24.8 on actual paths with at most N/10
+changes or at most N/10 repetitions of b. The remaining task
+is to bound the sum over paths in the middle range.

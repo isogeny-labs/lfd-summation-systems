@@ -152,6 +152,9 @@ def restricted_transitions(source):
     require(len(w) == 64 and w[0] == 10**7 and min(w) > 0 and max(w) == w[0])
 
     require(history_potential(w, w) is not None)
+    replacement = [999*x//1000 if t % 2 else x for t, x in enumerate(w)]
+    require(min(replacement) == 9639806 and replacement[0] == 10**7)
+    require(history_potential(w, replacement) is None)
     # A seven-change reweighting fails pointwise but telescopes on cycles.
     lifted = [round(w[t % 64]*Fraction(100000+(t//2) % 32, 100000+t % 32))
               for t in range(128)]

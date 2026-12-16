@@ -234,7 +234,7 @@ struct Transfer {
 };
 }
 
-#ifndef SELECTOR_MATRIX_TEST
+#if !defined(SELECTOR_MATRIX_TEST) && !defined(SELECTOR_CONSTANT)
 int main(int argc,char** argv) {
     bool ninth=argc==2 && string(argv[1])=="--ninth";
     if(argc!=1 && !ninth) throw logic_error("use no arguments or --ninth");

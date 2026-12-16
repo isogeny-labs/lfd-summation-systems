@@ -148,10 +148,120 @@ weights are in [9500000,10000000]. They fail the pointwise
 comparison at t=1 but pass the cycle test. Reducing the all-ones
 weight by 1% and rounding gives a failing self-loop.
 
+## A replacement that handles constant b
+
+For L=6 replace W[t] by V[t]=floor(999 W[t]/1000) for odd
+t and keep the even weights. This discounts the newest change.
+The minimum is 9,639,806 and V[0]=10⁷. The loop at t=63
+fails the cycle criterion since 999/1000<η.
+
+With these weights the linked operator restricted to **constant
+b** has rate at most 248301/10000, even with z unrestricted.
+For b=0 start with a=0, u in {0,1,2} and both e,ℓ free.
+Use the same j and v as above. Now
+
+    t = 2h+(k xor e xor ℓ),     h′ = t mod 32,
+    e′ = z xor (e k),           ℓ′ = e xor k.
+
+The even numerator of v is in [−1,4], so the 384 states
+are closed. This includes the whole obstructing subsystem.
+
+Use the [quadratic upper test](eighth_slope.md#a-quadratic-form-on-the-entire-third-slot)
+on 96 rays in each linear slot. For each state, unordered
+ray pair and z, the [integer check](check_constant.cpp) proves
+
+    104 Σ_(i,k) V[t] A_kᵀ (P_(i,1−j) H_child) A_k
+        ≺ 2583 floor(10⁷·248301·104/(10000·2583)) H_parent.
+
+Here P interpolates in the two linear slots. Rounding the
+right side down strengthens the comparison. All weights
+and the adjusted denominator are at most 10⁷, so the
+[upward rounding and overflow estimates](eighth_slope.md#exact-arithmetic)
+hold unchanged. Generate a candidate by 64 sweeps starting
+at the same metric as in the eighth proof, then normalize
+to scale 4·10⁷ and truncate. All 384·4656 base matrices
+were positive definite. All **3,575,808** comparisons passed.
+
+From any initial state, six b=0 steps clear a. Thereafter
+u′≤floor((u+2)/2), so the excess over 2, initially at most
+n−1, disappears in at most D−6 more steps. This finite
+prefix costs a constant for each fixed D. Complementing
+(a,u,ℓ) to (63−a,n+1−u,1−ℓ) and z to z xor e gives the
+same result for b=1. These arguments give no estimate at
+this threshold for arbitrary switching of b.
+
+## A bound for actual paths
+
+Take r=1+2^c w with odd 2-adic w and finite c>D≥7. Write
+d=c−D. For each target T fix a single starting decomposition
+T=s+t+2^c y with s=0 and 0≤t<2^c. Track the original bits
+without complementing states. Write b_j for bit D of the
+current t at step j, starting at j=0. With k_j bit j of K
+the update inserts the low bit of y_j+w k_j at position
+c−1 of t and shifts the old t down. It sets y_(j+1) to
+(y_j+w k_j minus that bit)/2, starting from y₀=y.
+
+The inserted bits in order are exactly the low bits of y+wK,
+by summing these updates with weights 2^j. Thus b_(j+d)
+equals bit j of y+wK. For a word of length N≥d, fixing the
+b word fixes K modulo 2^(N−d) since w is odd. There are at
+most 2^d choices of K per word, also for N<d.
+
+Fix any deterministic rule predicting the next b from its
+past, possibly depending on T and N. The error word recovers
+the b word recursively. Hence at most
+
+    2 Σ_(j≤N/10) binom(N,j) ≤ 2 [(10/9) 9^(1/10)]^N
+
+words have at most N/10 mistakes or at most N/10 correct
+predictions. Evaluate the binomial sum at 1/9 to get the
+inequality. Using the previous bit as prediction from the
+second bit onward, and allowing either first bit, gives
+the same estimate with factor 4 for at most N/10 changes
+or at most N/10 repetitions between consecutive bits.
+
+To bound the [actual sum](reverse.md#reduction-to-four-upper-bounds)
+on these paths, use the quartic on **rows**
+
+    P(x,y) = 30(x⁴+y⁴)+13xy(x²+y²)+23x²y².
+    169P − 10 [P(x+y,−2y)+P(−2x,x+y)]
+        = 50(x⁴+y⁴)+37xy(x²+y²)+7x²y² ≥ 0.
+
+Indeed |xy|(x²+y²)≤x⁴+y⁴, which also gives P≥17(x⁴+y⁴).
+Iterate from the two basis rows and bound the square of
+the sum of four squared entries by four times the sum of
+their fourth powers. This proves
+
+    Σ_K ‖A_K‖_F⁴ ≤ (240/17) (169/10)^N.
+
+For each K, I↦J is a permutation modulo 2^N. Cauchy–Schwarz
+in I gives an upper bound of Σ_I ‖A_I‖_F² ≤ 4(41/8)^N
+for the first two factors by the [quadratic row estimate](neighborhoods.md#arbitrary-translates-and-rounding).
+Cauchy–Schwarz in K bounds the remaining sum of ‖A_K‖_F²
+by the square root of the number of eligible K times the
+square root of the fourth moment. Thus the restricted sum
+is bounded uniformly in T by
+
+    4 √(4·2^d·240/17) [(41/8) √((169/9) 9^(1/10))]^N.
+
+The rate in brackets is **below 124/5**, by raising to the
+20th power. The prefactor depends on d. This argument applies
+to actual paths irrespective of the weights used above.
+It leaves the contribution from paths with both more than
+N/10 changes and more than N/10 repetitions unresolved.
+
+The [finite checks](check_prediction_paths.py) verify the
+quartic identity, the direct moment sums through depth 12,
+the rate inequality, binomial tails through length 99 and
+12,288 unfolded paths with both signs of w.
+
 ## Reproduction
 
 ```sh
 python3 check_close_states.py
+python3 check_prediction_paths.py
+g++ -O3 -std=c++17 -march=native -fopenmp check_constant.cpp -o /tmp/constant10
+OMP_NUM_THREADS=2 /tmp/constant10
 g++ -O3 -std=c++17 -march=native -fopenmp -ffp-contract=off check_close.cpp -o /tmp/check_close
 OMP_NUM_THREADS=4 /tmp/check_close --obstruction
 ```
