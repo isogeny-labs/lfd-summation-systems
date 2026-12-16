@@ -6,11 +6,15 @@ Use the [endpoint notation](endpoint_limits.md). For an odd
     P_m(θ)(y,x)=v_m(x) C_m(x+uy+θ),     r_m(u)=ρ(P_m(0)).
 
 **Theorem.** The limit L(u)=lim_m r_m(u)^(1/m) exists.
-For fixed odd rational u it is exactly the common limit
-Λ(u) of the two endpoint sequences. For every odd 2-adic u,
+For every fixed odd 2-adic unit u it is exactly the common
+limit of R(1±2^m u). Moreover
 
     L(−u)=L(u),    L(u)≤(2r_m(u))^(1/m),
-    L(u)≤√(Λ κ(u)).
+    L(u)≤√(Λ κ(u)),    max(L(u),κ(u)) ≤ R(u).
+
+The last inequality is strict for every rational unit. At
+irrational units all three rates L(u), κ(u) and R(u) equal
+G/2.
 
 Here κ is the [twisted Gram rate](twisted_rows.md).
 For each integer k≥1 put
@@ -21,9 +25,9 @@ These limits exist and give a uniform error estimate
 
     A^(−1/k) z_k(u)^(1/k) ≤ L(u) ≤ A^(1/k) z_k(u)^(1/k).        (1)
 
-This order approximation is uniform in u. Identifying L(u)
-with an actual limit of R(1±2^m u) below uses rationality,
-with a separate upper bound for certain moving sequences.
+This order approximation is uniform in u. The identification
+with the actual endpoint sequences is pointwise. There is
+also a separate upper bound for certain moving sequences.
 
 ## The zero shift controls all cycles
 
@@ -132,6 +136,61 @@ height growth. Also the shifts here are common to entire
 matrices. A choice depending on the current row would
 require a different argument, as in the [affine test](affine_perron.md).
 
+## Strict comparison with the multiplier itself
+
+Let V=diag(v_m). Consider the two nonnegative matrices
+
+    Q₁=(V P_m(0) V^(−1))ᵀ,    Q₂=diag(W_m)^(−1) K_m^u diag(W_m).
+
+Their entries in row y and column x are respectively
+v_m(x) C_m(y+ux) and v_m(x) C_m(ux−uy). Thus in each
+matrix the row sums run through S_m(u,t) exactly once
+as t varies, using the [unit notation](unit_pruning.md).
+Write H_m=max_t S_m(u,t). Their spectral radii are at
+most H_m. Both limiting rates are at least G/2. For κ
+use the constant-vector test in the [real proof](real_rows.md#scaling-and-the-irrational-value)
+with modular translates. For L, average the trace in Z_m(k)
+over independent uniform shifts. The averaged matrix has
+identical rows with sum (Σv_m)(ΣW_m)²/q, so the average
+trace is the k-th power of that sum. Pass first to D_m
+and then to L.
+
+For irrational u the [unit theorem](unit_pruning.md) gives
+R(u)=G/2. This proves equality of all three rates and also
+the assertion about the two endpoint sequences, since
+1±2^m u are themselves irrational units. For rational u the
+[resonance theorem](energy_carries.md) gives R(u)>G/2.
+Choose α>0 with 2^α·4λ₂<G/2, possible by λ⁴≥84 from the
+[hexagon estimate](collision.md#lower-estimate-used-in-the-packing-argument).
+By [counting high translates](unit_pruning.md#counting-large-translates)
+at most 2^(αm) row sums exceed R(u)^m 2^(−γm) for some
+γ>0 and all sufficiently large m. Every matrix entry is
+at most max v_m · Σv_m = (4λ₂)^(m+o(m)), using the
+digit norm bound and the all-zero word for the exponential
+rate of the maximum. Thus for either Q the maximum row
+sum of Q² is at most
+
+    H_m [ 2^(αm) max v_m · Σv_m + R(u)^m 2^(−γm) ].
+
+Indeed in the second step use H_m on the few large rows
+and the smaller bound elsewhere. Taking roots of order
+2m gives the strict comparison.
+
+In particular any nonempty compact set of units on which
+max R exceeds G/2 has max(max(L,κ)) strictly below max R.
+Both auxiliary rates are upper semicontinuous by their
+finite infimum formulas, so one can apply the preceding
+comparison at a maximizer. This is not a uniform strict
+gap from R(u) at all units simultaneously.
+
+For example, suppose the limsup over all increasingly late
+endpoint deviations is A>G/2 and a sequence with log |S_m|=o(m)
+attains that limsup along a subsequence. At every 2-adic
+accumulation point u along which the rates tend to A,
+one must have L(u)≥A, hence R(u)>A. The set {u : L(u)≥A}
+is compact and contains only rational units. No small-height
+assumption follows from this observation.
+
 ## Reproduction
 
 Run `python3 -B check_shifted_cycles.py`. The [checker](check_shifted_cycles.py)
@@ -140,6 +199,7 @@ brackets for W, keeping b and v exact. Both rounded
 autocorrelations still have nonnegative Fourier transforms.
 The checker enumerates 6,348 shift vectors for each weight
 family, checks both zero-shift inequalities and 36 even-order
-sign comparisons, and verifies 70 width splits with the
+sign comparisons, verifies 5,460 two-step row bounds through width six,
+and checks 70 width splits with the
 upper bracket on the long side and lower brackets on the
 short sides.

@@ -46,7 +46,24 @@ def maxima(m, k, u, upper):
     return max(full), full[0]
 
 
+def row_bounds(m, u):
+    q = 1 << m
+    v, c = data(m)[0], correlation(m, True)
+    targets = [sum(v[x]*c[(u*x+t) % q] for x in range(q)) for t in range(q)]
+    high = max(targets)
+    cutoff = (high+min(targets))//2
+    count = sum(t > cutoff for t in targets)
+    for shifts in (list(range(q)), [(-u*y) % q for y in range(q)]):
+        require(sorted(shifts) == list(range(q)))
+        for t in shifts:
+            two = sum(v[x]*c[(u*x+t) % q]*targets[shifts[x]] for x in range(q))
+            require(two <= high*(count*max(v)*max(c)+cutoff))
+    return 2*q
+
+
 def check():
+    tested = sum(row_bounds(m, u) for m in range(1, 7) for u in range(1, 1 << m, 2))
+    print(tested, "two-step row bounds")
     cases = signs = 0
     for m in range(1, 5):
         q = 1 << m
