@@ -75,7 +75,7 @@ struct High : Transfer {
                         sum[mu][k]=t.push(k);
                     }
                     for(int h=low;h<H;h+=H/2) {
-                        size_t id=offset+(h-low)*slots*pairs+p;
+                        size_t id=offset+static_cast<size_t>(h-low)*slots*pairs+p;
                         I l=w[2*h+g],r=w[2*h+(g^1)];
                         if constexpr(pilot) {
                             float L=float(l)/den,R=float(r)/den;
