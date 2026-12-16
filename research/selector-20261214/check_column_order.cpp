@@ -30,7 +30,7 @@ struct Form {
 struct Edge {int l,r; Int u,v;};
 
 void verify(int p,int m,int num,int den,bool lower) {
-    if ((p!=15 && p!=21) || m<1 || m>240 || num<1 || num>5000 || den<1 || den>200)
+    if ((p!=15 && p!=17 && p!=21) || m<1 || m>240 || num<1 || num>5000 || den<1 || den>200)
         throw std::logic_error("parameters");
     int n=4*m, size=n*n;
     auto edge=[=](int x,int y) {
@@ -96,9 +96,9 @@ void verify(int p,int m,int num,int den,bool lower) {
     }
     for (auto z:f) if (!z.positive()) throw std::logic_error("candidate");
     int count=int(rows.size());
-    // For R(15) only, reduce the vertex forms near each failed lower
+    // For the lower tests at 15 and 17, reduce the vertex forms near each failed lower
     // comparison. The final independent test below checks every cone.
-    if (lower && p==15) {
+    if (lower && (p==15 || p==17)) {
         constexpr Int unit=10000000;
         for (int sweep=0;sweep<52;++sweep) {
             std::vector<Int> cuts(f.size());
@@ -149,8 +149,13 @@ void verify(int p,int m,int num,int den,bool lower) {
 }
 
 int main(int argc,char** argv) {
+    if (argc==2 && std::string(argv[1])=="--seventh") {
+        verify(17,96,1963,79,false);
+        verify(17,144,2112,85,true);
+        return 0;
+    }
     if (argc>2 || (argc==2 && std::string(argv[1])!="--sixth"))
-        throw std::logic_error("expected no arguments or --sixth");
+        throw std::logic_error("expected no arguments, --sixth or --seventh");
     verify(15,72,4921,198,false);
     if (argc==2) {
         verify(15,156,2187,88,true);

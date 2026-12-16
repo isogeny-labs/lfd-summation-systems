@@ -1,4 +1,4 @@
-// Optimized rays for the fourth through sixth comparisons. See fourth_slope.md.
+// Optimized rays for the fourth through seventh comparisons. See fourth_slope.md.
 // The generating iterations use floats. Only integer upper tests can pass.
 #include <algorithm>
 #include <array>
@@ -401,7 +401,8 @@ void linked(Long cap) {
     check(Linked(64),48,cap);
 }
 
-void remaining(bool sixth,Long cap) {
+void remaining(int rank,Long cap) {
+    bool sixth=rank>=6, seventh=rank>=7;
     auto test=[cap](int m,int r,int rays,int steps){
         cout<<r<<" mod "<<m<<flush;
         check(Ordinary(rays,m,r),steps,cap);
@@ -409,18 +410,25 @@ void remaining(bool sixth,Long cap) {
     for(int r:{13,19,25,27}) test(64,r,36,32);
     test(64,23,sixth?48:36,sixth?38:32);
     for(int r:{7,9}) test(64,r,sixth?64:48,38);
-    test(64,29,48,38);
-    for(int r:{31,47,49,61}) test(128,r,36,32);
+    test(64,29,seventh?64:48,38);
+    for(int r:{31,47}) test(128,r,seventh?48:36,seventh?40:32);
+    for(int r:{49,61}) test(128,r,36,32);
     test(128,33,48,38);
     test(128,59,48,36);
     test(256,125,36,36);
     test(256,43,sixth?64:48,38);
     for(int r:{63,65,111,113}) test(256,r,48,38);
-    test(256,127,48,40);
+    test(256,127,seventh?64:48,40);
     test(512,85,48,36);
+    if (seventh) test(512,255,64,40);
 
     cout<<"delay 3"<<flush;
-    check(Delayed(3,1,7,{10000000,9806000,9936000,9869000},72),40,cap);
+    if (seventh) {
+        check(Delayed(3,1,7,{10000000,9801987,9910404,9890603,
+                              9950125,9851119,9940180,9860975},64),38,cap);
+    } else {
+        check(Delayed(3,1,7,{10000000,9806000,9936000,9869000},72),40,cap);
+    }
     cout<<"delay 21"<<flush;
     check(Delayed(21,1,6,{10000000,9900000}),32,cap);
     for(int p:{15,17}) {
@@ -436,19 +444,24 @@ void remaining(bool sixth,Long cap) {
 int main(int argc,char** argv) {
     string mode=argc==1 ? "all" : argv[1];
     if (argc==2) {
+        if (mode=="--seventh-base") {
+            // Excludes the open family near ±1 in seventh_slope.md.
+            remaining(7,24847000);
+            return 0;
+        }
         for (bool sixth:{false,true}) {
             string prefix=sixth ? "--sixth" : "--fifth";
             Long cap=sixth ? 24852000 : 24853500;
             if (mode==prefix || mode==prefix+"-base" ||
                 mode==(sixth ? "--sixth-linked" : "--linked")) {
-                if (mode==prefix || mode==prefix+"-base") remaining(sixth,cap);
+                if (mode==prefix || mode==prefix+"-base") remaining(sixth?6:5,cap);
                 if (mode!=prefix+"-base") linked(cap);
                 return 0;
             }
         }
     }
     if (argc>2 || (mode!="all" && mode!="one" && mode!="other" && mode!="ordinary"))
-        throw logic_error("use one, other, ordinary, all, --fifth or --sixth (optionally split)");
+        throw logic_error("use one, other, ordinary, all, --fifth, --sixth or --seventh-base");
     if (mode=="all" || mode=="one") one();
     if (mode=="all" || mode=="other") other();
     if (mode=="all" || mode=="ordinary") ordinary();
