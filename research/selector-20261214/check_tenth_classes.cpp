@@ -23,11 +23,16 @@ int main(int argc,char** argv) {
             9974495,9804700,9920097,9858465,9955657,9823253,9924572,9854020},96),42,cap);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --centers, --third or --three");
     auto ordinary=[](int modulus,int p,int rays) {
         cout<<p<<" mod "<<modulus<<" rays "<<rays<<flush;
         check(Ordinary(rays,modulus,p),44,cap);
     };
+    if(argc==2 && string(argv[1])=="--lifts") {
+        for(int p:{127,129}) ordinary(512,p,64);
+        for(int p:{255,257}) ordinary(1024,p,64);
+        return 0;
+    }
+    if(argc!=1) throw logic_error("use no arguments, --centers, --third, --three or --lifts");
     ordinary(64,13,64);
     ordinary(64,19,64);
     ordinary(64,23,96);

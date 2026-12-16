@@ -1,20 +1,44 @@
 """Partition at the tenth-place cap. Keep all open classes explicit."""
 
-from collections import Counter
+from fractions import Fraction
 from math import gcd
 
 from check_eighth_classes import DELAYED, ORDINARY, shifts
 from check_second_states import require
 
 
+# If r is ±1 modulo 128, separate the first differing bit.
+LIFTS = ((512, 127), (512, 129), (1024, 255), (1024, 257))
+PENDING_MODULUS = 512
+
+
+def lift_transitions():
+    # Compute the carry directly for two higher lifts of T and r.
+    count = 0
+    for m, p in LIFTS:
+        for target in range(2*m):
+            b, d = divmod(target % m, m//2)
+            for r in (p, p+m):
+                for i in (0, 1):
+                    for k in (0, 1):
+                        j = (d+i+k) % 2
+                        child, parity = divmod(target-i+j+r*k, 2)
+                        stored = ((d+b*(m//2)-i+j+p*k) % m)//2
+                        require(parity == 0 and child % (m//2) == stored)
+                        count += 1
+    require(count == 49152)
+    print(count, "ordinary lift transitions")
+
+
 def partition():
     ordinary = {(m, p) for m, group in ORDINARY.items() for p in group}
     ordinary -= {(128, 9), (256, 63), (256, 65), (256, 127),
                  (512, 255), (1024, 511), (2048, 1023)}
+    ordinary.update(LIFTS)
     delayed = {row for row in DELAYED if row[0] in (1, 3, 5, 7, 11, 15, 17, 21, 43)}
     delayed.update(((9, 1, 6, 1), (63, 1, 7, 1), (65, 1, 7, 1)))
     # (p,q,m) represents q*r = ±p (mod m), including exact centers.
-    pending = {(p, 1, 256) for p in (1, 127)}
+    pending = {(1, 1, PENDING_MODULUS)}
     counts = [0, 0, 0]
     remaining = set()
     for r in range(1, 2048, 2):
@@ -26,13 +50,13 @@ def partition():
             remaining.add(r)
         for i, v in enumerate((a, b, c)):
             counts[i] += v
-    require(counts == [696, 296, 32])
+    require(counts == [720, 296, 8])
     print("ordinary, delayed, pending", counts)
     return remaining
 
 
 def pairs(remaining):
-    by_sum_or_difference = Counter()
+    pending = []
     total = 0
     for p in range(1, 256, 2):
         for q in range(1, 256, 2):
@@ -41,23 +65,25 @@ def pairs(remaining):
             total += 1
             r = p*pow(q, -1, 2048) % 2048
             # Independent description without a modular inverse.
-            same = (p-q) % 128 == 0
-            opposite = (p+q) % 128 == 0
+            same = (p-q) % PENDING_MODULUS == 0
+            opposite = (p+q) % PENDING_MODULUS == 0
             require((r in remaining) == (same or opposite))
-            if same:
-                by_sum_or_difference["difference", abs(p-q)] += 1
-            if opposite:
-                by_sum_or_difference["sum", p+q] += 1
-    require(by_sum_or_difference == {
-        ("difference", 0): 1, ("difference", 128): 128,
-        ("sum", 128): 64, ("sum", 256): 128, ("sum", 384): 42,
-    })
-    count = sum(by_sum_or_difference.values())
-    require(total == 13231 and count == 363)
-    print(count, "pairs in pending classes, including exact centers")
+            if r in remaining:
+                pending.append((p, q))
+    require(total == 13231 and pending == [(1, 1)])
+    print(total, "pairs through 255, only the endpoint in pending classes")
+
+    # For each even sum s=p+q, the admissible p are the units modulo s.
+    by_sum = sum(gcd(p, s) == 1 for s in range(2, PENDING_MODULUS, 2)
+                 for p in range(1, s, 2))
+    require(by_sum == 26409)
+    require(Fraction(7474, 301) / Fraction(248301, 10000)
+            == Fraction(74740000, 74738601) > 1)
+    print(by_sum, "coprime odd pairs with sum below", PENDING_MODULUS)
 
 
 if __name__ == "__main__":
+    lift_transitions()
     pairs(partition())
     shifts(1, 3, 8, 2)
     shifts(3, 1, 7, 4)

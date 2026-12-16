@@ -23,6 +23,16 @@ Since the ninth theorem already places all four outside
 the first nine, none of the three defeated candidates can
 be tenth. The global result for 9/8 remains open.
 
+**Bounded-height theorem.** Among all positive coprime odd
+pairs p,q with p+q<512, normalize p/q by powers of two into
+the octave. The tenth distinct minimum is **9/8**. Outside the
+first nine and 9/8,
+
+    d(p/q) > d(9/8) + log₂(74740000/74738601).
+
+This holds at infinite depth. It includes every one of the
+13,231 pairs through 255 in the finite experiment below.
+
 ## Integer comparisons
 
 Use the [folded column comparison](eighth_slope.md#separating-the-overlapping-intervals)
@@ -216,6 +226,10 @@ elsewhere.
 | 49 mod 128 | 48 | 24.819075 |
 | 47 mod 128 | 96 | 24.822882 |
 | 33 mod 128 | 96 | 24.829888 |
+| 127 mod 512 | 64 | 24.823801 |
+| 129 mod 512 | 64 | 24.823272 |
+| 255 mod 1024 | 64 | 24.825783 |
+| 257 mod 1024 | 64 | 24.826004 |
 | Delayed 1/3, D=8 | 96 | 24.828925 |
 | Delayed 3, D=7 | 96 | 24.827657 |
 | Delayed 7, D=6 | 48 | 24.804444 |
@@ -234,20 +248,44 @@ and 9/8,
 
     d(a) > d(9/8) + log₂((7474/301)/24.8301).
 
-The [partition check](check_tenth_classes.py) counts 696
-ordinary and 296 delayed residues modulo 2,048, counting
-the centers in their classes. The 32 pending residues
-are precisely ±1 and ±127 modulo 256, or equivalently ±1
-modulo 128. For positive odd p,q this means 128 divides
-p−q or p+q. In particular the comparison gives a uniform
-gap outside the first ten candidates for every coprime odd
-pair with p+q<128, since p=q then forces p=q=1.
+### Splitting the remaining residues at 127 and 255
 
-Among the 13,231 pairs through 255, 363 lie in these
-pending classes, including exact centers. The direct count
-has one pair with p=q and 128 with |p−q|=128. The three
-sums 128, 256 and 384 contribute 64, 128 and 42 pairs
-respectively. These cases are disjoint since p and q are odd.
+Up to sign, each representative in the first column below
+gives the two representatives in the second at twice the
+modulus.
+
+| Original class | Lifts up to sign |
+|---|---|
+| 127 mod 256 | 127, 129 mod 512 |
+| 255 mod 512 | 255, 257 mod 1024 |
+
+The [ordinary comparison](reverse.md#three-residue-tests)
+keeps one more bit of the target after splitting. At modulus
+M and representative p it stores d=T mod (M/2). For a common
+b in {0,1} let T=d+bM/2 modulo M. The child target for each
+branch is
+
+    d′ = ((d+bM/2−i+j+pk) mod M)/2,    j=(d+i+k) mod 2.
+
+Changing r by M changes the child by a multiple of M/2.
+Thus the integer comparison covers all lifts, including the
+exact center, without restricting how late any bit changes.
+The [partition check](check_tenth_classes.py) compares this
+formula directly on 49,152 transitions for the four tests.
+The four integer bounds used 402,653,184 entries in total.
+
+There are now 720 ordinary and 296 delayed residues modulo
+2,048, counting the centers in their classes. The eight
+pending residues are precisely ±1 modulo 512. Since q is
+odd, a pair in these classes satisfies 512 | p−q or
+512 | p+q. For p+q<512 this forces p=q, hence (p,q)=(1,1)
+by coprimality. This is the minimum already at the endpoints.
+All ten candidates occur in the range. There are 26,409
+pairs in total, since at fixed even sum s the admissible p
+are precisely the units modulo s. In particular p,q≤255 gives
+p+q≤510. The partition proof and the strict rate comparison
+therefore give the bounded-height theorem independently of
+the finite rankings.
 
 The [row checker](check_minimizer.cpp) gives R(1/3), R(127)
 and R(255) each below 1167/47 < 24.8301. It uses the
@@ -283,6 +321,7 @@ OMP_NUM_THREADS=1 /tmp/classes10
 OMP_NUM_THREADS=1 /tmp/classes10 --centers
 OMP_NUM_THREADS=1 /tmp/classes10 --third
 OMP_NUM_THREADS=4 /tmp/classes10 --three
+OMP_NUM_THREADS=2 /tmp/classes10 --lifts
 /tmp/rows10 --tenth
 OMP_NUM_THREADS=4 /tmp/check_close --tenth
 OMP_NUM_THREADS=4 /tmp/check_close --matrix
@@ -303,5 +342,7 @@ depth four.
 To complete the comparison, either prove a uniform rate cap
 below 7474/301 on all remaining slopes or find a competing
 slope. Even 24.83055 would suffice with the improved lower
-bound. The delayed test at 9 is complete. The pending classes
-require tighter estimates, especially near ±1.
+bound. Only the classes ±1 modulo 512 remain. For a nontrivial
+ratio, choose the sign to write r=1+2^c w with w odd and
+finite c≥9. The previous linked comparison at 1 gives only
+24.83635, too large for this step.
