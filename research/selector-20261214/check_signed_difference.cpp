@@ -1,4 +1,4 @@
-// Integer comparison for all queue lengths c >= 20.
+// Integer comparison for all c >= 20 by default, c >= 16 with SELECTOR_FOURTEENTH.
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -16,7 +16,11 @@ using I=int64_t;
 using W=__int128;
 using U=uint64_t;
 constexpr I scale=I(1)<<58, S=10000000;
+#ifdef SELECTOR_FOURTEENTH
+constexpr int n=12, pairs=8256, depth=10;
+#else
 constexpr int n=12, pairs=8256, depth=9;
+#endif
 void require(bool ok){if(!ok)throw runtime_error("signed comparison");}
 
 struct Matrix{I a[n][n];};
@@ -119,7 +123,11 @@ void combine(Matrix& dst,const Matrix& x,const Matrix& y,const Matrix* parent){
             if(parent)b+=W(parent->a[i][r])*f[0].a[r][j];
         }
         W v=a/S;
+#ifdef SELECTOR_FOURTEENTH
+        if(parent)v=(248212*b)/(250000*S)-v;
+#else
         if(parent)v=(9929*b)/(10000*S)-v;
+#endif
         require(-4*scale<=v && v<=4*scale);
         dst.a[i][j]=I(v);
     }
@@ -152,9 +160,62 @@ I sq(I x){
 constexpr I seam[]={3317,2276,1559,1064,719,463,321,214,144,99,68};
 struct Stats{I visits=0,failures=0;int deepest=0;};
 
-bool test(const Matrix& a,int m,I cost,Stats& stats){
+#ifdef SELECTOR_FOURTEENTH
+// Exact traces for the eight words of length three, in units S^-3.
+W shortWord[8][n][n];
+constexpr I traceUnit=I(1)<<22;
+I projected[8][n][n];
+void prepareShort(){
+    for(int i=0;i<n;++i)require(signs[i]==1 || signs[i]==-1);
+    for(int b=0;b<8;++b)for(int i=0;i<n;++i)for(int j=0;j<n;++j)
+        for(int x=0;x<n;++x)for(int y=0;y<n;++y)
+            shortWord[b][i][j]+=W(f[b/4].a[i][x])*f[b/2%2].a[x][y]*f[b%2].a[y][j];
+    for(int b=0;b<8;++b){
+        auto& word=shortWord[b];
+        require(word[0][0]>0);
+        W norm=0;
+        for(int i=0;i<n;++i)for(int j=0;j<n;++j){
+            W v=word[j][i]*traceUnit/word[0][0];
+            norm+=v<0?-v:v;
+            require(norm<(1LL<<26));
+            projected[b][i][j]=I(v);
+        }
+    }
+}
+bool shortTest(const Matrix& a,I cost){
+    I error=traceUnit*cost;
+    for(auto& row:a.a)for(I x:row)error+=abs(x);
+    for(int b=0;b<8;++b){
+        // The transpose in projected gives tr(a F_word) by a dot product.
+        // Each truncated coefficient loses less than one unit in absolute value.
+        I direct=0,dual=0;
+        for(int i=0;i<n;++i){
+            I t=0;
+            for(int j=0;j<n;++j)t+=a.a[i][j]*projected[b][i][j];
+            direct+=t;dual+=signs[i]*t;
+        }
+        if(min(direct,dual)>error)continue;
+        auto& word=shortWord[b];
+        W sum=0,twist=0;
+        for(int i=0;i<n;++i){
+            W t=0;
+            for(int j=0;j<n;++j)t+=a.a[i][j]*word[j][i];
+            sum+=t;twist+=signs[i]*t;
+        }
+        if(min(sum,twist)<=cost*word[0][0])return false;
+    }
+    return true;
+}
+#endif
+
+bool test(const Matrix& a,int m,I cost,Stats& stats,int level=0){
     stats.visits++;
+#ifdef SELECTOR_FOURTEENTH
+    stats.deepest=max(stats.deepest,level);
+#else
+    (void)level;
     stats.deepest=max(stats.deepest,10-m);
+#endif
     Matrix p,q;
     I mask=0;
     for(auto& row:a.a)for(I x:row)mask|=x<0?~x:x;
@@ -170,6 +231,22 @@ bool test(const Matrix& a,int m,I cost,Stats& stats){
         }
     }
     I err=256*(root(x)+root(y)+root(z)+4+4+11)+25;
+#ifdef SELECTOR_FOURTEENTH
+    I tail=256*(root(w)+11);
+    auto passes=[&](int j){return a.a[0][0]>err+cost+(seam[j]*tail+999)/1000;};
+    if(passes(m))return true;
+    if(level==15)return false;
+    if(m==3){
+        if(!shortTest(a,cost))return false;
+        if(passes(4))return true;
+    }
+    int child=max(3,m-1);
+    I next=(1023*cost+999)/1000+4+(11*seam[child]+999)/1000;
+    for(int bit:{0,1}){
+        multiply(p,a,f[bit]);
+        if(!test(p,child,next,stats,level+1))return false;
+    }
+#else
     err+=(seam[m]*256*(root(w)+11)+999)/1000;
     if(a.a[0][0]>err+cost)return true;
     if(!m)return false;
@@ -178,6 +255,7 @@ bool test(const Matrix& a,int m,I cost,Stats& stats){
         multiply(p,a,f[bit]);
         if(!test(p,m-1,next,stats))return false;
     }
+#endif
     return true;
 }
 
@@ -192,7 +270,11 @@ bool check(const Form& z,Stats& stats){
             require(q>-(W(1)<<36)&&q<(W(1)<<36));
             a.a[i][j]=I(q);
         }
+#ifdef SELECTOR_FOURTEENTH
+        if(!test(a,5,32768,stats))return false;
+#else
         if(!test(a,10,4096,stats))return false;
+#endif
     }
     return true;
 }
@@ -251,9 +333,16 @@ const Level& get(int d,int x){
 int main(int argc,char** argv){
     require(argc==2 || (argc==3 && string(argv[2])=="--sample"));
     load(argv[1]);
+#ifdef SELECTOR_FOURTEENTH
+    prepareShort();
+#endif
     if(argc==3){
         // Text samples for an independent unfolding of short prefixes.
+#ifdef SELECTOR_FOURTEENTH
+        for(int d:{0,1,2,10})for(int x:{-(1<<d),0,1}){
+#else
         for(int d:{0,1,2,9})for(int x:{-(1<<d),0,1}){
+#endif
             auto& row=get(d,x);
             require(!total.failures);
             for(int r:{0,1890,8255}){
@@ -274,6 +363,10 @@ int main(int argc,char** argv){
                 <<" elapsed "<<omp_get_wtime()-start<<endl;
         if(total.failures)return 1;
     }
+#ifdef SELECTOR_FOURTEENTH
+    require(comparisons==1026LL*pairs);
+#else
     require(comparisons==514LL*pairs);
+#endif
     cout<<"passed"<<endl;
 }

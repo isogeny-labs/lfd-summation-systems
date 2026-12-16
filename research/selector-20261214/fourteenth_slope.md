@@ -1,30 +1,23 @@
-# Comparing 85/64 and 33/32 at h=2
+# The fourteenth and fifteenth distinct minima at h=2
 
-**Restricted theorem.** On [1,2] omit only rational slopes whose
-reduced odd ratio r, after a possible sign change, satisfies
-
-    r = 1 + 2^c w,    c ≥ 16 finite,    w odd.
-
-The endpoints are retained. On this set **85/64 and 33/32**
-are the unique fourteenth and fifteenth distinct minimizers
-respectively. The [first thirteen](full_thirteenth.md) remain
-in the set. The gaps satisfy
+**Theorem.** On the entire real octave [1,2], **85/64**
+and **33/32** are the unique fourteenth and fifteenth
+distinct minimizing slopes respectively. Count the two
+endpoints as one minimum. The [first thirteen](full_thirteenth.md) were
+established previously. The gaps satisfy
 
     d(33/32) > d(85/64) + log₂(347501/347500),
     d(a) > d(33/32) + log₂(1+2^(−134))
 
-for every other retained a outside the first fifteen. In
+for every real a in [1,2] outside the first fifteen. In
 particular these rankings hold at infinite depth for all
 **435,156,651** reduced positive odd pairs with p+q<65536,
-including the **3,398,953** pairs through 4095. Indeed
-p≡±q modulo 65536 below this sum forces p=q=1. See the
+including the **3,398,953** pairs through 4095. See the
 [independent counts](check_thirteenth_partition.py).
 
 The two *finite* models disagree with this ranking in the
 4095 box. Both give false predictions at ranks 14 and 15.
-The [linked tests](linked_lifts.md) add back every excluded
-w≠±1. The remaining cases are exactly the two sequences
-w=±1 for c≥16.
+The proof below concerns the infinite-depth exponent.
 
 ## Separating 33
 
@@ -65,7 +58,7 @@ The entry bound is (50·72+1241)·72²·6·10¹⁰<2⁶¹.
 Both this and the prior 695/28 test passed a build with
 undefined-behavior sanitization.
 
-## Exhaustion on the restricted set
+## Ordinary residues and the first endpoint deviations
 
 Use the [partition](thirteenth_slope.md#residue-partition).
 All ordinary and noncentral delayed tests on the 2,044
@@ -76,8 +69,9 @@ new test at 1/3, and keep the 24.8212 bound on 13 and
 is 24.8.
 
 Of the four remaining odd residues modulo 4096 choose the
-sign with r≡1 modulo 2048. Apart from the endpoints, take
-11≤c≤15 and write r=1+2^c w with w odd. Up to sign every
+sign with r≡1 modulo 2048. Equality with 1 gives the endpoints. Otherwise
+write r=1+2^c w with w odd and finite c≥11. First suppose
+11≤c≤15. Up to sign every
 such r is either a center p=2^c±1 or a deviation p+2^j z
 with j>c+1 finite and z odd. This follows by choosing the
 lift from w modulo 4. It includes arbitrary later digits.
@@ -107,8 +101,29 @@ and apply the [same test](check_two_centers.cpp) at c=15.
 With 96 rays and 52 sweeps at each sign, all 152,572,464
 inequalities passed at 248212/10000. The integer bounds
 are unchanged and the independent target check covered
-262,152 branches. This proves the cap for every retained
-slope outside the first fifteen.
+262,152 branches. This proves the cap outside the first fifteen
+except for c≥16.
+
+## All remaining endpoint deviations
+
+Fix a finite c≥16 after the sign choice above. The following
+two comparisons use the same cap 248212/10000.
+
+* If w is 1 or −1 exactly, the [ten-step signed proof](signed_triples.md)
+  treats both signs for every such c at once. The parent
+  is already positive for c≥16. Direct evaluation of short
+  suffixes allows the same test to cover all longer suffixes.
+* For every other w, the [linked tests](linked_lifts.md)
+  use two lifts of 5 modulo 8 after normalizing the sign
+  of w, or a second finite delay when w≡±1 modulo 8.
+  The latter delay has no upper limit.
+
+The cases exhaust the odd units. In particular no bound
+on the numerator, denominator or position of the next
+nonzero digit is needed. Thus every real slope outside the
+first fifteen has rate at most 248212/10000. The strict
+lower bound at 33 and the separation of 85 from 33 now
+give the two global gaps and uniqueness.
 
 ## Independent finite census
 
@@ -145,7 +160,7 @@ and 241 pairs respectively. One pair is the earlier center
 17. The other 482 deviate from 17 at bits 16 and 15.
 Hence 1,164 of the 1,165 predictions have R≤24.816993
 by the delayed bounds at 3 and 17. None has either rank
-at infinite depth on the restricted set.
+at infinite depth.
 
 ## Reproduction
 
@@ -174,10 +189,14 @@ g++ -std=c++17 -O3 -march=native -fopenmp check_two_centers.cpp -o /tmp/centers1
 python3 -B check_center_states.py 15
 ```
 
+For the two uniform comparisons run the additional
+[linked checks](linked_lifts.md#reproduction) and [signed
+checks](signed_triples.md#reproduction). Only the exhaustive
+integer passes establish the uniform bounds.
+
 ## Handoff
 
-For a full-octave proof it suffices to handle both exact signs
-w=±1 at c≥16. The prior signed test gives only 9929/400,
-which exceeds both new lower bounds. A sufficient target
-for both ranks is 248212/10000. Reproduce the additional
-[linked checks](linked_lifts.md#reproduction) for the nonexact cases.
+The proof determines the first fifteen distinct ranks.
+It gives an upper bound of 24.8212 on every remaining
+rate. In particular it does not rank the two sequences
+of odd parts 2^c±1 among the remaining slopes.

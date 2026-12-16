@@ -66,37 +66,84 @@ def neighborhoods():
     print("finite agreement constants passed")
 
 
-def angular(shapes, data):
+def triples():
+    for bits in product((0, 1), repeat=3):
+        a, b, c = (DIGITS[i] for i in bits)
+        yield a @ (b @ c)
+
+
+def ten_step_bounds():
+    err = 640*(4**11-1)//3
+    require(err == 894784640)
+    require((3*Q(err, 2**20)+1)*(4+11*Q(SEAM[5], 1000)) < 32768)
+    require(248212*4*UNIT*22200000 < 2**103)
+    cost = 32768
+    for _ in range(15):
+        cost = (1023*cost+999)//1000 + 4 + (11*SEAM[3]+999)//1000
+    require(cost <= 47000)
+    # The exact comparisons use unnormalized words. Only the quick
+    # sufficient test uses a truncated, normalized transpose.
+    limit = 21700000**3
+    require(12*2**36*limit < 2**113 and cost*limit < 2**89)
+    require(limit*2**22 < 2**96)
+    require(cost*2**22+144*2**36 < 2**44)
+    norms = []
+    for word in triples():
+        g = word[0, 0]
+        require(g > 0 and max(abs(word).sum(axis=1)) <= limit)
+        approx = np.sign(word.T) * ((abs(word.T)*2**22)//g)
+        require(abs(approx*g - word.T*2**22).max() < g)
+        norms.append(abs(approx).sum())
+    require(max(norms) == 43557699 < 2**26)
+    require(1026*8256 == 8470656)
+    print("depth ten transfer error", err, "largest projected norm", max(norms))
+
+
+def angular(shapes, data, ten=False):
     """Evaluate the final samples with unrounded shape products and exact splits."""
     u,v = shapes
     visits = 0
+    exact = 0
 
     def norm(g, divisor):
         return 1 + isqrt(sum(t*t for t in g.flat))//divisor
 
     def accept(k, m, scale):
-        nonlocal visits
+        nonlocal visits, exact
         visits += 1
         tail = k[1:,1:]
         cost = (norm(v @ k[1:,0], S) + norm(k[0,1:] @ u, S)
                 + norm(v @ tail @ u, S*S)
                 + (SEAM[m]*norm(tail,1)+999)//1000)
-        if k[0,0] > cost + 4*scale*223696000:
+        budget = 4*scale*(894784640 if ten else 223696000)
+        if k[0,0] > cost + budget:
             return
-        require(m > 0)
+        if ten and m == 3:
+            for word in triples():
+                diag = np.diag(k @ word)
+                require(min(sum(diag), sum(diag*np.array(J))) > budget*word[0,0])
+                exact += 2
+            # Reuse the m=3 bound on the remaining tail of length >=3.
+            child = 3
+        else:
+            require(m > 0)
+            child = m-1
         for f in DIGITS:
-            accept(k @ f, m-1, scale*S*2)
+            accept(k @ f, child, scale*S*2)
 
     # Apply the change of basis directly and check the four supporting forms.
     matrix = np.array([[16,16],[10,-10]],dtype=object)
     for a,b in product((-1,1),repeat=2):
         p = matrix.T @ [[1+a,b],[b,1-a]] @ matrix
         coeff = [p[0,0],2*p[0,1],p[1,1]]
-        accept(sum(c*t for c,t in zip(coeff,data)),10,sum(abs(c) for c in coeff)*2)
-    return visits
+        accept(sum(c*t for c,t in zip(coeff,data)), 5 if ten else 10,
+               sum(abs(c) for c in coeff)*(3 if ten else 2))
+    return visits, exact
 
 
-def examples(path, candidate):
+def examples(path, candidate, ten=False):
+    depth = 10 if ten else 9
+    numerator, denominator = (248212, 10000) if ten else (9929, 400)
     shapes,h,ticks,gauge = read_candidate(candidate)
     edges,den = stencils(ticks)
     signs = np.array(J,dtype=object)
@@ -125,14 +172,16 @@ def examples(path, candidate):
         return out
 
     seen = set()
-    visits = 0
+    visits = exact = 0
     with open(path) as stream:
         for line in stream:
             d,x,index,*data = map(int,line.split())
             seen.add((d,x,index))
             result = np.array(data,dtype=object).reshape(3,12,12)
-            if d == 9:
-                visits += angular(shapes,result)
+            if d == depth:
+                count, traces = angular(shapes, result, ten)
+                visits += count
+                exact += traces
                 continue
             a = (isqrt(8*index+1)-1)//2
             b = index-a*(a+1)//2
@@ -140,16 +189,22 @@ def examples(path, candidate):
             prefix = tuple(((s-x)>>j)&1 for j in range(d))
             p = walk(s,a,b,prefix) @ DIGITS[0]
             q = walk(s,a,b,prefix+(0,))
-            num = UNIT*(9929*den**2*p - 400*q)
-            div = 10000*den**2*(den**2*25)**d*S**(d+1)*2*10**12*gauge[a]*gauge[b]
+            num = UNIT*(numerator*den**2*p - denominator*q)
+            div = 25*denominator*den**2*(den**2*25)**d*S**(d+1)*2*10**12*gauge[a]*gauge[b]
             require(abs(num-result*div).max() <= (640*(4**(d+1)-1)//3)*div)
-    require(seen == {(d,x,i) for d in (0,1,2,9) for x in (-(1<<d),0,1)
+    require(seen == {(d,x,i) for d in (0,1,2,depth) for x in (-(1<<d),0,1)
                      for i in (0,1890,8255)})
     print(len(seen), "sample rows,", visits, "exact angular tests")
+    if ten:
+        require(exact > 0)
+        print(exact, "individual twisted and untwisted traces")
 
 
 if __name__ == "__main__":
     estimates()
     neighborhoods()
-    if len(sys.argv)>1:
+    if sys.argv[1:2] == ["--fourteenth"]:
+        ten_step_bounds()
+        examples(*sys.argv[2:], ten=True)
+    elif len(sys.argv)>1:
         examples(*sys.argv[1:])
