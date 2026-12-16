@@ -2,29 +2,30 @@
 
 At h=2 put T=119837/4829, δ=1+10⁻⁸. We have
 
-    T < R(129) < 248163001/10⁷,
+    T < 248162788/10⁷ < R(129) < 248163001/10⁷,
+    δ R(1023) < 248162788/10⁷,
     δ R(2^c±1) < T   for c=9 and all c≥11.
 
 The two exact signs at c=7 are 127 and 129 themselves.
 At c=8 both have higher rate than 129 by the
 [direct ordering](sixteenth_slope.md). The earlier
 positive delays give odd parts already ranked in the
-[first fifteen](fourteenth_slope.md). Thus only the
-two comparisons at **delay 10** remain in the two
-sequences, for the odd parts 1023 and 1025.
+[first fifteen](fourteenth_slope.md). The minus sign at
+delay 10 also has lower rate than 129.
+Only **1025** remains to compare in these two sequences.
 
-This is a sufficient finite list. The [center enclosures](center_enclosure.md)
-give a finite witness for each strict ordering, without
-a stopping guarantee at equality. In particular the
-proof leaves room for a larger rate or a tie at one
-of these centers. It also leaves other families to
-check before identifying the nineteenth minimizers.
+The [center enclosures](center_enclosure.md) give a finite
+witness for a strict ordering, without a stopping guarantee
+at equality. Other families also need checking before
+identifying the nineteenth minimizers.
 
 ## The center
 
-The [sparse comparison](sparse_endpoint.md) proves the upper
-bound in 104,424,320 integer tests. The following dense test
-proves the lower bound and an independent upper bound.
+The [sparse comparison](sparse_endpoint.md) proves the
+bounds at 129 in 104,424,320 upper and 612,862,445 lower
+integer tests. Its 822,542,336 upper tests at 1023 give
+R(1023)<248162656/10⁷. The following dense test proves
+the weaker lower bound T and an independent upper bound.
 
 At radius m=384 use the [folded comparison](check_close.cpp)
 with the [same grid and arithmetic as at 127](nine_cycle.md#independent-upper-bound-at-127).
@@ -46,6 +47,31 @@ difference entries are below
 The [independent test](check_129_bounds.py) checks
 11,460 projections, 520 unfolded branches and 25,480
 expanded comparisons on a small mesh.
+
+## Independent aligned mesh
+
+As a check with no sparse extension we also obtain
+
+    190167/7663 < R(129) < 190614/7681.
+
+This improves the sparse upper bound slightly. Its lower
+bound alone does not separate 129 from the cap at 1023.
+Use the [aligned half list](center_knots.hpp) at m=1260
+with S=2·10⁹. Reflection gives 1,792 rays and the two
+inverse images per ray give a total of 4,370 directions
+after deduplication. Here both slots use the full mesh.
+Use 72 ordinary iterations for the upper test, followed
+by 28 with a frozen correction and six refreshed pairs
+for the lower test. Each passed 620,791,275 integer
+comparisons on the refined directions.
+
+The independent determinant construction checks 13,110
+projections. The same iteration estimates now give
+1284m² S < 2⁶² and 257m² S² < 2⁹¹. Before checked
+narrowing the absolute differences are bounded by
+(4·190614+256·7681)m² S < 2⁷⁴. Each candidate is tested
+separately. The search also tried weaker fractions with
+the same read-only comparison.
 
 ## Smaller delays
 
@@ -108,7 +134,7 @@ The left inequality concerns only the estimate.
 
 First verify the [retuned candidate](retuned208.md#reproduction)
 and the [three-slot test](retuned_cells.md#reproduction).
-Run the [sparse upper test](sparse_endpoint.md#reproduction)
+Run the [sparse tests](sparse_endpoint.md#reproduction)
 and both the [finite](retuned_finite.md#reproduction) and
 [uniform](retuned_graph.md#reproduction) signed graph tests.
 For the direct checks run
@@ -117,6 +143,7 @@ For the direct checks run
 set -e
 g++ -std=c++17 -O3 -march=native -ffp-contract=off -fopenmp check_close.cpp -o /tmp/close129
 OMP_NUM_THREADS=1 /tmp/close129 --bounds129
+OMP_NUM_THREADS=2 /tmp/close129 --aligned129
 g++ -std=c++17 -O3 -march=native -ffp-contract=off -fopenmp check_two_centers.cpp -o /tmp/centers129
 OMP_NUM_THREADS=2 /tmp/centers129 --compare129
 OMP_NUM_THREADS=1 /tmp/centers129 --outer129

@@ -2,9 +2,10 @@
 
 For h=2 the [sparse verifier](check_sparse_endpoint.cpp) gives
 
-    R(129) < 248163001/10⁷.
+    R(1023) < 248162656/10⁷ < 248162788/10⁷ < R(129) < 248163001/10⁷.
 
-This sharpens the [earlier upper bound](endpoint129.md).
+Thus R(129)−R(1023)>132/10⁷. This resolves the minus
+sign at [delay ten](endpoint129.md).
 The unsampled angles are accounted for by interpolation
 and the two arguments below.
 
@@ -15,7 +16,8 @@ at odd p, in coordinates (X,JY,Z). Below, X and Y denote
 the two linear inputs **after** this change. Use the
 [aligned meshes](sparse_knots.hpp) on the square of radius
 m=1260. Reflect the half lists to give n=1792 fine rays
-and b=192 coarse rays. The search for the coarse intervals
+and b=192 coarse rays. Both lists include the two
+coordinate axes at ticks m and 3m. The search for the coarse intervals
 penalized fourth powers of scalar interpolation errors.
 For the fine mesh it penalized weighted errors subject
 to retaining all the coarse boundaries. Only the resulting
@@ -50,7 +52,7 @@ per target pair and one per unordered ray pair suffice.
 
 * **Upper.** Check F positive definite and aF−10⁷ BF
   positive definite at all pairs of fine vertices.
-  Apply [separate convexity of the exact child sums](eighth_slope.md#symmetries)
+  Apply [separate convexity of the exact child sums](eighth_slope.md#a-quadratic-form-on-the-entire-third-slot)
   at the transformed directions. Nonnegative interpolation
   in the induction uses the full fine vertex values.
   It requires no convexity of F. This gives R(p)≤a/10⁷.
@@ -124,6 +126,8 @@ returned numerator is required.
 | Sample upper | 15 | 72 | 0 | 12,852,224 | <24.8526614 |
 | Sample lower | 3 | 64 | 30 | 18,857,306 | >24.9729734 |
 | Upper | 129 | 72 | 0 | 104,424,320 | <24.8163001 |
+| Lower | 129 | 72 | 30 | 612,862,445 | >24.8162788 |
+| Upper | 1023 | 80 | 0 | 822,542,336 | <24.8162656 |
 
 ```sh
 set -e
@@ -131,4 +135,12 @@ python3 -B check_sparse_audit.py
 g++ -std=c++17 -O3 -ffp-contract=off -march=native -mprefer-vector-width=512 -fopenmp check_sparse_endpoint.cpp -o /tmp/sparse
 OMP_NUM_THREADS=1 /tmp/sparse --sample
 OMP_NUM_THREADS=1 /tmp/sparse --upper129
+OMP_NUM_THREADS=2 /tmp/sparse --upper1023
+OMP_NUM_THREADS=2 /tmp/sparse --lower129
 ```
+
+The upper test at 1023 first ran in a separate driver.
+The two implementations use identical half lists, scale,
+branch formulas, comparison and iteration count. The
+[mesh and branch audit](check_sparse_audit.py) also checks
+the integer bounds at the largest target.

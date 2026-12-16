@@ -46,6 +46,7 @@ using E=Edge<double>;
 
 vector<int> reflect(vector<int> ticks){
     require(ticks.front()==0 && ticks.back()==2*m);
+    require(find(ticks.begin(),ticks.end(),m)!=ticks.end());
     for(int i=int(ticks.size())-2;i>=0;--i)ticks.push_back(4*m-ticks[i]);
     for(int i=0;i+1<int(ticks.size());i++){
         int d=ticks[i+1]-ticks[i];
@@ -352,11 +353,11 @@ int main(int argc,char** argv){
     }else if(mode=="--lower129"){
         Sparse op(129,true);
         op.search(72);
-        op.verify();
+        require(op.verify()>=248162788);
     }else if(mode=="--upper1023"){
         Sparse op(1023,false);
         op.search(80);
-        op.verify();
+        require(op.verify()<=248162656);
     }else if(mode=="--lower1025"){
         Sparse op(1025,true);
         op.search(72);

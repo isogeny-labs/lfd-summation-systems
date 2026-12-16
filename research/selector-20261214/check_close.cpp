@@ -11,6 +11,7 @@
 #include <stdexcept>
 #include <utility>
 #include <vector>
+#include "center_knots.hpp"
 
 using Int=std::int64_t;
 
@@ -76,13 +77,18 @@ vector<int> grid() {
 template<int p,int radius=768,bool split=false,Int scale=100000000,int changes=0>
 struct Probe {
     static_assert(scale>0 && scale<=5000000000LL);
-    static_assert(radius>0 && radius<=768);
+    static_assert(radius>0 && (radius<=768 || (radius==1260 && p==129 && scale==2000000000LL)));
     static constexpr int m=radius;
     static_assert(changes==0 || changes==6 || changes==8);
     static constexpr bool restricted=changes!=0;
     static_assert(restricted ? p==1 : p==7 || p==43 || p==63 || p==65 || p==9 || p==85 || p==31 || p==33 || p==127 || p==129 || p==13 || p==255 || p==257);
     static constexpr int half=restricted ? (1<<changes) : (p+1)/2;
     static vector<int> directions() {
+        if(m==1260) {
+            auto a=center129::half;
+            for(int i=int(a.size())-2;i>=1;i--)a.push_back(4*m-a[i]);
+            return a;
+        }
         if(m==768) return grid();
         vector<int> ticks(4*m);
         iota(ticks.begin(),ticks.end(),0);
@@ -484,6 +490,15 @@ void center16(bool lower,int numerator,int denominator,int steps=60) {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--aligned129") {
+        Probe<129,1260,false,2000000000LL> op;
+        op.trial(72);
+        op.verify(false,190614,7681);
+        op.trial(28,true);
+        for(int i=0;i<6;++i)op.trial(2,true);
+        op.verify(true,190167,7663);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--bounds129") {
         Probe<129,384,false,5000000000LL> op;
         op.trial(64);
@@ -619,7 +634,7 @@ int main(int argc,char** argv) {
         bounds<65>(60,3327,134,0,0,0,720,29);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample, --order127, --thirteenth, --late31, --fourteenth, --sixteenth, --order255, --lower127, --lower127fine, --lower127wide, --upper127fine, --lower255fine or --bounds129");
+    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample, --order127, --thirteenth, --late31, --fourteenth, --sixteenth, --order255, --lower127, --lower127fine, --lower127wide, --upper127fine, --lower255fine, --aligned129 or --bounds129");
     bounds<7>(48,2583,104,2583,104,12,1366,55);
     Probe<43> op;
     op.trial();

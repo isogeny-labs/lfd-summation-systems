@@ -5,8 +5,8 @@ For h=2 and c∈{18,19,20,21}, both signs satisfy
     R(2^c±1) ≤ 24.815810 < (119837/4829)/(1+10⁻⁸).
 
 These delays precede the [uniform comparison](retuned_graph.md).
-Together with the [smaller delays](endpoint129.md) this leaves
-only the two signs at c=10 to compare against 129.
+See the [individual comparisons](endpoint129.md) for
+the remaining delays, including both signs at c=10.
 
 ## The local inequalities
 
