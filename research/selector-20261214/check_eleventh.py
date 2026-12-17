@@ -51,7 +51,7 @@ def linked_rounding():
     print(count, "departing weights checked")
 
 
-def partition():
+def partition(cut=Fraction(22991, 926)*(1-Fraction(1, 2**133))):
     # See the printed integer bounds from the eighth, tenth and eleventh tests.
     ordinary = {
         64: {13: 24823635, 19: 24822124, 25: 24822614, 27: 24825148},
@@ -71,7 +71,6 @@ def partition():
         (15, 1, 7): 24823946, (17, 1, 7): 24816993, (21, 1, 6): 24827263,
         (43, 1, 7): 24818271, (63, 1, 7): 24820352, (65, 1, 7): 24823504,
     }
-    cut = Fraction(22991, 926)*(1-Fraction(1, 2**133))
     require(all(0 < v < 10**6*cut for row in ordinary.values() for v in row.values()))
     require(all(0 < v < 10**6*cut for v in delayed.values()))
     counts = [0, 0, 0]

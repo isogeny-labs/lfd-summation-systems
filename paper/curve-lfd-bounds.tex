@@ -112,11 +112,11 @@ relation exactly when its ideal is the unit ideal, and then it costs a
 Macaulay-matrix solver an amount exponential in $k$.
 Section~\ref{sec:meaning} states what this changes and what it does not.
 
-For the explicit curve $E_0\colon y^2=x^3-1$, Lean proves a linear lower
-and upper window for unit-ideal instances with every number of summands,
-at every admissible depth, over arbitrarily large primes chosen for the
-depth (Proposition~\ref{prop:e0highergrowth}): a complete kernel-checked
-existence family alongside the broader written theorem.
+For the explicit curve $E_0\colon y^2=x^3-1$, Lean now proves a linear
+lower and upper window for actual unit-ideal instances with every number
+of summands, at every admissible depth over arbitrarily large chosen
+primes (Proposition~\ref{prop:e0highergrowth}). This supplies a complete
+kernel-checked existence family alongside the broader written theorem.
 
 \paragraph{Evidence labels.} Each result carries one of five labels, stated
 where the result is introduced: \emph{kernel-checked} (proved in Lean~4
@@ -164,14 +164,13 @@ about binary curves from an unpublished draft are not claimed here
  over $\mathbb{C}$ and,
  for every rational $a\notin\{-3,-3/4,-1,1\}$ in $y^2=x^3+ax-(1+a)$, over
  admissible prime fields (Theorem~\ref{thm:growthfixed},
- Corollary~\ref{cor:rationalprime}), and proves the circuit bound and the
- splitting property (Definition~\ref{def:fei}; \emph{FEI} in the Lean
- sources) for prime-field targets with nonzero ordinate and abscissa
+ Corollary~\ref{cor:rationalprime}), and proves actual circuit spread and
+ FEI for prime-field targets with nonzero ordinate and abscissa
  (Section~\ref{sec:growthnontorsion}). A written proof extends the same
  slope to unit-ideal direct presentations with any fixed number $m\ge3$ of
  summands, on every nonsingular curve and for all but at most three targets
  (Corollary~\ref{cor:growthm}). For the exact $E_0$
- family the kernel proves unit-ideal instances and the least-degree
+ family the kernel proves actual unit-ideal instances and the least-degree
  window $\lfloor(k-10)/14\rfloor<d\le mk+1$ for every
  $k\ge\max(24,m)$, over primes above every threshold
  (Proposition~\ref{prop:e0highergrowth}).
@@ -257,7 +256,7 @@ with the factor-base size.
 \node[deg, draw=oigreen!70!black, fill=oigreen!5] (ffd) at (0,0)
   {\textbf{First fall degree}\\[1pt] $\ffd(F)$\\[4pt]
    {\scriptsize First degree at which the Macaulay computation makes
-   \emph{any} progress: a non-trivial syzygy, hence a degree fall. Cheap to
+   \emph{any} progress---a non-trivial syzygy, hence a degree fall. Cheap to
    bound; a heuristic proxy that can lie far below the truth.}};
 \node[deg, draw=oiblue!75!black, fill=oiblue!6, right=13mm of ffd.north east, anchor=north west] (lfd)
   {\textbf{Last fall degree}\\[1pt] $\lfd(F)$\\[4pt]
@@ -275,7 +274,8 @@ with the factor-base size.
       fill=black!3, rounded corners=2pt, font=\scriptsize] at ([yshift=-4mm]ffd.south west)
   {\textbf{For the two-summand prime chain systems of this paper:}
    $\ffd\in\{3,4\}$ is \emph{flat} in the depth $k$, while $\lfd$ rises
-   ($4,5,6,7,\dots$; Theorem~\ref{thm:growth} makes it grow without bound)
+   ($4,5,6,7,\dots$, the $7$ at $k=14$ with its upper half lifted;
+   Theorem~\ref{thm:growth} makes it grow without bound)
    and $\sd_\sigma=\lfd$ on the unit instances.};
 \end{tikzpicture}
 \caption{The three degrees that describe a linear-algebra Gr\"obner-basis
@@ -335,14 +335,14 @@ logarithm of $Q$. Finding a decomposition is the expensive step
    solution set of a \emph{Semaev system} $S_{m+1}(x_1,\ldots,x_m,t)=0$
    ($t=x(R)$), with each $x_i$ in the abscissas of $\mathcal F$. Solved by
    linear-algebra Gr\"obner methods, its cost grows with the degree the
-   computation must reach, the \textbf{last fall degree}, the subject of this
+   computation must reach---the \textbf{last fall degree}, the subject of this
    paper.};
 \draw[fl] (rs.south) -- (det.north);
 \end{tikzpicture}
 \caption{Index calculus at a glance, and where this paper sits. The relation
 search is the expensive stage; each attempt solves a summation-polynomial
-system, and the degree a linear-algebra solver must reach, the last fall
-degree, governs that cost. Whether the method competes with Pollard rho,
+system, and the degree a linear-algebra solver must reach---the last fall
+degree---governs that cost. Whether the method competes with Pollard rho,
 which needs about $\sqrt{|E(K)|}$ group operations, turns on how cheap the
 relation search is (Section~\ref{sec:related}).}
 \label{fig:ic}
@@ -518,7 +518,9 @@ one, $y\,x^2-x(xy-1)=x$, a drop from degree $3$ to $1$). The first fall is
 the first fall degree; the last fall is the last fall degree, past which the
 degree-$D$ computation has captured all of $\Id\cap M_{\le D}$ and no further
 fall occurs. The values marked are the unit instance of
-Section~\ref{sec:depth14} at $k=14$ ($\ffd=4$, $\lfd=7$); faint arrows mark
+Section~\ref{sec:depth14} at $k=14$ ($\ffd=4$, $\lfd=7$, upper half lifted:
+$\lfd\ge7$ is certified, $\lfd\le7$ rests on the degree lift of
+Section~\ref{sec:depth14}); faint arrows mark
 that falls may also occur in between.}
 \label{fig:fall}
 \end{figure}
@@ -961,9 +963,9 @@ $r+1$ bound cannot be improved without using the curve.}
 Family ($m=2$) & Proved upper & Proved lower (family) & Written proof & Measured\\
 \midrule
 Prime chains, depth $k$ & $2k+1$; $mk+1$ for all $m$; $k+2$ for $m=2$ on nonsingular curves (Lean, Theorem~\ref{thm:selector}) & $\ge4$ for unit ideals with $3t^2+a\ne0$, every $k$; $=4$ for $y^2=x^3+ax$, target $(0,0)$, $a\ne0$, $a^{2^k}\ne1$ (Lean) & $\le k+2$ for coset bases, nonsingular curve (written) & $4$ ($k\le5$); $5$ ($k=6,\ldots,9$, generic targets); $6$ ($k=10,\ldots,13$, unit instance over $p=65537$); $\ge7$ certified and $\le7$ lifted ($k=14$, three instances)\\
-Binary, spaces of dimension $k,\ell$ & $k+\ell+1$ (Lean) & -- (Remark~\ref{rem:binarydraft}) & -- (Remark~\ref{rem:binarydraft}) & $\le5$ on the earlier grids through $k=10$; $4$ to $6$ at $k=11,\ldots,16$ ($6$ on trace-zero hyperplanes at $k=12,13$); subfield base $6$, $7$ at $k=10,12$\\
-Koblitz, same & $k+\ell+1$ (Lean) & -- & -- & as binary (ordinary and Koblitz curves are mixed in the cells at $k\ge11$)\\
-Boolean abstract, $r$ coordinates & $r+1$ (Lean) & $=r+1$ (Lean) & -- & --\\
+Binary, spaces of dimension $k,\ell$ & $k+\ell+1$ (Lean) & --- (Remark~\ref{rem:binarydraft}) & --- (Remark~\ref{rem:binarydraft}) & $\le5$ on the earlier grids through $k=10$; $4$ to $6$ at $k=11,\ldots,16$ ($6$ on trace-zero hyperplanes at $k=12,13$); subfield base $6$, $7$ at $k=10,12$\\
+Koblitz, same & $k+\ell+1$ (Lean) & --- & --- & as binary (ordinary and Koblitz curves are mixed in the cells at $k\ge11$)\\
+Boolean abstract, $r$ coordinates & $r+1$ (Lean) & $=r+1$ (Lean) & --- & ---\\
 \bottomrule
 \end{tabular}
 \caption{Two-sided summary. ``Lean'' entries are kernel-checked; the
@@ -1329,8 +1331,8 @@ input hashes, and audit receipts are in
 \label{tab:ffdlfdgrid}
 \end{table}
 
-This finite grid is separate from the open depth-$14$ and depth-$18$
-questions. Their three frozen prime inputs have exact
+This finite grid is distinct from the depth-$14$ and depth-$18$
+publication continuations. Their three frozen prime inputs have exact
 homogeneous FFD $4$; the depth-$14$ input-basis/lift replay and the
 depth-$18$ LFD breakpoint remain open (Section~\ref{sec:limitations}).
 
@@ -1401,8 +1403,7 @@ $k=7$ controls (fresh targets on $y^2=x^3+x$, $p=7681$) give the sweep's
 generic value, LFD $5$ with falls at $4$ and $5$.
 
 \subsection{The step at depth six: an empirical account}\label{sec:depthsix}
-The step from $4$ to $5$ at depth $6$ has a dimension count behind it. On
-generic instances
+Why does the value step from $4$ to $5$ at depth $6$? On generic instances
 the dimension of the degree-$4$ closure grows quadratically in $k$, while the
 degree-$4$ part of the ideal grows quartically; the two cross between $k=5$
 and $k=6$, and beyond the crossing the degree-$4$ closure cannot contain the
@@ -1933,19 +1934,19 @@ We can now collect the two-summand prime chain profile
 \toprule
 $k$ & LFD (exact unless marked) & $\dim V_5$ & $V_6$ & evidence & PKM\\
 \midrule
-$2$--$5$ & $4$ ($3$ for three systems at $k=2$ with $3t^2+a=0$) & -- & -- & sweep; local-to-global, containing space & $4$\\
-$6$, $7$ & $5$ ($4$ on $21$ systems, $y^2=x^3+x$, target $(0,0)$) & -- & -- & sweep; local-to-global; one $k=6$ instance exact in Lean (Theorem~\ref{thm:exactsix}) & $5$\\
-$8$ & $5$ & -- & -- & $20$ systems; shift engine, rank certificate $V_5=I\cap M_{\le5}$ & $5$\\
-$9$ & $5$ & -- & -- & $8$ systems; shift engine, rank certificate; replayed & $5$\\
+$2$--$5$ & $4$ ($3$ for three systems at $k=2$ with $3t^2+a=0$) & --- & --- & sweep; local-to-global, containing space & $4$\\
+$6$, $7$ & $5$ ($4$ on $21$ systems, $y^2=x^3+x$, target $(0,0)$) & --- & --- & sweep; local-to-global; one $k=6$ instance exact in Lean (Theorem~\ref{thm:exactsix}) & $5$\\
+$8$ & $5$ & --- & --- & $20$ systems; shift engine, rank certificate $V_5=I\cap M_{\le5}$ & $5$\\
+$9$ & $5$ & --- & --- & $8$ systems; shift engine, rank certificate; replayed & $5$\\
 $10$ & $6$ ($\ge6$ on two more instances) & $18{,}569$ & full & unit instances over $p=12289$ (two engines) and $p=65537$; closed $V_5$ without $1$; $1\in V_6$ & $6$\\
 $11$ & $6$ & $25{,}033$ & full & unit instance, $p=65537$ (third engine); $\ge6$ on two instances, $p=12289$ & $6$\\
-$12$ & $6$ & $32{,}057$ & full & as $k=11$ & --\\
-$13$ & $6$ & $39{,}657$ & full & unit instance, $p=65537$; $\ge6$ on two instances, $p=40961$; random curve, $p=65537$: $V_6=I\cap M_{\le6}$; second engine, two targets, $p=2013265921$: same values (one run each) & --\\
-$14$ & $7$ ($\ge7$ certified; $\le7$ lifted, no certificate) & $47{,}849$ & closed, $1\notin V_6$ & unit instances, $p=65537$ and $163841$, random curves, $p=65537$ and $114689$: $\dim V_6=448{,}922$; independent checker on three; lift on three: $V_7$ is the degree-$7$ part of the ideal; second engine, random curve, $p=2013265921$: same $\dim V_6$ and profile (one run, no sweep); its later version, both unit instances: same $\dim V_6$, profile and part ranks (one run each, engine-internal closedness check); a third lift of its space, both unit instances: $1\in V_7$ (one run each); not certified & --\\
-$15$ & $\ge7$ ($\le7$ open) & $56{,}649$ & $1\notin V_6$; $\dim 600{,}547$ & unit instance, $p=65537$; Theorem~\ref{thm:restrict}; $\dim V_6$: second engine, one run, internal closedness check, not certified & --\\
-$16$ & $\ge7$ (one engine, not certified) & $66{,}073$ & $1\notin V_6$; $\dim 770{,}594$ & unit instance, $p=786433$: second engine, one run, no closedness check, not certified; $\dim V_5$: random curve, $p=65537$ & --\\
-every $k\ge2$ & $\ge4$ if $3t^2+a\ne0$, unit ideal & & & Lean (Theorem~\ref{thm:three}) & --\\
-every $k\ge2$ & $\le2k+1$ & & & Lean (Corollary~\ref{cor:m2}) & --\\
+$12$ & $6$ & $32{,}057$ & full & as $k=11$ & ---\\
+$13$ & $6$ & $39{,}657$ & full & unit instance, $p=65537$; $\ge6$ on two instances, $p=40961$; random curve, $p=65537$: $V_6=I\cap M_{\le6}$; second engine, two targets, $p=2013265921$: same values (one run each) & ---\\
+$14$ & $7$ ($\ge7$ certified; $\le7$ lifted, no certificate) & $47{,}849$ & closed, $1\notin V_6$ & unit instances, $p=65537$ and $163841$, random curves, $p=65537$ and $114689$: $\dim V_6=448{,}922$; independent checker on three; lift on three: $V_7$ is the degree-$7$ part of the ideal; second engine, random curve, $p=2013265921$: same $\dim V_6$ and profile (one run, no sweep); its later version, both unit instances: same $\dim V_6$, profile and part ranks (one run each, engine-internal closedness check); a third lift of its space, both unit instances: $1\in V_7$ (one run each); not certified & ---\\
+$15$ & $\ge7$ ($\le7$ open) & $56{,}649$ & $1\notin V_6$; $\dim 600{,}547$ & unit instance, $p=65537$; Theorem~\ref{thm:restrict}; $\dim V_6$: second engine, one run, internal closedness check, not certified & ---\\
+$16$ & $\ge7$ (one engine, not certified) & $66{,}073$ & $1\notin V_6$; $\dim 770{,}594$ & unit instance, $p=786433$: second engine, one run, no closedness check, not certified; $\dim V_5$: random curve, $p=65537$ & ---\\
+every $k\ge2$ & $\ge4$ if $3t^2+a\ne0$, unit ideal & & & Lean (Theorem~\ref{thm:three}) & ---\\
+every $k\ge2$ & $\le2k+1$ & & & Lean (Corollary~\ref{cor:m2}) & ---\\
 \bottomrule
 \end{tabular}
 \caption{The two-summand prime chain profile. Rows $2$--$13$ and the lower
@@ -2080,9 +2081,9 @@ in parentheses; every instance of a cell has the value shown. The
 three-summand cells at $k\le4$ are those of the seeded sweep. At $m=5$,
 $k=3$ two primes have independently replayed degree-$7$ exclusions and
 source-bound exact F4 trace replays placing $1$ in degree $8$; the original
-batched degree-$8$ closures did not finish. Entries marked $\dagger$ are
-readings of the engines of the other repository (next paragraph); our
-closures there stopped at a resource limit.}
+batched degree-$8$ closures did not finish. Entries marked $\dagger$ are readings of the
+second instrument only (closures stopped by a resource limit), not computed
+here.}
 \label{tab:splitm}
 \end{table}
 
@@ -2326,8 +2327,8 @@ $3$ & $S_4$ & $7$ \ ($48$ of $48$) & & \\
 $4$ & $S_5$ & $9$ \ ($48$ of $48$) & $13$ \ ($47$ of $48$) & \\
 $5$ & $S_6$ & $11$ \ ($48$ of $48$) & $16$ \ ($48$ of $48$) & $21$ \ ($8$ of $8$)\\
 $6$ & $S_7$ & $13$ \ ($48$ of $48$) & $19$ \ ($8$ of $8$) & $25$ \ ($2$ of $2$)\\
-$7$ & $S_8$ & $15$ \ ($47$ of $48$) & $22$ \ ($8$ of $8$) & --\\
-$8$ & $S_9$ & $17$ \ ($47$ of $48$) & $25$ \ ($2$ of $2$) & --\\
+$7$ & $S_8$ & $15$ \ ($47$ of $48$) & $22$ \ ($8$ of $8$) & ---\\
+$8$ & $S_9$ & $17$ \ ($47$ of $48$) & $25$ \ ($2$ of $2$) & ---\\
 \bottomrule
 \end{tabular}
 \caption{Exact LFD $mk+1$ of the direct $m$-summand prime chain system at
@@ -2350,7 +2351,7 @@ Table~\ref{tab:profile}) it stays far below.}
 On $409$ of the $412$ instances with $2\le k\le m-1$ the generator has
 degree $mk$ and the two hypotheses on $h$ hold, so $\lfd=mk+1$ exactly
 (Table~\ref{tab:msum}, Figure~\ref{fig:variables}). The hypothesis on $h$
-was checked by computation on each instance; Theorem~\ref{thm:allm}(1)
+was checked by computation on each instance; Theorem~\ref{thm:allm}(1) now
 derives it from the grid condition, which every unit instance satisfies.
 The counts of Table~\ref{tab:msum} were recorded from the carry argument
 once $\deg g=mk$ was found, so they
@@ -2505,8 +2506,8 @@ links wrapping and non-wrapping monomials. The subspace therefore stays
 closed until the depth is large compared with $D$, which gives a lower
 bound linear in $k$. Section~\ref{sec:growthfixed} discharges the analytic
 hypothesis of the Lean statement for targets of order two,
-Section~\ref{sec:growthnontorsion} gives the function field and the
-prime-field circuit bound for targets with nonzero ordinate,
+Section~\ref{sec:growthnontorsion} gives the function field and the actual
+prime-field spread theorem for targets with nonzero ordinate,
 Section~\ref{sec:growthm} carries the bound to every number of summands
 through a two-summand slice and proves the exact $E_0$ family in Lean, and
 Section~\ref{sec:blockfour} collects
@@ -2562,11 +2563,10 @@ abscissa $X$: Lemma~\ref{lem:unit} applies.
 \end{proof}
 
 \paragraph{Status.} The theorem in its stated arbitrary-field scope is a
-written proof. Its general Lean reduction takes the analytic input as an
-explicit hypothesis; for prime fields and a rational target of nonzero
-ordinate, the construction of Section~\ref{sec:growthnontorsion}
-discharges it. The reduction, counting and conditional corollary are
-kernel-checked.
+written proof. Its general Lean reduction retains the analytic input as an
+explicit hypothesis, while the prime-field case with a rational target
+of nonzero ordinate is now discharged by the actual construction below.
+The reduction, counting and conditional corollary are kernel-checked.
 A \emph{curve
 model} is a tower of fields $K\subset F_0\subset F$ with two nonzero
 elements $\xi_1,\xi_2\in F$ such that $S_3(\xi_1,\xi_2,t)=0$ and the
@@ -2585,14 +2585,14 @@ is rational; for its prime-field order-two families it proves the
 restricted box form of the vanishing-sum bound, for exponents in $[0,2^k)^2$
 (Theorem~\ref{thm:growthfixed}(2), (3) and
 Corollary~\ref{cor:rationalprime}). For a nonsingular short curve over
-$\F_p$, $p>2$, and a rational target $(t,Y)$ with $tY\ne0$,
-\code{GrowthEllipticSpread.actual\_spread\_bound} proves the circuit
-bound over the field of $p$-th powers, and \code{actual\_fei\_linear}
-supplies the splitting property without a curve-model premise; its
-nonsingularity and target guards are explicit.
-Section~\ref{sec:growthnontorsion} describes this construction, which
-does not extend to characteristic zero or to arbitrary extensions of
-$\F_p$.
+$\F_p$, $p>2$, and an actual rational target $(t,Y)$ with $tY\ne0$,
+\code{GrowthEllipticSpread.actual\_spread\_bound} now proves the circuit
+bound over the actual field of $p$-th powers, and
+\code{actual\_fei\_linear} supplies the splitting property without a
+curve-model premise. Its nonsingularity and target guards are explicit.
+Section~\ref{sec:growthnontorsion} describes this construction; it does not
+extend the new endpoint to characteristic zero or to arbitrary extensions
+of $\F_p$.
 
 The written proof (Appendix~\ref{app:growthproof}) has been checked by two
 AI reviews (Appendix~\ref{app:checks}) and not by a human referee. In
@@ -2659,7 +2659,7 @@ lower half of (1). The ideal is the unit ideal over $\mathbb{C}$ because on
 the grid $x_1^{2^k}=x_2^{2^k}=1$ one has
 $|(x_1-1)x_2-x_1|\le3<|a|-2\le|a+2|$ when $|a|>5$.
 For rational $a$, the kernel proves the exact grid-zero criterion
-$a\in\{-3,-1,1\}$. A zero with $a\ne-3$ gives
+$a\in\{-3,-1,1\}$. Indeed a zero with $a\ne-3$ gives
 $x_1+\overline{x_1}=-a-1$, a rational algebraic integer between $-2$ and
 $2$; the two-power order condition excludes the trace values $\pm1$, that is
 $a=0$ and $a=-2$.
@@ -2677,7 +2677,7 @@ The determinant expansion therefore gives $|D_k|\le9^{N^2}=B_k$.
 A grid zero would give $(x+8)^N=(x-1)^N$, so the nonzero vector
 $(1,x,\ldots,x^{N-1})$ would lie in the kernel of $A_k$ modulo $p$.
 This is impossible when $p>B_k$, because $D_k$ survives reduction. The
-finite-grid theorem gives the unit ideal of the chain system; (2) and
+finite-grid theorem gives the actual chain unit ideal; (2) and
 Theorem~\ref{thm:selector} give the LFD window. Primes in the stated
 progression above any bound exist by the elementary cyclotomic argument.
 For (4), $2$ has order $2^{k+1}$ modulo a
@@ -2685,7 +2685,7 @@ prime factor $p$ of $2^{2^k}+1$, so $4$ has order $2^k$; setting
 $x_1=x_2=4$ and every chain variable to the corresponding power $4^{2^j}$
 solves the chain equations, and there $(x_1-1)x_2-x_1-8=12-4-8=0$.
 For (5), the kernel exhibits the degree-two element
-$h=(x_1-1)x_2-x_1-8$ of the input ideal, which lies there even when
+$h=(x_1-1)x_2-x_1-8$ of the actual input ideal, which lies there even when
 the ideal is proper, and proves that its Euler derivative with respect to
 the second variable is nonzero on the rational-function model. A first-jet
 closure derived from the polynomial lift identity then rules out a
@@ -2697,9 +2697,9 @@ The theorem is weaker than Theorem~\ref{thm:growth} in its range and
 stronger in its status. The target has order two, a case in which the
 closure dimensions are exceptional (Section~\ref{sec:blockfour}), and the
 function field in the proof has genus zero. This particular proof does not
-give the genus-one bound for general targets. The separate construction of
-Section~\ref{sec:growthnontorsion} proves the prime-field circuit bound and
-splitting property for targets with nonzero ordinate; the full
+give the genus-one bound for general targets. The separate construction in
+Section~\ref{sec:growthnontorsion} now proves the actual prime-field spread
+and splitting statements for targets with nonzero ordinate; the full
 arbitrary-field statement of Theorem~\ref{thm:growth} keeps its written-proof
 status.
 
@@ -2753,7 +2753,7 @@ roots is invertible, so $\det A\ne0$. Both summands have absolute column
 sums at most $H^N$, giving $|\det A|\le2^N H^{N^2}$.
 The cutoff ensures that this determinant, $q$, $m+3q$ and $4m+3q$
 survive modulo $p$, and that $p>2^{k+1}$. Thus the reduced curve is
-nonsingular and the chain ideal is the unit ideal. The native
+nonsingular and the actual chain ideal is the unit ideal. The native
 bounded-box Wronskian and cofactor proof works for $(X,(X+a_p+2)/(X-1))$
 whenever $a_p+3\ne0$, giving $1\notin V_{\lfloor(k-10)/14\rfloor}$.
 The selector bound completes the window.
@@ -2835,13 +2835,13 @@ system at every depth is available only in characteristic $0$, and in the
 kernel only as item (1) of Theorem~\ref{thm:growthfixed}. The case $t=0$ is
 not covered.
 
-\subsection{Targets with nonzero ordinate: the function field and the prime-field circuit bound}\label{sec:growthnontorsion}
+\subsection{Targets with nonzero ordinate: the function field and actual spread}\label{sec:growthnontorsion}
 For a target $R=(t,Y)$ with $Y\ne0$ the summation polynomial is not a
 square, and the curve model of Theorem~\ref{thm:growth} has to live in the
 function field of the curve. The construction below first supplies the
 field and its two distinguished places over an arbitrary field with
-$2\ne0$; a second construction, over prime fields, proves the circuit
-bound and the splitting property as well. Write $f=X^3+aX+b$ and, for a
+$2\ne0$. The later prime-field construction proves the actual spread and
+splitting statements as well. Write $f=X^3+aX+b$ and, for a
 point $P=(x,y)$ with $x\ne t$,
 \[
  z=\frac{(x+t)(xt+a)+2b+2yY}{(x-t)^2},
@@ -2904,38 +2904,36 @@ fraction field with the field $L$ of item (2) is not formalized: each
 presentation proves the curve equation, the nonvanishing and
 $S_3(x,z,t)=0$ separately.
 
-\paragraph{The circuit bound over a prime field; kernel-checked.} Work in Mathlib's
+\paragraph{Actual prime-field spread; kernel-checked.} Work in Mathlib's
 standard function field of a nonsingular short curve over $\F_p$, $p>2$,
 with $Y^2=t^3+at+b$ and $tY\ne0$. The construction uses this same field
 throughout; an isomorphism with the separate quadratic model of item (2)
 is unnecessary. The derivation $\delta x=2y$, $\delta y=3x^2+a$ is
 constructed on the coordinate quotient and extended to fractions. The
-field of $p$-th powers, the kernel of the derivation and the needed
-Wronskian independence are proved. Finite-point regularity, the infinity
-order-loss bound, the product formula and the support bound of six points
+actual Frobenius field, its derivative kernel and the needed Wronskian
+independence are proved. Finite-point regularity, the infinity order-loss
+bound, the actual product formula and the support bound of six points
 then give the cofactor height estimate. Injective base change carries the
 already nonzero Wronskian to the standard curve field over algebraically
 closed constants; independence is not assumed to survive a larger
 coefficient field.
 
-Consequently a circuit of $s$ coordinate monomials over the field of
-$p$-th powers satisfies, for each pair of exponent vectors,
+Consequently a circuit of $s$ coordinate monomials over the actual field
+of $p$-th powers satisfies, for each pair of exponent vectors,
 \[
  |2\Delta i-pn_1|+|2\Delta j-pn_2|\le6(s-1)(s-2)
  \quad\hbox{for some }n_1,n_2\in\mathbb Z.
 \]
-This is \code{GrowthEllipticSpread.actual\_spread\_bound}: the bound of
-Theorem~\ref{thm:circuits}, in the restricted form the reduction uses.
-The spread-to-splitting theorem of the Lean development then gives
+This is \code{GrowthEllipticSpread.actual\_spread\_bound}. The existing
+spread-to-splitting theorem gives
 \code{GrowthEllipticSpread.actual\_fei\_linear}: for $D\ge1$,
-$k\ge14D+10$ and $p\ge2\cdot2^k+1$, the evaluation kernel of
-$x_1\mapsto x$, $x_2\mapsto z$ has the splitting property
-$\mathrm{Split}_k(D-1)$ of Definition~\ref{def:fei}, called \emph{FEI}
-in the Lean sources. These statements have no abstract curve-model or
-height premise. Proposition~\ref{prop:e0highergrowth} uses them for
-normalized higher-summand inputs. The characteristic-zero statement and
-the all-curve target count of Corollary~\ref{cor:growthm} remain written
-proofs; no closure computation is involved.
+$k\ge14D+10$ and $p\ge2\cdot2^k+1$, the literal evaluation kernel of
+$x_1\mapsto x$, $x_2\mapsto z$ satisfies FEI at weight $D-1$. These
+statements have no abstract curve-model or height premise.
+Proposition~\ref{prop:e0highergrowth} uses them for actual normalized
+higher-summand inputs. The broader characteristic-zero assertion and the
+all-curve target count of Corollary~\ref{cor:growthm} remain written proofs;
+no new closure computation is involved.
 
 \subsection{Every number of summands: a two-summand slice}\label{sec:growthm}
 For $m\ge3$ summands Theorem~\ref{thm:allm} gives a floor that stops
@@ -3039,13 +3037,14 @@ kernel-checked with the splitting property as an explicit hypothesis:
 raise degrees and sends every input of degree at most $D$ to a two-block
 chain equation or into $S_D$ excludes $1$ from the source closure, given the
 splitting property of Definition~\ref{def:fei}; the generator-independent
-step is \code{GrowthSlice.not\_one\_of\_fei\_inputs}. For the order-two
-slices of Proposition~\ref{prop:e0highergrowth} below, both the
-source/normal-form binding and the prime-ideal membership are
-kernel-checked, and the prime-field splitting property is supplied by
-\code{GrowthEllipticSpread.actual\_fei\_linear}. The specialization to
-arbitrary $Q_i$ in the corollary above is a written step, with exact
-checks (\code{experiments/higher-summand-identities/}):
+step is \code{GrowthSlice.not\_one\_of\_fei\_inputs}. For the canonical
+order-two slices used below, both the exact source/normal-form binding and
+the prime-ideal membership are now kernel-checked, and the actual
+prime-field splitting property is supplied by
+\code{GrowthEllipticSpread.actual\_fei\_linear}. The arbitrary $Q_i$
+geometric specialization in the broader corollary is still a written step.
+Its historical exact checks are retained
+(\code{experiments/higher-summand-identities/}):
 over four primes, on random curves with rational points, $s(x(P),x(R'-P))$
 vanished in all $480$ cases for $m=3,\ldots,7$ (cancelling pairs, one
 unpaired summand, and arbitrary $Q_i$), and for a wrong slice target
@@ -3062,7 +3061,7 @@ $E_0\colon y^2=x^3-1$ over $\F_p$ such that
  p>L,\qquad N\mid p-1,\qquad p\equiv2\pmod3,\qquad
  p>(2N)^m+5,
 \]
-$Y\ne0$ and $t\notin\{0,1,-2\}$, for which the direct input set
+$Y\ne0$ and $t\notin\{0,1,-2\}$, for which the literal direct input set
 \[
  F_{m,k}=G_{m,k}\cup\{\NF(S_{m+1}(x_1,\ldots,x_m,t))\}
 \]
@@ -3093,7 +3092,7 @@ combines their product with the factors excluding $0,1,-2$, removes the
 known root $1$, and applies the root bound to the resulting ordinate
 polynomial. Its strict sufficient bound is
 $5+2N^m2^{m-1}=(2N)^m+5<p$. It supplies $(t,Y)$ with all the stated
-guards and nonzero evaluation at every point of $H^m$. The chain
+guards and nonzero evaluation at every point of $H^m$. The actual chain
 quotient and its evaluation map then prove $1\in(F_{m,k})$.
 This is \code{HigherSummandUnit.exists\_prime\_root\_grid\_unit}; it
 uses no Hasse-bound premise or assumed geometric zero characterization.
@@ -3102,7 +3101,7 @@ Fix every extra chain to $1$, the abscissa of the point $(1,0)$ of order
 two. The canonical recursion, grouping and prescribed-degree resultant
 identities prove both exact parity formulas in
 Remark~\ref{rem:ordertwoslice}. For even $m$ the sliced polynomial lies
-in the evaluation kernel at $(t,Y)$. For odd $m$ it lies in the
+in the actual evaluation kernel at $(t,Y)$. For odd $m$ it lies in the
 kernel at
 \[
  t'=\frac{t+2}{t-1},\qquad Y'=\frac{-3Y}{(t-1)^2},
@@ -3110,8 +3109,8 @@ kernel at
 and the proved target transport gives $Y'^2=t'^3-1$ and $t'Y'\ne0$.
 The source input and its unit witness retain the original target $t$.
 
-\code{HigherSummandRaw} binds these identities to the raw polynomial and
-its chain normal form. The specialization equality keeps
+\code{HigherSummandRaw} binds these identities to the literal raw
+polynomial and its chain normal form. The specialization equality keeps
 the outer two-chain normal form. Only the two surviving coordinate
 degrees are needed to recover the raw slice; each is at most
 $2^{m-1}<2^k$ because $k\ge m$. No bound for all raw coordinates is
@@ -3121,16 +3120,16 @@ $S_D$ at that budget. Thus the preprocessing cost is $C_m=0$ for this
 argument.
 
 The discriminant of $E_0$ is $-2^4 3^3\ne0$, since the prime-size bound
-implies $p>5$. Section~\ref{sec:growthnontorsion} supplies the splitting
-property at weight $D-1$ when $D\ge1$, $14D+10\le k$ and $p\ge2N+1$; all
-these guards follow from the stated conditions. The two exact parity
+implies $p>5$. Section~\ref{sec:growthnontorsion} supplies actual FEI at
+weight $D-1$ when $D\ge1$, $14D+10\le k$ and $p\ge2N+1$; all these
+guards now follow from the stated conditions. The two exact parity
 adapters exclude \code{HasLFDBound} at $D$. The normalized generator is
 already in the reduced chain space, so
 \code{ChainQuotient.reduced\_inputs\_lfd\_bound} gives the upper bound
 $mk+1$. Finally take $D=\lfloor(k-10)/14\rfloor\ge1$ and use natural
-well-ordering with this finite upper bound to obtain the exact last fall
-degree. No unit-ideal, splitting or analytic hypothesis remains
-in the existence statement.
+well-ordering with this finite upper bound to obtain the actual least
+last fall degree. No unit, FEI or analytic hypothesis remains in the
+existence statement.
 \end{proof}
 
 The proposition chooses primes and targets for each depth. It does not
@@ -3163,16 +3162,17 @@ $u=(t+a+2)/(t-1)$ for $m=2r+3$, where the Sylvester resultants must keep
 their formal degrees (substituting first loses the factor $(x-y)^4$ at
 $m=3$). The chain normal form of $S_3^{2^n}$ is derivable at degree
 $\max(2,4n)$, which is kernel-checked
-(\code{SummandGrowthTransfer.prime\_input\_power\_derived}). This route
-derives the power from the two-summand generator and charges a
-preprocessing degree $4(m-2)$; Proposition~\ref{prop:e0highergrowth}
-instead uses the proved membership of the sliced generator in the prime
-ideal, so its slice has $C_m=0$ and needs no preprocessing threshold. Both
-parity formulas are proved for the canonical recursion at every index;
-independent formal-degree resultant checks at $504$ points for
-$m=2,\ldots,8$, with the two identities they are built from and a control
-in which a wrong scalar exponent is detected, are in
-\code{experiments/higher-summand-identities/}.
+(\code{SummandGrowthTransfer.prime\_input\_power\_derived}). This older
+route derives the power from the two-summand generator and charges
+preprocessing degree $4(m-2)$. Proposition~\ref{prop:e0highergrowth}
+uses the proved membership of the literal slice in the prime ideal, so its
+direct slice has $C_m=0$ and needs no such preprocessing threshold. Both
+parity formulas are now proved for the canonical recursion at every
+index. The earlier independent formal-degree resultant checks at
+$504$ points for $m=2,\ldots,8$, together with the two identities they are
+built from and a control in which a wrong scalar exponent is detected
+(\code{experiments/higher-summand-identities/}), remain historical
+falsification evidence alongside the proofs.
 \end{remark}
 
 \subsection{Blocks of four: conjectural remarks}\label{sec:blockfour}
@@ -3505,8 +3505,10 @@ exponentially in $k$. On the attempts whose ideal is the unit ideal (such
 an attempt finds no relation; for $m\ge3$ the converse can fail, since
 summands in the quadratic twist can cancel in pairs),
 Corollary~\ref{cor:growthm} adds the floor $\lfloor(k-10)/14\rfloor+1$
-(written proof), so their cost is exponential in $k$ for every $m$; this
-floor exceeds $m(m-1)+1$ only from $k=90$ for $m=3$ and $k=167$ for $m=4$.
+(written proof), so their cost is exponential in $k$ for every $m$; in the
+form $k\ge k_D$ that corollary exceeds $m(m-1)+1$ only from $k=90$ for $m=3$
+and $k=167$ for $m=4$, the linear floor itself only from $k=108$ and
+$k=192$.
 The three-summand values above the onset (Section~\ref{sec:msummands}) are
 measured, not proved.
 
@@ -3553,7 +3555,7 @@ $2^{48}$ and $2^{56}$ columns. With the degree law measured for $m=2,3$ and
 extrapolated in place of the proved floor, the gap is $2.7$ bits at $2^{40}$
 and $10.3$ bits at $2^{256}$. The proved constant floor alone keeps the
 Macaulay route for $m=4$ above rho only up to about $2^{293}$. Growth in
-$k$ for $m\ge3$ is proved for unit ideals (Corollary~\ref{cor:growthm}),
+$k$ for $m\ge3$ is now proved for unit ideals (Corollary~\ref{cor:growthm}),
 but at slope $1/14$ it moves neither that crossover nor any other for
 $m\le8$ up to $2^{1024}$ (Section~\ref{sec:growthm}); beyond it the
 comparison would need a faster-growing bound.
@@ -3568,8 +3570,8 @@ $N\le2^{40}$, their extrapolation and a solver-cost convention, and covers
 only enumeration and Macaulay-type solvers on the direct presentation, at
 most eight summands and primes with $2^k\mid p-1$. For more than two
 summands the proved degree is constant in $k$ once $k\ge m$, except on
-unit-ideal attempts, where it grows at slope $1/14$ and exceeds that
-constant only from $k=90$ ($m=3$) on. The written growth theorem has its
+unit-ideal attempts, where it grows at slope $1/14$ and, in the form
+$k\ge k_D$, exceeds that constant only from $k=90$ ($m=3$) on. The written growth theorem has its
 stated conditional scope at every prime $p>2^{k+1}$, including primes of
 cryptographic size; Proposition~\ref{prop:e0highergrowth} supplies an
 explicit kernel-checked family with primes and targets chosen at each
@@ -3637,15 +3639,16 @@ degree $7$ on three of these instances. The recursion is untested beyond
 $k=16$, and the closedness of the free extensions of $V_6$ is untested.
 
 \paragraph{The growth theorem} in its arbitrary-field written scope has
-been checked by no human referee. The order-two families
+been checked by no human referee. The earlier order-two families
 (Theorem~\ref{thm:growthfixed}) have conservative prime-field cutoffs;
-item (5) supplies a proper-ideal lower bound for $E_6$ from $k=38$, and
-below that depth the question is open. The prime-field circuit bound and
-splitting property for $Y\ne0$ and the exact $E_0$ higher-summand window
-are kernel-checked; they use Mathlib's standard function field throughout
-and need no isomorphism with the separate quadratic model, and they do not
-formalize the arbitrary-field characteristic-zero growth statement or the
-all-curve target count of Corollary~\ref{cor:growthm}.
+item (5) supplies a proper-ideal lower bound for $E_6$ from $k=38$, while
+the smaller-depth numerical cases remain separate. The actual
+prime-field spread and FEI theorem for $Y\ne0$ and the exact $E_0$
+higher-summand window are now kernel-checked. They use Mathlib's standard
+function field throughout and need no isomorphism with the separate
+quadratic model. They do not by themselves formalize the arbitrary-field
+characteristic-zero growth statement or the all-curve target count in
+Corollary~\ref{cor:growthm}.
 
 \paragraph{More summands.} The split presentation beyond three summands
 (Table~\ref{tab:splitm}) rests on six instances per cell at
@@ -3665,13 +3668,13 @@ for $m\ge4$ the degree bound on $S_{m+1}$, the grid step and the genericity
 statement are written proofs, reviewed by an AI session and by no human
 referee. The generator degree on each instance is established by exact
 computation. Corollary~\ref{cor:growthm} in its arbitrary-field and
-all-curve form is a written proof checked by no human referee; its
-specialization to arbitrary $Q_i$ and its Hasse-based count lie outside
-the kernel theorem. The order-two parity slices, their normal-form binding
-and prime-ideal membership, and the $E_0$ unit and degree witnesses of
-Proposition~\ref{prop:e0highergrowth} are proved for every index; the
-theorem does not identify the native interpolation/DFT generator of
-Section~\ref{sec:msummands} with the canonical Lean family.
+all-curve form remains a written proof checked by no human referee. Its
+arbitrary-$Q_i$ geometric specialization and Hasse-based count are outside
+the new kernel theorem. The canonical order-two parity slices, their
+normal-form binding and prime-ideal membership, and the exact $E_0$ unit
+and degree witnesses of Proposition~\ref{prop:e0highergrowth} are proved
+for every index. The native interpolation/DFT producer is not identified
+with the canonical Lean family by this theorem.
 
 \paragraph{The cost model.} The comparison with Pollard rho in
 Section~\ref{sec:meaning} is a model, not a measurement above $2^{40}$: the
@@ -3741,18 +3744,22 @@ explanations.
  parameter, over every admissible prime field above the explicit cutoff of
  Corollary~\ref{cor:rationalprime}; a sharper family cutoff could use the
  eliminant's factorization rather than its column sums. For prime-field
- targets with nonzero ordinate and abscissa, Frobenius coefficients,
- Wronskians, heights and the circuit bound discharge the splitting property
- in the kernel, which yields the higher-summand family of
- Proposition~\ref{prop:e0highergrowth}; the characteristic-zero genus-one
- extension and the arbitrary-curve/Hasse target construction remain outside
- the kernel. The
+ targets with nonzero ordinate and abscissa, actual Frobenius coefficients,
+ Wronskians, height and spread now discharge FEI, yielding the exact
+ higher-summand family of Proposition~\ref{prop:e0highergrowth}. The
+ characteristic-zero genus-one extension and the arbitrary-curve/Hasse
+ target construction remain outside that kernel endpoint. The
  case $t=0$ and a lower bound for proper ideals remain separate problems;
  the finite values in Table~\ref{tab:fermatlfd} do not settle the latter.
 \item \emph{Larger computations.} The value at $k=14$ by a direct closure in
- $M_{\le7}$, or a certificate for the input containment of the lift, for
- instance by comparing the canonical basis hashes of the two engines'
- degree-$6$ spaces; certified degree-$6$ closures at $k\ge15$ and the
+ $M_{\le7}$, or a certificate for the input containment of the lift. Equal
+ canonical basis hashes of the two engines' degree-$6$ spaces give only that
+ the two spaces agree, which settles $W\subseteq V_6(14)$ together with an
+ admissibility argument for one engine, not on its own
+ (Section~\ref{sec:depth14}); a concrete route is the leading-mask rank
+ sandwich against the checked containing space recorded in
+ \code{experiments/\allowbreak{}lfd-completion-20261118/}. Also certified
+ degree-$6$ closures at $k\ge15$ and the
  degree-$7$ step there, which decides $\lfd=7$ at $k=15$ and $16$; an
  independently written check of the degree-$8$ F4 unit witnesses at
  $m=5$, $k=3$; the depth-$18$ degree-$7$ exclusion and degree-$8$ upper
@@ -3834,10 +3841,10 @@ nondegeneracy conditions (written proof with a kernel-checked core), a
 floor that is constant in $k$ once $k\ge m$; on unit-ideal instances a
 two-summand slice gives, for every $m$, the same unbounded floor
 $\lfloor(k-10)/14\rfloor+1$ as for two summands (written proof in the
-arbitrary-field scope). For $E_0$ the kernel proves, for every $m\ge2$ and
-$k\ge\max(24,m)$, unit-ideal instances over arbitrarily large primes
-chosen for the depth, with exact last fall degree in the window
-$\lfloor(k-10)/14\rfloor<d\le mk+1$.
+arbitrary-field scope). For $E_0$, the literal canonical source and its
+unit witnesses are now kernel-checked for every $m\ge2$ and
+$k\ge\max(24,m)$, with actual least-degree window
+$\lfloor(k-10)/14\rfloor<d\le mk+1$ over arbitrarily large chosen primes.
 For three summands the
 second engine measures $8$ at $k=6$ and at least $8$ at $k=7$. For binary curves every law
 recorded in advance has been refuted.
@@ -3850,8 +3857,8 @@ $\lfloor(k-10)/14\rfloor<d\le k+2$ from depth $24$ over $\mathbb{C}$ and, for
 every allowed rational parameter, over admissible prime fields above a closed
 cutoff tracking the denominator ($9^{4^k}$ for $E_6$), statements about pairs
 $(p,k)$ with $p$ allowed to grow with $k$. For prime-field targets not of
-order two, the kernel has the circuit bound and the splitting property as
-well as the function field and pole orders. The general characteristic-zero
+order two, the kernel now has actual circuit spread and FEI as well as
+the function field and pole orders. The general characteristic-zero
 statement retains its written proof. For proper ideals the general lower
 bound is open.
 
@@ -3869,25 +3876,32 @@ The Lean development formalizes $V_{F,D}$ as an inductive predicate
 \code{HasLFDBound F d}. The pinned Lean~4.19.0/Mathlib artifact audits
 \LEANDECLS{} declarations with only the foundational axioms \code{propext},
 \code{Classical.choice} and \code{Quot.sound}; no project axioms,
-\code{sorry}, \code{native\_decide} or unsafe overrides occur. The
-summation polynomials $S_{m+1}$ have a canonical fixed-degree resultant
-definition over arbitrary commutative rings, with naturality, grouping,
-exact parity slices and raw/normal-form adapters;
-Proposition~\ref{prop:e0highergrowth} uses that source directly and
-assumes no global characterization of the grid zeros. The elliptic
-construction uses Mathlib's standard coordinate ring and fraction field.
-The binary and Koblitz bounds are one generic Boolean theorem, the second
-being the first with $b=1$.
+\code{sorry}, \code{native\_decide} or unsafe overrides occur. The higher
+polynomials now have a canonical fixed-degree resultant definition over
+arbitrary commutative rings, with naturality, grouping, exact parity slices
+and literal raw/normal-form adapters. Proposition~\ref{prop:e0highergrowth}
+uses that source directly and does not assume a global geometric zero
+characterization. The elliptic construction uses Mathlib's standard
+coordinate ring and fraction field. The binary and Koblitz bounds remain
+one generic Boolean theorem, the second being the first with $b=1$.
 
-The default audit selects \LEANDECLS{} names: the $679$ of the earlier
-receipts, the three endpoints of the prime-field circuit bound and
-splitting property (\code{GrowthEllipticSpread}) and the seven
-declarations of the higher-summand assembly (\code{HigherSummandGrowth}),
-including its least-degree endpoint. The saved receipt
-(\code{experiments/ic-lean/}) records the continuous-integration build
-of this audit.
+The current N48/N49 modules have source-bound local kernel qualification:
+14 selected declarations for actual prime-field spread and seven for the
+final higher-summand assembly, including its least-degree endpoint. The
+default audit now selects the three spread/FEI endpoints and all seven
+assembly declarations in addition to the previous 679, for 689 selected
+names. That expanded audit has since passed on the hosted runner: CI at
+\href{https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/49861241813}{commit
+\code{6adf75f}}, the base of this revision, reports \code{build: passed}
+with Lean 4.19.0 and Mathlib \code{c44e0c8e}, 689 audited declarations, no
+project axioms and no placeholders in the default audit, and 277 modules
+built with 1496 audited declarations and no axioms beyond the three
+foundational ones in the all-module check
+(\code{scripts/\allowbreak{}lean\_check\_all.py}). The saved receipt count
+\LEANDECLS{} refers to its own recorded source snapshot. The local
+qualification does not change any earlier archived receipt.
 
-An earlier complete Linux build and audit passed at
+As historical build evidence, the complete Linux build and audit passed at
 \href{https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/43777495526}{commit \code{1c929ae}}:
 225 modules, including the root module; 671 declarations in the default
 audit; and 883 distinct declarations across all 87 files that print axiom
@@ -3914,9 +3928,9 @@ their declarations print, and \code{GrowthSlice.lean} was also built locally fro
 pinned Lean and Mathlib; its three declarations print only the three
 foundational axioms.
 
-The root import reaches the standard-field and slice dependencies through
-\code{HigherSummandGrowth}. The sources, gates, audit logs and the
-independent source reviews of these modules are recorded in
+The current root import reaches the needed standard-field and slice dependencies through
+\code{HigherSummandGrowth}. The exact new sources, gates, preserved
+attempts, final audit logs and independent source reviews are recorded in
 \code{experiments/\allowbreak{}higher-\allowbreak{}summand-\allowbreak{}growth-\allowbreak{}20261202-\allowbreak{}universal-\allowbreak{}interchange/},
 with final endpoints in \code{n48-elliptic-spread/} and
 \code{n49-higher-summand-growth/}.
@@ -3960,7 +3974,7 @@ Theorem~\ref{thm:growth} (conditional) & \code{GrowthMain.CurveModel}, \code{gro
 Theorem~\ref{thm:growthfixed} & (1) \code{GrowthCharZeroSeparatedFamily.unit\_complex\_of\_norm\_gt}, \code{GrowthTwoTorsionFamily.exists\_lfd\_linear\_window}, \code{GrowthRationalParameterClassification.exists\_lfd\_linear\_window}, \code{grid\_zero\_iff}; (2) \code{GrowthPrimeE6NativeNonmembership.e6\_not\_one\_of\_large\_prime}; (3) \code{GrowthSharpPrimeBound.prime\_lfd\_window}, \code{eliminant\_det\_bound}, \code{GrowthExplicitPrimeBound.exists\_prime\_window\_above}, \code{GrowthFixedE6PrimeSequence.exists\_actual\_growing\_prime\_theta\_sequence}; (4) \code{GrowthFermatDiagonalObstruction.e6\_not\_unit\_of\_fermat\_factor}; (5) \code{GrowthJetPolynomial.e6\_prime\_lfd\_linear}\\
 Corollary~\ref{cor:rationalprime} & \code{GrowthRationalPrimeCutoff.rational\_prime\_growth}, \code{denominator\_and\_parameter\_guards}, \code{matrix\_det\_ne\_zero}; \code{GrowthRationalPrimeNative.not\_one\_of\_large\_prime}\\
 Corollary~\ref{cor:growthm} (cond.) & \code{GrowthSlice.slice\_not\_one}, \code{not\_one\_of\_fei\_inputs}, \code{slice\_lfd\_gt}; \code{SummandGrowthTransfer.map\_closure\_budget}, \code{exists\_target\_outside\_sums}\\
-Prime-field circuit bound and splitting property (Section~\ref{sec:growthnontorsion}) & \code{GrowthEllipticSpread.actual\_spread\_bound}, \code{actual\_fei}, \code{actual\_fei\_linear}\\
+Actual prime-field spread (Section~\ref{sec:growthnontorsion}) & \code{GrowthEllipticSpread.actual\_spread\_bound}, \code{actual\_fei}, \code{actual\_fei\_linear}\\
 Proposition~\ref{prop:e0highergrowth} & \code{HigherSummandGrowth.exists\_prime\_growth}, \code{exists\_prime\_lfd\_window}, \code{inputs\_lfd\_bound}; source \code{HigherSummandRaw.inputs}, unit \code{HigherSummandUnit.exists\_prime\_root\_grid\_unit}\\
 \bottomrule
 \end{tabular}
@@ -3979,10 +3993,10 @@ growth reduction takes a curve model (discharged in Lean over $\mathbb{C}$ for
 Theorem~\ref{thm:growthfixed}(1); for Theorem~\ref{thm:growthfixed}(2), (3)
 and Corollary~\ref{cor:rationalprime} Lean instead proves the restricted
 box form of the vanishing-sum bound natively over the prime field).
-\code{GrowthEllipticSpread} proves the circuit bound and the splitting
-property for nonsingular short curves over $\F_p$ with $tY\ne0$;
-\code{HigherSummandGrowth.exists\_prime\_lfd\_window} has no splitting,
-unit-ideal, curve-model or height premise. The growth schema retains one base certificate per
+\code{GrowthEllipticSpread} now proves actual spread and FEI for
+nonsingular short curves over $\F_p$ with $tY\ne0$;
+\code{HigherSummandGrowth.exists\_prime\_lfd\_window} has no remaining
+FEI, unit, curve-model or height premise. The growth schema retains one base certificate per
 degree; the local-to-global step for prime chains is a written
 instantiation of \code{LocalReductionBound.lfd\_bound\_of\_local}.
 
@@ -4143,8 +4157,8 @@ falls at $4$ and $5$) also agree.
 had not written the proof under review and were told to find errors; they are
 not human-expert reviews, and the reviewers could not consult the cited
 sources. One review checked the chain-degree lemma, the equivalence of the
-quotient-by-chains representation with the ordinary closure for $D\ge2$
-(Theorem~\ref{thm:bridge}), the soundness of the final verification pass of the
+quotient-by-chains representation with the ordinary closure for $D\ge2$ (now
+Theorem~\ref{thm:bridge}), the soundness of the final verification pass of the
 shift engine, the local-to-global rank criterion and the depth-ten deduction.
 A review of the written proof of the selector bound
 (Theorem~\ref{thm:selector}), made before its formalization, found no error
@@ -4660,7 +4674,8 @@ Result & Location\\
 Lean development and audit & \code{formal/ICFallDegrees/}; audit report \code{experiments/\allowbreak{}ic-lean/}\\
 Explicit prime cutoffs and rational-family replay & \code{experiments/explicit-prime-bound-20261115/}, \code{experiments/sharp-prime-bound-20261115/}, \code{experiments/rational-prime-growth-20261115/}; scripts \code{check\_n8\_explicit\_prime\_bound.py}, \code{check\_n8\_sharp\_prime\_bound.py}, \code{check\_n8\_rational\_prime\_growth.py} in \code{scripts/}; Remark~\ref{rem:fermatbad}: \code{ic-bounds-growth/\allowbreak{}prime-grid-exceptions.json}, \code{check\_n8\_prime\_grid\_exceptions.py}\\
 Function field and pole orders for $Y\ne0$ (Proposition~\ref{prop:nontorsion}) & \code{formal/ICFallDegrees/GrowthNonTorsion*.lean}, \code{formal/N8NonTwoTorsionPolesAudit.lean}; notes \code{docs/proofs/N8-non-t*.md}; local kernel receipts \code{experiments/non-two-torsion-*/}\\
-Prime-field circuit bound and higher-summand growth (Proposition~\ref{prop:e0highergrowth}) & \code{formal/ICFallDegrees/GrowthEllipticSpread.lean}, \code{HigherSummandGrowth.lean}; source-bound gates, logs and reviews in \code{experiments/\allowbreak{}higher-summand-growth-20261202-universal-interchange/}; status \code{docs/proofs/N8-higher-summand-growth.md}\\
+Actual prime-field spread and higher-summand growth (Proposition~\ref{prop:e0highergrowth}; after the snapshot) & \code{formal/ICFallDegrees/GrowthEllipticSpread.lean}, \code{HigherSummandGrowth.lean}; source-bound gates, logs and reviews in \code{experiments/\allowbreak{}higher-summand-growth-20261202-universal-interchange/}; status \code{docs/proofs/N8-higher-summand-growth.md}\\
+Growth for every number of summands (Corollary~\ref{cor:growthm}; after the snapshot) & \code{formal/ICFallDegrees/GrowthSlice.lean}, \code{SummandGrowthTransfer.lean}; historical exact identity and slice-membership checks \code{experiments/\allowbreak{}higher-summand-identities/} (\code{README.md}, \code{check\_identities.py}, \code{check\_slice\_membership.py}, \code{thresholds.py} and their run logs)\\
 Depth-$7$ and depth-$6$ kernel certificates & \code{experiments/\allowbreak{}ic-bounds-cert/}, \code{experiments/\allowbreak{}ic-bounds-exact-k6/}\\
 Written proofs & \code{docs/proofs/U1-upper-bounds.md} (selector), \code{N5-reduction.md}, \code{N6-genericity.md}, \code{N8-growth.md}; notes on Theorem~\ref{thm:growthfixed}: \code{N8-two-torsion-rational-route.md}, \code{N8-rational-unit-family.md}, \code{N8-prime-specialization-20261113.md}, \code{N8-fermat-diagonal-obstruction-20261114.md} and the other \code{N8-*.md}; reviews of the written growth proof: \code{N8-growth-review.md}, \code{N8-growth-review-redteam.md}\\
 Theorem~\ref{thm:allm} (after the snapshot) & note \code{paper/notes/carry-allm.tex} (complete written proofs, coefficients $c_2,\ldots,c_5$, values $\kappa_2,\ldots,\kappa_8$, numerical checks); Lean core \code{formal/ICFallDegrees/CarryAllM.lean}\\
@@ -4682,7 +4697,7 @@ reviews.}
 Result & Location\\
 \midrule
 Seeded sweep (Section~\ref{sec:sweep}) & \code{experiments/\allowbreak{}ic-curve-sweep/} (\code{summary.json} also feeds Figure~\ref{fig:sweep})\\
-Joint finite FFD/LFD grid (Table~\ref{tab:ffdlfdgrid}) & \code{experiments/\allowbreak{}ffd-lfd-grid-20261124/} (\code{grid-status.json}, \code{README.md}, audit receipts, frozen inputs and F4 trace replays)\\
+Joint finite FFD/LFD grid (Table~\ref{tab:ffdlfdgrid}; after the snapshot) & \code{experiments/\allowbreak{}ffd-lfd-grid-20261124/} (\code{grid-status.json}, \code{README.md}, audit receipts, frozen inputs and F4 trace replays)\\
 Depth-$8$ and depth-$9$ arms & \code{experiments/\allowbreak{}ic-chain-depth8/}, \code{experiments/\allowbreak{}ic-chain-depth9/} (replay record \code{replay-20261108.json})\\
 Depth step, $\dim V_3$, $\dim V_4$ & \code{experiments/\allowbreak{}ic-depth-step/}, \code{experiments/\allowbreak{}ic-bounds-fall/}\\
 Exceptional targets at depth $6$ & \code{experiments/\allowbreak{}ic-bounds-locus/}\\
@@ -4843,7 +4858,8 @@ SAC 2020, LNCS 12804 (2021), 115--138.
 Journal of Automated Reasoning 26 (2001), 107--137.
 \bibitem{maletzky-immler18} A. Maletzky and F. Immler.
 \emph{Gr\"obner bases of modules and Faug\`ere's F4 algorithm in Isabelle/HOL}.
-CICM 2018. \href{https://arxiv.org/abs/1805.00304}{arXiv:1805.00304}.
+CICM 2018, LNCS 11006, 178--193.
+\href{https://doi.org/10.1007/978-3-319-96812-4_16}{doi:10.1007/978-3-319-96812-4\_16}; \href{https://arxiv.org/abs/1805.00304}{arXiv:1805.00304}.
 \bibitem{silv} J. H. Silverman.
 \emph{The Arithmetic of Elliptic Curves}, 2nd ed. Springer GTM 106, 2009.
 \bibitem{bm86} W. D. Brownawell and D. W. Masser.
