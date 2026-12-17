@@ -20,7 +20,7 @@ int main(int argc,char**argv){
  vector<char> seen(cols);
  vector<Row> todo;
  for(int pass=0;;pass++){
-  size_t rows=rank+(pass?todo.size()*n:r*(cols-start));
+  size_t rows=rank+(pass?todo.size()*n:static_cast<size_t>(r)*(cols-start));
   if(rows*cols>50000000000ULL)throw runtime_error("matrix too big");
   auto A=mzd_init(rows,cols);
   if(B){for(int i=0;i<rank;i++)mzd_copy_row(A,i,B,i);mzd_free(B);}
