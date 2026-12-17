@@ -1,0 +1,12 @@
+D 2 m 22 radius 176
+D 4 m 23 radius 368
+D 16 m 25 radius 1600
+D 64 m 27 radius 6912
+D 256 m 29 radius 29696
+merge budgets 107344
+c (0, 1) q 16 heights 2 20 letters 2 16 jet rank 48 columns 48
+c (0, 1) q 32 heights 4 96 letters 4 76 jet rank 204 columns 204
+c (0, 1) q 64 heights 6 192 letters 6 162 jet rank 546 columns 546
+c (1, 1) q 16 heights 2 20 letters 2 16 jet rank 48 columns 48
+c (1, 1) q 32 heights 4 96 letters 4 76 jet rank 204 columns 204
+c (1, 1) q 64 heights 6 192 letters 6 162 jet rank 546 columns 546
