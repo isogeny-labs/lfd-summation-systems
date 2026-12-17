@@ -23,7 +23,15 @@ using Grid=vector<vector<int>>;
 
 // Half of each square arc, including the first corner and the midpoint.
 // Reflect in x=y to complete the arc. Axes 0,1 share the first grid.
+vector<int> outer_endpoint_grid();
+
 Grid nodes(int count,bool refined) {
+    if (count==128 && !refined) return {outer_endpoint_grid(), {
+        0,28,57,88,105,120,144,160,180,206,226,240,254,270,
+        278,288,293,300,308,316,323,331,344,347,353,360,367,374,
+        385,391,395,400,406,412,423,432,438,443,450,458,466,473,
+        480,487,494,504,514,524,531,540,554,566,576,587,600,607,
+        617,630,640,649,658,670,691,706,720}};
     if (count==48 && refined) return {{
         0,108,148,180,236,270,295,328,360,390,408,420,433,450,454,480,510,525,540,573,600,625,660,666,720}, {
         0,58,120,180,240,270,294,324,344,360,374,390,420,432,450,467,480,506,540,576,600,624,660,691,720}};
@@ -50,6 +58,50 @@ Grid nodes(int count,bool refined) {
     }
 }
 
+// Nonuniform 128- and 288-ray meshes for the endpoint comparisons at 129.
+vector<int> outer_endpoint_grid() {
+    return {
+        0,27,49,60,83,114,135,163,180,199,219,236,
+        248,272,286,300,307,318,327,333,342,346,353,360,
+        367,373,376,384,388,394,401,412,419,429,437,445,
+        450,454,460,468,474,480,486,492,495,502,512,520,
+        532,540,550,562,570,582,602,615,630,638,652,663,
+        673,687,694,706,720};
+}
+
+vector<int> endpoint_grid() {
+    return {
+        0,8,12,27,31,42,52,60,74,80,90,103,
+        108,120,132,147,159,163,170,180,195,204,209,216,
+        226,232,240,248,253,260,270,278,283,288,293,298,
+        301,308,314,320,324,328,334,339,343,344,346,349,
+        352,354,356,358,360,362,363,367,368,370,373,376,
+        379,382,387,390,393,397,400,404,408,412,416,420,
+        424,427,432,437,442,446,450,454,458,460,462,466,
+        468,470,473,474,477,478,480,482,483,486,487,490,
+        493,495,499,501,504,508,510,514,518,520,525,530,
+        532,535,540,548,553,556,560,566,570,576,582,586,
+        592,600,607,612,616,618,623,628,631,639,647,654,
+        660,666,675,682,688,690,694,699,704,706,714,716,
+        720};
+}
+
+// Linear grids for the fixed centers in restricted18.md.
+vector<int> center_grid(int m) {
+    if(m==96) return nodes(96,false)[0];
+    if(m==128) return {
+        0,60,75,90,108,120,132,147,161,180,209,225,
+        240,249,270,288,298,309,320,328,334,339,344,360,
+        375,379,384,390,393,400,408,412,420,432,437,442,
+        450,455,462,466,480,495,499,504,510,516,520,525,
+        531,540,556,566,576,583,600,616,628,640,654,660,
+        666,675,682,690,720};
+    if(m!=240 && m!=288) throw logic_error("center grid");
+    vector<int> ticks;
+    for(int t=0;t<=720;t+=1440/m) ticks.push_back(t);
+    return ticks;
+}
+
 struct Edge {int l,r; Long u,v;};
 
 vector<Edge> build(vector<int> indices,int bit,bool squared) {
@@ -69,7 +121,8 @@ vector<Edge> build(vector<int> indices,int bit,bool squared) {
         rays.push_back({x,y,l});
     }
     int m=int(indices.size())-1;
-    if (m>96) throw logic_error("grid size");
+    // The fixed-center verifier also uses finer linear grids.
+    if (m>(squared ? 128 : 288)) throw logic_error("grid size");
     vector<Edge> result;
     for (int i=0;i<m;++i) {
         auto [x,y,l]=rays[i];

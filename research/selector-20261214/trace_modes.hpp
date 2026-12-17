@@ -18,6 +18,15 @@ constexpr I S = I(1)<<51, billion = 1000000000;
 #if defined(PARALLEL_TRACE)
 constexpr int n=128;
 constexpr I alpha=1011948634, linear=3104076257572220;
+#elif defined(RETUNED_208)
+#if !defined(ENDPOINT_208) || !defined(TWO_QUADRATICS)
+#error "Retuned certificate requires ENDPOINT_208 with two or three quadratic slots"
+#endif
+constexpr int n=208;
+constexpr I alpha=1016511693, linear=3104004580798059;
+#elif defined(ENDPOINT_208)
+constexpr int n=208;
+constexpr I alpha=1016510127, linear=3104058614219190;
 #elif defined(FINE_TRACE)
 constexpr int n=128;
 constexpr I alpha=1016505976, linear=3104076257572220;
@@ -118,6 +127,9 @@ void fits(const Vec& F,const Vec& Z,const Vec& R,const Vec& Zh,const Vec& L){
                 }
             }
             W budget=sq(24*S);
+#if defined(TWO_QUADRATICS) && !defined(RETUNED_208)
+            if(block!=tail)budget=sq((block==0?185:119)*S/10);
+#endif
             for(int t=0;t<r;t++){
                 W val=sum[t]/h;
                 CHECK(-25*S<val && val<25*S);

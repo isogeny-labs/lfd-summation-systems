@@ -1,4 +1,14 @@
-// Integer comparison for all c >= 20 by default, c >= 16 with SELECTOR_FOURTEENTH.
+// Default c >= 20, SELECTOR_FOURTEENTH c >= 16, SELECTOR_SIXTEENTH c >= 18.
+#if defined(SELECTOR_OBSTRUCTION) || defined(SELECTOR_MIDDLE) || defined(SELECTOR_AFTER)
+#define SELECTOR_SIXTEENTH
+#endif
+#ifdef SELECTOR_SIXTEENTH
+#define SELECTOR_FOURTEENTH
+#endif
+#ifdef SELECTOR_CYCLE
+#define SELECTOR_SIXTEENTH
+#include <map>
+#endif
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -16,10 +26,22 @@ using I=int64_t;
 using W=__int128;
 using U=uint64_t;
 constexpr I scale=I(1)<<58, S=10000000;
-#ifdef SELECTOR_FOURTEENTH
-constexpr int n=12, pairs=8256, depth=10;
+#ifdef RETUNED_208
+constexpr int rays=208;
 #else
-constexpr int n=12, pairs=8256, depth=9;
+constexpr int rays=128;
+#endif
+constexpr int n=12, pairs=rays*(rays+1)/2;
+#ifdef SELECTOR_MIDDLE
+constexpr int depth=11, first=9;
+#elif defined(SELECTOR_AFTER)
+constexpr int depth=14, first=11;
+#elif defined(SELECTOR_SIXTEENTH)
+constexpr int depth=14, first=9;
+#elif defined(SELECTOR_FOURTEENTH)
+constexpr int depth=10;
+#else
+constexpr int depth=9;
 #endif
 void require(bool ok){if(!ok)throw runtime_error("signed comparison");}
 
@@ -115,6 +137,9 @@ void branch(Form& out,const Level* const child[2],int r,int parity,int k){
     }
 }
 
+#ifdef SELECTOR_CYCLE
+I cycleCap,cycleDen;
+#endif
 void combine(Matrix& dst,const Matrix& x,const Matrix& y,const Matrix* parent){
     for(int i=0;i<n;i++)for(int j=0;j<n;j++){
         W a=0,b=0;
@@ -123,7 +148,17 @@ void combine(Matrix& dst,const Matrix& x,const Matrix& y,const Matrix* parent){
             if(parent)b+=W(parent->a[i][r])*f[0].a[r][j];
         }
         W v=a/S;
-#ifdef SELECTOR_FOURTEENTH
+#ifdef SELECTOR_CYCLE
+        if(parent)v=(cycleCap*b)/(cycleDen*S)-v;
+#elif defined(SELECTOR_MIDDLE)
+        if(parent)v=(2481880*b)/(2500000*S)-v;
+#elif defined(SELECTOR_AFTER)
+        if(parent)v=(2481848*b)/(2500000*S)-v;
+#elif defined(SELECTOR_OBSTRUCTION)
+        if(parent)v=(2481810*b)/(2500000*S)-v;
+#elif defined(SELECTOR_SIXTEENTH)
+        if(parent)v=(2481912*b)/(2500000*S)-v;
+#elif defined(SELECTOR_FOURTEENTH)
         if(parent)v=(248212*b)/(250000*S)-v;
 #else
         if(parent)v=(9929*b)/(10000*S)-v;
@@ -260,7 +295,11 @@ bool test(const Matrix& a,int m,I cost,Stats& stats,int level=0){
 }
 
 // Four vertices of the square around the circle of quadratic inputs.
+#ifdef SELECTOR_SIXTEENTH
+bool check(const Form& z,Stats& stats,int m){
+#else
 bool check(const Form& z,Stats& stats){
+#endif
     for(int u:{-1,1})for(int v:{-1,1}){
         int l=64*(1+u),r=25*(1-u);
         Matrix a;
@@ -270,7 +309,9 @@ bool check(const Form& z,Stats& stats){
             require(q>-(W(1)<<36)&&q<(W(1)<<36));
             a.a[i][j]=I(q);
         }
-#ifdef SELECTOR_FOURTEENTH
+#ifdef SELECTOR_SIXTEENTH
+        if(!test(a,m,80,stats))return false;
+#elif defined(SELECTOR_FOURTEENTH)
         if(!test(a,5,32768,stats))return false;
 #else
         if(!test(a,10,4096,stats))return false;
@@ -286,8 +327,10 @@ struct Cache{
     Level& at(int x){return data[(1-x)%3];}
 };
 Cache cache[depth+1];
+#ifndef SELECTOR_SIXTEENTH
 Stats total;
 I comparisons=0;
+#endif
 const Level& get(int d,int x){
     if(d<0)return h[x+1];
     auto& entry=cache[d];
@@ -305,10 +348,14 @@ const Level& get(int d,int x){
         require(cache[d-1].tags[(1-y)%3]==y);
     }
     out.resize(pairs);
+#ifdef SELECTOR_SIXTEENTH
+    #pragma omp parallel for schedule(static)
+#else
     #pragma omp parallel
     {
         Stats stats;
         #pragma omp for schedule(static)
+#endif
         for(int r=0;r<pairs;r++){
             Form p,q;
             branch(p,child[0],r,(x+1)&1,0);
@@ -317,8 +364,11 @@ const Level& get(int d,int x){
             combine(out[r].a,p.a,q.a,t?&t->a:nullptr);
             combine(out[r].b,p.b,q.b,t?&t->b:nullptr);
             combine(out[r].c,p.c,q.c,t?&t->c:nullptr);
+#ifndef SELECTOR_SIXTEENTH
             if(d==depth&&!check(out[r],stats))stats.failures++;
+#endif
         }
+#ifndef SELECTOR_SIXTEENTH
         #pragma omp critical
         {
             total.visits+=stats.visits;
@@ -327,24 +377,160 @@ const Level& get(int d,int x){
         }
     }
     if(d==depth)comparisons+=pairs;
+#endif
     return out;
 }
+
+#ifdef SELECTOR_SIXTEENTH
+// If every contributing child is certified for all longer suffixes,
+// inherit positivity on actual words. Otherwise test this row directly.
+struct Status{
+    int tag=999;
+    bool done=false;
+    array<unsigned char,pairs> pending;
+};
+Status flags[depth+1][3];
+Stats totals[depth+1];
+I groups[depth+1]={},tested[depth+1]={},calls[depth+1]={};
+
+const Status& certify(int d,int x){
+    require(first<=d && d<=depth && -(1<<d)<=x && x<=1);
+    Status& result=flags[d][(1-x)%3];
+    if(result.tag==x)return result;
+    result.tag=x;
+    calls[d]++;
+    const Status *sub[2][2];
+    if(d>first){
+        int y=(x-(x&1))/2;
+        auto& a=certify(d-1,y);
+        auto& b=certify(d-1,y+1);
+        require(a.tag==y && b.tag==y+1);
+        if(a.done && b.done){
+            result.done=true;
+            return result;
+        }
+        for(int k:{0,1})for(int i:{0,1}){
+            int z=x+1+k-i;
+            sub[k][i]=(z-(z&1))/2==y?&a:&b;
+        }
+    }
+    auto& rows=get(d,x);
+    groups[d]++;
+    I missed=0,count=0,visits=0;
+    int deepest=0;
+    #pragma omp parallel for schedule(dynamic,32) reduction(+:missed,count,visits) reduction(max:deepest)
+    for(int r=0;r<pairs;r++){
+        bool need=d==first;
+        if(!need){
+            // Include even the zero-weight slots.
+            for(int k:{0,1})for(int i:{0,1}){
+                auto& t=*sub[k][i];
+                if(!t.done)for(auto e:rule[r].edges[i][(x+1+k-i)&1])
+                    need|=bool(t.pending[e.to]);
+            }
+        }
+        Stats stats;
+        bool pending=need && !check(rows[r],stats,17-d);
+        result.pending[r]=pending;
+        missed+=pending;
+        count+=need;
+        visits+=stats.visits;
+        deepest=max(deepest,stats.deepest);
+    }
+    tested[d]+=count;
+    totals[d].visits+=visits;
+    totals[d].failures+=missed;
+    totals[d].deepest=max(totals[d].deepest,deepest);
+    result.done=missed==0;
+    return result;
+}
+#endif
 }
 int main(int argc,char** argv){
+#ifdef SELECTOR_CYCLE
+    require(argc==3 && string(argv[2]).size()==1);
+#else
     require(argc==2 || (argc==3 && string(argv[2])=="--sample"));
+#endif
     load(argv[1]);
 #ifdef SELECTOR_FOURTEENTH
     prepareShort();
 #endif
+#ifdef SELECTOR_CYCLE
+    const char label=argv[2][0];
+    int factor,divisor;
+    if(label=='A' || label=='B'){
+        factor=label=='A'?4:2;
+        divisor=5;
+        cycleCap=label=='A'?2481680:2481711;
+        cycleDen=2500000;
+    }else{
+        require('0'<=label && label<='8');
+        constexpr int offsets[]={581,-113,239,-461,755,-84,98,142,331};
+        const int index=label-'0';
+        factor=512>>index;
+        divisor=513;
+        cycleCap=24816940+offsets[index];
+        cycleDen=25000000;
+    }
+    constexpr int last=24;
+    // The chosen prefix at d drops to the chosen prefix at d-1.
+    // At the shorter depths only a negative direction is needed.
+    map<int,Level> prev;
+    for(int d=0;d<=last;++d){
+        map<int,Level> current;
+        for(int carry=-1;carry<=1;++carry){
+            int x=carry-int((I(factor)<<d)/divisor);
+            Level& out=current[x];
+            out.resize(pairs);
+            const Level* child[2][2];
+            for(int k:{0,1})for(int i:{0,1}){
+                int a=x+1+k-i,y=(a-(a&1))/2;
+                child[k][i]=d?&prev.at(y):&h[y+1];
+            }
+            for(int r=0;r<pairs;r++){
+                Form p,q;
+                branch(p,child[0],r,(x+1)&1,0);
+                branch(q,child[1],r,x&1,1);
+                const Form* t=d?nullptr:&h[x+1][r];
+                combine(out[r].a,p.a,q.a,t?&t->a:nullptr);
+                combine(out[r].b,p.b,q.b,t?&t->b:nullptr);
+                combine(out[r].c,p.c,q.c,t?&t->c:nullptr);
+            }
+            if(d==last)cout.write(reinterpret_cast<const char*>(out.data()),pairs*sizeof(Form));
+            else for(int r=0;r<pairs;r+=41)
+                cout.write(reinterpret_cast<const char*>(&out[r]),sizeof(Form));
+        }
+        prev.swap(current);
+    }
+    require(bool(cout));
+    return 0;
+#endif
+#ifdef SELECTOR_OBSTRUCTION
+    // Export both complete groups for exact interval tests in Python.
+    require(argc==2);
+    for(int x:{-14848,-14847}){
+        auto& row=get(depth,x);
+        cout.write(reinterpret_cast<const char*>(row.data()),pairs*sizeof(Form));
+        require(bool(cout));
+    }
+    return 0;
+#endif
     if(argc==3){
         // Text samples for an independent unfolding of short prefixes.
-#ifdef SELECTOR_FOURTEENTH
+#ifdef SELECTOR_MIDDLE
+        for(int d:{0,1,2,9,10,11})for(int x:{-(1<<d),0,1}){
+#elif defined(SELECTOR_SIXTEENTH)
+        for(int d:{0,1,2,9,12,14})for(int x:{-(1<<d),0,1}){
+#elif defined(SELECTOR_FOURTEENTH)
         for(int d:{0,1,2,10})for(int x:{-(1<<d),0,1}){
 #else
         for(int d:{0,1,2,9})for(int x:{-(1<<d),0,1}){
 #endif
             auto& row=get(d,x);
+#ifndef SELECTOR_SIXTEENTH
             require(!total.failures);
+#endif
             for(int r:{0,1890,8255}){
                 cout<<d<<' '<<x<<' '<<r;
                 for(auto m:{&row[r].a,&row[r].b,&row[r].c})
@@ -355,6 +541,43 @@ int main(int argc,char** argv){
         return 0;
     }
     double start=omp_get_wtime();
+#ifdef SELECTOR_SIXTEENTH
+#ifdef SELECTOR_AFTER
+    int x;
+    while(cin>>x){
+#else
+    for(int x=-(1<<depth);x<=1;x++){
+#endif
+        if(!certify(depth,x).done)cout<<"unresolved "<<x<<endl;
+#ifdef SELECTOR_MIDDLE
+        if(x%16==0||x==1)
+#elif !defined(SELECTOR_AFTER)
+        if(x%256==0||x==1)
+#endif
+            cout<<x<<" tested "<<tested[first]<<" visits "<<totals[first].visits
+                <<" pending "<<totals[first].failures<<" last "<<totals[depth].failures
+                <<" elapsed "<<omp_get_wtime()-start<<endl;
+    }
+    for(int d=first;d<=depth;d++){
+        auto& t=totals[d];
+        cout<<"depth "<<d<<" groups "<<calls[d]<<" computed "<<groups[d]
+            <<" tested "<<tested[d]<<" visits "<<t.visits<<" deepest "<<t.deepest
+            <<" pending "<<t.failures<<endl;
+#ifndef SELECTOR_AFTER
+        require(calls[d]==(1LL<<d)+2);
+#endif
+    }
+#ifdef SELECTOR_AFTER
+    require(cin.eof() && calls[depth]>0);
+#else
+    require(tested[first]==((1LL<<first)+2)*pairs);
+#endif
+#ifdef SELECTOR_MIDDLE
+    cout<<"partial coverage"<<endl;
+#else
+    require(!totals[depth].failures);
+#endif
+#else
     for(int x=-(1<<depth);x<=1;x++){
         get(depth,x);
         if(x%16==0||x==1||total.failures)
@@ -367,6 +590,7 @@ int main(int argc,char** argv){
     require(comparisons==1026LL*pairs);
 #else
     require(comparisons==514LL*pairs);
+#endif
 #endif
     cout<<"passed"<<endl;
 }

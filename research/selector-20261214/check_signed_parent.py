@@ -13,14 +13,16 @@ MICRO = 10**6
 ROWS = 3 * 128 * 129 // 2
 
 
-def read_candidate(path):
+def read_candidate(path, n=128):
+    require(n in (128, 208))
+    rows = 3*n*(n+1)//2
     with open(path, "rb") as stream:
         shapes = np.fromfile(stream, "<i8", 242).reshape(2, 11, 11).astype(object)
-        table = np.fromfile(stream, "<i8", ROWS*432).reshape(ROWS, 3, 12, 12)
-        ticks = np.fromfile(stream, '<i8', 128).tolist()
-        gauge = np.fromfile(stream, '<i8', 128).tolist()
+        table = np.fromfile(stream, "<i8", rows*432).reshape(rows, 3, 12, 12)
+        ticks = np.fromfile(stream, '<i8', n).tolist()
+        gauge = np.fromfile(stream, '<i8', n).tolist()
         require(not stream.read(1))
-    require(len(ticks) == len(gauge) == 128 and min(gauge) > 0)
+    require(len(ticks) == len(gauge) == n and min(gauge) > 0)
     require(ticks == sorted(set(ticks)) and ticks[0] == 0 and ticks[-1] < 1440)
     require(360 in ticks and 1080 in ticks)
     return shapes, table, ticks, gauge
@@ -84,7 +86,7 @@ def norms(g, scale):
                      for a,b,c in sq], dtype=object)
 
 
-def parents(shapes, table):
+def parents(shapes, table, rows=ROWS):
     a,b = shapes
     metric = np.array([[256,512,256],[160,0,-160],[100,-200,100]], dtype=object)
     den = 289*H_SCALE
@@ -105,12 +107,15 @@ def parents(shapes, table):
                 q = sign*z*MICRO-shift
                 require(p > 0 and p*q > (y*MICRO)**2)
             count += 1
-    require(count == ROWS)
+    require(count == rows)
     print(count, "two-sided parent bounds")
 
 
 if __name__ == "__main__":
-    shapes, table, _, _ = read_candidate(sys.argv[1])
+    if len(sys.argv) != 2 and sys.argv[2:] != ["--retuned208"]:
+        raise SystemExit("usage: check_signed_parent.py CANDIDATE [--retuned208]")
+    n = 208 if sys.argv[2:] else 128
+    shapes, table, _, _ = read_candidate(sys.argv[1], n)
     for index, shape in enumerate(shapes):
         invariant(shape, index == 1)
-    parents(shapes, table)
+    parents(shapes, table, 3*n*(n+1)//2)

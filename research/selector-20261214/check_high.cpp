@@ -7,8 +7,13 @@ namespace {
 void compare_high(int depth,int a,int u,int h,int slot,int b,int mu,int p,Wide lhs,Wide rhs,bool pass);
 #endif
 
+#ifdef SELECTOR_NINETEENTH
+const vector<int> grid13={0,133,180,265,307,360,401,447,480,519,540,595,638,720};
+const vector<int> grid5={0,180,240,288,360,411,432,480,540,576,617,720};
+#endif
+
 // By default W is the normalized multiplier for the original high-bit tests.
-// At depth three also allow W=5 and W=13, the two lifts of 5 mod 8.
+// Split 5 mod 8 at depth three and 5 mod 16 at depth four.
 template<int depth, int W=(1<<depth)+1>
 struct High : Transfer {
     static_assert(depth>=3 && depth<=6);
@@ -16,8 +21,15 @@ struct High : Transfer {
     static constexpr int L=5, D=8, A=1<<L, H=A/2, n=1<<(D-L), S=n+2;
     static constexpr int states=H*S*H*slots;
     static constexpr bool lift=W!=R+1;
-    static_assert(!lift || (depth==3 && (W==5 || W==13)));
+    static_assert(!lift || (depth==3 && (W==5 || W==13)) ||
+                  (depth==4 && (W==5 || W==21)));
+#ifdef SELECTOR_NINETEENTH
+    static constexpr I numerator=lift ? 248162 : 496611;
+#elif defined(SELECTOR_EIGHTEENTH)
+    static constexpr I numerator=lift ? 248169 : 496611;
+#else
     static constexpr I numerator=lift ? 248212 : 496611;
+#endif
     static constexpr I denominator=lift ? 10000 : 20000;
     const vector<I> w={
         10000000,9666192,9844111,9819263,9897486,9766310,9895056,9768708,
@@ -101,11 +113,11 @@ struct High : Transfer {
         if(failures) throw logic_error("matrix upper bound");
     }
 
-    void check() const {
+    void check(int steps=lift ? 56 : 40) const {
         vector<Real> f(size(),Real{1,-0.4384471872f,1});
         {
             vector<Real> g(size());
-            for(int i=0;i<(lift ? 56 : 40);++i) {
+            for(int i=0;i<steps;++i) {
                 apply(f,&g);
                 g.swap(f);
                 if(lift && i%8==7) {
@@ -152,7 +164,14 @@ int main(int argc,char** argv) {
     else if(arg=="5") High<5>(grid).check();
     else if(arg=="6") High<6>(grid).check();
     else if(arg=="lift5") High<3,5>(nodes(96,false)[0]).check();
+#ifdef SELECTOR_NINETEENTH
+    else if(arg=="lift13") High<3,13>(grid13).check(40);
+    else if(arg=="lift5mod32") High<4,5>(grid5).check(32);
+#else
     else if(arg=="lift13") High<3,13>(nodes(48,false)[0]).check();
-    else throw logic_error("expected 3 through 6, lift5 or lift13");
+    else if(arg=="lift5mod32") High<4,5>(nodes(36,false)[0]).check();
+#endif
+    else if(arg=="lift21mod32") High<4,21>(nodes(48,false)[0]).check();
+    else throw logic_error("expected 3 through 6, lift5, lift13, lift5mod32 or lift21mod32");
 }
 #endif

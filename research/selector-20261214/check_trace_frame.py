@@ -120,13 +120,13 @@ def coefficients(ticks, h):
     return [-((-w*SCALE_START)//1) for w in weights]
 
 
-def check_start(path):
+def check_start(path, retuned=False):
     """Use exactly the same cyclic rounding and ordering as the C++ verifier."""
     with open(path, "rb") as stream:
         def read(k):
             return unpack('<%dq' % k, stream.read(8*k))
         ticks, h = read(N), read(N)
-        table, core = read(24768*R), read(D**3)
+        table, core = read(3*N*(N+1)//2*R), read(D**3)
     check(ticks, h)
     weights = coefficients(ticks, h)
     assert sum(weights)*10 < 16*SCALE_START
@@ -147,9 +147,15 @@ def check_start(path):
                 total += g*x*cols[k]
     initial = Fraction(total, S*(289*S*SCALE_START**2)**3)
     terminal = Fraction(482, 1000)*Fraction(97, 100)**3
+    if N == 208:
+        assert initial < Fraction('120.809251' if retuned else '120.774018')
     assert 0 < initial < 275*terminal
     print("trace boundary factor below 275")
 
 
 if __name__ == '__main__':
-    check_start(sys.argv[1])
+    if sys.argv[2:] in (["--endpoint208"], ["--retuned208"]):
+        N = 208
+    elif len(sys.argv) != 2:
+        raise SystemExit("usage: check_trace_frame.py CANDIDATE [--endpoint208|--retuned208]")
+    check_start(sys.argv[1], sys.argv[2:] == ["--retuned208"])

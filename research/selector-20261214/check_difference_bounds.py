@@ -99,7 +99,7 @@ def ten_step_bounds():
     print("depth ten transfer error", err, "largest projected norm", max(norms))
 
 
-def angular(shapes, data, ten=False):
+def angular(shapes, data, ten=False, depth=None):
     """Evaluate the final samples with unrounded shape products and exact splits."""
     u,v = shapes
     visits = 0
@@ -116,6 +116,8 @@ def angular(shapes, data, ten=False):
                 + norm(v @ tail @ u, S*S)
                 + (SEAM[m]*norm(tail,1)+999)//1000)
         budget = 4*scale*(894784640 if ten else 223696000)
+        if depth is not None:
+            budget = 4*scale*1338291
         if k[0,0] > cost + budget:
             return
         if ten and m == 3:
@@ -136,14 +138,20 @@ def angular(shapes, data, ten=False):
     for a,b in product((-1,1),repeat=2):
         p = matrix.T @ [[1+a,b],[b,1-a]] @ matrix
         coeff = [p[0,0],2*p[0,1],p[1,1]]
-        accept(sum(c*t for c,t in zip(coeff,data)), 5 if ten else 10,
-               sum(abs(c) for c in coeff)*(3 if ten else 2))
+        m = 5 if ten else 10
+        factor = 3 if ten else 2
+        if depth is not None:
+            m, factor = 17-depth, 4
+        accept(sum(c*t for c,t in zip(coeff,data)), m, sum(abs(c) for c in coeff)*factor)
     return visits, exact
 
 
-def examples(path, candidate, ten=False):
+def examples(path, candidate, ten=False, deep=False):
     depth = 10 if ten else 9
     numerator, denominator = (248212, 10000) if ten else (9929, 400)
+    depths = (9,12,14) if deep else (depth,)
+    if deep:
+        numerator, denominator = 2481912, 100000
     shapes,h,ticks,gauge = read_candidate(candidate)
     edges,den = stencils(ticks)
     signs = np.array(J,dtype=object)
@@ -178,8 +186,8 @@ def examples(path, candidate, ten=False):
             d,x,index,*data = map(int,line.split())
             seen.add((d,x,index))
             result = np.array(data,dtype=object).reshape(3,12,12)
-            if d == depth:
-                count, traces = angular(shapes, result, ten)
+            if d in depths:
+                count, traces = angular(shapes, result, ten, d if deep else None)
                 visits += count
                 exact += traces
                 continue
@@ -192,7 +200,7 @@ def examples(path, candidate, ten=False):
             num = UNIT*(numerator*den**2*p - denominator*q)
             div = 25*denominator*den**2*(den**2*25)**d*S**(d+1)*2*10**12*gauge[a]*gauge[b]
             require(abs(num-result*div).max() <= (640*(4**(d+1)-1)//3)*div)
-    require(seen == {(d,x,i) for d in (0,1,2,depth) for x in (-(1<<d),0,1)
+    require(seen == {(d,x,i) for d in (0,1,2,*depths) for x in (-(1<<d),0,1)
                      for i in (0,1890,8255)})
     print(len(seen), "sample rows,", visits, "exact angular tests")
     if ten:
@@ -203,7 +211,10 @@ def examples(path, candidate, ten=False):
 if __name__ == "__main__":
     estimates()
     neighborhoods()
-    if sys.argv[1:2] == ["--fourteenth"]:
+    if sys.argv[1:2] == ["--sixteenth"]:
+        ten_step_bounds()
+        examples(*sys.argv[2:], ten=True, deep=True)
+    elif sys.argv[1:2] == ["--fourteenth"]:
         ten_step_bounds()
         examples(*sys.argv[2:], ten=True)
     elif len(sys.argv)>1:

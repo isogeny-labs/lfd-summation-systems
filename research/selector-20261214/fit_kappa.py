@@ -101,8 +101,13 @@ def search(F, B, Q, R, u):
 
 
 def main():
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: fit_kappa.py OUTPUT")
+    modes = {"--sixteenth": (31, 33, 85), "--order255": (255, 257)}
+    if len(sys.argv) == 2:
+        multipliers = MULTIPLIERS
+    elif len(sys.argv) == 3 and sys.argv[2] in modes:
+        multipliers = modes[sys.argv[2]]
+    else:
+        raise SystemExit("usage: fit_kappa.py OUTPUT [--sixteenth|--order255]")
     F, B, Q, R, h, ticks = basis(64, 32)
     with open(sys.argv[1], 'wb') as stream:
         def emit(*arrays):
@@ -111,7 +116,7 @@ def main():
 
         ticks.astype('<i8').tofile(stream)
         emit(h, F)
-        for u in MULTIPLIERS:
+        for u in multipliers:
             lam, G, Z, Rfit, Zh, L = search(F, B, Q, R, u)
             alpha = round(lam * 10 ** 9)
             print(u, alpha, flush=True)

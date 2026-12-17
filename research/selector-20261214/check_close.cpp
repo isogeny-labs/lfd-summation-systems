@@ -11,6 +11,7 @@
 #include <stdexcept>
 #include <utility>
 #include <vector>
+#include "center_knots.hpp"
 
 using Int=std::int64_t;
 
@@ -76,15 +77,20 @@ vector<int> grid() {
 template<int p,int radius=768,bool split=false,Int scale=100000000,int changes=0>
 struct Probe {
     static_assert(scale>0 && scale<=5000000000LL);
-    static_assert(radius>0 && radius<=768);
+    static_assert(radius>0 && (radius<=768 || (radius==1260 && p==129 && scale==2000000000LL)));
     static constexpr int m=radius;
     static_assert(changes==0 || changes==6 || changes==8);
     static constexpr bool restricted=changes!=0;
-    static_assert(restricted ? p==1 : p==7 || p==43 || p==63 || p==65 || p==9 || p==85 || p==31 || p==33 || p==127 || p==129);
+    static_assert(restricted ? p==1 : p==7 || p==43 || p==63 || p==65 || p==9 || p==85 || p==31 || p==33 || p==127 || p==129 || p==13 || p==255 || p==257);
     static constexpr int half=restricted ? (1<<changes) : (p+1)/2;
     static vector<int> directions() {
+        if(m==1260) {
+            auto a=center129::half;
+            for(int i=int(a.size())-2;i>=1;i--)a.push_back(4*m-a[i]);
+            return a;
+        }
         if(m==768) return grid();
-        vector<int> ticks(4*m);
+        vector<int> ticks(static_cast<size_t>(4)*m);
         iota(ticks.begin(),ticks.end(),0);
         return ticks;
     }
@@ -472,7 +478,69 @@ template<int p,bool twelfth=false> void sharpen() {
     }
 }
 
+template<int p,int radius>
+void center16(bool lower,int numerator,int denominator,int steps=60) {
+    Probe<p,radius,false,5000000000LL> op;
+    op.trial(steps);
+    if(lower) {
+        op.trial(24,true);
+        for(int i=0;i<6;++i) op.trial(2,true);
+    }
+    op.verify(lower,numerator,denominator);
+}
+
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--aligned129") {
+        Probe<129,1260,false,2000000000LL> op;
+        op.trial(72);
+        op.verify(false,190614,7681);
+        op.trial(28,true);
+        for(int i=0;i<6;++i)op.trial(2,true);
+        op.verify(true,190167,7663);
+        return 0;
+    }
+    if(argc==2 && string(argv[1])=="--bounds129") {
+        Probe<129,384,false,5000000000LL> op;
+        op.trial(64);
+        op.verify(false,248164,10000);
+        op.trial(24,true);
+        for(int i=0;i<6;++i) op.trial(2,true);
+        op.verify(true,119837,4829);
+        return 0;
+    }
+    if(argc==2 && string(argv[1])=="--lower127wide") {
+        center16<127,448>(true,206006,8301,64);
+        return 0;
+    }
+    if(argc==2 && string(argv[1])=="--upper127fine") {
+        center16<127,384>(false,248171,10000,64);
+        return 0;
+    }
+    if(argc==2 && string(argv[1])=="--lower255fine") {
+        center16<255,288>(true,8910,359,64);
+        return 0;
+    }
+    if(argc==2 && string(argv[1])=="--lower127fine") {
+        center16<127,320>(true,7321,295,64);
+        return 0;
+    }
+    if(argc==2 && string(argv[1])=="--lower127") {
+        center16<127,224>(true,1762,71,64);
+        return 0;
+    }
+    if(argc==2 && string(argv[1])=="--order255") {
+        center16<255,224>(false,9605,387,64);
+        center16<257,256>(true,9605,387,64);
+        return 0;
+    }
+    if(argc==2 && string(argv[1])=="--sixteenth") {
+        center16<13,48>(false,4963,200);
+        center16<127,96>(false,9927,400);
+        center16<129,160>(true,9703,391,52);
+        center16<255,96>(true,9927,400);
+        center16<257,96>(true,9927,400);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--fourteenth") {
         Probe<33,256,false,5000000000LL> op;
         op.trial(52);
@@ -566,7 +634,7 @@ int main(int argc,char** argv) {
         bounds<65>(60,3327,134,0,0,0,720,29);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample, --order127, --thirteenth, --late31 or --fourteenth");
+    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample, --order127, --thirteenth, --late31, --fourteenth, --sixteenth, --order255, --lower127, --lower127fine, --lower127wide, --upper127fine, --lower255fine, --aligned129 or --bounds129");
     bounds<7>(48,2583,104,2583,104,12,1366,55);
     Probe<43> op;
     op.trial();

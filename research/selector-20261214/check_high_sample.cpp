@@ -117,7 +117,14 @@ void compare_high(int depth,int a,int u,int h,int slot,int b,int mu,int p,Wide l
     I weight=weights[label(t,D)];
     // Independently round the rational target by subtracting a ceiling.
     bool lift=w!=R+1;
-    I scale=(lift ? 10000 : 20000)*2583,delta=scale-(lift ? 248212 : 496611)*104;
+#ifdef SELECTOR_NINETEENTH
+    constexpr I cap=248162;
+#elif defined(SELECTOR_EIGHTEENTH)
+    constexpr I cap=248169;
+#else
+    constexpr I cap=248212;
+#endif
+    I scale=(lift ? 10000 : 20000)*2583,delta=scale-(lift ? cap : 496611)*104;
     I den=weight-(delta*weight+scale-1)/scale;
     require(rhs.a==Z(2583)*v.a*den && rhs.b==Z(2583)*v.b*den && rhs.c==Z(2583)*v.c*den);
 
@@ -149,8 +156,15 @@ template<int depth,int W=(1<<depth)+1> void run() {
     vector<int> ticks={0,138,360,540,720};
     check_grid(ticks);
     check_grid({0,180,288,360,432,480,540,617,720});
+#ifdef SELECTOR_NINETEENTH
+    check_grid(grid13);
+    check_grid(grid5);
+#endif
     normalized=W;
-    if(W!=(1<<depth)+1) check_grid(nodes(W==5 ? 96 : 48,false)[0]);
+    if(W!=(1<<depth)+1) {
+        int rays=W==5 ? (depth==3 ? 96 : 36) : 48;
+        check_grid(nodes(rays,false)[0]);
+    }
     High<depth,W> q(ticks);
     static_assert(q.L==L && q.D==D && q.n==N && q.S==S && q.A==A && q.H==H);
     R=1<<depth;
@@ -195,11 +209,30 @@ template<int depth,int W=(1<<depth)+1> void run() {
 int main(int argc,char** argv) {
     if(argc!=2) throw logic_error("expected high-bit count");
     string arg=argv[1];
+    if(arg=="compare129") {
+        auto ticks=endpoint_grid();
+        require(ticks.size()==145);
+        check_grid(ticks);
+        ticks=outer_endpoint_grid();
+        require(ticks.size()==65);
+        check_grid(ticks);
+        return 0;
+    }
+    if(arg=="centers18") {
+        for(int m:{96,128,240,288}) {
+            auto ticks=center_grid(m);
+            require(int(ticks.size())==m/2+1);
+            check_grid(ticks);
+        }
+        return 0;
+    }
     if(arg=="3") run<3>();
     else if(arg=="4") run<4>();
     else if(arg=="5") run<5>();
     else if(arg=="6") run<6>();
     else if(arg=="lift5") run<3,5>();
     else if(arg=="lift13") run<3,13>();
-    else throw logic_error("expected 3 through 6, lift5 or lift13");
+    else if(arg=="lift5mod32") run<4,5>();
+    else if(arg=="lift21mod32") run<4,21>();
+    else throw logic_error("expected 3 through 6, lift5, lift13, lift5mod32, lift21mod32, centers18 or compare129");
 }
