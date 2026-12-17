@@ -287,7 +287,7 @@ struct SparseGrid {
             for(int start=0;start<h;start+=32){
                 int end=min(h,start+32);
                 for(int c=start;c<end;c++){
-                    if(pool.empty())g[c].resize(n*b);
+                    if(pool.empty())g[c].resize(static_cast<size_t>(n)*b);
                     else{
                         g[c].swap(pool.back());
                         pool.pop_back();
@@ -377,7 +377,7 @@ struct SparseGrid {
                 int end=min(h,start+16);
                 set<int> needed;
                 for(int c=start;c<end;c++){
-                    if(pool.empty())next[c].resize(n*b);
+                    if(pool.empty())next[c].resize(static_cast<size_t>(n)*b);
                     else{
                         next[c].swap(pool.back());
                         pool.pop_back();
@@ -388,7 +388,7 @@ struct SparseGrid {
                 #pragma omp parallel for
                 for(int d:expand){
                     require(int(old[d].size())==n*b);
-                    f[d].resize(n*b);
+                    f[d].resize(static_cast<size_t>(n)*b);
                     for(int i=0;i<n*b;i++){
                         auto a=old[d][i];
                         f[d][i]={double(a.a),double(a.b),double(a.c)};
@@ -396,7 +396,7 @@ struct SparseGrid {
                 }
                 #pragma omp parallel for
                 for(int c=start;c<end;c++){
-                    g[c].resize(n*b);
+                    g[c].resize(static_cast<size_t>(n)*b);
                     update(c);
                     for(int i=0;i<n*b;i++){
                         auto a=g[c][i];
@@ -428,7 +428,7 @@ struct SparseGrid {
                 set<int> rows(children[c].begin(),children[c].end());
                 rows.insert(c);
                 for(int d:rows){
-                    z[d].resize(n*b);
+                    z[d].resize(static_cast<size_t>(n)*b);
                     for(int i=0;i<n*b;i++){
                         Small a=old[d][i];
                         z[d][i]={a.a,a.b,a.c};
@@ -458,7 +458,7 @@ struct SparseGrid {
         };
         Table<Int> z(h);
         for(int c=0;c<h;c++){
-            z[c].resize(n*b);
+            z[c].resize(static_cast<size_t>(n)*b);
             for(int i=0;i<n*b;i++){
                 auto a=f[c][i];
                 z[c][i]={rounded(a.a),rounded(a.b),rounded(a.c)};
