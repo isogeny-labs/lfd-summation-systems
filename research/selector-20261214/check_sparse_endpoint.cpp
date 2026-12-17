@@ -364,7 +364,7 @@ struct SparseGrid {
         require(!lower);
         constexpr int scale=1<<28;
         using Small=Form<int32_t>;
-        Table<int32_t> old(h,vector<Small>(n*b,Small{scale,0,scale})),next(h);
+        Table<int32_t> old(h,vector<Small>(static_cast<size_t>(n)*b,Small{scale,0,scale})),next(h);
         vector<vector<Small>> pool;
         f.resize(h);
         g.resize(h);
