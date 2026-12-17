@@ -13,7 +13,7 @@ void three_quadratics(const Vec& E,const Vec& Z){
     // Squaring gives five monomials per input. Exchanging i,j and
     // a,b together preserves their bucket, so count i>j twice.
     using Block=array<W,125>;
-    vector<Block> gram(k*(k+1)/2);
+    vector<Block> gram(static_cast<size_t>(k)*(k+1)/2);
     #pragma omp parallel for schedule(dynamic)
     for(int i=0;i<k;++i)for(int j=0;j<=i;++j){
         Block& g=gram[i*(i+1)/2+j];

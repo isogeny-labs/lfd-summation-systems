@@ -179,9 +179,9 @@ struct Sparse {
             a.digit=u;
             a.flip=child>=h;
             if(a.flip)child=p-child;
-            auto q=a.row=f.data()+child*b*n;
+            auto q=a.row=f.data()+static_cast<size_t>(child)*b*n;
             a.image.resize(b);
-            a.correction.resize(b*b);
+            a.correction.resize(static_cast<size_t>(b)*b);
             for(int t=0;t<b;t++){
                 E y=fine[embed[t]][v],Y=coarse[embed[t]][v];
                 if(a.flip){y=y.flip(n);Y=Y.flip(b);}
@@ -192,7 +192,7 @@ struct Sparse {
                 }
             }
         }
-        vector<F> tmp(4*b);
+        vector<F> tmp(static_cast<size_t>(4)*b);
         for(int i=0;i<n;i++){
             for(int z=0;z<4;z++){
                 auto& a=branches[z];
@@ -217,7 +217,7 @@ struct Sparse {
     // Estimate the loss from interpolating the child sum along one
     // coordinate. Charge both incident vertices for its positive part.
     void adjust(int c){
-        vector<F> local(n*b);
+        vector<F> local(static_cast<size_t>(n)*b);
         for(int j=n;j<int(fine.size());j++){
             E x=fine[j][2];
             for(int t=0;t<b;t++){
@@ -243,7 +243,7 @@ struct Sparse {
     }
 
     void search(int steps){
-        f.assign(h*n*b,F{1,0,1});
+        f.assign(static_cast<size_t>(h)*n*b,F{1,0,1});
         g=f;
         if(lower)loss.resize(f.size());
         int total=steps+(lower?30:0);

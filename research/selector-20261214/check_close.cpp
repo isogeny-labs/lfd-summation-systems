@@ -90,7 +90,7 @@ struct Probe {
             return a;
         }
         if(m==768) return grid();
-        vector<int> ticks(4*m);
+        vector<int> ticks(static_cast<size_t>(4)*m);
         iota(ticks.begin(),ticks.end(),0);
         return ticks;
     }

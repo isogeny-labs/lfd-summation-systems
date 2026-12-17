@@ -74,7 +74,7 @@ constexpr int caps[]={255,263,265,283};
 int tier[D]={};
 #endif
 void positive(const Vec& G,const Vec& Zh,const Vec& L){
-    Vec B(r*r);
+    Vec B(static_cast<size_t>(r)*r);
     B[0]=S;
     for(int i=1;i<r;i++)for(int j=1;j<r;j++)B[i*r+j]=L[(i-1)*(r-1)+j-1];
     CHECK(small(B.data(),B.size(),sq(400*S)));
@@ -167,7 +167,7 @@ void two_quadratics(const Vec& E,const Vec& Z){
     // the nine-by-nine matrix. The opposite triangle follows after
     // contracting both basis indices against the same row.
     using Triangle=array<W,45>;
-    vector<Triangle> gram(k*k);
+    vector<Triangle> gram(static_cast<size_t>(k)*k);
     #pragma omp parallel for schedule(dynamic)
     for(int i=0;i<k;++i)for(int j=0;j<k;++j){
         int t=0;

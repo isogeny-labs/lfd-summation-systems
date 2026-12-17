@@ -82,10 +82,10 @@ void test(int id,const Vec& Z,vector<Max>& out){
 }
 void finish(const Vec& Z){
     forms();
-    vector<Max> caps(N*N*N);
+    vector<Max> caps(static_cast<size_t>(N)*N*N);
     #pragma omp parallel
     {
-        vector<Max> local(N*N*N);
+        vector<Max> local(static_cast<size_t>(N)*N*N);
         #pragma omp for
         for(int i=0;i<D;i++)test(i,Z,local);
         #pragma omp critical

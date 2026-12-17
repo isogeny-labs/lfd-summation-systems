@@ -77,8 +77,8 @@ void ordinary_lift(int p,int half,int entries) {
         require((t%half==p || t%half==half-p)==(early || late));
     }
     Ordinary op(M,modulus,rep);
-    require(op.states==half && op.states*48*48*48==entries);
-    vector<Word> f(op.states*op.U),out(f.size());
+    require(op.states==half && Long(op.states)*48*48*48==entries);
+    vector<Word> f(static_cast<size_t>(op.states)*op.U),out(f.size());
     for(Long i=0;i<f.size();++i) f[i]=Word((i*7919+i*i*17+23)%scale+1);
     op.apply(f.data(),out.data());
     Long branches=0;
@@ -144,7 +144,7 @@ void run(int p,int q,int D,vector<Long> weights,int rays,Long production_size) {
         }
     }
 
-    vector<Word> f(states*op.U),out(f.size());
+    vector<Word> f(static_cast<size_t>(states)*op.U),out(f.size());
     for(Long i=0;i<f.size();++i) f[i]=Word((i*7919+i*i*17+23)%scale+1);
     op.apply(f.data(),out.data());
 

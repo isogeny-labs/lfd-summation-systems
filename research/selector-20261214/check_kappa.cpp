@@ -3,7 +3,7 @@
 #include "trace_modes.hpp"
 
 void parent(const Vec& G,const Vec& Zh,const Vec& L,bool extra,bool three){
-    Vec B(r*r);
+    Vec B(static_cast<size_t>(r)*r);
     B[0]=S;
     for(int i=1;i<r;i++)for(int j=1;j<r;j++)B[i*r+j]=L[(i-1)*(r-1)+j-1];
     CHECK(small(B.data(),B.size(),sq(400*S)));
@@ -71,7 +71,7 @@ int main(int argc,char** argv){
         I scale=load(f,1)[0];
         const I cap=extra ? 1002200000 : (sharpen && u!=3) ? 1004500000 : 1005600000;
         CHECK(0<scale && scale<=cap);
-        vector<Vec> G(2*u,Vec(d*d));
+        vector<Vec> G(static_cast<size_t>(2)*u,Vec(static_cast<size_t>(d)*d));
         for(auto& core:G){
             Vec raw=load(f,d*d);
             for(int i=0;i<r;i++)for(int j=0;j<r;j++)for(int a=0;a<3;a++)for(int b=0;b<3;b++){

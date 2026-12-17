@@ -92,7 +92,7 @@ void verify(const Transfer& op,int p,const Table& f,int cap){
     I passed=0;
     #pragma omp parallel reduction(+:passed)
     {
-        vector<Entry> buf(5*op.pairs);
+        vector<Entry> buf(static_cast<size_t>(5)*op.pairs);
         auto convert=[&](int t,int index){
             Entry* out=buf.data()+size_t(index)*op.pairs;
             for(int r=0;r<op.pairs;++r){
