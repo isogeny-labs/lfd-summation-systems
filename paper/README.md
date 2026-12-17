@@ -36,14 +36,16 @@ existence theorem is specifically the E0 prime family; it does not assert
 native interpolation/DFT correctness or formalize the characteristic-zero
 genus-one specialization.
 
-**Publication status:** the N48 and N49 modules are locally qualified
-with 14 and seven selected axiom audits respectively. The standard root
-import and default audit now register 689 names (the previous 679 plus
-three N48 endpoints and all seven N49 declarations). Hosted qualification
-and adoption for this expanded source are pending. The revised manuscript
-and abstract are source edits; a new canonical PDF build, visual check and
-publication receipt are also pending. The existing 66-page PDF and earlier
-reports describe the preceding publication snapshot.
+**Publication status:** the default audit registers 689 names (the
+previous 679 plus three N48 endpoints and all seven N49 declarations); the
+saved receipt in `../experiments/ic-lean/` is from the CI build adopted on
+12 December 2026 (PR #620), and the PDF was rebuilt from it the same day
+(PR #621, 70 pages; see the submission sheet). The editorial pass of
+17 December 2026 (PR #687) changed prose only (revision-history wording,
+the undefined acronym FEI, em dashes, the Appendix A status paragraph,
+typos) and rebuilt the PDF with pdfLaTeX; no bound, number, label or
+evidence status changed and the abstract is unchanged. The author's final
+publication review is still owed.
 
 The dated revision and audit entries below are historical records. Their
 counts and statements about remaining formalization refer to the versions

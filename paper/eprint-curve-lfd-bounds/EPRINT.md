@@ -47,7 +47,7 @@ scope; none is reused as hosted evidence for N12-N49.
 | Category | Attacks and cryptanalysis |
 | Keywords | last fall degree, index calculus, summation polynomials, elliptic curve discrete logarithm, Koblitz curves, Groebner bases, Lean formalization |
 | Publication information | Published nowhere else (the author confirms; this sheet does not attest it) |
-| Content | `../curve-lfd-bounds.pdf` (70 pages, A4; revised candidate, author review pending) |
+| Content | `../curve-lfd-bounds.pdf` (69 pages, A4; revised candidate, author review pending) |
 | Additional notes (public) | empty for a first version; on a revision, what changed |
 | Message to editors (private) | empty unless something needs explaining |
 | License | CC BY (form option `CC BY: Creative Commons Attribution`), the licence of `paper/` in this repository (CC BY 4.0, `../../LICENSE-CC-BY-4.0.txt`); the author confirms, and checks it against any later venue's copyright agreement |
@@ -247,10 +247,26 @@ receipt byte for byte with the same toolchain.
 This is a build and layout check, not the author's final publication review.
 The source and abstract digests are unchanged from the preceding table.
 
+**Editorial rebuild of 17 December 2026 (PR #687).** The manuscript source
+received a prose-only pass: revision-history wording ("now proves",
+"older route", "historical", "current ... pending") removed; the acronym
+FEI defined at its first uses as the splitting property of Definition
+`def:fei`; em dashes replaced by commas, colons or en dashes; the Appendix A
+audit paragraph brought into line with the saved 689-declaration receipt;
+typos fixed; the date set to 17 December 2026. No bound, number, label,
+citation or evidence status changed, and the abstract is byte-identical.
+The unchanged paper builder, run with pdfTeX 1.40.25 (TeX Live 2023,
+Ubuntu 24.04) and Matplotlib 3.11.2, produced a 69-page A4 PDF with no TeX
+warnings, overfull boxes or unresolved references; the figure PDFs are
+byte-identical to the 12 December build and `curve-sweep.png` was
+regenerated (its bytes differ). The generated receipt matches every source
+and output digest. This is a build check, not the author's final
+publication review.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `a9540a3e2e8841e1dca589e0d27174c0aa9c03235dde1dbd70de523d3a41ca3f` |
-| `paper/curve-lfd-bounds.tex` | `7d7ae4632a4ca575289391d8963db7caabc9caa529fc8f952351ef40d0f58f3e` |
+| `paper/curve-lfd-bounds.pdf` | `6216e1b3a5085fd9a1d47d74c9c5bf82edb740064a5b0f49bde5af6c9b58426a` |
+| `paper/curve-lfd-bounds.tex` | `b00a23fad4a5b48b7a6da63896908efde2b1654f27372fcf4294627f3f6dfe52` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 
 The PDF was regenerated on 20 November 2026 with Tectonic 0.17.0
