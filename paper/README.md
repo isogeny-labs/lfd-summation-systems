@@ -55,6 +55,10 @@ What remains is the author's own review of the ePrint form and the
 submission itself, which only an author can make, and the must-fix item M1
 of the pre-submission review (the degree-8 certificate for the split
 `(m,k)=(5,3)` cell).
+The editorial pass of the same day (PR #687) changed prose only
+(revision-history wording, the undefined acronym FEI, em dashes, the
+Appendix B audit paragraph, Lean jargon) and rebuilt the PDF with the same
+toolchain: 69 pages, abstract unchanged, publication guard 497/497.
 
 The dated revision and audit entries below are historical records. Their
 counts and statements about remaining formalization refer to the versions
