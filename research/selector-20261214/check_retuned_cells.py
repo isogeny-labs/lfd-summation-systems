@@ -44,7 +44,8 @@ def rates():
              + ALPHA*evaluation(F("2.191"), F("24.001"), 5804)
              + 8*evaluation(F(".787"), F("24.001"), 6007))
     require(error < F(".000000306163"))
-    require(bound + error/F(".541") < RATIO)
+    cyclic = BASE**3*(ALPHA + bound + error/F(".541"))
+    require(cyclic < BASE**3*(ALPHA+RATIO))
     require(BASE**3*(ALPHA+RATIO) < ETA**3)
     r, s = F(RETUNED_R, UNIT), F(RETUNED_S, 1000)
     require(s == F("1.185") and r == F("1.2029"))
@@ -55,6 +56,7 @@ def rates():
     require((CUTOFF-1)*right < low < high < CUTOFF*left)
     print("cyclic ratio <", RATIO, "trace root <", ETA)
     print("both signs below", THRESHOLD, "with margin from", CUTOFF)
+    return cyclic
 
 
 if __name__ == "__main__":

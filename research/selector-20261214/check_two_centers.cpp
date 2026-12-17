@@ -90,6 +90,21 @@ void check(const Transfer& op,int p,Cap cap,int steps=52) {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--delay13") {
+        Transfer op(endpoint_grid());
+        for(int p:{8191,8193}) check(op,p,{248150,10000},64);
+        return 0;
+    }
+    if(argc==2 && string(argv[1])=="--delay14") {
+        Transfer op(endpoint_grid());
+        for(int p:{16383,16385}) check(op,p,{2481525,100000},72);
+        return 0;
+    }
+    if(argc==2 && string(argv[1])=="--delay11") {
+        Transfer op(endpoint_grid());
+        for(int p:{2047,2049}) check(op,p,{2481512,100000},64);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--outer129") {
         Transfer op(outer_endpoint_grid());
         for(int c:{14,15,16})for(int sign:{-1,1})
@@ -156,7 +171,7 @@ int main(int argc,char** argv) {
         return 0;
     }
     bool next=argc==2 && string(argv[1])=="--eleventh";
-    if(argc!=1 && !next) throw logic_error("use no arguments, --eleventh, --thirteenth, --center13, --further, --next, --longer, --fourteenth, --early18, --late18, --delay18, --compare129 or --outer129");
+    if(argc!=1 && !next) throw logic_error("use no arguments, --eleventh, --thirteenth, --center13, --further, --next, --longer, --fourteenth, --early18, --late18, --delay18, --compare129, --delay11 or --outer129");
     Transfer op(nodes(64,false)[0]);
     Cap cap=next ? Cap{24828,1000} : Cap{248301,10000};
     for(int c=next ? 7 : 12;c<=(next ? 11 : 16);++c)

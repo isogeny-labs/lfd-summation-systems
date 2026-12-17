@@ -26,10 +26,10 @@ def split(node, axis, midpoint=False):
     return np.moveaxis(left, 0, axis), np.moveaxis(right, 0, axis)
 
 
-def verify(path, cap_limit=CAP, expected=EXPECTED, raw=-1326530, midpoint=False):
+def verify(path, cap_limit=CAP, expected=EXPECTED, raw=-1326530, midpoint=False, states=65208):
     with open(path, encoding='ascii') as stream:
         pairs = [tuple(map(int, line.split())) for line in stream]
-    assert len(pairs) == N**3 and all(0 <= i < 65208 for _, i in pairs)
+    assert len(pairs) == N**3 and all(0 <= i < states for _, i in pairs)
     cap = np.array([v for v, _ in pairs], dtype=object).reshape((N,)*3)
     for (i, j, k), (row, value) in expected.items():
         assert pairs[(i*N+j)*N+k] == (ceil(value), row)

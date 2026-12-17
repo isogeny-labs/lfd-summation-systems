@@ -68,7 +68,7 @@ Long image(const Word* f,Edge x,Edge y,Edge z) {
 }
 
 // For ±p modulo half, separate the first deviation from later ones.
-void ordinary_lift(int p,int half,int entries) {
+void ordinary_lift(int p,int half,int entries,int rays=48) {
     int modulus=2*half,rep=half-p;
     for(int t=1;t<4096;t+=2) {
         bool early=t%modulus==rep || t%modulus==modulus-rep;
@@ -77,7 +77,7 @@ void ordinary_lift(int p,int half,int entries) {
         require((t%half==p || t%half==half-p)==(early || late));
     }
     Ordinary op(M,modulus,rep);
-    require(op.states==half && Long(op.states)*48*48*48==entries);
+    require(op.states==half && Long(op.states)*rays*rays*rays==entries);
     vector<Word> f(static_cast<size_t>(op.states)*op.U),out(f.size());
     for(Long i=0;i<f.size();++i) f[i]=Word((i*7919+i*i*17+23)%scale+1);
     op.apply(f.data(),out.data());
@@ -189,6 +189,22 @@ void run(int p,int q,int D,vector<Long> weights,int rays,Long production_size) {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--rank22") {
+        Mesh op(96);
+        auto grid=nodes(96,false);
+        for(int bit:{0,1}) {
+            audit(op.linear[bit],grid[0],bit,false);
+            audit(op.square[bit],grid[1],bit,true);
+        }
+        ordinary_lift(64-41,64,56623104,96);
+        ordinary_lift(64-45,64,56623104,96);
+        ordinary_lift(512-171,512,452984832,96);
+        return 0;
+    }
+    if(argc==2 && string(argv[1])=="--twist129") {
+        run(129,1,8,{10000000,9930000},64,135266304);
+        return 0;
+    }
     bool next=argc==2 && string(argv[1])=="--nineteenth";
     require(argc==1 || next);
     array<int,6> counts{};

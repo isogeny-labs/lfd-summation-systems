@@ -7,7 +7,7 @@ import sys
 import numpy as np
 
 from check_grid_sample import contract, quartic
-from check_joint_sample import D, S, parent
+from check_joint_sample import S, parent
 
 HALF = [(1, 0), (2, 1), (1, 1), (1, 2)]
 RAYS = HALF + [(-y, x) for x, y in HALF] + [(-1, 0)]
@@ -69,11 +69,13 @@ def controls(c, k24, u, loss, cell):
             + Fraction(LAMBDA*loss, 10000) for t in TRIPLES}
 
 
-def local(mesh, a, index):
-    zh = mesh[-31**2-D*31:-31**2].reshape(D, 31)[index].astype(object)
+def local(mesh, a, index, n=208):
+    states = 3*n*(n+1)//2
+    zh = mesh[-31**2-states*31:-31**2].reshape(states, 31)[index].astype(object)
     k = S*a[0, :, :3, :3] + 3*(zh @ a[1:, :, :3, :3].reshape(31, -1)).reshape(3, 3, 3)
     k24 = [trunc(v, 2**78) for v in k.flat]
-    z = mesh[416+D*32+96**3:416+D*32+96**3+D*128].reshape(D, 128)[index].astype(object)
+    offset = 2*n+states*32+96**3
+    z = mesh[offset:offset+states*128].reshape(states, 128)[index].astype(object)
     u = ceil(Fraction(10**6*(z @ z), S**2))
     v = np.array([trunc(x, S//1024) for x in zh], dtype=object)
     costs = []
@@ -95,13 +97,13 @@ EXPECTED = {
 }
 
 
-def check(mesh_path, residual_path, records=EXPECTED, raw=-1326530):
+def check(mesh_path, residual_path, records=EXPECTED, raw=-1326530, n=208):
     mesh = np.fromfile(mesh_path, '<i8')
-    a = parent(mesh)
+    a = parent(mesh, n)
     states = sorted({j for j, _ in records.values()})
     total = 0
-    for index, row in contract(mesh_path, residual_path, states).items():
-        k24, u, loss = local(mesh, a, index)
+    for index, row in contract(mesh_path, residual_path, states, n).items():
+        k24, u, loss = local(mesh, a, index, n)
         q = quartic(row)
         c = [trunc(q[t], 2**90) for t in TRIPLES]
         for indices, (j, expected) in records.items():

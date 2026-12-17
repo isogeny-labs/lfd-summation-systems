@@ -15,8 +15,8 @@ def trunc(a, n):
     return (a+(a < 0)*(n-1))//n
 
 
-def parent(mesh):
-    begin = 416+D*32
+def parent(mesh, n=208):
+    begin = 2*n+3*n*(n+1)//2*32
     a = mesh[begin:begin+96**3].reshape(96, 96, 96)
     a = np.minimum(np.minimum(a, a.transpose(1, 2, 0)), a.transpose(2, 0, 1)).astype(object)
     b = np.zeros((32,32), dtype=object)

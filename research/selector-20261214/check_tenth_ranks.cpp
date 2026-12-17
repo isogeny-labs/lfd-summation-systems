@@ -72,7 +72,7 @@ Masses compute(int depth, bool entry, const std::vector<Pair>& pairs) {
     Masses out{{},Wide(W)*W*V};
     for (auto [p,q]:pairs) {
         // K=q*t, I-J=p*t enumerates each K once because q is odd.
-        // p*t and q*t are below 2^31 even when p,q reach 16385.
+        // p*t and q*t are below 2^31 even when p,q reach 32767.
         Wide mass=0;
         for (int t=0; t<N; ++t)
             mass+=Wide(u[(q*t)&(N-1)])*corr[(p*t)&(N-1)];
@@ -415,9 +415,69 @@ void cached_ranks(const std::vector<Pair>& pairs, int limit) {
         std::cout<<'\n';
     }
 }
+
+// For each possible rank-22 key, compare its saturated rank with
+// its rank at the first height where the given center occurs.
+void projection22() {
+    constexpr int modulus=65536;
+    std::vector<Pair> representatives;
+    for (int r=1;r<modulus/2;r+=2) representatives.emplace_back(r,1);
+    std::vector<int> first(modulus/2,modulus);
+    for(int q=1;q<=4097;q+=2) {
+        int inverse=1;
+        for(int b=2;b<modulus;b*=2) if ((inverse*q)&b) inverse+=b;
+        require(inverse*q%modulus==1);
+        for(int p=1;p<=4097;p+=2) {
+            if (std::gcd(p,q)!=1) continue;
+            int r=p*inverse%modulus;
+            r=std::min(r,modulus-r);
+            first[r]=std::min(first[r],std::max(p,q));
+        }
+    }
+    for (bool entry:{true,false}) {
+        auto lo=compute(12,entry,representatives);
+        auto hi=compute(16,entry,representatives);
+        std::vector<int> order(representatives.size());
+        std::iota(order.begin(),order.end(),0);
+        auto cmp=[&](int a,int b) {
+            return compare(hi.values[a],lo.values[a],hi.values[b],lo.values[b]);
+        };
+        std::sort(order.begin(),order.end(),[&](int i,int j){ return cmp(i,j)>0; });
+        std::vector<int> rank(modulus/2);
+        for(size_t j=0;j<order.size();++j) {
+            if (j) require(cmp(order[j-1],order[j])>0);
+            rank[2*order[j]+1]=int(j)+1;
+        }
+        auto check=[&](int r,int a,int b,int low=0) {
+            require(rank[r]==(entry?a:b));
+            if(low) {
+                int place=1;
+                for(int i:order) {
+                    int t=2*i+1;
+                    if(rank[t]<rank[r] && first[t]<=r) ++place;
+                }
+                require(first[r]<=r && place==low);
+            }
+        };
+        check(511,159,371,entry?80:221);
+        check(4095,101,70,entry?88:57);
+        check(4097,103,69,entry?94:60);
+        check(8191,8,8);
+        check(8193,7,10);
+        check(16383,5,6);
+        check(16385,6,5);
+        check(32767,2,2);
+        check(1,1,1);
+        std::cout<<(entry?"entry":"column")<<" ranks checked on all 16384 keys\n";
+    }
+}
 }
 
 int main(int argc,char** argv) {
+    if (argc==2 && std::string(argv[1])=="--projection22") {
+        projection22();
+        return 0;
+    }
     bool eleventh=argc==2 && std::string(argv[1])=="--eleventh";
     bool run12=argc==2 && std::string(argv[1])=="--twelfth";
     bool run13=argc==2 && std::string(argv[1])=="--thirteenth";

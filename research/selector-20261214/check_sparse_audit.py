@@ -190,7 +190,7 @@ def sizes(m, n, b, r):
         require(max(P, Q) < 2**62 and P*260000000 + Q*10000000 < 2**85)
         require(2*(2**61+2)**2 < 2**127)
         print(width, "directions,", width*6, "stencils, entry bounds", P, Q)
-        for p in (3, 15, 129, 1023, 1025):
+        for p in (3, 15, 129, 511, 513, 1023, 1025):
             count = ((p+1)//2)*width*(width+1)//2
             require(count < 2**63)
             print(p, count, "comparisons")

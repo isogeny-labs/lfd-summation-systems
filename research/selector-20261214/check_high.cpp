@@ -7,7 +7,7 @@ namespace {
 void compare_high(int depth,int a,int u,int h,int slot,int b,int mu,int p,Wide lhs,Wide rhs,bool pass);
 #endif
 
-#ifdef SELECTOR_NINETEENTH
+#if defined(SELECTOR_NINETEENTH) || defined(SELECTOR_RANK22)
 const vector<int> grid13={0,133,180,265,307,360,401,447,480,519,540,595,638,720};
 const vector<int> grid5={0,180,240,288,360,411,432,480,540,576,617,720};
 #endif
@@ -23,7 +23,9 @@ struct High : Transfer {
     static constexpr bool lift=W!=R+1;
     static_assert(!lift || (depth==3 && (W==5 || W==13)) ||
                   (depth==4 && (W==5 || W==21)));
-#ifdef SELECTOR_NINETEENTH
+#ifdef SELECTOR_RANK22
+    static constexpr I numerator=lift ? 248152 : 496611;
+#elif defined(SELECTOR_NINETEENTH)
     static constexpr I numerator=lift ? 248162 : 496611;
 #elif defined(SELECTOR_EIGHTEENTH)
     static constexpr I numerator=lift ? 248169 : 496611;
@@ -164,14 +166,18 @@ int main(int argc,char** argv) {
     else if(arg=="5") High<5>(grid).check();
     else if(arg=="6") High<6>(grid).check();
     else if(arg=="lift5") High<3,5>(nodes(96,false)[0]).check();
-#ifdef SELECTOR_NINETEENTH
+#if defined(SELECTOR_NINETEENTH) || defined(SELECTOR_RANK22)
     else if(arg=="lift13") High<3,13>(grid13).check(40);
     else if(arg=="lift5mod32") High<4,5>(grid5).check(32);
 #else
     else if(arg=="lift13") High<3,13>(nodes(48,false)[0]).check();
     else if(arg=="lift5mod32") High<4,5>(nodes(36,false)[0]).check();
 #endif
+#ifdef SELECTOR_RANK22
+    else if(arg=="lift21mod32") High<4,21>(nodes(64,false)[0]).check(52);
+#else
     else if(arg=="lift21mod32") High<4,21>(nodes(48,false)[0]).check();
+#endif
     else throw logic_error("expected 3 through 6, lift5, lift13, lift5mod32 or lift21mod32");
 }
 #endif

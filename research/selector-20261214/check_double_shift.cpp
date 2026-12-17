@@ -170,12 +170,17 @@ struct DoubleShift : Transfer {
 #ifndef SELECTOR_MATRIX_TEST
 int main() {
     DoubleShift coarse({0,180,288,360,432,480,540,617,720});
+#ifdef SELECTOR_RANK22
+    DoubleShift op(double22_grid());
+    if(op.m!=cap.rays)throw logic_error("rank-22 grid");
+#else
     DoubleShift op(nodes(cap.rays,false)[0]);
+#endif
     vector<Real> g(coarse.size(),Real{1,-0.4384471872f,1});
     coarse.iterate(g,64,false);
     auto f=op.refine(coarse,g);
     vector<Real>().swap(g);
-#ifdef SELECTOR_NINETEENTH
+#if defined(SELECTOR_NINETEENTH) || defined(SELECTOR_RANK22)
     op.iterate(f,76,true);
 #else
     op.iterate(f,52,true);

@@ -490,6 +490,15 @@ void center16(bool lower,int numerator,int denominator,int steps=60) {
 }
 
 int main(int argc,char** argv) {
+    if(argc==2 && string(argv[1])=="--prediction13") {
+        Probe<13,768,false,5000000000LL> op;
+        op.trial(60);
+        op.verify(false,248140,10000);
+        op.trial(24,true);
+        for(int i=0;i<6;i++) op.trial(2,true);
+        op.verify(true,191377,7713);
+        return 0;
+    }
     if(argc==2 && string(argv[1])=="--aligned129") {
         Probe<129,1260,false,2000000000LL> op;
         op.trial(72);
@@ -634,7 +643,7 @@ int main(int argc,char** argv) {
         bounds<65>(60,3327,134,0,0,0,720,29);
         return 0;
     }
-    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample, --order127, --thirteenth, --late31, --fourteenth, --sixteenth, --order255, --lower127, --lower127fine, --lower127wide, --upper127fine, --lower255fine, --aligned129 or --bounds129");
+    if(argc!=1) throw logic_error("use no arguments, --tenth, --matrix, --obstruction, --exact-obstruction, --sharpen, --twelfth, --counterexample, --order127, --thirteenth, --late31, --fourteenth, --sixteenth, --order255, --lower127, --lower127fine, --lower127wide, --upper127fine, --lower255fine, --aligned129, --bounds129 or --prediction13");
     bounds<7>(48,2583,104,2583,104,12,1366,55);
     Probe<43> op;
     op.trial();

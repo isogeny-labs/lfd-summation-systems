@@ -29,13 +29,13 @@ def truncated(x, divisor):
     x //= divisor
 
 
-def contract(candidate, residual, rows):
+def contract(candidate, residual, rows, n=208):
     """Stream the 128 basis slices and combine them before forming any Gram."""
     size = 3 * 384**2
     vectors = {}
     with open(candidate, 'rb') as f:
         for a in rows:
-            f.seek(8 * (2 * 208 + 65208 * 32 + 96**3 + a * 128))
+            f.seek(8 * (2 * n + 3 * n * (n+1) // 2 * 32 + 96**3 + a * 128))
             z = np.fromfile(f, '<i8', 128)
             truncated(z, 2**31)
             if len(z) != 128 or z.min() < -1048587 or z.max() > 1048587:
