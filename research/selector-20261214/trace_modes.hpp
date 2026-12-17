@@ -155,7 +155,7 @@ void fits(const Vec& F,const Vec& Z,const Vec& R,const Vec& Zh,const Vec& L){
 Vec mode(const Vec& A, const Vec& B, int bit){
     int m=B.size()/r;
     int rest=A.size()/d;
-    Vec out(rest*m*3);
+    Vec out(static_cast<size_t>(rest)*m*3);
     constexpr int T[3][3]={{3072,6144,3072},{2720,0,-2720},{1200,-2400,1200}};
     constexpr int V[3][3][3]={{{1,2,1},{0,-2,-2},{0,0,4}},
                               {{4,0,0},{-2,-2,0},{1,2,1}},

@@ -113,7 +113,7 @@ struct Mesh {
             if (m!=12 || (r!=3 && r!=5 && r!=11)) throw std::logic_error("delay");
         } else if (modulus<4 || modulus>512 || (modulus&(modulus-1)) ||
             r<=0 || r>=modulus/2 || r%2!=1) throw std::logic_error("class");
-        Table f(size*(delayed ? (r==11 ? 56 : 2*(r+9)) : modulus/2),scale),g(f.size());
+        Table f(static_cast<size_t>(size)*(delayed ? (r==11 ? 56 : 2*(r+9)) : modulus/2),scale),g(f.size());
         for (int n=0;n<steps;++n) {
             transfer(f,g,modulus,r);
             Int top=*std::max_element(g.begin(),g.end());
