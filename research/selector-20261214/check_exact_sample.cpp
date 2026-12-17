@@ -118,7 +118,9 @@ void compare(int a,int u,int h,int l,int b,int z,int p,Wide lhs,Wide rhs,bool pa
     Entry v=full[id(a,u,h,l,x,y)];
     I weight=weights[label(t,D)];
     // Independently round the rational target by subtracting a ceiling.
-#ifdef SELECTOR_ELEVENTH
+#if defined(SELECTOR_TWELFTH)
+    constexpr I scale=611*2583,delta=scale-15170*104;
+#elif defined(SELECTOR_ELEVENTH)
     constexpr I scale=926*2583,delta=scale-22991*104;
 #else
     constexpr I scale=20000*2583,delta=scale-496611*104;

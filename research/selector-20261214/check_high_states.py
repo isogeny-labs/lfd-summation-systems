@@ -6,11 +6,16 @@ from check_fourth_states import windows
 from check_second_states import require
 
 
-def check(depth):
+def check(depth, normalized=None):
     L, D, R = 5, 8, 1 << depth
     n, A, H = 1 << (D-L), 1 << L, 1 << (L-1)
     bits = (0, 1)
-    units = (-R-1, 1-R, R-1, R+1)
+    W = R+1 if normalized is None else normalized
+    units = (-W, W-2*R, 2*R-W, W)
+
+    def flip(P):
+        # Borrow in bit depth of W-1-U.
+        return ((W-1)//R) ^ (P > (W-1) % R)
 
     def high(y, w):
         return (y % (2*R)) ^ ((2*R-1)*((w >> 1) & 1))
@@ -18,14 +23,14 @@ def check(depth):
     # Track P below the freely chosen high bit mu.
     def complement(q):
         a, u, h, P, l = q
-        return A-1-a, n+1-u, h, -P % R, 1-l
+        return A-1-a, n+1-u, h, (W-1-P) % R, 1-l
 
     def child(q, b, mu, i, k):
         a, u, h, P, l = q
         j = (u+i+k) % 2
         v = (u-i+j+k)//2 + (n//2)*(a % 2)
         t = 2*h + ((P & 1) ^ l ^ k)
-        p = (P+R*mu+(R+1)*k) % (2*R) // 2
+        p = (P+R*mu+W*k) % (2*R) // 2
         return a//2+H*b, v, t % H, p, (P & 1) ^ k
 
     # Work directly modulo 2R before shifting. Include signed examples.
@@ -33,11 +38,11 @@ def check(depth):
         U = high(y, w)
         mu, P = divmod(U, R)
         Y, bit = divmod(y+w*k, 2)
-        require(high(y+w*k, w) == (U+(R+1)*k) % (2*R))
-        require(high(Y, w) % R == (U+(R+1)*k) % (2*R) // 2)
+        require(high(y+w*k, w) == (U+W*k) % (2*R))
+        require(high(Y, w) % R == (U+W*k) % (2*R) // 2)
         require(bit ^ (w >> 1 & 1) == (P & 1) ^ k)
-        require(high(w-1-y, w) == (R-U) % (2*R))
-        require(high(w-1-y, w)//R == mu ^ (P == 0))
+        require(high(w-1-y, w) == (W-1-U) % (2*R))
+        require(high(w-1-y, w)//R == mu ^ flip(P))
 
     # Compare the packed bit formulas with the single modular addition.
     patterns = [windows(x, L+1, L, L)[0] for x in range(2*A)]
@@ -49,23 +54,23 @@ def check(depth):
             j = (u+i+k) % 2
             direct = child(q, b, mu, i, k)
             require(child(q, b, mu, 1-j, k) == direct and (u+1-j+k) % 2 == 1-i)
-            dual = child(complement(q), 1-b, mu ^ (P == 0), 1-i, 1-k)
+            dual = child(complement(q), 1-b, mu ^ flip(P), 1-i, 1-k)
             require(dual == complement(direct))
             require(patterns[a+A*b] == patterns[2*A-1-a-A*b])
             require((e ^ l ^ k) == (e ^ (1-l) ^ (1-k)))
             aa, v, hh, p, ll = complement(direct) if b else direct
             require(0 <= v <= n+1 and aa == (H-1-a//2 if b else a//2))
             require(hh == 2*(h % (H//2)) + (e ^ l ^ k))
-            # Independent bitwise carry with normalized multiplier R+1.
+            # Independent bitwise carry with normalized multiplier W.
             carry = 0
             digits = 0
             for r in range(depth+1):
                 digit = (P >> r) & 1 if r < depth else mu
-                carry, bit = divmod(digit+carry+k*(r in (0, depth)), 2)
+                carry, bit = divmod(digit+carry+k*((W >> r) & 1), 2)
                 digits |= bit << r
             recovered = digits//2
             if b:
-                recovered = (-recovered) % R
+                recovered = (W-1-recovered) % R
             require(2*p + ll == 2*recovered + ((digits & 1) ^ b))
             count += 1
     require(count == H*(n+2)*H*2*R*16)
@@ -99,7 +104,7 @@ def check(depth):
                         actual = T//n % A, S+T%n, after[bit][-1] % H, p, bit ^ w1
                         require(actual == child(q, b, mu, i, k))
                         count += 1
-    print(count, "raw transitions checked for depth", depth)
+    print(count, "raw transitions checked for depth", depth, "and W", W)
 
 
 def check_boundary():
@@ -126,3 +131,5 @@ if __name__ == "__main__":
     for depth in range(3, 7):
         check(depth)
     check_boundary()
+    for W in (5, 13):
+        check(3, W)

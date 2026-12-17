@@ -7,12 +7,18 @@ namespace {
 void compare_high(int depth,int a,int u,int h,int slot,int b,int mu,int p,Wide lhs,Wide rhs,bool pass);
 #endif
 
-template<int depth>
+// By default W is the normalized multiplier for the original high-bit tests.
+// At depth three also allow W=5 and W=13, the two lifts of 5 mod 8.
+template<int depth, int W=(1<<depth)+1>
 struct High : Transfer {
     static_assert(depth>=3 && depth<=6);
     static constexpr int R=1<<depth, slots=2*R;
     static constexpr int L=5, D=8, A=1<<L, H=A/2, n=1<<(D-L), S=n+2;
     static constexpr int states=H*S*H*slots;
+    static constexpr bool lift=W!=R+1;
+    static_assert(!lift || (depth==3 && (W==5 || W==13)));
+    static constexpr I numerator=lift ? 248212 : 496611;
+    static constexpr I denominator=lift ? 10000 : 20000;
     const vector<I> w={
         10000000,9666192,9844111,9819263,9897486,9766310,9895056,9768708,
         9959219,9705774,9891954,9771772,9938078,9726420,9894513,9769245,
@@ -45,7 +51,7 @@ struct High : Transfer {
                 int pattern=0;
                 for(int v=a+A*b,j=0;j<L;++j,v/=2)
                     pattern=2*pattern+((v^(v/2))&1);
-                I den=w[pattern],right=den*496611*104/(20000*2583);
+                I den=w[pattern],right=den*numerator*104/(denominator*2583);
                 const T* src[2][2][2];
                 const Stencil* st[2][2];
                 for(int k:{0,1}) for(int i:{0,1}) {
@@ -54,8 +60,8 @@ struct High : Transfer {
                     int child=2*low+(g^k);
                     st[k][i]=maps[b][i][j].data();
                     for(int mu:{0,1}) {
-                        int P=(p0+R*mu+(R+1)*k)/2%R;
-                        int pair=2*(b ? (R-P)%R : P)+(e^k);
+                        int P=(p0+R*mu+W*k)/2%R;
+                        int pair=2*(b ? (R+W-1-P)%R : P)+(e^k);
                         size_t off=b ? pos(H-1-a/2,S-1-v,child,pair^1) : pos(a/2,v,child,pair);
                         src[mu][k][i]=f.data()+off;
                     }
@@ -99,9 +105,20 @@ struct High : Transfer {
         vector<Real> f(size(),Real{1,-0.4384471872f,1});
         {
             vector<Real> g(size());
-            for(int i=0;i<40;++i) {
+            for(int i=0;i<(lift ? 56 : 40);++i) {
                 apply(f,&g);
                 g.swap(f);
+                if(lift && i%8==7) {
+                    double peak=0;
+                    for(size_t j=0;j<size();j+=127) {
+                        double x=g[j].a,y=g[j].b,z=g[j].c;
+                        double a=f[j].a,b=f[j].b,c=f[j].c;
+                        double d=x*z-y*y,t=(a*z+c*x-2*b*y)/d;
+                        double e=(a*c-b*b)/d;
+                        peak=max(peak,12.5*(t+sqrt(max(0.,t*t-4*e))));
+                    }
+                    cout<<W<<" trial "<<i+1<<" sampled "<<fixed<<peak<<endl;
+                }
             }
         }
         double top=0;
@@ -120,7 +137,7 @@ struct High : Transfer {
         vector<Real>().swap(f);
         apply(h,nullptr);
         cout<<depth<<" high bits, "<<states<<" states, "<<size()<<" entries, "<<4*size()<<" comparisons below "
-            <<"496611/20000"<<endl;
+            <<numerator<<"/"<<denominator<<endl;
     }
 };
 }
@@ -134,6 +151,8 @@ int main(int argc,char** argv) {
     else if(arg=="4") High<4>(grid).check();
     else if(arg=="5") High<5>(grid).check();
     else if(arg=="6") High<6>(grid).check();
-    else throw logic_error("expected 3 through 6");
+    else if(arg=="lift5") High<3,5>(nodes(96,false)[0]).check();
+    else if(arg=="lift13") High<3,13>(nodes(48,false)[0]).check();
+    else throw logic_error("expected 3 through 6, lift5 or lift13");
 }
 #endif

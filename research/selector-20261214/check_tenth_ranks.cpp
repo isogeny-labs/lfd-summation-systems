@@ -1,4 +1,4 @@
-// Exact finite rankings at depths 12 and 16. See tenth_slope.md and eleventh_slope.md.
+// Exact finite rankings at depths 12 and 16. See the tenth through fourteenth comparisons.
 // g++ -std=c++17 -O3 -march=native check_tenth_ranks.cpp -o /tmp/ranks10
 #include <algorithm>
 #include <array>
@@ -72,7 +72,7 @@ Masses compute(int depth, bool entry, const std::vector<Pair>& pairs) {
     Masses out{{},Wide(W)*W*V};
     for (auto [p,q]:pairs) {
         // K=q*t, I-J=p*t enumerates each K once because q is odd.
-        // p*t and q*t are below 2^25 even when p,q reach 511.
+        // p*t and q*t are below 2^28 even when p,q reach 4095.
         Wide mass=0;
         for (int t=0; t<N; ++t)
             mass+=Wide(u[(q*t)&(N-1)])*corr[(p*t)&(N-1)];
@@ -216,16 +216,150 @@ void rank(bool entry, const std::vector<Pair>& pairs, bool eleventh) {
                  <<-std::log2(ratio)/4<<'\n';
     }
 }
+
+// Cache by signed residue at depth 16. A match also holds at depth
+// 12. Since correlation is even, either sign gives the same mass.
+void cached_ranks(const std::vector<Pair>& pairs, int limit) {
+    bool larger=limit==2047, extended=limit==4095;
+    require(pairs.size()==(extended ? 3398953U : larger ? 850105U : 212447U));
+    std::vector<int> inverse(limit+1), lookup(32768,-1), classes;
+    for (int q=1; q<=limit; q+=2) {
+        // Lift the inverse one bit at a time. If bit b is set in
+        // q*x, adding b to x toggles this bit since q is odd.
+        int x=1;
+        for (int b=2; b<65536; b*=2)
+            if ((q*x)&b) x+=b;
+        require((x*q)%65536==1);
+        inverse[q]=x;
+    }
+    std::vector<Pair> representatives;
+    for (auto [p,q]:pairs) {
+        int t=p*inverse[q]%65536;
+        int& label=lookup[std::min(t,65536-t)];
+        if (label<0) {
+            label=int(representatives.size());
+            representatives.emplace_back(p,q);
+        }
+        classes.push_back(label);
+    }
+
+    require(representatives.size()==(extended ? 16365U : larger ? 16315U : 16135U));
+    std::vector<int> expected_entry{
+        1,3,5,11,21,15,17,255,32513,43,257,32725,7,32511,63,65,32705,32703,85,1023};
+    std::vector<int> expected_column{
+        1,3,5,11,21,15,17,43,32725,7,65,32703,9,63,32705,257,32511,255,32513,85};
+    if (larger) {
+        expected_entry={1,3,5,11,21,32747,15,17,32751,255,32513,43,257,32725,7,32511,
+                        63,65,32705,32703,85,1023,9,31745};
+        expected_column={1,3,5,11,21,32747,15,17,32751,43,32725,7,8197,24571,8187,
+                         24581,65,32703,9,63,32705,257,32511,255};
+    }
+    if (extended) {
+        expected_entry={1,3,5,11,32757,21,32747,15,32753,17,32751,8195,24573,8189,24579,
+                        255,32513,43,257,32725,7,32511,63,65};
+        expected_column={1,3,5,11,32757,24573,8195,24579,8189,21,32747,15,32753,17,32751,
+                         43,32725,7,16389,16379,8197,24571,8187,24581};
+    }
+    for (bool entry:{true,false}) {
+        const auto& expected=entry ? expected_entry : expected_column;
+        const auto lo=compute(12,entry,representatives);
+        const auto hi=compute(16,entry,representatives);
+        auto cmp=[&](int i,int j) {
+            int a=classes[i],b=classes[j];
+            return compare(hi.values[a],lo.values[a],hi.values[b],lo.values[b]);
+        };
+        std::vector<int> order(pairs.size());
+        std::iota(order.begin(),order.end(),0);
+        std::stable_sort(order.begin(),order.end(),[&](int i,int j){return cmp(i,j)>0;});
+
+        U same=0, opposite=0;
+        std::vector<int> sizes(extended ? 456 : larger ? 121 : 32);
+        int groups=0;
+        std::cout<<(entry ? "entry" : "column")<<", "<<pairs.size()<<" pairs\n";
+        for (int start=0; start<int(order.size()); ) {
+            int i=order[start], end=start+1;
+            while (end<int(order.size()) && cmp(i,order[end])==0) ++end;
+            if (end<int(order.size())) require(cmp(i,order[end])>0);
+            require(end-start<int(sizes.size()));
+            ++sizes[end-start];
+            for (int j=start; j<end; ++j) {
+                auto [p,q]=pairs[order[j]];
+                for (int k=start; k<j; ++k) {
+                    auto [r,s]=pairs[order[k]];
+                    bool plus=(p*s-q*r)%65536==0;
+                    bool minus=(p*s+q*r)%65536==0;
+                    require(plus!=minus);
+                    same+=plus;
+                    opposite+=minus;
+                }
+            }
+            auto [p0,q0]=pairs[i];
+            int residue=p0*inverse[q0]%65536;
+            residue=std::min(residue,65536-residue);
+            if (larger && residue==85) require(groups==(entry ? 20 : 25) && end-start==50);
+            if (extended) {
+                auto check=[&](int target,int rank1,int rank2,int size) {
+                    if (residue==target)
+                        require(groups+1==(entry ? rank1 : rank2) && end-start==size);
+                };
+                check(31,37,41,133);
+                check(33,42,47,249);
+                check(85,27,35,218);
+                check(127,49,64,195);
+                check(129,48,65,227);
+            }
+            if (groups<int(expected.size()) || ((larger || extended) && residue==85)) {
+                int a=classes[i];
+                long double ratio=static_cast<long double>(hi.values[a])/lo.values[a]
+                                 *lo.denominator/hi.denominator;
+                if (groups<int(expected.size())) require(residue==expected[groups]);
+                std::cout<<"distinct "<<groups+1<<", positions "<<start+1<<"-"<<end
+                         <<", residue "<<residue<<", "
+                         <<std::fixed<<std::setprecision(10)<<-std::log2(ratio)/4;
+                for (int j=start; j<end; ++j) {
+                    auto [r,s]=pairs[order[j]];
+                    std::cout<<"  "<<r<<'/'<<s;
+                }
+                std::cout<<'\n';
+            }
+            ++groups;
+            start=end;
+        }
+        require(groups==int(representatives.size()));
+        if (extended) {
+            require(same==176301092 && opposite==176501314 && sizes[455]==2);
+        } else if (larger) {
+            require(same==10985044 && opposite==11087846 && sizes[120]==2);
+        } else {
+            require(same==662274 && opposite==704826);
+            require(sizes==std::vector<int>{
+                0,435,14,20,28,40,48,66,110,262,360,746,1912,4244,4288,2040,
+                726,288,134,94,70,56,40,26,22,18,16,8,10,6,6,2});
+        }
+        std::cout<<groups<<" distinct scores, tied pairs "<<same<<" same sign, "
+                 <<opposite<<" opposite signs\n";
+        for (int i=1; i<int(sizes.size()); ++i) if (sizes[i])
+            std::cout<<i<<":"<<sizes[i]<<" ";
+        std::cout<<'\n';
+    }
+}
 }
 
 int main(int argc,char** argv) {
     bool eleventh=argc==2 && std::string(argv[1])=="--eleventh";
-    require(argc==1 || eleventh);
-    int limit=eleventh ? 511 : 255;
+    bool run12=argc==2 && std::string(argv[1])=="--twelfth";
+    bool run13=argc==2 && std::string(argv[1])=="--thirteenth";
+    bool run14=argc==2 && std::string(argv[1])=="--fourteenth";
+    require(argc==1 || eleventh || run12 || run13 || run14);
+    int limit=run14 ? 4095 : run13 ? 2047 : run12 ? 1023 : eleventh ? 511 : 255;
     std::vector<Pair> pairs;
     for (int p=1; p<=limit; p+=2)
         for (int q=1; q<=limit; q+=2)
             if (std::gcd(p,q)==1) pairs.emplace_back(p,q);
+    if (run12 || run13 || run14) {
+        cached_ranks(pairs,limit);
+        return 0;
+    }
     require(pairs.size()==(eleventh ? 53187U : 13231U));
     for (bool entry:{true,false}) rank(entry,pairs,eleventh);
 }
