@@ -1,8 +1,10 @@
 # IACR ePrint submission: Last fall degrees of elliptic curve summation systems: machine-checked bounds and exact values
 
 Reviewed against the [current submission form](https://eprint.iacr.org/submit)
-on 14 November 2026, again on 15 November 2026 and again on 22 November 2026
-(same fields, categories and license options each time). The abstract, the page count and the digests below are checked
+on 14 November 2026, again on 15 November 2026, again on 22 November 2026 and
+again on 17 December 2026 (same fields, categories and license options each
+time; see "Pre-submission check, 17 December 2026" below for the one
+constraint that had not been recorded before). The abstract, the page count and the digests below are checked
 against the manuscript by
 `python3 scripts/check_publication_artifacts.py` (from the repository root).
 Update this sheet after any change to the title, authors, abstract or PDF. Submit at
@@ -30,13 +32,21 @@ route remains historical. The arbitrary-field/all-curve/Hasse corollary
 retains its written-proof status. No native interpolation/DFT correctness
 or characteristic-zero genus-one extension is asserted by the new result.
 
-**Pending publication steps:** N48 and N49 have source-bound local
-qualification with 14 and seven selected audits. The root/default
-registration now selects 689 names, but a source-matched hosted receipt
-has not yet been adopted for this extension. The revised PDF and canonical
-paper receipt were generated on PR #621; final author review and adoption
-remain pending. The historical entries below retain their original
-scope; none is reused as hosted evidence for N12-N49.
+**Pending publication steps (17 December 2026):** N48 and N49 have
+source-bound local qualification with 14 and seven selected audits, and the
+root/default registration selects 689 names. A source-matched hosted receipt
+now exists for that extension: the `ci` run
+[49861241813](https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/49861241813)
+on `main` at `6adf75f` (16 December 2026) reports `build: passed` under Lean
+4.19.0 and Mathlib `c44e0c8e`, 689 audited declarations, no project axioms
+and no placeholders, and its all-module check built 277 modules and audited
+1496 declarations with no axiom beyond `propext`, `Classical.choice` and
+`Quot.sound`. The manuscript cites that run in Appendix B. What remains
+before submission is the author's own review, the ePrint form confirmations
+below, and the must-fix item M1 of the pre-submission review of 1 December
+(the degree-8 certificate for the split `(m,k)=(5,3)` cell). The historical
+entries below retain their original scope; none is reused as hosted evidence
+for N12-N49.
 
 | field | value |
 |---|---|
@@ -45,7 +55,7 @@ scope; none is reused as hosted evidence for N12-N49.
 | Affiliation / contact (on page 1) | adam@isogenylabs.io (a contact address; page 1 has no affiliation line, which the archive does not require when a contact address is given) |
 | Abstract | paste `eprint-abstract.txt` (2101 chars; `$…$` math renders with MathJax) |
 | Category | Attacks and cryptanalysis |
-| Keywords | last fall degree, index calculus, summation polynomials, elliptic curve discrete logarithm, Koblitz curves, Groebner bases, Lean formalization |
+| Keywords | last fall degree, index calculus, summation polynomials, elliptic curve discrete logarithm, Lean (96 characters; see the note below) |
 | Publication information | Published nowhere else (the author confirms; this sheet does not attest it) |
 | Content | `../curve-lfd-bounds.pdf` (70 pages, A4; revised candidate, author review pending) |
 | Additional notes (public) | empty for a first version; on a revision, what changed |
@@ -198,8 +208,7 @@ ECDLP section, limitations, future directions, conclusion and the Lean
 table. The manuscript is 66 pages (previously 63). The PDF was rebuilt by
 `python3 scripts/build_ic_curve_paper.py` with Tectonic 0.15.0 as the only
 TeX engine on the `PATH`; before the edit, the same build reproduced the
-committed PDF of 20 November byte for byte. Figures are byte-identical. The
-digests below are those of this revision.
+committed PDF of 20 November byte for byte. Figures are byte-identical.
 
 **Revision of 24 November 2026** (PR #58): the abstract gains the
 owner-approved clause "and a two-summand slice extends the unbounded growth
@@ -207,9 +216,15 @@ to unit-ideal instances with any fixed number of summands" (Corollary
 `cor:growthm`, mapped in `../proof-status.json`, `abstract_claims`);
 `eprint-abstract.txt` is resynced (1908 characters; previously 1796). No
 other source change; 66 pages; rebuilt with Tectonic 0.15.0 by
-`python3 scripts/build_ic_curve_paper.py`. The digests below are for the 24 November certified-grid revision in PR #59.
-The abstract remains unchanged; the manuscript adds the finite FFD/LFD grid,
-the two exact split (5,3) values, and explicit depth-14/depth-18 evidence limits.
+`python3 scripts/build_ic_curve_paper.py`.
+
+**Certified-grid revision of 24 November 2026** (PR #59; abstract unchanged
+from PR #58): the manuscript adds the finite FFD/LFD grid, the two exact
+split (5,3) values, and explicit depth-14/depth-18 evidence limits.
+
+Each of these entries describes its own source snapshot. The single digest
+table in this sheet is the current one, further below; it is not the digest
+table of any of these historical revisions.
 
 **Artifact replay of 2 December 2026** (publication-receipt repair; no
 manuscript revision). The unchanged canonical builder regenerated the PDF
@@ -247,12 +262,47 @@ receipt byte for byte with the same toolchain.
 This is a build and layout check, not the author's final publication review.
 The source and abstract digests are unchanged from the preceding table.
 
+**Current build: 17 December 2026 (PR #686), engine changed to pdfLaTeX.**
+The manuscript source was revised for the should-fix items of the
+pre-submission review of 1 December (page-1 date, the hosted Lean receipt in
+Appendix B, the attribution of the `k=90`/`k=167` onsets, two figure
+captions, the hash-comparison future direction, two data-appendix rows and
+one bibliography entry); the abstract is byte-identical to the preceding
+revision, so the claim mapping in `../proof-status.json` is unchanged.
+Tectonic was not available in this build environment, so
+`python3 scripts/build_ic_curve_paper.py` used pdfLaTeX (TeX Live
+2023/Debian, pdfTeX 1.40.25) with Matplotlib 3.11.2; the PDF producer is
+therefore `pdfTeX-1.40.25` and no longer `xdvipdfmx`. This is the engine
+change the pre-submission check of 22 November anticipated: the manuscript's
+text layer now extracts the floor brackets and `≠` correctly (figure labels,
+which carry Matplotlib's embedded fonts, still extract imperfectly). The
+build gate passed with no LaTeX warnings, no unresolved references or
+citations and no overfull boxes; the PDF has 70 A4 pages. An immediate
+second build reproduced the PDF and the generated receipt byte for byte.
+Every vector figure (`curve-sweep.pdf`, `lfd-depth.pdf`, `closure-dims.pdf`,
+`msummands.pdf` and the rest) is byte-identical to the preceding build; only
+the raster preview `paper/figures/curve-sweep.png` changed, in 45,379 of its
+1,096,352 pixels, all of them glyph and line antialiasing from a different
+font rasteriser, with every plotted mark, axis and label in the same
+position. Page 1 was inspected (title, "Adam Buran", `adam@isogenylabs.io`,
+the date 17 December 2026, the abstract) and the PDF metadata gives the
+title above with author "Adam Buran".
+`python3 scripts/check_publication_artifacts.py` passes all 497 checks (689
+audited declarations, 3005 sweep systems) against the digests below. This is
+a build, layout and consistency check, not the author's final publication
+review, and it does not resolve M1.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `a9540a3e2e8841e1dca589e0d27174c0aa9c03235dde1dbd70de523d3a41ca3f` |
-| `paper/curve-lfd-bounds.tex` | `7d7ae4632a4ca575289391d8963db7caabc9caa529fc8f952351ef40d0f58f3e` |
+| `paper/curve-lfd-bounds.pdf` | `6f2ecfd22f425e66b35a737546c4c936c57664f28dab1980639d5664a5fcf23b` |
+| `paper/curve-lfd-bounds.tex` | `8ec136df873ac726bbd4ffa2545a71dcbcd945c10a22ff58d7657fe497f22c93` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 
+The digests of the preceding (12 December, PR #621) build were
+`a9540a3e…ca3f` for the PDF and `7d7ae463…8f3e` for the source; the abstract
+digest is unchanged.
+
+**Historical build history (not the current PDF).**
 The PDF was regenerated on 20 November 2026 with Tectonic 0.17.0
 (conda-forge; bundle `tlextras-2022.0r0`) by
 `python3 scripts/build_ic_curve_paper.py`, run with only Tectonic on the
@@ -268,7 +318,7 @@ byte-identical to the previous build.
 The historical artifact hashes identify their corresponding reviewed files; no byte-for-byte
 reproducibility claim is made for other TeX engines.
 
-Historical Lean receipt of 20 November 2026: that saved default audit reports 679 declarations (taken from the CI artifact `lean-audit` of run 44815755702 on commit 13415c6, artifact digest sha256:269350ad…4c58; it adds the eight `CarryAllM` declarations). Final PR CI builds
+Historical Lean receipt of 20 November 2026 (superseded by the hosted run 49861241813 of 16 December 2026 recorded at the top of this sheet): that saved default audit reports 679 declarations (taken from the CI artifact `lean-audit` of run 44815755702 on commit 13415c6, artifact digest sha256:269350ad…4c58; it adds the eight `CarryAllM` declarations). Final PR CI builds
 all modules and checks every printed axiom list with
 `python3 scripts/lean_check_all.py`, including the non-two-torsion modules
 outside the older default audit, and the modules added by PR #31. The merge
@@ -335,6 +385,14 @@ adoption and paper-replay evidence are under
 - Form constraints checked on 15 November 2026 and again on the texts of 16, 18, 19 and 20 November (including the revision adding more summands): the abstract is ASCII except the "ö" of
   "Gröbner" in the text of 20 November (later), as in the texts before 16 November, with `$…$` math only (no `\emph`, `\cite` or other text commands; the form asks
   for at least 64 characters), and every keyword phrase is at most 40 characters.
+  The abstract changed again on 24 November, so that check was repeated on the
+  current `eprint-abstract.txt` on 17 December 2026: 2,101 characters (above
+  the form's minimum of 64, and the form states no maximum), ASCII except the
+  same "ö", no HTML tags, and only the math commands `\colon`, `\ge`, `\le`,
+  `\lfloor`, `\mathbb`, `\mathrm`, `\max`, `\min`, `\ne` and `\rfloor` — no
+  `\emph`, `\cite` or other text command. Every keyword phrase in the revised
+  keyword line is at most 40 characters and the whole line is 96, inside the
+  120-character cap.
 - Mathematical and reproducibility limits: see `../README.md` and
   `../../docs/reviews-publication-20261114.md`.
 - Publication information and license require the author’s confirmation at submission;
@@ -397,6 +455,42 @@ above still match the files.
   revision.
 - **Bundle.** This repository has no `make eprint` target; the form takes
   only the PDF, and the sources are this repository at the submitted commit.
+
+## Pre-submission check, 17 December 2026
+
+The form at <https://eprint.iacr.org/submit> was fetched and read again on
+17 December 2026.
+
+- **Unchanged.** The field order (Title, Authors, Abstract, Rendered
+  abstract, Category and Keywords, Publication Information, Submission
+  Content, Details, License, Confirmation), the seven categories (including
+  `Attacks and cryptanalysis`) and the six licences (including
+  `CC BY: Creative Commons Attribution`) are exactly as recorded on 22
+  November. The abstract still has `minlength="64"` and no stated maximum;
+  the PDF help still reads "The paper must be in PDF format and fit on ISO
+  A4-sized or US letter-sized paper. The file should include the email
+  address(es) of the author(s)."; individual keyword phrases are still
+  "limited to at most 40 characters".
+- **Correction.** The operations page is at
+  <https://eprint.iacr.org/operations.html>; the bare `/operations` path
+  returns 404. It is the page that carries "submissions must not be
+  anonymous and state title, author name(s), and a contact address or
+  affiliation(s) on the first page" and "Any author can submit a paper with
+  a technical contribution in the field of cryptology."
+- **Keyword length cap, not recorded before.** Besides the 40-character
+  limit per phrase, the page's own `checkKeywords` handler marks the whole
+  keywords field invalid above 120 characters ("At most 120 characters are
+  allowed"). The keyword line carried in this sheet until today was 142
+  characters, so the form would have shown it as invalid. The row above now
+  holds a 96-character list; `Koblitz curves` and `Groebner bases` were the
+  two phrases dropped, and the author may swap any of the five back in while
+  the whole line stays at or below 120 characters (for example
+  "last fall degree, index calculus, summation polynomials, elliptic curve
+  discrete logarithm, Groebner bases" is 106).
+- **Not re-run.** The generator
+  `.agents/skills/iacr-eprint/scripts/eprint_form.py` was not re-run in this
+  check; its result of 22 November stands, except for the keyword line,
+  which changed today.
 
 ## Author's steps (only the author)
 
