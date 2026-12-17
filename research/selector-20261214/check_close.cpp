@@ -90,7 +90,7 @@ struct Probe {
             return a;
         }
         if(m==768) return grid();
-        vector<int> ticks(4*m);
+        vector<int> ticks(static_cast<size_t>(4)*m);
         iota(ticks.begin(),ticks.end(),0);
         return ticks;
     }
@@ -123,7 +123,7 @@ struct Probe {
         if(v<0 || v>=r || r*t[l]+v*d!=h) throw logic_error("weight");
         return {l,(l+1)%n,r-v,v};
     }
-    Probe(): f(half*pairs,Form{scale,0,scale}) {
+    Probe(): f(static_cast<size_t>(half)*pairs,Form{scale,0,scale}) {
         set<pair<int,int>> seen;
         auto add=[&](int x,int y) {
             if(x+y<0 || (x+y==0 && x<0)) { x=-x; y=-y; }
@@ -248,7 +248,7 @@ struct Probe {
         #pragma omp parallel for
         for(int c=0;c<half;++c)for(int y=0;y<n;++y)for(int x=0;x<=y;++x){
             Edge X=es[x],Y=es[y];
-            auto b=&input[c*stride];
+            auto b=&input[static_cast<size_t>(c)*stride];
             Form v=(b[index(X.l,Y.l)]*Y.u+b[index(X.l,Y.r)]*Y.v)*X.u+
                    (b[index(X.r,Y.l)]*Y.u+b[index(X.r,Y.r)]*Y.v)*X.v;
             f[c*pairs+index(x,y)]={v.a/4,v.b/4,v.c/4};

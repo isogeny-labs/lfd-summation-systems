@@ -44,7 +44,7 @@ Masses compute(int depth, bool entry, const std::vector<Pair>& pairs) {
         }
     }
 
-    std::vector<U> w(2*N), u(N), corr(N);
+    std::vector<U> w(static_cast<size_t>(2)*N), u(N), corr(N);
     U W=0, V=0;
     for (int i=0; i<N; ++i) {
         auto [a,b,c,d]=products[i];

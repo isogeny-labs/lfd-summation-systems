@@ -192,7 +192,7 @@ struct SparseGrid {
             if(a.flip)child=p-child;
             auto q=a.row=f[child].data();
             a.image.resize(b);
-            a.correction.resize(b*b);
+            a.correction.resize(static_cast<size_t>(b)*b);
             for(int t=0;t<b;t++){
                 E y=fine[embed[t]][v],Y=coarse[embed[t]][v];
                 if(a.flip){y=y.flip(n);Y=Y.flip(b);}
@@ -203,7 +203,7 @@ struct SparseGrid {
                 }
             }
         }
-        vector<F> tmp(4*b);
+        vector<F> tmp(static_cast<size_t>(4)*b);
         for(int i=0;i<n;i++){
             for(int z=0;z<4;z++){
                 auto& a=branches[z];
@@ -228,7 +228,7 @@ struct SparseGrid {
     // Estimate the loss from interpolating the child sum along one
     // coordinate. Charge both incident vertices for its positive part.
     void adjust(int c){
-        vector<F> local(n*b);
+        vector<F> local(static_cast<size_t>(n)*b);
         for(int j=n;j<int(fine.size());j++){
             E x=fine[j][2];
             for(int t=0;t<b;t++){
@@ -278,9 +278,9 @@ struct SparseGrid {
     }
 
     void search(int steps){
-        f.assign(h,vector<F>(n*b,F{1,0,1}));
+        f.assign(h,vector<F>(static_cast<size_t>(n)*b,F{1,0,1}));
         g.resize(h);
-        if(lower)loss.resize(h*n*b);
+        if(lower)loss.resize(static_cast<size_t>(h)*n*b);
         vector<vector<F>> pool;
         int total=steps+(lower?30:0);
         for(int j=0;j<total;j++){

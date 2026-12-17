@@ -158,13 +158,19 @@
       },
       {
         "claim": "For E0: y^2=x^3-1, every m >= 2 and k >= max(24,m) admit unit-ideal canonical direct instances over arbitrarily large primes with floor((k-10)/14)+1 <= LFD <= m*k+1.",
-        "label": "kernel-checked; source-bound local qualification complete, hosted replay pending",
+        "label": "kernel-checked; source-bound local qualification complete and the hosted 689-name audit passed on 16 December 2026",
         "source": "Proposition prop:e0highergrowth; ICFallDegrees.HigherSummandGrowth.exists_prime_lfd_window, with m=j+2; exact prime, target and source conditions are in the proposition and qualification record."
       }
     ],
-    "abstract_claims_checked": "2 December 2026, against the revised abstract and theorem-status paragraphs; existing broader written claims retained and the exact E0 kernel theorem mapped separately. PDF rebuild and hosted source adoption remain pending.",
+    "abstract_claims_checked": "2 December 2026, against the revised abstract and theorem-status paragraphs; existing broader written claims retained and the exact E0 kernel theorem mapped separately. Re-stamped 17 December 2026 against paper/curve-lfd-bounds.tex with SHA-256 8ec136df873ac726bbd4ffa2545a71dcbcd945c10a22ff58d7657fe497f22c93, whose abstract block (SHA-256 1f034486341cab314404da19eac6975e8623a747f24df5af928f0a0908d13ad8) is byte-identical to the 2 December one, so the mapping is unchanged; the PDF rebuilt from that source has SHA-256 6f2ecfd22f425e66b35a737546c4c936c57664f28dab1980639d5664a5fcf23b.",
+    "abstract_claims_checked_sha256": {
+      "paper/curve-lfd-bounds.tex": "8ec136df873ac726bbd4ffa2545a71dcbcd945c10a22ff58d7657fe497f22c93",
+      "abstract block of paper/curve-lfd-bounds.tex": "1f034486341cab314404da19eac6975e8623a747f24df5af928f0a0908d13ad8",
+      "paper/curve-lfd-bounds.pdf": "6f2ecfd22f425e66b35a737546c4c936c57664f28dab1980639d5664a5fcf23b"
+    },
+    "abstract_claims_open": "S10-S12 of the pre-submission review of 1 December 2026 (the qualifier on LFD <= 7 at k = 14, the breadth of the ECDLP sentence, and the independence wording at the split (5,3) cell) are author decisions and are not applied here.",
     "higher_summand_qualification": {
-      "status": "local kernel qualification complete; registered hosted replay and revised PDF pending",
+      "status": "local kernel qualification complete; hosted audit of the 689-name default registration passed on 16 December 2026 and the revised PDF was rebuilt on 17 December 2026",
       "source_family": "Canonical fixed-degree resultant recursion, stage j=m-2, literal original variable order and target t, rawEmbed and chain normalForm; no native interpolation/DFT correctness assertion.",
       "preprocessing": "C_m=0 for direct prime-ideal slice membership; the proved 4*(m-2) target-derivation route is historical and is not a premise of the new endpoint.",
       "spread_source": "formal/ICFallDegrees/GrowthEllipticSpread.lean",
@@ -173,8 +179,8 @@
       "final_sha256": "e90cd4246c787127b419f4ba7420a1de7f2ab7843908743a0410d2a2cda0a840",
       "evidence": "experiments/higher-summand-growth-20261202-universal-interchange/n49-higher-summand-growth/",
       "registered_default_declarations": 689,
-      "hosted_adoption": "pending; previous saved 679-declaration N11 receipt is historical for this extension",
-      "paper_rebuild": "pending; current PDF and its historical verification receipt precede this manuscript source revision"
+      "hosted_adoption": "ci run 49861241813 on main at 6adf75f (16 December 2026): build passed under Lean 4.19.0 and Mathlib c44e0c8e, 689 audited declarations, no project axioms, no placeholders; the all-module check built 277 modules and audited 1496 declarations with no axiom beyond propext, Classical.choice and Quot.sound. The previous saved 679-declaration N11 receipt stays historical for this extension.",
+      "paper_rebuild": "done 17 December 2026 (PR #686): pdfLaTeX (pdfTeX 1.40.25), 70 A4 pages, no LaTeX warnings or overfull boxes, reproduced byte for byte by an immediate second build; check_publication_artifacts.py passes 497 checks"
     }
   }
 }

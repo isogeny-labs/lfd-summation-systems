@@ -60,7 +60,7 @@ struct Mesh {
             if(j) {add(2*x,x-y);add(y-x,2*y);}
             else add(x,y);
         }
-        f.assign(half*states,Mat{1,0,0,1,0,1});
+        f.assign(static_cast<size_t>(half)*states,Mat{1,0,0,1,0,1});
     }
     Edge edge(int x,int y,int bound) const {
         if(x+y<0 || (x+y==0 && x<0)){x=-x;y=-y;}
