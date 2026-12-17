@@ -57,7 +57,7 @@ for N12-N49.
 | Category | Attacks and cryptanalysis |
 | Keywords | last fall degree, index calculus, summation polynomials, elliptic curve discrete logarithm, Lean (96 characters; see the note below) |
 | Publication information | Published nowhere else (the author confirms; this sheet does not attest it) |
-| Content | `../curve-lfd-bounds.pdf` (70 pages, A4; revised candidate, author review pending) |
+| Content | `../curve-lfd-bounds.pdf` (69 pages, A4; revised candidate, author review pending) |
 | Additional notes (public) | empty for a first version; on a revision, what changed |
 | Message to editors (private) | empty unless something needs explaining |
 | License | CC BY (form option `CC BY: Creative Commons Attribution`), the licence of `paper/` in this repository (CC BY 4.0, `../../LICENSE-CC-BY-4.0.txt`); the author confirms, and checks it against any later venue's copyright agreement |
@@ -292,15 +292,36 @@ audited declarations, 3005 sweep systems) against the digests below. This is
 a build, layout and consistency check, not the author's final publication
 review, and it does not resolve M1.
 
+**Editorial rebuild of 17 December 2026 (PR #687, on top of PR #686).**
+A prose-only pass on the manuscript source: revision-history wording
+("now proves", "older route", "historical", "current ... pending") removed;
+the acronym FEI, used in the contributions list without a definition,
+defined at its first uses as the splitting property of Definition `def:fei`
+(its name in the Lean sources); em dashes replaced by commas, colons or en
+dashes, in tables included; the Appendix B audit paragraph condensed around
+the hosted-run citation that PR #686 added; the rhetorical opening of the
+depth-six section made a statement; the Lean-jargon "actual" dropped
+outside declaration names. No bound, number, label, citation or evidence
+status changed, and the abstract is byte-identical. The same builder,
+pdfTeX 1.40.25 (TeX Live 2023/Debian) and Matplotlib 3.11.2, produced a
+69-page A4 PDF (one page fewer, from the shorter Appendix B paragraph) with
+no TeX warnings, overfull boxes or unresolved references; the figure PDFs
+are byte-identical to the PR #686 build and `curve-sweep.png` was
+regenerated. The generated receipt matches every source and output digest,
+and `check_publication_artifacts.py` passes all 497 checks against the
+digests below. This is a build and consistency check, not the author's
+final publication review, and it does not resolve M1.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `6f2ecfd22f425e66b35a737546c4c936c57664f28dab1980639d5664a5fcf23b` |
-| `paper/curve-lfd-bounds.tex` | `8ec136df873ac726bbd4ffa2545a71dcbcd945c10a22ff58d7657fe497f22c93` |
+| `paper/curve-lfd-bounds.pdf` | `4df2c589d4e5bc353109eeb285826c46cb80bd4c7d64621e48554de7286ce080` |
+| `paper/curve-lfd-bounds.tex` | `ace9308c5eeaab3322a593a4c075dab7c82e7c60f4eb9abff30f34ca013c8490` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 
-The digests of the preceding (12 December, PR #621) build were
-`a9540a3e…ca3f` for the PDF and `7d7ae463…8f3e` for the source; the abstract
-digest is unchanged.
+The digests of the preceding builds were `6f2ecfd2…f23b` (PDF) and
+`8ec136df…22c93` (source) for PR #686 of 17 December, and `a9540a3e…ca3f`
+and `7d7ae463…8f3e` for PR #621 of 12 December; the abstract digest is
+unchanged throughout.
 
 **Historical build history (not the current PDF).**
 The PDF was regenerated on 20 November 2026 with Tectonic 0.17.0
