@@ -33,7 +33,7 @@
 \setlength{\emergencystretch}{3em}
 \title{Last fall degrees of elliptic curve summation systems:\\ machine-checked bounds and exact values}
 \author{Adam Buran\\ \texttt{adam@isogenylabs.io}}
-\date{2 December 2026}
+\date{17 December 2026}
 \input{curve-sweep-data}
 \input{solving-degree-data}
 \begin{document}
@@ -274,7 +274,8 @@ with the factor-base size.
       fill=black!3, rounded corners=2pt, font=\scriptsize] at ([yshift=-4mm]ffd.south west)
   {\textbf{For the two-summand prime chain systems of this paper:}
    $\ffd\in\{3,4\}$ is \emph{flat} in the depth $k$, while $\lfd$ rises
-   ($4,5,6,7,\dots$; Theorem~\ref{thm:growth} makes it grow without bound)
+   ($4,5,6,7,\dots$, the $7$ at $k=14$ with its upper half lifted;
+   Theorem~\ref{thm:growth} makes it grow without bound)
    and $\sd_\sigma=\lfd$ on the unit instances.};
 \end{tikzpicture}
 \caption{The three degrees that describe a linear-algebra Gr\"obner-basis
@@ -517,7 +518,9 @@ one, $y\,x^2-x(xy-1)=x$, a drop from degree $3$ to $1$). The first fall is
 the first fall degree; the last fall is the last fall degree, past which the
 degree-$D$ computation has captured all of $\Id\cap M_{\le D}$ and no further
 fall occurs. The values marked are the unit instance of
-Section~\ref{sec:depth14} at $k=14$ ($\ffd=4$, $\lfd=7$); faint arrows mark
+Section~\ref{sec:depth14} at $k=14$ ($\ffd=4$, $\lfd=7$, upper half lifted:
+$\lfd\ge7$ is certified, $\lfd\le7$ rests on the degree lift of
+Section~\ref{sec:depth14}); faint arrows mark
 that falls may also occur in between.}
 \label{fig:fall}
 \end{figure}
@@ -2112,7 +2115,7 @@ only if the ideal is the unit ideal. The reading $7$ at $(6,2)$ is the
 certified value, the readings are nondecreasing in $m$ at $k=2$ ($6$, $6$,
 $7$, $8$, $8$ for $m=4,\ldots,8$), and the summary also records value $8$ at
 $(5,3)$ ($226{,}325$ columns, consistent with our exact values on other
-instance) and agreement on the calibration cells $(4,2)$, $(4,3)$, $(5,2)$,
+instances) and agreement on the calibration cells $(4,2)$, $(4,3)$, $(5,2)$,
 for which no per-closure record is committed.
 
 \begin{table}[htbp]
@@ -3502,8 +3505,10 @@ exponentially in $k$. On the attempts whose ideal is the unit ideal (such
 an attempt finds no relation; for $m\ge3$ the converse can fail, since
 summands in the quadratic twist can cancel in pairs),
 Corollary~\ref{cor:growthm} adds the floor $\lfloor(k-10)/14\rfloor+1$
-(written proof), so their cost is exponential in $k$ for every $m$; this
-floor exceeds $m(m-1)+1$ only from $k=90$ for $m=3$ and $k=167$ for $m=4$.
+(written proof), so their cost is exponential in $k$ for every $m$; in the
+form $k\ge k_D$ that corollary exceeds $m(m-1)+1$ only from $k=90$ for $m=3$
+and $k=167$ for $m=4$, the linear floor itself only from $k=108$ and
+$k=192$.
 The three-summand values above the onset (Section~\ref{sec:msummands}) are
 measured, not proved.
 
@@ -3565,8 +3570,8 @@ $N\le2^{40}$, their extrapolation and a solver-cost convention, and covers
 only enumeration and Macaulay-type solvers on the direct presentation, at
 most eight summands and primes with $2^k\mid p-1$. For more than two
 summands the proved degree is constant in $k$ once $k\ge m$, except on
-unit-ideal attempts, where it grows at slope $1/14$ and exceeds that
-constant only from $k=90$ ($m=3$) on. The written growth theorem has its
+unit-ideal attempts, where it grows at slope $1/14$ and, in the form
+$k\ge k_D$, exceeds that constant only from $k=90$ ($m=3$) on. The written growth theorem has its
 stated conditional scope at every prime $p>2^{k+1}$, including primes of
 cryptographic size; Proposition~\ref{prop:e0highergrowth} supplies an
 explicit kernel-checked family with primes and targets chosen at each
@@ -3747,10 +3752,15 @@ explanations.
  case $t=0$ and a lower bound for proper ideals remain separate problems;
  the finite values in Table~\ref{tab:fermatlfd} do not settle the latter.
 \item \emph{Larger computations.} The value at $k=14$ by a direct closure in
- $M_{\le7}$, or a certificate for the input containment of the lift, for
- instance by comparing the canonical basis hashes of the two engines'
- degree-$6$ spaces; certified degree-$6$ closures at $k\ge15$ and the
- degree-$7$ step there, which decides $\lfd=7$ at $k=15$ and $16$; a
+ $M_{\le7}$, or a certificate for the input containment of the lift. Equal
+ canonical basis hashes of the two engines' degree-$6$ spaces give only that
+ the two spaces agree, which settles $W\subseteq V_6(14)$ together with an
+ admissibility argument for one engine, not on its own
+ (Section~\ref{sec:depth14}); a concrete route is the leading-mask rank
+ sandwich against the checked containing space recorded in
+ \code{experiments/\allowbreak{}lfd-completion-20261118/}. Also certified
+ degree-$6$ closures at $k\ge15$ and the
+ degree-$7$ step there, which decides $\lfd=7$ at $k=15$ and $16$; an
  independently written check of the degree-$8$ F4 unit witnesses at
  $m=5$, $k=3$; the depth-$18$ degree-$7$ exclusion and degree-$8$ upper
  bound; a
@@ -3880,9 +3890,15 @@ The current N48/N49 modules have source-bound local kernel qualification:
 final higher-summand assembly, including its least-degree endpoint. The
 default audit now selects the three spread/FEI endpoints and all seven
 assembly declarations in addition to the previous 679, for 689 selected
-names. Hosted qualification and adoption of that expanded default audit
-are pending in this source revision; the saved receipt count
-\LEANDECLS{} refers to its recorded source snapshot. The new local
+names. That expanded audit has since passed on the hosted runner: CI at
+\href{https://github.com/isogeny-labs/lfd-summation-systems/actions/runs/49861241813}{commit
+\code{6adf75f}}, the base of this revision, reports \code{build: passed}
+with Lean 4.19.0 and Mathlib \code{c44e0c8e}, 689 audited declarations, no
+project axioms and no placeholders in the default audit, and 277 modules
+built with 1496 audited declarations and no axioms beyond the three
+foundational ones in the all-module check
+(\code{scripts/\allowbreak{}lean\_check\_all.py}). The saved receipt count
+\LEANDECLS{} refers to its own recorded source snapshot. The local
 qualification does not change any earlier archived receipt.
 
 As historical build evidence, the complete Linux build and audit passed at
@@ -4658,7 +4674,8 @@ Result & Location\\
 Lean development and audit & \code{formal/ICFallDegrees/}; audit report \code{experiments/\allowbreak{}ic-lean/}\\
 Explicit prime cutoffs and rational-family replay & \code{experiments/explicit-prime-bound-20261115/}, \code{experiments/sharp-prime-bound-20261115/}, \code{experiments/rational-prime-growth-20261115/}; scripts \code{check\_n8\_explicit\_prime\_bound.py}, \code{check\_n8\_sharp\_prime\_bound.py}, \code{check\_n8\_rational\_prime\_growth.py} in \code{scripts/}; Remark~\ref{rem:fermatbad}: \code{ic-bounds-growth/\allowbreak{}prime-grid-exceptions.json}, \code{check\_n8\_prime\_grid\_exceptions.py}\\
 Function field and pole orders for $Y\ne0$ (Proposition~\ref{prop:nontorsion}) & \code{formal/ICFallDegrees/GrowthNonTorsion*.lean}, \code{formal/N8NonTwoTorsionPolesAudit.lean}; notes \code{docs/proofs/N8-non-t*.md}; local kernel receipts \code{experiments/non-two-torsion-*/}\\
-Actual prime-field spread and higher-summand growth (Proposition~\ref{prop:e0highergrowth}) & \code{formal/ICFallDegrees/GrowthEllipticSpread.lean}, \code{HigherSummandGrowth.lean}; source-bound gates, logs and reviews in \code{experiments/\allowbreak{}higher-summand-growth-20261202-universal-interchange/}; status \code{docs/proofs/N8-higher-summand-growth.md}\\
+Actual prime-field spread and higher-summand growth (Proposition~\ref{prop:e0highergrowth}; after the snapshot) & \code{formal/ICFallDegrees/GrowthEllipticSpread.lean}, \code{HigherSummandGrowth.lean}; source-bound gates, logs and reviews in \code{experiments/\allowbreak{}higher-summand-growth-20261202-universal-interchange/}; status \code{docs/proofs/N8-higher-summand-growth.md}\\
+Growth for every number of summands (Corollary~\ref{cor:growthm}; after the snapshot) & \code{formal/ICFallDegrees/GrowthSlice.lean}, \code{SummandGrowthTransfer.lean}; historical exact identity and slice-membership checks \code{experiments/\allowbreak{}higher-summand-identities/} (\code{README.md}, \code{check\_identities.py}, \code{check\_slice\_membership.py}, \code{thresholds.py} and their run logs)\\
 Depth-$7$ and depth-$6$ kernel certificates & \code{experiments/\allowbreak{}ic-bounds-cert/}, \code{experiments/\allowbreak{}ic-bounds-exact-k6/}\\
 Written proofs & \code{docs/proofs/U1-upper-bounds.md} (selector), \code{N5-reduction.md}, \code{N6-genericity.md}, \code{N8-growth.md}; notes on Theorem~\ref{thm:growthfixed}: \code{N8-two-torsion-rational-route.md}, \code{N8-rational-unit-family.md}, \code{N8-prime-specialization-20261113.md}, \code{N8-fermat-diagonal-obstruction-20261114.md} and the other \code{N8-*.md}; reviews of the written growth proof: \code{N8-growth-review.md}, \code{N8-growth-review-redteam.md}\\
 Theorem~\ref{thm:allm} (after the snapshot) & note \code{paper/notes/carry-allm.tex} (complete written proofs, coefficients $c_2,\ldots,c_5$, values $\kappa_2,\ldots,\kappa_8$, numerical checks); Lean core \code{formal/ICFallDegrees/CarryAllM.lean}\\
@@ -4680,7 +4697,7 @@ reviews.}
 Result & Location\\
 \midrule
 Seeded sweep (Section~\ref{sec:sweep}) & \code{experiments/\allowbreak{}ic-curve-sweep/} (\code{summary.json} also feeds Figure~\ref{fig:sweep})\\
-Joint finite FFD/LFD grid (Table~\ref{tab:ffdlfdgrid}) & \code{experiments/\allowbreak{}ffd-lfd-grid-20261124/} (\code{grid-status.json}, \code{README.md}, audit receipts, frozen inputs and F4 trace replays)\\
+Joint finite FFD/LFD grid (Table~\ref{tab:ffdlfdgrid}; after the snapshot) & \code{experiments/\allowbreak{}ffd-lfd-grid-20261124/} (\code{grid-status.json}, \code{README.md}, audit receipts, frozen inputs and F4 trace replays)\\
 Depth-$8$ and depth-$9$ arms & \code{experiments/\allowbreak{}ic-chain-depth8/}, \code{experiments/\allowbreak{}ic-chain-depth9/} (replay record \code{replay-20261108.json})\\
 Depth step, $\dim V_3$, $\dim V_4$ & \code{experiments/\allowbreak{}ic-depth-step/}, \code{experiments/\allowbreak{}ic-bounds-fall/}\\
 Exceptional targets at depth $6$ & \code{experiments/\allowbreak{}ic-bounds-locus/}\\
@@ -4841,7 +4858,8 @@ SAC 2020, LNCS 12804 (2021), 115--138.
 Journal of Automated Reasoning 26 (2001), 107--137.
 \bibitem{maletzky-immler18} A. Maletzky and F. Immler.
 \emph{Gr\"obner bases of modules and Faug\`ere's F4 algorithm in Isabelle/HOL}.
-CICM 2018. \href{https://arxiv.org/abs/1805.00304}{arXiv:1805.00304}.
+CICM 2018, LNCS 11006, 178--193.
+\href{https://doi.org/10.1007/978-3-319-96812-4_16}{doi:10.1007/978-3-319-96812-4\_16}; \href{https://arxiv.org/abs/1805.00304}{arXiv:1805.00304}.
 \bibitem{silv} J. H. Silverman.
 \emph{The Arithmetic of Elliptic Curves}, 2nd ed. Springer GTM 106, 2009.
 \bibitem{bm86} W. D. Brownawell and D. W. Masser.

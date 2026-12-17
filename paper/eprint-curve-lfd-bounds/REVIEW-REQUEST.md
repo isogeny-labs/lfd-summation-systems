@@ -9,7 +9,7 @@ check them again if the paper changes before you send.
 ---
 
 **To:** [Recipient name] <[recipient email]>
-**Subject:** Review request: last fall degrees of elliptic curve summation systems (preprint, about 60 pages)
+**Subject:** Review request: last fall degrees of elliptic curve summation systems (preprint, 70 pages)
 
 Dear [Recipient name],
 
@@ -18,7 +18,7 @@ preprint before I post it on the IACR ePrint Archive. I am asking you because
 of [your work on ...].
 
 The paper is "Last fall degrees of elliptic curve summation systems:
-machine-checked bounds and exact values" (PDF attached, 63 pages; the
+machine-checked bounds and exact values" (PDF attached, 70 pages; the
 sources, Lean development and records are public at
 https://github.com/isogeny-labs/lfd-summation-systems). It asks whether the
 degree a Gröbner-basis or linear-algebra solver needs on Semaev
@@ -36,17 +36,22 @@ So that you know what rests on what, here is the status of each claim:
   two-summand systems; LFD ≥ 7 for three summands under a stated
   nondegeneracy condition; the first fall degree is 3 or 4 at every depth;
   depth restriction of excluded constants; the core of the m-summand carry
-  bound for an arbitrary generator; and growth for a target of order two
-  (Theorem 23).
+  bound for an arbitrary generator; growth for a target of order two
+  (Theorem 23); and, for every number of summands m and every depth
+  k ≥ max(24, m), the existence of primes p and targets on the curve
+  y^2 = x^3 - 1 over F_p whose literal m-summand input set has the unit
+  ideal and least last fall degree between ⌊(k-10)/14⌋+1 and mk+1
+  (Proposition 28).
 - **Exact computation with certificates** (not Lean): LFD = 4 for k ≤ 5,
   5 for 6 ≤ k ≤ 9, 6 for 10 ≤ k ≤ 13 on a unit instance over F_65537, and
   LFD ≥ 7 at k = 14.
 - **Written proofs only, not formalized:** the growth theorem for unit-ideal
   instances with t ≠ 0 and p > 2^(k+1) (Theorem 22, full proof in
   Appendix C; its Lean reduction keeps the curve model as a hypothesis); the
-  degree lift behind LFD ≤ 7 at k = 14 (no final closure certificate); the
+  degree lift behind LFD ≤ 7 at k = 14 (no final closure certificate);
+  growth for every number of summands (Corollary 27); the
   steps of the m-summand bound outside its kernel core (Theorem 21); the
-  equality of solving degree and LFD for unit ideals (Theorem 30); and the
+  equality of solving degree and LFD for unit ideals (Theorem 33); and the
   relation-search cost consequence in Section 8.
 - **Empirical:** the law LFD(k) = ⌊(k+14)/4⌋, fitted on k ≤ 13.
 
@@ -69,7 +74,7 @@ The parts where an expert reading would help most:
    greater than two finds no relation exactly when its ideal is the unit
    ideal, and the cost consequence drawn from it.
 5. Whether the Lean statements say what the paper says they do (Appendix A,
-   Table 12, "Statements and Lean declarations").
+   Table 13, "Statements and Lean declarations").
 
 Any part of this list, or a short opinion on whether the main claims hold,
 would be valuable. I would of course acknowledge your help in the paper,
