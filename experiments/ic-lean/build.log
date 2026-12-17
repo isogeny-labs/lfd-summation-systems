@@ -1,4 +1,4 @@
-⚠ [1151/1199] Replayed ICFallDegrees.QuadraticFamily
+⚠ [1151/1182] Replayed ICFallDegrees.QuadraticFamily
 warning: ././././ICFallDegrees/QuadraticFamily.lean:143:2: try 'simp at hd' instead of 'simpa using hd'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: ././././ICFallDegrees/QuadraticFamily.lean:150:40: try 'simp' instead of 'simpa'
@@ -19,10 +19,10 @@ warning: ././././ICFallDegrees/QuadraticFamily.lean:177:80: Used `tac1 <;> tac2`
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././ICFallDegrees/QuadraticFamily.lean:182:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [1152/1199] Replayed ICFallDegrees.RawPresentation
+⚠ [1152/1182] Replayed ICFallDegrees.RawPresentation
 warning: ././././ICFallDegrees/RawPresentation.lean:83:2: try 'simp at he' instead of 'simpa using he'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [1290/1539] Replayed ICFallDegrees.BinaryFamily
+⚠ [1290/1636] Replayed ICFallDegrees.BinaryFamily
 warning: ././././ICFallDegrees/BinaryFamily.lean:115:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryFamily.normalized_lfd_three':
   [CharP K 2]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -38,7 +38,7 @@ warning: ././././ICFallDegrees/BinaryFamily.lean:140:0: automatically included s
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [CharP K 2] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [1409/1539] Replayed ICFallDegrees.SparseCoefficient
+⚠ [1409/1636] Replayed ICFallDegrees.SparseCoefficient
 warning: ././././ICFallDegrees/SparseCoefficient.lean:25:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.SparsePolynomial.meaning_coefficient':
   [DecidableEq K]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -49,13 +49,13 @@ warning: ././././ICFallDegrees/SparseCoefficient.lean:39:0: automatically includ
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq K] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [1410/1539] Replayed ICFallDegrees.FilteredSpan
+⚠ [1410/1636] Replayed ICFallDegrees.FilteredSpan
 warning: ././././ICFallDegrees/FilteredSpan.lean:23:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.FilteredSpan.coefficient_rowMap':
   [Nontrivial K]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Nontrivial K] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [1411/1539] Replayed ICFallDegrees.SparseLowerCertificate
+⚠ [1411/1636] Replayed ICFallDegrees.SparseLowerCertificate
 warning: ././././ICFallDegrees/SparseLowerCertificate.lean:41:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.SparseLowerCertificate.meaning_project':
   [Nontrivial K]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -66,10 +66,10 @@ warning: ././././ICFallDegrees/SparseLowerCertificate.lean:59:0: automatically i
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Nontrivial K] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [1412/1539] Replayed ICFallDegrees.SparseDAG
+⚠ [1412/1636] Replayed ICFallDegrees.SparseDAG
 warning: ././././ICFallDegrees/SparseDAG.lean:173:38: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [1413/1539] Replayed ICFallDegrees.LowerCertificateSupport
+⚠ [1413/1636] Replayed ICFallDegrees.LowerCertificateSupport
 warning: ././././ICFallDegrees/LowerCertificateSupport.lean:40:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.LowerCertificateSupport.rowSpace_coefficient_zero':
   [Nontrivial K]
   [DecidableEq K]
@@ -81,13 +81,13 @@ warning: ././././ICFallDegrees/LowerCertificateSupport.lean:49:0: automatically 
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq K] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [1425/1539] Replayed ICFallDegrees.HomogeneousFirstFall
+⚠ [1425/1636] Replayed ICFallDegrees.HomogeneousFirstFall
 warning: ././././ICFallDegrees/HomogeneousFirstFall.lean:119:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.HomogeneousFirstFall.degree_and_top_of_add':
   [Nontrivial K]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Nontrivial K] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [1426/1539] Replayed ICFallDegrees.QuadraticHomogeneousFamily
+⚠ [1426/1636] Replayed ICFallDegrees.QuadraticHomogeneousFamily
 warning: ././././ICFallDegrees/QuadraticHomogeneousFamily.lean:28:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.QuadraticHomogeneousFamily.coefficient_pivots':
   [Nontrivial K]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -113,7 +113,7 @@ warning: ././././ICFallDegrees/QuadraticHomogeneousFamily.lean:79:0: automatical
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Nontrivial K] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [1427/1539] Replayed ICFallDegrees.PrimeM2Homogeneous
+⚠ [1427/1636] Replayed ICFallDegrees.PrimeM2Homogeneous
 warning: ././././ICFallDegrees/PrimeM2Homogeneous.lean:28:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.PrimeM2Homogeneous.raw_normalization_identity':
   [Nontrivial K]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -131,7 +131,7 @@ consider restructuring your `variable` declarations so that the variables are no
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 warning: ././././ICFallDegrees/PrimeM2Homogeneous.lean:56:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [1665/1861] Replayed ICFallDegrees.BinaryExtensionFields
+⚠ [1665/2111] Replayed ICFallDegrees.BinaryExtensionFields
 warning: ././././ICFallDegrees/BinaryExtensionFields.lean:19:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././ICFallDegrees/BinaryExtensionFields.lean:20:75: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -142,12 +142,12 @@ warning: ././././ICFallDegrees/BinaryExtensionFields.lean:22:88: Used `tac1 <;> 
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././ICFallDegrees/BinaryExtensionFields.lean:29:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [1671/1861] Replayed ICFallDegrees.BinaryDimensionTwoCurves
+⚠ [1671/2111] Replayed ICFallDegrees.BinaryDimensionTwoCurves
 warning: ././././ICFallDegrees/BinaryDimensionTwoCurves.lean:83:2: 'all_goals rfl' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: ././././ICFallDegrees/BinaryDimensionTwoCurves.lean:83:12: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [1688/1861] Replayed ICFallDegrees.BinaryS3Bounds
+⚠ [1688/2111] Replayed ICFallDegrees.BinaryS3Bounds
 warning: ././././ICFallDegrees/BinaryS3Bounds.lean:31:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryS3Bounds.affine_degree':
   [Algebra (ZMod 2) K]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -173,10 +173,10 @@ warning: ././././ICFallDegrees/BinaryS3Bounds.lean:91:0: automatically included 
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Algebra (ZMod 2) K] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [1696/1861] Replayed ICFallDegrees.BinaryTriple
+⚠ [1696/2111] Replayed ICFallDegrees.BinaryTriple
 warning: ././././ICFallDegrees/BinaryTriple.lean:123:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [1697/1861] Replayed ICFallDegrees.SplitChainLower
+⚠ [1697/2111] Replayed ICFallDegrees.SplitChainLower
 warning: ././././ICFallDegrees/SplitChainLower.lean:34:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././ICFallDegrees/SplitChainLower.lean:37:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -189,10 +189,10 @@ warning: ././././ICFallDegrees/SplitChainLower.lean:117:14: Used `tac1 <;> tac2`
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././ICFallDegrees/SplitChainLower.lean:225:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [1698/1861] Replayed ICFallDegrees.PresentationTransport
+⚠ [1698/2111] Replayed ICFallDegrees.PresentationTransport
 warning: ././././ICFallDegrees/PresentationTransport.lean:17:12: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [1699/1861] Replayed ICFallDegrees.BinaryInverseCoordinates
+⚠ [1699/2111] Replayed ICFallDegrees.BinaryInverseCoordinates
 warning: ././././ICFallDegrees/BinaryInverseCoordinates.lean:24:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.BinaryInverseCoordinates.form_degree':
   [CharP K 2]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -242,15 +242,15 @@ warning: ././././ICFallDegrees/BinaryInverseCoordinates.lean:154:0: automaticall
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Nontrivial K] [CharP K 2] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [1700/1861] Replayed ICFallDegrees.ScalarExtensionTransport
+⚠ [1700/2111] Replayed ICFallDegrees.ScalarExtensionTransport
 warning: ././././ICFallDegrees/ScalarExtensionTransport.lean:73:6: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [2789/2869] Replayed ICFallDegrees.GrowthSecant
+⚠ [2789/2985] Replayed ICFallDegrees.GrowthSecant
 warning: ././././ICFallDegrees/GrowthSecant.lean:96:26: 'ring' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: ././././ICFallDegrees/GrowthSecant.lean:96:26: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [2956/3225] Replayed ICFallDegrees.GrowthRationalLogNumerator
+⚠ [2956/2985] Replayed ICFallDegrees.GrowthRationalLogNumerator
 warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:48:4: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:48:43: 'simp' tactic does nothing
@@ -261,34 +261,34 @@ warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:48:43: this tacti
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: ././././ICFallDegrees/GrowthRationalLogNumerator.lean:49:10: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [2969/3225] Replayed ICFallDegrees.GrowthRatFuncHigherLeibniz
+⚠ [2971/3529] Replayed ICFallDegrees.GrowthRatFuncHigherLeibniz
 warning: ././././ICFallDegrees/GrowthRatFuncHigherLeibniz.lean:71:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././ICFallDegrees/GrowthRatFuncHigherLeibniz.lean:71:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ℹ [2976/3225] Replayed ICFallDegrees.GrowthPolynomialWronskianBasis
+ℹ [2977/3529] Replayed ICFallDegrees.GrowthPolynomialWronskianBasis
 info: ././././ICFallDegrees/GrowthPolynomialWronskianBasis.lean:244:0: 'ICFallDegrees.GrowthPolynomialWronskianBasis.polynomial_wronskian_ne_zero_of_basis_char_bound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: ././././ICFallDegrees/GrowthPolynomialWronskianBasis.lean:245:0: 'ICFallDegrees.GrowthPolynomialWronskianBasis.polynomial_wronskian_ne_zero_of_basis' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [2979/3225] Replayed ICFallDegrees.GrowthPrimeBoundedRationalWronskian
+ℹ [2980/3529] Replayed ICFallDegrees.GrowthPrimeBoundedRationalWronskian
 info: ././././ICFallDegrees/GrowthPrimeBoundedRationalWronskian.lean:94:0: 'ICFallDegrees.GrowthPrimeBoundedRationalWronskian.polynomial_wronskian_ne_zero_of_independent_degree_bound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: ././././ICFallDegrees/GrowthPrimeBoundedRationalWronskian.lean:95:0: 'ICFallDegrees.GrowthPrimeBoundedRationalWronskian.rational_wronskian_ne_zero_of_bounded_polynomial_representatives' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [2981/3225] Replayed ICFallDegrees.GrowthRatFuncModel
+⚠ [2981/3529] Replayed ICFallDegrees.GrowthRatFuncModel
 warning: ././././ICFallDegrees/GrowthRatFuncModel.lean:61:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [2990/3225] Replayed ICFallDegrees.GrowthActualCofactorQuotient
+⚠ [2990/3529] Replayed ICFallDegrees.GrowthActualCofactorQuotient
 warning: ././././ICFallDegrees/GrowthActualCofactorQuotient.lean:105:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././ICFallDegrees/GrowthActualCofactorQuotient.lean:112:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [2997/3225] Replayed ICFallDegrees.GrowthPrimeE6BoxClearing
+⚠ [2997/3529] Replayed ICFallDegrees.GrowthPrimeE6BoxClearing
 warning: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:83:46: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
 warning: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:83:46: 'ring' tactic does nothing
@@ -309,14 +309,14 @@ info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:175:0: 'ICFallDegrees.
 info: ././././ICFallDegrees/GrowthPrimeE6BoxClearing.lean:176:0: 'ICFallDegrees.GrowthPrimeE6BoxClearing.box_wronskian_ne_zero_of_degree_bound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [2998/3225] Replayed ICFallDegrees.GrowthPrimeE6BoxCofactor
+ℹ [2998/3529] Replayed ICFallDegrees.GrowthPrimeE6BoxCofactor
 info: ././././ICFallDegrees/GrowthPrimeE6BoxCofactor.lean:64:0: 'ICFallDegrees.GrowthPrimeE6BoxCofactor.e6_cofactor_ne_zero_of_box' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: ././././ICFallDegrees/GrowthPrimeE6BoxCofactor.lean:65:0: 'ICFallDegrees.GrowthPrimeE6BoxCofactor.e6_cofactor_nonzero_and_degree_of_box' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [2999/3225] Replayed ICFallDegrees.GrowthPrimeE6BoxCofactorRatio
+⚠ [2999/3529] Replayed ICFallDegrees.GrowthPrimeE6BoxCofactorRatio
 warning: ././././ICFallDegrees/GrowthPrimeE6BoxCofactorRatio.lean:91:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././ICFallDegrees/GrowthPrimeE6BoxCofactorRatio.lean:100:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -324,39 +324,39 @@ note: this linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 info: ././././ICFallDegrees/GrowthPrimeE6BoxCofactorRatio.lean:102:0: 'ICFallDegrees.GrowthPrimeE6BoxCofactorRatio.e6_cofactor_ratio_of_box_replacement' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [3000/3225] Replayed ICFallDegrees.GrowthPrimeE6BoxReplacementGap
+ℹ [3000/3529] Replayed ICFallDegrees.GrowthPrimeE6BoxReplacementGap
 info: ././././ICFallDegrees/GrowthPrimeE6BoxReplacementGap.lean:61:0: 'ICFallDegrees.GrowthPrimeE6BoxReplacementGap.e6_box_replacement_l1_le_four_budget' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [3002/3225] Replayed ICFallDegrees.GrowthCircuitErasedBasis
+⚠ [3002/3529] Replayed ICFallDegrees.GrowthCircuitErasedBasis
 warning: ././././ICFallDegrees/GrowthCircuitErasedBasis.lean:47:5: unused variable `hx`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-ℹ [3005/3225] Replayed ICFallDegrees.GrowthPrimeE6BoxCircuitPair
+ℹ [3005/3529] Replayed ICFallDegrees.GrowthPrimeE6BoxCircuitPair
 info: ././././ICFallDegrees/GrowthPrimeE6BoxCircuitPair.lean:73:0: 'ICFallDegrees.GrowthPrimeE6BoxCircuitPair.e6_bounded_circuit_pair_le_four_budget' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [3006/3225] Replayed ICFallDegrees.GrowthBoxSpread
+ℹ [3006/3529] Replayed ICFallDegrees.GrowthBoxSpread
 info: ././././ICFallDegrees/GrowthBoxSpread.lean:150:0: 'ICFallDegrees.GrowthBoxSpread.circuit_sigma_lt_box' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthBoxSpread.lean:151:0: 'ICFallDegrees.GrowthBoxSpread.fei_of_box_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [3007/3225] Replayed ICFallDegrees.GrowthCircuitPairBound
+⚠ [3007/3529] Replayed ICFallDegrees.GrowthCircuitPairBound
 warning: ././././ICFallDegrees/GrowthCircuitPairBound.lean:57:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ℹ [3009/3225] Replayed ICFallDegrees.GrowthPrimeE6NativeBoxSpread
+ℹ [3009/3529] Replayed ICFallDegrees.GrowthPrimeE6NativeBoxSpread
 info: ././././ICFallDegrees/GrowthPrimeE6NativeBoxSpread.lean:71:0: 'ICFallDegrees.GrowthPrimeE6NativeBoxSpread.e6_native_box_spread' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [3010/3225] Replayed ICFallDegrees.GrowthPrimeBoxCircuitTransfer
+ℹ [3010/3529] Replayed ICFallDegrees.GrowthPrimeBoxCircuitTransfer
 info: ././././ICFallDegrees/GrowthPrimeBoxCircuitTransfer.lean:56:0: 'ICFallDegrees.GrowthPrimeBoxCircuitTransfer.fixed_e6_box_spread_of_circuit_transfer' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [3011/3225] Replayed ICFallDegrees.GrowthPrimeBoxNonmembership
+ℹ [3011/3529] Replayed ICFallDegrees.GrowthPrimeBoxNonmembership
 info: ././././ICFallDegrees/GrowthPrimeBoxNonmembership.lean:89:0: 'ICFallDegrees.GrowthPrimeBoxNonmembership.e6_not_one_of_box_spread' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: ././././ICFallDegrees/GrowthPrimeBoxNonmembership.lean:90:0: 'ICFallDegrees.GrowthPrimeBoxNonmembership.e6_not_one_of_bounded_circuit_transfer' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [3012/3225] Replayed ICFallDegrees.GrowthPrimeE6NativeNonmembership
+⚠ [3012/3529] Replayed ICFallDegrees.GrowthPrimeE6NativeNonmembership
 warning: ././././ICFallDegrees/GrowthPrimeE6NativeNonmembership.lean:45:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: ././././ICFallDegrees/GrowthPrimeE6NativeNonmembership.lean:62:0: 'ICFallDegrees.GrowthPrimeE6NativeNonmembership.e6_native_box_spread_large_prime' depends on axioms: [propext,
@@ -365,7 +365,7 @@ info: ././././ICFallDegrees/GrowthPrimeE6NativeNonmembership.lean:62:0: 'ICFallD
 info: ././././ICFallDegrees/GrowthPrimeE6NativeNonmembership.lean:63:0: 'ICFallDegrees.GrowthPrimeE6NativeNonmembership.e6_not_one_of_large_prime' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [3013/3225] Replayed ICFallDegrees.GrowthFixedE6IntegralInputs
+⚠ [3013/3529] Replayed ICFallDegrees.GrowthFixedE6IntegralInputs
 warning: ././././ICFallDegrees/GrowthFixedE6IntegralInputs.lean:60:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././ICFallDegrees/GrowthFixedE6IntegralInputs.lean:60:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -373,26 +373,26 @@ note: this linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 info: ././././ICFallDegrees/GrowthFixedE6IntegralInputs.lean:76:0: 'ICFallDegrees.GrowthFixedE6IntegralInputs.map_chain_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthFixedE6IntegralInputs.lean:77:0: 'ICFallDegrees.GrowthFixedE6IntegralInputs.map_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthFixedE6IntegralInputs.lean:78:0: 'ICFallDegrees.GrowthFixedE6IntegralInputs.map_e6_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [3017/3225] Replayed ICFallDegrees.GrowthCharZeroDeterminant
+⚠ [3017/3529] Replayed ICFallDegrees.GrowthCharZeroDeterminant
 warning: ././././ICFallDegrees/GrowthCharZeroDeterminant.lean:62:0: automatically included section variable(s) unused in theorem 'ICFallDegrees.GrowthCharZeroDeterminant.multiplierMatrix_eq':
   [Fintype ι]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [3018/3225] Replayed ICFallDegrees.GrowthCharZeroComplexUnit
+⚠ [3018/3529] Replayed ICFallDegrees.GrowthCharZeroComplexUnit
 warning: ././././ICFallDegrees/GrowthCharZeroComplexUnit.lean:71:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [3019/3225] Replayed ICFallDegrees.GrowthCharZeroSeparatedFamily
+⚠ [3019/3529] Replayed ICFallDegrees.GrowthCharZeroSeparatedFamily
 warning: ././././ICFallDegrees/GrowthCharZeroSeparatedFamily.lean:45:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ℹ [3022/3225] Replayed ICFallDegrees.GrowthPrimeRationalSeed
+ℹ [3022/3529] Replayed ICFallDegrees.GrowthPrimeRationalSeed
 info: ././././ICFallDegrees/GrowthPrimeRationalSeed.lean:69:0: 'ICFallDegrees.GrowthPrimeRationalSeed.rational_e6_not_one_linear' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: ././././ICFallDegrees/GrowthPrimeRationalSeed.lean:70:0: 'ICFallDegrees.GrowthPrimeRationalSeed.rational_e6_not_one_at_linear_window' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [3024/3225] Replayed ICFallDegrees.GrowthFieldCoefficientRetraction
+⚠ [3024/3529] Replayed ICFallDegrees.GrowthFieldCoefficientRetraction
 warning: ././././ICFallDegrees/GrowthFieldCoefficientRetraction.lean:37:44: try 'simp at hz' instead of 'simpa using hz'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: ././././ICFallDegrees/GrowthFieldCoefficientRetraction.lean:105:6: try 'simp' instead of 'simpa'
@@ -406,13 +406,13 @@ info: ././././ICFallDegrees/GrowthFieldCoefficientRetraction.lean:134:0: 'ICFall
 info: ././././ICFallDegrees/GrowthFieldCoefficientRetraction.lean:135:0: 'ICFallDegrees.GrowthFieldCoefficientRetraction.rationalRetraction_lift' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [3025/3225] Replayed ICFallDegrees.GrowthRationalE6Unit
+ℹ [3025/3529] Replayed ICFallDegrees.GrowthRationalE6Unit
 info: ././././ICFallDegrees/GrowthRationalE6Unit.lean:139:0: 'ICFallDegrees.GrowthRationalE6Unit.finite_span_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthRationalE6Unit.lean:140:0: 'ICFallDegrees.GrowthRationalE6Unit.unit_descends_from_field_extension' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: ././././ICFallDegrees/GrowthRationalE6Unit.lean:141:0: 'ICFallDegrees.GrowthRationalE6Unit.rational_e6_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [3026/3225] Replayed ICFallDegrees.GrowthRationalPolynomialDenominators
+⚠ [3026/3529] Replayed ICFallDegrees.GrowthRationalPolynomialDenominators
 warning: ././././ICFallDegrees/GrowthRationalPolynomialDenominators.lean:51:72: 'rfl' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: ././././ICFallDegrees/GrowthRationalPolynomialDenominators.lean:53:80: 'rfl' tactic does nothing
@@ -432,7 +432,7 @@ note: this linter can be disabled with `set_option linter.unreachableTactic fals
 info: ././././ICFallDegrees/GrowthRationalPolynomialDenominators.lean:66:0: 'ICFallDegrees.GrowthRationalPolynomialDenominators.clear_denominator' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [3027/3225] Replayed ICFallDegrees.GrowthRationalBezoutIntegerLift
+⚠ [3027/3529] Replayed ICFallDegrees.GrowthRationalBezoutIntegerLift
 warning: ././././ICFallDegrees/GrowthRationalBezoutIntegerLift.lean:49:73: 'rfl' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
 warning: ././././ICFallDegrees/GrowthRationalBezoutIntegerLift.lean:62:73: 'rfl' tactic does nothing
@@ -447,18 +447,18 @@ info: ././././ICFallDegrees/GrowthRationalBezoutIntegerLift.lean:74:0: 'ICFallDe
 info: ././././ICFallDegrees/GrowthRationalBezoutIntegerLift.lean:75:0: 'ICFallDegrees.GrowthRationalBezoutIntegerLift.clear_denominators_finite' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [3028/3225] Replayed ICFallDegrees.GrowthRationalBezoutCertificate
+ℹ [3028/3529] Replayed ICFallDegrees.GrowthRationalBezoutCertificate
 info: ././././ICFallDegrees/GrowthRationalBezoutCertificate.lean:57:0: 'ICFallDegrees.GrowthRationalBezoutCertificate.integer_multiple_of_rational_bezout' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [3029/3225] Replayed ICFallDegrees.GrowthFixedE6IntegralBezout
+ℹ [3029/3529] Replayed ICFallDegrees.GrowthFixedE6IntegralBezout
 info: ././././ICFallDegrees/GrowthFixedE6IntegralBezout.lean:64:0: 'ICFallDegrees.GrowthFixedE6IntegralBezout.exists_integer_e6_bezout' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: ././././ICFallDegrees/GrowthFixedE6IntegralBezout.lean:65:0: 'ICFallDegrees.GrowthFixedE6IntegralBezout.exists_e6_unit_specialization_scalar' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [3030/3225] Replayed ICFallDegrees.GrowthFixedE6NativeUnit
+⚠ [3030/3529] Replayed ICFallDegrees.GrowthFixedE6NativeUnit
 warning: ././././ICFallDegrees/GrowthFixedE6NativeUnit.lean:45:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././ICFallDegrees/GrowthFixedE6NativeUnit.lean:45:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -472,14 +472,14 @@ info: ././././ICFallDegrees/GrowthFixedE6NativeUnit.lean:98:0: 'ICFallDegrees.Gr
 info: ././././ICFallDegrees/GrowthFixedE6NativeUnit.lean:99:0: 'ICFallDegrees.GrowthFixedE6NativeUnit.exists_actual_e6_prime_unit_bound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [3031/3225] Replayed ICFallDegrees.GrowthFiniteStabilization
+ℹ [3031/3529] Replayed ICFallDegrees.GrowthFiniteStabilization
 info: ././././ICFallDegrees/GrowthFiniteStabilization.lean:81:0: 'ICFallDegrees.GrowthFiniteStabilization.exists_stationary_step' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: ././././ICFallDegrees/GrowthFiniteStabilization.lean:82:0: 'ICFallDegrees.GrowthFiniteStabilization.eventual_stabilization' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [3032/3225] Replayed ICFallDegrees.GrowthBoundedDegreeLeastClosure
+ℹ [3032/3529] Replayed ICFallDegrees.GrowthBoundedDegreeLeastClosure
 info: ././././ICFallDegrees/GrowthBoundedDegreeLeastClosure.lean:82:0: 'ICFallDegrees.GrowthBoundedDegreeLeastClosure.exists_least_stable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -489,14 +489,14 @@ info: ././././ICFallDegrees/GrowthBoundedDegreeLeastClosure.lean:83:0: 'ICFallDe
 info: ././././ICFallDegrees/GrowthBoundedDegreeLeastClosure.lean:84:0: 'ICFallDegrees.GrowthBoundedDegreeLeastClosure.exists_least_bounded_degree_stable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [3033/3225] Replayed ICFallDegrees.GrowthConcreteClosureStep
+ℹ [3033/3529] Replayed ICFallDegrees.GrowthConcreteClosureStep
 info: ././././ICFallDegrees/GrowthConcreteClosureStep.lean:137:0: 'ICFallDegrees.GrowthConcreteClosureStep.step_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthConcreteClosureStep.lean:138:0: 'ICFallDegrees.GrowthConcreteClosureStep.step_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthConcreteClosureStep.lean:139:0: 'ICFallDegrees.GrowthConcreteClosureStep.exists_concrete_least_stable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: ././././ICFallDegrees/GrowthConcreteClosureStep.lean:140:0: 'ICFallDegrees.GrowthConcreteClosureStep.least_stable_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3034/3225] Replayed ICFallDegrees.GrowthConcreteClosureEquivalence
+ℹ [3034/3529] Replayed ICFallDegrees.GrowthConcreteClosureEquivalence
 info: ././././ICFallDegrees/GrowthConcreteClosureEquivalence.lean:108:0: 'ICFallDegrees.GrowthConcreteClosureEquivalence.mem_embedded_iff' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -509,7 +509,7 @@ info: ././././ICFallDegrees/GrowthConcreteClosureEquivalence.lean:110:0: 'ICFall
 info: ././././ICFallDegrees/GrowthConcreteClosureEquivalence.lean:111:0: 'ICFallDegrees.GrowthConcreteClosureEquivalence.exists_finite_exact_closure' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [3035/3225] Replayed ICFallDegrees.GrowthConcreteClosureStages
+ℹ [3035/3529] Replayed ICFallDegrees.GrowthConcreteClosureStages
 info: ././././ICFallDegrees/GrowthConcreteClosureStages.lean:90:0: 'ICFallDegrees.GrowthConcreteClosureStages.stages_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthConcreteClosureStages.lean:91:0: 'ICFallDegrees.GrowthConcreteClosureStages.stages_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthConcreteClosureStages.lean:92:0: 'ICFallDegrees.GrowthConcreteClosureStages.stages_exact_by_finrank' depends on axioms: [propext,
@@ -518,19 +518,19 @@ info: ././././ICFallDegrees/GrowthConcreteClosureStages.lean:92:0: 'ICFallDegree
 info: ././././ICFallDegrees/GrowthConcreteClosureStages.lean:93:0: 'ICFallDegrees.GrowthConcreteClosureStages.inClosure_iff_finite_stage' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [3036/3225] Replayed ICFallDegrees.GrowthPrimeIntegralUnit
+ℹ [3036/3529] Replayed ICFallDegrees.GrowthPrimeIntegralUnit
 info: ././././ICFallDegrees/GrowthPrimeIntegralUnit.lean:53:0: 'ICFallDegrees.GrowthPrimeIntegralUnit.square_diff_char_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthPrimeIntegralUnit.lean:54:0: 'ICFallDegrees.GrowthPrimeIntegralUnit.eliminant_mod_two_eq_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [6859/6872] Replayed ICFallDegrees.GrowthIntegralBezoutTransfer
+ℹ [6859/6922] Replayed ICFallDegrees.GrowthIntegralBezoutTransfer
 info: ././././ICFallDegrees/GrowthIntegralBezoutTransfer.lean:70:0: 'ICFallDegrees.GrowthIntegralBezoutTransfer.unit_image_ideal_of_bezout' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: ././././ICFallDegrees/GrowthIntegralBezoutTransfer.lean:71:0: 'ICFallDegrees.GrowthIntegralBezoutTransfer.field_image_ideal_of_bezout' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [6860/6872] Replayed ICFallDegrees.GrowthPrimeNativeWindow
+⚠ [6860/6922] Replayed ICFallDegrees.GrowthPrimeNativeWindow
 warning: ././././ICFallDegrees/GrowthPrimeNativeWindow.lean:35:29: unused variable `hk`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 info: ././././ICFallDegrees/GrowthPrimeNativeWindow.lean:140:0: 'ICFallDegrees.GrowthPrimeNativeWindow.exists_lfd_window_of_native_certificates' depends on axioms: [propext,
@@ -545,26 +545,26 @@ info: ././././ICFallDegrees/GrowthPrimeNativeWindow.lean:142:0: 'ICFallDegrees.G
 info: ././././ICFallDegrees/GrowthPrimeNativeWindow.lean:143:0: 'ICFallDegrees.GrowthPrimeNativeWindow.fixed_e6_prime_theta_of_native_certificates' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [6861/6872] Replayed ICFallDegrees.GrowthPrimeAdmissible
+ℹ [6861/6922] Replayed ICFallDegrees.GrowthPrimeAdmissible
 info: ././././ICFallDegrees/GrowthPrimeAdmissible.lean:24:0: 'ICFallDegrees.GrowthPrimeAdmissible.exists_admissible_prime_above' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [6862/6872] Replayed ICFallDegrees.GrowthFixedE6PrimeTheta
+ℹ [6862/6922] Replayed ICFallDegrees.GrowthFixedE6PrimeTheta
 info: ././././ICFallDegrees/GrowthFixedE6PrimeTheta.lean:85:0: 'ICFallDegrees.GrowthFixedE6PrimeTheta.exists_actual_prime_theta_above' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [6863/6872] Replayed ICFallDegrees.GrowthFixedE6PrimeSequence
+ℹ [6863/6922] Replayed ICFallDegrees.GrowthFixedE6PrimeSequence
 info: ././././ICFallDegrees/GrowthFixedE6PrimeSequence.lean:86:0: 'ICFallDegrees.GrowthFixedE6PrimeSequence.exists_actual_growing_prime_theta_sequence' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [6864/6872] Replayed ICFallDegrees.GrowthTwoTorsionFamily
+ℹ [6864/6922] Replayed ICFallDegrees.GrowthTwoTorsionFamily
 info: ././././ICFallDegrees/GrowthTwoTorsionFamily.lean:110:0: 'ICFallDegrees.GrowthTwoTorsionFamily.model' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthTwoTorsionFamily.lean:111:0: 'ICFallDegrees.GrowthTwoTorsionFamily.lfd_gt_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthTwoTorsionFamily.lean:112:0: 'ICFallDegrees.GrowthTwoTorsionFamily.lfd_linear_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthTwoTorsionFamily.lean:113:0: 'ICFallDegrees.GrowthTwoTorsionFamily.exists_lfd_linear_window' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [6865/6872] Replayed ICFallDegrees.GrowthFermatDiagonalObstruction
+ℹ [6865/6922] Replayed ICFallDegrees.GrowthFermatDiagonalObstruction
 info: ././././ICFallDegrees/GrowthFermatDiagonalObstruction.lean:166:0: 'ICFallDegrees.GrowthFermatDiagonalObstruction.e6_diagonal_grid_root' depends on axioms: [propext, Quot.sound]
 info: ././././ICFallDegrees/GrowthFermatDiagonalObstruction.lean:167:0: 'ICFallDegrees.GrowthFermatDiagonalObstruction.e6_not_unit_of_fermat' depends on axioms: [propext,
  Classical.choice,
@@ -575,7 +575,7 @@ info: ././././ICFallDegrees/GrowthFermatDiagonalObstruction.lean:168:0: 'ICFallD
 info: ././././ICFallDegrees/GrowthFermatDiagonalObstruction.lean:169:0: 'ICFallDegrees.GrowthFermatDiagonalObstruction.exists_bad_admissible_prime' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [6866/6872] Replayed ICFallDegrees.GrowthRationalParameterClassification
+ℹ [6866/6922] Replayed ICFallDegrees.GrowthRationalParameterClassification
 info: ././././ICFallDegrees/GrowthRationalParameterClassification.lean:284:0: 'ICFallDegrees.GrowthRationalParameterClassification.parameter_of_grid_zero' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -600,7 +600,7 @@ info: ././././ICFallDegrees/GrowthRationalParameterClassification.lean:290:0: 'I
 info: ././././ICFallDegrees/GrowthRationalParameterClassification.lean:291:0: 'ICFallDegrees.GrowthRationalParameterClassification.excluded_members' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [6867/6872] Replayed ICFallDegrees.GrowthExplicitPrimeBound
+ℹ [6867/6922] Replayed ICFallDegrees.GrowthExplicitPrimeBound
 info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:367:0: 'ICFallDegrees.GrowthExplicitPrimeBound.eliminant_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:368:0: 'ICFallDegrees.GrowthExplicitPrimeBound.eliminant_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:369:0: 'ICFallDegrees.GrowthExplicitPrimeBound.eliminant_det_ne_zero' depends on axioms: [propext,
@@ -618,7 +618,7 @@ info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:374:0: 'ICFallDegrees.
 info: ././././ICFallDegrees/GrowthExplicitPrimeBound.lean:375:0: 'ICFallDegrees.GrowthExplicitPrimeBound.exists_prime_window_above' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [6868/6872] Replayed ICFallDegrees.GrowthSharpPrimeBound
+ℹ [6868/6922] Replayed ICFallDegrees.GrowthSharpPrimeBound
 info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:242:0: 'ICFallDegrees.GrowthSharpPrimeBound.eliminant_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:243:0: 'ICFallDegrees.GrowthSharpPrimeBound.eliminant_column_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:244:0: 'ICFallDegrees.GrowthSharpPrimeBound.eliminant_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -627,14 +627,14 @@ info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:246:0: 'ICFallDegrees.Gro
 info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:247:0: 'ICFallDegrees.GrowthSharpPrimeBound.prime_lfd_window_of_det' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:248:0: 'ICFallDegrees.GrowthSharpPrimeBound.prime_lfd_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthSharpPrimeBound.lean:249:0: 'ICFallDegrees.GrowthSharpPrimeBound.strict_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6869/6872] Replayed ICFallDegrees.GrowthRationalPrimeNative
+ℹ [6869/6922] Replayed ICFallDegrees.GrowthRationalPrimeNative
 info: ././././ICFallDegrees/GrowthRationalPrimeNative.lean:462:0: 'ICFallDegrees.GrowthRationalPrimeNative.parameter_native_box_spread' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: ././././ICFallDegrees/GrowthRationalPrimeNative.lean:463:0: 'ICFallDegrees.GrowthRationalPrimeNative.not_one_of_large_prime' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [6870/6872] Replayed ICFallDegrees.GrowthRationalPrimeCutoff
+ℹ [6870/6922] Replayed ICFallDegrees.GrowthRationalPrimeCutoff
 info: ././././ICFallDegrees/GrowthRationalPrimeCutoff.lean:376:0: 'ICFallDegrees.GrowthRationalPrimeCutoff.matrix_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././ICFallDegrees/GrowthRationalPrimeCutoff.lean:377:0: 'ICFallDegrees.GrowthRationalPrimeCutoff.value_ne_zero_complex' depends on axioms: [propext,
  Classical.choice,
@@ -651,4 +651,982 @@ info: ././././ICFallDegrees/GrowthRationalPrimeCutoff.lean:382:0: 'ICFallDegrees
 info: ././././ICFallDegrees/GrowthRationalPrimeCutoff.lean:383:0: 'ICFallDegrees.GrowthRationalPrimeCutoff.rational_prime_growth' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+ℹ [6871/6922] Replayed ICFallDegrees.SummandGrowthTransfer
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:365:0: 'ICFallDegrees.SummandGrowthTransfer.map_closure_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:366:0: 'ICFallDegrees.SummandGrowthTransfer.not_one_of_specialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:367:0: 'ICFallDegrees.SummandGrowthTransfer.no_lfd_bound_of_specialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:368:0: 'ICFallDegrees.SummandGrowthTransfer.prime_growth_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:369:0: 'ICFallDegrees.SummandGrowthTransfer.order_two_pair_specialization' depends on axioms: [propext, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:370:0: 'ICFallDegrees.SummandGrowthTransfer.pairIterate_closed' depends on axioms: [propext]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:371:0: 'ICFallDegrees.SummandGrowthTransfer.card_sumTargets_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:372:0: 'ICFallDegrees.SummandGrowthTransfer.exists_target_outside_sums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:373:0: 'ICFallDegrees.SummandGrowthTransfer.normalized_square_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:374:0: 'ICFallDegrees.SummandGrowthTransfer.nf_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:375:0: 'ICFallDegrees.SummandGrowthTransfer.actual_normal_power_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:376:0: 'ICFallDegrees.SummandGrowthTransfer.binary_weight_power_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:377:0: 'ICFallDegrees.SummandGrowthTransfer.prime_input_power_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:378:0: 'ICFallDegrees.SummandGrowthTransfer.binaryLift_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:379:0: 'ICFallDegrees.SummandGrowthTransfer.binaryLift_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:380:0: 'ICFallDegrees.SummandGrowthTransfer.binaryLift_s3_power_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:475:0: 'ICFallDegrees.SummandGrowthTransfer.normalForm_rawEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:558:0: 'ICFallDegrees.SummandGrowthTransfer.raw_normalized_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:559:0: 'ICFallDegrees.SummandGrowthTransfer.actual_s3_power_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/SummandGrowthTransfer.lean:560:0: 'ICFallDegrees.SummandGrowthTransfer.prime_input_power_derived' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6872/6922] Replayed ICFallDegrees.GrowthSlice
+info: ././././ICFallDegrees/GrowthSlice.lean:71:0: 'ICFallDegrees.GrowthSlice.not_one_of_fei_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthSlice.lean:72:0: 'ICFallDegrees.GrowthSlice.slice_not_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthSlice.lean:73:0: 'ICFallDegrees.GrowthSlice.slice_lfd_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6873/6922] Replayed N8PaddedResultantProbe
+info: ././././N8PaddedResultantProbe.lean:868:0: 'HigherSummandPaddedProbe.map_paddedMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:869:0: 'HigherSummandPaddedProbe.map_paddedResultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:870:0: 'HigherSummandPaddedProbe.matrix_two_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:872:0: 'HigherSummandPaddedProbe.natDegree_det_le_rowWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:873:0: 'HigherSummandPaddedProbe.sum_rowWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:874:0: 'HigherSummandPaddedProbe.paddedMatrix_degree_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:875:0: 'HigherSummandPaddedProbe.natDegree_paddedResultant_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:877:0: 'HigherSummandPaddedProbe.X_mul_newtonPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:878:0: 'HigherSummandPaddedProbe.newtonCoeff_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:879:0: 'HigherSummandPaddedProbe.newtonCoeff_diagonal' depends on axioms: [propext]
+info: ././././N8PaddedResultantProbe.lean:880:0: 'HigherSummandPaddedProbe.newtonTerm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:881:0: 'HigherSummandPaddedProbe.newtonTerm_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:882:0: 'HigherSummandPaddedProbe.newton_sum_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:883:0: 'HigherSummandPaddedProbe.newton_power_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:934:0: 'HigherSummandPaddedProbe.newton_power_expand_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:935:0: 'HigherSummandPaddedProbe.weightedNewtonCoeff_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:936:0: 'HigherSummandPaddedProbe.weightedNewtonCoeff_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:937:0: 'HigherSummandPaddedProbe.paddedPolynomial_mul_newtonPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:939:0: 'HigherSummandPaddedProbe.coeff_paddedPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:940:0: 'HigherSummandPaddedProbe.newtonPrefix_coeff_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:941:0: 'HigherSummandPaddedProbe.newtonPrefix_coeff_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:942:0: 'HigherSummandPaddedProbe.paddedMatrix_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:943:0: 'HigherSummandPaddedProbe.paddedMatrix_bottom_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:945:0: 'HigherSummandPaddedProbe.newtonBasisMatrix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:946:0: 'HigherSummandPaddedProbe.newtonBasisMatrix_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:947:0: 'HigherSummandPaddedProbe.newtonBasisMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:948:0: 'HigherSummandPaddedProbe.newtonRowMatrix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:949:0: 'HigherSummandPaddedProbe.newtonRowMatrix_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:950:0: 'HigherSummandPaddedProbe.newtonRowMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:951:0: 'HigherSummandPaddedProbe.newtonProductMatrix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:952:0: 'HigherSummandPaddedProbe.newtonProductMatrix_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:953:0: 'HigherSummandPaddedProbe.newtonProductMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:954:0: 'HigherSummandPaddedProbe.paddedResultant_of_newton_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:1051:0: 'HigherSummandPaddedProbe.newtonPrefix_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:1052:0: 'HigherSummandPaddedProbe.shiftedNewtonRowMatrix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:1053:0: 'HigherSummandPaddedProbe.shiftedNewtonRowMatrix_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:1054:0: 'HigherSummandPaddedProbe.shiftedNewtonRowMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:1055:0: 'HigherSummandPaddedProbe.paddedResultant_of_shifted_newton_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N8PaddedResultantProbe.lean:1056:0: 'HigherSummandPaddedProbe.old_newton_factorization_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6874/6922] Replayed N9PaddedRootProduct
+info: ././././N9PaddedRootProduct.lean:251:0: 'HigherSummandPaddedProbe.polynomial_descending_reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N9PaddedRootProduct.lean:252:0: 'HigherSummandPaddedProbe.descending_product_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:253:0: 'HigherSummandPaddedProbe.shiftedNewton_mul_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:254:0: 'HigherSummandPaddedProbe.shiftedNewton_mul_bottom_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:255:0: 'HigherSummandPaddedProbe.newtonProduct_mul_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:256:0: 'HigherSummandPaddedProbe.newtonProduct_mul_bottom_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:257:0: 'HigherSummandPaddedProbe.shifted_newton_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:258:0: 'HigherSummandPaddedProbe.paddedResultant_split_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N9PaddedRootProduct.lean:259:0: 'HigherSummandPaddedProbe.paddedResultant_split_root_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6875/6922] Replayed N10PaddedInterchangeProbe
+info: ././././N10PaddedInterchangeProbe.lean:176:0: 'HigherSummandPaddedProbe.paddedPolynomial_natDegree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:177:0: 'HigherSummandPaddedProbe.paddedPolynomial_reconstruct_of_natDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:178:0: 'HigherSummandPaddedProbe.eval_paddedResultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:179:0: 'HigherSummandPaddedProbe.interchangeLeftInner_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:180:0: 'HigherSummandPaddedProbe.interchangeRightInner_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:181:0: 'HigherSummandPaddedProbe.interchange_eval_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:182:0: 'HigherSummandPaddedProbe.interchangeLeftInner_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:183:0: 'HigherSummandPaddedProbe.interchangeRightInner_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:184:0: 'HigherSummandPaddedProbe.interchange_scalar_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:185:0: 'HigherSummandPaddedProbe.interchange_oriented_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:324:0: 'HigherSummandPaddedProbe.padded_rotate_pow_val' depends on axioms: [propext, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:325:0: 'HigherSummandPaddedProbe.padded_rotate_block_val' depends on axioms: [propext, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:326:0: 'HigherSummandPaddedProbe.padded_swap_matrix' depends on axioms: [propext, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:327:0: 'HigherSummandPaddedProbe.padded_rotate_even_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:328:0: 'HigherSummandPaddedProbe.paddedResultant_swap_even_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:329:0: 'HigherSummandPaddedProbe.interchange_canonical_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N10PaddedInterchangeProbe.lean:330:0: 'HigherSummandPaddedProbe.padded_odd_swap_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6876/6922] Replayed N11PaddedInterchangeDescent
+info: ././././N11PaddedInterchangeDescent.lean:214:0: 'HigherSummandPaddedProbe.map_paddedPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:215:0: 'HigherSummandPaddedProbe.map_interchangeQw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:216:0: 'HigherSummandPaddedProbe.map_interchangeQz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:217:0: 'HigherSummandPaddedProbe.map_interchangeLeftInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:218:0: 'HigherSummandPaddedProbe.map_interchangeRightInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:219:0: 'HigherSummandPaddedProbe.map_interchangeCanonicalInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:220:0: 'HigherSummandPaddedProbe.map_interchangeLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:221:0: 'HigherSummandPaddedProbe.map_interchangeCanonicalRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:222:0: 'HigherSummandPaddedProbe.newtonPrefix_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:223:0: 'HigherSummandPaddedProbe.paddedPolynomial_natDegree_of_top_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:224:0: 'HigherSummandPaddedProbe.exists_newtonPrefix_factorization_of_splits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:225:0: 'HigherSummandPaddedProbe.interchange_canonical_of_top_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N11PaddedInterchangeDescent.lean:226:0: 'HigherSummandPaddedProbe.interchange_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6877/6922] Replayed N12SummationRecursion
+info: ././././N12SummationRecursion.lean:235:0: 'HigherSummandPaddedProbe.map_quadraticCoeffs' depends on axioms: [propext]
+info: ././././N12SummationRecursion.lean:236:0: 'HigherSummandPaddedProbe.paddedPolynomial_quadraticCoeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:237:0: 'HigherSummandPaddedProbe.coeff_paddedPolynomial_quadraticCoeffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N12SummationRecursion.lean:238:0: 'HigherSummandRecursion.map_s3Coeffs' depends on axioms: [propext, Quot.sound]
+info: ././././N12SummationRecursion.lean:239:0: 'HigherSummandRecursion.map_s3Polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:240:0: 'HigherSummandRecursion.s3Polynomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:241:0: 'HigherSummandRecursion.s3Polynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:242:0: 'HigherSummandRecursion.s3_swap_first' depends on axioms: [propext, Quot.sound]
+info: ././././N12SummationRecursion.lean:243:0: 'HigherSummandRecursion.s3_swap_last' depends on axioms: [propext, Quot.sound]
+info: ././././N12SummationRecursion.lean:244:0: 'HigherSummandRecursion.map_s3Tensor' depends on axioms: [propext, Quot.sound]
+info: ././././N12SummationRecursion.lean:245:0: 'HigherSummandRecursion.s3Tensor_symm' depends on axioms: [propext]
+info: ././././N12SummationRecursion.lean:246:0: 'HigherSummandRecursion.interchangeQw_s3Tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:247:0: 'HigherSummandRecursion.interchangeQz_s3Tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:248:0: 'HigherSummandRecursion.summationPolynomial_succ_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:249:0: 'HigherSummandRecursion.map_summationPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:250:0: 'HigherSummandRecursion.summationPolynomial_congr_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:251:0: 'HigherSummandRecursion.summationPolynomial_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:252:0: 'HigherSummandRecursion.summationPolynomial_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:253:0: 'HigherSummandRecursion.summationPolynomial_C_eval_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:254:0: 'HigherSummandRecursion.summationValue_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:255:0: 'HigherSummandRecursion.map_summationValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:256:0: 'HigherSummandRecursion.summationValue_congr_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:257:0: 'HigherSummandRecursion.summationValue_succ_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N12SummationRecursion.lean:258:0: 'HigherSummandRecursion.summationValue_update_C_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6878/6922] Replayed N13PaddedPowerEvaluation
+info: ././././N13PaddedPowerEvaluation.lean:60:0: 'HigherSummandPaddedProbe.newtonPrefix_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N13PaddedPowerEvaluation.lean:61:0: 'HigherSummandPaddedProbe.scalar_linear_power_natDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N13PaddedPowerEvaluation.lean:62:0: 'HigherSummandPaddedProbe.paddedResultant_even_linear_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N13PaddedPowerEvaluation.lean:63:0: 'HigherSummandPaddedProbe.paddedResultant_quadratic_linear_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N13PaddedPowerEvaluation.lean:64:0: 'HigherSummandPaddedProbe.paddedResultant_quartic_linear_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [6879/6922] Replayed N8S4SymmetryProbe
+warning: ././././N8S4SymmetryProbe.lean:50:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: ././././N8S4SymmetryProbe.lean:111:0: 'HigherSummandS4Probe.det_quadratic_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8S4SymmetryProbe.lean:112:0: 'HigherSummandS4Probe.swap_first' depends on axioms: [propext, Quot.sound]
+info: ././././N8S4SymmetryProbe.lean:113:0: 'HigherSummandS4Probe.swap_last' depends on axioms: [propext, Quot.sound]
+info: ././././N8S4SymmetryProbe.lean:114:0: 'HigherSummandS4Probe.swap_middle' depends on axioms: [propext, Quot.sound]
+info: ././././N8S4SymmetryProbe.lean:115:0: 'HigherSummandS4Probe.matrix_eq_s4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N8S4SymmetryProbe.lean:116:0: 'HigherSummandS4Probe.matrix_swap_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6880/6922] Replayed N14SummationGrouping
+info: ././././N14SummationGrouping.lean:94:0: 'HigherSummandRecursion.paddedResultant_s3_s3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N14SummationGrouping.lean:95:0: 'HigherSummandRecursion.summationValue_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N14SummationGrouping.lean:96:0: 'HigherSummandRecursion.canonical_s3_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N14SummationGrouping.lean:97:0: 'HigherSummandRecursion.summationValue_grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N14SummationGrouping.lean:98:0: 'HigherSummandRecursion.s4_order_two_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N14SummationGrouping.lean:99:0: 'HigherSummandRecursion.summationValue_order_two_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6881/6922] Replayed N16SummationSymmetry
+info: ././././N16SummationSymmetry.lean:181:0: 'HigherSummandRecursion.summationValue_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N16SummationSymmetry.lean:182:0: 'HigherSummandRecursion.sequenceOfFin_apply' depends on axioms: [propext]
+info: ././././N16SummationSymmetry.lean:183:0: 'HigherSummandRecursion.summationTuple_of_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N16SummationSymmetry.lean:184:0: 'HigherSummandRecursion.summationTuple_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N16SummationSymmetry.lean:185:0: 'HigherSummandRecursion.summationTuple_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N16SummationSymmetry.lean:186:0: 'HigherSummandRecursion.summationValue_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6882/6922] Replayed N21SummationPairSpecialization
+info: ././././N21SummationPairSpecialization.lean:178:0: 'HigherSummandRecursion.two_pow_pair_stage' depends on axioms: [propext, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:179:0: 'HigherSummandRecursion.summationValue_order_two_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:180:0: 'HigherSummandRecursion.summationValue_order_two_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:181:0: 'HigherSummandRecursion.sequenceOfFin_swap_val' depends on axioms: [propext, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:182:0: 'HigherSummandRecursion.pairSourceSequence_swap_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:183:0: 'HigherSummandRecursion.pairSourceSequence_move_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:184:0: 'HigherSummandRecursion.pairSourceSequence_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:185:0: 'HigherSummandRecursion.pairSource_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:186:0: 'HigherSummandRecursion.pairSource_odd_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:187:0: 'HigherSummandRecursion.s3_one_linear_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:188:0: 'HigherSummandRecursion.s4_order_two_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N21SummationPairSpecialization.lean:189:0: 'HigherSummandRecursion.pairSource_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6883/6922] Replayed ICFallDegrees.HigherSummandRaw
+info: ././././ICFallDegrees/HigherSummandRaw.lean:376:0: 'ICFallDegrees.HigherSummandRaw.eval_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandRaw.lean:377:0: 'ICFallDegrees.HigherSummandRaw.slice_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandRaw.lean:378:0: 'ICFallDegrees.HigherSummandRaw.slice_raw_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandRaw.lean:379:0: 'ICFallDegrees.HigherSummandRaw.slice_raw_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandRaw.lean:380:0: 'ICFallDegrees.HigherSummandRaw.slice_raw_even_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandRaw.lean:381:0: 'ICFallDegrees.HigherSummandRaw.slice_raw_odd_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandRaw.lean:382:0: 'ICFallDegrees.HigherSummandRaw.chainSlice_chainPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandRaw.lean:383:0: 'ICFallDegrees.HigherSummandRaw.chainSlice_rawEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandRaw.lean:384:0: 'ICFallDegrees.HigherSummandRaw.normalForm_chainSlice_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/HigherSummandRaw.lean:385:0: 'ICFallDegrees.HigherSummandRaw.expand_normalForm_chainSlice_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/HigherSummandRaw.lean:386:0: 'ICFallDegrees.HigherSummandRaw.inputs_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandRaw.lean:387:0: 'ICFallDegrees.HigherSummandRaw.inputs_even_lfd_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandRaw.lean:388:0: 'ICFallDegrees.HigherSummandRaw.inputs_odd_lfd_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6884/6922] Replayed ICFallDegrees.GrowthSliceGridUnit
+info: ././././ICFallDegrees/GrowthSliceGridUnit.lean:93:0: 'ICFallDegrees.GrowthSliceGridUnit.eval_expand_normalForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthSliceGridUnit.lean:94:0: 'ICFallDegrees.GrowthSliceGridUnit.fermat_power_mem_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthSliceGridUnit.lean:95:0: 'ICFallDegrees.GrowthSliceGridUnit.unit_of_grid_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthSliceGridUnit.lean:96:0: 'ICFallDegrees.GrowthSliceGridUnit.expand_rawEmbed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthSliceGridUnit.lean:97:0: 'ICFallDegrees.GrowthSliceGridUnit.unit_of_raw_grid_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6885/6922] Replayed N17PaddedDegreeReduction
+info: ././././N17PaddedDegreeReduction.lean:108:0: 'HigherSummandPaddedProbe.paddedMatrix_succ_two_firstColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N17PaddedDegreeReduction.lean:109:0: 'HigherSummandPaddedProbe.paddedMatrix_succ_two_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N17PaddedDegreeReduction.lean:110:0: 'HigherSummandPaddedProbe.paddedResultant_succ_left_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N17PaddedDegreeReduction.lean:111:0: 'HigherSummandPaddedProbe.paddedResultant_coeff_add_padding_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N17PaddedDegreeReduction.lean:112:0: 'HigherSummandPaddedProbe.paddedResultant_coeff_padding_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6886/6922] Replayed N18S3Nonvanishing
+info: ././././N18S3Nonvanishing.lean:92:0: 'HigherSummandRecursion.s3Polynomial_eq_zero_forces_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N18S3Nonvanishing.lean:93:0: 'HigherSummandRecursion.s3Polynomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N18S3Nonvanishing.lean:94:0: 'HigherSummandRecursion.characteristic_two_nonzero_disc_zero_s3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6887/6922] Replayed N20SummationNonvanishing
+info: ././././N20SummationNonvanishing.lean:139:0: 'HigherSummandPaddedProbe.map_newtonPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N20SummationNonvanishing.lean:140:0: 'HigherSummandRecursion.s3Tensor_root_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N20SummationNonvanishing.lean:141:0: 'HigherSummandRecursion.interchangeLeftInner_s3_ne_zero_of_splits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N20SummationNonvanishing.lean:142:0: 'HigherSummandRecursion.summationPolynomial_ne_zero_of_isAlgClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N20SummationNonvanishing.lean:143:0: 'HigherSummandRecursion.summationPolynomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6888/6922] Replayed N22FiniteFieldTarget
+info: ././././N22FiniteFieldTarget.lean:185:0: 'HigherSummandFiniteTarget.cube_surjective_of_coprime_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N22FiniteFieldTarget.lean:186:0: 'HigherSummandFiniteTarget.exists_curve_point_avoiding_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N22FiniteFieldTarget.lean:187:0: 'HigherSummandFiniteTarget.exists_curve_point_avoiding_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././N22FiniteFieldTarget.lean:188:0: 'HigherSummandFiniteTarget.exists_summation_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N22FiniteFieldTarget.lean:189:0: 'HigherSummandFiniteTarget.characteristic_five_no_exceptional_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6889/6922] Replayed N24PrimeProgression
+info: ././././N24PrimeProgression.lean:59:0: 'HigherSummandPrimeSupply.progression_residue_mod_three' depends on axioms: [propext]
+info: ././././N24PrimeProgression.lean:60:0: 'HigherSummandPrimeSupply.progression_residue_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N24PrimeProgression.lean:61:0: 'HigherSummandPrimeSupply.exists_prime_gt_two_pow_dvd_sub_one_mod_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6890/6922] Replayed ICFallDegrees.HigherSummandUnit
+info: ././././ICFallDegrees/HigherSummandUnit.lean:117:0: 'ICFallDegrees.HigherSummandUnit.mem_rootGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandUnit.lean:118:0: 'ICFallDegrees.HigherSummandUnit.card_rootGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandUnit.lean:119:0: 'ICFallDegrees.HigherSummandUnit.exists_root_grid_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandUnit.lean:120:0: 'ICFallDegrees.HigherSummandUnit.unit_of_summation_grid_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/HigherSummandUnit.lean:121:0: 'ICFallDegrees.HigherSummandUnit.exists_root_grid_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandUnit.lean:122:0: 'ICFallDegrees.HigherSummandUnit.exists_prime_root_grid_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6897/6922] Replayed N26OrderTwoTargetTransport
+info: ././././N26OrderTwoTargetTransport.lean:76:0: 'HigherSummandTargetTransport.source_target_eq_rationalZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N26OrderTwoTargetTransport.lean:77:0: 'HigherSummandTargetTransport.order_two_curve_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N26OrderTwoTargetTransport.lean:78:0: 'HigherSummandTargetTransport.order_two_target_guards' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././N26OrderTwoTargetTransport.lean:79:0: 'HigherSummandTargetTransport.e0_target_transport_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6898/6922] Replayed ICFallDegrees.HigherSummandFunctionField
+info: ././././ICFallDegrees/HigherSummandFunctionField.lean:120:0: 'ICFallDegrees.HigherSummandFunctionField.constants_eq_algebraMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/HigherSummandFunctionField.lean:121:0: 'ICFallDegrees.HigherSummandFunctionField.coordinates_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/HigherSummandFunctionField.lean:122:0: 'ICFallDegrees.HigherSummandFunctionField.coordinates_on_curve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/HigherSummandFunctionField.lean:123:0: 'ICFallDegrees.HigherSummandFunctionField.sourceKernel_isPrime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/HigherSummandFunctionField.lean:124:0: 'ICFallDegrees.HigherSummandFunctionField.X_not_mem_sourceKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/HigherSummandFunctionField.lean:125:0: 'ICFallDegrees.HigherSummandFunctionField.S3poly_mem_sourceKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/HigherSummandFunctionField.lean:126:0: 'ICFallDegrees.HigherSummandFunctionField.mono_eq_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandFunctionField.lean:127:0: 'ICFallDegrees.HigherSummandFunctionField.infinityValue_mono_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/HigherSummandFunctionField.lean:128:0: 'ICFallDegrees.HigherSummandFunctionField.targetValue_mono_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/HigherSummandFunctionField.lean:129:0: 'ICFallDegrees.HigherSummandFunctionField.e0_even_kernel_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/HigherSummandFunctionField.lean:130:0: 'ICFallDegrees.HigherSummandFunctionField.e0_odd_kernel_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6899/6922] Replayed ICFallDegrees.GrowthEllipticDerivation
+info: ././././ICFallDegrees/GrowthEllipticDerivation.lean:294:0: 'ICFallDegrees.GrowthEllipticDerivation.fractionJet_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivation.lean:295:0: 'ICFallDegrees.GrowthEllipticDerivation.extendToFractionField_algebraMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivation.lean:296:0: 'ICFallDegrees.GrowthEllipticDerivation.polynomialDerivation_relation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivation.lean:297:0: 'ICFallDegrees.GrowthEllipticDerivation.coordinateDerivation_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivation.lean:298:0: 'ICFallDegrees.GrowthEllipticDerivation.coordinateDerivation_Y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivation.lean:299:0: 'ICFallDegrees.GrowthEllipticDerivation.fieldDerivation_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivation.lean:300:0: 'ICFallDegrees.GrowthEllipticDerivation.fieldDerivation_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivation.lean:301:0: 'ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivation.lean:302:0: 'ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_Y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivation.lean:303:0: 'ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_constants' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivation.lean:304:0: 'ICFallDegrees.GrowthEllipticDerivation.normalizedDerivation_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivation.lean:305:0: 'ICFallDegrees.GrowthEllipticDerivation.exists_normalizedDerivation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6900/6922] Replayed ICFallDegrees.GrowthEllipticDerivationInfinity
+info: ././././ICFallDegrees/GrowthEllipticDerivationInfinity.lean:274:0: 'ICFallDegrees.GrowthEllipticDerivationInfinity.degree_derivative_add_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationInfinity.lean:275:0: 'ICFallDegrees.GrowthEllipticDerivationInfinity.degree_constantCoefficient_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationInfinity.lean:276:0: 'ICFallDegrees.GrowthEllipticDerivationInfinity.degree_linearCoefficient_add_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationInfinity.lean:277:0: 'ICFallDegrees.GrowthEllipticDerivationInfinity.coordinateDerivation_smul_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationInfinity.lean:278:0: 'ICFallDegrees.GrowthEllipticDerivationInfinity.norm_degree_coordinateDerivation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationInfinity.lean:279:0: 'ICFallDegrees.GrowthEllipticDerivationInfinity.coordinateValue_coordinateDerivation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationInfinity.lean:280:0: 'ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_fieldDerivation_map_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationInfinity.lean:281:0: 'ICFallDegrees.GrowthEllipticDerivationInfinity.valuation_derivation_div_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationInfinity.lean:282:0: 'ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_fieldDerivation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationInfinity.lean:283:0: 'ICFallDegrees.GrowthEllipticDerivationInfinity.infinityValuation_iterate_fieldDerivation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6901/6922] Replayed ICFallDegrees.GrowthEllipticFrobenius
+info: ././././ICFallDegrees/GrowthEllipticFrobenius.lean:261:0: 'ICFallDegrees.GrowthEllipticFrobenius.mem_frobeniusField_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticFrobenius.lean:262:0: 'ICFallDegrees.GrowthEllipticFrobenius.pow_mem_frobeniusField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticFrobenius.lean:263:0: 'ICFallDegrees.GrowthEllipticFrobenius.derivation_pow_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticFrobenius.lean:264:0: 'ICFallDegrees.GrowthEllipticFrobenius.derivation_eq_zero_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticFrobenius.lean:265:0: 'ICFallDegrees.GrowthEllipticFrobenius.not_mem_of_derivation_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticFrobenius.lean:266:0: 'ICFallDegrees.GrowthEllipticFrobenius.finrank_frobenius_of_adjoin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticFrobenius.lean:267:0: 'ICFallDegrees.GrowthEllipticFrobenius.derivationConstants_eq_bot_of_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticFrobenius.lean:268:0: 'ICFallDegrees.GrowthEllipticFrobenius.derivation_eq_zero_iff_mem_of_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticFrobenius.lean:269:0: 'ICFallDegrees.GrowthEllipticFrobenius.adjoin_standard_coordinates_eq_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticFrobenius.lean:270:0: 'ICFallDegrees.GrowthEllipticFrobenius.adjoin_frobenius_X_eq_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticFrobenius.lean:271:0: 'ICFallDegrees.GrowthEllipticFrobenius.standard_frobenius_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticFrobenius.lean:272:0: 'ICFallDegrees.GrowthEllipticFrobenius.standard_derivation_eq_zero_iff_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticFrobenius.lean:273:0: 'ICFallDegrees.GrowthEllipticFrobenius.standard_derivation_eq_zero_iff_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6902/6922] Replayed ICFallDegrees.DifferentialWronskian
+info: ././././ICFallDegrees/DifferentialWronskian.lean:106:0: 'DifferentialWronskian.det_ne_zero_of_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6903/6922] Replayed ICFallDegrees.GrowthEllipticWronskian
+info: ././././ICFallDegrees/GrowthEllipticWronskian.lean:73:0: 'ICFallDegrees.GrowthEllipticWronskian.fieldDerivation_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticWronskian.lean:74:0: 'ICFallDegrees.GrowthEllipticWronskian.det_ne_zero_of_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticWronskian.lean:75:0: 'ICFallDegrees.GrowthEllipticWronskian.fieldDerivation_det_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticWronskian.lean:76:0: 'ICFallDegrees.GrowthEllipticWronskian.normalizedDerivation_det_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticWronskian.lean:77:0: 'ICFallDegrees.GrowthEllipticWronskian.monomial_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6904/6922] Replayed ICFallDegrees.GrowthEllipticBaseChange
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:263:0: 'ICFallDegrees.GrowthEllipticBaseChange.coordinateMap_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:264:0: 'ICFallDegrees.GrowthEllipticBaseChange.coordinateMap_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:265:0: 'ICFallDegrees.GrowthEllipticBaseChange.coordinateMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:266:0: 'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:267:0: 'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:268:0: 'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:269:0: 'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:270:0: 'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:271:0: 'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_companionX' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:272:0: 'ICFallDegrees.GrowthEllipticBaseChange.fieldMap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:273:0: 'ICFallDegrees.GrowthEllipticBaseChange.coordinateDerivation_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:274:0: 'ICFallDegrees.GrowthEllipticBaseChange.fieldDerivation_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:275:0: 'ICFallDegrees.GrowthEllipticBaseChange.iterate_fieldDerivation_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:276:0: 'ICFallDegrees.GrowthEllipticBaseChange.matrix_fieldMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:277:0: 'ICFallDegrees.GrowthEllipticBaseChange.det_fieldMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:278:0: 'ICFallDegrees.GrowthEllipticBaseChange.det_fieldMap_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:279:0: 'ICFallDegrees.GrowthEllipticBaseChange.primeField_det_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBaseChange.lean:280:0: 'ICFallDegrees.GrowthEllipticBaseChange.monomial_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6905/6922] Replayed ICFallDegrees.DifferentialWronskianCofactors
+info: ././././ICFallDegrees/DifferentialWronskianCofactors.lean:120:0: 'DifferentialWronskian.iterate_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianCofactors.lean:121:0: 'DifferentialWronskian.iterate_const_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianCofactors.lean:122:0: 'DifferentialWronskian.normalizedMatrix_eq_mul_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianCofactors.lean:123:0: 'DifferentialWronskian.det_normalizedMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianCofactors.lean:124:0: 'DifferentialWronskian.det_normalizedMatrix_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianCofactors.lean:125:0: 'DifferentialWronskian.det_normalizedMatrix_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianCofactors.lean:126:0: 'DifferentialWronskian.det_normalizedMatrix_update_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6906/6922] Replayed ICFallDegrees.DifferentialValuation
+info: ././././ICFallDegrees/DifferentialValuation.lean:142:0: 'DifferentialValuation.derivation_zpow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialValuation.lean:143:0: 'DifferentialValuation.iterate_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialValuation.lean:144:0: 'DifferentialValuation.normalized_iterate_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialValuation.lean:145:0: 'DifferentialValuation.exists_unit_mul_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialValuation.lean:146:0: 'DifferentialValuation.derivation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialValuation.lean:147:0: 'DifferentialValuation.iterate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialValuation.lean:148:0: 'DifferentialValuation.normalized_iterate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6907/6922] Replayed ICFallDegrees.GrowthEllipticBranchLocal
+info: ././././ICFallDegrees/GrowthEllipticBranchLocal.lean:225:0: 'ICFallDegrees.GrowthEllipticBranchLocal.branchEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBranchLocal.lean:226:0: 'ICFallDegrees.GrowthEllipticBranchLocal.branchFactor_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBranchLocal.lean:227:0: 'ICFallDegrees.GrowthEllipticBranchLocal.branch_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBranchLocal.lean:228:0: 'ICFallDegrees.GrowthEllipticBranchLocal.branchFactor_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBranchLocal.lean:229:0: 'ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_maximal_principal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBranchLocal.lean:230:0: 'ICFallDegrees.GrowthEllipticBranchLocal.branchParameter_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBranchLocal.lean:231:0: 'ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_not_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBranchLocal.lean:232:0: 'ICFallDegrees.GrowthEllipticBranchLocal.branchLocal_dvr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBranchLocal.lean:233:0: 'ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBranchLocal.lean:234:0: 'ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBranchLocal.lean:235:0: 'ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_X_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBranchLocal.lean:236:0: 'ICFallDegrees.GrowthEllipticBranchLocal.branchValuation_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticBranchLocal.lean:237:0: 'ICFallDegrees.GrowthEllipticBranchLocal.allPointLocal_dvr' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6908/6922] Replayed ICFallDegrees.GrowthEllipticDerivationLocal
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:212:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.extendToFractionField_localization_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:213:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.local_adicValuation_integers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:214:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.valuation_regular_of_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:215:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.pointLocal_derivation_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:216:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_integers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:217:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:218:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_derivation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:219:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_normalized_iterate_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:220:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.targetValuation_normalized_iterate_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:221:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_integers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:222:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:223:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_derivation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:224:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_normalized_iterate_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticDerivationLocal.lean:225:0: 'ICFallDegrees.GrowthEllipticDerivationLocal.branchValuation_normalized_iterate_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6909/6922] Replayed ICFallDegrees.DifferentialWronskianValuation
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:201:0: 'DifferentialWronskianValuation.valuation_int_unit_smul' depends on axioms: [propext, Classical.choice]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:202:0: 'DifferentialWronskianValuation.valuation_det_le_row_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:203:0: 'DifferentialWronskianValuation.prod_exp_eq_exp_sum' depends on axioms: [propext, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:204:0: 'DifferentialWronskianValuation.normalizedMatrix_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:205:0: 'DifferentialWronskianValuation.normalized_det_le_of_row_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:206:0: 'DifferentialWronskianValuation.normalized_det_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:207:0: 'DifferentialWronskianValuation.normalized_const_mul_det_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:208:0: 'DifferentialWronskianValuation.normalized_det_le_exp_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:209:0: 'DifferentialWronskianValuation.normalized_det_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:210:0: 'DifferentialWronskianValuation.infinity_normalized_iterate_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:211:0: 'DifferentialWronskianValuation.infinity_normalized_det_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:212:0: 'DifferentialWronskianValuation.target_normalized_det_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:213:0: 'DifferentialWronskianValuation.target_normalized_det_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:214:0: 'DifferentialWronskianValuation.branch_normalized_det_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/DifferentialWronskianValuation.lean:215:0: 'DifferentialWronskianValuation.branch_normalized_det_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6910/6922] Replayed ICFallDegrees.FiniteCofactorHeight
+info: ././././ICFallDegrees/FiniteCofactorHeight.lean:180:0: 'ICFallDegrees.FiniteCofactorHeight.sum_abs_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/FiniteCofactorHeight.lean:181:0: 'ICFallDegrees.FiniteCofactorHeight.two_abs_sub_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/FiniteCofactorHeight.lean:182:0: 'ICFallDegrees.FiniteCofactorHeight.two_abs_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/FiniteCofactorHeight.lean:183:0: 'ICFallDegrees.FiniteCofactorHeight.sum_abs_sub_le_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/FiniteCofactorHeight.lean:184:0: 'ICFallDegrees.FiniteCofactorHeight.two_abs_sub_le_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/FiniteCofactorHeight.lean:185:0: 'ICFallDegrees.FiniteCofactorHeight.sum_eq_zero_of_prod_exp_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/FiniteCofactorHeight.lean:186:0: 'ICFallDegrees.FiniteCofactorHeight.sum_eq_zero_of_valuation_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/FiniteCofactorHeight.lean:187:0: 'ICFallDegrees.FiniteCofactorHeight.sum_abs_sub_le_of_valuation_products' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/FiniteCofactorHeight.lean:188:0: 'ICFallDegrees.FiniteCofactorHeight.two_abs_sub_le_of_valuation_products' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/FiniteCofactorHeight.lean:189:0: 'ICFallDegrees.FiniteCofactorHeight.cofactor_ratio_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/FiniteCofactorHeight.lean:190:0: 'ICFallDegrees.FiniteCofactorHeight.cofactor_ratio_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/FiniteCofactorHeight.lean:191:0: 'ICFallDegrees.FiniteCofactorHeight.normalized_cofactor_ratio_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6911/6922] Replayed ICFallDegrees.WeierstrassConjugation
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:161:0: 'ICFallDegrees.WeierstrassConjugation.aeval_mk_eq_mk_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:162:0: 'ICFallDegrees.WeierstrassConjugation.polynomial_comp_negPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:163:0: 'ICFallDegrees.WeierstrassConjugation.negPolynomial_comp_negPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:164:0: 'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:165:0: 'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_Y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:166:0: 'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_involutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:167:0: 'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:168:0: 'ICFallDegrees.WeierstrassConjugation.coordinateConjugation_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:169:0: 'ICFallDegrees.WeierstrassConjugation.mul_coordinateConjugation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:170:0: 'ICFallDegrees.WeierstrassConjugation.pointEval_coordinateConjugation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:171:0: 'ICFallDegrees.WeierstrassConjugation.fieldConjugation_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:172:0: 'ICFallDegrees.WeierstrassConjugation.fieldConjugation_involutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:173:0: 'ICFallDegrees.WeierstrassConjugation.fieldConjugation_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:174:0: 'ICFallDegrees.WeierstrassConjugation.fieldConjugation_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:175:0: 'ICFallDegrees.WeierstrassConjugation.fieldConjugation_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/WeierstrassConjugation.lean:176:0: 'ICFallDegrees.WeierstrassConjugation.fraction_mul_fieldConjugation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6912/6922] Replayed ICFallDegrees.GrowthEllipticConjugationValuation
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:217:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.valuation_eq_of_isEquiv_of_uniformizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:218:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.pointLocal_conjugation_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:219:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.short_nonsingular_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:220:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_eq_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:221:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_eq_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:222:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_integers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:223:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:224:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.fieldConjugation_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:225:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.short_fieldConjugation_Y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:226:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_Y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:227:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_X_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:228:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:229:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation_isEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticConjugationValuation.lean:230:0: 'ICFallDegrees.GrowthEllipticConjugationValuation.finitePointValuation_conjugation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6913/6922] Replayed ICFallDegrees.PolynomialValuationMultiplicity
+info: ././././ICFallDegrees/PolynomialValuationMultiplicity.lean:92:0: 'ICFallDegrees.PolynomialValuationMultiplicity.valuation_polynomial_of_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/PolynomialValuationMultiplicity.lean:93:0: 'ICFallDegrees.PolynomialValuationMultiplicity.pointEval_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/PolynomialValuationMultiplicity.lean:94:0: 'ICFallDegrees.PolynomialValuationMultiplicity.targetValuation_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/PolynomialValuationMultiplicity.lean:95:0: 'ICFallDegrees.PolynomialValuationMultiplicity.branchValuation_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6914/6922] Replayed ICFallDegrees.GrowthEllipticNormFiber
+info: ././././ICFallDegrees/GrowthEllipticNormFiber.lean:141:0: 'ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_coordinate_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticNormFiber.lean:142:0: 'ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_polynomial_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticNormFiber.lean:143:0: 'ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_polynomial_of_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticNormFiber.lean:144:0: 'ICFallDegrees.GrowthEllipticNormFiber.norm_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticNormFiber.lean:145:0: 'ICFallDegrees.GrowthEllipticNormFiber.norm_fiber_nonbranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticNormFiber.lean:146:0: 'ICFallDegrees.GrowthEllipticNormFiber.norm_fiber_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticNormFiber.lean:147:0: 'ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_norm_eval_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticNormFiber.lean:148:0: 'ICFallDegrees.GrowthEllipticNormFiber.finitePointValuation_ne_one_implies_norm_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6915/6922] Replayed ICFallDegrees.GrowthEllipticPlaces
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:346:0: 'ICFallDegrees.GrowthEllipticPlaces.pointValuation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:347:0: 'ICFallDegrees.GrowthEllipticPlaces.pointValuation_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:348:0: 'ICFallDegrees.GrowthEllipticPlaces.nonsingularOfSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:349:0: 'ICFallDegrees.GrowthEllipticPlaces.pointOfSquare_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:350:0: 'ICFallDegrees.GrowthEllipticPlaces.mem_ordinateRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:351:0: 'ICFallDegrees.GrowthEllipticPlaces.zero_not_mem_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:352:0: 'ICFallDegrees.GrowthEllipticPlaces.mem_fiber_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:353:0: 'ICFallDegrees.GrowthEllipticPlaces.exists_mem_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:354:0: 'ICFallDegrees.GrowthEllipticPlaces.fiber_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:355:0: 'ICFallDegrees.GrowthEllipticPlaces.fiber_eq_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:356:0: 'ICFallDegrees.GrowthEllipticPlaces.fiber_eq_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:357:0: 'ICFallDegrees.GrowthEllipticPlaces.point_pair_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:358:0: 'ICFallDegrees.GrowthEllipticPlaces.zero_not_mem_finiteCoordinateSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:359:0: 'ICFallDegrees.GrowthEllipticPlaces.mem_finiteCoordinateSupport_some' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:360:0: 'ICFallDegrees.GrowthEllipticPlaces.pointValuation_coordinate_eq_one_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:361:0: 'ICFallDegrees.GrowthEllipticPlaces.coordinate_nonunit_mem_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:362:0: 'ICFallDegrees.GrowthEllipticPlaces.fiber_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:363:0: 'ICFallDegrees.GrowthEllipticPlaces.fiber_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:364:0: 'ICFallDegrees.GrowthEllipticPlaces.sum_rootMultiplicity_eq_natDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:365:0: 'ICFallDegrees.GrowthEllipticPlaces.finiteCoordinateSupport_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticPlaces.lean:366:0: 'ICFallDegrees.GrowthEllipticPlaces.coordinate_product_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6916/6922] Replayed ICFallDegrees.GrowthEllipticProductFormula
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:308:0: 'ICFallDegrees.GrowthEllipticProductFormula.coe_unitValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:309:0: 'ICFallDegrees.GrowthEllipticProductFormula.valuation_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:310:0: 'ICFallDegrees.GrowthEllipticProductFormula.valuationExponent_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:311:0: 'ICFallDegrees.GrowthEllipticProductFormula.valuationExponent_le_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:312:0: 'ICFallDegrees.GrowthEllipticProductFormula.valuationExponent_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:313:0: 'ICFallDegrees.GrowthEllipticProductFormula.valuationExponent_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:314:0: 'ICFallDegrees.GrowthEllipticProductFormula.valuationExponent_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:315:0: 'ICFallDegrees.GrowthEllipticProductFormula.pointValuation_eq_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:316:0: 'ICFallDegrees.GrowthEllipticProductFormula.valueExponent_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:317:0: 'ICFallDegrees.GrowthEllipticProductFormula.valueExponent_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:318:0: 'ICFallDegrees.GrowthEllipticProductFormula.valueExponent_le_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:319:0: 'ICFallDegrees.GrowthEllipticProductFormula.valueExponent_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:320:0: 'ICFallDegrees.GrowthEllipticProductFormula.valueExponent_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:321:0: 'ICFallDegrees.GrowthEllipticProductFormula.valueExponent_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:322:0: 'ICFallDegrees.GrowthEllipticProductFormula.valueExponent_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:323:0: 'ICFallDegrees.GrowthEllipticProductFormula.valueExponent_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:324:0: 'ICFallDegrees.GrowthEllipticProductFormula.fractionEnclosure_unit_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:325:0: 'ICFallDegrees.GrowthEllipticProductFormula.exists_finite_unit_enclosure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:326:0: 'ICFallDegrees.GrowthEllipticProductFormula.mem_functionSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:327:0: 'ICFallDegrees.GrowthEllipticProductFormula.pointValuation_eq_one_of_not_mem_functionSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:328:0: 'ICFallDegrees.GrowthEllipticProductFormula.valueExponent_eq_zero_of_not_mem_functionSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:329:0: 'ICFallDegrees.GrowthEllipticProductFormula.functionSupport_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:330:0: 'ICFallDegrees.GrowthEllipticProductFormula.functionSupport_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:331:0: 'ICFallDegrees.GrowthEllipticProductFormula.fractionEnclosure_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:332:0: 'ICFallDegrees.GrowthEllipticProductFormula.function_product_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:333:0: 'ICFallDegrees.GrowthEllipticProductFormula.function_product_of_support_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:334:0: 'ICFallDegrees.GrowthEllipticProductFormula.sum_valueExponent_functionSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticProductFormula.lean:335:0: 'ICFallDegrees.GrowthEllipticProductFormula.sum_valueExponent_of_support_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6917/6922] Replayed ICFallDegrees.GrowthEllipticCoordinateSupport
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:358:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.card_le_pole_order_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:359:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.secantNumerator_mul_opposite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:360:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.secantX_mul_opposite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:361:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.map_coordinateCompanionConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:362:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.map_coordinateParameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:363:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.pointEval_coordinateNumerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:364:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.companion_mul_oppositeNumerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:365:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_X_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:366:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_X_sub_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:367:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_companion_of_abscissa_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:368:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_companion_eq_one_of_residue_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:369:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_companion_opposite_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:370:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.finitePointValuation_companion_of_point_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:371:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_X_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:372:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_companion_of_ne_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:373:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_X_at_infinity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:374:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_companion_at_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:375:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_companion_at_infinity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:376:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.pointValuation_X_at_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:377:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.zero_mem_pairSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:378:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.target_mem_pairSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:379:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.coordinates_value_eq_one_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:380:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.functionSupport_card_le_of_unique_double_pole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:381:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.fieldX_support_card_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:382:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.companion_support_card_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCoordinateSupport.lean:383:0: 'ICFallDegrees.GrowthEllipticCoordinateSupport.pairSupport_card_le_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6918/6922] Replayed ICFallDegrees.GrowthEllipticCofactorHeight
+info: ././././ICFallDegrees/GrowthEllipticCofactorHeight.lean:277:0: 'ICFallDegrees.GrowthEllipticCofactorHeight.rowBudget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCofactorHeight.lean:278:0: 'ICFallDegrees.GrowthEllipticCofactorHeight.rowBudget_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCofactorHeight.lean:279:0: 'ICFallDegrees.GrowthEllipticCofactorHeight.finitePointValuation_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCofactorHeight.lean:280:0: 'ICFallDegrees.GrowthEllipticCofactorHeight.point_normalized_det_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCofactorHeight.lean:281:0: 'ICFallDegrees.GrowthEllipticCofactorHeight.point_normalized_det_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCofactorHeight.lean:282:0: 'ICFallDegrees.GrowthEllipticCofactorHeight.monomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCofactorHeight.lean:283:0: 'ICFallDegrees.GrowthEllipticCofactorHeight.point_monomial_value_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCofactorHeight.lean:284:0: 'ICFallDegrees.GrowthEllipticCofactorHeight.normalized_replacement_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCofactorHeight.lean:286:0: 'ICFallDegrees.GrowthEllipticCofactorHeight.normalized_det_le_on_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCofactorHeight.lean:288:0: 'ICFallDegrees.GrowthEllipticCofactorHeight.replacement_two_point_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticCofactorHeight.lean:289:0: 'ICFallDegrees.GrowthEllipticCofactorHeight.replacement_two_point_bound_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6919/6922] Replayed ICFallDegrees.GrowthEllipticSpread
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:308:0: 'ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:309:0: 'ICFallDegrees.GrowthEllipticSpread.shortCurve_map_discriminant_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:310:0: 'ICFallDegrees.GrowthEllipticSpread.map_point_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:311:0: 'ICFallDegrees.GrowthEllipticSpread.fieldMap_monomial_relation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:312:0: 'ICFallDegrees.GrowthEllipticSpread.mapped_frobenius_exists_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:313:0: 'ICFallDegrees.GrowthEllipticSpread.fieldDerivation_map_frobenius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:314:0: 'ICFallDegrees.GrowthEllipticSpread.mapped_frobenius_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:315:0: 'ICFallDegrees.GrowthEllipticSpread.infinity_monomial_ratio_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:316:0: 'ICFallDegrees.GrowthEllipticSpread.target_monomial_ratio_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:317:0: 'ICFallDegrees.GrowthEllipticSpread.replacement_modular_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:318:0: 'ICFallDegrees.GrowthEllipticSpread.distinct_circuit_pair_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:319:0: 'ICFallDegrees.GrowthEllipticSpread.actual_spread_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:320:0: 'ICFallDegrees.GrowthEllipticSpread.actual_fei' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/GrowthEllipticSpread.lean:321:0: 'ICFallDegrees.GrowthEllipticSpread.actual_fei_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6920/6922] Replayed ICFallDegrees.HigherSummandGrowth
+info: ././././ICFallDegrees/HigherSummandGrowth.lean:160:0: 'ICFallDegrees.HigherSummandGrowth.e0_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandGrowth.lean:161:0: 'ICFallDegrees.HigherSummandGrowth.e0_good_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandGrowth.lean:162:0: 'ICFallDegrees.HigherSummandGrowth.inputs_lfd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandGrowth.lean:163:0: 'ICFallDegrees.HigherSummandGrowth.e0_inputs_lfd_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandGrowth.lean:164:0: 'ICFallDegrees.HigherSummandGrowth.exists_prime_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././ICFallDegrees/HigherSummandGrowth.lean:165:0: 'ICFallDegrees.HigherSummandGrowth.exists_lastFallDegree_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././ICFallDegrees/HigherSummandGrowth.lean:166:0: 'ICFallDegrees.HigherSummandGrowth.exists_prime_lfd_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully.

@@ -15,6 +15,27 @@ PR, not in this file.
 Obtain a measured improvement in relation yield per linear system for the linearized root-finding (LRF) decomposition on binary curves: (a) factor bases or summand counts that give more relations per linear system; (b) use the Koblitz/Frobenius structure at prime n (for example ECC2K-130, n = 131) through a cover or a descent. Pinned by the owner 2026-11-21.
 
 ## Active items
+- [x] Update `paper/curve-lfd-bounds.tex` against the 2026-12-01 pre-submission review: `fixes.patch` and should-fix items S1-S9 applied; PDF rebuilt (pdfLaTeX, 70 A4 pages, no warnings or overfull boxes, reproduced byte for byte); `check_publication_artifacts.py` passes 497 checks and `pytest -q tests` 70 tests; submission sheet, `paper/README.md` and `proof-status.json` re-stamped; the form's undocumented 120-character keyword cap found and the keyword line fixed. M1 and S10-S12 remain owner decisions, asked not decided (Claude Code, started 2026-12-17, branch claude/lfd-paper-update-20261217, PR #686)
+- [ ] Serialize `ICFallDegrees.GeneratedPrimeLower` in `scripts/lean_check_all.py`'s `HEAVY_FIRST`: elaborating that single file needs **7.8 GB** peak RSS and 18m46s (`/usr/bin/time -v lake env lean` with imports preloaded), but only `GeneratedPrimeUpper` is built alone before the parallel phase, so `Lower` is the module that OOM-dies under load — observed as `Lean exited with code 137` at build.log:758 on a full `lake build` (Claude Code, started 2026-12-12, branch claude/heavy-first-generated-lower-20261212)
+- [x] Prove recovery of arbitrary polynomial coefficients in Lean (Codex, started 2026-12-14, branch codex/coefficient-recovery-20261214, PR #636)
+- [x] Verify finite interpolation identities with the Lean kernel (Codex, started 2026-12-14, branch codex/interpolation-check-20261214, PR #635)
+- [x] Rebuild five-variable witness tensors directly in Lean (Codex, started 2026-12-14, branch codex/lean-tensor-20261214, PR #634)
+- [x] Derive witness descent from accepted coefficient checks (Codex, started 2026-12-14, branch codex/checked-descent-20261214, PR #633)
+- [x] Verify the sixteen shift witnesses in Lean (Codex, started 2026-12-14, branch codex/witness-check-20261214, PR #632)
+- [x] Prove the five-block support calculation at every depth in Lean (Codex, started 2026-12-14, branch codex/carry-support-20261214, PR #631)
+- [x] Prove direct two-witness descent in Lean (Codex, started 2026-12-14, branch codex/witness-descent-20261214, PR #630)
+- [x] Certify the exceptional products with explicit shift witnesses (Codex, started 2026-12-14, branch codex/direct-witnesses-20261214, PR #629)
+- [x] Formalize the linear product descent in Lean (Codex, started 2026-12-14, branch codex/linear-descent-20261214, PR #628)
+- [x] Test the depth-five square rule for the fourth descent (Codex, started 2026-12-14, branch codex/square-test-20261214, PR #627)
+- [x] Check the degree-17 three-block obstruction (Codex, started 2026-12-14, branch codex/degree17-screen-20261214, PR #626)
+- [x] Test three-block projections with exterior terms (Codex, started 2026-12-14, branch codex/three-block-20261214, PR #625)
+- [x] Prove a sharper last fall degree bound for square chains (Codex, started 2026-12-14, branch codex/chain-closure-20261214, PR #624)
+- [x] Check exceptional split-chain degrees and document a proposed bound (Codex, started 2026-12-14, branch codex/ic-evidence-20261214, PR #623)
+
+- [x] Rebuild and validate revised paper artifacts (Codex, started 2026-12-12, branch codex/lfd-paper-rebuild-20261212, PR #621)
+- [x] Refresh Lean audit receipts from the successful CI build (Codex, started 2026-12-12, branch codex/lfd-lean-receipts-20261212, PR #620)
+- [x] Fix publication page-count checker for the current submission sheet (Codex, started 2026-12-12, branch codex/lfd-publication-page-count-20261212, PR #619)
+
 - [ ] Critical measures of joint realization sets (Codex, started 2026-12-12, branch research/singleton-critical-measures-20261212, draft PR #618)
 - [x] Dimensions in the endpoint scale metric (Codex, started 2026-12-12, branch research/singleton-scale-dimensions-20261212, draft PR #617)
 - [x] Dimensions of joint realization sets (Codex, started 2026-12-12, branch research/singleton-realization-dimensions-20261212, draft PR #616)
