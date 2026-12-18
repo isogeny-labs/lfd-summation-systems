@@ -4,6 +4,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Adam Buran},pdftitle={Degree budgets for binary summation systems: inverse families and arbitrary coordinate spaces}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -17,7 +18,7 @@
 \setlength{\emergencystretch}{3em}
 \title{Degree budgets for binary summation systems:\\inverse families and arbitrary coordinate spaces}
 \author{Adam Buran\\ \texttt{adam@isogenylabs.io}}
-\date{Internal review draft, 30 October 2026; revised 12 November 2026}
+\date{Internal review draft, 18 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -176,8 +177,8 @@ Thus these operations preserve ordinary iterated LFD.
 \begin{proof}
 For a basis $\beta_j$ put
 $u_i=\sum_j\beta_j^{2^i}X_j$, and similarly define $v_i$.
-The Moore matrices are invertible because their columns are $\F_2$-linearly
-independent. The square-chain equations are invertible combinations of
+The Moore matrices are invertible because the basis elements $\beta_j$ are
+$\F_2$-linearly independent (the Moore determinant criterion). The square-chain equations are invertible combinations of
 the Boolean equations. Applying the Moore matrix to the output coordinates
 of $xy+1$ gives $u_iv_i+1$. This also describes the output of the raw
 $S_3=(xy+1)^2$ after the declared Boolean normalization, by an invertible
@@ -203,7 +204,7 @@ degree below $M$ vanishing on $K^*$ is zero. Ideal membership is therefore
 zero coefficient sum in each residue class.
 
 \section{Degree-charged signed-digit normalization}
-We give the combinatorial argument to specify the polynomial budget.
+We give the combinatorial argument that fixes the polynomial budget.
 The cyclic nonadjacent uniqueness theorem itself is classical, due to
 Preparata~\cite{preparata}; we make no originality claim for it.
 
@@ -291,7 +292,8 @@ to $d+1$. Apply $u_1u_2\mapsto v_1u_3$, then
 $u_3u_4\mapsto v_3u_5$, continuing through
 $u_{n-3}u_{n-2}\mapsto v_{n-3}u_{n-1}$.
 Finally $u_{n-1}v_0\mapsto v_{n-1}$. Weight never exceeds $d+1$.
-The short case $d=1$ is the carry relation itself. Rotation and sign
+For $d=1$ the two carry rows $u_1v_0-u_0$ and $u_1v_0-v_1$ connect
+$U=u_0$ and $V=v_1$ directly, at budget $3$. Rotation and sign
 exchange give the other pair.
 \end{proof}
 
@@ -386,7 +388,7 @@ Finally apply Lemma~\ref{lem:moore}.
 \end{proof}
 
 Under the independent coordinate-input, square-zero truncated
-Koszul/Frobenius convention, the first fall degree is three. Indeed the
+Koszul/Frobenius convention, the first fall degree is three. The
 independent quadratic tops are $u_iv_i$ modulo all variable squares.
 There is no degree-two relation, while $u_i(u_iv_i)=0$ is a degree-three
 syzygy and the trivial Koszul/Frobenius rows start in weighted degree four.
@@ -448,7 +450,7 @@ the at-most quantifier is essential. No monotonicity claim about the
 exact-dimension maximum is used. No arbitrary-$m\ge3$ consequence is asserted.
 
 \section{Finite evidence outside the structured family}
-The records of this section are not included in the public repository \texttt{isogeny-labs/\allowbreak lfd-summation-systems}; the numbers below are reported from the original campaign and cannot be checked from that repository. The new deterministic campaign uses seed 20261030. For $k=2,\ldots,8$ take
+The records of this section are not included in the public repository \texttt{isogeny-labs/\allowbreak lfd-summation-systems}; the numbers below are reported from the original campaign and cannot be checked from that repository. The campaign is deterministic from the seed 20261030. For $k=2,\ldots,8$ take
 ambient degrees in $\{k+1,k+3,2k\}$ and four canonical random spaces per
 degree, rejecting every scaled subfield. Such rejection is exact: if $k\mid n$,
 a dimension-$k$ space is a scaled subfield precisely when all basis ratios
@@ -478,7 +480,7 @@ not concrete Lean certificate imports.
 \begin{figure}[ht]
 \centering\includegraphics[width=\linewidth]{figures/arbitrary-bases.pdf}
 \caption{Left: written bounds on the worst-case dimension-budget quantity,
-not exact values. Right: exact LFD histogram by dimension for the new seeded
+not exact values. Right: exact LFD histogram by dimension for the seeded
 systems outside the scaled-subfield class. No population inference is made.}
 \end{figure}
 
@@ -489,9 +491,9 @@ planted cases pass their rational existence checks. Independent relation
 rank remains unknown. The samples cannot prove a constant-four universal
 bound, which the structured growing family already excludes.
 
-The separate existing artifact contains 1,803 geometric cases / 1,474
-distinct systems with $m=2,\ldots,9$, all now exact after resolving 29 earlier
-caps. It also contains 587 scaled-subfield/dilation cases and inverse-model
+A separate, earlier artifact contains 1,803 geometric cases (1,474
+distinct systems) with coordinate dimensions $2$ to $9$, all with exact
+values; the 29 cases capped in its first run were completed. It also contains 587 scaled-subfield/dilation cases and inverse-model
 traces through $n=12$. These campaigns have overlapping geometry and
 different presentations; their counts are not added as independent samples.
 The original prime-field model experiments did not establish a net decrease
@@ -520,14 +522,16 @@ certification are established research topics. The repository's source-level
 novelty audit records additional overlapping work and which primary texts
 were read. An exact novelty claim requires independent specialist review.
 
-The pinned Lean 4.19.0/mathlib artifact audits 513 declarations (424 when this draft was first written) without
-project axioms, proof placeholders or native-decide overrides. Among the
+At the revision of 12 November 2026 the pinned Lean 4.19.0/Mathlib artifact
+audited 513 declarations without project axioms, proof placeholders or
+native-decide overrides; the repository's current receipt is the
+689-declaration audit of its main manuscript. Among the
 checked components are the ordinary closure definitions, degree-safe affine
 transport, local-to-global reduction theorem, scalar binary fiber bounds,
 bounded cyclic carries constructed from modular equality, their rigidity,
 local degree-three identities, and the all-length even product bridge.
 Additional checked links prove arbitrary-dimensional coordinate and Frobenius
-identities, invertibility of the actual Moore matrix, both directions of
+identities, invertibility of the Moore matrix, both directions of
 finite coefficient-field extension for full closures and exact LFD, and
 exact affine/input transport with explicit budgets. The main normalization,
 coefficient lower obstruction, final Moore input-filtration specialization
@@ -561,7 +565,7 @@ python scripts/verify_lean_fall_degrees.py --lake /path/to/lake
 \end{verbatim}
 The last command requires the pinned Lean toolchain and mathlib dependencies;
 they and copyrighted literature downloads are excluded from the source zip.
-Building the PDF requires pdfLaTeX and matplotlib. The new positive-word
+Building the PDF requires pdfLaTeX and matplotlib. The positive-word
 check exhausts signed words through length 12 and compares all minimum-weight
 representations; it supports Lemma~\ref{lem:positive}, rather than proving
 its universal statement computationally.
