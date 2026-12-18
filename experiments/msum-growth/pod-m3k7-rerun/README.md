@@ -22,3 +22,15 @@ Calibration with the driver rebuilt on 2026-12-18 (rustc of this session, binary
 SHA-256 in `calibration-20261218.jsonl`): the recorded `k = 6, D = 7` closure of
 `p7681-r` and the `k = 7, D = 7` closure of U1 are reproduced as listed in that file.
 The driver and engine sources are unchanged.
+
+## Launch record (2026-12-18)
+
+RunPod CPU pod `3nytlmzb1hoklx`, flavor `cpu3m`, 32 vCPU, 256 GB, data centre
+EUR-IS-5, SECURE cloud, US$1.76/h, created 2026-12-18T20:27Z through the v2 API
+(`POST /v2/pods`; `cpu5m` had no capacity at that moment), image `rust:1-bookworm`,
+60 GB container disk, hard stop `stopAt = 2026-12-20T08:26Z` as the cost cap. The start
+command installs python3, git and time, serves `/workspace/out` on port 8000 (read back
+through `https://3nytlmzb1hoklx-8000.proxy.runpod.net/`), clones this branch, builds
+the driver, runs `job.sh /workspace/out`, writes `STATUS`, and keeps the container alive
+so the records can be copied off. The records are copied into this directory as
+`pod-20261218/` when the job ends; the pod is terminated afterwards.
