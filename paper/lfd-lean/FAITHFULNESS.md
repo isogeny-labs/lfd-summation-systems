@@ -258,3 +258,54 @@ the pair reads well together.
    `OUTLINE.md`.
 5. Cite Caminata–Gorla Prop. 2.1 at the `sec:lfd` sentence that currently
    asserts it, if it is not formalized in time.
+
+---
+
+## 10. Addendum, 2026-12-18: §6 and §9 item 1 are done
+
+`formal/ICFallDegrees/FallCharacterization.lean` formalizes the
+characterizations this document found missing. Seven declarations, all
+building under the pinned Lean 4.19.0 and Mathlib `c44e0c8e`, each printing
+only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`, no project
+axiom, no `native_decide`.
+
+| Declaration | Literature |
+|---|---|
+| `exists_closure_of_mem_span` | (supporting) every ideal element is derivable within some finite budget |
+| `Saturates`, `saturates_iff` | `V_{F,e} = ⟨F⟩ ∩ M_{≤e}`, the reverse inclusion being `sound` + `degree_le` |
+| `hasLFDBound_iff_forall_saturates` | **Caminata–Gorla Prop. 2.1** |
+| `exists_strictFall_of_not_hasLFDBound` | the converse missing from `strictFall_le_lfd_bound` |
+| `hasLFDBound_zero_iff_no_strictFall`, `isLastFallDegree_zero_iff` | **Caminata–Gorla Lemma 2.7** |
+| `isLastFallDegree_iff_greatest_strictFall` | **Caminata–Gorla Thm. 2.8** |
+
+The definition therefore does not merely resemble the published invariant; it
+satisfies the published characterizations of it. §5 of the outline can be
+written as mathematics rather than as a comparison table.
+
+**Deliberately not done: the module is not in the root import or in
+`Audit.lean`.** Adding it to `ICFallDegrees.lean` changes that file's hash,
+which `experiments/ic-lean/verification.json` pins, and
+`check_publication_artifacts.py` then fails
+`ic-lean:source_sha256:formal/ICFallDegrees.lean` (observed). Re-stamping the
+receipt needs a full build and audit of the development, and the 689-count in
+the paper and `paper/README.md` would have to move with it. New and
+unreviewed work should not enter the audited surface of a manuscript under
+submission on the strength of a local build. CI's all-module step
+(`scripts/lean_check_all.py`) builds every module under
+`formal/ICFallDegrees/` whether or not the root imports it, so the module is
+covered there regardless. Promote it, and re-stamp, when the paper is ready to
+move.
+
+**Build provenance.** No Lean toolchain was present. Lean 4.19.0 was taken
+from `releases.lean-lang.org`; `lake exe cache get` is unavailable here
+because `leantar` is fetched from GitHub releases, which this container's
+egress proxy refuses, and `leangz` is not on crates.io. The 1,150-module
+dependency slice was therefore built from source, about 15 minutes on 4 cores.
+Only `ICFallDegrees.Closure`, `ICFallDegrees.FirstFall` and the new module
+were built; **the rest of the development was not rebuilt here**, and the
+hosted CI run remains the authority for it.
+
+**Not claimed.** That these are the sharpest statements available; that they
+exhaust Caminata–Gorla's characterizations (their Thm. 2.9, on reading the
+invariant off a Gröbner basis, is still open); or that the proofs have been
+reviewed by anyone.
