@@ -312,10 +312,15 @@ and `check_publication_artifacts.py` passes all 497 checks against the
 digests below. This is a build and consistency check, not the author's
 final publication review, and it does not resolve M1.
 
+**Correction of 18 December 2026 (PR #688).** Remark `rem:binarydraft` no
+longer describes the companion binary draft as "without named authors"; it
+is by the author. One sentence changed, PDF rebuilt with the same
+toolchain; digests below updated, abstract unchanged.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `4df2c589d4e5bc353109eeb285826c46cb80bd4c7d64621e48554de7286ce080` |
-| `paper/curve-lfd-bounds.tex` | `ace9308c5eeaab3322a593a4c075dab7c82e7c60f4eb9abff30f34ca013c8490` |
+| `paper/curve-lfd-bounds.pdf` | `a65174dbc6b9122ae7d779120000012a13120f847a4526b224a901dddacf25bb` |
+| `paper/curve-lfd-bounds.tex` | `ce6ffff914fa857d45b54eae72825e19dfca293e342d18b5f6c63ab90a50ca2b` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 
 The digests of the preceding builds were `6f2ecfd2…f23b` (PDF) and
