@@ -132,34 +132,59 @@ Total ≈ 18 pp.
 
 ## 5. The faithfulness section, in detail
 
-A referee will accept C1 only if convinced the Lean definition is HKYY's
-definition. Three parts.
+Worked out in full in [`FAITHFULNESS.md`](FAITHFULNESS.md), 2026-12-18. The
+plan below supersedes an earlier draft of this section, which anticipated
+three divergences from the literature; **two of the three are not
+divergences**, and the real finding is 5.2.
 
-**5.1 Clause-by-clause comparison.** A two-column table: HKYY Definition
-(JSC 87 (2018), 207–226) on the left, the Lean constructor or hypothesis on
-the right, one row per clause. Flag the three places a reasonable person
-would formalize differently and justify each:
+**5.1 The closure correspondence, as a theorem rather than a table.**
+Caminata–Gorla define `V_{F,i}` by a minimality property (their Def. 1.5);
+Lean defines it inductively. The agreement is already proved in the
+development: `closureSpace F D` satisfies their clauses (a) and (b) by its
+constructors, and `closure_minimal` — whose two hypotheses are literally (a)
+and (b) — puts it inside every submodule that satisfies them. Write §5 around
+this, not around a symbol-matching table.
 
-1. *The multiplier budget applies to derived elements.* `InClosure.mul` takes
-   any `f` already in the closure, not only an input. Stated as a header
-   comment in `Closure.lean`; it should be a numbered remark in the paper,
-   because the alternative reading gives a strictly smaller space and a
-   different invariant.
-2. *The `max d f.totalDegree` convention in `HasLFDBound`.* This is the
-   subtlest point in the paper and the referee will go straight at it. It
-   exists so that an ideal element of degree above `d` is not required to be
-   derivable within `d`. Show the degenerate behaviour without it.
-3. *`CommRing` rather than a field.* Justify the generalization and note which
-   downstream results re-impose `Field K` (all of §6).
+Two clauses still earn a numbered remark, as *confirmations*: that multipliers
+apply to derived elements and not only to inputs (their (b) hypothesises
+`f ∈ V_{F,i}`, as Lean's `mul` does), and that
+`a.totalDegree + f.totalDegree ≤ D` is their `g ∈ R_{≤ i − deg f}` rearranged,
+the two agreeing because membership forces `deg f ≤ i` (`InClosure.degree_le`).
 
-**5.2 The non-invariance theorem as a stress test.**
+The `max d f.totalDegree` convention needs **explaining but not defending**: it
+is Caminata–Gorla's `max{d, deg(f)}` symbol for symbol, and `def:lfd`'s too.
+
+**5.2 Derive the characterization theorems — the real work of this section.**
+Caminata–Gorla Prop. 2.1 (`d_F` is least with `V_{F,e} = (F)_{≤e}` for all
+`e ≥ d`), Lemma 2.7, Thm. 2.8 (`d_F` is the largest degree fall) and Thm. 2.9
+are what pin the definition down, and **none is formalized**; of Thm. 2.8 only
+the `≤` half exists, as `strictFall_le_lfd_bound`. Deriving Prop. 2.1 and
+Thm. 2.8 from the Lean definition would show it *behaves* like the published
+invariant, not merely that it *looks* like it — evidence a comparison table
+cannot give. Both appear to be within reach of the existing API. This should
+be done before §5 is drafted, and claimed as a contribution.
+
+Note also that `sec:lfd` of the main paper asserts Prop. 2.1 in prose as
+though it were an observation of its own; either formalize it or cite
+Caminata–Gorla at that sentence.
+
+**5.3 Genuine divergences**, all generalizations: `CommRing` for their field
+(the Gröbner layer re-imposes `Field K`); arbitrary variable type for their
+finite `n`; `F : Set` without finiteness. One is representational and must be
+stated plainly — Lean has no `∞`, so `IsLastFallDegree` expresses only a
+finite value and unboundedness is `∀ d, ¬ HasLFDBound F d`; the
+well-definedness bridge a referee will look for is
+`HigherSummandGrowth.exists_lastFallDegree_of_bounds`.
+
+**5.4 The non-invariance theorem as a stress test.**
 `PrimeCounterexample.lfd_is_not_ideal_invariant`, with
-`normalized_lfd_three` and `raw_lfd_four`: one ideal, two presentations, LFD 3
-and 4. This is the best evidence available that the definition is the
-intended one — a mis-stated definition would almost certainly collapse to an
-ideal invariant or fail to separate these two lists.
+`normalized_lfd_three`, `raw_lfd_four` and `presentations_same_ideal`: one
+ideal, two presentations, LFD 3 and 4. The usual way to mis-state this
+definition is to collapse it to a property of the ideal, which is exactly what
+this refutes. Pair it with `PresentationTransport`, which proves the
+invariance that *should* hold, under affine change of variables.
 
-**5.3 Agreement with hand computation.** The small exactly-known cases
+**5.5 Agreement with hand computation.** The small exactly-known cases
 (`QuadraticFamily.exact_lfd_three`, `BooleanPair.exact_lfd_three`,
 `BooleanSharp.exact_lfd`) as a regression suite against values a reader can
 check by hand.
@@ -262,11 +287,15 @@ standing invitation addressed to this artifact, and it belongs in §1.
 
 ## 10. Follow-ups, not decided here
 
-1. Zenodo DOI and `CITATION.cff` update.
-2. Back-port the four missing citations into `curve-lfd-bounds`.
-3. Open a Mathlib discussion on upstreaming `Closure.lean` and
+1. **Formalize Caminata–Gorla Prop. 2.1 and Thm. 2.8** (see
+   [`FAITHFULNESS.md`](FAITHFULNESS.md) §6 and §9). Highest value of these.
+2. Confirm the `def:lfd` attribution (HKY15 vs HKYY) against both originals;
+   needs a browser or institutional access.
+3. Zenodo DOI and `CITATION.cff` update.
+4. Back-port the four missing citations into `curve-lfd-bounds`.
+5. Open a Mathlib discussion on upstreaming `Closure.lean` and
    `FirstFall.lean` on top of PR #29203.
-4. Choose the venue and therefore the page budget.
-5. Decide repository extraction versus citing this repository as the artifact.
+6. Choose the venue and therefore the page budget.
+7. Decide repository extraction versus citing this repository as the artifact.
 
-Items 1, 2 and 3 are independent of the venue decision and can start now.
+Items 1 to 5 are independent of the venue decision and can start now.
