@@ -34,3 +34,18 @@ through `https://3nytlmzb1hoklx-8000.proxy.runpod.net/`), clones this branch, bu
 the driver, runs `job.sh /workspace/out`, writes `STATUS`, and keeps the container alive
 so the records can be copied off. The records are copied into this directory as
 `pod-20261218/` when the job ends; the pod is terminated afterwards.
+
+Two further pods of the same flavor (`cpu3m`, 32 vCPU, 256 GB, US$1.76/h each, same
+image, cap and budget, `stopAt = 2026-12-20T08:36Z`), created 2026-12-18T20:36Z so the
+remaining cells that fit 256 GB run in parallel rather than after U1:
+
+- `515iqo7s5dx509` (EU-RO-1): U2 at `k = 7`, `D = 8` (`--p 998244353 --seed 0`), the
+  second unit instance of the reading rule;
+- `bjrz1lynrari7h` (US-CA-2): the proper instance `p7681-r` at `k = 7`, `D = 8`
+  (`--p 7681 --a 1876 --b 2678 --t 6223 --y 7322 --ev-ranks 8`), which tests P5
+  (proper = unit value) and yields the exact LFD by the local-to-global certificate.
+
+Cells that do not fit 256 GB and were not launched: `m = 3, k = 8, D = 8` (about
+730 GB), `m = 4, k = 5, D = 13` (about 440 GB), the two-summand `k = 15` lift (about
+540 GB). `m = 3, k = 7, D = 9` (about 220 GB, 13 to 28 h) is launched only if U1 shows
+`1` not in `V_8`.
