@@ -456,7 +456,7 @@ iterates until nothing new appears, and $V_{F,D}\subseteq V_{F,D+1}$.
 Write $M_{\le D}$ for the span of the monomials of degree at most $D$.
 Always $V_{F,D}\subseteq\Id\cap M_{\le D}$, and the definition says exactly
 that $\lfd(F)$ is the least $d$ with $V_{F,D}=\Id\cap M_{\le D}$ for every
-$D\ge d$. Above the last fall degree every ideal element is derived within
+$D\ge d$~\cite[Prop.~2.1]{cg}. Above the last fall degree every ideal element is derived within
 its own degree, and no further degree fall is needed
 (Figure~\ref{fig:fall}). Two consequences are used throughout. If $\Id$ is
 the unit ideal, $\lfd(F)$ is the least $D$ with $1\in V_{F,D}$. In general,
@@ -593,7 +593,16 @@ Wiemers~\cite{kw19} study first fall degrees of summation polynomials.
 
 \paragraph{Formalization.} Gr\"obner bases have been formalized in
 Coq~\cite{thery01}, Isabelle/HOL~\cite{maletzky-immler18} and
-Lean~\cite{guo26}. Our literature search found no formalization of the last fall degree,
+Lean~\cite{guo26}. The Lean line moved quickly through 2026: tactics that
+check externally computed bases and decide ideal membership~\cite{sglz26},
+the Wu-Ritt characteristic set method~\cite{xsgwz26}, and infinite Gr\"obner
+bases in a set-based theory~\cite{gslz26}. A draft pull request adding
+Gr\"obner bases to Mathlib itself is open but unmerged.\footnote{%
+\href{https://github.com/leanprover-community/mathlib4/pull/29203}{%
+\code{leanprover-community/mathlib4} pull request 29203}, a draft blocked on
+a further pull request; read 18 December 2026.}
+These four share authors, and none of them treats a fall degree. Our
+literature search found no formalization of the last fall degree,
 first fall degree or solving degree. This search does not establish that none exists.
 
 \paragraph{Comparison with earlier measurements.} Previous experiments
@@ -4908,5 +4917,14 @@ Manuscripta Math. 98 (1999), 255--264.
 \bibitem{guo26} J. Guo, H. Shen, J. Liu and L. Zhi.
 \emph{Formalizing Gr\"obner basis theory in Lean}.
 \href{https://arxiv.org/abs/2602.12772}{arXiv:2602.12772} (2026).
+\bibitem{sglz26} H. Shen, J. Guo, J. Liu and L. Zhi.
+\emph{Automated tactics for polynomial reasoning in Lean 4}.
+\href{https://arxiv.org/abs/2604.13514}{arXiv:2604.13514} (2026).
+\bibitem{xsgwz26} Y. Xiao, H. Shen, J. Guo, D. Wang and L. Zhi.
+\emph{Formalizing Wu-Ritt method in Lean 4}.
+\href{https://arxiv.org/abs/2604.14912}{arXiv:2604.14912} (2026).
+\bibitem{gslz26} J. Guo, H. Shen, J. Liu and L. Zhi.
+\emph{A solution to Iima--Yoshino Problem 2.3}.
+\href{https://arxiv.org/abs/2609.06477}{arXiv:2609.06477} (2026).
 \end{thebibliography}
 \end{document}

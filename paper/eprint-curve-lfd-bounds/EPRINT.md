@@ -333,8 +333,8 @@ updated.
 
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `51934a561986854f07f1442c6226332e8ee8c1831b18cd74eaa755d1d4f536ac` |
-| `paper/curve-lfd-bounds.tex` | `d0c988a69d8888d0d9662ba9973919e954fa88311235313b041183060d7194e9` |
+| `paper/curve-lfd-bounds.pdf` | `0da97dad4a676db46bd17f20878c59b66a0895c84eead74b7f866ac1ec8e0316` |
+| `paper/curve-lfd-bounds.tex` | `cfe59d08f44082e04a308b2a6393143d0ac0733cca713fc4166c0c4f2f74ce14` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 
 The digests of the preceding builds were `6f2ecfd2…f23b` (PDF) and
