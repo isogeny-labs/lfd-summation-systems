@@ -53,13 +53,14 @@ $Z^2-Z$ for every input bit. These reduced coordinate polynomials, together
 with the original Boolean equations, form our \emph{normalized} input $F$.
 They have bidegree at most $(1,1)$. The ordinary unreduced coordinate
 polynomials give a different, raw presentation. Normalization is part of
-the declared presentation; it is not a free step inside an ordinary closure.
+the declared presentation. It is not a free step inside an ordinary closure.
 
 For a finite input $F\subset A=\F_2[Z_1,\ldots,Z_r]$, let $V_{F,D}$ be
 the least coefficient-linear subspace containing inputs of degree at most
 $D$, and closed under $h\mapsto gh$ whenever
 $\deg g+\deg h\le D$. This multiplication applies to newly derived rows.
-We use the ordinary total degree of polynomial representatives. Define
+We use the ordinary total degree of polynomial representatives. Define the
+last fall degree (LFD) by
 \[
  \lfd(F)=\min\{d:\ h\in\Id\Longrightarrow
                   h\in V_{F,\max(d,\deg h)}\}.
@@ -138,13 +139,12 @@ $s$ of $q$. For each variable $Z$ and each such basis function $h$, the row
 \[
        Zs(h)-s(q(Zs(h)))
 \]
-is in $V_{F,D}$: for $X_i$ use the selector defect, possibly times $T$;
-for $Y_j$ use \eqref{eq:selector}, its $T$ multiple and the Boolean
+is in $V_{F,D}$. For $X_i$ use the selector defect, possibly times $T$.
+For $Y_j$ use \eqref{eq:selector}, its $T$ multiple and the Boolean
 correction. The constant correction $1-s(q(1))$ is the sum of the
 empty-fiber selectors, because $\sum_\alpha\chi_\alpha=1$ exactly.
 
-For completeness, these corrections imply all-degree reduction, not just
-a stopping rule. Induct on monomial degree $r$. The previous correction
+These corrections imply all-degree reduction, not just a stopping rule. Induct on monomial degree $r$. The previous correction
 has degree at most $\max(r-1,k+1)$; multiplying it by the next variable
 costs at most $\max(r,D)$. Add the available section correction. Hence
 \[
@@ -192,7 +192,7 @@ degree two, as required in Remark~\ref{rem:transport}.
 
 Modulo the two square chains, each monomial has a unique squarefree normal
 form in each block, obtained by carrying squares cyclically. Degree never
-increases; a positive exponent never becomes zero. The remaining equations
+increases. A positive exponent never becomes zero. The remaining equations
 restrict the zero set to the inverse graph
 $u_i=x^{2^i},v_i=x^{-2^i}$ with $x\in K^*$.
 The chain quotient is the reduced algebra of functions on $K^2$, so a
@@ -205,8 +205,8 @@ zero coefficient sum in each residue class.
 
 \section{Degree-charged signed-digit normalization}
 We give the combinatorial argument that fixes the polynomial budget.
-The cyclic nonadjacent uniqueness theorem itself is classical, due to
-Preparata~\cite{preparata}; we make no originality claim for it.
+The cyclic nonadjacent uniqueness theorem is classical, due to
+Preparata~\cite{preparata}. We make no originality claim for it.
 
 \begin{lemma}\label{lem:rewrite}
 For $n\ge2$, every monomial in \eqref{eq:cyclic} reduces to a cyclic nonadjacent signed
@@ -237,8 +237,8 @@ occupied, cancellation or a square-chain carry reduces weight. If the
 position just left of the pair was occupied, it becomes an opposite-sign
 adjacency, again reducing weight. Otherwise the pair is left-isolated.
 The rewrite fixes an opposite-sign digit behind the moving digit. If the
-next position is empty, the number of occupied adjacencies decreases; if
-it has opposite sign, weight decreases; if it has equal sign, propagate
+next position is empty, the number of occupied adjacencies decreases. If
+it has opposite sign, weight decreases. If it has equal sign, propagate
 the same rewrite. The moving pair advances by two positions. It must stop
 within $n$ steps: revisiting a starting position would already encounter
 one of the fixed opposite-sign digits, causing cancellation or a mixed
@@ -271,11 +271,11 @@ $c_0\in\{-1,0,1\}$. Define carries
 They are integers: the congruence $Mc_0=\sum_i2^i(a_i-b_i)$ implies
 that $c_0+\sum_{j<i}2^j(a_j-b_j)$ is divisible by $2^i$.
 It also gives $c_n=c_0$. The recurrence keeps them in $\{-1,0,1\}$.
-An exit from carry zero requires opposite nonzero digits; both next digits
+An exit from carry zero requires opposite nonzero digits. Both next digits
 then vanish, contradicting integrality of the next carry. By periodicity,
 there is no entry into zero either. Carries cannot switch between $1$ and
 $-1$, which would require digit difference of magnitude three. They are
-constant. Carry zero gives identical words; carry $1$ requires alternating
+constant. Carry zero gives identical words. Carry $1$ requires alternating
 $(a_i,b_i)=(1,0),(0,-1)$ by nonadjacency. Carry $-1$ reverses signs.
 The alternating pattern requires even length. The $n=1$ case is handled
 directly in Theorem~\ref{thm:inverse}, rather than by this lemma.
@@ -341,8 +341,8 @@ never makes it zero. For multiplication by $u_i$ at even $i$, the only
 squarefree preimage of weight at most $d-1$ is $U/u_i$. A carry would
 erase the required bit at $i$ unless it wrapped around the full cycle,
 which requires too many bits. At odd $i$, a preimage must have the bit
-at $i$ and all other even bits except $i+1$, hence weight at least $d$;
-a longer carry erases another required even bit. Thus no allowed variable
+at $i$ and all other even bits except $i+1$, hence weight at least $d$.
+A longer carry erases another required even bit. Thus no allowed variable
 product creates a coefficient at $U$.
 
 Every input has degree at most two and zero $U$ coefficient, since $d\ge3$.
@@ -379,7 +379,7 @@ The ideal row $u_{i+1}v_i-u_i$ is absent from this span, since its
 off-diagonal quadratic top is absent. It is derived at degree three.
 Hence LFD is at least three, also covering even $n=2,4$.
 
-For $n=1$, the same carry derivation gives $uv-u$, which is absent from
+When $n=1$, the same carry derivation gives $uv-u$, which is absent from
 the degree-two span: the forced coefficient of the $uv-1$ input leaves
 an incorrect constant. Together with $uv-1$, it yields $u-1$ at degree
 three, and similarly $v-1$. These generate the maximal ideal of $(1,1)$;
@@ -388,12 +388,12 @@ Finally apply Lemma~\ref{lem:moore}.
 \end{proof}
 
 Under the independent coordinate-input, square-zero truncated
-Koszul/Frobenius convention, the first fall degree is three. The
+Koszul/Frobenius convention, the first fall degree (FFD) is three. The
 independent quadratic tops are $u_iv_i$ modulo all variable squares.
 There is no degree-two relation, while $u_i(u_iv_i)=0$ is a degree-three
 syzygy and the trivial Koszul/Frobenius rows start in weighted degree four.
 This statement uses the declared independent list. Retaining redundant
-ambient output rows can instead produce FFD two; LFD still agrees because
+ambient output rows can instead produce FFD two. LFD still agrees because
 the filtered input spans agree. Our data record both conventions for
 scaled-subfield cases.
 
@@ -417,7 +417,7 @@ square tops. Apply the preceding transport argument.
 
 The space $\alpha L$ is Frobenius invariant exactly when $\alpha\in L$.
 This includes proper subfields and noninvariant dilations. Any fixed
-$b\ne0$ allows a compatible choice $\alpha=b^{1/4},s=1$; the target
+$b\ne0$ allows a compatible choice $\alpha=b^{1/4},s=1$. The target
 remains the order-two point. When $\alpha=s=1$, $a\in L$, and $[K:L]$
 is even, every nonzero $x\in L$ lifts rationally. Dividing the curve equation
 by $x^2$ gives an Artin--Schreier equation with right side in $L$, whose
@@ -445,12 +445,12 @@ Corollary~\ref{cor:scaled} gives the lower value $d/2+1$.
 
 This is order sharpness over a class allowing arbitrary spaces. Its witness
 is structured. It neither gives a common degree for individual spaces nor
-the exact worst-case constant. For odd $k$ the witness has dimension $k-1$;
-the at-most quantifier is essential. No monotonicity claim about the
+the exact worst-case constant. For odd $k$ the witness has dimension $k-1$.
+The at-most quantifier is essential. No monotonicity claim about the
 exact-dimension maximum is used. No arbitrary-$m\ge3$ consequence is asserted.
 
 \section{Finite evidence outside the structured family}
-The records of this section are not included in the public repository \texttt{isogeny-labs/\allowbreak lfd-summation-systems}; the numbers below are reported from the original campaign and cannot be checked from that repository. The campaign is deterministic from the seed 20261030. For $k=2,\ldots,8$ take
+The records of this section are not included in the public repository \texttt{isogeny-labs/\allowbreak lfd-summation-systems}. The numbers below are reported from the original campaign and cannot be checked from that repository. The campaign is deterministic from the seed 20261030. For $k=2,\ldots,8$ take
 ambient degrees in $\{k+1,k+3,2k\}$ and four canonical random spaces per
 degree, rejecting every scaled subfield. Such rejection is exact: if $k\mid n$,
 a dimension-$k$ space is a scaled subfield precisely when all basis ratios
@@ -471,7 +471,7 @@ Distinct systems&7&1&50&381&174\\\bottomrule
 \end{center}
 At every scanned degree the exact arithmetic verifies a containing space
 closed under permitted products. A local evaluation-rank certificate bounds
-the full ideal; strict falls then determine the exact LFD. Enumerating
+the full ideal. Strict falls then determine the exact LFD. Enumerating
 fixed-coordinate affine fibers provides the solution set, checked separately
 against scalar $S_3$. The replay regenerates all geometry and recomputes
 every saved degree profile. These matrix computations are Python evidence,
@@ -486,16 +486,16 @@ systems outside the scaled-subfield class. No population inference is made.}
 
 The data store algebraic tuples, rational coordinate tuples and unordered
 multisets separately. For example, 167 order-two cases have polynomial
-solutions but only 141 have rational coordinate decompositions; all 222
+solutions but only 141 have rational coordinate decompositions. All 222
 planted cases pass their rational existence checks. Independent relation
 rank remains unknown. The samples cannot prove a constant-four universal
 bound, which the structured growing family already excludes.
 
 A separate, earlier artifact contains 1,803 geometric cases (1,474
 distinct systems) with coordinate dimensions $2$ to $9$, all with exact
-values; the 29 cases capped in its first run were completed. It also contains 587 scaled-subfield/dilation cases and inverse-model
+values. The 29 cases capped in its first run were completed. It also contains 587 scaled-subfield/dilation cases and inverse-model
 traces through $n=12$. These campaigns have overlapping geometry and
-different presentations; their counts are not added as independent samples.
+different presentations, so their counts are not added as independent samples.
 The original prime-field model experiments did not establish a net decrease
 in measured useful-relation collection cost.
 
@@ -506,7 +506,7 @@ and homogeneous invariants~\cite{cg}. Moore coordinates and cyclic
 Frobenius chains are standard descent machinery, not new constructions.
 Gorla, Mueller and Petit give improved LFD bounds for univariate fake Weil
 descent and HFE systems~\cite{gmp}, especially Section 6, Theorem 11 and
-Corollary 1. Their input is a univariate system with field equations; a
+Corollary 1. Their input is a univariate system with field equations. A
 direct application to this two-variable inverse presentation requires a
 degree-budget-preserving reduction, not just a parameterization by inversion.
 Their result is not an exact calculation for the presentation here. This
@@ -524,26 +524,26 @@ were read. An exact novelty claim requires independent specialist review.
 
 At the revision of 12 November 2026 the pinned Lean 4.19.0/Mathlib artifact
 audited 513 declarations without project axioms, proof placeholders or
-native-decide overrides; the repository's current receipt is the
-689-declaration audit of its main manuscript. Among the
-checked components are the ordinary closure definitions, degree-safe affine
-transport, local-to-global reduction theorem, scalar binary fiber bounds,
-bounded cyclic carries constructed from modular equality, their rigidity,
-local degree-three identities, and the all-length even product bridge.
-Additional checked links prove arbitrary-dimensional coordinate and Frobenius
-identities, invertibility of the Moore matrix, both directions of
-finite coefficient-field extension for full closures and exact LFD, and
-exact affine/input transport with explicit budgets. The main normalization,
+native-decide overrides. The repository's current receipt is the
+689-declaration audit of its main manuscript. The checked components
+include the ordinary closure definitions, degree-safe affine transport, the
+local-to-global reduction theorem and scalar binary fiber bounds. They also
+include bounded cyclic carries constructed from modular equality, their
+rigidity, local degree-three identities, and the all-length even product
+bridge. Additional checked links prove arbitrary-dimensional coordinate and
+Frobenius identities and invertibility of the Moore matrix. They also prove
+both directions of finite coefficient-field extension for full closures and
+exact LFD, and exact affine/input transport with explicit budgets. The main normalization,
 coefficient lower obstruction, final Moore input-filtration specialization
 and arbitrary-space selector specialization remain written proofs.
 Counting checked supporting declarations does not make
 Theorems~\ref{thm:uniform} and \ref{thm:inverse} fully kernel-checked.
 Separate kernel results include all-$k$ prime two-summand FFD classification
-and lower bounds for all-length one-bit split systems; neither supplies
+and lower bounds for all-length one-bit split systems. Neither supplies
 universal larger-$m$ arbitrary-base sharpness.
 
 \section{Reproduction and unresolved questions}
-The original source package included this manuscript, figures, exact data, source/data SHA256 manifests, pinned formal sources and audit logs. Of its scripts, only \texttt{verify\_\allowbreak lean\_\allowbreak fall\_\allowbreak degrees.py} is in the public repository, together with the formal sources; the commands below, other than that one, refer to the original package and do not run from the public repository. From the original package:
+The original source package included this manuscript, figures, exact data, source/data SHA256 manifests, pinned formal sources and audit logs. Of its scripts, only \texttt{verify\_\allowbreak lean\_\allowbreak fall\_\allowbreak degrees.py} is in the public repository, together with the formal sources. The commands below, other than that one, refer to the original package and do not run from the public repository. From the original package:
 \begin{verbatim}
 python scripts/reproduce_ic_paper.py --lake /path/to/lake
 \end{verbatim}
@@ -563,11 +563,11 @@ python scripts/verify_ic_binary_m2_uniform.py
 python scripts/verify_ic_research_artifact.py --replay-inverse-traces
 python scripts/verify_lean_fall_degrees.py --lake /path/to/lake
 \end{verbatim}
-The last command requires the pinned Lean toolchain and mathlib dependencies;
-they and copyrighted literature downloads are excluded from the source zip.
+The last command requires the pinned Lean toolchain and mathlib dependencies.
+They and copyrighted literature downloads are excluded from the source zip.
 Building the PDF requires pdfLaTeX and matplotlib. The positive-word
 check exhausts signed words through length 12 and compares all minimum-weight
-representations; it supports Lemma~\ref{lem:positive}, rather than proving
+representations. It supports Lemma~\ref{lem:positive}, rather than proving
 its universal statement computationally.
 
 Outstanding mathematical questions include the exact worst-case constants,
@@ -576,7 +576,6 @@ and larger-$m$ systems with unrestricted finite partial sums. Independent
 proof review, publication novelty, authorship and venue metadata are not
 settled by these experiments or formal components. This manuscript is an
 internal review package, not a claim of submission readiness.
-
 \begin{thebibliography}{9}
 \bibitem{hkyy} M.-D. A. Huang, M. Kosters, Y. Yang and S. L. Yeo.
 \emph{On the last fall degree of zero-dimensional Weil descent systems}.

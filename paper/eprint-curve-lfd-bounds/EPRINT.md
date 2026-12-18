@@ -57,7 +57,7 @@ for N12-N49.
 | Category | Attacks and cryptanalysis |
 | Keywords | last fall degree, index calculus, summation polynomials, elliptic curve discrete logarithm, Lean (96 characters; see the note below) |
 | Publication information | Published nowhere else (the author confirms; this sheet does not attest it) |
-| Content | `../curve-lfd-bounds.pdf` (69 pages, A4; revised candidate, author review pending) |
+| Content | `../curve-lfd-bounds.pdf` (70 pages, A4; revised candidate, author review pending) |
 | Additional notes (public) | empty for a first version; on a revision, what changed |
 | Message to editors (private) | empty unless something needs explaining |
 | License | CC BY (form option `CC BY: Creative Commons Attribution`), the licence of `paper/` in this repository (CC BY 4.0, `../../LICENSE-CC-BY-4.0.txt`); the author confirms, and checks it against any later venue's copyright agreement |
@@ -317,10 +317,24 @@ longer describes the companion binary draft as "without named authors"; it
 is by the author. One sentence changed, PDF rebuilt with the same
 toolchain; digests below updated, abstract unchanged.
 
+**Scientific-writing pass of 18 December 2026 (PR #689).** Prose-only
+revision of the whole manuscript under the scientific-writing and
+scientific-prose-style rules: sentences over 30 words split (432 to 92,
+the remainder inside verbatim theorem statements and captions), at most
+one semicolon per paragraph (390 to under 60, the rest in parentheses
+and verbatim statements), lists in results, discussion, future-directions
+and conclusion sections rewritten as paragraphs, repeated paragraph
+openers varied, filler removed, the introduction's ECDLP sentence given
+the hypotheses $t\ne0$ and $p>2^{k+1}$ that its evidence carries. Every
+label, reference, citation, maths fragment, number and theorem statement
+was checked mechanically to be unchanged; the abstract is byte-identical.
+Same toolchain as the preceding build; digests and page count below
+updated.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `a65174dbc6b9122ae7d779120000012a13120f847a4526b224a901dddacf25bb` |
-| `paper/curve-lfd-bounds.tex` | `ce6ffff914fa857d45b54eae72825e19dfca293e342d18b5f6c63ab90a50ca2b` |
+| `paper/curve-lfd-bounds.pdf` | `51934a561986854f07f1442c6226332e8ee8c1831b18cd74eaa755d1d4f536ac` |
+| `paper/curve-lfd-bounds.tex` | `d0c988a69d8888d0d9662ba9973919e954fa88311235313b041183060d7194e9` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 
 The digests of the preceding builds were `6f2ecfd2…f23b` (PDF) and
