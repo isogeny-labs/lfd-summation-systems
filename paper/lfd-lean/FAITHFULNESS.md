@@ -278,6 +278,30 @@ axiom, no `native_decide`.
 | `hasLFDBound_zero_iff_no_strictFall`, `isLastFallDegree_zero_iff` | **Caminata–Gorla Lemma 2.7** |
 | `isLastFallDegree_iff_greatest_strictFall` | **Caminata–Gorla Thm. 2.8** |
 
+And in `formal/ICFallDegrees/GroebnerFall.lean`, five more:
+
+| Declaration | Literature |
+|---|---|
+| `closure_self_of_groebner` | for a Gröbner basis the reduced remainder of an ideal element vanishes, so it is derivable within its own degree |
+| `hasLFDBound_self_of_groebner` | a Gröbner basis has last fall degree `0` as its own input list |
+| `hasLFDBound_iff_groebner_falls` | **Caminata–Gorla Thm. 2.9** |
+| `hasLFDBound_zero_of_groebner_no_falls` | Thm. 2.9, final clause |
+| `isLastFallDegree_iff_groebner_falls` | Thm. 2.9, least-degree form |
+
+Theorem 2.9 is stated **without a maximum**, so no finiteness of the basis is
+needed: `HasLFDBound F δ` holds exactly when every `g ∈ G` satisfies
+`InClosure F (max δ g.totalDegree) g`. Taking the least such `δ` recovers the
+printed formula `d_F = max {d_{g_i} : deg g_i < d_{g_i}}`. The reduction is
+the whole content — the invariant is determined by the basis, not by the
+ideal — and the proof is Caminata–Gorla's, with `InClosure.transport` playing
+the role of their `h_i g_i ∈ V_{F,u_i}` step and `exists_reduced_remainder`
+supplying the degree-controlled division. `GroebnerFall.lean` inherits
+`FiniteQuotient`'s setting (a field, `Fin r` variables, graded-lex), which is
+divergence D1 in action.
+
+Not done: the literal `Finset.max` form, which would need finiteness of `G`
+and adds nothing mathematically.
+
 The definition therefore does not merely resemble the published invariant; it
 satisfies the published characterizations of it. §5 of the outline can be
 written as mathematics rather than as a comparison table.
