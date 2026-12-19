@@ -11,6 +11,12 @@
 //!   msum_direct --m 3 --k 6 (--p P --a A --b B --t T [--y Y] | --p P --seed I)
 //!               [--D d] [--verify on|off] [--sym on|off] [--ev-ranks D]
 //!               [--budget S] [--max-entries N] [--out FILE] [--tag NAME]
+//!               [--elem auto|u16|u32]
+//! `--elem` picks the engine's coefficient width (`hky_coef`): `auto` (the
+//! default) stores `u16` coefficients with `u32` accumulators when
+//! `p <= 46340` and `u32`/`u64` otherwise; `u32` forces the wide path;
+//! `u16` forces the narrow one (refused for larger `p`). Same closure,
+//! same counts either way; the record says which ran (`closure.elem`).
 //! Without `--D` only the generator, its checks, |Z| and (with `--ev-ranks`)
 //! the evaluation ranks are computed.
 
@@ -21,6 +27,7 @@ use std::time::{Duration, Instant};
 use crypto_lib::cryptanalysis::f4_fp_tower::SquareRule;
 use crypto_lib::cryptanalysis::hky_fp_tower::{count_monomials, HkyLimits, HkyRing, NfPoly};
 use crypto_lib::cryptanalysis::hky_fp_tower_fast::swap_first_two_blocks;
+use crypto_lib::cryptanalysis::hky_coef::Elem;
 use crypto_lib::cryptanalysis::hky_fp_tower_fast2::{closure_fast2, Fast2Options};
 use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
@@ -326,6 +333,7 @@ struct Args {
     max_entries: u64,
     out: Option<String>,
     tag: String,
+    elem: Elem,
 }
 
 fn parse() -> Args {
@@ -347,6 +355,7 @@ fn parse() -> Args {
         max_entries: 1_200_000_000,
         out: None,
         tag: String::new(),
+        elem: Elem::Auto,
     };
     let mut i = 1;
     while i < argv.len() {
@@ -368,6 +377,14 @@ fn parse() -> Args {
             "--max-entries" => a.max_entries = v.parse().unwrap(),
             "--out" => a.out = Some(v),
             "--tag" => a.tag = v,
+            "--elem" => {
+                a.elem = match v.as_str() {
+                    "auto" => Elem::Auto,
+                    "u16" => Elem::U16,
+                    "u32" => Elem::U32,
+                    o => panic!("--elem auto|u16|u32, not {o}"),
+                }
+            }
             o => panic!("unknown flag {o}"),
         }
         i += 2;
@@ -697,6 +714,7 @@ fn main() {
         let opts = Fast2Options {
             symmetry: if args.sym { swap_first_two_blocks(k, m) } else { None },
             verify_closed: args.verify,
+            elem: args.elem,
             ..Fast2Options::default()
         };
         let tc = Instant::now();
@@ -725,14 +743,17 @@ fn main() {
             "peak_words": st.peak_words,
             "threads": st.threads,
             "simd": st.simd,
+            "elem": st.elem,
+            "final_row_bytes": st.final_row_bytes,
+            "sweep_bytes": st.sweep_bytes,
             "seconds": closure_s,
         });
         if args.verify && !cl.contains_one && cl.censored.is_none() {
             assert_eq!(st.verify_nonzero, 0, "closedness check failed");
         }
         eprintln!(
-            "closure D={d}: cols={} profile={:?} one={} censored={:?} verify_nonzero={} {:.1}s",
-            cl.cols, cl.dims, cl.contains_one, cl.censored, st.verify_nonzero, closure_s
+            "closure D={d}: cols={} profile={:?} one={} censored={:?} verify_nonzero={} elem={} {:.1}s",
+            cl.cols, cl.dims, cl.contains_one, cl.censored, st.verify_nonzero, st.elem, closure_s
         );
     }
     rec["wall_s"] = json!(started.elapsed().as_secs_f64());
