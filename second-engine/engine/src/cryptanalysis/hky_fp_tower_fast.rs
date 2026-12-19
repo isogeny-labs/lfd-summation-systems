@@ -274,18 +274,20 @@ pub struct FastStats {
     pub simd: &'static str,
 }
 
-/// A stored echelon row, monic, leading column first.
-pub(super) enum RowS {
-    Sparse(Vec<(u32, u32)>),
+/// A stored echelon row, monic, leading column first. `C` is the
+/// coefficient width (`u32` here and in `hky2`; `u32` or `u16` in `hky3`,
+/// see `hky_coef`).
+pub(super) enum RowS<C = u32> {
+    Sparse(Vec<(u32, C)>),
     /// `v[i]` is the coefficient of column `lead + i`; `v[0] = 1`.
     Dense {
         lead: u32,
-        v: Vec<u32>,
+        v: Vec<C>,
         nnz: u32,
     },
 }
 
-impl RowS {
+impl<C> RowS<C> {
     pub(super) fn nnz(&self) -> usize {
         match self {
             RowS::Sparse(r) => r.len(),
@@ -298,6 +300,9 @@ impl RowS {
             RowS::Dense { v, .. } => v.len(),
         }
     }
+}
+
+impl RowS<u32> {
     pub(super) fn for_each(&self, mut f: impl FnMut(u32, u32)) {
         match self {
             RowS::Sparse(r) => {

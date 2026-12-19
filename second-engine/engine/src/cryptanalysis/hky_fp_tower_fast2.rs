@@ -29,6 +29,13 @@
 //!    a batch that survive the reduction against the echelon are inserted
 //!    by rounds (distinct leading columns at once, the rest reduced again in
 //!    parallel) instead of one by one on one thread.
+//! 6. **A 16-bit element path** ([`Fast2Options::elem`], module
+//!    [`hky_coef`](super::hky_coef)): for `p ≤ 46340` the stored
+//!    coefficients are `u16` and the accumulators `u32` (lazy reduction
+//!    below `p²`, exact because `2p² ≤ 2³²`); otherwise `u32` and `u64` as
+//!    before. The engine is generic over the width ([`Coef`]) and the two
+//!    paths run the same code, so the schedule, every count and every
+//!    stored row are the same; only the bytes differ.
 //!
 //! ## Why interreduction keeps the answer
 //!
@@ -59,9 +66,9 @@ use rayon::prelude::*;
 use crate::cryptanalysis::hky_fp_tower::{
     count_monomials, Closure, FallDegrees, HkyLimits, HkyRing, NfPoly,
 };
+use crate::cryptanalysis::hky_coef::{Coef, Elem};
 use crate::cryptanalysis::hky_fp_tower_fast::{
-    axpy_dense, barrett, check_symmetry, detect_simd, normalise, sparse_bucket, Row, RowS, Simd,
-    Space, NONE,
+    barrett, check_symmetry, detect_simd, normalise, sparse_bucket, Row, RowS, Simd, Space, NONE,
 };
 
 /// What [`closure_fast2`] does. The defaults are the recommended instrument.
@@ -176,6 +183,11 @@ pub struct Fast2Options {
     /// Checkpoint/resume and basis export (`hky_closure_io`); off by
     /// default. Never changes the schedule or the result.
     pub io: crate::cryptanalysis::hky_closure_io::IoOptions,
+    /// Width of the stored coefficients and accumulators (`hky_coef`):
+    /// `Auto` takes `u16` coefficients with `u32` accumulators when
+    /// `p ≤ 46340` and `u32`/`u64` otherwise. Same reductions, same
+    /// counts, same rows either way; half the bytes on the 16-bit path.
+    pub elem: Elem,
 }
 
 impl Default for Fast2Options {
@@ -210,6 +222,7 @@ impl Default for Fast2Options {
             skip_witness_max: 0,
             trace: None,
             io: Default::default(),
+            elem: Elem::Auto,
         }
     }
 }
@@ -266,8 +279,10 @@ pub struct Fast2Stats {
     /// `muladds`).
     pub verify_muladds: u64,
     pub verify_reducers: u64,
-    /// Bytes of the stored rows at the end (8 per sparse term, 4 per dense
-    /// word), and of the sweep's accumulators.
+    /// Bytes of the stored rows at the end (per sparse term the size of a
+    /// `(u32, C)` pair, per dense word the size of `C`: 8 and 4 on the
+    /// 32-bit path, 8 and 2 on the 16-bit path), and of the sweep's
+    /// accumulators (8 or 4 per entry).
     pub final_row_bytes: u64,
     pub sweep_bytes: u64,
     /// [`Fast2Options::skip`]: product items (row × variable) queued, and
@@ -303,6 +318,8 @@ pub struct Fast2Stats {
     pub peak_words: u64,
     pub threads: usize,
     pub simd: &'static str,
+    /// The coefficient width used: `"u16"` or `"u32"` (`hky_coef`).
+    pub elem: &'static str,
     /// What `hky_closure_io` did: checkpoints written, the resume source,
     /// the exported basis.
     pub io: crate::cryptanalysis::hky_closure_io::IoReport,
@@ -330,9 +347,9 @@ pub struct Fast2Stats {
 ///
 /// Checkpoint state: `pivot`, `rows` and `np_cols` (`of_col` is derived:
 /// [`Echelon::with_epoch`]).
-pub(super) struct Echelon {
+pub(super) struct Echelon<C: Coef> {
     pub(super) pivot: Vec<u32>,
-    pub(super) rows: Vec<RowS>,
+    pub(super) rows: Vec<RowS<C>>,
     /// The non-pivot columns of the epoch, ascending.
     pub(super) np_cols: Vec<u32>,
     /// Column of the part → its index in `np_cols`, or `NONE` (a pivot
@@ -345,8 +362,8 @@ pub(super) struct Echelon {
 /// state added to the loop must be added here, or resume is not exact.
 /// Each `Echelon` is saved as `pivot` (derived from the rows), `rows` and
 /// `np_cols`, and rebuilt with [`Echelon::with_epoch`].
-pub(super) struct ClosureState {
-    pub(super) ech: Vec<Echelon>,
+pub(super) struct ClosureState<C: Coef> {
+    pub(super) ech: Vec<Echelon<C>>,
     pub(super) queue: Vec<Vec<Item>>,
     pub(super) rows_reduced: u64,
     pub(super) contains_one: bool,
@@ -392,50 +409,54 @@ impl Witness {
     /// the placement in [`Witness::insert_batch`], which does the rest). The
     /// result stays in E_k.
     /// `acc` is a zeroed scratch of at least the part's columns (left zeroed).
-    pub(super) fn prereduce(&self, v: &Row, k: u16, p: u64, acc: &mut [u64]) -> (Row, u64) {
+    pub(super) fn prereduce<C: Coef>(
+        &self,
+        v: &Row,
+        k: u16,
+        p: u64,
+        acc: &mut [C::Acc],
+    ) -> (Row, u64) {
         let mut ops = 0u64;
         let Some(&(first, _)) = v.first() else {
             return (Vec::new(), 0);
         };
-        let p2 = p * p;
+        let p2 = C::acc_from_u64(p * p);
+        let zero = C::Acc::default();
         let mut hi = 0usize;
         for &(j, x) in v {
-            acc[j as usize] = u64::from(x);
+            acc[j as usize] = C::acc_from_u64(u64::from(x));
             hi = hi.max(j as usize);
         }
         let mut j = first as usize;
         loop {
-            while j <= hi && acc[j].is_multiple_of(p) {
-                acc[j] = 0;
+            while j <= hi && C::acc_to_u64(acc[j]).is_multiple_of(p) {
+                acc[j] = zero;
                 j += 1;
             }
             if j > hi {
                 return (Vec::new(), ops);
             }
-            let x = acc[j] % p;
+            let x = C::acc_to_u64(acc[j]) % p;
             let ri = self.pivot[j];
             if ri == NONE || self.label[ri as usize] > k {
                 let mut r: Row = Vec::new();
                 for (jj, a) in acc.iter_mut().enumerate().take(hi + 1).skip(j) {
-                    let y = std::mem::take(a) % p;
+                    let y = C::acc_to_u64(std::mem::take(a)) % p;
                     if y != 0 {
                         r.push((jj as u32, y as u32));
                     }
                 }
                 return (r, ops);
             }
-            let nf = p - x;
+            let nf = C::acc_from_u64(p - x);
             let row = &self.rows[ri as usize];
             for &(c, y) in row {
                 let a = &mut acc[c as usize];
-                *a += nf * u64::from(y);
-                if *a >= p2 {
-                    *a -= p2;
-                }
+                *a = C::lazy_add(*a, nf, C::from_u32(y), p2);
                 hi = hi.max(c as usize);
             }
             ops += row.len() as u64;
-            acc[j] = 0;
+            acc[j] = zero;
         }
     }
 
@@ -448,11 +469,11 @@ impl Witness {
     /// Every placement keeps the witness invariant (W) of PROOF.md §2.3: a
     /// row placed at column ℓ with label k is a combination of inserted
     /// vectors of label ≤ k with lead ℓ.
-    fn insert_batch(
+    fn insert_batch<C: Coef>(
         &mut self,
         mut cands: Vec<(u16, Row)>,
         p: u64,
-        pool: &Pool,
+        pool: &Pool<C>,
         set: &mut impl FnMut(u32, u16),
     ) -> (u64, u64) {
         let (mut ops, mut rounds) = (0u64, 0u64);
@@ -463,7 +484,7 @@ impl Witness {
                 .par_iter()
                 .with_max_len(4)
                 .map(|(k, v)| {
-                    let (r, o) = pool.with(|sc| me.prereduce(v, *k, p, &mut sc.acc));
+                    let (r, o) = pool.with(|sc| me.prereduce::<C>(v, *k, p, &mut sc.acc));
                     (*k, r, o)
                 })
                 .collect();
@@ -532,7 +553,7 @@ fn cover_hist(cover: &[Vec<u16>], space: &Space, c: u32, kappa: &[u16]) -> Vec<u
     h
 }
 
-fn rank_by_deg(ech: &[Echelon], space: &Space, c: u32) -> Vec<u64> {
+fn rank_by_deg<C: Coef>(ech: &[Echelon<C>], space: &Space, c: u32) -> Vec<u64> {
     let mut r = vec![0u64; c as usize + 1];
     for (e, part) in ech.iter().zip(&space.parts) {
         for (col, &pv) in e.pivot.iter().enumerate() {
@@ -581,15 +602,16 @@ fn covered(cover: &[Vec<u16>], part: u8, lead: u32, kb: u16, fault: u8) -> bool 
     *x != NO_COVER && (*x < kb || (fault == 6 && *x == kb) || fault == 8)
 }
 
-struct Scratch {
-    acc: Vec<u64>,
+struct Scratch<C: Coef> {
+    acc: Vec<C::Acc>,
     bm: Vec<u64>,
 }
 
 #[derive(Clone, Copy)]
-struct Ctx {
+struct Ctx<C: Coef> {
     p: u64,
-    p2: u64,
+    /// `p²` as an accumulator value (`p² − 1` under fault 2).
+    p2: C::Acc,
     barrett_m: u64,
     simd: Simd,
     bitmap: bool,
@@ -609,14 +631,14 @@ struct Red {
     sparse_terms: u64,
 }
 
-impl Echelon {
+impl<C: Coef> Echelon<C> {
     /// An empty echelon of `n` columns (the identity epoch).
     fn new(n: usize) -> Self {
         Self::with_epoch(vec![NONE; n], Vec::new(), (0..n as u32).collect())
     }
 
     /// An echelon from its checkpointed parts (`of_col` rebuilt).
-    pub(super) fn with_epoch(pivot: Vec<u32>, rows: Vec<RowS>, np_cols: Vec<u32>) -> Self {
+    pub(super) fn with_epoch(pivot: Vec<u32>, rows: Vec<RowS<C>>, np_cols: Vec<u32>) -> Self {
         let mut of_col = vec![NONE; pivot.len()];
         for (j, &c) in np_cols.iter().enumerate() {
             of_col[c as usize] = j as u32;
@@ -637,18 +659,18 @@ impl Echelon {
 
     /// The tail of a stored row (after its leading column), in the part's
     /// columns, ascending.
-    fn tail_full(&self, row: &RowS) -> Row {
+    fn tail_full(&self, row: &RowS<C>) -> Row {
         match row {
             RowS::Sparse(r) => r[1..]
                 .iter()
-                .map(|&(j, x)| (self.np_cols[j as usize], x))
+                .map(|&(j, x)| (self.np_cols[j as usize], x.to_u32()))
                 .collect(),
             RowS::Dense { lead, v, nnz } => {
                 let s = self.np_start(*lead);
                 let mut t = Vec::with_capacity(*nnz as usize);
                 for (i, &x) in v[1..].iter().enumerate() {
-                    if x != 0 {
-                        t.push((self.np_cols[s + i], x));
+                    if !x.is_zero() {
+                        t.push((self.np_cols[s + i], x.to_u32()));
                     }
                 }
                 t
@@ -665,25 +687,36 @@ impl Echelon {
         out
     }
 
+    /// [`Echelon::row_full`] as a sparse stored row of the identity epoch
+    /// (every column an epoch column), for [`verify_closed`].
+    fn row_full_stored(&self, ri: usize) -> RowS<C> {
+        RowS::Sparse(
+            self.row_full(ri)
+                .into_iter()
+                .map(|(c, x)| (c, C::from_u32(x)))
+                .collect(),
+        )
+    }
+
     /// A monic row in the part's columns whose tail has no pivot column of
     /// the epoch, as a sparse stored row.
-    fn to_epoch(&self, r: &[(u32, u32)]) -> RowS {
-        let mut v: Row = Vec::with_capacity(r.len());
-        v.push(r[0]);
+    fn to_epoch(&self, r: &[(u32, u32)]) -> RowS<C> {
+        let mut v: Vec<(u32, C)> = Vec::with_capacity(r.len());
+        v.push((r[0].0, C::from_u32(r[0].1)));
         for &(c, x) in &r[1..] {
             let j = self.of_col[c as usize];
             assert!(
                 j != NONE,
                 "hky_fp_tower_fast2: a tail meets a pivot of the epoch"
             );
-            v.push((j, x));
+            v.push((j, C::from_u32(x)));
         }
         RowS::Sparse(v)
     }
 
     /// Storage form of a sparse stored row (dense when
     /// `nnz · den > span · num`, `span` the epoch columns from the lead on).
-    fn densify(&self, row: RowS, num: usize, den: usize) -> RowS {
+    fn densify(&self, row: RowS<C>, num: usize, den: usize) -> RowS<C> {
         let RowS::Sparse(r) = row else {
             return row;
         };
@@ -692,8 +725,8 @@ impl Echelon {
         let m = self.np_cols.len();
         let span = 1 + m - s;
         if r.len() * den > span * num {
-            let mut v = vec![0u32; span];
-            v[0] = 1;
+            let mut v = vec![C::default(); span];
+            v[0] = C::from_u32(1);
             for &(j, x) in &r[1..] {
                 v[1 + j as usize - s] = x;
             }
@@ -728,14 +761,14 @@ impl Echelon {
         let start_new = |lead: u32| np_new.partition_point(|&c| c <= lead);
         let start_old = |lead: u32| old.partition_point(|&c| c <= lead);
         let rows = std::mem::take(&mut self.rows);
-        let rows: Vec<RowS> = rows
+        let rows: Vec<RowS<C>> = rows
             .into_par_iter()
             .with_min_len(64)
             .map(|row| {
                 let lead = lead_of(&row);
-                let mut t: Row = Vec::with_capacity(row.nnz());
-                t.push((lead, 1));
-                let mut put = |j: usize, x: u32| {
+                let mut t: Vec<(u32, C)> = Vec::with_capacity(row.nnz());
+                t.push((lead, C::from_u32(1)));
+                let mut put = |j: usize, x: C| {
                     let nj = remap[j];
                     assert!(
                         nj != NONE,
@@ -752,7 +785,7 @@ impl Echelon {
                     RowS::Dense { v, .. } => {
                         let s = start_old(lead);
                         for (i, &x) in v[1..].iter().enumerate() {
-                            if x != 0 {
+                            if !x.is_zero() {
                                 put(s + i, x);
                             }
                         }
@@ -765,8 +798,8 @@ impl Echelon {
                 let s = start_new(lead);
                 let span = 1 + m_new - s;
                 if t.len() * den > span * num {
-                    let mut v = vec![0u32; span];
-                    v[0] = 1;
+                    let mut v = vec![C::default(); span];
+                    v[0] = C::from_u32(1);
                     for &(j, x) in &t[1..] {
                         v[1 + j as usize - s] = x;
                     }
@@ -794,10 +827,10 @@ impl Echelon {
     #[inline]
     fn apply(
         &self,
-        cx: &Ctx,
-        row: &RowS,
-        f: u64,
-        acc: &mut [u64],
+        cx: &Ctx<C>,
+        row: &RowS<C>,
+        f: C::Acc,
+        acc: &mut [C::Acc],
         bm: &mut [u64],
         mark: bool,
         red: &mut Red,
@@ -809,15 +842,13 @@ impl Echelon {
                 if mark {
                     for &(j, x) in &r[1..] {
                         let i = j as usize;
-                        let t = acc[i] + f * u64::from(x);
-                        acc[i] = t.min(t.wrapping_sub(p2));
+                        acc[i] = C::lazy_add(acc[i], f, x, p2);
                         bm[i >> 6] |= 1u64 << (j & 63);
                     }
                 } else {
                     for &(j, x) in &r[1..] {
                         let i = j as usize;
-                        let t = acc[i] + f * u64::from(x);
-                        acc[i] = t.min(t.wrapping_sub(p2));
+                        acc[i] = C::lazy_add(acc[i], f, x, p2);
                     }
                 }
                 if r.len() > 1 {
@@ -830,7 +861,7 @@ impl Echelon {
                 let s = self.np_start(*lead);
                 red.dense_words += (v.len() - 1) as u64;
                 if v.len() > 1 {
-                    axpy_dense(cx.simd, &mut acc[s..s + v.len() - 1], &v[1..], f, p2);
+                    C::axpy_dense(cx.simd, &mut acc[s..s + v.len() - 1], &v[1..], f, p2);
                     s + v.len() - 2
                 } else {
                     0
@@ -851,7 +882,13 @@ impl Echelon {
     /// then a scan. The result is the unique vector of `r + span(rows)` that
     /// is zero at every pivot column, as before; the rows subtracted and
     /// their factors are the same, so the multiply-adds are counted alike.
-    fn eliminate(&self, cx: &Ctx, r: &[(u32, u32)], s: &mut Scratch, out: &mut Row) -> Red {
+    fn eliminate(
+        &self,
+        cx: &Ctx<C>,
+        r: &[(u32, u32)],
+        s: &mut Scratch<C>,
+        out: &mut Row,
+    ) -> Red {
         let (p, bm_) = (cx.p, cx.barrett_m);
         let m = self.np_cols.len();
         let mut red = Red::default();
@@ -860,6 +897,7 @@ impl Echelon {
         }
         let acc = &mut s.acc[..m];
         let bm = &mut s.bm;
+        let zero = C::Acc::default();
         // first epoch index touched, and the shape of phase 0
         let mut first = usize::MAX;
         let mut last = 0usize;
@@ -910,7 +948,7 @@ impl Echelon {
         for &(col, x) in r {
             let j = self.of_col[col as usize];
             if j != NONE {
-                acc[j as usize] = u64::from(x);
+                acc[j as usize] = C::acc_from_u64(u64::from(x));
                 if marking {
                     bm[j as usize >> 6] |= 1u64 << (j & 63);
                 }
@@ -932,7 +970,7 @@ impl Echelon {
                 if matches!(row, RowS::Dense { .. }) {
                     marking = false;
                 }
-                let l = self.apply(cx, row, p - v, acc, bm, marking, &mut red);
+                let l = self.apply(cx, row, C::acc_from_u64(p - v), acc, bm, marking, &mut red);
                 last = last.max(l);
                 if marking && red.ops > budget {
                     marking = false;
@@ -956,11 +994,11 @@ impl Echelon {
                 ci = (w << 6) | word.trailing_zeros() as usize;
                 bm[w] = word & (word - 1);
                 let raw = acc[ci];
-                if raw == 0 {
+                if C::acc_is_zero(raw) {
                     continue;
                 }
-                acc[ci] = 0;
-                let v = barrett(raw, p, bm_);
+                acc[ci] = zero;
+                let v = C::mod_p(raw, p, bm_);
                 if v == 0 {
                     continue;
                 }
@@ -974,7 +1012,7 @@ impl Echelon {
                 red.nred += 1;
                 red.ops += row.nnz() as u64;
                 let dense = matches!(row, RowS::Dense { .. });
-                let l = self.apply(cx, row, p - v, acc, bm, !dense, &mut red);
+                let l = self.apply(cx, row, C::acc_from_u64(p - v), acc, bm, !dense, &mut red);
                 last = last.max(l);
                 if dense || red.ops > budget {
                     switched = true;
@@ -1006,22 +1044,23 @@ impl Echelon {
     /// there and appends the other terms (the part's columns) to `out`.
     fn scan(
         &self,
-        cx: &Ctx,
-        acc: &mut [u64],
+        cx: &Ctx<C>,
+        acc: &mut [C::Acc],
         mut ci: usize,
         mut last: usize,
         red: &mut Red,
         out: &mut Row,
     ) {
         let (p, bm_) = (cx.p, cx.barrett_m);
+        let zero = C::Acc::default();
         while ci <= last {
             let raw = acc[ci];
-            if raw == 0 {
+            if C::acc_is_zero(raw) {
                 ci += 1;
                 continue;
             }
-            acc[ci] = 0;
-            let v = barrett(raw, p, bm_);
+            acc[ci] = zero;
+            let v = C::mod_p(raw, p, bm_);
             if v == 0 {
                 ci += 1;
                 continue;
@@ -1036,7 +1075,7 @@ impl Echelon {
             let row = &self.rows[piv as usize];
             red.nred += 1;
             red.ops += row.nnz() as u64;
-            let l = self.apply(cx, row, p - v, acc, &mut [], false, red);
+            let l = self.apply(cx, row, C::acc_from_u64(p - v), acc, &mut [], false, red);
             last = last.max(l);
             ci += 1;
         }
@@ -1044,7 +1083,7 @@ impl Echelon {
 
     /// A row reduced against the echelon and made monic (empty if zero),
     /// in the part's columns.
-    fn reduce(&self, cx: &Ctx, r: &[(u32, u32)], s: &mut Scratch) -> (Row, Red) {
+    fn reduce(&self, cx: &Ctx<C>, r: &[(u32, u32)], s: &mut Scratch<C>) -> (Row, Red) {
         let mut out = Vec::new();
         let mut red = self.eliminate(cx, r, s, &mut out);
         red.ops += normalise(&mut out, cx.p);
@@ -1052,7 +1091,7 @@ impl Echelon {
     }
 
     /// Whether a stored row has a pivot column after its leading one.
-    fn tail_meets_pivot(&self, row: &RowS) -> bool {
+    fn tail_meets_pivot(&self, row: &RowS<C>) -> bool {
         match row {
             RowS::Sparse(r) => r[1..]
                 .iter()
@@ -1062,14 +1101,14 @@ impl Echelon {
                 v[1..]
                     .iter()
                     .zip(&self.np_cols[s..])
-                    .any(|(&x, &c)| x != 0 && self.pivot[c as usize] != NONE)
+                    .any(|(&x, &c)| !x.is_zero() && self.pivot[c as usize] != NONE)
             }
         }
     }
 
     /// A monic stored row with every pivot column of its tail eliminated,
     /// in the part's columns.
-    fn reduce_tail(&self, cx: &Ctx, row: &RowS, s: &mut Scratch) -> (Row, Red) {
+    fn reduce_tail(&self, cx: &Ctx<C>, row: &RowS<C>, s: &mut Scratch<C>) -> (Row, Red) {
         let tail = self.tail_full(row);
         let mut out: Row = Vec::with_capacity(row.nnz());
         out.push((lead_of(row), 1));
@@ -1078,7 +1117,7 @@ impl Echelon {
     }
 }
 
-fn lead_of(row: &RowS) -> u32 {
+fn lead_of<C>(row: &RowS<C>) -> u32 {
     match row {
         RowS::Sparse(r) => r[0].0,
         RowS::Dense { lead, .. } => *lead,
@@ -1115,23 +1154,23 @@ struct ItemOut {
     covers: Vec<(u8, u32, u16)>,
 }
 
-struct Pool(Vec<Mutex<Scratch>>);
+struct Pool<C: Coef>(Vec<Mutex<Scratch<C>>>);
 
-impl Pool {
+impl<C: Coef> Pool<C> {
     fn new(n: usize) -> Self {
         let k = rayon::current_num_threads() + 1;
         Pool(
             (0..k)
                 .map(|_| {
                     Mutex::new(Scratch {
-                        acc: vec![0u64; n],
+                        acc: vec![C::Acc::default(); n],
                         bm: vec![0u64; n / 64 + 2],
                     })
                 })
                 .collect(),
         )
     }
-    fn with<T>(&self, f: impl FnOnce(&mut Scratch) -> T) -> T {
+    fn with<T>(&self, f: impl FnOnce(&mut Scratch<C>) -> T) -> T {
         let i = rayon::current_thread_index().map_or(self.0.len() - 1, |i| i % (self.0.len() - 1));
         let mut g = self.0[i].lock().unwrap_or_else(|e| e.into_inner());
         f(&mut g)
@@ -1140,14 +1179,19 @@ impl Pool {
 
 /// A raw pointer that parallel sections share; every use writes a range no
 /// other task writes (see [`reduce_products`]).
-#[derive(Clone, Copy)]
-struct SharedMut(*mut u64);
+struct SharedMut<A>(*mut A);
+impl<A> Clone for SharedMut<A> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+impl<A> Copy for SharedMut<A> {}
 // SAFETY: the tasks that receive a copy write disjoint index ranges.
-unsafe impl Send for SharedMut {}
-unsafe impl Sync for SharedMut {}
-impl SharedMut {
+unsafe impl<A> Send for SharedMut<A> {}
+unsafe impl<A> Sync for SharedMut<A> {}
+impl<A> SharedMut<A> {
     #[inline(always)]
-    fn ptr(self) -> *mut u64 {
+    fn ptr(self) -> *mut A {
         self.0
     }
 }
@@ -1195,7 +1239,7 @@ fn prefetch_segment(ptr: *const u8, bytes: usize) {
 /// The segment of a stored row's tail that lies in epoch indices
 /// `[j0, j1)`, as a byte range for [`prefetch_segment`] (`None` if empty).
 #[inline]
-fn segment_bytes(e: &Echelon, row: &RowS, j0: usize, j1: usize) -> Option<(*const u8, usize)> {
+fn segment_bytes<C: Coef>(e: &Echelon<C>, row: &RowS<C>, j0: usize, j1: usize) -> Option<(*const u8, usize)> {
     match row {
         RowS::Sparse(rr) => {
             let tail = &rr[1..];
@@ -1264,10 +1308,10 @@ struct CascadeAcc {
 ///
 /// Tasks of (D) write disjoint products; tasks of (C) write one product
 /// each; tiles are sequential, so a tile's writes never overlap.
-fn cascade_tiled(
-    e: &Echelon,
-    cx: &Ctx,
-    base: SharedMut,
+fn cascade_tiled<C: Coef>(
+    e: &Echelon<C>,
+    cx: &Ctx<C>,
+    base: SharedMut<C::Acc>,
     accs: &mut [CascadeAcc],
     tile_bytes: usize,
 ) -> (u64, u64) {
@@ -1305,7 +1349,7 @@ fn cascade_tiled(
         })
         .collect();
     // Tail range of a stored row in epoch indices (inclusive), or None.
-    let tail_range = |row: &RowS| -> Option<(usize, usize)> {
+    let tail_range = |row: &RowS<C>| -> Option<(usize, usize)> {
         match row {
             RowS::Sparse(rr) if rr.len() > 1 => {
                 Some((rr[1].0 as usize, rr[rr.len() - 1].0 as usize))
@@ -1361,8 +1405,7 @@ fn cascade_tiled(
                                 // tile, and k is in this task's chunk.
                                 unsafe {
                                     let a = base.ptr().add(o + j as usize);
-                                    let t = *a + f * u64::from(x);
-                                    *a = t.min(t.wrapping_sub(p2));
+                                    *a = C::lazy_add(*a, C::acc_from_u64(f), x, p2);
                                 }
                             }
                             i = next;
@@ -1387,7 +1430,7 @@ fn cascade_tiled(
                             let dst = unsafe {
                                 std::slice::from_raw_parts_mut(base.ptr().add(o + a), j1 - a)
                             };
-                            axpy_dense(cx.simd, dst, src, f, p2);
+                            C::axpy_dense(cx.simd, dst, src, C::acc_from_u64(f), p2);
                             i = next;
                         }
                     }
@@ -1410,12 +1453,12 @@ fn cascade_tiled(
                 let mut ci = acc.first.max(j0);
                 while ci < j1 && ci <= acc.last {
                     let raw = a[ci];
-                    if raw == 0 {
+                    if C::acc_is_zero(raw) {
                         ci += 1;
                         continue;
                     }
-                    a[ci] = 0;
-                    let v = barrett(raw, p, bm_);
+                    a[ci] = C::Acc::default();
+                    let v = C::mod_p(raw, p, bm_);
                     if v == 0 {
                         ci += 1;
                         continue;
@@ -1438,8 +1481,7 @@ fn cascade_tiled(
                             let b = tail.partition_point(|t| (t.0 as usize) < j1);
                             acc.red.sparse_terms += b as u64;
                             for &(j, x) in &tail[..b] {
-                                let t = a[j as usize] + f * u64::from(x);
-                                a[j as usize] = t.min(t.wrapping_sub(p2));
+                                a[j as usize] = C::lazy_add(a[j as usize], C::acc_from_u64(f), x, p2);
                             }
                         }
                         RowS::Dense { lead, v, .. } => {
@@ -1447,7 +1489,7 @@ fn cascade_tiled(
                             if s < j1 && v.len() > 1 {
                                 let b = (j1 - s).min(v.len() - 1);
                                 acc.red.dense_words += b as u64;
-                                axpy_dense(cx.simd, &mut a[s..s + b], &v[1..1 + b], f, p2);
+                                C::axpy_dense(cx.simd, &mut a[s..s + b], &v[1..1 + b], C::acc_from_u64(f), p2);
                             }
                         }
                     }
@@ -1491,12 +1533,12 @@ fn cascade_tiled(
 /// as the per-row reductions of one parallel block are. Returns, per row,
 /// the reduced monic row in the part's columns and its counts. Falls back
 /// to the per-row path when the chunk's accumulators exceed `max_words`.
-fn reduce_tails_tiled(
-    e: &Echelon,
-    cx: &Ctx,
+fn reduce_tails_tiled<C: Coef>(
+    e: &Echelon<C>,
+    cx: &Ctx<C>,
     rows: &[u32],
-    pool: &Pool,
-    buf: &mut Vec<u64>,
+    pool: &Pool<C>,
+    buf: &mut Vec<C::Acc>,
     opts: &Fast2Options,
 ) -> Vec<(Row, Red)> {
     let m = e.np_cols.len();
@@ -1509,7 +1551,7 @@ fn reduce_tails_tiled(
             .collect();
     }
     if buf.len() < total {
-        buf.resize(total, 0);
+        buf.resize(total, C::Acc::default());
     }
     let base = SharedMut(buf.as_mut_ptr());
     let mut accs: Vec<CascadeAcc> = rows
@@ -1524,7 +1566,7 @@ fn reduce_tails_tiled(
             match row {
                 RowS::Sparse(r) => {
                     for &(j, x) in &r[1..] {
-                        acc[j as usize] = u64::from(x);
+                        acc[j as usize] = C::acc_from_u64(u64::from(x.to_u32()));
                         first = first.min(j as usize);
                         last = last.max(j as usize);
                     }
@@ -1532,8 +1574,8 @@ fn reduce_tails_tiled(
                 RowS::Dense { lead, v, .. } => {
                     let s = e.np_start(*lead);
                     for (i, &x) in v[1..].iter().enumerate() {
-                        if x != 0 {
-                            acc[s + i] = u64::from(x);
+                        if !x.is_zero() {
+                            acc[s + i] = C::acc_from_u64(u64::from(x.to_u32()));
                             first = first.min(s + i);
                             last = last.max(s + i);
                         }
@@ -1569,12 +1611,12 @@ fn reduce_tails_tiled(
 /// subtracts it from every product that needs it, so a stored row is read
 /// once per batch instead of once per product. The cascade then runs per
 /// product. Otherwise every product is reduced alone.
-fn reduce_products(
-    ech: &[Echelon],
-    cx: &Ctx,
+fn reduce_products<C: Coef>(
+    ech: &[Echelon<C>],
+    cx: &Ctx<C>,
     prods: &[(u8, Row)],
-    pool: &Pool,
-    sweep: &mut Vec<u64>,
+    pool: &Pool<C>,
+    sweep: &mut Vec<C::Acc>,
     opts: &Fast2Options,
     timers: &mut RpStats,
 ) -> (Vec<(Row, Red)>, bool) {
@@ -1652,7 +1694,7 @@ fn reduce_products(
         return (r, false);
     }
     if sweep.len() < total {
-        sweep.resize(total, 0);
+        sweep.resize(total, C::Acc::default());
     }
     let base = SharedMut(sweep.as_mut_ptr());
     // The rows' own epoch terms (each product writes its own range).
@@ -1662,15 +1704,15 @@ fn reduce_products(
             let j = e.of_col[col as usize];
             if j != NONE {
                 // SAFETY: [o, o + m_q) belongs to this product alone.
-                unsafe { *base.ptr().add(o + j as usize) = u64::from(x) };
+                unsafe { *base.ptr().add(o + j as usize) = C::acc_from_u64(u64::from(x)) };
             }
         }
     });
     // Runs: every (row, product, factor) of a part, by row.
-    let mut runs: Vec<Vec<(u32, u32, u64)>> = vec![Vec::new(); n_parts];
+    let mut runs: Vec<Vec<(u32, u32, C::Acc)>> = vec![Vec::new(); n_parts];
     for (k, ((q, _), pl)) in prods.iter().zip(&plans).enumerate() {
         for &(row, f) in &pl.core {
-            runs[*q as usize].push((row, k as u32, f));
+            runs[*q as usize].push((row, k as u32, C::acc_from_u64(f)));
         }
     }
     for r in runs.iter_mut() {
@@ -1775,8 +1817,7 @@ fn reduce_products(
                             // which only this task writes.
                             unsafe {
                                 let a = base.ptr().add(o + j as usize);
-                                let t = *a + f * u64::from(x);
-                                *a = t.min(t.wrapping_sub(p2));
+                                *a = C::lazy_add(*a, f, x, p2);
                             }
                         }
                     }
@@ -1799,7 +1840,7 @@ fn reduce_products(
                         // of product k.
                         let dst =
                             unsafe { std::slice::from_raw_parts_mut(base.ptr().add(o + a), b - a) };
-                        axpy_dense(cx.simd, dst, src, f, p2);
+                        C::axpy_dense(cx.simd, dst, src, f, p2);
                     }
                 }
             }
@@ -1914,22 +1955,22 @@ fn reduce_products(
 /// change the copy was reduced row by row, sparse and scalar, against the
 /// unreduced echelon, and the check took twice the closure's time.
 /// Returns (reductions, how many were not 0, multiply-adds, reducer rows).
-fn verify_closed(
+fn verify_closed<C: Coef>(
     space: &Space,
-    ech: &[Echelon],
-    cx: &Ctx,
+    ech: &[Echelon<C>],
+    cx: &Ctx<C>,
     c: u32,
     nv: usize,
     gens: &[(u8, Row)],
-    pool: &Pool,
+    pool: &Pool<C>,
     opts: &Fast2Options,
 ) -> (u64, u64, u64, u64) {
-    let mut full: Vec<Echelon> = ech
+    let mut full: Vec<Echelon<C>> = ech
         .iter()
         .map(|e| {
-            let rows: Vec<RowS> = (0..e.rows.len())
+            let rows: Vec<RowS<C>> = (0..e.rows.len())
                 .into_par_iter()
-                .map(|ri| RowS::Sparse(e.row_full(ri)))
+                .map(|ri| e.row_full_stored(ri))
                 .collect();
             let mut f = Echelon::new(e.pivot.len());
             f.pivot = e.pivot.clone();
@@ -1952,14 +1993,15 @@ fn verify_closed(
         order.sort_unstable_by_key(|&i| std::cmp::Reverse(lead_of(&e.rows[i as usize])));
         for chunk in order.chunks(opts.interreduce_block.max(1)) {
             let e_ref = &*e;
-            let new: Vec<Option<(RowS, Red)>> = chunk
+            let new: Vec<Option<(RowS<C>, Red)>> = chunk
                 .par_iter()
                 .with_max_len(1)
                 .map(|&ri| {
                     let row = &e_ref.rows[ri as usize];
                     e_ref.tail_meets_pivot(row).then(|| {
                         let (r, rd) = pool.with(|s| e_ref.reduce_tail(&cx, row, s));
-                        (RowS::Sparse(r), rd)
+                        // `full` is the identity epoch: `to_epoch` only widens
+                        (e_ref.to_epoch(&r), rd)
                     })
                 })
                 .collect();
@@ -1976,9 +2018,9 @@ fn verify_closed(
         e.new_epoch(dense.0, dense.1, 0);
     }
     let full = &full;
-    let mut sweep: Vec<u64> = Vec::new();
+    let mut sweep: Vec<C::Acc> = Vec::new();
     let mut bad = 0u64;
-    let mut run = |prods: &[(u8, Row)], sweep: &mut Vec<u64>| {
+    let mut run = |prods: &[(u8, Row)], sweep: &mut Vec<C::Acc>| {
         let mut timers = RpStats::default();
         let (done, _) = reduce_products(full, &cx, prods, pool, sweep, opts, &mut timers);
         for (red, rd) in done {
@@ -2033,7 +2075,7 @@ fn verify_closed(
                     for (col, x) in e.row_full(ri as usize) {
                         let i = col as usize;
                         let t = acc[i] + lam * u64::from(x);
-                        acc[i] = t.min(t.wrapping_sub(cx.p2));
+                        acc[i] = t.min(t.wrapping_sub(p * p));
                     }
                 }
                 let h: Row = acc
@@ -2084,8 +2126,26 @@ fn verify_closed(
     (done, bad, ops, nred)
 }
 
-/// `V_{F,c}` with the instrument of `opts`.
+/// `V_{F,c}` with the instrument of `opts`. The coefficient width is
+/// chosen here from `opts.elem` and `p` (`hky_coef`); the two widths run
+/// the same code ([`closure_fast2_with`]) and give the same result, counts
+/// and rows.
 pub fn closure_fast2(
+    ring: &HkyRing,
+    gens: &[NfPoly],
+    c: u32,
+    limits: &HkyLimits,
+    opts: &Fast2Options,
+) -> (Closure, Fast2Stats) {
+    assert!(ring.p < 1 << 31, "hky_fp_tower_fast2: p < 2^31");
+    match opts.elem.resolve(ring.p) {
+        "u16" => closure_fast2_with::<u16>(ring, gens, c, limits, opts),
+        _ => closure_fast2_with::<u32>(ring, gens, c, limits, opts),
+    }
+}
+
+/// [`closure_fast2`] with coefficients of width `C`.
+fn closure_fast2_with<C: Coef>(
     ring: &HkyRing,
     gens: &[NfPoly],
     c: u32,
@@ -2095,11 +2155,18 @@ pub fn closure_fast2(
     let started = Instant::now();
     let p = ring.p;
     assert!(p < 1 << 31, "hky_fp_tower_fast2: p < 2^31");
+    assert!(
+        p <= C::MAX_P,
+        "hky_fp_tower_fast2: p = {p} exceeds the {} path's bound {}",
+        C::NAME,
+        C::MAX_P
+    );
     let n_cols = count_monomials(ring.n_tower(), ring.n_free, c);
     let mut stats = Fast2Stats {
         symmetry: "off".into(),
         threads: rayon::current_num_threads(),
         skip_on: opts.skip,
+        elem: C::NAME,
         ..Fast2Stats::default()
     };
     let censored = |why: &str, rows: u64, entries: u64, stats: Fast2Stats| {
@@ -2147,9 +2214,9 @@ pub fn closure_fast2(
         Simd::Avx2 => "avx2",
         Simd::Avx512 => "avx512",
     };
-    let cx = Ctx {
+    let cx = Ctx::<C> {
         p,
-        p2: if opts.fault == 2 { p * p - 1 } else { p * p },
+        p2: C::acc_from_u64(if opts.fault == 2 { p * p - 1 } else { p * p }),
         barrett_m: (u128::from(u64::MAX) / u128::from(p)) as u64,
         simd,
         bitmap: opts.bitmap,
@@ -2158,7 +2225,7 @@ pub fn closure_fast2(
     let applies = |v: usize| space.applies(v) && !(opts.fault == 1 && v == 0);
     let max_n = space.parts.iter().map(|q| q.keys.len()).max().unwrap_or(0);
     let one_col = (space.parts[0].keys.len() - 1) as u32;
-    let mut ech: Vec<Echelon> = space
+    let mut ech: Vec<Echelon<C>> = space
         .parts
         .iter()
         .map(|q| Echelon::new(q.keys.len()))
@@ -2176,7 +2243,7 @@ pub fn closure_fast2(
             }
         }
     }
-    let pool = Pool::new(max_n);
+    let pool = Pool::<C>::new(max_n);
     // PROOF.md: the order κ of the variables whose products are formed
     let kappa: Vec<u16> = {
         let reps: Vec<usize> = (0..nv).filter(|&v| applies(v)).collect();
@@ -2204,7 +2271,7 @@ pub fn closure_fast2(
         .collect();
     stats.ops_by_src = vec![0; 32];
     stats.prods_by_src = vec![0; 32];
-    let mut sweep_buf: Vec<u64> = Vec::new();
+    let mut sweep_buf: Vec<C::Acc> = Vec::new();
     let mut trace = opts.trace.as_ref().map(|path| {
         std::io::BufWriter::new(
             std::fs::OpenOptions::new()
@@ -2230,7 +2297,7 @@ pub fn closure_fast2(
     let mut elapsed_before_s = 0.0f64;
     let mut io_report = crate::cryptanalysis::hky_closure_io::IoReport::default();
     if let Some(st) =
-        crate::cryptanalysis::hky_closure_io::try_resume(&opts.io, &io_fp, &space, opts.skip)
+        crate::cryptanalysis::hky_closure_io::try_resume::<C>(&opts.io, &io_fp, &space, opts.skip)
     {
         (ech, queue, rows_reduced, contains_one) =
             (st.ech, st.queue, st.rows_reduced, st.contains_one);
@@ -2246,6 +2313,7 @@ pub fn closure_fast2(
             part_cols: here.part_cols,
             threads: here.threads,
             simd: here.simd,
+            elem: here.elem,
             skip_on: here.skip_on,
             ops_by_src: here.ops_by_src,
             prods_by_src: here.prods_by_src,
@@ -2612,7 +2680,7 @@ pub fn closure_fast2(
         // Finalise the inserted rows: storage form, queue, counts.
         let ts = Instant::now();
         // storage forms in parallel (a dense form is as long as the epoch)
-        let taken: Vec<RowS> = inserted
+        let taken: Vec<RowS<C>> = inserted
             .iter()
             .map(|&(q, ri)| {
                 std::mem::replace(
@@ -2622,7 +2690,7 @@ pub fn closure_fast2(
             })
             .collect();
         let ech_ref = &ech;
-        let forms: Vec<RowS> = taken
+        let forms: Vec<RowS<C>> = taken
             .into_par_iter()
             .zip(inserted.par_iter())
             .with_max_len(16)
@@ -2864,7 +2932,7 @@ pub fn closure_fast2(
                         .filter(|&ri| e_ref.tail_meets_pivot(&e_ref.rows[ri as usize]))
                         .collect();
                     let reduced = reduce_tails_tiled(e_ref, &cx, &todo, &pool, &mut sweep_buf, opts);
-                    let new: Vec<(RowS, Red)> = reduced
+                    let new: Vec<(RowS<C>, Red)> = reduced
                         .into_par_iter()
                         .map(|(mut r, rd)| {
                             if opts.fault == 3 && r.len() > 1 {
@@ -3006,11 +3074,11 @@ pub fn closure_fast2(
         .iter()
         .flat_map(|e| &e.rows)
         .map(|r| match r {
-            RowS::Sparse(v) => 8 * v.len() as u64,
-            RowS::Dense { v, .. } => 4 * v.len() as u64,
+            RowS::Sparse(v) => C::TERM_BYTES * v.len() as u64,
+            RowS::Dense { v, .. } => C::WORD_BYTES * v.len() as u64,
         })
         .sum();
-    stats.sweep_bytes = 8 * sweep_buf.len() as u64;
+    stats.sweep_bytes = C::ACC_BYTES * sweep_buf.len() as u64;
     let entries: u64 = ech
         .iter()
         .flat_map(|e| &e.rows)
@@ -3275,6 +3343,7 @@ mod tests {
                                     skip_witness_max: (block % 3) as u16,
                                     trace: None,
                                     io: Default::default(),
+                                    elem: Elem::Auto,
                                 };
                                 out.push((format!("{o:?}"), o));
                             }
@@ -3672,5 +3741,319 @@ mod opt_tests {
         }
         assert!(skipped > 0, "the criterion must skip something");
         assert!(fault_seen, "fault 8 must be detected");
+    }
+}
+
+#[cfg(test)]
+mod elem_tests {
+    //! `hky_coef`: the 16-bit element path (`u16` coefficients, `u32`
+    //! accumulators, `p ≤ 46340`) does what the 32-bit path does: same
+    //! profiles, ranks, `contains_one`, counts, and the same echelon basis
+    //! (the exported `hky.basis/v1` files are byte-identical), and a
+    //! checkpoint of either width resumes on the other.
+    use super::*;
+    use crate::cryptanalysis::f4_fp_tower::SquareRule;
+    use crate::cryptanalysis::hky_closure_io::IoOptions;
+    use crate::cryptanalysis::hky_fp_tower::fall_degrees;
+    use crate::cryptanalysis::hky_fp_tower_fast::swap_first_two_blocks;
+
+    /// 7681 (the paper's small prime) and the largest prime of the path.
+    const PRIMES: [u64; 2] = [7681, 46337];
+
+    fn kummer(p: u64, t: usize, top: u64) -> HkyRing {
+        let mut rules = Vec::new();
+        for b in 0..2 {
+            for j in 0..t {
+                let last = j + 1 == t;
+                rules.push(SquareRule {
+                    next: (!last).then_some((b * t + j + 1) as u8),
+                    a: 0,
+                    b: u64::from(!last),
+                    c: 0,
+                    d: if last { top } else { 0 },
+                });
+            }
+        }
+        HkyRing::new(p, rules, 0)
+    }
+
+    fn gen(ring: &HkyRing, t: usize, k: u64) -> NfPoly {
+        let n = ring.n_vars();
+        let e = |pairs: &[(usize, u32)]| {
+            let mut v = vec![0u32; n];
+            for &(i, x) in pairs {
+                v[i] = x;
+            }
+            v
+        };
+        ring.from_raw(&[
+            (e(&[(0, 2), (t, 2)]), 1),
+            (e(&[(0, 1), (1, 1), (t, 1), (t + 1, 1)]), 7),
+            (e(&[(0, 1), (t, 1)]), 17 + k),
+            (e(&[(0, 2)]), 5),
+            (e(&[(t, 2)]), 5),
+            (e(&[(1, 1)]), 11),
+            (e(&[(t + 1, 1)]), 11),
+            (e(&[(0, 1)]), 9 + k),
+            (e(&[(t, 1)]), 9 + k),
+            (e(&[]), 23 + 7 * k),
+        ])
+    }
+
+    /// Unit system (1 enters) or a consistent one (the root `(y0, p − y0)`
+    /// planted: 1 is in no closure).
+    fn system(p: u64, t: usize, planted: bool) -> (HkyRing, Vec<NfPoly>) {
+        let y0 = 1234 % p;
+        let mut top = y0;
+        for _ in 0..t {
+            top = top * top % p;
+        }
+        let ring = kummer(p, t, if planted { top } else { 3 });
+        let g = gen(&ring, t, 3);
+        if !planted {
+            return (ring, vec![g]);
+        }
+        let mut point = Vec::new();
+        for start in [y0, p - y0] {
+            let mut y = start;
+            for _ in 0..t {
+                point.push(y);
+                y = y * y % p;
+            }
+        }
+        let value = ring.eval(&g, &point);
+        let n = ring.n_vars();
+        let shifted: Vec<(Vec<u32>, u64)> = g
+            .iter()
+            .map(|&(m, _, x)| ((0..n).map(|j| (m >> j & 1) as u32).collect(), x))
+            .chain(std::iter::once((vec![0u32; n], (p - value) % p)))
+            .collect();
+        let h = ring.from_raw(&shifted);
+        assert_eq!(ring.eval(&h, &point), 0);
+        (ring, vec![h])
+    }
+
+    fn variants(t: usize) -> Vec<Fast2Options> {
+        let mut out = Vec::new();
+        for sym in [None, swap_first_two_blocks(t, 2)] {
+            for (ir, dense_den, skip, wit) in
+                [(0.0, 8, false, 0u8), (0.1, 2, false, 0), (0.1, 3, true, 1), (0.25, 8, true, 2)]
+            {
+                out.push(Fast2Options {
+                    symmetry: sym.clone(),
+                    interreduce: ir,
+                    interreduce_min: 4,
+                    interreduce_block: 3,
+                    dense_num: 1,
+                    dense_den,
+                    sweep_ratio: 0,
+                    sweep_tile_bytes: 64,
+                    skip,
+                    skip_witness: wit,
+                    verify_closed: true,
+                    ..Fast2Options::default()
+                });
+            }
+        }
+        out
+    }
+
+    fn same(a: &(Closure, Fast2Stats), b: &(Closure, Fast2Stats), tag: &str) {
+        assert_eq!(a.0.dims, b.0.dims, "{tag}");
+        assert_eq!(a.0.contains_one, b.0.contains_one, "{tag}");
+        assert_eq!(a.0.censored, b.0.censored, "{tag}");
+        assert_eq!(a.0.muladds, b.0.muladds, "{tag}");
+        assert_eq!(a.0.rows_reduced, b.0.rows_reduced, "{tag}");
+        assert_eq!(a.0.entries, b.0.entries, "{tag}");
+        for (x, y) in [
+            (a.1.zero, b.1.zero),
+            (a.1.reducers, b.1.reducers),
+            (a.1.products, b.1.products),
+            (a.1.dense_rows, b.1.dense_rows),
+            (a.1.sparse_rows, b.1.sparse_rows),
+            (a.1.stored_words, b.1.stored_words),
+            (a.1.peak_words, b.1.peak_words),
+            (a.1.verify_products, b.1.verify_products),
+            (a.1.verify_nonzero, b.1.verify_nonzero),
+            (a.1.skipped_items, b.1.skipped_items),
+        ] {
+            assert_eq!(x, y, "{tag}");
+        }
+        assert_eq!(a.1.part_rank, b.1.part_rank, "{tag}");
+    }
+
+    #[test]
+    fn u16_equals_u32_and_the_reference_on_small_primes() {
+        let limits = HkyLimits::default();
+        let (mut dense16, mut swept16) = (0u64, 0u64);
+        for p in PRIMES {
+            for t in [2usize, 3, 4] {
+                for planted in [false, true] {
+                    let (ring, gens) = system(p, t, planted);
+                    let reference = fall_degrees(&ring, &gens, 1, 5, &limits);
+                    for (i, o) in variants(t).into_iter().enumerate() {
+                        let o32 = Fast2Options {
+                            elem: Elem::U32,
+                            ..o.clone()
+                        };
+                        let o16 = Fast2Options {
+                            elem: Elem::U16,
+                            ..o.clone()
+                        };
+                        let auto = fall_degrees_fast2(&ring, &gens, 1, 5, &limits, &o);
+                        for (k, (x, y)) in reference.closures.iter().zip(&auto.closures).enumerate()
+                        {
+                            assert_eq!(x.dims, y.dims, "p {p} t {t} planted {planted} v {i} c {k}");
+                            assert_eq!(x.contains_one, y.contains_one);
+                        }
+                        assert_eq!(reference.last_fall, auto.last_fall);
+                        for c in 3..=5 {
+                            let a = closure_fast2(&ring, &gens, c, &limits, &o32);
+                            let b = closure_fast2(&ring, &gens, c, &limits, &o16);
+                            assert_eq!(a.1.elem, "u32");
+                            assert_eq!(b.1.elem, "u16");
+                            same(&a, &b, &format!("p {p} t {t} planted {planted} v {i} c {c}"));
+                            dense16 += b.1.dense_rows;
+                            swept16 += b.1.swept_batches;
+                            if planted && c == 5 {
+                                assert!(!b.0.contains_one);
+                                assert_eq!(b.1.verify_nonzero, 0);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        assert!(dense16 > 0 && swept16 > 0, "dense rows and the sweep must run on u16");
+    }
+
+    fn tmp(name: &str) -> std::path::PathBuf {
+        let d = std::env::temp_dir().join(format!("hky_elem_{}_{name}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    #[test]
+    fn u16_and_u32_export_the_same_basis() {
+        let limits = HkyLimits::default();
+        let dir = tmp("export");
+        let mut compared = 0;
+        for p in PRIMES {
+            for t in [3usize, 4] {
+                let (ring, gens) = system(p, t, true);
+                for (i, o) in variants(t).into_iter().enumerate() {
+                    for c in [4u32, 5] {
+                        let mut shas = Vec::new();
+                        let mut files = Vec::new();
+                        for (elem, name) in [(Elem::U32, "u32"), (Elem::U16, "u16")] {
+                            let path = dir.join(format!("{p}-{t}-{i}-{c}-{name}.basis"));
+                            let o = Fast2Options {
+                                elem,
+                                io: IoOptions {
+                                    export: Some(path.to_string_lossy().into_owned()),
+                                    ..Default::default()
+                                },
+                                ..o.clone()
+                            };
+                            let (cl, st) = closure_fast2(&ring, &gens, c, &limits, &o);
+                            assert!(!cl.contains_one);
+                            let ex = st.io.export.expect("exported");
+                            assert!(ex.error.is_none());
+                            assert_eq!(ex.profile, cl.dims);
+                            shas.push(ex.content_sha256);
+                            files.push(std::fs::read(&path).unwrap());
+                        }
+                        assert_eq!(shas[0], shas[1], "p {p} t {t} v {i} c {c}");
+                        assert_eq!(files[0], files[1], "p {p} t {t} v {i} c {c}");
+                        compared += 1;
+                    }
+                }
+            }
+        }
+        assert!(compared >= 8);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_checkpoint_of_one_width_resumes_on_the_other() {
+        let limits = HkyLimits::default();
+        let dir = tmp("ckpt");
+        let p = 7681;
+        let t = 4;
+        let (ring, gens) = system(p, t, true);
+        let base = Fast2Options {
+            symmetry: swap_first_two_blocks(t, 2),
+            interreduce: 0.1,
+            interreduce_min: 4,
+            dense_den: 2,
+            sweep_ratio: 0,
+            sweep_tile_bytes: 64,
+            skip: true,
+            verify_closed: true,
+            ..Fast2Options::default()
+        };
+        for (from, to) in [(Elem::U32, Elem::U16), (Elem::U16, Elem::U32)] {
+            let c = 5;
+            let ck = dir.join(format!("{from:?}-{to:?}"));
+            let plain = closure_fast2(
+                &ring,
+                &gens,
+                c,
+                &limits,
+                &Fast2Options {
+                    elem: to,
+                    ..base.clone()
+                },
+            );
+            // a run of `from` leaves a checkpoint of some batch in the middle
+            let (first, sf) = closure_fast2(
+                &ring,
+                &gens,
+                c,
+                &limits,
+                &Fast2Options {
+                    elem: from,
+                    io: IoOptions {
+                        checkpoint_dir: Some(ck.to_string_lossy().into_owned()),
+                        checkpoint_every_batches: 3,
+                        ..Default::default()
+                    },
+                    ..base.clone()
+                },
+            );
+            assert!(sf.io.checkpoints >= 2, "{}", sf.io.checkpoints);
+            assert!(sf.batches > 3);
+            // `to` resumes from it and exports the basis; `plain` exports too
+            let mut outs = Vec::new();
+            for (resume, name) in [(true, "resumed"), (false, "plain")] {
+                let path = ck.join(format!("{name}.basis"));
+                let o = Fast2Options {
+                    elem: to,
+                    io: IoOptions {
+                        checkpoint_dir: resume.then(|| ck.to_string_lossy().into_owned()),
+                        resume,
+                        export: Some(path.to_string_lossy().into_owned()),
+                        ..Default::default()
+                    },
+                    ..base.clone()
+                };
+                let (cl, st) = closure_fast2(&ring, &gens, c, &limits, &o);
+                if resume {
+                    assert_eq!(st.io.resumes, 1);
+                    assert!(st.io.resumed_at_batch > 0 && st.io.resumed_at_batch < sf.batches);
+                }
+                outs.push((cl, st, std::fs::read(&path).unwrap()));
+            }
+            let (r, pl) = (&outs[0], &outs[1]);
+            assert_eq!(r.0.dims, plain.0.dims);
+            assert_eq!(r.0.dims, first.dims);
+            assert_eq!(r.0.contains_one, first.contains_one);
+            assert_eq!(r.0.muladds, pl.0.muladds, "the resumed run does the rest of the same work");
+            assert_eq!(r.0.rows_reduced, pl.0.rows_reduced);
+            assert_eq!(r.1.verify_nonzero, 0);
+            assert_eq!(r.2, pl.2, "same exported basis");
+        }
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }
