@@ -1,4 +1,4 @@
-name: Jacobian exact solver bounded build qualification
+name: Jacobian exact solver O0 bounded build qualification
 on:
   push:
     branches:
@@ -54,12 +54,17 @@ jobs:
           pin scip d409edf9f6f25aeab3b849c125826848299953c3
           test "$(git hash-object "$RUNNER_TEMP/soplex/CMakeLists.txt")" = c848ea4af9bebc16e194794db3352275c499ae38
           test "$(git hash-object "$RUNNER_TEMP/scip/CMakeLists.txt")" = d102fd091564d39523d3edd0858412a943e96a8e
-          stage soplex-configure 30 cmake -S "$RUNNER_TEMP/soplex" -B "$RUNNER_TEMP/spx-build" -DCMAKE_BUILD_TYPE=Release -DGMP=ON -DBOOST=ON -DMPFR=ON -DPAPILO=OFF
+          stage soplex-configure 30 cmake -S "$RUNNER_TEMP/soplex" -B "$RUNNER_TEMP/spx-build" -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CXX_FLAGS_RELEASE=-O0 -g0 -DNDEBUG" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DGMP=ON -DBOOST=ON -DMPFR=ON -DPAPILO=OFF
           cp "$RUNNER_TEMP/spx-build/CMakeCache.txt" "$out/soplex-cache.txt"
           stage scip-configure 30 cmake -S "$RUNNER_TEMP/scip" -B "$RUNNER_TEMP/scip-build" -DCMAKE_BUILD_TYPE=Release -DSOPLEX_DIR="$RUNNER_TEMP/spx-build" -DEXACTSOLVE=ON -DGMP=ON -DMPFR=ON -DLPS=spx -DLPSEXACT=spx -DPAPILO=OFF -DZIMPL=OFF -DAMPL=OFF -DIPOPT=OFF -DSYM=none -DREADLINE=OFF -DAUTOBUILD=OFF
           cp "$RUNNER_TEMP/scip-build/CMakeCache.txt" "$out/scip-cache.txt"
+          # Matched build-only control: change C++ optimization only, retain NDEBUG, caps and source pins.
+          cp "$RUNNER_TEMP/spx-build/compile_commands.json" "$out/soplex-compile-commands.json"
+          find "$RUNNER_TEMP/spx-build" "$RUNNER_TEMP/scip-build" -name config.h -print > "$out/config-paths.txt"
+          while IFS= read -r f; do echo "$f"; grep -E "^#define (SOPLEX_WITH_(GMP|BOOST|MPFR)|SCIP_WITH_EXACTSOLVE)" "$f" || true; done < "$out/config-paths.txt" > "$out/config-macros.txt"
+          cat "$out/config-macros.txt"
           # One compilation worker; a 90 s/512 MiB censor is not a solver failure.
-          stage soplex-build 90 cmake --build "$RUNNER_TEMP/spx-build" --target libsoplex-pic --parallel 1
+          stage soplex-build 90 cmake --build "$RUNNER_TEMP/spx-build" --target libsoplex-pic --parallel 1 --verbose
           # Do not begin a second build on the remaining unmeasured job budget.
           echo 'SOPLEX_PIC_BUILT; SCIP_CONFIGURED_ONLY; NO SOLVER OR TARGET DISPATCH'
       - name: Preserve build qualification and censored evidence
