@@ -65,7 +65,10 @@ jobs:
           c3 G 2 1 0 -1 { rnd 1 1 1/3 } -1
           c4 G 1 0 { lin 2 2 1 3 1 } -1
           EOF
-          sed 's/c4 G 1 0/c4 G 2 0/' rounding.vipr > invalid-derivation.vipr
+          # First attempt strengthened a falsehood, which is valid by domination.
+          # Correct negative: omit the second rounded bound, so the claimed
+          # contradiction no longer follows from the cited single row.
+          sed 's/{ lin 2 2 1 3 1 }/{ lin 1 2 1 }/' rounding.vipr > invalid-derivation.vipr
           cat > unauthorized-bound.vipr <<'EOF'
           VER 1.0
           VAR 1
@@ -117,6 +120,7 @@ jobs:
             run "$f.checker" "$RUNNER_TEMP/viprchk" "$f.vipr"
           done
           sha256sum -c certificates.sha256
+          cat certificates.sha256 executables.sha256 rust.txt g++.txt gmp.txt
           test "$(cat rounding.root.status)" = 0
           test "$(cat rounding.checker.status)" = 0
           grep -F 'Successfully verified infeasibility.' rounding.checker.stdout
