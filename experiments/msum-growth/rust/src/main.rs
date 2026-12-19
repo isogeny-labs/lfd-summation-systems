@@ -30,6 +30,7 @@ use crypto_lib::cryptanalysis::hky_fp_tower::{count_monomials, HkyLimits, HkyRin
 use crypto_lib::cryptanalysis::hky_fp_tower_fast::swap_first_two_blocks;
 use crypto_lib::cryptanalysis::hky_coef::Elem;
 use crypto_lib::cryptanalysis::hky_fp_tower_fast2::{closure_fast2, Fast2Options};
+use crypto_lib::cryptanalysis::hky_fp_tower_sym3::{closure_sym3, Sym3Mode, Sym3Options};
 use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 use serde_json::{json, Value};
@@ -337,6 +338,7 @@ struct Args {
     dense_den: usize,
     tile_kb: usize,
     sym: bool,
+    engine: String,
     ev_ranks: Option<u32>,
     budget: u64,
     max_entries: u64,
@@ -362,6 +364,7 @@ fn parse() -> Args {
         dense_den: 0,
         tile_kb: 0,
         sym: true,
+        engine: "fast2".into(),
         ev_ranks: None,
         budget: 7200,
         max_entries: 1_200_000_000,
@@ -393,6 +396,7 @@ fn parse() -> Args {
                 };
             }
             "--sym" => a.sym = v == "on",
+            "--engine" => a.engine = v,
             "--ev-ranks" => a.ev_ranks = Some(v.parse().unwrap()),
             "--budget" => a.budget = v.parse().unwrap(),
             "--max-entries" => a.max_entries = v.parse().unwrap(),
@@ -732,6 +736,55 @@ fn main() {
             budget: Duration::from_secs(args.budget),
             ..HkyLimits::default()
         };
+        if args.engine == "sym3" || args.engine == "sym3naive" {
+            assert_eq!(m, 3, "the S_3 prototype engine needs m = 3");
+            let mode = if args.engine == "sym3naive" {
+                Sym3Mode::NaiveTrivial
+            } else {
+                Sym3Mode::Full
+            };
+            let s3opts = Sym3Options {
+                mode,
+                verify: args.verify,
+            };
+            let tc = Instant::now();
+            let s3 = closure_sym3(&ring, &[g.clone()], d, k, &s3opts);
+            let closure_s = tc.elapsed().as_secs_f64();
+            rec["D"] = json!(d);
+            rec["columns"] = json!(count_monomials(nt, 0, d) as u64);
+            rec["closure"] = json!({
+                "engine": args.engine,
+                "cols": s3.cols,
+                "profile": s3.dims,
+                "rank": s3.dims.last().copied(),
+                "contains_one": s3.contains_one,
+                "block_cols": s3.block_cols,
+                "block_rank": s3.block_rank,
+                "muladds": s3.muladds,
+                "products": s3.products,
+                "inserted": s3.inserted,
+                "verify_products": s3.verify_products,
+                "verify_nonzero": s3.verify_nonzero,
+                "simd": s3.simd,
+                "seconds": closure_s,
+            });
+            if args.verify && !s3.contains_one {
+                assert_eq!(s3.verify_nonzero, 0, "sym3 closedness check failed");
+            }
+            eprintln!(
+                "sym3({}) D={d}: profile={:?} one={} block_rank={:?} verify_nonzero={} {:.1}s",
+                args.engine, s3.dims, s3.contains_one, s3.block_rank, s3.verify_nonzero, closure_s
+            );
+            rec["wall_s"] = json!(started.elapsed().as_secs_f64());
+            rec["maxrss_mb"] = json!(status_kb("VmHWM:").map(|kb| kb / 1024));
+            let line = rec.to_string();
+            println!("{line}");
+            if let Some(o) = &args.out {
+                let mut f = std::fs::OpenOptions::new().create(true).append(true).open(o).expect("--out");
+                writeln!(f, "{line}").unwrap();
+            }
+            return;
+        }
         let dflt = Fast2Options::default();
         let opts = Fast2Options {
             symmetry: if args.sym { swap_first_two_blocks(k, m) } else { None },
