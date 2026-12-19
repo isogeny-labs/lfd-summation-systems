@@ -292,6 +292,22 @@ audited declarations, 3005 sweep systems) against the digests below. This is
 a build, layout and consistency check, not the author's final publication
 review, and it does not resolve M1.
 
+**Significance pass of 19 December 2026 (PR #695).** Prose only, no new
+result. The introduction gains a "Why this matters" paragraph stating the
+assumption the published cost estimates rest on, the verdict, and the
+direction of the result: it is a hardness result for summation-polynomial
+index calculus, not an improvement to it, and nothing in the paper weakens
+any curve. Section 6 gains a paragraph setting out how far the growth
+statement now reaches, from the written two-summand theorem through the
+kernel-checked order-two family, the rational prime-field corollary, the
+every-m slice and the closed E0 family, and it names the open gap between
+the proved slope 1/14 and the measured 1/4. Section 8's "What changes" now
+leads with the headline instead of the ceiling. No bound, numeric value,
+theorem statement or evidence label changed; the abstract is
+byte-identical, so the claim mapping in `../proof-status.json` is
+unchanged. Still 74 A4 pages, same toolchain, no Type 3 fonts. Digests
+below updated.
+
 **Background expansion of 19 December 2026 (PR #694).** Section 2 of the
 manuscript was rewritten into a self-contained account of the four degree
 invariants: a Macaulay-matrix and Lazard-strategy solver model with the cost
@@ -361,8 +377,8 @@ updated.
 
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `cb36d5492e019745a4fbe46e0c73348fc684f83bc9421b25fb9f36a0e7ea6f69` |
-| `paper/curve-lfd-bounds.tex` | `0df8a8c170dd41b6ac46b685c65217d361ada5c03438b2c1f51cc5653d4d4178` |
+| `paper/curve-lfd-bounds.pdf` | `a75ce431d7c7f1106b0dce9bca59d34cdb7fae1652bb770b319689cab1bc7947` |
+| `paper/curve-lfd-bounds.tex` | `1169a60b8ba9e0ea7005bdef9a600535ee5e30a3c7e8475c8631806956a87352` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 
 The digests of the preceding builds were `6f2ecfd2…f23b` (PDF) and
