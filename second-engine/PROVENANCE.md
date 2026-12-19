@@ -83,6 +83,23 @@ Only the crate around the unchanged engine files is new:
 5. **`engine/gate/extract_gate.sh`** (new): the gate of the extract; it calls the
    record's own `gate/run_gate.sh` and `gate/ckpt_test.sh` unchanged.
 
+6. **The 16-bit element path (2026-12-19, branch `claude/msum-engine-elem16`).** The
+   first change to the engine files themselves since the extract. `hky_coef.rs` (new)
+   defines the trait `Coef` (a coefficient width with its accumulator type: `u32`/`u64`,
+   the engine as it was; `u16`/`u32` for `p ≤ 46340`, exact because `2p² ≤ 2³²` keeps
+   the lazy reduction below `p²` in `u32`; the argument is in that file's module
+   documentation). `hky_fp_tower_fast.rs`: `RowS` became `RowS<C = u32>` (the `hky2`
+   engine is unchanged, it uses the default). `hky_fp_tower_fast2.rs`: `Echelon`,
+   `Scratch`, `Pool`, `Ctx`, `ClosureState`, `reduce_products`, `verify_closed` and the
+   main loop (`closure_fast2_with<C>`) are generic over `C`; the public `closure_fast2`
+   dispatches on `Fast2Options::elem` and `p` (`Auto`: `u16` when `p ≤ 46340`).
+   `hky_closure_io.rs`: checkpoints and the basis export are generic too; the checkpoint
+   format is width-independent (values are packed by size), so a checkpoint of one width
+   resumes on the other, and `hky.basis/v1` is identical. The 32-bit path runs the same
+   arithmetic as before (`<u32 as Coef>::axpy_dense` is the old `axpy_dense`); the unit
+   tests `elem_tests` compare the two widths (profiles, counts, exported bases,
+   cross-width resume) and both against the reference on `p = 7681` and `p = 46337`.
+
 Not extracted: the pilot's other modes (F4, `f4_fp_tower`, `sig_fp_tower`,
 `f4_tower_generic`, the field backends, the Dickson and isogeny towers, the
 controls and the `--wide` and `--aux-search` paths). The 2026-11-17 runs on
