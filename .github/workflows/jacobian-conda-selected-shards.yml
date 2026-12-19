@@ -65,7 +65,8 @@ jobs:
               b=fetch(url,subdir+"-index")
               x=unpack(b)
               assert x["version"]==1 and isinstance(x["shards"],dict)
-              base=safe(urllib.parse.urljoin(url,x["info"]["base_url"]))
+              dump(subdir+"-index-info",x["info"])
+              base=safe(urllib.parse.urljoin(url,x["info"]["base_url"] or "./"))
               assert base.rstrip("/")== (channel+subdir).rstrip("/"),base
               print("INDEX",subdir,len(x["shards"]),x["info"],flush=True)
               return url,x
