@@ -43,6 +43,12 @@ jobs:
             test "$(git -C "$RUNNER_TEMP/$name" rev-parse HEAD)" = "$sha"
             git -C "$RUNNER_TEMP/$name" rev-parse HEAD >> "$out/source-pins.txt"
           }
+          # First attempt 50499187220: MPFR and Boost headers absent.
+          # Explicit Ubuntu noble-updates versions; do not fall back silently.
+          apt-cache policy libmpfr-dev libboost1.83-dev > "$out/dependency-policy.txt"
+          stage dependencies-install 45 sudo apt-get install -y --no-install-recommends libmpfr-dev=4.2.1-1build1.1 libboost1.83-dev=1.83.0-2.1ubuntu3.2
+          dpkg-query -W libmpfr-dev libboost1.83-dev libgmp-dev zlib1g-dev > "$out/dependencies-installed.txt"
+          cat "$out/dependencies-installed.txt"
           pin soplex 13e2ab2467e0016d02116802ac4dc7a89560dbc1
           pin scip d409edf9f6f25aeab3b849c125826848299953c3
           test "$(git hash-object "$RUNNER_TEMP/soplex/CMakeLists.txt")" = c848ea4af9bebc16e194794db3352275c499ae38
@@ -51,8 +57,8 @@ jobs:
           cp "$RUNNER_TEMP/spx-build/CMakeCache.txt" "$out/soplex-cache.txt"
           stage scip-configure 30 cmake -S "$RUNNER_TEMP/scip" -B "$RUNNER_TEMP/scip-build" -DCMAKE_BUILD_TYPE=Release -DSOPLEX_DIR="$RUNNER_TEMP/spx-build" -DEXACTSOLVE=ON -DGMP=ON -DMPFR=ON -DLPS=spx -DLPSEXACT=spx -DPAPILO=OFF -DZIMPL=OFF -DAMPL=OFF -DIPOPT=OFF -DSYM=none -DREADLINE=OFF -DAUTOBUILD=OFF
           cp "$RUNNER_TEMP/scip-build/CMakeCache.txt" "$out/scip-cache.txt"
-          # One compilation worker; a 120 s/512 MiB censor is not a solver failure.
-          stage soplex-build 120 cmake --build "$RUNNER_TEMP/spx-build" --target libsoplex-pic --parallel 1
+          # One compilation worker; a 90 s/512 MiB censor is not a solver failure.
+          stage soplex-build 90 cmake --build "$RUNNER_TEMP/spx-build" --target libsoplex-pic --parallel 1
           # Do not begin a second build on the remaining unmeasured job budget.
           echo 'SOPLEX_PIC_BUILT; SCIP_CONFIGURED_ONLY; NO SOLVER OR TARGET DISPATCH'
       - name: Preserve build qualification and censored evidence
