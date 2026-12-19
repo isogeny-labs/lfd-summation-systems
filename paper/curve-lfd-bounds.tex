@@ -25,6 +25,7 @@
 \newcommand{\sd}{\operatorname{sd}}
 \newcommand{\gbdeg}{\operatorname{gbdeg}}
 \newcommand{\ffd}{\operatorname{FFD}}
+\newcommand{\dreg}{d_{\mathrm{reg}}}
 \newcommand{\NF}{\operatorname{NF}}
 \newcommand{\wt}{\operatorname{wt}}
 \newcommand{\Id}{\langle F\rangle}
@@ -205,7 +206,7 @@ about binary curves from an unpublished draft are not claimed here
  count (Section~\ref{sec:sweep}).
 \end{enumerate}
 
-\paragraph{Organization.} Section~\ref{sec:background} explains the three
+\paragraph{Organization.} Section~\ref{sec:background} explains the four
 degrees and why the LFD is the one to compute, and
 Section~\ref{sec:systems} defines the systems and the certificates.
 Section~\ref{sec:bounds} proves the ceiling and the first floors.
@@ -233,20 +234,31 @@ Index calculus reduces a discrete logarithm to solving many small
 polynomial systems (Section~\ref{sec:ic}). For the linear-algebra
 Gr\"obner-basis solvers used on these systems, the running time is governed
 by the degree the computation must reach before it closes
-(Section~\ref{sec:gb}). Three invariants describe that degree, and the
-difference between them is the subject of this paper
-(Figure~\ref{fig:degrees}). The \emph{first fall degree}
-(Section~\ref{sec:ffd}) is the first degree at which the computation makes
-any progress. It is easy to bound and has been used as a heuristic proxy,
-but it can lie far below the degree that is needed. The \emph{last
-fall degree} (Section~\ref{sec:lfd}) is the degree past which no further
-progress is possible. Above it, the degree-$D$ computation already captures
-every ideal element of degree at most $D$. It does not depend on the
-algorithm, and it is the invariant we compute. The \emph{solving degree}
-(Section~\ref{sec:solving}) is the degree a concrete solver must reach. A
-theorem of Caminata and Gorla~\cite{cg} ties it to the last fall degree. For
-the elliptic-curve systems studied here, the first fall degree stays at $3$
-or $4$. The last fall degree, and with it the solving degree, grows
+(Section~\ref{sec:gb}). Four invariants have been used to describe that
+degree, and the difference between them is the subject of this paper
+(Figure~\ref{fig:degrees}).
+
+The \emph{solving degree} (Section~\ref{sec:sdbg}) is the degree a concrete
+solver must reach. It is the quantity the cost estimate needs and the
+hardest of the four to obtain, since computing it means computing a
+Gr\"obner basis. The other three were introduced to estimate it. The
+\emph{first fall degree} (Section~\ref{sec:ffd}) is the first degree at
+which the computation makes any progress. It is easy to bound and has been
+used as a heuristic proxy, but it carries no proved relation to the solving
+degree and can lie far below it. The \emph{degree of regularity}
+(Section~\ref{sec:dreg}) is an invariant of the top-degree part of the
+system, predictive under a semi-regularity assumption that structured
+systems such as these have no reason to satisfy; the same name is also
+given, in the experimental literature, to a number read off one solver run.
+The \emph{last fall degree} (Section~\ref{sec:lfd}) is the degree past
+which no further progress is possible. Above it, the degree-$D$
+computation already captures every ideal element of degree at most $D$. It
+does not depend on the algorithm or on the term order, a theorem of
+Caminata and Gorla~\cite{cg} ties it to the solving degree, and it is the
+invariant we compute. Section~\ref{sec:compare} sets the four side by side.
+
+For the elliptic-curve systems studied here, the first fall degree stays at
+$3$ or $4$. The last fall degree, and with it the solving degree, grows
 with the factor-base size.
 
 \begin{figure}[tbp]
@@ -290,7 +302,7 @@ cheaper but weaker proxy: it need not equal the last fall degree, and for
 the systems studied here it stays at $3$ or $4$ while $\lfd$ and $\sd_\sigma$
 grow with the depth. The \emph{degree of regularity} read from a particular
 solver run~\cite{pkm,gg} is algorithm-specific and distinct from all three
-(Section~\ref{sec:gb}); the corrected value of Petit, Kosters and
+(Section~\ref{sec:dreg}); the corrected value of Petit, Kosters and
 Messeng~\cite{pkm} coincides with the exact $\lfd$ computed here
 (Section~\ref{sec:related}).}
 \label{fig:degrees}
@@ -381,32 +393,62 @@ automorphism. Frobenius-invariant subspaces are then natural
 \emph{symmetric} factor bases~\cite{fghr14,ggmp21}.
 Section~\ref{sec:presentations} gives the exact systems.
 
-\subsection{Polynomial systems and the degrees of a solver}\label{sec:gb}
-Let $A=K[Z_1,\ldots,Z_r]$ and $F=\{f_1,\ldots,f_s\}\subset A$ with
-zero-dimensional ideal $\Id$, as for all systems in this paper. A Gr\"obner
-basis of $\Id$ describes its solutions. Linear-algebra algorithms of the
-Macaulay, XL, F4 and F5 type work with a degree bound $D$. They reduce the
-matrix of products $\mu f_i$ of a monomial and an input of degree at most
-$D$, with the monomials of degree at most $D$ as columns. The least $D$ at
-which the iterated degree-$D$ matrix contains a Gr\"obner basis is the
-\emph{solving degree}~\cite[Def.~1.1]{cg}, made precise in
-Section~\ref{sec:solving}. With about
-$\binom{r+D}{D}$ columns, the solving degree enters the exponent of the
-cost. The \emph{degree of regularity} of a system whose top-degree
-forms generate an ideal containing all forms of large degree is the least
-degree from which on this holds. In the experiments discussed below the
-reported degree of regularity is read from a run of a Gr\"obner-basis
-implementation. In~\cite{pkm} it is the largest step degree in Magma's
-verbose output, together with a \emph{corrected} value. For the corrected
-value, Petit, Kosters and Messeng remove the steps in which no pair was
-reduced. Either describes a run of a particular algorithm.
+\subsection{Macaulay matrices and the cost of a solve}\label{sec:gb}
+Let $K$ be a field, $A=K[Z_1,\ldots,Z_r]$ and $F=\{f_1,\ldots,f_s\}\subset
+A$ a finite list with ideal $\Id$. Every system in this paper has this
+shape and a zero-dimensional ideal. Write $M_{\le D}$ for the span of the
+monomials of total degree at most $D$, and $A_d$ for the space of
+homogeneous polynomials of degree exactly $d$. Solving the system means computing
+a Gr\"obner basis of $\Id$: from a lexicographic basis the solutions over a
+finite field follow in polynomial time.
 
-What lets the matrix at a fixed budget do more than Gaussian elimination on
-the inputs is a \emph{degree fall}. This is a combination $\sum_i g_if_i$
-whose top-degree terms cancel. Its degree then drops below
-$\max_i\deg(g_if_i)$ and feeds a new, lower-degree row back into the
-computation. The two invariants of the next two subsections record the
-first budget at which a fall occurs and the last.
+The algorithms used on cryptographic systems are linear algebra on one
+large matrix. They include the XL family~\cite{xl,mutantxl} and
+Faug\`ere's F4 and F5~\cite{faugere99,faugere02}, and they all follow the
+strategy Lazard proposed~\cite{lazard83}. Fix a degree budget $d$. The
+\emph{Macaulay matrix of $F$ in degree $d$} has one column for each
+monomial of degree at most $d$ and one row for each product $uf_i$ of a
+monomial $u$ with an input, subject to $\deg(uf_i)\le d$. The entries are
+the coefficients. Row-reduce it. A row of the reduced form whose
+polynomial has degree below $d$ is a new element of the ideal of lower
+degree than the budget. Multiply it by every monomial that keeps the
+degree at most $d$, append those products as rows, and reduce again.
+Iterate until nothing new appears and write $\mathcal M_d(F)$ for the
+result. This is Lazard's strategy in the form made precise by Caminata and
+Gorla~\cite[\S1]{cg}.
+
+Two numbers fix the cost. The matrix has $\binom{r+d}{d}$ columns, and
+dense elimination on it costs about $\binom{r+d}{d}^{\omega}$ field
+operations, where $\omega$ is the exponent of matrix multiplication. Sparse
+and structured variants lower the constant and the exponent, but not the
+column count. The budget $d$ therefore sits in the exponent of the running
+time, while $r$ is fixed by the system. Predicting the cost of a solve is
+predicting that budget. Nothing else in the estimate is comparably
+uncertain, and the rest of this section is about the invariants that have
+been proposed for it.
+
+\paragraph{Degree falls.} What lets the iteration at a fixed budget do more
+than Gaussian elimination on the inputs is a \emph{degree fall}. This is a combination
+$\sum_ig_if_i$ whose top-degree terms cancel, so that it has degree below
+$\max_i\deg(g_if_i)$. The drop returns a new
+row of low degree to the matrix, and that row may be multiplied again
+inside the same budget. Example~\ref{ex:lfd} shows one. Without falls the
+computation at budget $d$ sees only $\operatorname{span}\{uf_i:\deg
+uf_i\le d\}$, and raising $d$ is the only way to make progress. The two
+invariants named after falls record where they occur: the first fall degree
+is the first budget at which one happens, the last fall degree the last.
+
+\paragraph{Four degrees.} The quantity one wants is the \emph{solving
+degree} (Section~\ref{sec:sdbg}), the least budget at which the iterated
+matrix contains a Gr\"obner basis. It is hard to obtain without computing
+that basis. Three further invariants are therefore used as proxies: the
+\emph{first fall degree} (Section~\ref{sec:ffd}), the \emph{degree of
+regularity} (Section~\ref{sec:dreg}) and the \emph{last fall degree}
+(Section~\ref{sec:lfd}). They have different hypotheses and are not
+interchangeable, and the literature has sometimes used one name for more
+than one of them. Section~\ref{sec:compare} sets them side by side.
+Figure~\ref{fig:degrees} shows the three that this paper computes or
+bounds.
 
 \subsection{The first fall degree}\label{sec:ffd}
 For $f\in A$ write $f^{\mathrm{top}}$ for its homogeneous component of top
@@ -424,20 +466,121 @@ syzygies.
 \end{definition}
 
 A nontrivial syzygy gives a combination $\sum_ig_if_i$ of degree below
-$d$: a \emph{degree fall}. A degree-$d$ Macaulay matrix finds it, and the
-new low-degree row can then be multiplied further. Variants of the
-definition differ in which syzygies count as trivial (for Boolean systems,
-for example, those coming from the field equations). The first fall degree
-is often easier to bound than the solving degree. A heuristic used
-in parts of the literature on binary index calculus assumes that the two are
-close. Kosters and Yeo~\cite{ky} show that the first fall degree of the Weil
-descent of ordinary binary $S_3$ systems is $2$ in general. In experiments
-they observe that the degree of regularity grows with $n$. The systems of
-this paper show the same gap (Figure~\ref{fig:degrees}). For two-summand
-prime chain systems the first fall degree is $3$ when $3t^2+a=0$ and $4$
+$d$: a degree fall. A degree-$d$ Macaulay matrix finds it, and the new
+low-degree row can then be multiplied further.
+
+The invariant is due to Dubois and Gama~\cite{dg10}, who introduced it to
+bound the cost of attacks on HFE. Variants differ in which syzygies count
+as trivial, and the difference matters. Over a finite field $\F_q$ the
+version of Ding and Schmidt~\cite{ds13}, used by Caminata and
+Gorla~\cite[\S2]{cg}, works not in $A$ but in
+$B=\F_q[Z_1,\ldots,Z_r]/(Z_1^q,\ldots,Z_r^q)$. There the trivial syzygies
+are generated by the Koszul ones together with $f_i^{q-1}e_i$, which come
+from the quotient and not from the system. Definition~\ref{def:ffd} is the
+version over $A$ with only the Koszul syzygies declared trivial. It is the
+one we use. For the binary systems of Section~\ref{sec:presentations}
+the field equations $Z^2-Z$ are inputs, so their own syzygies are visible
+to Definition~\ref{def:ffd} and are not quotiented away.
+
+\paragraph{The first fall degree assumption.} The first fall degree is far
+easier to bound than any of the other three, because it asks only for one
+nontrivial relation among top-degree forms. Parts of the literature on
+binary index calculus therefore assume that it is close to the degree a
+solver needs. This is the \emph{first fall degree
+assumption}~\cite{hpst15}. The intuition is that once falls begin, the new
+low-degree rows make the computation terminate soon after. The assumption
+is a heuristic and not a theorem. Caminata and Gorla~\cite[\S5]{cg} exhibit
+systems on which the first fall degree is above each of the other
+invariants, and systems on which it is below each of them, with the gap
+arbitrarily large in either direction. Further examples are in Ding and
+Schmidt~\cite{ds13}. Two mechanisms are visible in those examples. Nontrivial syzygies whose
+degrees are far apart make the first fall degree much too small, and
+trivial syzygies that the definition discards can make it too large.
+
+\paragraph{In the systems of this paper.} Kosters and Yeo~\cite{ky} show
+that the first fall degree of the Weil descent of ordinary binary $S_3$
+systems is $2$ in general. The degree of regularity they observe grows with
+$n$. The systems here show the same gap. For two-summand prime
+chain systems the first fall degree is $3$ when $3t^2+a=0$ and $4$
 otherwise, at every depth $k\ge2$ (kernel-checked;
-Appendix~\ref{app:lean}). The LFD reaches $6$ at $k=10$ and is at least $7$ at
-$k=14$ (Section~\ref{sec:computations}).
+Appendix~\ref{app:lean}). It is flat in the depth. The last fall degree of
+the same systems reaches $6$ at $k=10$ and is at least $7$ at $k=14$
+(Section~\ref{sec:computations}), and Theorem~\ref{thm:growth} shows that
+it is unbounded. On these systems the first fall degree assumption is
+therefore false, by an amount that grows with the factor base.
+
+\subsection{The degree of regularity}\label{sec:dreg}
+The name \emph{degree of regularity} is used in the literature for two
+different things, and the experiments this paper compares against report
+the second. We state both, because conflating them is the main source of
+confusion in the published measurements (Section~\ref{sec:related}).
+
+\paragraph{The algebraic invariant.} The first is an invariant of the
+top-degree part of the system, introduced by Bardet, Faug\`ere and
+Salvy~\cite{bfs04,bardet04} in their analysis of F5. Write
+$F^{\mathrm{top}}=\{f_1^{\mathrm{top}},\ldots,f_s^{\mathrm{top}}\}$ and
+$(F^{\mathrm{top}})_d=(F^{\mathrm{top}})\cap A_d$ for the degree-$d$
+homogeneous part of the ideal it generates.
+
+\begin{definition}[\cite{bfs04,bardet04}; in the form of~{\cite[Def.~2.5]{cg}}]\label{def:dreg}
+Suppose $(F^{\mathrm{top}})_d=A_d$ for all large $d$. The \emph{degree of
+regularity} of $F$ is
+\[
+ \dreg(F)=\min\{d\ge0:\ (F^{\mathrm{top}})_d=A_d\}.
+\]
+\end{definition}
+
+Equivalently it is the least degree from which on the Hilbert function of
+$(F^{\mathrm{top}})$ agrees with that of $A$. Past it the top-degree forms
+generate everything, so no new leading term of that degree can appear. The
+hypothesis is a genuine restriction, and without it the definition is
+empty.
+
+The invariant is attractive because for a \emph{semi-regular} sequence it
+can be read off a power series rather than computed. The Hilbert series of
+$A/(F^{\mathrm{top}})$ is then the truncation of an explicit rational
+function at its first non-positive coefficient, and $\dreg$ is the index of
+that coefficient~\cite{bfs04,bardet04}. Random overdetermined systems are
+conjectured to be semi-regular, and the resulting formula is what most
+published security estimates for multivariate schemes use. The
+summation-polynomial systems of index calculus are highly structured and
+there is no reason to expect them to be semi-regular, so the formula does
+not apply to them.
+
+Two proved relations place $\dreg$ next to the solving degree. Caminata and
+Gorla~\cite[\S5]{cg} show that $\dreg(F)$ is at most the
+Castelnuovo--Mumford regularity of the homogenization $F^h$, which in turn
+bounds the solving degree under the hypotheses of~\cite{cg21}. Semaev and
+Tenti~\cite{st21} bound the solving degree by twice the degree of
+regularity. Their hypotheses are their own and they work in a quotient
+ring, so the degree they bound need not be the one of
+Definition~\ref{def:sd} below. See the discussion in~\cite[\S5]{cg}.
+
+For the presentations of this paper the hypothesis of
+Definition~\ref{def:dreg} does hold, for a dull reason. Each chain equation
+$u_{i,j}^2-u_{i,j+1}$ and $u_{i,k-1}^2-1$ has top form $u_{i,j}^2$, and
+each Boolean equation $Z^2-Z$ has top form $Z^2$, so the square of every
+variable lies in $(F^{\mathrm{top}})$. A monomial of degree $r+1$ in $r$
+variables has some exponent at least $2$, hence lies in that ideal, and so
+$\dreg(F)\le r+1$. For the direct $m$-summand prime presentation $r=mk$,
+giving $\dreg\le mk+1$. We do not compute $\dreg$ for these systems and
+claim nothing about it beyond that bound. It is not the invariant this
+paper measures.
+
+\paragraph{The number a solver prints.} The second use of the name is
+operational. Running F4 or F5 on a system produces a sequence of step
+degrees, and experiments report the largest of them as ``the degree of
+regularity''. This is what Galbraith and Gebregiyorgis~\cite{gg} and Petit,
+Kosters and Messeng~\cite{pkm} tabulate, the latter from Magma's verbose
+output. Petit, Kosters and Messeng also report a \emph{corrected} value,
+obtained by discarding the steps in which no pair was reduced. Neither
+number is Definition~\ref{def:dreg}, and neither is the solving degree of
+Definition~\ref{def:sd} below. Both describe one run of one implementation
+on one instance, and both move when the implementation does. We write
+``reported degree of regularity'' whenever we mean these measured numbers.
+Section~\ref{sec:related} compares them with the exact last fall degrees
+certified here. The corrected values of~\cite{pkm} turn out to match, and
+the uncorrected ones do not.
 
 \subsection{The last fall degree}\label{sec:lfd}
 Fix a field $K$, $A=K[Z_1,\ldots,Z_r]$ and a finite input set $F\subset A$.
@@ -445,35 +588,55 @@ Let $V_{F,D}$ be the least $K$-linear subspace of $A$ containing every input
 of total degree at most $D$ and closed under $h\mapsto gh$ whenever
 $\deg g+\deg h\le D$. The multiplication rule applies to newly derived rows.
 This is the row space that a degree-$D$ Macaulay computation reaches when it
-iterates until nothing new appears, and $V_{F,D}\subseteq V_{F,D+1}$.
+iterates until nothing new appears, that is, the row space of
+$\mathcal M_D(F)$, and $V_{F,D}\subseteq V_{F,D+1}$.
 
-\begin{definition}[\cite{hkyy}]\label{def:lfd}
+\begin{definition}[\cite{hky15,hkyy}]\label{def:lfd}
 \[
  \lfd(F)=\min\{d:\ h\in\Id\Longrightarrow h\in V_{F,\max(d,\deg h)}\}.
 \]
 \end{definition}
 
-Write $M_{\le D}$ for the span of the monomials of degree at most $D$.
 Always $V_{F,D}\subseteq\Id\cap M_{\le D}$, and the definition says exactly
 that $\lfd(F)$ is the least $d$ with $V_{F,D}=\Id\cap M_{\le D}$ for every
 $D\ge d$. Above the last fall degree every ideal element is derived within
 its own degree, and no further degree fall is needed
-(Figure~\ref{fig:fall}). Two consequences are used throughout. If $\Id$ is
-the unit ideal, $\lfd(F)$ is the least $D$ with $1\in V_{F,D}$. In general,
-call $D$ a \emph{strict fall} when $V_{F,D}\cap M_{\le D-1}\ne V_{F,D-1}$.
-Once a certificate shows that the closure has met the ideal, the exact
-value is the last strict fall.
+(Figure~\ref{fig:fall}). Caminata and Gorla make this precise in the other direction. The last fall degree is the
+largest degree at which a degree fall occurs~\cite[Thm.~2.8]{cg}, and it is enough to look at the falls
+attached to the elements of one Gr\"obner basis~\cite[Thm.~2.9]{cg}. Both
+characterizations are kernel-checked in the development of
+Appendix~\ref{app:lean}.
 
-The invariant depends on the presentation, not only on the ideal. This is
-the ordinary iterated closure of~\cite{hkyy}. The convention permits zero
-for proper ideals, and the value is not the degree at which a particular
-solver stops~\cite{cg}. Together with the number of solutions it controls
-linear-algebra solving~\cite[Prop.~2.8]{hkyy}, and Caminata and
-Gorla~\cite{cg} relate it to the solving degree and the degree of
-regularity. When we call a computed value \emph{generic}, we mean that it
-was found on random instances. These are random curves and random rational
-targets of large order, not of order two, with $3t^2+a\ne0$. This is not a
-claim about a Zariski-open set of coefficients, which is open
+Three properties make this the invariant to compute. It is defined without
+reference to any algorithm, so no bound proved for it can be an artefact of
+an implementation. It does not depend on the term order, and it does not
+change under a linear change of coordinates~\cite[\S3]{cg}. And it is a lower bound for the solving degree with respect to every
+degree-compatible order (Section~\ref{sec:sdbg}). Every lower bound proved
+here is therefore a lower bound on what a solver must do.
+
+Two consequences are used throughout. If $\Id$ is the unit ideal, $\lfd(F)$
+is the least $D$ with $1\in V_{F,D}$. In general, call $D$ a \emph{strict
+fall} when $V_{F,D}\cap M_{\le D-1}\ne V_{F,D-1}$. Once a certificate shows
+that the closure has met the ideal, the exact value is the last strict
+fall.
+
+What the invariant does depend on is the \emph{presentation}: it is a
+function of the input list, not of the ideal the list generates. Adding a
+redundant element of low degree can lower it, as Example~\ref{ex:lfd}
+shows, and reducing the generator against the chain equations changes the
+list we feed in. Section~\ref{sec:related} compares the reduced list used
+here with the unreduced one of~\cite{pkm} and shows that the two agree at
+every value at least $4$. This is the ordinary iterated closure
+of~\cite{hkyy}. The convention permits the value zero for proper ideals,
+and the value is not the degree at which a particular solver
+stops~\cite{cg}. Together with the number of solutions it controls
+linear-algebra solving of zero-dimensional radical
+systems~\cite[Prop.~2.8]{hkyy}.
+
+When we call a computed value \emph{generic}, we mean that it was found on
+random instances. These are random curves and random rational targets of
+large order, not of order two, with $3t^2+a\ne0$. This is not a claim about
+a Zariski-open set of coefficients, which is open
 (Section~\ref{sec:future}).
 
 \begin{example}\label{ex:lfd}
@@ -483,8 +646,12 @@ $x=yx^2-x(xy-1)\in V_{F,3}$, a fall from degree $3$ to degree $1$. Then
 $xy\in V_{F,3}$ and $1=xy-(xy-1)\in V_{F,3}$. The ideal is the unit ideal,
 so $\lfd(F)=3$. The same fall is the first fall. The pair $(y,-x)$ is a
 homogeneous syzygy of degree $3$ of the tops $x^2,xy$, and every Koszul
-combination is a multiple of $x\,(y,-x)$, so $\ffd(F)=3$. The input list
-$F\cup\{x\}$ has the same ideal and $\lfd=2$.
+combination is a multiple of $x\,(y,-x)$, so $\ffd(F)=3$. The ideal is the
+unit ideal, so its reduced Gr\"obner basis is $\{1\}$ and
+$\gbdeg_\sigma(F)=0$ for every $\sigma$. By Theorem~\ref{thm:cg} below the
+solving degree is $3$ for every degree-compatible order. The input list
+$F\cup\{x\}$ has the same ideal and $\lfd=2$, which shows the dependence on
+the presentation.
 \end{example}
 
 \begin{figure}[tbp]
@@ -529,7 +696,137 @@ that falls may also occur in between.}
 \label{fig:fall}
 \end{figure}
 
+\subsection{The solving degree}\label{sec:sdbg}
+The solving degree is the quantity the cost estimate needs. We state it
+here and use it from Section~\ref{sec:solving} on, where the bounds of this
+paper are transferred to it.
 
+\begin{definition}[{\cite[Def.~1.1]{cg}}]\label{def:sd}
+Fix a term order $\sigma$. The \emph{solving degree} $\sd_\sigma(F)$ is the
+least $d$ for which the row space of the iterated matrix $\mathcal M_d(F)$
+contains a $\sigma$-Gr\"obner basis of $\Id$.
+\end{definition}
+
+Write $\gbdeg_\sigma(F)$ for the largest degree of an element of the
+reduced $\sigma$-Gr\"obner basis of $\Id$. It is $0$ for the unit ideal.
+The main theorem of~\cite{cg} says that these two quantities are the whole
+story.
+
+\begin{theorem}[{\cite[Thm.~3.1]{cg}}]\label{thm:cg}
+For every degree-compatible term order $\sigma$,
+$\sd_\sigma(F)=\max\{\lfd(F),\gbdeg_\sigma(F)\}$.
+\end{theorem}
+
+Three readings of the theorem are used below. Every lower bound on the last
+fall degree is a lower bound on the solving degree, for every
+degree-compatible order. For a unit ideal the reduced basis is $\{1\}$, so
+$\sd_\sigma=\lfd$ exactly. And an upper bound on the solving degree splits
+into two independent tasks. One is to bound the last fall degree, which is
+what this paper does. The other is to bound the degrees in a reduced
+Gr\"obner basis, which Lemma~\ref{lem:cube} does from the cube structure of
+the inputs.
+
+\paragraph{Which solving degree.} Definition~\ref{def:sd} is the degree of
+a solver that \emph{reuses} degree falls: Macaulay-- and MutantXL-type
+algorithms, which multiply the new low-degree rows again inside the same
+budget. Plain XL does not iterate. Its degree is the least $d$ for which
+the single, uniterated degree-$d$ Macaulay matrix already contains a
+Gr\"obner basis. We call that the \emph{static} degree. It is at least
+$\sd_\sigma$ and can be far larger. Section~\ref{sec:solving} reports a
+separate study that finds it equal to $2k+2$ on the unit two-summand prime
+instances, where $\sd_\sigma=\lfd\le k+2$. Cost estimates phrased in terms
+of $\sd_\sigma$ therefore assume an algorithm that reuses falls.
+Definition~\ref{def:sd} is also not the step degree printed by an F4 or F5
+run, which is the reported degree of regularity of
+Section~\ref{sec:dreg}.
+
+\paragraph{Removing the order.} The solving degree depends on $\sigma$
+through $\gbdeg_\sigma$ alone. A polynomial system has only finitely many
+distinct reduced Gr\"obner bases as the term order varies, so the following
+maximum is attained. We write
+\[
+ \sd(F)=\max_\sigma\sd_\sigma(F)
+ =\max\Bigl\{\lfd(F),\ \max_\sigma\gbdeg_\sigma(F)\Bigr\},
+\]
+the maxima being over degree-compatible term orders, and call it the
+\emph{total solving degree}: the budget that suffices whatever
+degree-compatible order the solver happens to use, and that some such order
+requires. The notation is ours and is a convenience, not a result
+of~\cite{cg}. The second equality is Theorem~\ref{thm:cg}. For a unit ideal
+$\sd(F)=\lfd(F)$, so on the unit instances of this paper the computed last
+fall degrees are total solving degrees, with no order left to choose. When
+a statement below holds for one order only, we say which, and
+Section~\ref{sec:solving} reports the degree reverse lexicographic and
+graded-lex values separately on the proper instances.
+
+\subsection{The four degrees side by side}\label{sec:compare}
+Table~\ref{tab:degreecompare} collects what the four invariants depend on
+and how they relate. The pattern to
+keep in mind is short. The solving degree is the target, and the last fall
+degree is the part of it that is intrinsic to the input list. The other two
+are proxies with hypotheses. The degree of regularity needs the top-degree
+ideal to be eventually everything, and is only predictive under
+semi-regularity. The first fall degree carries no proved relation to the
+solving degree at all.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{The four degrees. ``Order'' is dependence on the term order and
+``list'' is dependence on the input list rather than only on the ideal it
+generates. The last column records what this paper establishes for the
+two-summand prime chain systems, where $k$ is the depth of the factor
+base.}
+\label{tab:degreecompare}
+\begin{tabular}{@{}llccp{4.3cm}p{2.9cm}@{}}
+\toprule
+invariant & defined from & order & list & relation to $\sd_\sigma$ & in this paper\\
+\midrule
+$\ffd(F)$ & top-degree syzygies & no & yes
+ & none proved; heuristic only, and the gap is unbounded in both
+ directions~\cite[\S5]{cg}
+ & $3$ or $4$ at every depth, flat in $k$\\
+$\dreg(F)$ & $(F^{\mathrm{top}})_d=A_d$ & no & yes
+ & bounded below by $\sd/2$ under the hypotheses of~\cite{st21}; needs
+ $(F^{\mathrm{top}})_d=A_d$ for large $d$
+ & defined and at most $mk+1$; not measured here\\
+$\lfd(F)$ & degree falls / closures $V_{F,D}$ & no & yes
+ & $\lfd\le\sd_\sigma$ always, with equality for the unit
+ ideal~\cite[Thm.~3.1]{cg}
+ & $4,5,6$, and $7$ at $k=14$; unbounded (Thm.~\ref{thm:growth})\\
+$\sd_\sigma(F)$ & iterated Macaulay matrix & yes & yes
+ & $\sd_\sigma=\max(\lfd,\gbdeg_\sigma)$~\cite[Thm.~3.1]{cg}
+ & $\le k+2$; equals $\lfd$ on the unit instances\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two systems of~\cite[\S4]{cg} show how far apart the four can be. Let
+$q>3$ be odd and take
+$F=\{x_1x_2+x_2,\ x_2^2-1,\ x_3^{q-1}-1,\ x_1^q-x_1\}$ over $\F_q$, which
+is Example~4.2 of~\cite{cg}. The degree-$2$ Macaulay matrix is already
+reduced, so nothing falls at budget $2$. At budget $3$ the combination
+$x_2(x_1x_2+x_2)-(1+x_1)(x_2^2-1)=x_1+1$ falls from degree $3$ to degree
+$1$. Since $\{x_1+1,\ x_2^2-1,\ x_3^{q-1}-1\}$ is a Gr\"obner basis, the
+last fall degree is $3$, and so is the first fall degree. The degree of
+regularity is $2q-2$ and the solving degree is $q-1$:
+\[
+ \ffd(F)=\lfd(F)=3\ <\ \sd(F)=q-1\ <\ \dreg(F)=2q-2 .
+\]
+Both gaps are as large as one likes. The gap between the last fall degree
+and the solving degree sits entirely in the Gr\"obner degree: the
+high-degree generator $x_3^{q-1}-1$ has nothing to do with falls.
+Example~4.3 of~\cite{cg}, $F=\{x_1^2-1,x_2^2-1\}$ over $\F_q$, runs the
+other way, with $\lfd(F)=0<\sd(F)=2<\dreg(F)=3<q=\ffd(F)$. The inputs are
+already a Gr\"obner basis and nothing falls at all, yet the first fall
+degree is $q$. The definition over $\F_q[x_1,x_2]/(x_1^q,x_2^q)$ discards
+the syzygies that would make it small.
+
+In the systems of this paper neither pathology occurs. The reduced
+Gr\"obner bases have low degree (Section~\ref{sec:solving}), so the gap
+between the last fall degree and the solving degree is zero or one. All of
+the growth sits in the last fall degree. That is what makes it the
+invariant worth computing.
 
 \subsection{Previous work and experiments}\label{sec:related}
 \paragraph{Summation polynomials and binary descents.} Semaev~\cite{semaev}
@@ -575,13 +872,13 @@ $j=2,\ldots,9$ and $6.00$ for $j=10,11$.
 Kosters and Yeo~\cite{hky15}. The closure framework used here is that of
 Huang, Kosters, Yang and Yeo~\cite{hkyy}. LFD bounds for Weil-descent systems are
 due to Huang, Kosters and Yeo~\cite{hky15}, Huang~\cite{huang21} and Gorla,
-Mueller and Petit~\cite{gmp21}. Caminata and Gorla~\cite{cg} relate LFD to
-solving degree and degree of regularity. Their Theorem~2.9 gives LFD $0$
-when every element of a Gr\"obner basis is derived within its own degree.
-Their
-Example~4.3 is the chain subsystem $\{x_1^2-1,x_2^2-1\}$ of depth $1$
-alone, without the generator.
-Steiner~\cite{steiner24} uses the coprime-leading-term structure that we use
+Mueller and Petit~\cite{gmp21}. Caminata and Gorla~\cite{cg} relate the LFD
+to the solving degree and the degree of regularity
+(Sections~\ref{sec:lfd} to~\ref{sec:compare}). Their Theorem~2.9 gives LFD
+$0$ when every element of a Gr\"obner basis is derived within its own
+degree. Their Example~4.3, quoted in Section~\ref{sec:compare}, is the
+chain subsystem $\{x_1^2-1,x_2^2-1\}$ of depth $1$ alone, without the
+generator. Steiner~\cite{steiner24} uses the coprime-leading-term structure that we use
 for the chains to bound solving degrees of iterated systems. Besides the
 first fall degree $2$ (in general) of ordinary binary $S_3$ systems, Kosters
 and Yeo~\cite{ky} prove a hardness result. Under an assumption, deciding
@@ -3260,38 +3557,23 @@ linear-algebra Gr\"obner-basis computation is governed by the solving degree.
 For the systems of this paper the two coincide up to a small Gr\"obner degree,
 so every bound proved above transfers.
 
-We use the definition of Caminata and Gorla~\cite[Def.~1.1]{cg}. Fix a term
-order $\sigma$. The degree-$d$ Macaulay matrix is iterated as in Lazard's
-algorithm. After each reduction, every row of degree below $d$ is
-multiplied by every monomial that keeps the degree at most $d$, until
-nothing new appears. Then $\sd_\sigma(F)$ is the least $d$ for which the
-row space contains a $\sigma$-Gr\"obner basis of $\Id$. This is the solving
-degree of Macaulay and MutantXL-type algorithms, which multiply the new
-rows of lower degree again. Plain XL does not. Its degree is the least $d$
-for which the single degree-$d$ Macaulay matrix, without iteration, already
-contains a Gr\"obner basis (for a unit ideal, the constant $1$). This
-\emph{static} degree is at least $\sd_\sigma$ and can be much larger. A
-separate study gives a formula for it on unit two-summand prime instances.
-It finds the static degree equal to $2k+2$ on every tested such instance at
-$k=5,\ldots,13$, while there $\sd_\sigma=\lfd\le k+2$ by
+We use the definition and the notation of Section~\ref{sec:sdbg}: the
+solving degree $\sd_\sigma(F)$ of Caminata and Gorla~\cite[Def.~1.1]{cg},
+the largest reduced-basis degree $\gbdeg_\sigma(F)$, the total solving
+degree $\sd(F)$ over all degree-compatible orders, and
+Theorem~\ref{thm:cg}, which says that
+$\sd_\sigma(F)=\max\{\lfd(F),\gbdeg_\sigma(F)\}$.
+
+The static degree of plain XL, which does not reuse its degree falls, is
+larger. A separate study gives a formula for it on unit two-summand prime
+instances. It finds the static degree equal to $2k+2$ on every tested such
+instance at $k=5,\ldots,13$, while there $\sd_\sigma=\lfd\le k+2$ by
 Theorem~\ref{thm:selector}. An independent validation found no gap in the
 proof of the formula. It reproduced the static degree with a literal
 Macaulay matrix up to $k=5$. Above $k=5$, the value $2k+2$ rests on the
 formula and on recomputing a sample of instances (Appendix~\ref{app:data}).
 The cost estimates that use $\sd$ therefore assume an algorithm that reuses
 degree falls.
-
-The solving degree is not the step degree of an F4 or F5 run. In
-particular it is not the degree read from Magma that Petit, Kosters and
-Messeng~\cite{pkm} call the degree of regularity. That is also not the
-degree of regularity of Section~\ref{sec:gb}. Write $\gbdeg_\sigma(F)$ for
-the largest degree of an element of the reduced $\sigma$-Gr\"obner basis of
-$\Id$. It is $0$ for the unit ideal.
-
-\begin{theorem}[{\cite[Thm.~3.1]{cg}}]\label{thm:cg}
-For every degree-compatible term order $\sigma$,
-$\sd_\sigma(F)=\max\{\lfd(F),\gbdeg_\sigma(F)\}$.
-\end{theorem}
 
 Steiner~\cite[Lemma~7.4]{steiner24} proves the upper bound for the degree
 reverse lexicographic order with a single-matrix variant of the last fall
@@ -4905,6 +5187,51 @@ Manuscripta Math. 59 (1987), 457--469.
 \emph{A note on Wronskians and the ABC theorem in function fields of prime
 characteristic}.
 Manuscripta Math. 98 (1999), 255--264.
+\bibitem{lazard83} D. Lazard.
+\emph{Gr\"obner bases, Gaussian elimination and resolution of systems of algebraic equations}.
+Computer Algebra (EUROCAL '83), LNCS 162, 146--156, Springer, 1983.
+\href{https://doi.org/10.1007/3-540-12868-9_99}{doi:10.1007/3-540-12868-9\_99}.
+\bibitem{xl} N. Courtois, A. Klimov, J. Patarin and A. Shamir.
+\emph{Efficient algorithms for solving overdefined systems of multivariate polynomial equations}.
+EUROCRYPT 2000, LNCS 1807, 392--407.
+\href{https://doi.org/10.1007/3-540-45539-6_27}{doi:10.1007/3-540-45539-6\_27}.
+\bibitem{mutantxl} J. Ding, J. Buchmann, M. S. E. Mohamed, W. S. A. E. Mohamed and R.-P. Weinmann.
+\emph{MutantXL}. Proceedings of the 1st International Conference on Symbolic
+Computation and Cryptography (SCC 2008), Beijing, LMIB, 16--22, 2008.
+\bibitem{faugere99} J.-C. Faug\`ere.
+\emph{A new efficient algorithm for computing Gr\"obner bases (F4)}.
+Journal of Pure and Applied Algebra 139 (1999), 61--88.
+\href{https://doi.org/10.1016/S0022-4049(99)00005-5}{doi:10.1016/S0022-4049(99)00005-5}.
+\bibitem{faugere02} J.-C. Faug\`ere.
+\emph{A new efficient algorithm for computing Gr\"obner bases without reduction to zero (F5)}.
+ISSAC 2002, 75--83, ACM.
+\href{https://doi.org/10.1145/780506.780516}{doi:10.1145/780506.780516}.
+\bibitem{dg10} V. Dubois and N. Gama.
+\emph{The degree of regularity of HFE systems}.
+ASIACRYPT 2010, LNCS 6477, 557--576.
+\href{https://doi.org/10.1007/978-3-642-17373-8_32}{doi:10.1007/978-3-642-17373-8\_32}.
+\bibitem{ds13} J. Ding and D. Schmidt.
+\emph{Solving degree and degree of regularity for polynomial systems over a finite field}.
+Number Theory and Cryptography, LNCS 8260, 34--49, Springer, 2013.
+\href{https://doi.org/10.1007/978-3-642-42001-6_4}{doi:10.1007/978-3-642-42001-6\_4}.
+\bibitem{bfs04} M. Bardet, J.-C. Faug\`ere and B. Salvy.
+\emph{On the complexity of Gr\"obner basis computation of semi-regular overdetermined algebraic equations}.
+Proceedings of the International Conference on Polynomial System Solving (ICPSS), 71--74, 2004.
+\bibitem{bardet04} M. Bardet.
+\emph{\'Etude des syst\`emes alg\'ebriques surd\'etermin\'es. Applications aux
+codes correcteurs et \`a la cryptographie}.
+Ph.D. thesis, Universit\'e Paris 6, 2004.
+\bibitem{hpst15} Y.-J. Huang, C. Petit, N. Shinohara and T. Takagi.
+\emph{On generalized first fall degree assumptions}.
+IACR ePrint 2015/358.
+\bibitem{st21} I. Semaev and A. Tenti.
+\emph{Probabilistic analysis on Macaulay matrices over finite fields and complexity of constructing Gr\"obner bases}.
+Journal of Algebra 565 (2021), 651--674.
+\href{https://doi.org/10.1016/j.jalgebra.2020.09.001}{doi:10.1016/j.jalgebra.2020.09.001}.
+\bibitem{cg21} A. Caminata and E. Gorla.
+\emph{Solving multivariate polynomial systems and an invariant from commutative algebra}.
+Arithmetic of Finite Fields (WAIFI 2020), LNCS 12542, 3--36, Springer, 2021.
+\href{https://arxiv.org/abs/1706.06319}{arXiv:1706.06319}.
 \bibitem{guo26} J. Guo, H. Shen, J. Liu and L. Zhi.
 \emph{Formalizing Gr\"obner basis theory in Lean}.
 \href{https://arxiv.org/abs/2602.12772}{arXiv:2602.12772} (2026).
