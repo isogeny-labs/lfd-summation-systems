@@ -11,6 +11,7 @@
 //!   msum_direct --m 3 --k 6 (--p P --a A --b B --t T [--y Y] | --p P --seed I)
 //!               [--D d] [--verify on|off|random[:r]] [--sym on|off] [--ev-ranks D]
 //!               [--dense-den N] [--tile-kb N]
+//!               [--skip on|off] [--skip-witness 0|1|2] [--skip-order 0|1]
 //!               [--budget S] [--max-entries N] [--out FILE] [--tag NAME]
 //!               [--elem auto|u16|u32]
 //! `--elem` picks the engine's coefficient width (`hky_coef`): `auto` (the
@@ -340,6 +341,9 @@ struct Args {
     sym: bool,
     engine: String,
     ev_ranks: Option<u32>,
+    skip: bool,
+    skip_witness: u8,
+    skip_order: u8,
     budget: u64,
     max_entries: u64,
     out: Option<String>,
@@ -366,6 +370,9 @@ fn parse() -> Args {
         sym: true,
         engine: "fast2".into(),
         ev_ranks: None,
+        skip: false,
+        skip_witness: 1,
+        skip_order: 1,
         budget: 7200,
         max_entries: 1_200_000_000,
         out: None,
@@ -398,6 +405,9 @@ fn parse() -> Args {
             "--sym" => a.sym = v == "on",
             "--engine" => a.engine = v,
             "--ev-ranks" => a.ev_ranks = Some(v.parse().unwrap()),
+            "--skip" => a.skip = v == "on",
+            "--skip-witness" => a.skip_witness = v.parse().unwrap(),
+            "--skip-order" => a.skip_order = v.parse().unwrap(),
             "--budget" => a.budget = v.parse().unwrap(),
             "--max-entries" => a.max_entries = v.parse().unwrap(),
             "--out" => a.out = Some(v),
@@ -793,6 +803,9 @@ fn main() {
             dense_den: if args.dense_den > 0 { args.dense_den } else { dflt.dense_den },
             sweep_tile_bytes: if args.tile_kb > 0 { args.tile_kb << 10 } else { dflt.sweep_tile_bytes },
             elem: args.elem,
+            skip: args.skip,
+            skip_witness: args.skip_witness,
+            skip_order: args.skip_order,
             ..dflt
         };
         let tc = Instant::now();
@@ -813,6 +826,9 @@ fn main() {
             "dense_den": opts.dense_den,
             "sweep_tile_bytes": opts.sweep_tile_bytes,
             "verify_products": st.verify_products,
+            "skip": args.skip, "skip_witness": args.skip_witness, "skip_order": args.skip_order,
+            "queued_items": st.queued_items, "skipped_items": st.skipped_items,
+            "parallel_s": st.parallel_s,
             "verify_nonzero": st.verify_nonzero,
             "verify_s": st.verify_s,
             "rows_reduced": cl.rows_reduced,
