@@ -27,12 +27,13 @@ jobs:
           rc=0
           (ulimit -v 524288; timeout -k 5s 90s "$py" - "$out" <<'PY'
           import hashlib,json,pathlib,subprocess,sys,urllib.parse
-          import conda,msgpack,zstandard
+          import conda,msgpack
+          from conda._private.zstd import capped_decompress
           from conda.models.match_spec import MatchSpec
           from conda.models.records import PackageRecord
           out=pathlib.Path(sys.argv[1])
           assert conda.__version__=="26.9.4",conda.__version__
-          print("TOOLS",sys.version,conda.__version__,msgpack.__version__,zstandard.__version__,flush=True)
+          print("TOOLS",sys.version,conda.__version__,msgpack.__version__,"conda._private.zstd",flush=True)
           channel="https://conda.anaconda.org/conda-forge/"
           def sha(b): return hashlib.sha256(b).hexdigest()
           def safe(url):
@@ -49,9 +50,8 @@ jobs:
               print("FETCH",label,url,len(b),sha(b),flush=True)
               return b
           def unpack(b):
-              with zstandard.ZstdDecompressor(max_window_size=32768).stream_reader(b) as reader:
-                  raw=reader.read(32000001)
-                  assert len(raw)<=32000000 and not reader.read(1),"decompression cap"
+              raw=capped_decompress(b,max_output_size=32000000)
+              assert len(raw)<=32000000,"decompression cap"
               return msgpack.unpackb(raw,raw=False,strict_map_key=True)
           def norm(x):
               if isinstance(x,bytes):return x.hex()
