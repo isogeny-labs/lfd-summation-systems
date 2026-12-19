@@ -57,7 +57,7 @@ for N12-N49.
 | Category | Attacks and cryptanalysis |
 | Keywords | last fall degree, index calculus, summation polynomials, elliptic curve discrete logarithm, Lean (96 characters; see the note below) |
 | Publication information | Published nowhere else (the author confirms; this sheet does not attest it) |
-| Content | `../curve-lfd-bounds.pdf` (74 pages, A4; revised candidate, author review pending) |
+| Content | `../curve-lfd-bounds.pdf` (76 pages, A4; revised candidate, author review pending) |
 | Additional notes (public) | empty for a first version; on a revision, what changed |
 | Message to editors (private) | empty unless something needs explaining |
 | License | CC BY (form option `CC BY: Creative Commons Attribution`), the licence of `paper/` in this repository (CC BY 4.0, `../../LICENSE-CC-BY-4.0.txt`); the author confirms, and checks it against any later venue's copyright agreement |
@@ -292,6 +292,27 @@ audited declarations, 3005 sweep systems) against the digests below. This is
 a build, layout and consistency check, not the author's final publication
 review, and it does not resolve M1.
 
+**Selector bound beyond two summands, and six-summand closures, 19
+December 2026 (PR #696).** Two additions. (1) Section 4.3 gains Theorem
+"Selector bound for every number of summands" (written proof):
+LFD <= (m-1)k + min(k,m-1) + 1 = min(mk+1, (m-1)k+m) for the direct
+m-summand presentation, under the hypothesis that no fibre of the generator
+vanishes identically. At m=2 it restates the kernel-checked k+2; for
+k <= m-1 it is the chain bound mk+1; for k >= m it is smaller by k+1-m and
+is the first bound here that improves on mk+1 at any number of summands.
+Its two checked steps are recorded in `../../experiments/selector-msummands/`:
+no fibre identically zero and at most 3 roots on 36 instances (m=2..6,
+k=2..5), and LFD = d+1 exactly for one-block systems of chain degree d.
+The bound is not formalized; the manuscript says so and records the Lean
+path. (2) First certified closures with six summands: LFD = 13 at
+(m,k)=(6,2) on six prime instances, agreeing with the value that
+Table 10 previously carried from the generator degree and `thm:allm`
+alone. The msummands figure and its guard now cover m=3..6. No existing
+bound, numeric value, theorem statement or evidence label changed; the
+abstract is byte-identical, so the claim mapping in `../proof-status.json`
+is unchanged. The manuscript is now 76 A4 pages. Same toolchain, no Type 3
+fonts, build gate clean. Digests and page count below updated.
+
 **Significance pass of 19 December 2026 (PR #695).** Prose only, no new
 result. The introduction gains a "Why this matters" paragraph stating the
 assumption the published cost estimates rest on, the verdict, and the
@@ -377,8 +398,8 @@ updated.
 
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `a75ce431d7c7f1106b0dce9bca59d34cdb7fae1652bb770b319689cab1bc7947` |
-| `paper/curve-lfd-bounds.tex` | `1169a60b8ba9e0ea7005bdef9a600535ee5e30a3c7e8475c8631806956a87352` |
+| `paper/curve-lfd-bounds.pdf` | `eb5979a06fbf75e210603643dc33677a5d4fbf66fbc37580e62109ff21c539d9` |
+| `paper/curve-lfd-bounds.tex` | `58dfe8ac7a937790f9bc17e9cae0dce3d6e3d245e05b58b871ddf206ea5d9757` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 
 The digests of the preceding builds were `6f2ecfd2…f23b` (PDF) and
