@@ -30,7 +30,7 @@ use sha2::{Digest, Sha256};
 
 use super::hky_coef::Coef;
 use super::hky_fp_tower::{HkyRing, NfPoly};
-use super::hky_fp_tower_fast::{Row, RowS, Space, NONE};
+use super::hky_fp_tower_fast::{Row, RowS, Space, Term, NONE};
 use super::hky_fp_tower_fast2::{ClosureState, Echelon, Fast2Options, Fast2Stats, Item};
 
 /// What the io hooks do. All off by default.
@@ -416,13 +416,13 @@ fn pack(buf: &mut Vec<u8>, x: u32, w: usize) {
 fn write_row<W: Write, C: Coef>(w: &mut HW<W>, r: &RowS<C>) {
     match r {
         RowS::Sparse(r) => {
-            let cw = width(r.iter().map(|t| t.0).max().unwrap_or(0));
-            let vw = width(r.iter().map(|t| t.1.to_u32()).max().unwrap_or(0));
+            let cw = width(r.iter().map(|t| t.col()).max().unwrap_or(0));
+            let vw = width(r.iter().map(|t| t.val().to_u32()).max().unwrap_or(0));
             w.u8(2);
             w.u32(r.len() as u32);
             w.u8((cw | vw << 4) as u8);
             let mut buf = Vec::with_capacity(r.len() * (cw + vw));
-            for &(c, x) in r {
+            for (c, x) in r.iter().map(|t| t.pair()) {
                 pack(&mut buf, c, cw);
                 pack(&mut buf, x.to_u32(), vw);
             }
@@ -464,7 +464,12 @@ fn read_row<R: Read, C: Coef>(r: &mut HR<R>) -> RowS<C> {
     match r.u8() {
         0 => {
             let n = r.u32() as usize;
-            RowS::Sparse(r.pairs(n).into_iter().map(|(c, x)| (c, narrow(x))).collect())
+            RowS::Sparse(
+                r.pairs(n)
+                    .into_iter()
+                    .map(|(c, x)| Term::new(c, narrow(x)))
+                    .collect(),
+            )
         }
         1 => {
             let lead = r.u32();
@@ -487,7 +492,7 @@ fn read_row<R: Read, C: Coef>(r: &mut HR<R>) -> RowS<C> {
             let b = r.get(n * (cw + vw));
             RowS::Sparse(
                 b.chunks_exact(cw + vw)
-                    .map(|c| (unpack(&c[..cw]), narrow(unpack(&c[cw..]))))
+                    .map(|c| Term::new(unpack(&c[..cw]), narrow(unpack(&c[cw..]))))
                     .collect(),
             )
         }
@@ -508,9 +513,9 @@ fn read_row<R: Read, C: Coef>(r: &mut HR<R>) -> RowS<C> {
     }
 }
 
-fn lead_of<C>(r: &RowS<C>) -> u32 {
+fn lead_of<C: Copy>(r: &RowS<C>) -> u32 {
     match r {
-        RowS::Sparse(r) => r[0].0,
+        RowS::Sparse(r) => r[0].col(),
         RowS::Dense { lead, .. } => *lead,
     }
 }
