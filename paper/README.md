@@ -55,7 +55,26 @@ What remains is the author's own review of the ePrint form and the
 submission itself, which only an author can make, and the must-fix item M1
 of the pre-submission review (the degree-8 certificate for the split
 `(m,k)=(5,3)` cell).
-The editorial pass of the same day (PR #687) changed prose only
+**Revision, 19 December 2026 (PR #694): background expansion.** Section 2
+of the manuscript is now a self-contained account of the four degree
+invariants the paper's results are stated in. It gives the Macaulay-matrix
+and Lazard-strategy solver model with the cost exponent made explicit; the
+first fall degree with its provenance (Dubois-Gama), the competing notions
+of triviality (Ding-Schmidt, used by Caminata-Gorla) and the first fall
+degree assumption; a new section on the degree of regularity that separates
+the Bardet-Faugere-Salvy algebraic invariant from the number a solver
+prints, which is what the experiments this paper compares against report;
+the last fall degree with the Caminata-Gorla degree-fall characterizations;
+a new section stating the solving degree, the static XL degree and an
+order-free total solving degree; and a comparison table with two separating
+examples. The definition of the solving degree and Caminata-Gorla Theorem
+3.1 moved out of Section 7 into Section 2.6. Twelve bibliography entries
+were added. No bound, numeric value, theorem statement or evidence label
+changed and the abstract is byte-identical; the PDF is now 74 A4 pages,
+built with pdfLaTeX with no warnings or overfull boxes, and the publication
+guard passes 497/497 with 70 tests.
+
+The editorial pass of 17 December (PR #687) changed prose only
 (revision-history wording, the undefined acronym FEI, em dashes, the
 Appendix B audit paragraph, Lean jargon) and rebuilt the PDF with the same
 toolchain: 69 pages, abstract unchanged, publication guard 497/497.

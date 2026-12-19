@@ -57,7 +57,7 @@ for N12-N49.
 | Category | Attacks and cryptanalysis |
 | Keywords | last fall degree, index calculus, summation polynomials, elliptic curve discrete logarithm, Lean (96 characters; see the note below) |
 | Publication information | Published nowhere else (the author confirms; this sheet does not attest it) |
-| Content | `../curve-lfd-bounds.pdf` (70 pages, A4; revised candidate, author review pending) |
+| Content | `../curve-lfd-bounds.pdf` (74 pages, A4; revised candidate, author review pending) |
 | Additional notes (public) | empty for a first version; on a revision, what changed |
 | Message to editors (private) | empty unless something needs explaining |
 | License | CC BY (form option `CC BY: Creative Commons Attribution`), the licence of `paper/` in this repository (CC BY 4.0, `../../LICENSE-CC-BY-4.0.txt`); the author confirms, and checks it against any later venue's copyright agreement |
@@ -292,6 +292,34 @@ audited declarations, 3005 sweep systems) against the digests below. This is
 a build, layout and consistency check, not the author's final publication
 review, and it does not resolve M1.
 
+**Background expansion of 19 December 2026 (PR #694).** Section 2 of the
+manuscript was rewritten into a self-contained account of the four degree
+invariants: a Macaulay-matrix and Lazard-strategy solver model with the cost
+exponent made explicit (Section 2.2), the first fall degree with its
+provenance, the competing notions of triviality and the first fall degree
+assumption (Section 2.3), a new section on the degree of regularity that
+separates the Bardet--Faugère--Salvy invariant from the number a solver
+prints (Section 2.4), the last fall degree with the Caminata--Gorla
+degree-fall characterizations (Section 2.5), a new section stating the
+solving degree, the static XL degree and the order-free total solving
+degree (Section 2.6), and a comparison table with two separating examples
+(Section 2.7). The definition of the solving degree and Caminata--Gorla
+Theorem 3.1 moved from Section 7 into Section 2.6 and are no longer
+restated. Twelve bibliography entries were added for sources the new text
+relies on. No bound, numeric value, theorem statement or evidence label
+changed, and the abstract is byte-identical, so the claim mapping in
+`../proof-status.json` is unchanged. The manuscript grew from 70 to 74 A4
+pages. Same toolchain as the preceding builds (pdfLaTeX, TeX Live
+2023/Debian, pdfTeX 1.40.25, Matplotlib 3.11.2); the build gate passed with
+no LaTeX warnings, no unresolved references or citations and no overfull
+boxes, and the PDF embeds the same Type 1 SFRM font set as the preceding
+build with no Type 3 bitmap fonts. (A first attempt in this build
+environment produced Type 3 fonts and a text layer that lost the f-ligature
+glyphs, because the `cm-super` T1 Computer Modern fonts were missing;
+installing them restored the previous font set. Rebuilds of this manuscript
+need `cm-super`, and `pdffonts` on the output is the check.) Digests and
+page count below updated.
+
 **Editorial rebuild of 17 December 2026 (PR #687, on top of PR #686).**
 A prose-only pass on the manuscript source: revision-history wording
 ("now proves", "older route", "historical", "current ... pending") removed;
@@ -333,8 +361,8 @@ updated.
 
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `51934a561986854f07f1442c6226332e8ee8c1831b18cd74eaa755d1d4f536ac` |
-| `paper/curve-lfd-bounds.tex` | `d0c988a69d8888d0d9662ba9973919e954fa88311235313b041183060d7194e9` |
+| `paper/curve-lfd-bounds.pdf` | `cb36d5492e019745a4fbe46e0c73348fc684f83bc9421b25fb9f36a0e7ea6f69` |
+| `paper/curve-lfd-bounds.tex` | `0df8a8c170dd41b6ac46b685c65217d361ada5c03438b2c1f51cc5653d4d4178` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 
 The digests of the preceding builds were `6f2ecfd2…f23b` (PDF) and
