@@ -2,8 +2,15 @@
 
 The six cells run after merging `claude/msum-engine-elem16-20261219` (the engine
 generic over the coefficient width) into `claude/msum-engine-kernel-20261219` (the
-intrinsic kernels, tiled cascade, prefetch and swept closedness check). Driver
-`msum_direct` SHA-256 `0fcaebc4…7adf0`, 4 vCPU host, `--verify on --sym on`.
+intrinsic kernels, tiled cascade, prefetch and swept closedness check). Driver `msum_direct_opt`, 4 vCPU host, `--verify on --sym on`.
+
+The optimized driver is a second binary: `experiments/msum-growth/rust/src/main.rs`
+is frozen byte-for-byte by the custody record of
+`experiments/higher-summand-growth-20261202-universal-interchange/n12-recursion`
+(`native-fragment-provenance.json`, 25,340 bytes, SHA-256 `2713725b…3fc8`), which
+extracts a fragment of it, so the driver changes of this work live in
+`src/bin/msum_direct_opt.rs` and the frozen file is left untouched. Both binaries
+reproduce the k = 5 cell identically (`frozen-U1-k5.jsonl`, `opt-U1-k5.jsonl`).
 
 Every cell reproduces its certified profile, and every closure counter that the
 optimizations must not change is identical to the pre-merge baseline:

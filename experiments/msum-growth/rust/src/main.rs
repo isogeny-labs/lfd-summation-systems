@@ -9,16 +9,8 @@
 //!
 //! Usage:
 //!   msum_direct --m 3 --k 6 (--p P --a A --b B --t T [--y Y] | --p P --seed I)
-//!               [--D d] [--verify on|off|random[:r]] [--sym on|off] [--ev-ranks D]
-//!               [--dense-den N] [--tile-kb N]
-//!               [--skip on|off] [--skip-witness 0|1|2] [--skip-order 0|1]
+//!               [--D d] [--verify on|off] [--sym on|off] [--ev-ranks D]
 //!               [--budget S] [--max-entries N] [--out FILE] [--tag NAME]
-//!               [--elem auto|u16|u32]
-//! `--elem` picks the engine's coefficient width (`hky_coef`): `auto` (the
-//! default) stores `u16` coefficients with `u32` accumulators when
-//! `p <= 46340` and `u32`/`u64` otherwise; `u32` forces the wide path;
-//! `u16` forces the narrow one (refused for larger `p`). Same closure,
-//! same counts either way; the record says which ran (`closure.elem`).
 //! Without `--D` only the generator, its checks, |Z| and (with `--ev-ranks`)
 //! the evaluation ranks are computed.
 
@@ -29,9 +21,7 @@ use std::time::{Duration, Instant};
 use crypto_lib::cryptanalysis::f4_fp_tower::SquareRule;
 use crypto_lib::cryptanalysis::hky_fp_tower::{count_monomials, HkyLimits, HkyRing, NfPoly};
 use crypto_lib::cryptanalysis::hky_fp_tower_fast::swap_first_two_blocks;
-use crypto_lib::cryptanalysis::hky_coef::Elem;
 use crypto_lib::cryptanalysis::hky_fp_tower_fast2::{closure_fast2, Fast2Options};
-use crypto_lib::cryptanalysis::hky_fp_tower_sym3::{closure_sym3, Sym3Mode, Sym3Options};
 use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 use serde_json::{json, Value};
@@ -330,25 +320,12 @@ struct Args {
     seed: Option<u64>,
     d: Option<u32>,
     verify: bool,
-    /// `--verify random[:r]`: the randomised closedness check with `r`
-    /// combinations (default 2); 0 is the exact check.
-    verify_random: u32,
-    /// Engine tuning that changes no result (storage form of a row:
-    /// dense when `nnz * dense_den > span`; sweep tile bytes / 1024).
-    /// 0 keeps the engine's default.
-    dense_den: usize,
-    tile_kb: usize,
     sym: bool,
-    engine: String,
     ev_ranks: Option<u32>,
-    skip: bool,
-    skip_witness: u8,
-    skip_order: u8,
     budget: u64,
     max_entries: u64,
     out: Option<String>,
     tag: String,
-    elem: Elem,
 }
 
 fn parse() -> Args {
@@ -364,20 +341,12 @@ fn parse() -> Args {
         seed: None,
         d: None,
         verify: true,
-        verify_random: 0,
-        dense_den: 0,
-        tile_kb: 0,
         sym: true,
-        engine: "fast2".into(),
         ev_ranks: None,
-        skip: false,
-        skip_witness: 1,
-        skip_order: 1,
         budget: 7200,
         max_entries: 1_200_000_000,
         out: None,
         tag: String::new(),
-        elem: Elem::Auto,
     };
     let mut i = 1;
     while i < argv.len() {
@@ -392,34 +361,13 @@ fn parse() -> Args {
             "--y" => a.y = Some(v.parse().unwrap()),
             "--seed" => a.seed = Some(v.parse().unwrap()),
             "--D" => a.d = Some(v.parse().unwrap()),
-            "--dense-den" => a.dense_den = v.parse().unwrap(),
-            "--tile-kb" => a.tile_kb = v.parse().unwrap(),
-            "--verify" => {
-                a.verify = v == "on" || v.starts_with("random");
-                a.verify_random = if v == "random" {
-                    2
-                } else {
-                    v.strip_prefix("random:").map_or(0, |n| n.parse().unwrap())
-                };
-            }
+            "--verify" => a.verify = v == "on",
             "--sym" => a.sym = v == "on",
-            "--engine" => a.engine = v,
             "--ev-ranks" => a.ev_ranks = Some(v.parse().unwrap()),
-            "--skip" => a.skip = v == "on",
-            "--skip-witness" => a.skip_witness = v.parse().unwrap(),
-            "--skip-order" => a.skip_order = v.parse().unwrap(),
             "--budget" => a.budget = v.parse().unwrap(),
             "--max-entries" => a.max_entries = v.parse().unwrap(),
             "--out" => a.out = Some(v),
             "--tag" => a.tag = v,
-            "--elem" => {
-                a.elem = match v.as_str() {
-                    "auto" => Elem::Auto,
-                    "u16" => Elem::U16,
-                    "u32" => Elem::U32,
-                    o => panic!("--elem auto|u16|u32, not {o}"),
-                }
-            }
             o => panic!("unknown flag {o}"),
         }
         i += 2;
@@ -746,67 +694,10 @@ fn main() {
             budget: Duration::from_secs(args.budget),
             ..HkyLimits::default()
         };
-        if args.engine == "sym3" || args.engine == "sym3naive" {
-            assert_eq!(m, 3, "the S_3 prototype engine needs m = 3");
-            let mode = if args.engine == "sym3naive" {
-                Sym3Mode::NaiveTrivial
-            } else {
-                Sym3Mode::Full
-            };
-            let s3opts = Sym3Options {
-                mode,
-                verify: args.verify,
-            };
-            let tc = Instant::now();
-            let s3 = closure_sym3(&ring, &[g.clone()], d, k, &s3opts);
-            let closure_s = tc.elapsed().as_secs_f64();
-            rec["D"] = json!(d);
-            rec["columns"] = json!(count_monomials(nt, 0, d) as u64);
-            rec["closure"] = json!({
-                "engine": args.engine,
-                "cols": s3.cols,
-                "profile": s3.dims,
-                "rank": s3.dims.last().copied(),
-                "contains_one": s3.contains_one,
-                "block_cols": s3.block_cols,
-                "block_rank": s3.block_rank,
-                "muladds": s3.muladds,
-                "products": s3.products,
-                "inserted": s3.inserted,
-                "verify_products": s3.verify_products,
-                "verify_nonzero": s3.verify_nonzero,
-                "simd": s3.simd,
-                "seconds": closure_s,
-            });
-            if args.verify && !s3.contains_one {
-                assert_eq!(s3.verify_nonzero, 0, "sym3 closedness check failed");
-            }
-            eprintln!(
-                "sym3({}) D={d}: profile={:?} one={} block_rank={:?} verify_nonzero={} {:.1}s",
-                args.engine, s3.dims, s3.contains_one, s3.block_rank, s3.verify_nonzero, closure_s
-            );
-            rec["wall_s"] = json!(started.elapsed().as_secs_f64());
-            rec["maxrss_mb"] = json!(status_kb("VmHWM:").map(|kb| kb / 1024));
-            let line = rec.to_string();
-            println!("{line}");
-            if let Some(o) = &args.out {
-                let mut f = std::fs::OpenOptions::new().create(true).append(true).open(o).expect("--out");
-                writeln!(f, "{line}").unwrap();
-            }
-            return;
-        }
-        let dflt = Fast2Options::default();
         let opts = Fast2Options {
             symmetry: if args.sym { swap_first_two_blocks(k, m) } else { None },
             verify_closed: args.verify,
-            verify_random: args.verify_random,
-            dense_den: if args.dense_den > 0 { args.dense_den } else { dflt.dense_den },
-            sweep_tile_bytes: if args.tile_kb > 0 { args.tile_kb << 10 } else { dflt.sweep_tile_bytes },
-            elem: args.elem,
-            skip: args.skip,
-            skip_witness: args.skip_witness,
-            skip_order: args.skip_order,
-            ..dflt
+            ..Fast2Options::default()
         };
         let tc = Instant::now();
         let (cl, st) = closure_fast2(&ring, &[g.clone()], d, &limits, &opts);
@@ -822,13 +713,7 @@ fn main() {
             "censored": cl.censored,
             "closed": low_profile_ok,
             "verify_closed": args.verify && !cl.contains_one && low_profile_ok,
-            "verify_random": args.verify_random,
-            "dense_den": opts.dense_den,
-            "sweep_tile_bytes": opts.sweep_tile_bytes,
             "verify_products": st.verify_products,
-            "skip": args.skip, "skip_witness": args.skip_witness, "skip_order": args.skip_order,
-            "queued_items": st.queued_items, "skipped_items": st.skipped_items,
-            "parallel_s": st.parallel_s,
             "verify_nonzero": st.verify_nonzero,
             "verify_s": st.verify_s,
             "rows_reduced": cl.rows_reduced,
@@ -840,18 +725,14 @@ fn main() {
             "peak_words": st.peak_words,
             "threads": st.threads,
             "simd": st.simd,
-            "elem": st.elem,
-            "final_row_bytes": st.final_row_bytes,
-            "sweep_bytes": st.sweep_bytes,
             "seconds": closure_s,
-            "stats_debug": format!("{st:?}"),
         });
         if args.verify && !cl.contains_one && cl.censored.is_none() {
             assert_eq!(st.verify_nonzero, 0, "closedness check failed");
         }
         eprintln!(
-            "closure D={d}: cols={} profile={:?} one={} censored={:?} verify_nonzero={} elem={} {:.1}s",
-            cl.cols, cl.dims, cl.contains_one, cl.censored, st.verify_nonzero, st.elem, closure_s
+            "closure D={d}: cols={} profile={:?} one={} censored={:?} verify_nonzero={} {:.1}s",
+            cl.cols, cl.dims, cl.contains_one, cl.censored, st.verify_nonzero, closure_s
         );
     }
     rec["wall_s"] = json!(started.elapsed().as_secs_f64());
