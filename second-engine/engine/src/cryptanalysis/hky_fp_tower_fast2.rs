@@ -50,6 +50,7 @@
 //! insertion follows that order.
 
 use std::io::Write;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
 use std::time::Instant;
 
@@ -130,6 +131,11 @@ pub struct Fast2Options {
     /// of epoch columns too ([`cascade_tiled`]) instead of one product at
     /// a time. Same reductions, same counts, same stored rows either way.
     pub tiled_cascade: bool,
+    /// Reduce the rows of an interreduction block together by the tiled
+    /// cascade ([`reduce_tails_tiled`]) instead of one row at a time with
+    /// the bitmap. Same rows, same counts. Off: on a 4-core host the
+    /// per-row bitmap path was faster for these sparse tails.
+    pub tiled_interreduce: bool,
     /// Skip products proved in advance to lie in the final span
     /// (`research/hky_engine_skip_20261118/PROOF.md`, "lead cover"). Fix an
     /// order κ on the variables whose products are formed. When a product
@@ -184,6 +190,7 @@ impl Default for Fast2Options {
             sweep_tile_bytes: 1 << 20,
             sweep_max_words: 1 << 28,
             tiled_cascade: true,
+            tiled_interreduce: false,
             skip: false,
             skip_order: 1,
             skip_witness: 1,
@@ -231,6 +238,12 @@ pub struct Fast2Stats {
     pub form_s: f64,
     pub sweep_s: f64,
     pub cascade_s: f64,
+    /// Work actually done by the reductions of the main loop (the sweep,
+    /// the cascade, the second pass, the interreduction): words of dense
+    /// tails through the SIMD kernel (zeros included) and terms of sparse
+    /// tails applied one by one. `muladds` counts non-zeros.
+    pub dense_words: u64,
+    pub sparse_terms: u64,
     /// [`Fast2Options::verify_closed`]: reductions checked, how many were
     /// not zero (0 = closed), seconds.
     pub verify_products: u64,
@@ -576,6 +589,11 @@ struct Red {
     nred: u32,
     /// Of `ops`, those of phase 0 (rows of the epoch's pivots).
     ops0: u64,
+    /// Work actually done: words of dense tails passed to the SIMD kernel
+    /// (zeros included; `ops` counts non-zeros) and terms of sparse tails
+    /// applied one by one. Not part of any decision.
+    dense_words: u64,
+    sparse_terms: u64,
 }
 
 impl Echelon {
@@ -769,10 +787,12 @@ impl Echelon {
         acc: &mut [u64],
         bm: &mut [u64],
         mark: bool,
+        red: &mut Red,
     ) -> usize {
         let p2 = cx.p2;
         match row {
             RowS::Sparse(r) => {
+                red.sparse_terms += (r.len() - 1) as u64;
                 if mark {
                     for &(j, x) in &r[1..] {
                         let i = j as usize;
@@ -795,6 +815,7 @@ impl Echelon {
             }
             RowS::Dense { lead, v, .. } => {
                 let s = self.np_start(*lead);
+                red.dense_words += (v.len() - 1) as u64;
                 if v.len() > 1 {
                     axpy_dense(cx.simd, &mut acc[s..s + v.len() - 1], &v[1..], f, p2);
                     s + v.len() - 2
@@ -898,7 +919,7 @@ impl Echelon {
                 if matches!(row, RowS::Dense { .. }) {
                     marking = false;
                 }
-                let l = self.apply(cx, row, p - v, acc, bm, marking);
+                let l = self.apply(cx, row, p - v, acc, bm, marking, &mut red);
                 last = last.max(l);
                 if marking && red.ops > budget {
                     marking = false;
@@ -940,7 +961,7 @@ impl Echelon {
                 red.nred += 1;
                 red.ops += row.nnz() as u64;
                 let dense = matches!(row, RowS::Dense { .. });
-                let l = self.apply(cx, row, p - v, acc, bm, !dense);
+                let l = self.apply(cx, row, p - v, acc, bm, !dense, &mut red);
                 last = last.max(l);
                 if dense || red.ops > budget {
                     switched = true;
@@ -1002,7 +1023,7 @@ impl Echelon {
             let row = &self.rows[piv as usize];
             red.nred += 1;
             red.ops += row.nnz() as u64;
-            let l = self.apply(cx, row, p - v, acc, &mut [], false);
+            let l = self.apply(cx, row, p - v, acc, &mut [], false, red);
             last = last.max(l);
             ci += 1;
         }
@@ -1070,6 +1091,8 @@ struct ItemOut {
     /// Phase-0 multiply-adds; multiply-adds of products that reduced to 0.
     ops0: u64,
     zero_ops: u64,
+    dense_words: u64,
+    sparse_terms: u64,
     /// Tracing only: the epoch pivot rows the products need (part << 32 | row).
     core: Vec<u64>,
     /// Source class (`2 · degree + covered`, 31 for a generator row), and
@@ -1128,6 +1151,72 @@ struct Plan {
     ops0: u64,
 }
 
+/// Prefetch hint for the next row segment a tile will read (`research/
+/// msum_engine_kernel_20261219`: the sweep is bound by the first read of
+/// each row segment; the hardware prefetcher restarts on every short
+/// segment). Up to 4 KB, into L2. No effect on any value.
+#[inline(always)]
+fn prefetch_segment(ptr: *const u8, bytes: usize) {
+    #[cfg(target_arch = "x86_64")]
+    {
+        let mut b = 0usize;
+        let end = bytes.min(4096);
+        while b < end {
+            // SAFETY: a hint; the address is within a live slice the caller
+            // will read, and prefetch does not fault on any address anyway.
+            unsafe {
+                std::arch::x86_64::_mm_prefetch(
+                    ptr.add(b) as *const i8,
+                    std::arch::x86_64::_MM_HINT_T1,
+                )
+            };
+            b += 64;
+        }
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    {
+        let _ = (ptr, bytes);
+    }
+}
+
+/// The segment of a stored row's tail that lies in epoch indices
+/// `[j0, j1)`, as a byte range for [`prefetch_segment`] (`None` if empty).
+#[inline]
+fn segment_bytes(e: &Echelon, row: &RowS, j0: usize, j1: usize) -> Option<(*const u8, usize)> {
+    match row {
+        RowS::Sparse(rr) => {
+            let tail = &rr[1..];
+            if tail.is_empty() || (tail[0].0 as usize) >= j1 || (tail[tail.len() - 1].0 as usize) < j0
+            {
+                return None;
+            }
+            let lo = tail.partition_point(|t| (t.0 as usize) < j0);
+            let hi = tail.partition_point(|t| (t.0 as usize) < j1);
+            (hi > lo).then(|| (tail[lo..hi].as_ptr() as *const u8, 8 * (hi - lo)))
+        }
+        RowS::Dense { lead, v, .. } => {
+            if v.len() <= 1 {
+                return None;
+            }
+            let s = e.np_start(*lead);
+            let a = s.max(j0);
+            if a >= j1 {
+                return None;
+            }
+            Some((v[1 + a - s..].as_ptr() as *const u8, 4 * (j1 - a)))
+        }
+    }
+}
+
+/// Timers and work counters [`reduce_products`] reports.
+#[derive(Default)]
+struct RpStats {
+    sweep_s: f64,
+    cascade_s: f64,
+    dense_words: u64,
+    sparse_terms: u64,
+}
+
 /// One accumulator of a batch cascade: its range in the shared buffer and
 /// what [`Echelon::scan`] keeps per product.
 struct CascadeAcc {
@@ -1168,12 +1257,13 @@ fn cascade_tiled(
     base: SharedMut,
     accs: &mut [CascadeAcc],
     tile_bytes: usize,
-) {
+) -> (u64, u64) {
     let (p, bm_, p2) = (cx.p, cx.barrett_m, cx.p2);
     let m = e.np_cols.len();
     let k_n = accs.len();
+    let work = (AtomicU64::new(0), AtomicU64::new(0));
     if k_n == 0 {
-        return;
+        return (0, 0);
     }
     let lo = accs
         .iter()
@@ -1182,7 +1272,7 @@ fn cascade_tiled(
         .min()
         .unwrap_or(usize::MAX);
     if lo == usize::MAX {
-        return;
+        return (0, 0);
     }
     let w = (tile_bytes / (8 * k_n)).clamp(64, m.max(64));
     let n_chunks = rayon::current_num_threads().clamp(1, k_n);
@@ -1227,8 +1317,15 @@ fn cascade_tiled(
             if k_lo >= k_hi {
                 return;
             }
-            for &row_i in &ch.active {
+            let (mut dw, mut st) = (0u64, 0u64);
+            for (ai, &row_i) in ch.active.iter().enumerate() {
                 let row = &e.rows[row_i as usize];
+                if let Some((ptr, bytes)) = ch.active[ai + 1..]
+                    .iter()
+                    .find_map(|&nr| segment_bytes(e, &e.rows[nr as usize], j0, j1))
+                {
+                    prefetch_segment(ptr, bytes);
+                }
                 match row {
                     RowS::Sparse(rr) => {
                         let tail = &rr[1..];
@@ -1245,6 +1342,7 @@ fn cascade_tiled(
                         while i != u32::MAX {
                             let (k, f, next) = ch.entries[i as usize];
                             let o = accs_ref[k as usize].off;
+                            st += seg.len() as u64;
                             for &(j, x) in seg {
                                 // SAFETY: column j of product k is in this
                                 // tile, and k is in this task's chunk.
@@ -1271,6 +1369,7 @@ fn cascade_tiled(
                         while i != u32::MAX {
                             let (k, f, next) = ch.entries[i as usize];
                             let o = accs_ref[k as usize].off;
+                            dw += src.len() as u64;
                             // SAFETY: as above; this tile's columns of product k.
                             let dst = unsafe {
                                 std::slice::from_raw_parts_mut(base.ptr().add(o + a), j1 - a)
@@ -1281,6 +1380,8 @@ fn cascade_tiled(
                     }
                 }
             }
+            work.0.fetch_add(dw, Ordering::Relaxed);
+            work.1.fetch_add(st, Ordering::Relaxed);
         });
         // (C) each product's own scan of the tile
         accs.par_iter_mut()
@@ -1322,6 +1423,7 @@ fn cascade_tiled(
                         RowS::Sparse(rr) => {
                             let tail = &rr[1..];
                             let b = tail.partition_point(|t| (t.0 as usize) < j1);
+                            acc.red.sparse_terms += b as u64;
                             for &(j, x) in &tail[..b] {
                                 let t = a[j as usize] + f * u64::from(x);
                                 a[j as usize] = t.min(t.wrapping_sub(p2));
@@ -1331,6 +1433,7 @@ fn cascade_tiled(
                             let s = e.np_start(*lead);
                             if s < j1 && v.len() > 1 {
                                 let b = (j1 - s).min(v.len() - 1);
+                                acc.red.dense_words += b as u64;
                                 axpy_dense(cx.simd, &mut a[s..s + b], &v[1..1 + b], f, p2);
                             }
                         }
@@ -1365,6 +1468,7 @@ fn cascade_tiled(
         }
         j0 = j1;
     }
+    (work.0.into_inner(), work.1.into_inner())
 }
 
 /// [`Echelon::reduce_tail`] for a chunk of stored rows at once, by
@@ -1384,7 +1488,7 @@ fn reduce_tails_tiled(
 ) -> Vec<(Row, Red)> {
     let m = e.np_cols.len();
     let total = rows.len() * m;
-    if !opts.tiled_cascade || rows.is_empty() || total > opts.sweep_max_words {
+    if !opts.tiled_interreduce || rows.is_empty() || total > opts.sweep_max_words {
         return rows
             .par_iter()
             .with_max_len(1)
@@ -1434,7 +1538,12 @@ fn reduce_tails_tiled(
             }
         })
         .collect();
-    cascade_tiled(e, cx, base, &mut accs, opts.sweep_tile_bytes);
+    let (dw, st) = cascade_tiled(e, cx, base, &mut accs, opts.sweep_tile_bytes);
+    // the deferred work is not attributable to one row: put it on the first
+    if let Some(a) = accs.first_mut() {
+        a.red.dense_words += dw;
+        a.red.sparse_terms += st;
+    }
     accs.into_iter().map(|a| (a.out, a.red)).collect()
 }
 
@@ -1454,7 +1563,7 @@ fn reduce_products(
     pool: &Pool,
     sweep: &mut Vec<u64>,
     opts: &Fast2Options,
-    timers: &mut (f64, f64),
+    timers: &mut RpStats,
 ) -> (Vec<(Row, Red)>, bool) {
     let t0 = Instant::now();
     let alone = || -> Vec<(Row, Red)> {
@@ -1468,7 +1577,7 @@ fn reduce_products(
     let epochs = ech.iter().all(|e| e.np_cols.len() < e.pivot.len());
     if !opts.sweep || prods.is_empty() || !epochs {
         let r = alone();
-        timers.1 += t0.elapsed().as_secs_f64();
+        timers.cascade_s += t0.elapsed().as_secs_f64();
         return (r, false);
     }
     let p = cx.p;
@@ -1526,7 +1635,7 @@ fn reduce_products(
     }
     if work < opts.sweep_ratio * total as u64 || total > opts.sweep_max_words {
         let r = alone();
-        timers.1 += t0.elapsed().as_secs_f64();
+        timers.cascade_s += t0.elapsed().as_secs_f64();
         return (r, false);
     }
     if sweep.len() < total {
@@ -1610,15 +1719,27 @@ fn reduce_products(
         }
     }
     let p2 = cx.p2;
+    let work = (AtomicU64::new(0), AtomicU64::new(0));
     tiles.par_iter().with_max_len(1).for_each(|&(q, j0, j1)| {
         if opts.fault == 5 && j0 == 0 {
             return;
         }
         let e = &ech[q];
         let rs = &runs[q];
-        for &(row_i, i0, i1, a, b) in &meta[q] {
+        let (mut dw, mut st) = (0u64, 0u64);
+        let mq = &meta[q];
+        for (mi, &(row_i, i0, i1, a, b)) in mq.iter().enumerate() {
             if (a as usize) >= j1 || (b as usize) < j0 {
                 continue;
+            }
+            // the next row this tile reads: ask for its segment now
+            if let Some(&(nr, _, _, _, _)) = mq[mi + 1..]
+                .iter()
+                .find(|&&(_, _, _, na, nb)| (na as usize) < j1 && (nb as usize) >= j0)
+            {
+                if let Some((ptr, bytes)) = segment_bytes(e, &e.rows[nr as usize], j0, j1) {
+                    prefetch_segment(ptr, bytes);
+                }
             }
             let users = &rs[i0 as usize..i1 as usize];
             match &e.rows[row_i as usize] {
@@ -1633,6 +1754,7 @@ fn reduce_products(
                     let lo = tail.partition_point(|t| (t.0 as usize) < j0);
                     let hi = tail.partition_point(|t| (t.0 as usize) < j1);
                     let seg = &tail[lo..hi];
+                    st += (seg.len() * users.len()) as u64;
                     for &(_, k, f) in users {
                         let o = off[k as usize];
                         for &(j, x) in seg {
@@ -1657,6 +1779,7 @@ fn reduce_products(
                         continue;
                     }
                     let src = &v[1 + a - s..1 + b - s];
+                    dw += (src.len() * users.len()) as u64;
                     for &(_, k, f) in users {
                         let o = off[k as usize];
                         // SAFETY: as above; the slice is this tile's columns
@@ -1668,9 +1791,13 @@ fn reduce_products(
                 }
             }
         }
+        work.0.fetch_add(dw, Ordering::Relaxed);
+        work.1.fetch_add(st, Ordering::Relaxed);
     });
     let t1 = Instant::now();
-    timers.0 += t1.duration_since(t0).as_secs_f64();
+    timers.sweep_s += t1.duration_since(t0).as_secs_f64();
+    timers.dense_words += work.0.load(Ordering::Relaxed);
+    timers.sparse_terms += work.1.load(Ordering::Relaxed);
     let done: Vec<(Row, Red)> = if opts.tiled_cascade {
         // The cascade of the whole batch, part by part, by tiles.
         let mut accs: Vec<CascadeAcc> = prods
@@ -1685,6 +1812,7 @@ fn reduce_products(
                     ops: pl.ops0,
                     nred: pl.core.len() as u32,
                     ops0: pl.ops0,
+                    ..Red::default()
                 },
                 out: Vec::new(),
             })
@@ -1707,7 +1835,9 @@ fn reduce_products(
                     ));
                 }
             }
-            cascade_tiled(e, cx, base, &mut mine, opts.sweep_tile_bytes);
+            let w = cascade_tiled(e, cx, base, &mut mine, opts.sweep_tile_bytes);
+            timers.dense_words += w.0;
+            timers.sparse_terms += w.1;
             for (k, a) in idx.into_iter().zip(mine) {
                 accs[k] = a;
             }
@@ -1734,6 +1864,7 @@ fn reduce_products(
                     ops: pl.ops0,
                     nred: pl.core.len() as u32,
                     ops0: pl.ops0,
+                    ..Red::default()
                 };
                 let mut out: Row = Vec::new();
                 if pl.first != usize::MAX {
@@ -1746,7 +1877,7 @@ fn reduce_products(
             })
             .collect()
     };
-    timers.1 += t1.elapsed().as_secs_f64();
+    timers.cascade_s += t1.elapsed().as_secs_f64();
     (done, true)
 }
 
@@ -1835,7 +1966,7 @@ fn verify_closed(
     let mut sweep: Vec<u64> = Vec::new();
     let mut bad = 0u64;
     let mut run = |prods: &[(u8, Row)], sweep: &mut Vec<u64>| {
-        let mut timers = (0.0f64, 0.0f64);
+        let mut timers = RpStats::default();
         let (done, _) = reduce_products(full, &cx, prods, pool, sweep, opts, &mut timers);
         for (red, rd) in done {
             bad += u64::from(!red.is_empty());
@@ -2150,6 +2281,8 @@ pub fn closure_fast2(
                     max_task: 0,
                     ops0: 0,
                     zero_ops: 0,
+                    dense_words: 0,
+                    sparse_terms: 0,
                     core: Vec::new(),
                     cls: 31,
                     coverable: false,
@@ -2213,17 +2346,21 @@ pub fn closure_fast2(
             items.push(o);
         }
         stats.form_s += t0.elapsed().as_secs_f64();
-        let mut timers = (0.0f64, 0.0f64);
+        let mut timers = RpStats::default();
         let (done, swept) =
             reduce_products(&ech, &cx, &prods, &pool, &mut sweep_buf, opts, &mut timers);
-        stats.sweep_s += timers.0;
-        stats.cascade_s += timers.1;
+        stats.sweep_s += timers.sweep_s;
+        stats.cascade_s += timers.cascade_s;
+        stats.dense_words += timers.dense_words;
+        stats.sparse_terms += timers.sparse_terms;
         stats.swept_batches += u64::from(swept);
         let mut done = done.into_iter().zip(prods);
         let outs: Vec<ItemOut> = items
             .into_iter()
             .map(|mut o| {
                 for ((red, rd), (q, r)) in done.by_ref().take(o.formed as usize) {
+                    o.dense_words += rd.dense_words;
+                    o.sparse_terms += rd.sparse_terms;
                     o.prod_nnz += r.len() as u64;
                     o.ops += rd.ops;
                     o.max_task = o.max_task.max(rd.ops);
@@ -2271,6 +2408,8 @@ pub fn closure_fast2(
         let mut b_deg = [0u32; 16];
         let mut cands: Vec<(u8, Row)> = Vec::new();
         for o in outs {
+            stats.dense_words += o.dense_words;
+            stats.sparse_terms += o.sparse_terms;
             b_ops0 += o.ops0;
             b_zero_ops += o.zero_ops;
             b_ops += o.ops;
@@ -2357,6 +2496,8 @@ pub fn closure_fast2(
                 for (&(q, ri), w) in winners.iter().zip(wn) {
                     if let Some((r, rd)) = w {
                         second_ops += rd.ops;
+                        stats.dense_words += rd.dense_words;
+                        stats.sparse_terms += rd.sparse_terms;
                         let e = &mut ech[q as usize];
                         e.rows[ri as usize] = e.to_epoch(&r);
                     }
@@ -2364,6 +2505,8 @@ pub fn closure_fast2(
                 }
                 for (q, r, rd) in ln {
                     second_ops += rd.ops;
+                    stats.dense_words += rd.dense_words;
+                    stats.sparse_terms += rd.sparse_terms;
                     if !r.is_empty() {
                         cands.push((q, r));
                     }
@@ -2661,6 +2804,8 @@ pub fn closure_fast2(
                         .collect();
                     for (&ri, (row, rd)) in todo.iter().zip(new) {
                         ir_ops += rd.ops;
+                        stats.dense_words += rd.dense_words;
+                        stats.sparse_terms += rd.sparse_terms;
                         changed += 1;
                         e.rows[ri as usize] = row;
                     }
@@ -3051,6 +3196,7 @@ mod tests {
                                     sweep_tile_bytes: [64, 4096, 1 << 20][block % 3],
                                     sweep_max_words: 1 << 28,
                                     tiled_cascade: (bmin + bitmap as usize) % 2 == 0,
+                                    tiled_interreduce: (bmax + block) % 2 == 0,
                                     skip: (bmin + block + usize::from(par)) % 2 == 0,
                                     skip_order: (bmax % 2) as u8,
                                     skip_witness: [0u8, 1, 2][(bmax + block) % 3],
@@ -3298,6 +3444,7 @@ mod opt_tests {
                         ] {
                             let mut o = opts(np, sw, sym.clone());
                             o.tiled_cascade = tc;
+                            o.tiled_interreduce = tc && np;
                             let (b, sb) = closure_fast2(&ring, &gens, c, &limits, &o);
                             let tag = format!(
                                 "planted {planted} t {t} c {c} np {np} sweep {sw} tiled {tc}"
