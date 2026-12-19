@@ -109,6 +109,18 @@ pub struct Fast2Options {
     /// final basis row of degree below `c` reduces to zero. Costs about one
     /// more closure and a second copy of the echelon.
     pub verify_closed: bool,
+    /// With `verify_closed`: 0 is the exact check (every product of every
+    /// row of degree below `c`); `r > 0` is the randomised check
+    /// (`research/msum_engine_kernel_20261219`): for each part, `r`
+    /// combinations `h = Σ λ_g g` of those rows with λ from a fixed
+    /// xorshift stream (seed `r`-th), and every `x_v · h` is reduced. By
+    /// linearity `x_v · h = Σ λ_g (x_v · g)`; if some `x_v · g` is not in
+    /// `W`, a uniform λ puts `x_v · h` in `W` with probability at most
+    /// `1 / p` (the map λ ↦ Σ λ_g x_v g mod W is a non-zero linear map), so
+    /// a false pass has probability at most `n_v · p^{-r}` per part. The
+    /// generators are still checked exactly. One-sided: a failure is
+    /// certain.
+    pub verify_random: u32,
     /// Queue priority: products of a source row with `nnz` terms and leading
     /// degree `d` wait in bucket `1 + ⌊log₂ nnz⌋ + deg_weight · d`; the lowest
     /// bucket is served first, last in first out. 0 is v1's sparsest-first;
@@ -183,6 +195,7 @@ impl Default for Fast2Options {
             dense_den: 3,
             fault: 0,
             verify_closed: false,
+            verify_random: 0,
             deg_weight: 1,
             np_epochs: true,
             sweep: true,
@@ -1987,6 +2000,64 @@ fn verify_closed(
                 .map(move |ri| (q as u8, ri))
         })
         .collect();
+    if opts.verify_random > 0 {
+        // Randomised: per part, `verify_random` combinations of the rows of
+        // degree below `c`, times every variable.
+        let p = cx.p;
+        for (q, e) in full.iter().enumerate() {
+            let n_q = e.pivot.len();
+            let mine: Vec<u32> = jobs
+                .iter()
+                .filter(|&&(jq, _)| jq as usize == q)
+                .map(|&(_, ri)| ri)
+                .collect();
+            if mine.is_empty() {
+                continue;
+            }
+            for r in 0..opts.verify_random {
+                // xorshift64*, seeded by the part and the round
+                let mut st = 0x9e37_79b9_7f4a_7c15u64 ^ ((q as u64 + 1) << 32) ^ u64::from(r + 1);
+                let mut next = || {
+                    st ^= st >> 12;
+                    st ^= st << 25;
+                    st ^= st >> 27;
+                    st.wrapping_mul(0x2545_f491_4f6c_dd1d)
+                };
+                let lambdas: Vec<u64> = mine.iter().map(|_| next() % p).collect();
+                // h = Σ λ_g g, in the part's columns (lazy accumulator)
+                let mut acc: Vec<u64> = vec![0; n_q];
+                for (&ri, &lam) in mine.iter().zip(&lambdas) {
+                    if lam == 0 {
+                        continue;
+                    }
+                    for (col, x) in e.row_full(ri as usize) {
+                        let i = col as usize;
+                        let t = acc[i] + lam * u64::from(x);
+                        acc[i] = t.min(t.wrapping_sub(cx.p2));
+                    }
+                }
+                let h: Row = acc
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(i, &t)| {
+                        let v = barrett(t, p, cx.barrett_m);
+                        (v != 0).then_some((i as u32, v as u32))
+                    })
+                    .collect();
+                if h.is_empty() {
+                    continue;
+                }
+                let src = RowS::Sparse(h);
+                let mut prods: Vec<(u8, Row)> = Vec::new();
+                for v in 0..nv {
+                    space.multiply(q, &src, v, &mut prods);
+                }
+                done += prods.len() as u64;
+                run(&prods, &mut sweep);
+            }
+        }
+        return (done, bad, ops, nred);
+    }
     // Products by batches of source rows: the sweep's accumulators take
     // `8 · columns` bytes per product, so a batch is sized to about the
     // sweep's accumulator limit.
@@ -3189,6 +3260,7 @@ mod tests {
                                     dense_den: 8,
                                     fault: 0,
                                     verify_closed: false,
+                                    verify_random: 0,
                                     deg_weight: [0, 1, 64][(bmin + block) % 3],
                                     np_epochs: (bmin + bmax + usize::from(bitmap)) % 2 == 0,
                                     sweep: rebucket,
@@ -3474,9 +3546,15 @@ mod opt_tests {
         let limits = HkyLimits::default();
         let t = 4;
         let (ring, gens) = system(t, true);
-        for sym in [None, swap_first_two_blocks(t, 2)] {
+        for (sym, random) in [
+            (None, 0u32),
+            (swap_first_two_blocks(t, 2), 0),
+            (None, 1),
+            (swap_first_two_blocks(t, 2), 2),
+        ] {
             let mut o = opts(true, true, sym.clone());
             o.verify_closed = true;
+            o.verify_random = random;
             let (cl, st) = closure_fast2(&ring, &gens, 5, &limits, &o);
             assert!(!cl.contains_one);
             assert!(st.verify_products > 0);
