@@ -126,7 +126,7 @@ pub(super) fn mul_tower_var_pub(
 }
 
 /// `y_j · (mask, coef)` in normal form: the reference's `mul_tower_var`.
-fn mul_tower_var(ring: &HkyRing, m: u64, j: usize, coef: u64, out: &mut Vec<(u64, u64)>) {
+pub(super) fn mul_tower_var(ring: &HkyRing, m: u64, j: usize, coef: u64, out: &mut Vec<(u64, u64)>) {
     let p = ring.p;
     let bit = 1u64 << j;
     if m & bit == 0 {
