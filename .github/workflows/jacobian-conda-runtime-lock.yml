@@ -1,0 +1,94 @@
+name: Jacobian bounded runtime dependency lock
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-conda-runtime-lock.yml'
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Resolve metadata only; do not install or execute solver
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-runtime-lock"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/head.txt"
+          uname -a > "$out/host.txt"
+          getconf GNU_LIBC_VERSION >> "$out/host.txt"
+          export CONDA_PKGS_DIRS="$RUNNER_TEMP/jacobian-empty-package-cache"
+          export CONDA_SUBDIR=linux-64 CONDA_NUMBER_CHANNEL_NOTICES=0
+          export CONDA_REMOTE_CONNECT_TIMEOUT_SECS=8 CONDA_REMOTE_READ_TIMEOUT_SECS=20
+          export CONDA_REMOTE_MAX_RETRIES=0 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+          export CONDA_AUTO_UPDATE_CONDA=false
+          conda_bin="$(command -v conda || true)"
+          if [ -z "$conda_bin" ] && [ -x /usr/share/miniconda/bin/conda ]; then
+            conda_bin=/usr/share/miniconda/bin/conda
+          fi
+          if [ -z "$conda_bin" ]; then echo 'No runner conda executable' | tee "$out/blocker.txt"; exit 127; fi
+          conda_bin="$(readlink -f "$conda_bin")"
+          printf '%s\n' "$conda_bin" > "$out/resolver-path.txt"
+          rc=0
+          (ulimit -v 524288; timeout -k 5s 90s bash -eu -o pipefail -c '
+            c="$1"; out="$2"
+            "$c" --version > "$out/conda-version.txt"
+            "$c" info --json > "$out/conda-info.json"
+            "$c" create --dry-run --json --yes --solver libmamba --override-channels --strict-channel-priority --no-default-packages -c https://conda.anaconda.org/conda-forge --prefix "$RUNNER_TEMP/jacobian-no-install" "scip=10.0.3=h311443d_0" > "$out/solve.json"
+            python3 - "$out" <<'"'"'PY'"'"'
+          import json, pathlib, re, sys
+          out=pathlib.Path(sys.argv[1])
+          info=json.loads((out/"conda-info.json").read_text())
+          result=json.loads((out/"solve.json").read_text())
+          assert result.get("success") is True, "resolver unsuccessful"
+          actions=result["actions"]
+          fetched=actions["FETCH"]
+          linked=actions["LINK"]
+          ident=lambda p:(p["name"],p["version"],p.get("build_string",p.get("build")))
+          assert len(fetched)==len(linked) and {ident(x) for x in fetched}=={ident(x) for x in linked}, "incomplete empty-cache closure"
+          assert len({x["name"] for x in fetched})==len(fetched), "duplicate package name"
+          packages=[]
+          for p in sorted(fetched,key=lambda x:x["name"]):
+              sha=p.get("sha256","")
+              url=p["url"]; subdir=p["subdir"]; filename=p["fn"]
+              assert subdir in ("linux-64","noarch")
+              assert url=="https://conda.anaconda.org/conda-forge/"+subdir+"/"+filename, "unexpected package URL"
+              assert re.fullmatch(r"[0-9a-f]{64}",sha), "missing SHA256"
+              assert isinstance(p["depends"],list), "missing dependency metadata"
+              packages.append({"name":p["name"],"version":p["version"],"build":ident(p)[2],"url":url,"filename":filename,"subdir":subdir,"sha256":sha,"size":p["size"],"depends":p["depends"],"constrains":p.get("constrains",[])})
+          root=next(x for x in packages if x["name"]=="scip")
+          assert (root["version"],root["build"],root["sha256"],root["size"])==("10.0.3","h311443d_0","4d93e0677e8c13304d8d624223b1644dd42b3e985f140e29962da6eea39f8961",16232388)
+          virtual=info["virtual_pkgs"]
+          assert any(p[0]=="__glibc" for p in virtual), "missing host constraint"
+          # Check that every required dependency name has a selected provider.
+          # Version/build satisfaction is delegated to resolver; later replay
+          # must verify constraints and every downloaded archive hash.
+          names={p["name"] for p in packages}|{p[0] for p in virtual}
+          for p in packages:
+              for dep in p["depends"]:
+                  assert dep.split()[0] in names, ("missing provider",p["name"],dep)
+          lock={"schema":"jacobian.runtime-lock/v1","platform":"linux-64","resolver_version":(out/"conda-version.txt").read_text().strip(),"virtual_packages":virtual,"packages":packages,"scope":"SCIP runtime only; separately pinned SoPlex is a declared static host build, not an added runtime request","archive_bytes_verified":False}
+          (out/"runtime-lock.json").write_text(json.dumps(lock,sort_keys=True,indent=2)+"\n")
+          (out/"runtime-explicit.txt").write_text("@EXPLICIT\n"+"\n".join(x["url"]+"#"+x["sha256"] for x in packages)+"\n")
+          print("LOCK_METADATA",len(packages),"packages",sum(x["size"] for x in packages),"bytes",flush=True)
+          print(json.dumps(lock,sort_keys=True),flush=True)
+          PY
+          ' _ "$conda_bin" "$out") > "$out/resolve.stdout" 2> "$out/resolve.stderr" || rc=$?
+          printf '%s\n' "$rc" > "$out/resolve.status"
+          cat "$out/resolve.stdout"
+          cat "$out/resolve.stderr"
+          if [ -f "$out/solve.json" ]; then sha256sum "$out/solve.json"; fi
+          if [ -f "$out/runtime-lock.json" ]; then sha256sum "$out/runtime-lock.json" "$out/runtime-explicit.txt"; fi
+          test ! -d "$RUNNER_TEMP/jacobian-no-install/conda-meta"
+          exit "$rc"
+      - name: Preserve complete metadata or censored attempt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-runtime-lock
+          path: ${{ runner.temp }}/jacobian-runtime-lock/
