@@ -726,6 +726,7 @@ fn main() {
             "threads": st.threads,
             "simd": st.simd,
             "seconds": closure_s,
+            "stats_debug": format!("{st:?}"),
         });
         if args.verify && !cl.contains_one && cl.censored.is_none() {
             assert_eq!(st.verify_nonzero, 0, "closedness check failed");
