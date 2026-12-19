@@ -7,6 +7,7 @@ fn same_row(a:&Row,b:&Row)->bool {
 }
 fn round_row(root:&[Row],i:usize,n:usize,bounds:&[i64],shift:usize)->(Row,usize,Z){
     assert!(shift>0&&shift<4090);
+    let shift=u64::try_from(shift).expect("bounded shift fits u64");
     let q=Z::pow2(shift);let half=Z::pow2(shift-1);
     let mut expected=Row::empty(0);
     let mut error=Z::n(0);
