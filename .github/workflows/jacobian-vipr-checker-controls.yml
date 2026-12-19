@@ -1,0 +1,137 @@
+name: Jacobian pinned VIPR checker tiny controls
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-vipr-checker-controls.yml'
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Compile upstream single-thread checker and run tiny matched controls only
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-vipr-checker"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/head.txt"
+          rustc +1.85.1 --version --verbose > "$out/rust.txt"
+          g++ --version > "$out/g++.txt"
+          dpkg-query -W libgmp10 libgmp-dev libgmpxx4ldbl > "$out/gmp.txt"
+          src="$RUNNER_TEMP/vipr-source"
+          git init -q "$src"
+          git -C "$src" remote add origin https://github.com/scipopt/vipr.git
+          timeout 60s git -C "$src" fetch --depth=1 origin 35f6fbf69e2765ebb8a195cf53c04d0d24f7f10c
+          git -C "$src" checkout --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = 35f6fbf69e2765ebb8a195cf53c04d0d24f7f10c
+          test "$(git hash-object "$src/code/viprchk.cpp")" = dd69efb5a350f09744aafae80dc9dd42594f21e9
+          test "$(git hash-object "$src/code/CMakeConfig.hpp.in")" = a59dc0a57e773ec22d18e1e397bc7352745ba8cf
+          # The single-thread checker needs only GMP and the generated version header.
+          # Avoid the unrelated CMake parallel checker / TBB download and viprcomp.
+          sed -e 's/^#cmakedefine VIPR_HAVE_SOPLEX$/\/\* #undef VIPR_HAVE_SOPLEX \*\//' -e 's/@PROJECT_VERSION_MAJOR@/1/g' -e 's/@PROJECT_VERSION_MINOR@/1/g' "$src/code/CMakeConfig.hpp.in" > "$out/CMakeConfig.hpp"
+          status=0
+          (ulimit -v 524288; timeout 120s g++ -std=c++14 -O2 -DNDEBUG -I"$out" "$src/code/viprchk.cpp" -lgmpxx -lgmp -o "$RUNNER_TEMP/viprchk") > "$out/checker-build.stdout" 2> "$out/checker-build.stderr" || status=$?
+          echo "$status" > "$out/checker-build.status"
+          cat "$out/checker-build.stderr"
+          test "$status" = 0
+          test "$(git hash-object docs/session-logs/2026-12-19-jacobian-vipr-direct-root.rs)" = 3638773e433fe1cda3dfc403c03a981d33dee71a
+          test "$(git hash-object docs/session-logs/2026-12-19-jacobian-vipr-checker-controls.rs)" = b3eec92239dbc1ac375894cb83720ee2252256f0
+          timeout 120s rustc +1.85.1 --edition=2021 -O docs/session-logs/2026-12-19-jacobian-vipr-checker-controls.rs -o "$RUNNER_TEMP/root-controls"
+          ldd "$RUNNER_TEMP/viprchk" > "$out/checker.ldd"
+          sha256sum "$RUNNER_TEMP/viprchk" "$RUNNER_TEMP/root-controls" "$out/CMakeConfig.hpp" > "$out/executables.sha256"
+          cd "$out"
+          cat > rounding.vipr <<'EOF'
+          VER 1.0
+          VAR 1
+          t_x0
+          INT 1
+          0
+          OBJ min
+          0
+          CON 2 0
+          c0 G -3 1 0 2
+          c1 G 4 1 0 -3
+          RTP infeas
+          SOL 0
+          DER 3
+          c2 G -1 1 0 1 { rnd 1 0 1/2 } -1
+          c3 G 2 1 0 -1 { rnd 1 1 1/3 } -1
+          c4 G 1 0 { lin 2 2 1 3 1 } -1
+          EOF
+          sed 's/c4 G 1 0/c4 G 2 0/' rounding.vipr > invalid-derivation.vipr
+          cat > unauthorized-bound.vipr <<'EOF'
+          VER 1.0
+          VAR 1
+          t_x0
+          INT 1
+          0
+          OBJ min
+          0
+          CON 3 1
+          c0 G 0 1 0 1
+          c1 G -1 1 0 1
+          c2 G 1 1 0 -1
+          RTP infeas
+          SOL 0
+          DER 1
+          c3 G 1 0 { lin 2 0 1 2 1 } -1
+          EOF
+          cat > feasible.vipr <<'EOF'
+          VER 1.0
+          VAR 1
+          t_x0
+          INT 1
+          0
+          OBJ min
+          0
+          CON 2 0
+          c0 G -1 1 0 1
+          c1 G 1 1 0 -1
+          RTP range 0 0
+          SOL 1
+          s0 1 0 -1
+          DER 1
+          c2 G 0 OBJ { lin 2 0 1 1 1 } -1
+          EOF
+          sha256sum *.vipr > certificates.sha256
+          chmod a-w *.vipr
+          run() {
+            local label="$1"; shift
+            local rc=0
+            (ulimit -v 524288; timeout 120s "$@") > "$label.stdout" 2> "$label.stderr" || rc=$?
+            echo "$rc" > "$label.status"
+            cat "$label.stdout" "$label.stderr"
+            echo "$label status=$rc"
+          }
+          for f in rounding invalid-derivation unauthorized-bound feasible; do
+            control=rounding
+            if [[ "$f" = unauthorized-bound || "$f" = feasible ]]; then control=feasible; fi
+            run "$f.root" "$RUNNER_TEMP/root-controls" "$f.vipr" "$control"
+            run "$f.checker" "$RUNNER_TEMP/viprchk" "$f.vipr"
+          done
+          sha256sum -c certificates.sha256
+          test "$(cat rounding.root.status)" = 0
+          test "$(cat rounding.checker.status)" = 0
+          grep -F 'Successfully verified infeasibility.' rounding.checker.stdout
+          test "$(cat invalid-derivation.root.status)" = 0
+          test "$(cat invalid-derivation.checker.status)" = 255
+          test "$(cat unauthorized-bound.root.status)" = 2
+          test "$(cat unauthorized-bound.checker.status)" = 0
+          grep -F 'Successfully verified infeasibility.' unauthorized-bound.checker.stdout
+          test "$(cat feasible.root.status)" = 2
+          test "$(cat feasible.checker.status)" = 0
+          grep -F 'Successfully verified optimal value range' feasible.checker.stdout
+          echo 'TINY_CONTROL_QUALIFICATION_PASS; NO SCIP OR TARGET SOLVE'
+      - name: Preserve all checker control evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-vipr-checker-controls
+          path: ${{ runner.temp }}/jacobian-vipr-checker/
