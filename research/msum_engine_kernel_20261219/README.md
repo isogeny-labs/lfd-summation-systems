@@ -41,6 +41,19 @@ only under contention here, see below).
 `perf` (cpu-clock sampling; the VM exposes no hardware counters), k = 5:
 `axpy_avx512` 47 %, the sweep's tile closure (sparse scalar path) 12 %,
 `Echelon::apply` 10 %, `scan` 4 %, `Space::multiply` + its sort 5 %.
+k = 6 (new engine, `--verify random`, partly contended): the sweep's tile
+closure 49 % (its inline scalar sparse loop), `axpy_avx512` 17 %,
+`Echelon::apply` 12 %, `cascade_tiled` 4 % (its (D) sparse loop),
+`Space::multiply` 3 %: about two thirds of the time is scalar sparse-row
+work, the dense kernel a sixth.
+
+Density threshold, k = 6, `--verify random`, interleaved pairs under
+the same steady one-thread background load (so absolute times are high):
+`--dense-den 3` (default) 69.5 / 68.8 s, `--dense-den 8` 67.1 / 66.8 s;
+sweep 40.4 → 36.8 s, interreduction 5.3 → 6.7 s; sparse terms
+9.9e10 → 1.2e10, dense words 1.34e11 → 5.08e11, stored words
+2.07e8 → 3.04e8 (+47 %, RSS 2.3 → 2.6 GB). Same counters, same rows.
+About 3.5 % of wall for half again the memory: the default stays 1/3.
 
 ## What changed
 
@@ -138,8 +151,9 @@ identical to the baseline engine's counters (both profiles, `muladds`,
 ## Not done / open
 
 - The sparse scalar path is the dominant cost at k = 6 and is near its
-  natural cost per term; the lever is the density threshold (memory for
-  time) or a sparse format with 16-bit deltas. Not measured cleanly.
+  natural cost per term (about one L2 access per term); the density
+  threshold buys little (above); a sparse format with 16-bit column
+  deltas would halve its bytes but not its accesses.
 - The sweep's row stream (each stored row read once per batch) is the
   DRAM bound on the 32-core host (estimate: 2.8e10 muladds/s × ~3.3
   bytes per muladd ≈ 90 GB/s); fewer, larger batches would cut it but
