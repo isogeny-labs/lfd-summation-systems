@@ -44,9 +44,10 @@ jobs:
             git -C "$RUNNER_TEMP/$name" rev-parse HEAD >> "$out/source-pins.txt"
           }
           # First attempt 50499187220: MPFR and Boost headers absent.
-          # Explicit Ubuntu noble-updates versions; do not fall back silently.
+          # Retry 50499269270: noble-updates Boost package returned HTTP 404.
+          # Explicit noble base Boost version, same MPFR pin; no unpinned fallback.
           apt-cache policy libmpfr-dev libboost1.83-dev > "$out/dependency-policy.txt"
-          stage dependencies-install 45 sudo apt-get install -y --no-install-recommends libmpfr-dev=4.2.1-1build1.1 libboost1.83-dev=1.83.0-2.1ubuntu3.2
+          stage dependencies-install 45 sudo apt-get install -y --no-install-recommends libmpfr-dev=4.2.1-1build1.1 libboost1.83-dev=1.83.0-2.1ubuntu3
           dpkg-query -W libmpfr-dev libboost1.83-dev libgmp-dev zlib1g-dev > "$out/dependencies-installed.txt"
           cat "$out/dependencies-installed.txt"
           pin soplex 13e2ab2467e0016d02116802ac4dc7a89560dbc1
