@@ -26,7 +26,7 @@ jobs:
           export CONDA_SUBDIR=linux-64 CONDA_NUMBER_CHANNEL_NOTICES=0
           export CONDA_REMOTE_CONNECT_TIMEOUT_SECS=8 CONDA_REMOTE_READ_TIMEOUT_SECS=20
           export CONDA_REMOTE_MAX_RETRIES=0 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-          export CONDA_AUTO_UPDATE_CONDA=false
+          export CONDA_AUTO_UPDATE_CONDA=false CONDA_REPODATA_THREADS=1
           conda_bin="$(command -v conda || true)"
           if [ -z "$conda_bin" ] && [ -x /usr/share/miniconda/bin/conda ]; then
             conda_bin=/usr/share/miniconda/bin/conda
@@ -39,6 +39,9 @@ jobs:
             c="$1"; out="$2"
             "$c" --version > "$out/conda-version.txt"
             "$c" info --json > "$out/conda-info.json"
+            test "$(cat "$out/conda-version.txt")" = "conda 26.9.4"
+            "$c" config --show repodata_threads --json > "$out/thread-config.json"
+            python3 -c "import json,sys; assert json.load(open(sys.argv[1]))[\"repodata_threads\"] == 1" "$out/thread-config.json"
             "$c" create --dry-run --json --yes --solver libmamba --override-channels --strict-channel-priority --no-default-packages -c https://conda.anaconda.org/conda-forge --prefix "$RUNNER_TEMP/jacobian-no-install" "scip=10.0.3=h311443d_0" > "$out/solve.json"
             python3 - "$out" <<'"'"'PY'"'"'
           import json, pathlib, re, sys
