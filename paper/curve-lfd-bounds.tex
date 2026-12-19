@@ -115,6 +115,30 @@ Macaulay-matrix solver an amount exponential in $k$.
 Section~\ref{sec:meaning} states what this changes and
 what it does not.
 
+\paragraph{Why this matters.} The security of a curve rests on the belief
+that nothing beats generic attacks on it. Pollard rho needs about the
+square root of the group order, and summation-polynomial index calculus is
+the main candidate to do better. Whether it does turns on the cost of one
+relation attempt, and the published estimates of that cost rest on the same
+unproved assumption: that the degree a Gr\"obner-basis solver must reach
+stays roughly constant as the factor base grows. Earlier tests of the
+assumption measured a solver's degree of regularity or the first fall
+degree (Section~\ref{sec:related}), neither of which is the degree a
+solver needs. We test it against an invariant of the system itself, and it
+fails. The degree grows with the factor base, without bound, and the growth
+is proved rather than observed. For the relation search this turns a cost that
+those estimates treat as polynomial in the depth $k$ into one that is
+exponential in $k$.
+
+The direction is worth stating plainly, because the result is easy to read
+backwards. This is a hardness result \emph{for the attack}. It makes
+summation-polynomial index calculus more expensive than it was taken to be,
+not less, and so it supports the security of the curves rather than
+threatening it. It removes one of the reasons to expect the method to
+overtake rho; it is not a step towards doing so. We prove no upper bound on
+the cost of a discrete logarithm, and nothing here weakens any curve
+(Section~\ref{sec:meaning}).
+
 For the explicit curve $E_0\colon y^2=x^3-1$, Lean proves a linear lower
 and upper window for unit-ideal instances
 (Proposition~\ref{prop:e0highergrowth}). The window holds with every number
@@ -2830,6 +2854,32 @@ through a two-summand slice and proves the exact $E_0$ family in Lean.
 Section~\ref{sec:blockfour} collects conjectural remarks on the gap between
 the proved and the observed slope.
 
+\paragraph{How far the growth statement reaches.} The results of this
+section are one statement proved at widening scope, and it is worth seeing
+the range in one place before the proofs. Theorem~\ref{thm:growth} is the
+written proof in its general form: two summands, every nonsingular curve,
+every field of characteristic $0$ or $p>2^{k+1}$, every target with
+$t\ne0$. Its Lean interface keeps one analytic hypothesis, and the
+remaining results discharge that hypothesis or widen the statement.
+Theorem~\ref{thm:growthfixed} discharges it in the kernel for targets of
+order two, over $\mathbb C$ for a one-parameter family of curves.
+Corollary~\ref{cor:rationalprime} carries that to admissible prime fields,
+for every rational $a\notin\{-3,-3/4,-1,1\}$ above an explicit cutoff.
+Section~\ref{sec:growthnontorsion} leaves the order-two case and proves the
+circuit bound and the splitting property in the kernel for prime-field
+targets with nonzero ordinate and abscissa.
+Corollary~\ref{cor:growthm} drops the restriction to two summands: the same
+slope holds for unit-ideal direct presentations with any fixed $m\ge3$, on
+every nonsingular curve and for all but at most three targets.
+Proposition~\ref{prop:e0highergrowth} closes the chain on one explicit
+curve. For $E_0\colon y^2=x^3-1$ the kernel proves, with no analytic, unit,
+grid, height or curve-model premise left standing, that every $m\ge2$ and
+$k\ge\max(24,m)$ admit unit-ideal instances over arbitrarily large primes
+with $\lfloor(k-10)/14\rfloor+1\le\lfd\le mk+1$. What none of these
+statements gives is the slope the computations show. The proved slope is
+$1/14$ and the measured one is near $1/4$ (Section~\ref{sec:conjecture});
+closing that gap is open.
+
 The depth needed for degree $D$ is explicit. For $w\ge1$ let $\Lambda(w)$
 be the largest $\ell$ with $2^{\ell-1}<7776\binom{2\ell}{\le w}^2$, and put
 $k_D=D+\Lambda(D-1)$. Then $k_D=27,39,52,64,77$ for $D=2,\ldots,6$ and
@@ -3736,7 +3786,14 @@ records & unit & count & computed & max $\gbdeg$ & $\sd>\lfd$\\
 \end{table}
 
 \section{What the results mean, and what they do not}\label{sec:meaning}
-\paragraph{What changes.} For two-summand prime chain systems the degree a
+\paragraph{What changes.} One assumption underlies the published cost
+estimates for summation-polynomial index calculus: that the degree a
+Gr\"obner-basis solver must reach does not grow with the factor base. For
+the systems studied here that assumption is false, and the failure is
+proved, not measured. This is the paper's result, and the rest of this
+paragraph is its detail.
+
+For two-summand prime chain systems the degree a
 linear-algebra solver needs is not bounded independently of the factor-base
 size. It is at most $k+2$ at every depth (kernel-checked). The certified
 values rise from $4$ to at least $7$ at $k=14$. The LFD of unit-ideal
