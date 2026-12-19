@@ -29,6 +29,7 @@ jobs:
           import hashlib,json,pathlib,subprocess,sys,urllib.parse
           import conda,msgpack
           from conda._private.zstd import capped_decompress
+          from conda._private.shards.shards import _shards_base_url
           from conda.models.match_spec import MatchSpec
           from conda.models.records import PackageRecord
           out=pathlib.Path(sys.argv[1])
@@ -76,7 +77,7 @@ jobs:
                   print("ABSENT",subdir,name,flush=True); return {}
               digest=x["shards"][name]
               assert isinstance(digest,bytes) and len(digest)==32
-              base=safe(urllib.parse.urljoin(url,x["info"]["shards_base_url"]))
+              base=safe(_shards_base_url(url,x["info"]["shards_base_url"]))
               b=fetch(base.rstrip("/")+"/"+digest.hex()+".msgpack.zst",subdir+"-"+name)
               assert sha(b)==digest.hex(),"shard address digest mismatch"
               # Matched negative: one changed byte must fail this same address.
