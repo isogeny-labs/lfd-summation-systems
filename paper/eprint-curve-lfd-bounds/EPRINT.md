@@ -398,8 +398,8 @@ updated.
 
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `0d541246d46efd14facc209527ddb6c7175e7fed9c361a3d5a201707d86cfd63` |
-| `paper/curve-lfd-bounds.tex` | `6d6d35df75cc9a34521022ceedad6ebf3710ded07c8c862c770a31aa5111b8c4` |
+| `paper/curve-lfd-bounds.pdf` | `bbe2422ed27f1afd81ff5d13318f1f0aa339fd25c4da6376398ea2126f3acb5f` |
+| `paper/curve-lfd-bounds.tex` | `2e9458ac674e80cc70e42eb72db9aca05e09476e4b95cdb86c57f275e527bf41` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 
 The digests of the preceding builds were `6f2ecfd2…f23b` (PDF) and

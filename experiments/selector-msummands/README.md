@@ -64,3 +64,22 @@ This is an infrastructure limit of the container used (15 GB, 4 cores), not
 evidence about the system. The observed scaling from `(6,2)` is far worse
 than the `n^3` a dense elimination would suggest, so the cost of `(7,2)`
 should be measured rather than extrapolated before it is attempted again.
+
+## `check_fibres_adversarial.py` -> `fibres-adversarial.txt`
+
+Random sampling is the weakest possible test of a hypothesis whose failure
+mode is degeneracy, so the fibre condition is also searched on the
+degenerate loci rather than sampled off them:
+
+- `t = 0`, which `thm:selectorm` does **not** exclude (unlike `thm:growth`);
+- targets of order two, `t^3 + a t + b = 0`, i.e. `Y = 0`;
+- `j = 0` (`a = 0`) and `j = 1728` (`b = 0`) curves;
+- the carry-exceptional locus `c_3 = 5 t^3 + 3 a t + 6 b = 0` of `thm:allm`.
+
+54 cases over `p = 97, 193, 257`, `m = 3, 4`, `k = 2, 3`: **no fibre is
+identically zero in any of them**, and the largest root count is 4 against
+bounds `2^(m-1)` of 4 and 8. Singular `(a,b)` are skipped, being outside
+the theorem's hypotheses.
+
+This does not prove the hypothesis. It does mean the obvious degeneracies
+are not counterexamples, which random instances alone would not have shown.
