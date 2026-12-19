@@ -23,7 +23,7 @@ jobs:
           mkdir -p "$out"
           cd docs/session-logs
           src=2026-12-19-jacobian-spectral-rounding.rs
-          test "$(git hash-object "$src")" = 7cc23a220ac38be3fa71290d4adfdec4b802bfba
+          test "$(git hash-object "$src")" = bc7853732ed34ebf7d3b8d271622bbb249799492
           test "$(git hash-object 2026-12-18-jacobian-exact-feasibility-kernel.rs)" = 0a747e96888806b81562fbba94c8f6538e7f8750
           test "$(git hash-object 2026-12-18-jacobian-dyadic-table.rs)" = 5d972d3ee64c2118588e251039ee52439113afd0
           test "$(git hash-object 2026-12-17-jacobian-two-pair-filter.rs)" = 3e66b47f72d8d2d480a822b5a49765dbfef76a27
