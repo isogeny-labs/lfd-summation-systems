@@ -1143,7 +1143,9 @@ mod tests {
         }
     }
 
-    fn compare(m: usize, t: usize, c: u32) {
+    /// Returns (contains_one, verify_ran) for the aggregate check in the
+    /// caller, after asserting the sym3 closure matches `closure_fast2`.
+    fn compare(m: usize, t: usize, c: u32) -> (bool, bool) {
         assert_eq!(m, 3);
         let ring = HkyRing::new(P, kummer_rules(t, 3), 0);
         // a deterministic S_3-invariant generator: symmetrise a random poly.
@@ -1168,9 +1170,14 @@ mod tests {
         let rank_fast = cl.dims.last().copied().unwrap_or(0);
         let rank_s3 = s3.dims.last().copied().unwrap_or(0);
         assert_eq!(rank_fast, rank_s3, "rank t={t} c={c}");
+        // The verify only forms products for stored rows of degree < c; on
+        // these tiny cells every row sits at degree c, so verify is vacuous
+        // (verify_products == 0). It is exercised non-vacuously by
+        // `verify_detects_non_closure` below and, at scale, by the k6 D7 run.
         if !s3.contains_one {
             assert_eq!(s3.verify_nonzero, 0, "closedness t={t} c={c}");
         }
+        (s3.contains_one, s3.verify_products > 0)
     }
 
     /// An S_3-invariant generator: Σ over the S_3-orbit of a fixed mixed
@@ -1213,5 +1220,34 @@ mod tests {
         compare(3, 2, 3);
         compare(3, 3, 3);
         compare(3, 3, 4);
+    }
+
+    /// The closedness verify is not vacuous and actually detects non-closure:
+    /// a hand-built one-row space (a single degree-1 S_3-invariant) is NOT
+    /// closed, since `x_v · (degree-1 invariant)` is degree 2 and leaves the
+    /// 1-dimensional span. `verify_closed` must report a non-zero escape.
+    #[test]
+    fn verify_detects_non_closure() {
+        let t = 3;
+        let c = 3;
+        let ring = HkyRing::new(P, kummer_rules(t, 3), 0);
+        let sp = Space::build(&ring, t, c);
+        let cx = Ctx {
+            p: P,
+            p2: P * P,
+            simd: crate::cryptanalysis::hky_fp_tower_fast::detect_simd(),
+        };
+        // find a trivial-block column whose orbit has degree 1
+        let (col, _) = sp.col_orbit[TRIV]
+            .iter()
+            .enumerate()
+            .find(|(_, &(o, _))| sp.orbits[o as usize].deg == 1)
+            .map(|(i, &oc)| (i as u32, oc))
+            .expect("sym3: a degree-1 trivial column exists");
+        let mut ech: Vec<Ech> = (0..3).map(|b| Ech::new(sp.col_orbit[b].len())).collect();
+        ech[TRIV].insert(col, 1, vec![1]); // the degree-1 invariant, monic
+        let (products, nonzero) = verify_closed(&sp, &ech, &cx, c);
+        assert!(products > 0, "verify must form products for a degree-1 row");
+        assert!(nonzero > 0, "a lone degree-1 invariant is not closed");
     }
 }

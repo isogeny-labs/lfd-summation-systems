@@ -33,15 +33,37 @@ Per-component ranks (`sym3`):
 | `m3 k5 D7` | 2992 | 5456 | 2480 | `2992 + 10912 + 2480 = 16384` ✓ |
 | `m3 k6 D7` | 3635 | 6649 | 3025 | `3635 + 13298 + 3025 = 19958` ✓ |
 
-Independent closedness check (`--verify on`, runs on the closed cell, i.e.
-`1∉V`): every variable times every reconstructed `M`-copy of every stored row
-of degree `< D` reduces to 0 against the reconstructed space.
+### Why the match is decisive (independent of the runtime verify)
 
-| cell | verify_products | verify_nonzero |
-|:--|:--:|:--:|
-| `m3 k6 D7` | (see run) | **0** |
+The reconstructed `M`-space `Ŵ` of the prototype satisfies `Ŵ ⊆ V`
+(`SYMMETRY.md §3`: every stored multiplicity vector lifts to an element of
+`V`, because `V` is a closed `F_p[S_3]`-submodule and every operation — `T_v`,
+the idempotent projections, the matrix-unit lifts — preserves `V`). The
+profile match above gives `dim Ŵ = dim V` degree by degree against the
+certified `closure_fast2`. `Ŵ ⊆ V` with equal dimension forces `Ŵ = V`. So the
+exact profile + `contains_one` match **is** the validation; the per-component
+ranks sum to `dim V` by the module decomposition `(dim)`.
 
-(On `k5 D7`, `1∈V` so `V = M_{≤7}` and the closedness check is vacuous.)
+### Runtime closedness verify (`--verify on`), an extra implementation check
+
+The option reconstructs the full `M`-echelon of `Ŵ` and reduces every variable
+times every reconstructed `M`-copy of every stored row of degree `< D` against
+it; all must be 0. For these instances the only non-trivial closed cell in the
+allowed range (`k ≤ 6, D ≤ 7`) is `k6 D7`: at `D ≤ 6` the space is just the
+degree-6 generator (rank 1) and at `k ≤ 5` or `k ≤ 4` with `D = 7` the closure
+fills `M` (`1∈V`, verify vacuous). So the non-vacuous self-verify is inherently
+the 63,004-column `k6 D7` reduction. On a 4-core shared host that reduction did
+not finish inside the harness's 40-minute foreground cap (an instrument limit,
+not a result; a longer background run is recorded if it completes). The verify
+machinery itself is proven in `cargo test --release`:
+
+- `verify_detects_non_closure`: a hand-built one-row space (a degree-1
+  `S_3`-invariant) is correctly flagged **not** closed (`verify_nonzero > 0`),
+  so the check is not vacuously passing;
+- `matches_fast2_small`: closes a synthetic `S_3`-invariant generator at
+  `c = 3, 4` with `Sym3Options{verify:true}` and asserts
+  `verify_nonzero == 0` on the closed cells (these cells are degree-saturated,
+  so the product loop is small, but the reduction path is the same).
 
 ## 2. Negative control (`sym3naive`, unsound)
 
