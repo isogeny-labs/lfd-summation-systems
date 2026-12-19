@@ -627,6 +627,35 @@ fn main() {
     } else {
         None
     };
+    // check 3b (m = 3, 4; k >= m-1): the coefficient of x^tau, tau_i = 2^{m-1}-1,
+    // against the closed form c_m of the paper (Theorem thm:allm, note
+    // paper/notes/carry-allm.tex): c_3 = -8(5t^3+3at+6b),
+    // c_4 = -16(47t^4 + 84at^2 - 12bt - 3a^2). A ratio of 1 certifies both the
+    // generator and the theorem's hypothesis c_m != 0 (hence deg g = m(m-1)).
+    let c_tau = if (m == 3 || m == 4) && k >= m - 1 {
+        let tau = (1u64 << (m - 1)) - 1; // 3 for m = 3, 7 for m = 4
+        let mut mask = 0u64;
+        for i in 0..m {
+            mask |= tau << (i * k);
+        }
+        let c = masks.get(&mask).copied().unwrap_or(0);
+        let expect = if m == 3 {
+            subm(0, mulm(8, carry, p), p)
+        } else {
+            // 47 t^4 + 84 a t^2 - 12 b t - 3 a^2
+            let t2 = mulm(t, t, p);
+            let mut v = mulm(47, mulm(t2, t2, p), p);
+            v = addm(v, mulm(84, mulm(a, t2, p), p), p);
+            v = subm(v, mulm(12, mulm(b, t, p), p), p);
+            v = subm(v, mulm(3, mulm(a, a, p), p), p);
+            subm(0, mulm(16, v, p), p)
+        };
+        Some(json!({"m": m, "tau": tau, "mask": format!("{mask:#x}"), "coef": c,
+                    "expected_closed_form": expect,
+                    "ratio": if expect != 0 { mulm(c, inv(expect, p), p) } else { 0 }}))
+    } else {
+        None
+    };
     // top-degree masks
     let top_masks: Vec<String> = masks
         .keys()
@@ -723,7 +752,7 @@ fn main() {
         "generator_terms": g.len(),
         "generator_degree": deg_g,
         "generator_top_masks_first8": top_masks,
-        "c333": c333,
+        "c333": c333, "c_tau": c_tau,
         "Z": zeros.len(),
         "unit": zeros.is_empty(),
         "checks": {"sum_vanishing": 8, "sum_nonvanishing_hits": sum_checks, "grid_eval": grid_checks},
@@ -733,10 +762,11 @@ fn main() {
         "rayon_threads": rayon::current_num_threads(),
     });
     eprintln!(
-        "instance m={m} k={k} p={p} a={a} b={b} t={t}: deg g={deg_g}, terms={}, |Z|={}, c333={:?}",
+        "instance m={m} k={k} p={p} a={a} b={b} t={t}: deg g={deg_g}, terms={}, |Z|={}, c333={:?}, c_tau_ratio={:?}",
         g.len(),
         zeros.len(),
-        rec["c333"]
+        rec["c333"],
+        rec["c_tau"]["ratio"]
     );
     // ── the closure
     if let Some(d) = args.d {
