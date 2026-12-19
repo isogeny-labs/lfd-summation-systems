@@ -1,0 +1,129 @@
+name: Jacobian bounded selected shard custody
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-conda-selected-shards.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Acquire selected effective metadata only
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-selected-shards"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/head.txt"
+          c="$(command -v conda || true)"
+          if [ -z "$c" ]; then c=/usr/share/miniconda/bin/conda; fi
+          c="$(readlink -f "$c")"
+          py="$(dirname "$c")/python"
+          rc=0
+          (ulimit -v 524288; timeout -k 5s 90s "$py" - "$out" <<'PY'
+          import hashlib,json,pathlib,subprocess,sys,urllib.parse
+          import conda,msgpack,zstandard
+          from conda.models.match_spec import MatchSpec
+          from conda.models.records import PackageRecord
+          out=pathlib.Path(sys.argv[1])
+          assert conda.__version__=="26.9.4",conda.__version__
+          print("TOOLS",sys.version,conda.__version__,msgpack.__version__,zstandard.__version__,flush=True)
+          channel="https://conda.anaconda.org/conda-forge/"
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def safe(url):
+              u=urllib.parse.urlparse(url)
+              assert u.scheme=="https" and u.hostname in ("conda.anaconda.org","prefix.dev","repo.prefix.dev","shards.conda-forge.org","conda-forge.org"),url
+              assert not u.username and not u.password and u.port in (None,443),url
+              return url
+          def fetch(url,label):
+              safe(url)
+              dst=out/(label+".msgpack.zst")
+              subprocess.run(["curl","--fail","--silent","--show-error","--location","--proto","=https","--proto-redir","=https","--connect-timeout","8","--max-time","15","--max-filesize","8000000","--output",str(dst),url],check=True)
+              b=dst.read_bytes()
+              assert 0<len(b)<=8000000
+              print("FETCH",label,url,len(b),sha(b),flush=True)
+              return b
+          def unpack(b):
+              with zstandard.ZstdDecompressor(max_window_size=32768).stream_reader(b) as reader:
+                  raw=reader.read(32000001)
+                  assert len(raw)<=32000000 and not reader.read(1),"decompression cap"
+              return msgpack.unpackb(raw,raw=False,strict_map_key=True)
+          def norm(x):
+              if isinstance(x,bytes):return x.hex()
+              if isinstance(x,list):return [norm(v) for v in x]
+              if isinstance(x,dict):return {k:norm(v) for k,v in x.items()}
+              return x
+          def dump(label,x):
+              (out/(label+".json")).write_text(json.dumps(norm(x),sort_keys=True,indent=2)+"\n")
+          def index(subdir):
+              url=channel+subdir+"/repodata_shards.msgpack.zst"
+              b=fetch(url,subdir+"-index")
+              x=unpack(b)
+              assert x["version"]==1 and isinstance(x["shards"],dict)
+              base=safe(urllib.parse.urljoin(url,x["info"]["base_url"]))
+              assert base.rstrip("/")== (channel+subdir).rstrip("/"),base
+              print("INDEX",subdir,len(x["shards"]),x["info"],flush=True)
+              return url,x
+          def shard(subdir,pair,name):
+              url,x=pair
+              if name not in x["shards"] or x["shards"][name] is None:
+                  print("ABSENT",subdir,name,flush=True); return {}
+              digest=x["shards"][name]
+              assert isinstance(digest,bytes) and len(digest)==32
+              base=safe(urllib.parse.urljoin(url,x["info"]["shards_base_url"]))
+              b=fetch(base.rstrip("/")+"/"+digest.hex()+".msgpack.zst",subdir+"-"+name)
+              assert sha(b)==digest.hex(),"shard address digest mismatch"
+              # Matched negative: one changed byte must fail this same address.
+              assert sha(bytes([b[0]^1])+b[1:])!=digest.hex()
+              s=unpack(b)
+              removed=set(s.get("removed",[]))
+              records={}
+              for group in ("packages","packages.conda"):
+                  for fn,rec in s.get(group,{}).items():
+                      assert rec["name"]==name and rec["subdir"]==subdir
+                      if fn in removed:continue
+                      assert fn not in records
+                      records[fn]=norm(rec)
+              dump(subdir+"-"+name+"-effective",{"index_info":x["info"],"shard_sha256":digest,"removed":sorted(removed),"records":records})
+              print("SHARD",subdir,name,"active",len(records),"removed",len(removed),flush=True)
+              return records
+          lin=index("linux-64")
+          root=shard("linux-64",lin,"scip")
+          fn="scip-10.0.3-h311443d_0.conda"
+          rec=root[fn]
+          assert (rec["version"],rec["build"],rec["sha256"],rec["size"])==("10.0.3","h311443d_0","4d93e0677e8c13304d8d624223b1644dd42b3e985f140e29962da6eea39f8961",16232388)
+          dump("root",rec)
+          specs=sorted((MatchSpec(d) for d in rec["depends"] if not MatchSpec(d).name.startswith("__")),key=str)
+          spec=specs[0]
+          print("FIRST_SPEC",str(spec),flush=True)
+          no=index("noarch")
+          matches=[]
+          for subdir,pair in (("linux-64",lin),("noarch",no)):
+              records=shard(subdir,pair,spec.name)
+              for fn,r in records.items():
+                  candidate=PackageRecord.from_objects(r,fn=fn,channel=channel.rstrip("/"))
+                  if spec.match(candidate):
+                      matches.append({"filename":fn,"subdir":subdir,"record":r})
+          dump("first-dependency-matches",{"spec":str(spec),"matches":matches})
+          print("MATCHES",len(matches),flush=True)
+          # This is a partial metadata witness, not a complete lock.
+          assert matches,"no selected provider in these two shard snapshots"
+          print("PARTIAL_METADATA_ONLY",flush=True)
+          PY
+          ) > "$out/inspect.stdout" 2> "$out/inspect.stderr" || rc=$?
+          echo "$rc" > "$out/inspect.status"
+          cat "$out/inspect.stdout"
+          cat "$out/inspect.stderr"
+          find "$out" -maxdepth 1 -type f -exec sha256sum {} +
+          exit "$rc"
+      - name: Preserve metadata and all censored attempts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-selected-shards
+          path: ${{ runner.temp }}/jacobian-selected-shards/
