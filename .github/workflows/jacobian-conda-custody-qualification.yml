@@ -1,0 +1,91 @@
+name: Jacobian prebuilt package custody qualification
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-conda-custody-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  custody:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Bounded metadata and package-byte acquisition only
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-conda-custody"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/head.txt"
+          curl --version > "$out/curl-version.txt"
+          python3 --version > "$out/python-version.txt"
+          # Acquisition only: no installation, extraction or execution of package code.
+          # One sequential worker; the entire acquisition has the existing 90s/512MiB cap.
+          rc=0
+          (ulimit -v 524288; timeout -k 5s 90s python3 - "$out" <<'PY'
+          import hashlib, json, pathlib, subprocess, sys
+          out=pathlib.Path(sys.argv[1])
+          pins=[("scip","scip-10.0.3-h311443d_0.conda"),("soplex","soplex-8.0.3-he2d2783_0.conda")]
+          def fetch(label,url,body=None,max_bytes=2000000):
+              dst=out/label
+              args=["curl","--fail","--silent","--show-error","--location","--proto","=https","--proto-redir","=https","--connect-timeout","8","--max-time","20","--max-filesize",str(max_bytes),"--output",str(dst),url]
+              if body is not None:
+                  args+=["-H","Content-Type: application/json","--data-binary",json.dumps(body)]
+              with (out/(label+".stderr")).open("wb") as err:
+                  rc=subprocess.run(args,stdout=subprocess.DEVNULL,stderr=err).returncode
+              (out/(label+".status")).write_text(str(rc)+"\n")
+              return dst if rc==0 else None
+          def digest(path):
+              h=hashlib.sha256()
+              with path.open("rb") as f:
+                  for chunk in iter(lambda:f.read(1048576),b""):h.update(chunk)
+              return h.hexdigest()
+          all_ok=True
+          for name,filename in pins:
+              q='{ variant(channelName:"conda-forge",packageName:"'+name+'",platformName:"linux-64",fileName:"'+filename+'"){filename version buildString size sha256 md5 rawIndex attestationsUrl} }'
+              p=fetch(name+".prefix.json","https://prefix.dev/api/graphql",{"query":q})
+              version=filename.split("-")[1]
+              a=fetch(name+".anaconda.json","https://api.anaconda.org/dist/conda-forge/"+name+"/"+version+"/linux-64/"+filename)
+              receipt={"name":name,"filename":filename,"metadata_agreement":False,"download_verified":False}
+              try:
+                  assert p and a,"metadata fetch failed"
+                  pj=json.loads(p.read_text())["data"]["variant"]
+                  aj=json.loads(a.read_text())
+                  assert pj["filename"]==filename
+                  assert aj.get("basename","")=="linux-64/"+filename
+                  ph=pj["sha256"].lower()
+                  ah=(aj.get("sha256") or aj.get("attrs",{}).get("sha256") or "").lower()
+                  assert len(ph)==64 and all(c in "0123456789abcdef" for c in ph)
+                  assert ph==ah,"metadata hash missing or disagreeing"
+                  receipt.update(metadata_agreement=True,sha256=ph,prefix_size=pj["size"],anaconda_size=aj.get("size"))
+                  pkg=fetch(filename,"https://conda.anaconda.org/conda-forge/linux-64/"+filename,max_bytes=25000000)
+                  assert pkg,"package fetch failed"
+                  observed=digest(pkg)
+                  receipt.update(observed_sha256=observed,observed_size=pkg.stat().st_size)
+                  assert observed==ph and pkg.stat().st_size==pj["size"],"package digest/size mismatch"
+                  receipt["download_verified"]=True
+                  # Retain digest and metadata; do not put third-party binaries in lab artifacts.
+                  pkg.unlink()
+              except Exception as e:
+                  receipt["error"]=str(e)
+                  all_ok=False
+              (out/(name+".receipt.json")).write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
+              print(json.dumps(receipt,sort_keys=True),flush=True)
+          sys.exit(0 if all_ok else 1)
+          PY
+          ) > "$out/acquire.stdout" 2> "$out/acquire.stderr" || rc=$?
+          echo "$rc" > "$out/acquire.status"
+          cat "$out/acquire.stdout"
+          cat "$out/acquire.stderr"
+          # Remove partial third-party binaries even on failures.
+          find "$out" -maxdepth 1 -name '*.conda' -delete
+          exit "$rc"
+      - name: Preserve custody evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-conda-custody
+          path: ${{ runner.temp }}/jacobian-conda-custody/

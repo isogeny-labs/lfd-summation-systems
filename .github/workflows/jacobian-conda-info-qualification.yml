@@ -1,0 +1,86 @@
+name: Jacobian pinned package metadata inspection
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-conda-info-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Inspect only authenticated info archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-conda-info"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/head.txt"
+          python3 --version > "$out/python-version.txt"
+          zstd --version > "$out/zstd-version.txt"
+          rc=0
+          (ulimit -v 524288; timeout -k 5s 90s python3 - "$out" <<'PY'
+          import hashlib, json, pathlib, subprocess, sys, tarfile, zipfile
+          out=pathlib.Path(sys.argv[1])
+          pins=[
+              ("scip","scip-10.0.3-h311443d_0.conda",16232388,"4d93e0677e8c13304d8d624223b1644dd42b3e985f140e29962da6eea39f8961"),
+              ("soplex","soplex-8.0.3-he2d2783_0.conda",9963276,"05424dec0261f2036e021cf0d7c900bb7928b324dbffed89e7f72949fa5a5c0f")]
+          wanted={"info/index.json","info/about.json","info/hash_input.json","info/recipe/meta.yaml","info/recipe/recipe.yaml","info/recipe/build.sh","info/recipe/conda_build_config.yaml","info/paths.json"}
+          for name,filename,size,sha in pins:
+              pkg=out/filename
+              subprocess.run(["curl","--fail","--silent","--show-error","--location","--proto","=https","--proto-redir","=https","--connect-timeout","8","--max-time","20","--max-filesize","25000000","--output",str(pkg),"https://conda.anaconda.org/conda-forge/linux-64/"+filename],check=True)
+              assert pkg.stat().st_size==size and hashlib.sha256(pkg.read_bytes()).hexdigest()==sha,"package pin mismatch"
+              found={}
+              with zipfile.ZipFile(pkg) as z:
+                  assert z.testzip() is None,"ZIP CRC failure"
+                  infos=[x for x in z.infolist() if x.filename.startswith("info-") and x.filename.endswith(".tar.zst")]
+                  assert len(infos)==1 and infos[0].file_size<=8000000,"unexpected info archive"
+                  compressed=out/(name+".info.tar.zst")
+                  compressed.write_bytes(z.read(infos[0]))
+                  with subprocess.Popen(["zstd","-dc","--",str(compressed)],stdout=subprocess.PIPE) as proc:
+                      with tarfile.open(fileobj=proc.stdout,mode="r|") as tar:
+                          total=0
+                          for m in tar:
+                              total+=m.size
+                              assert total<=64000000,"info decompression budget exceeded"
+                              if m.name not in wanted:continue
+                              assert m.isfile() and m.size<=8000000 and m.name not in found,"invalid metadata member"
+                              data=tar.extractfile(m).read()
+                              target=out/(name+"."+m.name.removeprefix("info/").replace("/","_"))
+                              target.write_bytes(data)
+                              found[m.name]=hashlib.sha256(data).hexdigest()
+                      assert proc.wait()==0,"zstd failed"
+                  compressed.unlink()
+              idx=json.loads((out/(name+".index.json")).read_text())
+              assert idx["name"]==name and idx["subdir"]=="linux-64"
+              assert filename==name+"-"+idx["version"]+"-"+idx["build"]+".conda"
+              assert "info/paths.json" in found
+              assert any(x in found for x in ("info/recipe/meta.yaml","info/recipe/recipe.yaml")),"no embedded rendered recipe"
+              receipt={"name":name,"filename":filename,"sha256":sha,"bytes":size,"info_members":found,"runtime_depends":idx["depends"],"constrains":idx.get("constrains",[])}
+              (out/(name+".receipt.json")).write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n")
+              print(json.dumps(receipt,sort_keys=True),flush=True)
+              for recipe in ("recipe_meta.yaml","recipe_recipe.yaml","recipe_build.sh","hash_input.json"):
+                  file=out/(name+"."+recipe)
+                  if file.exists():
+                      print("METADATA",name,recipe,flush=True)
+                      for line in file.read_text().splitlines():
+                          if any(s in line.lower() for s in ("soplex","scipoptsuite","gmp","mpfr","boost","sha256","exactsolve","libscip","host:","source:","build:","run:")):
+                              print(line,flush=True)
+              pkg.unlink()
+          PY
+          ) > "$out/inspect.stdout" 2> "$out/inspect.stderr" || rc=$?
+          echo "$rc" > "$out/inspect.status"
+          cat "$out/inspect.stdout"
+          cat "$out/inspect.stderr"
+          find "$out" -maxdepth 1 \( -name '*.conda' -o -name '*.tar.zst' \) -delete
+          exit "$rc"
+      - name: Preserve metadata and failure evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-conda-info
+          path: ${{ runner.temp }}/jacobian-conda-info/
