@@ -68,7 +68,7 @@ use crate::cryptanalysis::hky_fp_tower::{
 };
 use crate::cryptanalysis::hky_coef::{Coef, Elem};
 use crate::cryptanalysis::hky_fp_tower_fast::{
-    barrett, check_symmetry, detect_simd, normalise, sparse_bucket, Row, RowS, Simd, Space, NONE,
+    barrett, detect_simd, normalise, resolve_symmetry, sparse_bucket, Row, RowS, Simd, Space, NONE,
 };
 
 /// What [`closure_fast2`] does. The defaults are the recommended instrument.
@@ -77,6 +77,12 @@ pub struct Fast2Options {
     /// A candidate involution of the tower variables, verified before use
     /// (as in v1).
     pub symmetry: Option<Vec<usize>>,
+    /// Further commuting involutions, beyond `symmetry`. With `r` of them
+    /// in all the group is elementary abelian of order `2^r` and the space
+    /// splits into `2^r` character eigenspaces, each about `n/2^r` columns:
+    /// stored memory `n²/2^r` instead of `n²/2`. Empty (the default) leaves
+    /// the single-involution split exactly as it was.
+    pub symmetry_more: Vec<Vec<usize>>,
     /// Smallest and largest batch (products taken from the queue at once).
     pub batch_min: usize,
     pub batch_max: usize,
@@ -194,6 +200,7 @@ impl Default for Fast2Options {
     fn default() -> Self {
         Fast2Options {
             symmetry: None,
+            symmetry_more: Vec::new(),
             batch_min: 32,
             batch_max: 256,
             target_pivots: 32,
@@ -2104,7 +2111,7 @@ fn verify_closed<C: Coef>(
     // `8 · columns` bytes per product, so a batch is sized to about the
     // sweep's accumulator limit.
     let m_max = full.iter().map(|e| e.np_cols.len()).max().unwrap_or(1).max(1);
-    let per_row = nv.max(1) * if space.split() { 2 } else { 1 };
+    let per_row = nv.max(1) * space.max_targets();
     let rows_per_batch = (opts.sweep_max_words / (8 * m_max * per_row)).clamp(1, 64);
     for chunk in jobs.chunks(rows_per_batch) {
         let formed: Vec<Vec<(u8, Row)>> = chunk
@@ -2189,20 +2196,14 @@ fn closure_fast2_with<C: Coef>(
         return censored("max_cols", 0, 0, stats);
     }
     let live: Vec<NfPoly> = gens.iter().filter(|g| !g.is_empty()).cloned().collect();
-    let (perm, signs) = match &opts.symmetry {
-        None => (None, vec![1i8; live.len()]),
-        Some(perm) => match check_symmetry(ring, perm, &live) {
-            Ok(signs) => {
-                stats.symmetry = "split".into();
-                (Some(perm.clone()), signs)
-            }
-            Err(why) => {
-                stats.symmetry = format!("rejected: {why}");
-                (None, vec![1i8; live.len()])
-            }
-        },
-    };
-    let space = Space::build(ring, c, perm, true);
+    let (perms, chars) = resolve_symmetry(
+        ring,
+        &opts.symmetry,
+        &opts.symmetry_more,
+        &live,
+        &mut stats.symmetry,
+    );
+    let space = Space::build(ring, c, perms, true);
     if !space.split() {
         let total: usize = space.parts.iter().map(|q| q.keys.len()).sum();
         assert_eq!(total as u128, n_cols, "hky_fp_tower_fast2: column count");
@@ -2235,9 +2236,9 @@ fn closure_fast2_with<C: Coef>(
         (sparse_bucket(nnz, 1) + opts.deg_weight * d as usize).min(n_buckets - 1)
     };
     let mut queue: Vec<Vec<Item>> = (0..n_buckets).map(|_| Vec::new()).collect();
-    for (g, &sign) in live.iter().zip(&signs) {
+    for (g, &chi) in live.iter().zip(&chars) {
         if HkyRing::degree(g) <= c {
-            let (q, r) = space.gen_row(g, sign);
+            let (q, r) = space.gen_row(g, chi);
             if !r.is_empty() {
                 queue[0].push(Item::Row(q, r));
             }
@@ -3053,9 +3054,9 @@ fn closure_fast2_with<C: Coef>(
         let tv = Instant::now();
         let gen_rows: Vec<(u8, Row)> = live
             .iter()
-            .zip(&signs)
+            .zip(&chars)
             .filter(|(g, _)| HkyRing::degree(g) <= c)
-            .map(|(g, &sign)| space.gen_row(g, sign))
+            .map(|(g, &chi)| space.gen_row(g, chi))
             .filter(|(_, r)| !r.is_empty())
             .collect();
         let (n, bad, ops, nred) = verify_closed(&space, &ech, &cx, c, nv, &gen_rows, &pool, opts);
@@ -3315,6 +3316,7 @@ mod tests {
                             for rebucket in [false, true] {
                                 let o = Fast2Options {
                                     symmetry: if sym { perm.clone() } else { None },
+                                    symmetry_more: Vec::new(),
                                     batch_min: bmin,
                                     batch_max: bmax,
                                     target_pivots: tp,

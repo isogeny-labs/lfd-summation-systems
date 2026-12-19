@@ -216,6 +216,17 @@ pub fn fingerprint(
             }
         }
     }
+    // the further generators of the symmetry group (nothing added when
+    // there are none, so earlier checkpoints keep their fingerprint)
+    if !o.symmetry_more.is_empty() {
+        h.update(b"symgroup/v1");
+        h.update([o.symmetry_more.len() as u8]);
+        for g in &o.symmetry_more {
+            for &x in g {
+                h.update((x as u64).to_le_bytes());
+            }
+        }
+    }
     h.finalize().into()
 }
 
@@ -885,6 +896,11 @@ pub(super) fn export_basis<C: Coef>(
     assert!(
         n_vars.is_multiple_of(2),
         "hky.basis/v1: m = 2 blocks expected"
+    );
+    assert!(
+        space.n_parts() <= 2,
+        "hky.basis/v1: the export is written for at most two parts, this space has {}",
+        space.n_parts()
     );
     let k = n_vars / 2;
     let split = space.split();
