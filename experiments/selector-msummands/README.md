@@ -47,3 +47,20 @@ the manuscript.
 
 Both scripts are deterministic (fixed seeds) and take under a minute each.
 Run them from the repository root.
+
+## Seven summands: attempted, not feasible here
+
+A closure at `(m,k) = (7,2)` was attempted on 19 December 2026 with the
+same engine, certificate rule and six-prime protocol as the `(6,2)` cell.
+The space has `2^14 = 16,384` chain monomials against `2^12 = 4,096` at
+`(6,2)`, a factor of four in the columns.
+
+The first instance (`p = 97`, planted target) ran **1 h 17 min** and
+reached **1.58 GB** resident without completing the degree-15 step, against
+**12 seconds** for the whole `(6,2)` ladder. The run was stopped. No
+seven-summand value is claimed, and none is recorded.
+
+This is an infrastructure limit of the container used (15 GB, 4 cores), not
+evidence about the system. The observed scaling from `(6,2)` is far worse
+than the `n^3` a dense elimination would suggest, so the cost of `(7,2)`
+should be measured rather than extrapolated before it is attempted again.
