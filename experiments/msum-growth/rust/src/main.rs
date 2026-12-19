@@ -9,7 +9,8 @@
 //!
 //! Usage:
 //!   msum_direct --m 3 --k 6 (--p P --a A --b B --t T [--y Y] | --p P --seed I)
-//!               [--D d] [--verify on|off] [--sym on|off] [--ev-ranks D]
+//!               [--D d] [--verify on|off|random[:r]] [--sym on|off] [--ev-ranks D]
+//!               [--dense-den N] [--tile-kb N]
 //!               [--budget S] [--max-entries N] [--out FILE] [--tag NAME]
 //! Without `--D` only the generator, its checks, |Z| and (with `--ev-ranks`)
 //! the evaluation ranks are computed.
@@ -320,6 +321,14 @@ struct Args {
     seed: Option<u64>,
     d: Option<u32>,
     verify: bool,
+    /// `--verify random[:r]`: the randomised closedness check with `r`
+    /// combinations (default 2); 0 is the exact check.
+    verify_random: u32,
+    /// Engine tuning that changes no result (storage form of a row:
+    /// dense when `nnz * dense_den > span`; sweep tile bytes / 1024).
+    /// 0 keeps the engine's default.
+    dense_den: usize,
+    tile_kb: usize,
     sym: bool,
     ev_ranks: Option<u32>,
     budget: u64,
@@ -341,6 +350,9 @@ fn parse() -> Args {
         seed: None,
         d: None,
         verify: true,
+        verify_random: 0,
+        dense_den: 0,
+        tile_kb: 0,
         sym: true,
         ev_ranks: None,
         budget: 7200,
@@ -361,7 +373,16 @@ fn parse() -> Args {
             "--y" => a.y = Some(v.parse().unwrap()),
             "--seed" => a.seed = Some(v.parse().unwrap()),
             "--D" => a.d = Some(v.parse().unwrap()),
-            "--verify" => a.verify = v == "on",
+            "--dense-den" => a.dense_den = v.parse().unwrap(),
+            "--tile-kb" => a.tile_kb = v.parse().unwrap(),
+            "--verify" => {
+                a.verify = v == "on" || v.starts_with("random");
+                a.verify_random = if v == "random" {
+                    2
+                } else {
+                    v.strip_prefix("random:").map_or(0, |n| n.parse().unwrap())
+                };
+            }
             "--sym" => a.sym = v == "on",
             "--ev-ranks" => a.ev_ranks = Some(v.parse().unwrap()),
             "--budget" => a.budget = v.parse().unwrap(),
@@ -694,10 +715,14 @@ fn main() {
             budget: Duration::from_secs(args.budget),
             ..HkyLimits::default()
         };
+        let dflt = Fast2Options::default();
         let opts = Fast2Options {
             symmetry: if args.sym { swap_first_two_blocks(k, m) } else { None },
             verify_closed: args.verify,
-            ..Fast2Options::default()
+            verify_random: args.verify_random,
+            dense_den: if args.dense_den > 0 { args.dense_den } else { dflt.dense_den },
+            sweep_tile_bytes: if args.tile_kb > 0 { args.tile_kb << 10 } else { dflt.sweep_tile_bytes },
+            ..dflt
         };
         let tc = Instant::now();
         let (cl, st) = closure_fast2(&ring, &[g.clone()], d, &limits, &opts);
@@ -713,6 +738,9 @@ fn main() {
             "censored": cl.censored,
             "closed": low_profile_ok,
             "verify_closed": args.verify && !cl.contains_one && low_profile_ok,
+            "verify_random": args.verify_random,
+            "dense_den": opts.dense_den,
+            "sweep_tile_bytes": opts.sweep_tile_bytes,
             "verify_products": st.verify_products,
             "verify_nonzero": st.verify_nonzero,
             "verify_s": st.verify_s,
