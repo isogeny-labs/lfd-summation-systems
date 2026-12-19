@@ -1,0 +1,63 @@
+name: Jacobian exact solver bounded build qualification
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-exact-solver-build-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  build-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Source-pinned exact solver configure and bounded single-worker build
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-exact-build"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/head.txt"
+          cmake --version > "$out/cmake.txt"
+          g++ --version > "$out/compiler.txt"
+          dpkg-query -W libgmp-dev libmpfr-dev libboost-dev zlib1g-dev > "$out/dependencies.txt" 2>&1 || true
+          cat "$out/dependencies.txt"
+          stage() {
+            local label="$1" secs="$2"; shift 2
+            local rc=0
+            (ulimit -v 524288; timeout -k 5s "${secs}s" "$@") > "$out/$label.stdout" 2> "$out/$label.stderr" || rc=$?
+            echo "$rc" > "$out/$label.status"
+            tail -n 25 "$out/$label.stdout"
+            tail -n 25 "$out/$label.stderr"
+            echo "$label status=$rc"
+            return "$rc"
+          }
+          pin() {
+            local name="$1" sha="$2"
+            git init -q "$RUNNER_TEMP/$name"
+            git -C "$RUNNER_TEMP/$name" remote add origin "https://github.com/scipopt/$name.git"
+            stage "$name-fetch" 30 git -C "$RUNNER_TEMP/$name" fetch --depth=1 origin "$sha"
+            git -C "$RUNNER_TEMP/$name" checkout --detach FETCH_HEAD
+            test "$(git -C "$RUNNER_TEMP/$name" rev-parse HEAD)" = "$sha"
+            git -C "$RUNNER_TEMP/$name" rev-parse HEAD >> "$out/source-pins.txt"
+          }
+          pin soplex 13e2ab2467e0016d02116802ac4dc7a89560dbc1
+          pin scip d409edf9f6f25aeab3b849c125826848299953c3
+          test "$(git hash-object "$RUNNER_TEMP/soplex/CMakeLists.txt")" = c848ea4af9bebc16e194794db3352275c499ae38
+          test "$(git hash-object "$RUNNER_TEMP/scip/CMakeLists.txt")" = d102fd091564d39523d3edd0858412a943e96a8e
+          stage soplex-configure 30 cmake -S "$RUNNER_TEMP/soplex" -B "$RUNNER_TEMP/spx-build" -DCMAKE_BUILD_TYPE=Release -DGMP=ON -DBOOST=ON -DMPFR=ON -DPAPILO=OFF
+          cp "$RUNNER_TEMP/spx-build/CMakeCache.txt" "$out/soplex-cache.txt"
+          stage scip-configure 30 cmake -S "$RUNNER_TEMP/scip" -B "$RUNNER_TEMP/scip-build" -DCMAKE_BUILD_TYPE=Release -DSOPLEX_DIR="$RUNNER_TEMP/spx-build" -DEXACTSOLVE=ON -DGMP=ON -DMPFR=ON -DLPS=spx -DLPSEXACT=spx -DPAPILO=OFF -DZIMPL=OFF -DAMPL=OFF -DIPOPT=OFF -DSYM=none -DREADLINE=OFF -DAUTOBUILD=OFF
+          cp "$RUNNER_TEMP/scip-build/CMakeCache.txt" "$out/scip-cache.txt"
+          # One compilation worker; a 120 s/512 MiB censor is not a solver failure.
+          stage soplex-build 120 cmake --build "$RUNNER_TEMP/spx-build" --target libsoplex-pic --parallel 1
+          # Do not begin a second build on the remaining unmeasured job budget.
+          echo 'SOPLEX_PIC_BUILT; SCIP_CONFIGURED_ONLY; NO SOLVER OR TARGET DISPATCH'
+      - name: Preserve build qualification and censored evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-exact-solver-build-qualification
+          path: ${{ runner.temp }}/jacobian-exact-build/
