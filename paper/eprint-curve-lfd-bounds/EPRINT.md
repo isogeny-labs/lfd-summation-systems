@@ -150,7 +150,7 @@ appendices, and moved the not-certified larger split-cell readings into a
 compact table. No theorem, lemma, definition, proposition, conjecture body,
 proof, table value, figure, label, citation or evidence label changed, and
 every numeric value of the previous version is preserved somewhere in the
-text. The manuscript is now 59 pages (previously 60). The abstract and the
+text. Limitations gains a paragraph saying what the m>=4 data do and do not show: every exact cell with m>=4 but one is forced, the exception (4,4) lands on the onset bound, so no computed cell with m>=4 shows the degree above the onset, and the cell that would test it needs about 440 GB. Future directions gains the Lean path for the new theorem. The manuscript is now 59 pages (previously 60). The abstract and the
 "Use of AI tools" paragraph are byte-identical to the previous version.
 
 Revision of 20 November 2026, discrete-logarithm consequence (abstract
@@ -398,8 +398,8 @@ updated.
 
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `eb5979a06fbf75e210603643dc33677a5d4fbf66fbc37580e62109ff21c539d9` |
-| `paper/curve-lfd-bounds.tex` | `58dfe8ac7a937790f9bc17e9cae0dce3d6e3d245e05b58b871ddf206ea5d9757` |
+| `paper/curve-lfd-bounds.pdf` | `8e5d40bc32502a4fb18ff4aae919d09773b4f1bf695e381b712e175876873319` |
+| `paper/curve-lfd-bounds.tex` | `5065089ca2befa71a22089befe03ce11c3d7f76b7d35d0757abe5110f1af10c5` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 
 The digests of the preceding builds were `6f2ecfd2…f23b` (PDF) and

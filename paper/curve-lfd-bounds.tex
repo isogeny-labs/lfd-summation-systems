@@ -4084,6 +4084,24 @@ and need no isomorphism with the separate quadratic model. They do not
 formalize the arbitrary-field characteristic-zero growth statement or the
 all-curve target count of Corollary~\ref{cor:growthm}.
 
+\paragraph{What the $m\ge4$ data do and do not show.} For $m\ge4$ every
+cell with an exact value has $k\le m-1$ except one. In that range
+$\deg g=mk$, so Theorem~\ref{thm:allm}(1) forces $\lfd=mk+1$ and the cell
+tests the implementation and the hypotheses rather than how the closures
+grow. The one exception is $m=4$, $k=4$, where $\deg g=12<mk=16$ and the
+certified value is $13$. That value is exactly the onset bound
+$m(m-1)+1=13$ of Theorem~\ref{thm:allm}(2). So no computed cell with
+$m\ge4$ shows the last fall degree above the onset. Departure from the
+onset is seen only at three summands, where the value leaves $7$ at $k=6$
+and is at least $8$ at $k=7$. The growth of the degree with $k$ for
+$m\ge4$ therefore rests on Corollary~\ref{cor:growthm}, a written proof
+about unit-ideal instances, with no measured instance of it. The cell that
+would test it, $m=4$ at $k=5$, needs the rank of a space with $988{,}116$
+columns, about $440$ gigabytes, and was not run
+(\code{experiments/msum-growth/}). The six-summand cell added in
+Section~\ref{sec:msummands} is at $k=2$ and is forced, so it does not
+change this.
+
 \paragraph{More summands.} The split presentation beyond three summands
 (Table~\ref{tab:splitm}) rests on six instances per cell at
 $(m,k)=(4,2)$, $(4,3)$, $(5,2)$ and on two at $(3,5)$, $(4,4)$, $(6,2)$.
@@ -4134,6 +4152,21 @@ with slope $1/14$, and the measured profile with a slope near $\tfrac14$.
 Closing this gap requires a better account of how the closures grow. The
 main obstacles come first, then computations that could test the proposed
 explanations.
+
+\emph{Formalizing the selector bound for every $m$.}
+Theorem~\ref{thm:selectorm} is a written proof. Its Lean version means
+carrying the development of Theorem~\ref{thm:selector}
+(\code{SelectorBound}, \code{SelectorFibre}, \code{SelectorUnivariate} and
+the modules around them) from two blocks to $m$: the polynomial ring in
+$mk$ variables, a selector that is a product over $m-1$ blocks, a fibre of
+at most $2^{m-1}$ roots in place of two, and an interpolant of chain degree
+$\min(k,m-1)$ in place of $1$. Two inputs are needed. The degree of
+$S_{m+1}$ in each variable is the written step that
+Theorem~\ref{thm:allm} already leaves outside the kernel for $m\ge4$; as
+there, it can enter as a hypothesis on an arbitrary generator. The fibre
+condition is proved here only at $m=2$, and a proof for every $m$, or an
+explicit exceptional locus, is open. Until both are settled the kernel
+statement would carry them as hypotheses.
 
 \emph{A genericity theorem.} For $k$ above a threshold, show that the
 row reduction of the degree-$D$ closure never pivots on a quantity that
