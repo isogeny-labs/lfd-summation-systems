@@ -1367,6 +1367,77 @@ fn cascade_tiled(
     }
 }
 
+/// [`Echelon::reduce_tail`] for a chunk of stored rows at once, by
+/// [`cascade_tiled`] (the interreduction's blocks). A stored tail has no
+/// epoch-pivot column, so its reduction is the cascade alone; the chunk's
+/// tails are laid out in `buf` and reduced against `e` as it is, exactly
+/// as the per-row reductions of one parallel block are. Returns, per row,
+/// the reduced monic row in the part's columns and its counts. Falls back
+/// to the per-row path when the chunk's accumulators exceed `max_words`.
+fn reduce_tails_tiled(
+    e: &Echelon,
+    cx: &Ctx,
+    rows: &[u32],
+    pool: &Pool,
+    buf: &mut Vec<u64>,
+    opts: &Fast2Options,
+) -> Vec<(Row, Red)> {
+    let m = e.np_cols.len();
+    let total = rows.len() * m;
+    if !opts.tiled_cascade || rows.is_empty() || total > opts.sweep_max_words {
+        return rows
+            .par_iter()
+            .with_max_len(1)
+            .map(|&ri| pool.with(|s| e.reduce_tail(cx, &e.rows[ri as usize], s)))
+            .collect();
+    }
+    if buf.len() < total {
+        buf.resize(total, 0);
+    }
+    let base = SharedMut(buf.as_mut_ptr());
+    let mut accs: Vec<CascadeAcc> = rows
+        .par_iter()
+        .enumerate()
+        .map(|(k, &ri)| {
+            let o = k * m;
+            let row = &e.rows[ri as usize];
+            let (mut first, mut last) = (usize::MAX, 0usize);
+            // SAFETY: [o, o + m) belongs to this row alone.
+            let acc = unsafe { std::slice::from_raw_parts_mut(base.ptr().add(o), m) };
+            match row {
+                RowS::Sparse(r) => {
+                    for &(j, x) in &r[1..] {
+                        acc[j as usize] = u64::from(x);
+                        first = first.min(j as usize);
+                        last = last.max(j as usize);
+                    }
+                }
+                RowS::Dense { lead, v, .. } => {
+                    let s = e.np_start(*lead);
+                    for (i, &x) in v[1..].iter().enumerate() {
+                        if x != 0 {
+                            acc[s + i] = u64::from(x);
+                            first = first.min(s + i);
+                            last = last.max(s + i);
+                        }
+                    }
+                }
+            }
+            let mut out: Row = Vec::with_capacity(row.nnz());
+            out.push((lead_of(row), 1));
+            CascadeAcc {
+                off: o,
+                first,
+                last,
+                red: Red::default(),
+                out,
+            }
+        })
+        .collect();
+    cascade_tiled(e, cx, base, &mut accs, opts.sweep_tile_bytes);
+    accs.into_iter().map(|a| (a.out, a.red)).collect()
+}
+
 /// The rows `prods` (each in its part's columns) reduced against `ech`, as
 /// [`Echelon::reduce`] reduces them one by one, with the same result and the
 /// same counts. When the epoch has pivots and the work against their rows is
@@ -2571,26 +2642,27 @@ pub fn closure_fast2(
                 order.sort_unstable_by_key(|&i| std::cmp::Reverse(lead_of(&e.rows[i as usize])));
                 for chunk in order.chunks(opts.interreduce_block.max(1)) {
                     let e_ref = &*e;
-                    let new: Vec<Option<(RowS, Red)>> = chunk
+                    // the rows of the chunk whose tails meet a pivot, reduced
+                    // together (same reductions as one by one)
+                    let todo: Vec<u32> = chunk
                         .par_iter()
-                        .with_max_len(1)
-                        .map(|&ri| {
-                            let row = &e_ref.rows[ri as usize];
-                            e_ref.tail_meets_pivot(row).then(|| {
-                                let (mut r, rd) = pool.with(|s| e_ref.reduce_tail(&cx, row, s));
-                                if opts.fault == 3 && r.len() > 1 {
-                                    r.pop();
-                                }
-                                (e_ref.densify(e_ref.to_epoch(&r), dense.0, dense.1), rd)
-                            })
+                        .copied()
+                        .filter(|&ri| e_ref.tail_meets_pivot(&e_ref.rows[ri as usize]))
+                        .collect();
+                    let reduced = reduce_tails_tiled(e_ref, &cx, &todo, &pool, &mut sweep_buf, opts);
+                    let new: Vec<(RowS, Red)> = reduced
+                        .into_par_iter()
+                        .map(|(mut r, rd)| {
+                            if opts.fault == 3 && r.len() > 1 {
+                                r.pop();
+                            }
+                            (e_ref.densify(e_ref.to_epoch(&r), dense.0, dense.1), rd)
                         })
                         .collect();
-                    for (&ri, x) in chunk.iter().zip(new) {
-                        if let Some((row, rd)) = x {
-                            ir_ops += rd.ops;
-                            changed += 1;
-                            e.rows[ri as usize] = row;
-                        }
+                    for (&ri, (row, rd)) in todo.iter().zip(new) {
+                        ir_ops += rd.ops;
+                        changed += 1;
+                        e.rows[ri as usize] = row;
                     }
                 }
                 if opts.np_epochs {
