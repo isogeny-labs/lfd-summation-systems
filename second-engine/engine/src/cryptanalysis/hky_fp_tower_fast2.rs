@@ -3216,7 +3216,7 @@ mod tests {
     use super::*;
     use crate::cryptanalysis::f4_fp_tower::SquareRule;
     use crate::cryptanalysis::hky_fp_tower::fall_degrees;
-    use crate::cryptanalysis::hky_fp_tower_fast::swap_first_two_blocks;
+    use crate::cryptanalysis::hky_fp_tower_fast::{swap_block_pairs, swap_first_two_blocks};
 
     const P: u64 = 2013265921;
 
@@ -3477,6 +3477,195 @@ mod tests {
         assert_eq!(a.muladds, b.muladds);
         assert_eq!(a.rows_reduced, b.rows_reduced);
         assert_eq!(a.entries, b.entries);
+    }
+
+    /// A 4-block system with the two commuting block swaps `(1 2)` and
+    /// `(3 4)` as symmetries: a fully symmetric generator (character 0),
+    /// one negated by both swaps (character 3) and one negated by the first
+    /// swap only (character 1), so all three kinds of part are fed.
+    fn four_block(t: usize) -> (HkyRing, Vec<NfPoly>) {
+        let ring = HkyRing::new(P, rules(t, 4, 3, false), 0);
+        let n = ring.n_vars();
+        let e = |pairs: &[(usize, u32)]| {
+            let mut v = vec![0u32; n];
+            for &(i, x) in pairs {
+                v[i] = x;
+            }
+            v
+        };
+        let x = |b: usize| b * t;
+        let mut sym: Vec<(Vec<u32>, u64)> = Vec::new();
+        for b in 0..4 {
+            for c in b + 1..4 {
+                sym.push((e(&[(x(b), 1), (x(c), 1)]), 1));
+            }
+            sym.push((e(&[(x(b), 1)]), 5));
+        }
+        sym.push((e(&[]), 7));
+        let g0 = ring.from_raw(&sym);
+        // (x₀ − x₁)(x₂ + x₃): −1 under the first swap, +1 under the second
+        let g1 = ring.from_raw(&[
+            (e(&[(x(0), 1), (x(2), 1)]), 1),
+            (e(&[(x(0), 1), (x(3), 1)]), 1),
+            (e(&[(x(1), 1), (x(2), 1)]), P - 1),
+            (e(&[(x(1), 1), (x(3), 1)]), P - 1),
+        ]);
+        // (x₀ − x₁)(x₂ − x₃): −1 under both swaps
+        let g3 = ring.from_raw(&[
+            (e(&[(x(0), 1), (x(2), 1)]), 1),
+            (e(&[(x(0), 1), (x(3), 1)]), P - 1),
+            (e(&[(x(1), 1), (x(2), 1)]), P - 1),
+            (e(&[(x(1), 1), (x(3), 1)]), 1),
+        ]);
+        (ring, vec![g0, g1, g3])
+    }
+
+    /// The `2^r` character eigenspaces are a decomposition of the whole
+    /// space: same profile, same `1 ∈ V`, same total rank, and the columns
+    /// of the parts add up to every monomial. The closedness check of the
+    /// group split must also pass (a closed cell stays closed).
+    #[test]
+    fn the_character_split_reproduces_the_full_space() {
+        let t = 2;
+        let (ring, gens) = four_block(t);
+        let limits = HkyLimits::default();
+        let g = swap_block_pairs(t, 4, 2);
+        assert_eq!(g.len(), 2);
+        for c in 2..=4 {
+            let run = |first: Option<Vec<usize>>, more: Vec<Vec<usize>>| {
+                let o = Fast2Options {
+                    symmetry: first,
+                    symmetry_more: more,
+                    verify_closed: true,
+                    ..Fast2Options::default()
+                };
+                closure_fast2(&ring, &gens, c, &limits, &o)
+            };
+            let (a, sa) = run(None, Vec::new());
+            let (b, sb) = run(Some(g[0].clone()), Vec::new());
+            let (d, sd) = run(Some(g[0].clone()), vec![g[1].clone()]);
+            assert_eq!(sa.symmetry, "off");
+            assert_eq!(sb.symmetry, "split");
+            assert_eq!(sd.symmetry, "group(2)");
+            assert_eq!(sa.part_cols.len(), 1);
+            assert_eq!(sb.part_cols.len(), 2);
+            assert_eq!(sd.part_cols.len(), 4);
+            for s in [&sa, &sb, &sd] {
+                assert_eq!(
+                    s.part_cols.iter().sum::<u64>(),
+                    sa.part_cols[0],
+                    "c = {c}: the parts are not a decomposition"
+                );
+            }
+            assert_eq!(a.dims, b.dims, "c = {c}");
+            assert_eq!(a.dims, d.dims, "c = {c}");
+            assert_eq!(a.contains_one, d.contains_one, "c = {c}");
+            if !a.contains_one {
+                let rank = |s: &Fast2Stats| s.part_rank.iter().sum::<u64>();
+                assert_eq!(rank(&sa), rank(&sb), "c = {c}");
+                assert_eq!(rank(&sa), rank(&sd), "c = {c}");
+                assert!(sd.verify_products > 0, "c = {c}");
+                assert_eq!(sd.verify_nonzero, 0, "c = {c}: not closed");
+                assert_eq!(sb.verify_nonzero, 0, "c = {c}: not closed");
+            }
+        }
+    }
+
+    /// A set of generators that is not an elementary abelian 2-group of
+    /// rank `r` is refused, and the run falls back to no split.
+    #[test]
+    fn a_bad_symmetry_group_is_rejected() {
+        let t = 2;
+        let (ring, gens) = four_block(t);
+        let limits = HkyLimits::default();
+        let g = swap_block_pairs(t, 4, 2);
+        // the same involution twice: the group has order 2, not 4
+        let o = Fast2Options {
+            symmetry: Some(g[0].clone()),
+            symmetry_more: vec![g[0].clone()],
+            ..Fast2Options::default()
+        };
+        let (_, st) = closure_fast2(&ring, &gens, 3, &limits, &o);
+        assert!(st.symmetry.starts_with("rejected"), "{}", st.symmetry);
+        assert_eq!(st.part_cols.len(), 1);
+        // two swaps sharing a block are symmetries but do not commute
+        let mut bad: Vec<usize> = (0..4 * t).collect();
+        for j in 0..t {
+            bad[t + j] = 2 * t + j;
+            bad[2 * t + j] = t + j;
+        }
+        let o = Fast2Options {
+            symmetry: Some(g[0].clone()),
+            symmetry_more: vec![bad],
+            ..Fast2Options::default()
+        };
+        let (_, st) = closure_fast2(&ring, &[gens[0].clone()], 3, &limits, &o);
+        assert!(
+            st.symmetry.contains("do not commute"),
+            "{}",
+            st.symmetry
+        );
+        assert_eq!(st.part_cols.len(), 1);
+    }
+
+    /// The single-swap split is the `r = 1` case of the group code and has
+    /// to stay bit for bit what it was. These counters were produced by the
+    /// engine as it stood before the generalisation (`cd93f26`).
+    #[test]
+    fn the_single_swap_split_is_unchanged() {
+        let t = 3;
+        let ring = HkyRing::new(P, rules(t, 2, 3, false), 0);
+        let gens = vec![symmetric_gen(&ring, t, t as u64)];
+        let o = Fast2Options {
+            symmetry: swap_first_two_blocks(t, 2),
+            ..Fast2Options::default()
+        };
+        let (cl, st) = closure_fast2(&ring, &gens, 5, &HkyLimits::default(), &o);
+        assert_eq!(st.symmetry, "split");
+        assert_eq!(st.part_cols, vec![35, 28]);
+        assert_eq!(st.part_rank, vec![34, 27]);
+        assert_eq!(cl.dims, vec![1, 7, 22, 42, 57, 63]);
+        assert_eq!((cl.muladds, cl.rows_reduced, cl.entries), (11766, 66, 551));
+        assert!(cl.contains_one);
+        // a consistent system: the cell is closed, and the closedness check
+        // still says so
+        let (ring, gens) = consistent(4);
+        for (c, cols, rank, dims, ctrs, vp) in [
+            (
+                4u32,
+                vec![87u64, 76],
+                vec![86u64, 75],
+                vec![0u64, 7, 35, 91, 161],
+                (250_558u64, 365u64, 2669u64),
+                1457u64,
+            ),
+            (
+                5,
+                vec![115, 104],
+                vec![114, 103],
+                vec![0, 7, 35, 91, 161, 217],
+                (576_305, 645, 3263),
+                2577,
+            ),
+        ] {
+            let o = Fast2Options {
+                symmetry: swap_first_two_blocks(4, 2),
+                verify_closed: true,
+                ..Fast2Options::default()
+            };
+            let (cl, st) = closure_fast2(&ring, &gens, c, &HkyLimits::default(), &o);
+            assert_eq!(st.part_cols, cols, "c = {c}");
+            assert_eq!(st.part_rank, rank, "c = {c}");
+            assert_eq!(cl.dims, dims, "c = {c}");
+            assert_eq!(
+                (cl.muladds, cl.rows_reduced, cl.entries),
+                ctrs,
+                "c = {c}"
+            );
+            assert!(!cl.contains_one, "c = {c}");
+            assert_eq!(st.verify_products, vp, "c = {c}");
+            assert_eq!(st.verify_nonzero, 0, "c = {c}");
+        }
     }
 }
 
