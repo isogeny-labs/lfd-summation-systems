@@ -4,32 +4,32 @@
 
 ## 1. Uniform improvement of the counting threshold
 
-Let (C(n,w)=\sum_{i=0}^{w}\binom ni), with zero terms for (i>n). The existing source defines `LambdaBound w lam` by requiring (7776 C(2l,w)^2\le 2^{l-1}) for every integer (l>lam). We prove
+Let $C(n,w)=\sum_{i=0}^{w}\binom ni$, with zero terms for $i>n$. The existing source defines `LambdaBound w lam` by requiring $7776 C(2l,w)^2\le 2^{l-1}$ for every integer (l>lam). We prove
 
 **LambdaBound(w, 12w+18).**
 
 For any integer q>=1, induction by Pascal's recurrence (or the binomial theorem) gives
-[
+$$
  q^n C(n,w) \le (q+1)^n q^w.
-]
-Indeed for i<=w, q^(n-i) >= q^(n-w) when w<=n; equivalently multiply each weighted term by q^w. The direct inequality follows termwise from q^n <= q^(n-i+w), also when w>n.
+$$
+For each i<=min(n,w), the term in the weighted binomial expansion multiplied by q^w is binom(n,i) q^(n-i+w), at least binom(n,i) q^n. Sum these terms and then include the remaining nonnegative terms.
 
 Take q=23. For (l=12w+19+j), j>=0, it is sufficient to prove
-[
+$$
 15552\,24^{4l}23^{2w} \le 2^l 23^{4l}.
-]
+$$
 This factors into the following three exact integer inequalities:
-[
+$$
 15552\,24^{76}\le 2^{19}23^{76},\quad
 24^{48}23^2\le 2^{12}23^{48},\quad
 24^4\le 2\,23^4.
-]
+$$
 Multiply the first by the w-th power of the second and the j-th power of the third. All three were checked by exact integer arithmetic (no logarithm or floating-point bound). The termwise binomial bound and cancellation of positive (23^{4l}) prove the result for **every** w,j. This strengthens the existing 13w+23 bound and does not depend on a finite scan.
 
 For D>=1 set w=D-1. The existing spread-to-FEI theorem needs k>=w+lam+1. With lam=12w+18, this becomes
-[
+$$
 k\ge13D+6.
-]
+$$
 In contrast the previously registered uniform threshold is 14D+10. Thus whenever the same analytic model and characteristic conditions apply, the lower-bound witness now applies to D=floor((k-6)/13) for k>=19.
 
 ## 2. Pointwise prime-field lower bound, with no new analytic hypothesis
@@ -61,23 +61,23 @@ This strictly extends the unit-ideal criterion at the level of hypotheses (the u
 For fixed x1,x2 in H, the polynomial S3 in the target abscissa has degree at most 2 and is never identically zero. If x1!=x2 its quadratic coefficient is nonzero. If x1=x2=x, its linear coefficient is -4(x³+ax+b); if that vanishes, the constant coefficient is (3x²+a)², nonzero by nonsingularity. Thus for each ordered pair there are at most two target abscissae, and at most four corresponding affine rational targets.
 
 For a rational affine target R let r(R) be the projection cardinality in section 3. Counting triples consisting of a grid pair and a rational target bounds the sum of r(R) above by 4N² (projection cardinality never exceeds pair count). Markov's inequality in integer form gives
-[
+$$
 \#\{R:r(R)\ge B\}\le \lfloor4N^2/B\rfloor
 \qquad (B=2^{D+1}-1).
-]
+$$
 There are at most six additional excluded rational points: infinity, at most two affine points with t=0, and at most three with Y=0. Therefore on **every** nonsingular short curve over an admissible F_p, all but at most
-[
+$$
 6+\left\lfloor\frac{4N^2}{2^{D+1}-1}\right\rfloor
-]
+$$
 rational targets have LFD>D for the specified normalized two-summand system, provided the characteristic and depth guards of section 2 hold. This includes satisfiable sparse-projection instances. If the Hasse lower bound (p+1-2\sqrt p) exceeds the displayed exception bound, at least one such target exists on that curve. The target count is a written argument, not yet a Mathlib formalization; no claim for fixed p and unbounded k is made.
 
 ## 5. Why sharpening the current count alone cannot prove slope 1/4
 
 For any w>=1 take l=8w. Using
 \(\binom{16w}{w}\ge16^w\) (multiply the w factors (16w-i)/(w-i)>=16), one gets
-[
+$$
 7776 C(16w,w)^2 \ge7776\,2^{8w}>2^{8w-1}.
-]
+$$
 So any valid LambdaBound(w,lam) for the existing counting inequality must have lam>=8w. The prescribed depth test k>=w+lam+1 therefore requires at least 9w+1. This does not refute the conjectured actual slope 1/4; it proves that improving just the numerical estimator for this unchanged counting criterion cannot establish it. A stronger no-straddling invariant or structural restriction on actual curve circuits is required.
 
 ## Validation and next proof obligations
@@ -85,4 +85,4 @@ So any valid LambdaBound(w,lam) for the existing counting inequality must have l
 - Existing source bindings: [GrowthCounting.lean](../../formal/ICFallDegrees/GrowthCounting.lean) blob 5ff347444009caa381c8e5e6e62c3070a7de433e; [GrowthEllipticSpread.lean](../../formal/ICFallDegrees/GrowthEllipticSpread.lean); [GrowthReduction.lean](../../formal/ICFallDegrees/GrowthReduction.lean) blob e33fcc3f6a77cb1d1613b2632072faae6da44fcd; [HigherSummandFunctionField.lean](../../formal/ICFallDegrees/HigherSummandFunctionField.lean).
 - Exact arithmetic checks: three integer inequalities; 585 additional checks for w=0..64 and j=0..8; 64 obstruction checks for w=1..64. These finite checks are sanity controls, not the proof of all-degree inequalities.
 - Next formally prove the parameterized counting bound, replay the general witness lemma, and bind the projection-polynomial representative to the finite quotient/evaluation isomorphism. Formalize the target count separately. Independently review the degree/ideal membership distinction.
-- No Lean/Lake installed in this runtime. No new kernel acceptance, numerical closure run, production claim or proof of slope 1/4. Prior N49 receipt untouched. GPT-6.2, exact build/effort unavailable, one coordinator, zero delegates. No paid experiment or merge requested.
+- A separate candidate file `formal/ICFallDegrees/GrowthCountingRefinement.lean` formulates the counting inequality, pointwise FEI and low-degree witness transfer. No Lean/Lake installed in this runtime. No new kernel acceptance, numerical closure run, production claim or proof of slope 1/4. Prior N49 receipt untouched. GPT-6.2, exact build/effort unavailable, one coordinator, zero delegates. No paid experiment or merge requested.
