@@ -119,7 +119,7 @@ pub struct Sym3Closure {
 
 // ── F_p linear algebra (small, exact) ───────────────────────────────────
 
-fn inverse(a: u64, p: u64) -> u64 {
+pub(in crate::cryptanalysis) fn inverse(a: u64, p: u64) -> u64 {
     assert!(a % p != 0, "sym3: inverse of 0");
     let (mut r, mut e, mut b) = (1u64, p - 2, a % p);
     while e > 0 {
@@ -135,7 +135,7 @@ fn inverse(a: u64, p: u64) -> u64 {
 /// Pivot rows chosen while row-reducing the columns `L` (`|O|` entries each);
 /// returns the row indices `R` so that `L[R, :]` is invertible, with
 /// `rank = R.len()`.
-fn pivot_rows(l: &[Vec<u64>], p: u64) -> Vec<usize> {
+pub(in crate::cryptanalysis) fn pivot_rows(l: &[Vec<u64>], p: u64) -> Vec<usize> {
     let ncoord = l.len();
     if ncoord == 0 {
         return Vec::new();
@@ -171,7 +171,7 @@ fn pivot_rows(l: &[Vec<u64>], p: u64) -> Vec<usize> {
 }
 
 /// Inverse of a square `n×n` matrix over `F_p`.
-fn mat_inverse(a: &[Vec<u64>], p: u64) -> Vec<Vec<u64>> {
+pub(in crate::cryptanalysis) fn mat_inverse(a: &[Vec<u64>], p: u64) -> Vec<Vec<u64>> {
     let n = a.len();
     let mut m: Vec<Vec<u64>> = a
         .iter()
@@ -377,7 +377,7 @@ struct Orbit {
 
 /// `proj = L[R,:]⁻¹ · (E)[R,:]`, the functional giving the coordinates (in
 /// the basis `l`) of `E·w` for a slot vector `w`.
-fn make_proj(l: &[Vec<u64>], e: &[Vec<u64>], p: u64) -> Vec<Vec<u64>> {
+pub(in crate::cryptanalysis) fn make_proj(l: &[Vec<u64>], e: &[Vec<u64>], p: u64) -> Vec<Vec<u64>> {
     let ncoord = l.len();
     if ncoord == 0 {
         return Vec::new();
@@ -412,7 +412,7 @@ fn make_proj(l: &[Vec<u64>], e: &[Vec<u64>], p: u64) -> Vec<Vec<u64>> {
 
 /// A basis (as columns, slot vectors) of the image of operator `e`: its first
 /// `rank` independent columns.
-fn image_basis(e: &[Vec<u64>], p: u64) -> Vec<Vec<u64>> {
+pub(in crate::cryptanalysis) fn image_basis(e: &[Vec<u64>], p: u64) -> Vec<Vec<u64>> {
     let n = e.len();
     let cols: Vec<Vec<u64>> = (0..n).map(|j| (0..n).map(|i| e[i][j] % p).collect()).collect();
     // choose independent columns greedily
@@ -597,7 +597,7 @@ impl Space {
     }
 }
 
-fn mat_vec(a: &[Vec<u64>], v: &[u64], p: u64) -> Vec<u64> {
+pub(in crate::cryptanalysis) fn mat_vec(a: &[Vec<u64>], v: &[u64], p: u64) -> Vec<u64> {
     a.iter()
         .map(|row| {
             let mut acc = 0u64;
@@ -611,25 +611,25 @@ fn mat_vec(a: &[Vec<u64>], v: &[u64], p: u64) -> Vec<u64> {
 
 // ── echelon over block columns ──────────────────────────────────────────
 
-struct ERow {
-    lead: u32,
-    deg: u8,
-    data: Vec<u32>, // monic, dense from lead, trailing zeros trimmed
+pub(in crate::cryptanalysis) struct ERow {
+    pub(in crate::cryptanalysis) lead: u32,
+    pub(in crate::cryptanalysis) deg: u8,
+    pub(in crate::cryptanalysis) data: Vec<u32>, // monic, dense from lead, trailing zeros trimmed
 }
 
-struct Ech {
-    pivot: Vec<u32>,
-    rows: Vec<ERow>,
+pub(in crate::cryptanalysis) struct Ech {
+    pub(in crate::cryptanalysis) pivot: Vec<u32>,
+    pub(in crate::cryptanalysis) rows: Vec<ERow>,
 }
 
-struct Ctx {
-    p: u64,
-    p2: u64,
-    simd: Simd,
+pub(in crate::cryptanalysis) struct Ctx {
+    pub(in crate::cryptanalysis) p: u64,
+    pub(in crate::cryptanalysis) p2: u64,
+    pub(in crate::cryptanalysis) simd: Simd,
 }
 
 impl Ech {
-    fn new(n: usize) -> Ech {
+    pub(in crate::cryptanalysis) fn new(n: usize) -> Ech {
         Ech {
             pivot: vec![NONE; n],
             rows: Vec::new(),
@@ -638,7 +638,7 @@ impl Ech {
 
     /// Reduce the dense accumulator `acc` (entries below `p²`) against the
     /// rows from column `from`; return the normalised remainder and muladds.
-    fn reduce(&self, cx: &Ctx, acc: &mut [u64], from: usize) -> (Option<(u32, Vec<u32>)>, u64) {
+    pub(in crate::cryptanalysis) fn reduce(&self, cx: &Ctx, acc: &mut [u64], from: usize) -> (Option<(u32, Vec<u32>)>, u64) {
         let p = cx.p;
         let n = acc.len();
         let mut muladds = 0u64;
@@ -669,7 +669,7 @@ impl Ech {
         (None, muladds)
     }
 
-    fn insert(&mut self, lead: u32, deg: u8, data: Vec<u32>) {
+    pub(in crate::cryptanalysis) fn insert(&mut self, lead: u32, deg: u8, data: Vec<u32>) {
         debug_assert_eq!(self.pivot[lead as usize], NONE);
         self.pivot[lead as usize] = self.rows.len() as u32;
         self.rows.push(ERow { lead, deg, data });

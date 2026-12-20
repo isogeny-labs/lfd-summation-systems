@@ -11,3 +11,4 @@ pub mod hky_fp_tower;
 pub mod hky_fp_tower_fast;
 pub mod hky_fp_tower_fast2;
 pub mod hky_fp_tower_sym3;
+pub mod hky_fp_tower_symm;
