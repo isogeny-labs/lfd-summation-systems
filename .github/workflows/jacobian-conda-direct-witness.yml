@@ -1,0 +1,224 @@
+name: Jacobian bounded direct dependency witness
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-conda-direct-witness.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Acquire frozen direct metadata and seek a jointly consistent projection
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-direct-witness"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/head.txt"
+          c="$(command -v conda || true)"
+          if [ -z "$c" ]; then c=/usr/share/miniconda/bin/conda; fi
+          c="$(readlink -f "$c")"
+          py="$(dirname "$c")/python"
+          rc=0
+          (ulimit -v 524288; timeout -k 5s 90s "$py" - "$out" <<'PY'
+          import hashlib,json,pathlib,subprocess,sys,urllib.parse
+          import conda,msgpack
+          from conda._private.zstd import capped_decompress
+          from conda._private.shards.shards import _shards_base_url
+          from conda.models.match_spec import MatchSpec
+          from conda.models.records import PackageRecord
+          from conda.models.version import VersionOrder
+          out=pathlib.Path(sys.argv[1])
+          assert conda.__version__=="26.9.4",conda.__version__
+          print("TOOLS",sys.version,conda.__version__,msgpack.__version__,"conda._private.zstd",flush=True)
+          channel="https://conda.anaconda.org/conda-forge/"
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def safe(url):
+              u=urllib.parse.urlparse(url)
+              assert u.scheme=="https" and u.hostname in ("conda.anaconda.org","prefix.dev","repo.prefix.dev","shards.conda-forge.org","conda-forge.org"),url
+              assert not u.username and not u.password and u.port in (None,443),url
+              return url
+          def fetch(url,label):
+              safe(url)
+              dst=out/(label+".msgpack.zst")
+              subprocess.run(["curl","--fail","--silent","--show-error","--location","--proto","=https","--proto-redir","=https","--connect-timeout","8","--max-time","15","--max-filesize","8000000","--output",str(dst),url],check=True)
+              b=dst.read_bytes()
+              assert 0<len(b)<=8000000
+              print("FETCH",label,url,len(b),sha(b),flush=True)
+              return b
+          def unpack(b):
+              raw=capped_decompress(b,max_output_size=32000000)
+              assert len(raw)<=32000000,"decompression cap"
+              return msgpack.unpackb(raw,raw=False,strict_map_key=True)
+          def norm(x):
+              if isinstance(x,bytes):return x.hex()
+              if isinstance(x,list):return [norm(v) for v in x]
+              if isinstance(x,dict):return {k:norm(v) for k,v in x.items()}
+              return x
+          def dump(label,x):
+              (out/(label+".json")).write_text(json.dumps(norm(x),sort_keys=True,indent=2)+"\n")
+          def index(subdir):
+              url=channel+subdir+"/repodata_shards.msgpack.zst"
+              b=fetch(url,subdir+"-index")
+              x=unpack(b)
+              assert x["version"]==1 and isinstance(x["shards"],dict)
+              dump(subdir+"-index-info",x["info"])
+              base=safe(urllib.parse.urljoin(url,x["info"]["base_url"] or "./"))
+              assert base.rstrip("/")== (channel+subdir).rstrip("/"),base
+              print("INDEX",subdir,len(x["shards"]),x["info"],flush=True)
+              return url,x
+          def shard(subdir,pair,name):
+              url,x=pair
+              if name not in x["shards"] or x["shards"][name] is None:
+                  print("ABSENT",subdir,name,flush=True); return {}
+              digest=x["shards"][name]
+              assert isinstance(digest,bytes) and len(digest)==32
+              base=safe(_shards_base_url(url,x["info"]["shards_base_url"]))
+              b=fetch(base.rstrip("/")+"/"+digest.hex()+".msgpack.zst",subdir+"-"+name)
+              assert sha(b)==digest.hex(),"shard address digest mismatch"
+              # Matched negative: one changed byte must fail this same address.
+              assert sha(bytes([b[0]^1])+b[1:])!=digest.hex()
+              s=unpack(b)
+              removed=set(s.get("removed",[]))
+              records={}
+              for group in ("packages","packages.conda"):
+                  for fn,rec in s.get(group,{}).items():
+                      assert rec["name"]==name and rec["subdir"]==subdir
+                      if fn in removed:continue
+                      assert fn not in records
+                      records[fn]=norm(rec)
+              dump(subdir+"-"+name+"-effective",{"index_info":x["info"],"shard_sha256":digest,"removed":sorted(removed),"records":records})
+              print("SHARD",subdir,name,"active",len(records),"removed",len(removed),flush=True)
+              return records
+          # Frozen projections independently recovered from artifact 17335933288.
+          # All listed names absent from its noarch index. Do not read mutable indexes.
+          pins={"scip":"3fdd1446c64419c48c465b63129c9bb91128835f6ac05fb58fdf7545fe54ba1e","gmp":"79818c2bad52eea663f30645c2edb7e9345d0b197ff4f62489d65498dda3020a","ipopt":"f7e65dca117d4f654b7037f414b55f18da052582a4a4a11be2839382d4216b88","libblas":"e0362212b990b1cecc23d14e2ecc2799b36929c927232f93359c2825b5acb679","libboost":"9eb0541e3b3f5b7d5c74fd0f7ac8a5956eccd30ddd0ecc3d1a13933388d6fbdb","libgcc":"f97b14e885ccb7b2ac7d2cd4775db58e5b9eee145e156cf93afaf6ead5f26332","libgfortran":"6ec12e490b154cb4da3eca865eb9a4a681941ed9d2bcd28bd49539bddacae51b","libgfortran5":"0561e87aabbf1eb517457ffad1f6a273562b7c7dca3c4dd61ff769cae042d0a8","libstdcxx":"ad647ad1892462e65587c097ec4642d20f2bad0c822a18a89086f62d7ac36d27","libzlib":"f9c2a2b7fcb93593b52835719364aaa63ba1727abd763fb673d90c2cde0dca71","mpfr":"8dee5742ac7c21ee9a2bc0e5ea90e3d1b1445750e36c9c0ee88d3bd67a4e36a3","tbb":"11205c9f384d3a188f8d47b56ad52ffc7b9060ded55350855f92b79ee22be1cc"}
+          info={"base_url":"","shards_base_url":"","created_at":"2026-12-19T22:33:31Z","subdir":"linux-64"}
+          lin=(channel+"linux-64/repodata_shards.msgpack.zst",{"info":info,"shards":{n:bytes.fromhex(h) for n,h in pins.items()}})
+          dump("frozen-projection",{"index_sha256":"8e2066a9142b6bbf2648f0195685c78e57fe6438881b4e19102ed686d8cdfc45","noarch_index_sha256":"be10d4482950e57bddcb335562c0de78701d88cbfe650f46cbb296fd82aae877","pins":pins,"noarch_absent":sorted(pins)})
+          root=shard("linux-64",lin,"scip")
+          fn="scip-10.0.3-h311443d_0.conda"
+          rec=root[fn]
+          assert (rec["version"],rec["build"],rec["sha256"],rec["size"])==("10.0.3","h311443d_0","4d93e0677e8c13304d8d624223b1644dd42b3e985f140e29962da6eea39f8961",16232388)
+          dump("root",rec)
+          specs=sorted((MatchSpec(d) for d in rec["depends"] if not MatchSpec(d).name.startswith("__")),key=lambda x:x.name)
+          assert {s.name for s in specs}==set(pins)-{"scip"} and len(specs)==11
+          dump("host-requirements",[d for d in rec["depends"] if MatchSpec(d).name.startswith("__")])
+          counts={}
+          domains={}
+          for spec in specs:
+              records=shard("linux-64",lin,spec.name)
+              matches=[]
+              for fn,r in records.items():
+                  candidate=PackageRecord.from_objects(r,fn=fn,channel=channel.rstrip("/"))
+                  if spec.match(candidate):
+                      matches.append({"filename":fn,"subdir":"linux-64","record":r})
+              dump(spec.name+"-matches",{"spec":str(spec),"matches":matches})
+              counts[spec.name]=len(matches)
+              domains[spec.name]=[(m['filename'],m['record'],PackageRecord.from_objects(m['record'],fn=m['filename'],channel=channel.rstrip('/'))) for m in matches]
+              domains[spec.name].sort(key=lambda t:(VersionOrder(t[1]['version']),t[1]['build_number'],t[1].get('timestamp',0),t[0]),reverse=True)
+              print("DIRECT_MATCHES",spec.name,len(matches),flush=True)
+              assert matches,"no provider in frozen legacy record map"
+          dump("direct-counts",counts)
+          assert len(counts)==11
+
+          # Direct projection only. No missing external or virtual dependency is
+          # treated as satisfied. Conditional constraints do not introduce providers.
+          # fn was rebound inside the preceding loop; restore the exact root identity.
+          root_fn="scip-10.0.3-h311443d_0.conda"
+          root_item=(root_fn,rec,PackageRecord.from_objects(rec,fn=root_fn,channel=channel.rstrip('/')))
+          universe=set(domains)|{"scip"}
+          spec_cache={}
+          def ms(raw):
+              if raw not in spec_cache:spec_cache[raw]=MatchSpec(raw)
+              return spec_cache[raw]
+          def collect(selected):
+              inside={}
+              outside=[]
+              for origin,(_,record,_) in selected.items():
+                  for field in ("depends","constrains"):
+                      for raw in record.get(field,[]):
+                          spec=ms(raw)
+                          if spec.name in universe:
+                              inside.setdefault(spec.name,[]).append((origin,field,raw))
+                          else:
+                              outside.append({"origin":origin,"field":field,"spec":raw,"name":spec.name})
+              return inside,outside
+          def accepts(item,requirements):
+              return all(ms(raw).match(item[2]) for _,_,raw in requirements)
+          def check(selected,complete=False):
+              inside,_=collect(selected)
+              if complete and set(selected)!=universe:return False
+              return all(accepts(item,inside.get(name,[])) for name,item in selected.items())
+          nodes=0
+          pruned=0
+          class Censored(Exception):pass
+          def search(selected):
+              global nodes,pruned
+              nodes+=1
+              if nodes>5000:raise Censored("5000-node cap")
+              if not check(selected):
+                  pruned+=1
+                  return None
+              if set(selected)==universe:return selected
+              inside,_=collect(selected)
+              options=[]
+              for name in sorted(universe-set(selected)):
+                  candidates=[item for item in domains[name] if accepts(item,inside.get(name,[]))]
+                  if not candidates:
+                      pruned+=1
+                      return None
+                  options.append((len(candidates),name,candidates))
+              _,name,candidates=min(options,key=lambda x:(x[0],x[1]))
+              for item in candidates:
+                  result=search(dict(selected,**{name:item}))
+                  if result is not None:return result
+              return None
+          # Controls exercise the same matcher and collector with an existing
+          # candidate, a deliberately impossible internal dependency, and an
+          # absent optional external constraint. They do not modify frozen data.
+          assert check({"scip":root_item})
+          assert not check({"scip":root_item},complete=True)
+          g=domains["gmp"][0]
+          bad=dict(rec,depends=list(rec["depends"])+["gmp ==0.0.0"])
+          assert not check({"scip":(root_fn,bad,root_item[2]),"gmp":g})
+          opt=dict(rec,constrains=list(rec.get("constrains",[]))+["jacobian-absent-control ==0.0.0"])
+          control={"scip":(root_fn,opt,root_item[2]),"gmp":g}
+          assert check(control)
+          assert any(x["name"]=="jacobian-absent-control" and x["field"]=="constrains" for x in collect(control)[1])
+          print("PROJECTION_CONTROLS 4 passed",flush=True)
+          try:
+              witness=search({"scip":root_item})
+          except Censored as e:
+              dump("search-status",{"status":"censored","reason":str(e),"nodes":nodes,"pruned":pruned})
+              raise
+          dump("search-status",{"status":"direct-witness" if witness else "no-direct-witness-in-frozen-legacy-map","nodes":nodes,"pruned":pruned})
+          assert witness is not None,"no witness in this restricted direct projection"
+          assert check(witness,complete=True)
+          inside,outside=collect(witness)
+          chosen={name:{"filename":item[0],"record":item[1]} for name,item in witness.items()}
+          assert all(item["record"].get("sha256") and item["record"].get("size") for item in chosen.values())
+          dump("direct-witness",{"selected":chosen,"internal_requirements":inside,"unqualified_external_and_virtual":outside})
+          # Explicitly report external mandatory vs conditional and virtual specs.
+          print("DIRECT_WITNESS",nodes,pruned,len(chosen),len(outside),flush=True)
+          for name,item in sorted(chosen.items()):print("SELECT",name,item["filename"],item["record"]["sha256"],flush=True)
+          for item in outside:print("DEFERRED",json.dumps(item,sort_keys=True),flush=True)
+          print("PARTIAL_ONLY no host, transitive closure, archive bytes, installation, or target solve",flush=True)
+          PY
+          ) > "$out/inspect.stdout" 2> "$out/inspect.stderr" || rc=$?
+          echo "$rc" > "$out/inspect.status"
+          cat "$out/inspect.stdout"
+          cat "$out/inspect.stderr"
+          find "$out" -maxdepth 1 -type f -exec sha256sum {} +
+          exit "$rc"
+      - name: Preserve metadata and all censored attempts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-direct-witness
+          path: ${{ runner.temp }}/jacobian-direct-witness/
