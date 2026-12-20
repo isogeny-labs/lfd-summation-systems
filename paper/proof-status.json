@@ -168,7 +168,7 @@
       "abstract block of paper/curve-lfd-bounds.tex": "1f034486341cab314404da19eac6975e8623a747f24df5af928f0a0908d13ad8",
       "paper/curve-lfd-bounds.pdf": "6f2ecfd22f425e66b35a737546c4c936c57664f28dab1980639d5664a5fcf23b"
     },
-    "abstract_claims_open": "S10-S12 of the pre-submission review of 1 December 2026 (the qualifier on LFD <= 7 at k = 14, the breadth of the ECDLP sentence, and the independence wording at the split (5,3) cell) are author decisions and are not applied here.",
+    "abstract_claims_open": "S10 and S11 of the pre-submission review of 1 December 2026 (the qualifier on LFD <= 7 at k = 14, and the breadth of the ECDLP sentence) are author decisions and are not applied here. M1 was decided by the owner on 2026-12-20 as option (b) and applied: the split (m,k)=(5,3) cell is reported as LFD >= 8 with LFD <= 8 as a corroboration, not as an exact value, the degree-8 obligation stays open, and S12 is applied with it (the cross-repository study is no longer presented as independent at that cell). The abstract makes no claim about that cell, so the claim mapping is unchanged.",
     "higher_summand_qualification": {
       "status": "local kernel qualification complete; hosted audit of the 689-name default registration passed on 16 December 2026 and the revised PDF was rebuilt on 17 December 2026",
       "source_family": "Canonical fixed-degree resultant recursion, stage j=m-2, literal original variable order and target t, rawEmbed and chain normalForm; no native interpolation/DFT correctness assertion.",

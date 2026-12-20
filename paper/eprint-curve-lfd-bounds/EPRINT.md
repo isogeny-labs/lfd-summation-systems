@@ -57,7 +57,7 @@ for N12-N49.
 | Category | Attacks and cryptanalysis |
 | Keywords | last fall degree, index calculus, summation polynomials, elliptic curve discrete logarithm, Lean (96 characters; see the note below) |
 | Publication information | Published nowhere else (the author confirms; this sheet does not attest it) |
-| Content | `../curve-lfd-bounds.pdf` (76 pages, A4; revised candidate, author review pending) |
+| Content | `../curve-lfd-bounds.pdf` (77 pages, A4; revised candidate, author review pending) |
 | Additional notes (public) | empty for a first version; on a revision, what changed |
 | Message to editors (private) | empty unless something needs explaining |
 | License | CC BY (form option `CC BY: Creative Commons Attribution`), the licence of `paper/` in this repository (CC BY 4.0, `../../LICENSE-CC-BY-4.0.txt`); the author confirms, and checks it against any later venue's copyright agreement |
@@ -393,17 +393,49 @@ openers varied, filler removed, the introduction's ECDLP sentence given
 the hypotheses $t\ne0$ and $p>2^{k+1}$ that its evidence carries. Every
 label, reference, citation, maths fragment, number and theorem statement
 was checked mechanically to be unchanged; the abstract is byte-identical.
-Same toolchain as the preceding build; digests and page count below
-updated.
+Same toolchain as the preceding build.
+
+**Revision of 20 December 2026: M1 decided as option (b).** The owner chose
+option (b) of must-fix item M1 in the pre-submission review of 1 December.
+The split `(m,k)=(5,3)` cell is no longer reported as an exact 8. It is
+reported as `LFD >= 8`, certified by independently replayed degree-7
+exclusions, with `LFD <= 8` as a corroboration: that upper half rests on one
+F4 engine trace-replayed in the same source, not on an independently written
+implementation, and the repository's completion record keeps the degree-8
+obligation open. The blanket claim that all LFD intervals are singletons is
+withdrawn for that cell, Tables 7 and 9 carry the new reading, and the
+limitations say so. S12 is applied with it: the preregistered study in the
+other repository is no longer presented as independent at that cell, because
+its reading comes from the degree at which F4 ends and its F4 modes include
+the same source as our trace-replay witness.
+
+The abstract makes no claim about that cell and is byte-identical, so the
+claim mapping in `../proof-status.json` is unchanged. The manuscript is now
+77 pages; the digests below are of this revision. Items **S10** and **S11**
+remain open author decisions and are not applied.
+
+*Font note, recorded because it nearly shipped.* The first rebuild on this
+host embedded **Type 3 bitmap** fonts, because the Type 1 outlines for the
+`T1` encoding were missing: the text layer then lost every `fi`/`fl`
+ligature (100 occurrences extracted as `certi`, `nd`, `eld` and so on) and
+the file was 277 KB smaller. Installing `cm-super` and rebuilding restored
+the same **Type 1** subsets as the 19 December build (`SNYQVZ+SFRM1728`,
+`TGOMFO+SFRM1200`, …), with Unicode maps. The committed PDF is that second
+build: ligature loss 0, floor brackets and `≠` extracting correctly, and a
+word-stream diff against the 19 December PDF showing only this revision's
+own text and the table reflow it causes. A Type 3 PDF would have been a poor
+submission file; anyone rebuilding this manuscript should check `pdffonts`
+output before trusting the result.
 
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `1d4cb569cb51e1f3b6da86edf0bff9452cc142084a376b4cab27a28d4daaa2c7` |
-| `paper/curve-lfd-bounds.tex` | `cb176bac7ce29edac029496d63ebf3f2ebb2719387fe37eda2419fdac11863bc` |
+| `paper/curve-lfd-bounds.pdf` | `0f2cb1a2d2071675dbb964f37e03df6b5cff12f63494f832bab5f218da39fa55` |
+| `paper/curve-lfd-bounds.tex` | `d7563b068e378e8399137e11742692194a068cc6b38198a1e956d9f79d80256b` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
 
-The digests of the preceding builds were `6f2ecfd2…f23b` (PDF) and
-`8ec136df…22c93` (source) for PR #686 of 17 December, and `a9540a3e…ca3f`
+The digests of the preceding builds were `1d4cb569…aa2c7` (PDF) and
+`cb176bac…1863bc` (source) for the 19 December background expansion,
+`6f2ecfd2…f23b` and `8ec136df…22c93` for PR #686 of 17 December, and `a9540a3e…ca3f`
 and `7d7ae463…8f3e` for PR #621 of 12 December; the abstract digest is
 unchanged throughout.
 

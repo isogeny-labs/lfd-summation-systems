@@ -1718,16 +1718,20 @@ Frozen track & Cells & Systems & $\ffd$ & $\lfd$\\
 \midrule
 Curve sweep, prime and binary & 21 & $3{,}015^{*}$ & $1$--$4^{\dagger}$ & $0$--$5$\\
 Fixed six-coordinate $S_3$, binary & 6 & $1{,}977$ & $2$--$3$ & $2$--$4$\\
-Split prime protocol & 17 & $26$ & $4$ & $6$--$8$\\
+Split prime protocol & 17 & $26$ & $4$ & $6$--$8^{\ddagger}$\\
 \bottomrule
 \end{tabular}
-\caption{Certified finite FFD/LFD grid. All LFD intervals are singletons.
+\caption{Certified finite FFD/LFD grid. Every LFD interval is a singleton
+except the split $m=5$, $k=3$ cell, which is open above.
 $^{*}$The sweep has $3{,}005$ distinct systems; ten occur in both a binary
 and a Koblitz cell. $^{\dagger}$FFD is undefined for 64 distinct
 constant-input systems (65 cell assignments) under the stated convention.
-The split track includes two $m=5$, $k=3$ instances whose degree-$8$
-upper bounds use source-bound exact F4 trace replay. Per-cell histograms,
-input hashes, and audit receipts are in
+$^{\ddagger}$At $m=5$, $k=3$ the two instances have $\lfd\ge8$ certified; the
+matching upper bound $\lfd\le8$ comes from one F4 engine, trace-replayed in
+the same source, so it is a corroboration and not a certificate of this
+paper. The repository's completion record keeps that obligation open
+(\code{experiments/\allowbreak{}lfd-completion-20261118/}). Per-cell
+histograms, input hashes, and audit receipts are in
 \code{experiments/ffd-lfd-grid-20261124/}.}
 \label{tab:ffdlfdgrid}
 \end{table}
@@ -2462,9 +2466,14 @@ $S_3(x_1,x_2,u_1)$, $S_3(u_j,x_{j+2},u_{j+1})$, $S_3(u_{m-2},x_m,t)$. We
 computed its LFD on unit instances with the batched closure engine of
 the three-summand sweep, on a monomial space with several free auxiliaries
 (Table~\ref{tab:splitm}). An entry is the least $D$ with $1\in V_D$, every
-smaller closure verified closed without $1$. At $(m,k)=(5,3)$, the
-degree-$7$ exclusions were independently replayed. The degree-$8$ unit
-witnesses were replayed by the source-bound F4 trace path. The engine was
+smaller closure verified closed without $1$, except at $(m,k)=(5,3)$. There
+the degree-$7$ exclusions were independently replayed and certify
+$\lfd\ge8$, but the degree-$8$ unit witnesses were replayed only by the
+source-bound F4 trace path, that is by a second exact path through the same
+F4 source and not by an independently written implementation. We therefore
+report that cell as $\lfd\ge8$ with $\lfd\le8$ as a corroboration, and leave
+the degree-$8$ obligation open; the repository's completion record says the
+same (\code{experiments/\allowbreak{}lfd-completion-20261118/}). The engine was
 checked against twelve recorded three-summand cases (equal generators, value
 and quotient rank at every degree). It was also checked against five
 planted instances, where no closure through degree $7$ contains $1$. The
@@ -2479,25 +2488,34 @@ $m$ & $k=2$ & $k=3$ & $k=4$ & $k=5$ & $k=6$\\
 \midrule
 $3$ & $5$ \ ($63$) & $6$ \ ($51$) & $6$ \ ($27$) & $7$ \ ($2$) & $\ge7^{\dagger}$\\
 $4$ & $6$ \ ($6$) & $7$ \ ($6$) & $7$ \ ($2$) & $\ge7^{\dagger}$ & \\
-$5$ & $6$ \ ($6$) & $8$ \ ($2$) & $\ge8^{\dagger}$ & & \\
+$5$ & $6$ \ ($6$) & $\ge8^{\ddagger}$ \ ($2$) & $\ge8^{\dagger}$ & & \\
 $6$ & $7$ \ ($2$) & & & & \\
 \bottomrule
 \end{tabular}
 \caption{Exact values and lower bounds for the split presentation with $m$ summands
 and $m-2$ free auxiliaries on unit instances, with the number of instances
-in parentheses; every instance of a cell has the value shown. The
-three-summand cells at $k\le4$ are those of the seeded sweep. At $m=5$,
-$k=3$ two primes have independently replayed degree-$7$ exclusions and
-source-bound exact F4 trace replays placing $1$ in degree $8$; the original
-batched degree-$8$ closures did not finish. Entries marked $\dagger$ are
-readings of the engines of the other repository (next paragraph); our
-closures there stopped at a resource limit.}
+in parentheses; every instance of a cell with an exact entry has the value
+shown. The three-summand cells at $k\le4$ are those of the seeded sweep.
+Entries marked $\dagger$ are readings of the engines of the other repository
+(next paragraph); our closures there stopped at a resource limit.
+$^{\ddagger}$At $m=5$, $k=3$ we report $\lfd\ge8$, not an exact value. Both
+primes have independently replayed degree-$7$ exclusions, which certify the
+lower bound. The matching upper bound $\lfd\le8$ rests on one F4 engine,
+trace-replayed in the same source rather than by an independently written
+implementation, so by the labelling rule of Section~\ref{sec:certs} it is a
+corroboration; the original batched degree-$8$ closures did not finish, and
+the repository's completion record keeps the obligation open
+(\code{experiments/\allowbreak{}lfd-completion-20261118/}).}
 \label{tab:splitm}
 \end{table}
 
 A preregistered study in another repository measured the same cells
 with a closure engine and an F4 implementation written in Rust. These share
-no code with the engines of this paper. The study used coset bases
+no code with the engines of this paper, with one exception: at $m=5$, $k=3$
+its reading comes from the degree at which F4 ends, and its F4 modes include
+the same \code{f4\_fp\_tower} source from which our trace-replay witness is
+built. We therefore do not treat its $(5,3)$ reading as independent of our
+own upper bound. The study used coset bases
 $g\mu_{2^k}$ and random targets over $p=786433$ and $p=2013265921$, two
 draws per cell and prime. Its readings were the predictions of our runs.
 They equal the certified value in every cell of Table~\ref{tab:splitm} with
@@ -2505,8 +2523,9 @@ an exact entry, on different primes, curves and bases. Where both record
 them, the closure dimensions agree as well (at $m=4$, $k=4$: $38$, $530$
 and $3672$ at degrees $4$, $5$ and $6$). At $m=5$, $k=3$ it reads $8$, from
 a closure without $1$ through degree $7$ and the degree at which F4 ends.
-Its reading agrees with the exact value on our two instances over other
-primes.
+That reading matches our own bounds on two instances over other primes, but
+for the reason just given it corroborates the upper half rather than
+confirming it independently; the exclusion half is independent.
 
 % Later single-engine readings: isogeny-labs/crypto at commit 89a2a70, second-engine/records/hky_pod_runs_20261117/
 % RESULTS.md and LAUNCH.md ("m-sweep"), records results/prog_m6-T2.jsonl (m = 6, k = 2, 3),
@@ -2524,7 +2543,7 @@ next did not finish. This bounds the LFD only if the ideal is the unit
 ideal. The reading $7$ at $(6,2)$ is the certified value. The readings are
 nondecreasing in $m$ at $k=2$ ($6$, $6$, $7$, $8$, $8$ for $m=4,\ldots,8$).
 The summary also records value $8$ at $(5,3)$ ($226{,}325$ columns,
-consistent with our exact values on other instances). It records agreement
+consistent with the bounds we report there, which are not an exact value). It records agreement
 on the calibration cells $(4,2)$, $(4,3)$, $(5,2)$, for which no
 per-closure record is committed.
 
@@ -4119,9 +4138,16 @@ verification pass. The certified bound $\lfd\ge8$ at $k=6$ for three
 summands is one instance. The value $8$ on five instances, $\lfd\ge8$ at
 $k=7$ and the four-summand values at $k=4,5$ on U1, U2 come from one engine
 on one host, without certificates or replay.
-The two $(5,3)$ unit instances in Table~\ref{tab:splitm} have independently
-replayed degree-$7$ exclusions and source-bound degree-$8$ F4 trace replays.
-The latter share an implementation with their producer.
+The split $(m,k)=(5,3)$ cell of Table~\ref{tab:splitm} is reported as
+$\lfd\ge8$, not as an exact value, and its degree-$8$ obligation stays open.
+Both unit instances have independently replayed degree-$7$ exclusions, which
+certify the lower bound. The matching upper bound rests on source-bound
+degree-$8$ F4 trace replays, which share an implementation with their
+producer, so under the labelling rule of Section~\ref{sec:certs} it is a
+corroboration and not a certificate of this paper. The preregistered study
+of another repository reads $8$ there too, but from the same F4 source, so
+it does not make the upper half independent. What would close the cell is an
+independently written degree-$8$ check; it is listed in the next section.
 Theorem~\ref{thm:allm} is
 kernel-checked only for an arbitrary generator and, in part~(2), for $m=3$.
 For $m\ge4$ the degree bound on $S_{m+1}$, the grid step and the genericity
