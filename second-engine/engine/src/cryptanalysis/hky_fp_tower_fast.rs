@@ -274,61 +274,11 @@ pub struct FastStats {
     pub simd: &'static str,
 }
 
-/// One stored term of a sparse row: a column and its coefficient, packed.
-///
-/// `#[repr(C, packed(2))]` drops the padding Rust would otherwise insert
-/// after a narrow coefficient: the size is `4 + size_of::<C>()`, so a
-/// `u16` term costs 6 bytes where the tuple `(u32, u16)` costs 8, and a
-/// `u32` term keeps its 8 bytes and its 4-byte field offsets (only the
-/// declared alignment of the struct drops from 4 to 2; the terms of a row
-/// still sit at a stride of 8 in a 16-byte aligned allocation, so every
-/// access is in fact aligned, and on x86_64 an unaligned load is a plain
-/// `mov` in any case).
-///
-/// A field of a packed struct cannot be *referenced*, only copied, so the
-/// accessors take `self` by value and every hot loop reads a term by copy.
-#[repr(C, packed(2))]
-#[derive(Clone, Copy, Default, PartialEq, Eq)]
-pub(super) struct Term<C> {
-    col: u32,
-    val: C,
-}
-
-impl<C: Copy> Term<C> {
-    #[inline(always)]
-    pub(super) fn new(col: u32, val: C) -> Self {
-        Term { col, val }
-    }
-    /// The column.
-    #[inline(always)]
-    pub(super) fn col(self) -> u32 {
-        self.col
-    }
-    /// The coefficient.
-    #[inline(always)]
-    pub(super) fn val(self) -> C {
-        self.val
-    }
-    /// `(column, coefficient)`, for the call sites that destructure.
-    #[inline(always)]
-    pub(super) fn pair(self) -> (u32, C) {
-        (self.col, self.val)
-    }
-}
-
-impl<C: Copy + std::fmt::Debug> std::fmt::Debug for Term<C> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        // the fields are copied out: a packed field cannot be borrowed
-        let (c, x) = (self.col, self.val);
-        write!(f, "({c}, {x:?})")
-    }
-}
-
 /// A stored echelon row, monic, leading column first. `C` is the
 /// coefficient width (`u32` here and in `hky2`; `u32` or `u16` in `hky3`,
 /// see `hky_coef`).
 pub(super) enum RowS<C = u32> {
-    Sparse(Vec<Term<C>>),
+    Sparse(Vec<(u32, C)>),
     /// `v[i]` is the coefficient of column `lead + i`; `v[0] = 1`.
     Dense {
         lead: u32,
@@ -356,8 +306,8 @@ impl RowS<u32> {
     pub(super) fn for_each(&self, mut f: impl FnMut(u32, u32)) {
         match self {
             RowS::Sparse(r) => {
-                for t in r {
-                    f(t.col(), t.val());
+                for &(c, x) in r {
+                    f(c, x);
                 }
             }
             RowS::Dense { lead, v, .. } => {
@@ -372,12 +322,6 @@ impl RowS<u32> {
 }
 
 pub(super) type Row = Vec<(u32, u32)>;
-
-/// A [`Row`] as stored `u32` terms, for the callers that hand a freshly
-/// built row to [`Space::multiply`], which takes a stored row.
-pub(super) fn terms_of_row(r: Row) -> Vec<Term<u32>> {
-    r.into_iter().map(|(c, x)| Term::new(c, x)).collect()
-}
 
 /// One part of the space: its columns (orbit representatives when split),
 /// highest degree first.
@@ -670,7 +614,7 @@ impl Echelon {
             ops += row.len() as u64;
             if lazy {
                 acc[col as usize] = 0;
-                for (c2, x) in row[1..].iter().map(|t| t.pair()) {
+                for &(c2, x) in &row[1..] {
                     let i = c2 as usize;
                     if acc[i] == 0 {
                         touched.push(c2);
@@ -680,7 +624,7 @@ impl Echelon {
                     acc[i] = t.min(t.wrapping_sub(p2));
                 }
             } else {
-                for (c2, x) in row.iter().map(|t| t.pair()) {
+                for &(c2, x) in row {
                     let i = c2 as usize;
                     if acc[i] == 0 && c2 != col {
                         touched.push(c2);
@@ -752,12 +696,12 @@ impl Echelon {
             match &self.rows[piv as usize] {
                 RowS::Sparse(row) => {
                     ops += row.len() as u64;
-                    for (c2, x) in row[1..].iter().map(|t| t.pair()) {
+                    for &(c2, x) in &row[1..] {
                         let i = c2 as usize;
                         let t = acc[i] + f * u64::from(x);
                         acc[i] = t.min(t.wrapping_sub(p2));
                     }
-                    last = last.max(row[row.len() - 1].col() as usize);
+                    last = last.max(row[row.len() - 1].0 as usize);
                 }
                 RowS::Dense { v: dv, nnz, .. } => {
                     ops += u64::from(*nnz);
@@ -1397,7 +1341,7 @@ pub fn closure_fast(
                     }
                 } else {
                     stats.sparse_rows += 1;
-                    RowS::Sparse(terms_of_row(r))
+                    RowS::Sparse(r)
                 };
                 if d < c {
                     let bucket = match opts.order {

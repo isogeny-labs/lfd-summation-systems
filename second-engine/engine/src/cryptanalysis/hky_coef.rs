@@ -52,7 +52,7 @@
 //! `p² − 1` in place of `p²`; it is a deliberate miscomputation and the
 //! bound above still holds for it.
 
-use super::hky_fp_tower_fast::{axpy_dense as axpy_dense_u32, barrett, Simd, Term};
+use super::hky_fp_tower_fast::{axpy_dense as axpy_dense_u32, barrett, Simd};
 
 /// The largest `p` the 16-bit path is exact for: `p² ≤ 2³¹`.
 pub const U16_MAX_P: u64 = 46340;
@@ -127,11 +127,8 @@ pub(super) trait Coef:
         barrett(Self::acc_to_u64(a), p, m)
     }
 
-    /// Bytes of one sparse term as stored, and of one dense word.
-    ///
-    /// A term is [`Term<Self>`], packed: `4 + size_of::<Self>()` bytes, so
-    /// 6 for the 16-bit path where the tuple `(u32, u16)` took 8.
-    const TERM_BYTES: u64 = std::mem::size_of::<Term<Self>>() as u64;
+    /// Bytes of one sparse `(u32, Self)` term as stored, and of one dense word.
+    const TERM_BYTES: u64 = std::mem::size_of::<(u32, Self)>() as u64;
     const WORD_BYTES: u64 = std::mem::size_of::<Self>() as u64;
     const ACC_BYTES: u64 = std::mem::size_of::<Self::Acc>() as u64;
 }

@@ -68,8 +68,7 @@ use crate::cryptanalysis::hky_fp_tower::{
 };
 use crate::cryptanalysis::hky_coef::{Coef, Elem};
 use crate::cryptanalysis::hky_fp_tower_fast::{
-    barrett, check_symmetry, detect_simd, normalise, sparse_bucket, terms_of_row, Row, RowS, Simd,
-    Space, Term, NONE,
+    barrett, check_symmetry, detect_simd, normalise, sparse_bucket, Row, RowS, Simd, Space, NONE,
 };
 
 /// What [`closure_fast2`] does. The defaults are the recommended instrument.
@@ -664,7 +663,7 @@ impl<C: Coef> Echelon<C> {
         match row {
             RowS::Sparse(r) => r[1..]
                 .iter()
-                .map(|t| (self.np_cols[t.col() as usize], t.val().to_u32()))
+                .map(|&(j, x)| (self.np_cols[j as usize], x.to_u32()))
                 .collect(),
             RowS::Dense { lead, v, nnz } => {
                 let s = self.np_start(*lead);
@@ -694,7 +693,7 @@ impl<C: Coef> Echelon<C> {
         RowS::Sparse(
             self.row_full(ri)
                 .into_iter()
-                .map(|(c, x)| Term::new(c, C::from_u32(x)))
+                .map(|(c, x)| (c, C::from_u32(x)))
                 .collect(),
         )
     }
@@ -702,15 +701,15 @@ impl<C: Coef> Echelon<C> {
     /// A monic row in the part's columns whose tail has no pivot column of
     /// the epoch, as a sparse stored row.
     fn to_epoch(&self, r: &[(u32, u32)]) -> RowS<C> {
-        let mut v: Vec<Term<C>> = Vec::with_capacity(r.len());
-        v.push(Term::new(r[0].0, C::from_u32(r[0].1)));
+        let mut v: Vec<(u32, C)> = Vec::with_capacity(r.len());
+        v.push((r[0].0, C::from_u32(r[0].1)));
         for &(c, x) in &r[1..] {
             let j = self.of_col[c as usize];
             assert!(
                 j != NONE,
                 "hky_fp_tower_fast2: a tail meets a pivot of the epoch"
             );
-            v.push(Term::new(j, C::from_u32(x)));
+            v.push((j, C::from_u32(x)));
         }
         RowS::Sparse(v)
     }
@@ -721,14 +720,14 @@ impl<C: Coef> Echelon<C> {
         let RowS::Sparse(r) = row else {
             return row;
         };
-        let lead = r[0].col();
+        let lead = r[0].0;
         let s = self.np_start(lead);
         let m = self.np_cols.len();
         let span = 1 + m - s;
         if r.len() * den > span * num {
             let mut v = vec![C::default(); span];
             v[0] = C::from_u32(1);
-            for (j, x) in r[1..].iter().map(|t| t.pair()) {
+            for &(j, x) in &r[1..] {
                 v[1 + j as usize - s] = x;
             }
             RowS::Dense {
@@ -767,19 +766,19 @@ impl<C: Coef> Echelon<C> {
             .with_min_len(64)
             .map(|row| {
                 let lead = lead_of(&row);
-                let mut t: Vec<Term<C>> = Vec::with_capacity(row.nnz());
-                t.push(Term::new(lead, C::from_u32(1)));
+                let mut t: Vec<(u32, C)> = Vec::with_capacity(row.nnz());
+                t.push((lead, C::from_u32(1)));
                 let mut put = |j: usize, x: C| {
                     let nj = remap[j];
                     assert!(
                         nj != NONE,
                         "hky_fp_tower_fast2: new epoch: a tail meets a pivot"
                     );
-                    t.push(Term::new(nj, x));
+                    t.push((nj, x));
                 };
                 match &row {
                     RowS::Sparse(r) => {
-                        for (j, x) in r[1..].iter().map(|t| t.pair()) {
+                        for &(j, x) in &r[1..] {
                             put(j as usize, x);
                         }
                     }
@@ -801,7 +800,7 @@ impl<C: Coef> Echelon<C> {
                 if t.len() * den > span * num {
                     let mut v = vec![C::default(); span];
                     v[0] = C::from_u32(1);
-                    for (j, x) in t[1..].iter().map(|t| t.pair()) {
+                    for &(j, x) in &t[1..] {
                         v[1 + j as usize - s] = x;
                     }
                     RowS::Dense {
@@ -841,19 +840,19 @@ impl<C: Coef> Echelon<C> {
             RowS::Sparse(r) => {
                 red.sparse_terms += (r.len() - 1) as u64;
                 if mark {
-                    for (j, x) in r[1..].iter().map(|t| t.pair()) {
+                    for &(j, x) in &r[1..] {
                         let i = j as usize;
                         acc[i] = C::lazy_add(acc[i], f, x, p2);
                         bm[i >> 6] |= 1u64 << (j & 63);
                     }
                 } else {
-                    for (j, x) in r[1..].iter().map(|t| t.pair()) {
+                    for &(j, x) in &r[1..] {
                         let i = j as usize;
                         acc[i] = C::lazy_add(acc[i], f, x, p2);
                     }
                 }
                 if r.len() > 1 {
-                    r[r.len() - 1].col() as usize
+                    r[r.len() - 1].0 as usize
                 } else {
                     0
                 }
@@ -918,7 +917,7 @@ impl<C: Coef> Echelon<C> {
                 match &self.rows[piv as usize] {
                     RowS::Sparse(rr) => {
                         if rr.len() > 1 {
-                            first = first.min(rr[1].col() as usize);
+                            first = first.min(rr[1].0 as usize);
                         }
                     }
                     RowS::Dense { v, .. } => {
@@ -1096,7 +1095,7 @@ impl<C: Coef> Echelon<C> {
         match row {
             RowS::Sparse(r) => r[1..]
                 .iter()
-                .any(|t| self.pivot[self.np_cols[t.col() as usize] as usize] != NONE),
+                .any(|&(j, _)| self.pivot[self.np_cols[j as usize] as usize] != NONE),
             RowS::Dense { lead, v, .. } => {
                 let s = self.np_start(*lead);
                 v[1..]
@@ -1118,9 +1117,9 @@ impl<C: Coef> Echelon<C> {
     }
 }
 
-fn lead_of<C: Copy>(row: &RowS<C>) -> u32 {
+fn lead_of<C>(row: &RowS<C>) -> u32 {
     match row {
-        RowS::Sparse(r) => r[0].col(),
+        RowS::Sparse(r) => r[0].0,
         RowS::Dense { lead, .. } => *lead,
     }
 }
@@ -1244,20 +1243,13 @@ fn segment_bytes<C: Coef>(e: &Echelon<C>, row: &RowS<C>, j0: usize, j1: usize) -
     match row {
         RowS::Sparse(rr) => {
             let tail = &rr[1..];
-            if tail.is_empty()
-                || (tail[0].col() as usize) >= j1
-                || (tail[tail.len() - 1].col() as usize) < j0
+            if tail.is_empty() || (tail[0].0 as usize) >= j1 || (tail[tail.len() - 1].0 as usize) < j0
             {
                 return None;
             }
-            let lo = tail.partition_point(|t| (t.col() as usize) < j0);
-            let hi = tail.partition_point(|t| (t.col() as usize) < j1);
-            (hi > lo).then(|| {
-                (
-                    tail[lo..hi].as_ptr() as *const u8,
-                    C::TERM_BYTES as usize * (hi - lo),
-                )
-            })
+            let lo = tail.partition_point(|t| (t.0 as usize) < j0);
+            let hi = tail.partition_point(|t| (t.0 as usize) < j1);
+            (hi > lo).then(|| (tail[lo..hi].as_ptr() as *const u8, 8 * (hi - lo)))
         }
         RowS::Dense { lead, v, .. } => {
             if v.len() <= 1 {
@@ -1360,7 +1352,7 @@ fn cascade_tiled<C: Coef>(
     let tail_range = |row: &RowS<C>| -> Option<(usize, usize)> {
         match row {
             RowS::Sparse(rr) if rr.len() > 1 => {
-                Some((rr[1].col() as usize, rr[rr.len() - 1].col() as usize))
+                Some((rr[1].0 as usize, rr[rr.len() - 1].0 as usize))
             }
             RowS::Dense { lead, v, .. } if v.len() > 1 => Some((e.np_start(*lead), m - 1)),
             _ => None,
@@ -1395,20 +1387,20 @@ fn cascade_tiled<C: Coef>(
                     RowS::Sparse(rr) => {
                         let tail = &rr[1..];
                         if tail.is_empty()
-                            || (tail[0].col() as usize) >= j1
-                            || (tail[tail.len() - 1].col() as usize) < j0
+                            || (tail[0].0 as usize) >= j1
+                            || (tail[tail.len() - 1].0 as usize) < j0
                         {
                             continue;
                         }
-                        let a = tail.partition_point(|t| (t.col() as usize) < j0);
-                        let b = tail.partition_point(|t| (t.col() as usize) < j1);
+                        let a = tail.partition_point(|t| (t.0 as usize) < j0);
+                        let b = tail.partition_point(|t| (t.0 as usize) < j1);
                         let seg = &tail[a..b];
                         let mut i = ch.head[row_i as usize];
                         while i != u32::MAX {
                             let (k, f, next) = ch.entries[i as usize];
                             let o = accs_ref[k as usize].off;
                             st += seg.len() as u64;
-                            for (j, x) in seg.iter().map(|t| t.pair()) {
+                            for &(j, x) in seg {
                                 // SAFETY: column j of product k is in this
                                 // tile, and k is in this task's chunk.
                                 unsafe {
@@ -1486,9 +1478,9 @@ fn cascade_tiled<C: Coef>(
                     match row {
                         RowS::Sparse(rr) => {
                             let tail = &rr[1..];
-                            let b = tail.partition_point(|t| (t.col() as usize) < j1);
+                            let b = tail.partition_point(|t| (t.0 as usize) < j1);
                             acc.red.sparse_terms += b as u64;
-                            for (j, x) in tail[..b].iter().map(|t| t.pair()) {
+                            for &(j, x) in &tail[..b] {
                                 a[j as usize] = C::lazy_add(a[j as usize], C::acc_from_u64(f), x, p2);
                             }
                         }
@@ -1573,7 +1565,7 @@ fn reduce_tails_tiled<C: Coef>(
             let acc = unsafe { std::slice::from_raw_parts_mut(base.ptr().add(o), m) };
             match row {
                 RowS::Sparse(r) => {
-                    for (j, x) in r[1..].iter().map(|t| t.pair()) {
+                    for &(j, x) in &r[1..] {
                         acc[j as usize] = C::acc_from_u64(u64::from(x.to_u32()));
                         first = first.min(j as usize);
                         last = last.max(j as usize);
@@ -1674,8 +1666,8 @@ fn reduce_products<C: Coef>(
                 pl.core.push((piv, p - v));
                 match row {
                     RowS::Sparse(rr) if rr.len() > 1 => {
-                        pl.first = pl.first.min(rr[1].col() as usize);
-                        pl.last = pl.last.max(rr[rr.len() - 1].col() as usize);
+                        pl.first = pl.first.min(rr[1].0 as usize);
+                        pl.last = pl.last.max(rr[rr.len() - 1].0 as usize);
                     }
                     RowS::Dense { v, .. } if v.len() > 1 => {
                         pl.first = pl.first.min(e.np_start(col));
@@ -1744,9 +1736,7 @@ fn reduce_products<C: Coef>(
                 .filter_map(|w| {
                     let row = rs[w[0] as usize].0;
                     let (a, b) = match &e.rows[row as usize] {
-                        RowS::Sparse(rr) if rr.len() > 1 => {
-                            (rr[1].col(), rr[rr.len() - 1].col())
-                        }
+                        RowS::Sparse(rr) if rr.len() > 1 => (rr[1].0, rr[rr.len() - 1].0),
                         RowS::Dense { lead, v, .. } if v.len() > 1 => {
                             (e.np_start(*lead) as u32, (e.np_cols.len() - 1) as u32)
                         }
@@ -1811,18 +1801,18 @@ fn reduce_products<C: Coef>(
                 RowS::Sparse(rr) => {
                     let tail = &rr[1..];
                     if tail.is_empty()
-                        || (tail[0].col() as usize) >= j1
-                        || (tail[tail.len() - 1].col() as usize) < j0
+                        || (tail[0].0 as usize) >= j1
+                        || (tail[tail.len() - 1].0 as usize) < j0
                     {
                         continue;
                     }
-                    let lo = tail.partition_point(|t| (t.col() as usize) < j0);
-                    let hi = tail.partition_point(|t| (t.col() as usize) < j1);
+                    let lo = tail.partition_point(|t| (t.0 as usize) < j0);
+                    let hi = tail.partition_point(|t| (t.0 as usize) < j1);
                     let seg = &tail[lo..hi];
                     st += (seg.len() * users.len()) as u64;
                     for &(_, k, f) in users {
                         let o = off[k as usize];
-                        for (j, x) in seg.iter().map(|t| t.pair()) {
+                        for &(j, x) in seg {
                             // SAFETY: column j of product k is in this tile,
                             // which only this task writes.
                             unsafe {
@@ -2099,7 +2089,7 @@ fn verify_closed<C: Coef>(
                 if h.is_empty() {
                     continue;
                 }
-                let src = RowS::Sparse(terms_of_row(h));
+                let src = RowS::Sparse(h);
                 let mut prods: Vec<(u8, Row)> = Vec::new();
                 for v in 0..nv {
                     space.multiply(q, &src, v, &mut prods);
@@ -2121,7 +2111,7 @@ fn verify_closed<C: Coef>(
             .par_iter()
             .map(|&(q, ri)| {
                 let e = &full[q as usize];
-                let src = RowS::Sparse(terms_of_row(e.row_full(ri as usize)));
+                let src = RowS::Sparse(e.row_full(ri as usize));
                 let mut out: Vec<(u8, Row)> = Vec::new();
                 for v in 0..nv {
                     space.multiply(q as usize, &src, v, &mut out);
@@ -2444,7 +2434,7 @@ fn closure_fast2_with<C: Coef>(
                         let e = &ech_ref[*part as usize];
                         let src = &e.rows[*row as usize];
                         // products are formed in the part's columns
-                        let full = RowS::Sparse(terms_of_row(e.row_full(*row as usize)));
+                        let full = RowS::Sparse(e.row_full(*row as usize));
                         o.ops += space.multiply(*part as usize, &full, *var as usize, &mut formed);
                         // PROOF.md: covers given by this product, and whether
                         // the criterion covers it (counted when formed)
@@ -2753,12 +2743,12 @@ fn closure_fast2_with<C: Coef>(
                     let ds = u32::from(degs[lead_of(&e.rows[ri as usize]) as usize]);
                     let mut out: Vec<(u8, u32, u16)> = Vec::new();
                     if ds + 2 <= c {
-                        let top = RowS::Sparse(terms_of_row(
+                        let top = RowS::Sparse(
                             e.row_full(ri as usize)
                                 .into_iter()
                                 .filter(|&(col, _)| u32::from(degs[col as usize]) == ds)
                                 .collect(),
-                        ));
+                        );
                         let mut formed: Vec<(u8, Row)> = Vec::new();
                         for v in 0..nv {
                             if !applies(v) {
@@ -2800,7 +2790,7 @@ fn closure_fast2_with<C: Coef>(
                             .into_iter()
                             .filter(|&(col, _)| u32::from(degs[col as usize]) == ds)
                             .collect();
-                        let top = RowS::Sparse(terms_of_row(top));
+                        let top = RowS::Sparse(top);
                         let mut formed: Vec<(u8, Row)> = Vec::new();
                         for v in 0..nv {
                             if !applies(v)
