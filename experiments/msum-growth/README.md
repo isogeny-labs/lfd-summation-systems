@@ -75,8 +75,13 @@ Seeded (`--seed 0`, rule of the preregistration; seed string `msum-<p>-0`):
 | U3 | 469762049 | 64397718 | 173339033 | 415975955 | 0 0 0 0 0 0 |
 | P1 | 7681 | 1876 | 2678 | 6223 (`p7681-r`) | 0 0 0 12 48 – |
 | (65537, seed 0) | 65537 | 54337 | 33232 | 33146 | 0 0 0 0 6 36 |
+| S1 | 40129 | 25704 | 5017 | 30608 | (`m = 4`: 0 0 0 0 at `k = 2..5`) |
 
-U1 and U2 are also unit for `m = 4` at `k = 2..5`. All targets have
+U1 and U2 are also unit for `m = 4` at `k = 2..5`. S1 (added 2026-12-20) is a
+four-summand unit instance at a prime small enough for the engine's 16-bit
+coefficient path (`p <= 46340`); it reproduces the `m = 4` values at `k = 3`
+and `k = 4` and halves the memory of the `k = 4, D = 13` cell
+([`records/small-prime-m4-20261219/`](records/small-prime-m4-20261219/)). All targets have
 `5t^3 + 3at + 6b != 0`. Instance data: [`records/instances-m3.jsonl`](records/instances-m3.jsonl),
 [`records/instances-m4.jsonl`](records/instances-m4.jsonl).
 
@@ -270,6 +275,9 @@ well. P4's testable step and P5 at `k = 7` both hold; `D = 9` was not run.
   RSS, multiply-adds, binary SHA-256); `records/*.log`: the run logs, including the
   killed `k = 7, D = 8` run and the runs lost to a container restart and rerun;
   `pod-m3k7-rerun/pod-20261218/`: the records and logs of the 2026-12-18 pod runs.
+* [`records/small-prime-m4-20261219/`](records/small-prime-m4-20261219/): the
+  small-prime four-summand unit instance S1, the search behind it, the
+  agreement with U1 and `P-m4k3-p193`, and the 16-bit memory measurement.
 * [`lfd-vs-depth.svg`](lfd-vs-depth.svg): LFD against `k` for `m = 2` (paper), `m = 3`
   and `m = 4` (this study), with P4 and the linear alternative.
 
