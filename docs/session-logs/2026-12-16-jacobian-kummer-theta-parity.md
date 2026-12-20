@@ -1,0 +1,48 @@
+# Jacobian lead: exact genus-three census controls and Kummer parity gate
+
+2026-12-16 UTC. LFD-ECC2K130-JACOBIAN only. Written mathematics, no target dispatch, no change of frozen predicates. This continuation qualifies the previous exact weighted census on the available genus-three model and derives a new necessary rational Kummer parity test. It is not an executed target experiment or a class-wide exclusion.
+
+## Preflight and evidence scope
+
+Main base reported by #523: c480975d7b83d30c0636dcdfb4b0f159aafed122; default branch main, push permission true. Root AGENTS blob 16dce767a08cc83c1157f1f9f2465051ba118615, goal_brief 3a3e94b050f1960a7ea721aea729f582f8885dfd, main ACTIVE c9544f1fa13b3016585108696c47d14326fdc8fa; scoped docs and session-logs AGENTS returned 404. Merged predecessors #165/#168/#173; open same-lead search located #523 at 863ff880c9a75c97af3bd85e7a0042cff011cd36, canonical d3e07f674fcea82fdab2582ee998237645e8266f, preceding census 7b14a05c79961c594e5a37d6d4d7ce349654107c. Branch ACTIVE marker released; workspace #432 open draft at 76ec86debe579797c75dbac4192638f8e22325b2, index 254f7e5a70e5c4b95c0c8e4e8e45324ee088cedd and released marker. Tracking-first bounded claims db31c812e55cd7821b805ec87f79f9b8619441c7 and 005ea769ecdb76c2d468f2618311ae15734a542d. Workspace root instructions f424667ae419767404f759858daeb9c525eabc59; scoped docs/results and docs AGENTS 404. Knowledge README and research-kb sources.toml fetched. Dedicated KB/atlas service unavailable; ledger/lead-atlas.json returned 404 in knowledge and crypto-autoresearcher. Live default source search for prior genus-three and non-Jacobian controls retrieved the archived receipt, product controls and E8 control; no exhaustive novelty claim. No local clone needed for written proof.
+
+## 1. Complete analytic census of the archived genus-three Jacobian
+
+The actual positive control is the Jacobian of the smooth projective Artin-Schreier curve C*: y^2+y=x+x/(x^3+x+1)+1, not the dimension-two nonprincipal surface on which its image was constructed. Source: 2026-12-02-jacobian-rust-model-execution-receipt.md (blob b0895b0063dedc2a495202cc55640c93fe03a2bc), reviewed construction 2026-12-02-jacobian-global-geometry-review.md (35627041cd7d69128b980f7daad377563ed430a8). These archived sources certify the curve model and N1,N2,N3=(1,5,4) with P=X^6-2X^5+2X^4-3X^3+4X^2-8X+8. Its rational hyperelliptic pencil H is the unique degree-two class with h0=2 (two distinct g^1_2 would give a birational (2,2) image of genus at most one in P1xP1; a basepoint would give a degree-one map). Clifford bounds h0<=2 for degree two. Thus every effective divisor of degree two off H has a singleton Abel fiber, and H has q+1 rational effective representatives. This directly gives the complete rational theta strata, not a scheme-length or sample inference.
+
+For any q let N=#C*(F_q), N'=#C*(F_{q^2}). The effective degree-two divisor count B2=N(N+1)/2+(N'-N)/2=(N^2+N')/2. Therefore M2=1, Mj=0 for j>=3, M1=B2-q. In particular:
+- F2: N=1, N'=5, B2=3; M1=1, M2=1, weighted count 1+2=3.
+- F4: Newton p1=2,p2=0,p3=5,p4=0, hence N'=17; N=5, B2=21; M1=17, M2=1, weighted 17+4=21.
+- F8: p5=22,p6=27 (Newton recurrence from P); N'=38, N=4, B2=27; M1=19, M2=1, weighted 19+8=27.
+
+All three are complete written counts on the actual archived model, derived from the independently archived point-count inputs and pencil uniqueness. They are not new theta-coordinate executions. In particular the previous free-inversion congruence is NOT applicable to this control: P(1)=2, and its unique singular point H is rational and fixed under K-L inversion (K=2H). Applying the target parity criterion to it would reject a genuine Jacobian. This is a mandatory premise-negative control.
+
+## 2. Dimension-matched negative control and its limits
+
+The prior product control in 2026-12-03-jacobian-theta-dual-scope.md supplies product polarizations in arbitrary g. Specialize to three elliptic curves with traces 2,2,-2 over F2. These traces occur: y^2+y=x^3+x+1 has one F2 point, and its quadratic twist has five (count the two affine x values and infinity). Let n_i be the rational point counts (1,1,5). Product theta is the union of the three zero-coordinate divisors; local multiplicity is exactly the number of zero coordinates. Every point lies on theta, so M1=5, M2=5, M3=1. Weighted census=5+2*5+4=19. Formal curve N1=3-(2+2-2)=1, N2=5-sum(t_i^2-4)=5, giving B2=3, exactly matched to C* at F2. Thus the weighted condition correctly rejects this negative despite matched first two extension counts. It is a newly specified written specialization of the archived product family, not a previously executed genus-three negative, not ordinary and not in the same full Weil class. No archived geometrically indecomposable genus-three non-Jacobian control was found; over an algebraic closure every indecomposable ppav of dimension three is a Jacobian, so such a geometric negative needs dimension >=4 (the archived E8 control remains available separately). Do not claim the requested same-class negative is qualified.
+
+## 3. New F4 coefficient and Kummer criterion for the target
+
+Retain the existing hypotheses: a target F2 ppav with rational canonical symmetric theta missing the origin; A(F4)[2]=0 by the inherited etale 2-torsion Frobenius polynomial Phi131 and 131 not dividing 2. If geometrically a Jacobian, the inherited twist-descent exclusion makes it an F2 Jacobian. The preceding exact census gives M1(2)=2 mod4 and M1(4) = a129(4) mod8 since every rational multiplicity stratum is paired freely at F4.
+
+At q=4, s2=-3. The degree-129 coefficient is that of 1/((1-t)(1-4t)(1+3t+4t^2)). Mod8 the last factor is (1-t)(1-4t), since -5=3 mod8. Consequently the coefficient equals that of (1-t)^(-2)(1-4t)^(-2). Since (1-4t)^(-2)=1 mod8 (coefficient at t is 8 and all higher coefficients divisible by 16), a129(4)=130=2 mod8. This independently establishes M1(4)=2 mod8 for a Jacobian. Small coefficient controls: degree zero 1, degree one 2, degree two 3 mod8, directly from original denominator. No large arithmetic execution.
+
+Define R=#Theta(F2), S=# {x in Theta(F4): Frob_2(x)=-x}. This second set is exactly the rational points on the descended theta of the inversion quadratic twist; it excludes the origin. Because rational 2-torsion is trivial, the sets Frob x=x and Frob x=-x are disjoint on theta. On Theta(F4) the commuting involutions Frob and inversion give a Klein-four action. Each orbit either has two elements entirely in the R or S set, or has four elements (fixed by neither and not fixed by their product). Thus
+
+    #Theta(F4) = R + S + 4 k, k nonnegative integer.
+
+Combining the necessary R=2 mod4 and #Theta(F4)=2 mod8 proves S=0 mod4. This is a necessary condition on the rational symmetric theta of the inversion twist, even though the twist itself is not a curve Jacobian over F2.
+
+Now let Q be the reduced finite quotient Theta/{+1,-1} over F2 (the image in the Kummer quotient, considered as a geometric point set). A rational Q point corresponds to a Frobenius-stable geometric inversion orbit. Away from fixed 2-torsion, it is either two F2 lifts or two lifts exchanged by Frobenius, in F4. A rational singleton orbit would be a rational fixed 2-torsion point; none lies on theta. Hence
+
+    #Q(F2) = (R+S)/2 = 1 mod2.
+
+This yields a new necessary geometric membership filter: an identity-bound candidate with an even complete rational Kummer-theta point count cannot be a Jacobian (subject to inherited descent and torsion premises). The count is on the actual quotient image, not arbitrary rational ambient Kummer points, a sample, or the number of rational lifts only. It avoids distinguishing split from nonsplit orbits if a certified quotient point-count parity is available; no efficient algorithm or discrimination inside this class is established. Quotient need not be free over the algebraic closure; only rational singleton orbits are excluded, which suffices for the count. The derivation is elementary orbit counting and does not require tame quotient cohomology in characteristic two.
+
+Written orbit controls: R=2,S=4,k=1 gives #Theta(F4)=10 and #Q(F2)=3 (passes all three necessary congruences). R=2,S=2,k=0 gives #Theta(F4)=4, #Q(F2)=2 (rejects). R=2,S=0,k=0 gives #Theta(F4)=2 and #Q(F2)=1 (passes). In the presence of a rational fixed point the pair formula fails, as demonstrated by the C* singular point; do not use this parity test without the torsion premise. These orbit controls are abstract combinatorics, not realized target varieties.
+
+## Open threads / verification
+
+Completed written census qualification on the archived positive curve plus a dimension-matched decomposable negative and a new Kummer parity theorem. No randomized sampling, target arithmetic, Rust execution, independent reviewer or CI; no new scientific computation (small displayed values are written Newton/coefficient/orbit arithmetic). Existing target representation, containment/replay, independent classification and geometry gates remain unchanged. Next obtain a certified identity-bound quotient point-count parity (or certify a general parity formula that makes this criterion universal); qualify boundary-complete quotient counts and fixed-point handling on a small ordinary ppav with no rational theta-fixed points before applying to a target. Do not treat lack of a feasible counterexample or quotient-count implementation as a nonexistence proof. General realization open; standing unchanged.
+
+GPT-6.2; exact build, effort, concurrency cap and provider session ID not exposed, no delegation or effort control available; peak one coordinator, no hosted jobs. Run hash not recomputed. Keep draft; no merge requested.

@@ -1,0 +1,49 @@
+# Uniform aggregate cubic-pair bound with conditioned first-column distribution
+
+LFD-ECC2K130-JACOBIAN, 2026-12-15 UTC. Written conditional theorem, restricted to the widest (64,68) marked-table scroll for any fixed irreducible degree-131 determinant P. No full Weil match, construction, or class-wide obstruction.
+
+## Custody
+Research #523 open draft, predecessor d9be166a275f03a45c419a556d758b02e08c984d, claim 65a8c095a586be5d8f1216d4d404e7a4e53288f9; base c480975d7b83d30c0636dcdfb4b0f159aafed122. #165/#168/#173 and stale active-line #463 verified merged; exact lead PR search found #523 as the open successor. Main ACTIVE blob 9d9c49a4cbe52fba84d45cbab650d3599763e3e1, previous branch ACTIVE c9a9f750a22627494dbfccb17d3074bb601a6c57; previous writer released. Root AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615 (main and branch), goal_brief 3a3e94b050f1960a7ea721aea729f582f8885dfd; scoped docs/session-logs AGENTS 404. Workspace #432 predecessor 68ea2704e2af518cde32bc0b2fe1750b79ee9983, claim 29e5e6a5e8d60c2119f03ccae3b46ea00a082ce9; base 1c1166fd3a1bad5e3e086aca791dfe57375112e3. Workspace root instructions read, branch AGENTS a5f308e46747341cedbd1ce42659dd0d22075e57, scoped docs/results AGENTS 404. Router 60de984b7fbd18fef83409ebda94f9564abc01e4, live KB README 94edb76b4993a96d20c02509fd8db0a98644c832 and knowledge README consulted; exact lead code search in KB, knowledge and crypto-autoresearcher returned no results. Dedicated KB/atlas interface and delegation not exposed. Not a comprehensive novelty search. Connected branch writes, no clone or frozen-contract changes. Initial claim string substitution failed before any write; corrected by using the final released marker.
+
+Inputs at predecessor: fixed-P low-place aggregate proof 27d09644445d6c0d28651dc0ffece8524a2ce455, cubic-pair proof da4c262e7787dbc5a14d6dbda8130a4c5b72d964, executed Walsh support proof 5156f3d4863158a6ff50edd4ca2b90939781c9bb, quartic profile 34f88dac7e83131b05477ce17900866f13f8f8f5 and execution receipt 232b6f3cbf22e1ba783199cc075b028be0f99471. The present proof does not reuse the synthetic box frequencies as global probabilities.
+
+## 1. Exact-weight residue lemma
+Let M be squarefree monic of degree m over F2, and a a residue modulo M. For monic V put f(V)=phi(V)/2^deg V. Define w(a)=product over p|M,p|a of (1-2^-deg p) and
+ C_M=product over monic irreducibles p not dividing M of (1-2^(-2 deg p))
+     =(1/2)/product_(p|M)(1-2^(-2 deg p)).
+The last identity follows from the monic polynomial zeta series at 1/4. For any j>=0,
+ S_j(a)=sum_(monic V,deg V=j,V=a mod M) f(V)
+       =2^(j-m) C_M w(a)+epsilon_j(a),
+ with |epsilon_j(a)|<=m+1.
+Proof: factor the contribution from p|M exactly as w(a); expand the other factors by the squarefree Möbius sum sum_(D|V,gcd(D,M)=1) mu(D)/2^deg D. For d=deg D<=j-m, V=D U gives exactly 2^(j-d-m) monic U of degree j-d in the required residue class, since D is a unit mod M. For j-m<d<=j, at most one U for each D; absolute contribution at most 1 per degree (at most 2^d D). There are m such degrees for j>=m. Extending the main sum to all D costs at most 2^(j-m) sum_(d>j-m)2^-d=1. For j<m, at most one V and both S_j(a) and the proposed main term lie in [0,1], giving error <=1. No squarefreeness assumption on V. This is a deterministic arithmetic estimate, not independence of actual tables.
+
+In the widest scroll write L=t^4+t, cubic primes q1=t^3+t+1 and q2=t^3+t^2+1, M=L q1 q2, m=10. Only V coprime to L contributes. In the inherited low-place theorem N(V)=3 if V^2=P mod the unique degree-two prime, else 1; N depends only on the L residue. For a function g of the two cubic residues with 0<=g<=1 define W_j(g)=sum_(monic deg V=j,gcd(V,L)=1) f(V)N(V)g(V mod q1,V mod q2). CRT and the residue lemma give
+ W_j(g)=(8/27)2^j E[g]+error, |error|<=3520.
+Here E is a product law on two F8 residues: mass 1/9 at zero, 8/63 at each nonzero element. Indeed each zero has raw weight 7/8, every nonzero raw weight 1, total 63/8. The constant for the L conditions is (1/2)*(2/3)^2*(4/3)=8/27; the cubic factors sum to 1 after normalization. The three unit L residues have total N weight 5 independently of P. Thus total residue weight is 5*8*8=320, times 11 gives 3520. This is a controlled main term and uniform absolute error, not a claim that conditioned table signs are independent.
+
+## 2. Nondeficient stratum: exact polar-form degeneracy support
+For fixed first column and fixed passing low-place residue/infinity jet, delta=0 leaves eight common lifts. The two local sign functions pulled back to the three binary coefficients of k have polar forms of rank two when V_i is nonzero, zero otherwise. For V_i nonzero, the unique nonzero radical vector is the degree<=2 representative of c_i^3/L_i=P_i^3 V_i/L_i in F8 (V_i^7=1). Multiplication by P_i^3/L_i and the residue representation are invertible F2-linear maps. Over F2, a rank-two alternating form in dimension three is uniquely determined by its radical: it descends to the unique nonzero alternating form on the two-dimensional quotient. Hence equality of the two polar forms holds exactly on the graph of a bijective linear map between the cubic V residues, including the pair (0,0). Let e(V) be its indicator. No equality of affine offsets is asserted.
+
+With the inherited cubic pair count J0, the per-group fraction satisfies
+ (1-e)/8 <= J0/8 <= (3+e)/8.
+The main-law probability of e=1 is (1/9)^2+7*(8/63)^2=71/567. Consequently E[g0_lower]=62/567 and E[g0_upper]=443/1134. These bounds also apply after averaging over B, h0 and the passing jets for each V, since they are pointwise in those data.
+
+## 3. Deficient stratum: aggregate absolute Walsh correction
+In delta=1, the inherited formula J1/32=(1+(-1)^tau W1 W2)/4 holds for each fixed column and passing jet. For V_i nonzero the verified support condition is Tr(lambda_i P_i^3 V_i)=1, with magnitude 1/2 on support and zero otherwise. For V_i zero use the uniform bound |W_i|<=1; this deliberately ignores the further B-dependent restriction. Define a_i(V_i) as 1 at zero, 1/2 on the four trace-one residues, zero on the other three nonzero residues. Then
+ (1-a1*a2)/4 <= J1/32 <= (1+a1*a2)/4.
+The weighted main-law expectation of each a_i is 1/9+4*(8/63)/2=23/63; the product expectation is 529/3969. Thus E[g1_lower]=860/3969 and E[g1_upper]=2249/7938. Again the bound is pointwise before aggregation, and the product is used only in the controlled residue main term, not for the true joint splitting events.
+
+## 4. Uniform aggregate theorem
+Let F=9*2^131 be the full marked fixed-P fiber and T3 the count passing all inherited low-place/infinity gates and both cubic transpositions, before the quartic gate. The previous exact first-column aggregate, with its pointwise per-V count and the two different delta weights, sandwiches T3 between
+ 2^68 [sum_(j=0..60) W_j(g0_lower) + 2 W_59(g1_lower)]
+ and the same expression with upper functions.
+This follows because the two nondeficient strata supply 2^68 times the sum and the deficient stratum supplies 2^69 W_59, before the pair gate. The residue lemma bounds the absolute error in either expression by 2^68*63*3520. The leading terms replace sum_(j=0..60) 2^j by 2^61-1, and 2*2^59 by 2^60. Replacing the former by 2^61 costs less than one additional unit inside the 2^68 factor. Since (63*3520+1)/(9*2^63)<2^-48, we obtain the uniform bounds
+  (64/441)/81 - 2^-48 < T3/F < (313/882)/81 + 2^-48.
+In detail the weighted mean of the lower expectations is (2*(62/567)+860/3969)/3=64/441, and the weighted mean of the upper expectations is (2*(443/1134)+2249/7938)/3=313/882. The inherited exact low-gate theorem and its quantitative bound |T_low/F-1/81|<2^-54 also give
+  64/441 - 2^-41 < T3/T_low < 313/882 + 2^-41.
+For example the ratio error is at most (2^-48+2^-54)/(1/81-2^-54)<2^-41. No need to assume any cancellation between V, B or jet choices. The strict inequalities use slack in the uniform error estimate. This improves the universal pointwise upper fraction 1/2 to about 35.49% in the aggregate, and yields a positive aggregate lower fraction about 14.51%. It rejects neither the entire widest scroll nor the full isogeny class. All further quartic and integer Weil gates remain necessary.
+
+## 5. Written matched controls and next step
+Residue lemma controls: M=t, a=0 gives w=1/2, a=1 gives w=1, C_M=2/3. At j=1 the exact weights for V=t,t+1 are both 1/2; the main terms are 1/3 and 2/3, showing finite-degree error and nonuniformity. For M=t, j=0 only V=1 contributes, verifying the short-degree case. Polar controls: zero/zero gives equal forms, zero/nonzero gives distinct, two nonzero vectors matching under the invertible residue maps give equality, two unequal ones do not. The seven nonzero radical labels and one zero account for eight graph pairs among 64, but their f-weighted probability is 71/567 rather than 1/8. For the support envelope, four trace-one nonzero labels contribute half, three contribute zero and the zero label contributes at most one, recovering 23/63. Both aggregate bounds contain the independent heuristic 1/4 without relying on it. Error check: 63*3520+1=221761 <9*2^15=294912. These are same-coordinator written checks, not executed Rust tests or independent review.
+
+Next qualify residue-weight estimates and aggregate cubic bounds by pinned Rust 1.85.1 deterministic small-degree fixed-P direct enumeration (retain all repeated V, both polar equal/unequal and zero-V matched controls); then extend M to the three quartic primes, keeping the conditioned joint gate rather than multiplying splitting frequencies. No actual target tuple, new scientific execution, independent scientific review, aggregate CI, target dispatch, standing promotion, or general realization. No randomized treatment introduced. Model GPT-6.2, exact build, effort, provider session ID and worker cap not exposed, no delegates, peak one coordinator; run hash not recomputed. Keep draft.

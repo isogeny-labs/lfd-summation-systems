@@ -1,0 +1,51 @@
+name: Jacobian focused first-moment cap replay
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-focused-moment-cap-receipt.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Bounded focused exact replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-focused-moment-cap"
+          mkdir -p "$out"
+          src=docs/session-logs/2026-12-20-jacobian-focused-moment-cap.rs
+          git rev-parse HEAD > "$out/head.txt"
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-focused-moment-cap.rs)" = c863438110f2d0f6e289fcdf053f6517be17d9eb
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-focused-moment-cap.md)" = 2c750277cedcfab19cc7c52502dc64b8afb4bc16
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-joint-energy-coverage.rs)" = 9f69ecc1559d4d167b7fd10017fe1504e23db2cf
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-newton-energy-coverage.rs)" = 5e6a66972ce972d1a6e7d9202920cc6b6b8b25d8
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt)" = 8cc993ce2c351463618fc3d8b29c4f59a0851bdd
+          sha256sum docs/session-logs/2026-12-20-jacobian-focused-moment-cap.rs docs/session-logs/2026-12-20-jacobian-focused-moment-cap.md docs/session-logs/2026-12-20-jacobian-joint-energy-coverage.rs docs/session-logs/2026-12-20-jacobian-newton-energy-coverage.rs docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          status=0
+          (ulimit -v 524288; timeout 90s rustc +1.85.1 --edition=2021 --test -O "$src" -o "$RUNNER_TEMP/focused-check") > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$RUNNER_TEMP/focused-check" > "$out/binary.sha256"
+          status=0
+          (ulimit -v 524288; timeout 90s "$RUNNER_TEMP/focused-check" --test-threads=1 --nocapture focused_) > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          test "$status" = 0
+          grep -F '2 passed; 0 failed; 0 ignored' "$out/run.log"
+          sha256sum -c "$out/inputs.sha256"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-focused-moment-cap-receipt
+          path: ${{ runner.temp }}/jacobian-focused-moment-cap/

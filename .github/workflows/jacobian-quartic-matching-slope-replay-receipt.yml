@@ -1,0 +1,65 @@
+name: Jacobian quartic matching-slope replay
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-quartic-matching-slope-replay-receipt.yml'
+permissions:
+  contents: read
+jobs:
+  quartic_matching_slope_replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Frozen matching-slope and actual common-lift controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-quartic-matching-slope-replay"
+          mkdir -p "$out"
+          src=docs/session-logs/2026-12-16-jacobian-quartic-matching-slope-replay.rs
+          expected=83671f49d4b2281ce5022a59a7ae9dafc959c961
+          git rev-parse HEAD > "$out/head.txt"
+          git hash-object "$src" | tee "$out/source-blob.txt"
+          test "$(git hash-object "$src")" = "$expected"
+          test "$(git rev-parse "HEAD:$src")" = "$expected"
+          dep=docs/session-logs/2026-12-15-jacobian-fixed-p-cubic-check-v3.rs
+          test "$(git hash-object "$dep")" = 5f95c3d0af27691b5701492fb5a14dcf315ca64c
+          test "$(git rev-parse "HEAD:$dep")" = 5f95c3d0af27691b5701492fb5a14dcf315ca64c
+          dep2=docs/session-logs/2026-12-15-jacobian-mixed-quartic-capacity-check-v2.rs
+          test "$(git hash-object "$dep2")" = 3eb3fe56ea7b2e1322607c89840b0674d36a0a17
+          test "$(git rev-parse "HEAD:$dep2")" = 3eb3fe56ea7b2e1322607c89840b0674d36a0a17
+          dep3=docs/session-logs/2026-12-15-jacobian-quartic-projective-classifier.rs
+          test "$(git hash-object "$dep3")" = 28d60450cf8edaeb42a3c0accfc30ff2ee38e347
+          test "$(git rev-parse "HEAD:$dep3")" = 28d60450cf8edaeb42a3c0accfc30ff2ee38e347
+          dep4=docs/session-logs/2026-12-15-jacobian-quartic-crt-replay.rs
+          test "$(git hash-object "$dep4")" = 1aeee385e8887977e3d2b3685ad72247109f51ae
+          test "$(git rev-parse "HEAD:$dep4")" = 1aeee385e8887977e3d2b3685ad72247109f51ae
+          dep5=docs/session-logs/2026-12-15-jacobian-quartic-kernel-pair-replay.rs
+          test "$(git hash-object "$dep5")" = 8fd8504a7b1fa21005e835cbb9360efd1fdcb977
+          test "$(git rev-parse "HEAD:$dep5")" = 8fd8504a7b1fa21005e835cbb9360efd1fdcb977
+          sha256sum "$src" "$dep" "$dep2" "$dep3" "$dep4" "$dep5" > "$out/source.sha256"
+          rustc +1.85.1 --version --verbose | tee "$out/toolchain.txt"
+          status=0
+          timeout 120s rustc +1.85.1 --edition=2021 --test -O "$src" -o "$RUNNER_TEMP/jacobian-quartic-matching-slope-replay-check" > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$RUNNER_TEMP/jacobian-quartic-matching-slope-replay-check" > "$out/binary.sha256"
+          status=0
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/jacobian-quartic-matching-slope-replay-check" --exact frozen_quartic_matching_slope_replay --test-threads=1 --nocapture) > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          sha256sum -c "$out/source.sha256"
+          test "$status" = 0
+          grep -F '1 passed; 0 failed; 0 ignored' "$out/run.log"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-quartic-matching-slope-replay-receipt
+          path: ${{ runner.temp }}/jacobian-quartic-matching-slope-replay/
