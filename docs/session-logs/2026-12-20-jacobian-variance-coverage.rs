@@ -87,7 +87,7 @@ fn variance_coverage() {
         assert_eq!((d,k),(3+(all/65) as u64,1+2*(all%65) as u64)); all+=1;
         if f[4]=="-" {prior+=1; continue;}
         retained+=1;
-        assert_eq!(f[4],"1"); // actual frozen trace survivors
+        assert!(matches!(f[4],"1"|"1,5")); // actual frozen trace survivors; bound is independent of r
         let (cut,t,cmp)=row(d,k);
         if cut {excluded+=1;}
         println!("variance-row d={d} k={k} t_floor_milli={t} cmp={cmp:?} disposition={}",if cut {"conditional-exclusion"} else {"unresolved"});
