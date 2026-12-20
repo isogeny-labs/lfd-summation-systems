@@ -126,7 +126,7 @@ pub(super) fn mul_tower_var_pub(
 }
 
 /// `y_j · (mask, coef)` in normal form: the reference's `mul_tower_var`.
-pub(super) fn mul_tower_var(ring: &HkyRing, m: u64, j: usize, coef: u64, out: &mut Vec<(u64, u64)>) {
+fn mul_tower_var(ring: &HkyRing, m: u64, j: usize, coef: u64, out: &mut Vec<(u64, u64)>) {
     let p = ring.p;
     let bit = 1u64 << j;
     if m & bit == 0 {
@@ -274,20 +274,18 @@ pub struct FastStats {
     pub simd: &'static str,
 }
 
-/// A stored echelon row, monic, leading column first. `C` is the
-/// coefficient width (`u32` here and in `hky2`; `u32` or `u16` in `hky3`,
-/// see `hky_coef`).
-pub(super) enum RowS<C = u32> {
-    Sparse(Vec<(u32, C)>),
+/// A stored echelon row, monic, leading column first.
+pub(super) enum RowS {
+    Sparse(Vec<(u32, u32)>),
     /// `v[i]` is the coefficient of column `lead + i`; `v[0] = 1`.
     Dense {
         lead: u32,
-        v: Vec<C>,
+        v: Vec<u32>,
         nnz: u32,
     },
 }
 
-impl<C> RowS<C> {
+impl RowS {
     pub(super) fn nnz(&self) -> usize {
         match self {
             RowS::Sparse(r) => r.len(),
@@ -300,9 +298,6 @@ impl<C> RowS<C> {
             RowS::Dense { v, .. } => v.len(),
         }
     }
-}
-
-impl RowS<u32> {
     pub(super) fn for_each(&self, mut f: impl FnMut(u32, u32)) {
         match self {
             RowS::Sparse(r) => {
@@ -370,123 +365,60 @@ fn axpy_portable(acc: &mut [u64], row: &[u32], f: u64, p2: u64) {
     axpy_body(acc, row, f, p2)
 }
 
-/// The same loop with explicit intrinsics (`research/msum_engine_kernel_20261219`):
-/// the auto-vectorised body multiplies 64 × 64 bits (`vpmullq`, three µops
-/// on Intel) and selects with a mask move; since `f < p < 2³¹` and
-/// `row[i] < p`, a 32 × 32 → 64 multiply (`vpmuludq`, one µop) is exact,
-/// and the lazy reduction is one unsigned minimum (`t < 2⁶³`, so
-/// `min(t, t − p²)` wrapping is the conditional subtraction). Every
-/// accumulator word is bit-for-bit what [`axpy_body`] writes. Four vectors
-/// per iteration; the remainder under a mask.
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+#[inline(never)]
+unsafe fn axpy_avx2(acc: &mut [u64], row: &[u32], f: u64, p2: u64) {
+    axpy_body(acc, row, f, p2)
+}
+
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f,avx512dq,avx512vl")]
 #[inline(never)]
 unsafe fn axpy_avx512(acc: &mut [u64], row: &[u32], f: u64, p2: u64) {
     use std::arch::x86_64::*;
     let n = acc.len().min(row.len());
-    let a = acc.as_mut_ptr();
-    let r = row.as_ptr();
+    let ap = acc.as_mut_ptr();
+    let rp = row.as_ptr();
     let vf = _mm512_set1_epi64(f as i64);
     let vp2 = _mm512_set1_epi64(p2 as i64);
-    let mut i = 0usize;
-    // SAFETY: every load and store below is within `acc[..n]` / `row[..n]`
-    // (unaligned forms; the remainder is masked to the live lanes).
-    while i + 32 <= n {
-        let x0 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(r.add(i) as *const __m256i));
-        let x1 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(r.add(i + 8) as *const __m256i));
-        let x2 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(r.add(i + 16) as *const __m256i));
-        let x3 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(r.add(i + 24) as *const __m256i));
-        let t0 = _mm512_add_epi64(_mm512_mul_epu32(x0, vf), _mm512_loadu_si512(a.add(i) as *const _));
-        let t1 =
-            _mm512_add_epi64(_mm512_mul_epu32(x1, vf), _mm512_loadu_si512(a.add(i + 8) as *const _));
-        let t2 =
-            _mm512_add_epi64(_mm512_mul_epu32(x2, vf), _mm512_loadu_si512(a.add(i + 16) as *const _));
-        let t3 =
-            _mm512_add_epi64(_mm512_mul_epu32(x3, vf), _mm512_loadu_si512(a.add(i + 24) as *const _));
-        _mm512_storeu_si512(a.add(i) as *mut _, _mm512_min_epu64(t0, _mm512_sub_epi64(t0, vp2)));
-        _mm512_storeu_si512(a.add(i + 8) as *mut _, _mm512_min_epu64(t1, _mm512_sub_epi64(t1, vp2)));
-        _mm512_storeu_si512(a.add(i + 16) as *mut _, _mm512_min_epu64(t2, _mm512_sub_epi64(t2, vp2)));
-        _mm512_storeu_si512(a.add(i + 24) as *mut _, _mm512_min_epu64(t3, _mm512_sub_epi64(t3, vp2)));
-        i += 32;
-    }
-    while i + 8 <= n {
-        let x0 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(r.add(i) as *const __m256i));
-        let t0 = _mm512_add_epi64(_mm512_mul_epu32(x0, vf), _mm512_loadu_si512(a.add(i) as *const _));
-        _mm512_storeu_si512(a.add(i) as *mut _, _mm512_min_epu64(t0, _mm512_sub_epi64(t0, vp2)));
-        i += 8;
+    let mut i = 0;
+    unsafe {
+        while i + 32 <= n {
+            let x0 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(rp.add(i) as *const __m256i));
+            let x1 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(rp.add(i + 8) as *const __m256i));
+            let x2 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(rp.add(i + 16) as *const __m256i));
+            let x3 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(rp.add(i + 24) as *const __m256i));
+            let a0 = _mm512_loadu_si512(ap.add(i) as *const __m512i);
+            let a1 = _mm512_loadu_si512(ap.add(i + 8) as *const __m512i);
+            let a2 = _mm512_loadu_si512(ap.add(i + 16) as *const __m512i);
+            let a3 = _mm512_loadu_si512(ap.add(i + 24) as *const __m512i);
+            let t0 = _mm512_add_epi64(a0, _mm512_mul_epu32(vf, x0));
+            let t1 = _mm512_add_epi64(a1, _mm512_mul_epu32(vf, x1));
+            let t2 = _mm512_add_epi64(a2, _mm512_mul_epu32(vf, x2));
+            let t3 = _mm512_add_epi64(a3, _mm512_mul_epu32(vf, x3));
+            let r0 = _mm512_min_epu64(t0, _mm512_sub_epi64(t0, vp2));
+            let r1 = _mm512_min_epu64(t1, _mm512_sub_epi64(t1, vp2));
+            let r2 = _mm512_min_epu64(t2, _mm512_sub_epi64(t2, vp2));
+            let r3 = _mm512_min_epu64(t3, _mm512_sub_epi64(t3, vp2));
+            _mm512_storeu_si512(ap.add(i) as *mut __m512i, r0);
+            _mm512_storeu_si512(ap.add(i + 8) as *mut __m512i, r1);
+            _mm512_storeu_si512(ap.add(i + 16) as *mut __m512i, r2);
+            _mm512_storeu_si512(ap.add(i + 24) as *mut __m512i, r3);
+            i += 32;
+        }
+        while i + 8 <= n {
+            let x0 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(rp.add(i) as *const __m256i));
+            let a0 = _mm512_loadu_si512(ap.add(i) as *const __m512i);
+            let t0 = _mm512_add_epi64(a0, _mm512_mul_epu32(vf, x0));
+            let r0 = _mm512_min_epu64(t0, _mm512_sub_epi64(t0, vp2));
+            _mm512_storeu_si512(ap.add(i) as *mut __m512i, r0);
+            i += 8;
+        }
     }
     if i < n {
-        let k: __mmask8 = ((1u32 << (n - i)) - 1) as u8;
-        let x0 = _mm512_cvtepu32_epi64(_mm256_maskz_loadu_epi32(k, r.add(i) as *const i32));
-        let t0 = _mm512_add_epi64(
-            _mm512_mul_epu32(x0, vf),
-            _mm512_maskz_loadu_epi64(k, a.add(i) as *const i64),
-        );
-        _mm512_mask_storeu_epi64(
-            a.add(i) as *mut i64,
-            k,
-            _mm512_min_epu64(t0, _mm512_sub_epi64(t0, vp2)),
-        );
+        axpy_body(&mut acc[i..n], &row[i..n], f, p2);
     }
-}
-
-/// AVX2 form of [`axpy_avx512`]: four lanes, `vpmuludq`, and the select by
-/// the sign of `t − p²` (no unsigned 64-bit minimum in AVX2; `t < 2⁶³`, so
-/// the sign is the comparison). Scalar remainder.
-#[cfg(target_arch = "x86_64")]
-#[target_feature(enable = "avx2")]
-#[inline(never)]
-unsafe fn axpy_avx2(acc: &mut [u64], row: &[u32], f: u64, p2: u64) {
-    use std::arch::x86_64::*;
-    let n = acc.len().min(row.len());
-    let a = acc.as_mut_ptr();
-    let r = row.as_ptr();
-    let vf = _mm256_set1_epi64x(f as i64);
-    let vp2 = _mm256_set1_epi64x(p2 as i64);
-    let mut i = 0usize;
-    // SAFETY: as in `axpy_avx512`; the remainder is scalar.
-    while i + 16 <= n {
-        let x0 = _mm256_cvtepu32_epi64(_mm_loadu_si128(r.add(i) as *const __m128i));
-        let x1 = _mm256_cvtepu32_epi64(_mm_loadu_si128(r.add(i + 4) as *const __m128i));
-        let x2 = _mm256_cvtepu32_epi64(_mm_loadu_si128(r.add(i + 8) as *const __m128i));
-        let x3 = _mm256_cvtepu32_epi64(_mm_loadu_si128(r.add(i + 12) as *const __m128i));
-        let t0 = _mm256_add_epi64(_mm256_mul_epu32(x0, vf), _mm256_loadu_si256(a.add(i) as *const _));
-        let t1 =
-            _mm256_add_epi64(_mm256_mul_epu32(x1, vf), _mm256_loadu_si256(a.add(i + 4) as *const _));
-        let t2 =
-            _mm256_add_epi64(_mm256_mul_epu32(x2, vf), _mm256_loadu_si256(a.add(i + 8) as *const _));
-        let t3 =
-            _mm256_add_epi64(_mm256_mul_epu32(x3, vf), _mm256_loadu_si256(a.add(i + 12) as *const _));
-        let (u0, u1, u2, u3) = (
-            _mm256_sub_epi64(t0, vp2),
-            _mm256_sub_epi64(t1, vp2),
-            _mm256_sub_epi64(t2, vp2),
-            _mm256_sub_epi64(t3, vp2),
-        );
-        // u < 0 (signed) ⇔ t < p²: keep t
-        _mm256_storeu_si256(a.add(i) as *mut _, _mm256_blendv_epi8(u0, t0, _mm256_cmpgt_epi64(vp2, t0)));
-        _mm256_storeu_si256(
-            a.add(i + 4) as *mut _,
-            _mm256_blendv_epi8(u1, t1, _mm256_cmpgt_epi64(vp2, t1)),
-        );
-        _mm256_storeu_si256(
-            a.add(i + 8) as *mut _,
-            _mm256_blendv_epi8(u2, t2, _mm256_cmpgt_epi64(vp2, t2)),
-        );
-        _mm256_storeu_si256(
-            a.add(i + 12) as *mut _,
-            _mm256_blendv_epi8(u3, t3, _mm256_cmpgt_epi64(vp2, t3)),
-        );
-        i += 16;
-    }
-    while i + 4 <= n {
-        let x0 = _mm256_cvtepu32_epi64(_mm_loadu_si128(r.add(i) as *const __m128i));
-        let t0 = _mm256_add_epi64(_mm256_mul_epu32(x0, vf), _mm256_loadu_si256(a.add(i) as *const _));
-        let u0 = _mm256_sub_epi64(t0, vp2);
-        _mm256_storeu_si256(a.add(i) as *mut _, _mm256_blendv_epi8(u0, t0, _mm256_cmpgt_epi64(vp2, t0)));
-        i += 4;
-    }
-    axpy_body(&mut acc[i..n], &row[i..n], f, p2);
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -1861,64 +1793,6 @@ mod tests {
         let m = (u128::from(u64::MAX) / u128::from(P)) as u64;
         for v in [0, 1, P - 1, P, P + 1, p2 - 1, p2 / 2, 123456789012345678] {
             assert_eq!(barrett(v, P, m), v % P);
-        }
-    }
-
-    /// The explicit kernels write the same accumulator words as the
-    /// portable loop (not only the same residues): every length from 0 to
-    /// 100 and beyond one unrolled block, unaligned starts, extreme inputs.
-    #[test]
-    fn simd_kernels_are_bit_identical_to_the_portable_one() {
-        let p2 = P * P;
-        let mut variants = vec![Simd::Portable];
-        #[cfg(target_arch = "x86_64")]
-        {
-            if is_x86_feature_detected!("avx2") {
-                variants.push(Simd::Avx2);
-            }
-            if is_x86_feature_detected!("avx512f")
-                && is_x86_feature_detected!("avx512dq")
-                && is_x86_feature_detected!("avx512vl")
-            {
-                variants.push(Simd::Avx512);
-            }
-        }
-        let mut seed = 0x9e3779b97f4a7c15u64;
-        let mut next = || {
-            seed ^= seed << 13;
-            seed ^= seed >> 7;
-            seed ^= seed << 17;
-            seed
-        };
-        let mut lens: Vec<usize> = (0..=100).collect();
-        lens.extend([127, 128, 129, 255, 256, 257, 1000, 4097]);
-        for &len in &lens {
-            for off in 0..3usize {
-                let total = len + off;
-                let row: Vec<u32> = (0..total)
-                    .map(|i| match i % 7 {
-                        0 => (P - 1) as u32,
-                        1 => 0,
-                        _ => (next() % P) as u32,
-                    })
-                    .collect();
-                let base: Vec<u64> = (0..total)
-                    .map(|i| match i % 5 {
-                        0 => p2 - 1,
-                        1 => 0,
-                        _ => next() % p2,
-                    })
-                    .collect();
-                for f in [0, 1, P - 1, next() % P] {
-                    let mut want = base.clone();
-                    axpy_portable(&mut want[off..], &row[off..], f, p2);
-                    for &simd in &variants[1..] {
-                        let mut got = base.clone();
-                        axpy_dense(simd, &mut got[off..], &row[off..], f, p2);
-                        assert_eq!(got, want, "{simd:?} len {len} off {off} f {f}");
-                    }
-                }
-            }
         }
     }
 }

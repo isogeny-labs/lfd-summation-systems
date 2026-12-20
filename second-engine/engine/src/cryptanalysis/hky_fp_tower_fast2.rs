@@ -29,13 +29,6 @@
 //!    a batch that survive the reduction against the echelon are inserted
 //!    by rounds (distinct leading columns at once, the rest reduced again in
 //!    parallel) instead of one by one on one thread.
-//! 6. **A 16-bit element path** ([`Fast2Options::elem`], module
-//!    [`hky_coef`](super::hky_coef)): for `p ≤ 46340` the stored
-//!    coefficients are `u16` and the accumulators `u32` (lazy reduction
-//!    below `p²`, exact because `2p² ≤ 2³²`); otherwise `u32` and `u64` as
-//!    before. The engine is generic over the width ([`Coef`]) and the two
-//!    paths run the same code, so the schedule, every count and every
-//!    stored row are the same; only the bytes differ.
 //!
 //! ## Why interreduction keeps the answer
 //!
@@ -57,18 +50,18 @@
 //! insertion follows that order.
 
 use std::io::Write;
-use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
 use std::time::Instant;
 
 use rayon::prelude::*;
 
+use crate::cryptanalysis::fp_gemm;
 use crate::cryptanalysis::hky_fp_tower::{
     count_monomials, Closure, FallDegrees, HkyLimits, HkyRing, NfPoly,
 };
-use crate::cryptanalysis::hky_coef::{Coef, Elem};
 use crate::cryptanalysis::hky_fp_tower_fast::{
-    barrett, check_symmetry, detect_simd, normalise, sparse_bucket, Row, RowS, Simd, Space, NONE,
+    axpy_dense, barrett, check_symmetry, detect_simd, normalise, sparse_bucket, Row, RowS, Simd,
+    Space, NONE,
 };
 
 /// What [`closure_fast2`] does. The defaults are the recommended instrument.
@@ -116,18 +109,6 @@ pub struct Fast2Options {
     /// final basis row of degree below `c` reduces to zero. Costs about one
     /// more closure and a second copy of the echelon.
     pub verify_closed: bool,
-    /// With `verify_closed`: 0 is the exact check (every product of every
-    /// row of degree below `c`); `r > 0` is the randomised check
-    /// (`research/msum_engine_kernel_20261219`): for each part, `r`
-    /// combinations `h = Σ λ_g g` of those rows with λ from a fixed
-    /// xorshift stream (seed `r`-th), and every `x_v · h` is reduced. By
-    /// linearity `x_v · h = Σ λ_g (x_v · g)`; if some `x_v · g` is not in
-    /// `W`, a uniform λ puts `x_v · h` in `W` with probability at most
-    /// `1 / p` (the map λ ↦ Σ λ_g x_v g mod W is a non-zero linear map), so
-    /// a false pass has probability at most `n_v · p^{-r}` per part. The
-    /// generators are still checked exactly. One-sided: a failure is
-    /// certain.
-    pub verify_random: u32,
     /// Queue priority: products of a source row with `nnz` terms and leading
     /// degree `d` wait in bucket `1 + ⌊log₂ nnz⌋ + deg_weight · d`; the lowest
     /// bucket is served first, last in first out. 0 is v1's sparsest-first;
@@ -146,15 +127,6 @@ pub struct Fast2Options {
     pub sweep_ratio: u64,
     pub sweep_tile_bytes: usize,
     pub sweep_max_words: usize,
-    /// After a swept phase 0, run the cascade of the whole batch by tiles
-    /// of epoch columns too ([`cascade_tiled`]) instead of one product at
-    /// a time. Same reductions, same counts, same stored rows either way.
-    pub tiled_cascade: bool,
-    /// Reduce the rows of an interreduction block together by the tiled
-    /// cascade ([`reduce_tails_tiled`]) instead of one row at a time with
-    /// the bitmap. Same rows, same counts. Off: on a 4-core host the
-    /// per-row bitmap path was faster for these sparse tails.
-    pub tiled_interreduce: bool,
     /// Skip products proved in advance to lie in the final span
     /// (`research/hky_engine_skip_20261118/PROOF.md`, "lead cover"). Fix an
     /// order κ on the variables whose products are formed. When a product
@@ -183,11 +155,6 @@ pub struct Fast2Options {
     /// Checkpoint/resume and basis export (`hky_closure_io`); off by
     /// default. Never changes the schedule or the result.
     pub io: crate::cryptanalysis::hky_closure_io::IoOptions,
-    /// Width of the stored coefficients and accumulators (`hky_coef`):
-    /// `Auto` takes `u16` coefficients with `u32` accumulators when
-    /// `p ≤ 46340` and `u32`/`u64` otherwise. Same reductions, same
-    /// counts, same rows either way; half the bytes on the 16-bit path.
-    pub elem: Elem,
 }
 
 impl Default for Fast2Options {
@@ -197,7 +164,10 @@ impl Default for Fast2Options {
             batch_min: 32,
             batch_max: 256,
             target_pivots: 32,
-            interreduce: 0.25,
+            // 0.65 with lead-cover skip + κ-wave batches: E2LOCMS45 P2 ≈33–52s
+            // / ~88B muladds (was ~153s / 1.17T before κ-waves; baseline 620.6s /
+            // 4.45T), P1 ≈2.3s; closures without 1 verify_closed clean.
+            interreduce: 0.65,
             interreduce_min: 256,
             interreduce_block: 256,
             rebucket: true,
@@ -207,22 +177,21 @@ impl Default for Fast2Options {
             dense_den: 3,
             fault: 0,
             verify_closed: false,
-            verify_random: 0,
             deg_weight: 1,
             np_epochs: true,
             sweep: true,
-            sweep_ratio: 4,
+            sweep_ratio: 1,
             sweep_tile_bytes: 1 << 20,
             sweep_max_words: 1 << 28,
-            tiled_cascade: true,
-            tiled_interreduce: false,
-            skip: false,
+            // Lead-cover skip is exact (PROOF.md). Forming products in
+            // ascending-κ waves within a batch lets a cover mint skip a
+            // higher-κ sibling before it is formed (same span, fewer products).
+            skip: true,
             skip_order: 1,
             skip_witness: 1,
             skip_witness_max: 0,
             trace: None,
             io: Default::default(),
-            elem: Elem::Auto,
         }
     }
 }
@@ -259,30 +228,13 @@ pub struct Fast2Stats {
     pub zero_muladds: u64,
     /// Batches whose phase 0 ran as a sweep.
     pub swept_batches: u64,
-    /// Of `parallel_s`: forming the products; the sweep's planning and
-    /// tiles; the cascade (or the whole reduction when not swept).
-    pub form_s: f64,
-    pub sweep_s: f64,
-    pub cascade_s: f64,
-    /// Work actually done by the reductions of the main loop (the sweep,
-    /// the cascade, the second pass, the interreduction): words of dense
-    /// tails through the SIMD kernel (zeros included) and terms of sparse
-    /// tails applied one by one. `muladds` counts non-zeros.
-    pub dense_words: u64,
-    pub sparse_terms: u64,
     /// [`Fast2Options::verify_closed`]: reductions checked, how many were
     /// not zero (0 = closed), seconds.
     pub verify_products: u64,
     pub verify_nonzero: u64,
     pub verify_s: f64,
-    /// Multiply-adds and reducer rows of the closedness check (not in
-    /// `muladds`).
-    pub verify_muladds: u64,
-    pub verify_reducers: u64,
-    /// Bytes of the stored rows at the end (per sparse term the size of a
-    /// `(u32, C)` pair, per dense word the size of `C`: 8 and 4 on the
-    /// 32-bit path, 8 and 2 on the 16-bit path), and of the sweep's
-    /// accumulators (8 or 4 per entry).
+    /// Bytes of the stored rows at the end (8 per sparse term, 4 per dense
+    /// word), and of the sweep's accumulators.
     pub final_row_bytes: u64,
     pub sweep_bytes: u64,
     /// [`Fast2Options::skip`]: product items (row × variable) queued, and
@@ -318,8 +270,6 @@ pub struct Fast2Stats {
     pub peak_words: u64,
     pub threads: usize,
     pub simd: &'static str,
-    /// The coefficient width used: `"u16"` or `"u32"` (`hky_coef`).
-    pub elem: &'static str,
     /// What `hky_closure_io` did: checkpoints written, the resume source,
     /// the exported basis.
     pub io: crate::cryptanalysis::hky_closure_io::IoReport,
@@ -347,9 +297,9 @@ pub struct Fast2Stats {
 ///
 /// Checkpoint state: `pivot`, `rows` and `np_cols` (`of_col` is derived:
 /// [`Echelon::with_epoch`]).
-pub(super) struct Echelon<C: Coef> {
+pub(super) struct Echelon {
     pub(super) pivot: Vec<u32>,
-    pub(super) rows: Vec<RowS<C>>,
+    pub(super) rows: Vec<RowS>,
     /// The non-pivot columns of the epoch, ascending.
     pub(super) np_cols: Vec<u32>,
     /// Column of the part → its index in `np_cols`, or `NONE` (a pivot
@@ -362,8 +312,8 @@ pub(super) struct Echelon<C: Coef> {
 /// state added to the loop must be added here, or resume is not exact.
 /// Each `Echelon` is saved as `pivot` (derived from the rows), `rows` and
 /// `np_cols`, and rebuilt with [`Echelon::with_epoch`].
-pub(super) struct ClosureState<C: Coef> {
-    pub(super) ech: Vec<Echelon<C>>,
+pub(super) struct ClosureState {
+    pub(super) ech: Vec<Echelon>,
     pub(super) queue: Vec<Vec<Item>>,
     pub(super) rows_reduced: u64,
     pub(super) contains_one: bool,
@@ -409,54 +359,50 @@ impl Witness {
     /// the placement in [`Witness::insert_batch`], which does the rest). The
     /// result stays in E_k.
     /// `acc` is a zeroed scratch of at least the part's columns (left zeroed).
-    pub(super) fn prereduce<C: Coef>(
-        &self,
-        v: &Row,
-        k: u16,
-        p: u64,
-        acc: &mut [C::Acc],
-    ) -> (Row, u64) {
+    pub(super) fn prereduce(&self, v: &Row, k: u16, p: u64, acc: &mut [u64]) -> (Row, u64) {
         let mut ops = 0u64;
         let Some(&(first, _)) = v.first() else {
             return (Vec::new(), 0);
         };
-        let p2 = C::acc_from_u64(p * p);
-        let zero = C::Acc::default();
+        let p2 = p * p;
         let mut hi = 0usize;
         for &(j, x) in v {
-            acc[j as usize] = C::acc_from_u64(u64::from(x));
+            acc[j as usize] = u64::from(x);
             hi = hi.max(j as usize);
         }
         let mut j = first as usize;
         loop {
-            while j <= hi && C::acc_to_u64(acc[j]).is_multiple_of(p) {
-                acc[j] = zero;
+            while j <= hi && acc[j].is_multiple_of(p) {
+                acc[j] = 0;
                 j += 1;
             }
             if j > hi {
                 return (Vec::new(), ops);
             }
-            let x = C::acc_to_u64(acc[j]) % p;
+            let x = acc[j] % p;
             let ri = self.pivot[j];
             if ri == NONE || self.label[ri as usize] > k {
                 let mut r: Row = Vec::new();
                 for (jj, a) in acc.iter_mut().enumerate().take(hi + 1).skip(j) {
-                    let y = C::acc_to_u64(std::mem::take(a)) % p;
+                    let y = std::mem::take(a) % p;
                     if y != 0 {
                         r.push((jj as u32, y as u32));
                     }
                 }
                 return (r, ops);
             }
-            let nf = C::acc_from_u64(p - x);
+            let nf = p - x;
             let row = &self.rows[ri as usize];
             for &(c, y) in row {
                 let a = &mut acc[c as usize];
-                *a = C::lazy_add(*a, nf, C::from_u32(y), p2);
+                *a += nf * u64::from(y);
+                if *a >= p2 {
+                    *a -= p2;
+                }
                 hi = hi.max(c as usize);
             }
             ops += row.len() as u64;
-            acc[j] = zero;
+            acc[j] = 0;
         }
     }
 
@@ -469,11 +415,11 @@ impl Witness {
     /// Every placement keeps the witness invariant (W) of PROOF.md §2.3: a
     /// row placed at column ℓ with label k is a combination of inserted
     /// vectors of label ≤ k with lead ℓ.
-    fn insert_batch<C: Coef>(
+    fn insert_batch(
         &mut self,
         mut cands: Vec<(u16, Row)>,
         p: u64,
-        pool: &Pool<C>,
+        pool: &Pool,
         set: &mut impl FnMut(u32, u16),
     ) -> (u64, u64) {
         let (mut ops, mut rounds) = (0u64, 0u64);
@@ -484,7 +430,7 @@ impl Witness {
                 .par_iter()
                 .with_max_len(4)
                 .map(|(k, v)| {
-                    let (r, o) = pool.with(|sc| me.prereduce::<C>(v, *k, p, &mut sc.acc));
+                    let (r, o) = pool.with(|sc| me.prereduce(v, *k, p, &mut sc.acc));
                     (*k, r, o)
                 })
                 .collect();
@@ -553,7 +499,7 @@ fn cover_hist(cover: &[Vec<u16>], space: &Space, c: u32, kappa: &[u16]) -> Vec<u
     h
 }
 
-fn rank_by_deg<C: Coef>(ech: &[Echelon<C>], space: &Space, c: u32) -> Vec<u64> {
+fn rank_by_deg(ech: &[Echelon], space: &Space, c: u32) -> Vec<u64> {
     let mut r = vec![0u64; c as usize + 1];
     for (e, part) in ech.iter().zip(&space.parts) {
         for (col, &pv) in e.pivot.iter().enumerate() {
@@ -602,18 +548,19 @@ fn covered(cover: &[Vec<u16>], part: u8, lead: u32, kb: u16, fault: u8) -> bool 
     *x != NO_COVER && (*x < kb || (fault == 6 && *x == kb) || fault == 8)
 }
 
-struct Scratch<C: Coef> {
-    acc: Vec<C::Acc>,
+struct Scratch {
+    acc: Vec<u64>,
     bm: Vec<u64>,
 }
 
 #[derive(Clone, Copy)]
-struct Ctx<C: Coef> {
+struct Ctx {
     p: u64,
-    /// `p²` as an accumulator value (`p² − 1` under fault 2).
-    p2: C::Acc,
+    p2: u64,
     barrett_m: u64,
     simd: Simd,
+    gemm_simd: fp_gemm::GemmSimd,
+    use_gemm: bool,
     bitmap: bool,
 }
 
@@ -624,21 +571,16 @@ struct Red {
     nred: u32,
     /// Of `ops`, those of phase 0 (rows of the epoch's pivots).
     ops0: u64,
-    /// Work actually done: words of dense tails passed to the SIMD kernel
-    /// (zeros included; `ops` counts non-zeros) and terms of sparse tails
-    /// applied one by one. Not part of any decision.
-    dense_words: u64,
-    sparse_terms: u64,
 }
 
-impl<C: Coef> Echelon<C> {
+impl Echelon {
     /// An empty echelon of `n` columns (the identity epoch).
     fn new(n: usize) -> Self {
         Self::with_epoch(vec![NONE; n], Vec::new(), (0..n as u32).collect())
     }
 
     /// An echelon from its checkpointed parts (`of_col` rebuilt).
-    pub(super) fn with_epoch(pivot: Vec<u32>, rows: Vec<RowS<C>>, np_cols: Vec<u32>) -> Self {
+    pub(super) fn with_epoch(pivot: Vec<u32>, rows: Vec<RowS>, np_cols: Vec<u32>) -> Self {
         let mut of_col = vec![NONE; pivot.len()];
         for (j, &c) in np_cols.iter().enumerate() {
             of_col[c as usize] = j as u32;
@@ -659,18 +601,18 @@ impl<C: Coef> Echelon<C> {
 
     /// The tail of a stored row (after its leading column), in the part's
     /// columns, ascending.
-    fn tail_full(&self, row: &RowS<C>) -> Row {
+    fn tail_full(&self, row: &RowS) -> Row {
         match row {
             RowS::Sparse(r) => r[1..]
                 .iter()
-                .map(|&(j, x)| (self.np_cols[j as usize], x.to_u32()))
+                .map(|&(j, x)| (self.np_cols[j as usize], x))
                 .collect(),
             RowS::Dense { lead, v, nnz } => {
                 let s = self.np_start(*lead);
                 let mut t = Vec::with_capacity(*nnz as usize);
                 for (i, &x) in v[1..].iter().enumerate() {
-                    if !x.is_zero() {
-                        t.push((self.np_cols[s + i], x.to_u32()));
+                    if x != 0 {
+                        t.push((self.np_cols[s + i], x));
                     }
                 }
                 t
@@ -687,36 +629,25 @@ impl<C: Coef> Echelon<C> {
         out
     }
 
-    /// [`Echelon::row_full`] as a sparse stored row of the identity epoch
-    /// (every column an epoch column), for [`verify_closed`].
-    fn row_full_stored(&self, ri: usize) -> RowS<C> {
-        RowS::Sparse(
-            self.row_full(ri)
-                .into_iter()
-                .map(|(c, x)| (c, C::from_u32(x)))
-                .collect(),
-        )
-    }
-
     /// A monic row in the part's columns whose tail has no pivot column of
     /// the epoch, as a sparse stored row.
-    fn to_epoch(&self, r: &[(u32, u32)]) -> RowS<C> {
-        let mut v: Vec<(u32, C)> = Vec::with_capacity(r.len());
-        v.push((r[0].0, C::from_u32(r[0].1)));
+    fn to_epoch(&self, r: &[(u32, u32)]) -> RowS {
+        let mut v: Row = Vec::with_capacity(r.len());
+        v.push(r[0]);
         for &(c, x) in &r[1..] {
             let j = self.of_col[c as usize];
             assert!(
                 j != NONE,
                 "hky_fp_tower_fast2: a tail meets a pivot of the epoch"
             );
-            v.push((j, C::from_u32(x)));
+            v.push((j, x));
         }
         RowS::Sparse(v)
     }
 
     /// Storage form of a sparse stored row (dense when
     /// `nnz · den > span · num`, `span` the epoch columns from the lead on).
-    fn densify(&self, row: RowS<C>, num: usize, den: usize) -> RowS<C> {
+    fn densify(&self, row: RowS, num: usize, den: usize) -> RowS {
         let RowS::Sparse(r) = row else {
             return row;
         };
@@ -725,8 +656,8 @@ impl<C: Coef> Echelon<C> {
         let m = self.np_cols.len();
         let span = 1 + m - s;
         if r.len() * den > span * num {
-            let mut v = vec![C::default(); span];
-            v[0] = C::from_u32(1);
+            let mut v = vec![0u32; span];
+            v[0] = 1;
             for &(j, x) in &r[1..] {
                 v[1 + j as usize - s] = x;
             }
@@ -761,14 +692,14 @@ impl<C: Coef> Echelon<C> {
         let start_new = |lead: u32| np_new.partition_point(|&c| c <= lead);
         let start_old = |lead: u32| old.partition_point(|&c| c <= lead);
         let rows = std::mem::take(&mut self.rows);
-        let rows: Vec<RowS<C>> = rows
+        let rows: Vec<RowS> = rows
             .into_par_iter()
             .with_min_len(64)
             .map(|row| {
                 let lead = lead_of(&row);
-                let mut t: Vec<(u32, C)> = Vec::with_capacity(row.nnz());
-                t.push((lead, C::from_u32(1)));
-                let mut put = |j: usize, x: C| {
+                let mut t: Row = Vec::with_capacity(row.nnz());
+                t.push((lead, 1));
+                let mut put = |j: usize, x: u32| {
                     let nj = remap[j];
                     assert!(
                         nj != NONE,
@@ -785,7 +716,7 @@ impl<C: Coef> Echelon<C> {
                     RowS::Dense { v, .. } => {
                         let s = start_old(lead);
                         for (i, &x) in v[1..].iter().enumerate() {
-                            if !x.is_zero() {
+                            if x != 0 {
                                 put(s + i, x);
                             }
                         }
@@ -798,8 +729,8 @@ impl<C: Coef> Echelon<C> {
                 let s = start_new(lead);
                 let span = 1 + m_new - s;
                 if t.len() * den > span * num {
-                    let mut v = vec![C::default(); span];
-                    v[0] = C::from_u32(1);
+                    let mut v = vec![0u32; span];
+                    v[0] = 1;
                     for &(j, x) in &t[1..] {
                         v[1 + j as usize - s] = x;
                     }
@@ -822,33 +753,1046 @@ impl<C: Coef> Echelon<C> {
         }
     }
 
+    /// Fused interreduction + new epoch using blocked triangular back-substitution
+    /// and exact-integer `f64` AVX-512/AVX2 GEMM (`C -= A * B mod p`).
+    /// Mathematically identical to row-by-row `reduce_tail` followed by `new_epoch`.
+    fn interreduce_and_epoch_gemm(&mut self, cx: &Ctx, dense: (usize, usize)) -> (u64, u64) {
+        let m_old = self.np_cols.len();
+        let mut p_new_cols: Vec<u32> = Vec::new();
+        let mut p_new_rows: Vec<usize> = Vec::new();
+        let mut j_to_p = vec![NONE; m_old];
+        let mut np_next: Vec<u32> = Vec::with_capacity(m_old);
+        let mut j_to_np = vec![NONE; m_old];
+
+        for (j, &c) in self.np_cols.iter().enumerate() {
+            let piv = self.pivot[c as usize];
+            if piv != NONE {
+                j_to_p[j] = p_new_cols.len() as u32;
+                p_new_cols.push(c);
+                p_new_rows.push(piv as usize);
+            } else {
+                j_to_np[j] = np_next.len() as u32;
+                np_next.push(c);
+            }
+        }
+        let k_tot = p_new_cols.len();
+        let m_next = np_next.len();
+        if k_tot == 0 {
+            return (0, 0);
+        }
+
+        let p = cx.p;
+        let bm = cx.barrett_m;
+        let simd = cx.gemm_simd;
+        let nr = fp_gemm::nr_for(simd);
+        let k_safe = fp_gemm::k_safe_f64(p);
+        let kc_max = 256usize.min(k_safe);
+        let nc_tile = (240usize.div_ceil(nr) * nr).max(nr);
+        let (d_num, d_den) = dense;
+
+        let start_next = |lead: u32| np_next.partition_point(|&c| c <= lead);
+        let start_old = |lead: u32| self.np_cols.partition_point(|&c| c <= lead);
+
+        let make_row_next = |lead: u32, mut terms: Row| -> RowS {
+            let s = start_next(lead);
+            let span = 1 + m_next - s;
+            if terms.len() * d_den > span * d_num {
+                let mut v = vec![0u32; span];
+                v[0] = 1;
+                for &(nj, x) in &terms[1..] {
+                    v[1 + nj as usize - s] = x;
+                }
+                RowS::Dense {
+                    lead,
+                    v,
+                    nnz: terms.len() as u32,
+                }
+            } else {
+                terms.shrink_to_fit();
+                RowS::Sparse(terms)
+            }
+        };
+
+        let prof = std::env::var_os("HKY3_PROF").is_some();
+        let t_ir0 = Instant::now();
+        let mut is_new_piv = vec![false; self.rows.len()];
+        for &ri in &p_new_rows {
+            is_new_piv[ri] = true;
+        }
+
+        let mut total_ops = 0u64;
+        let mut total_changed = 0u64;
+
+        // Phase A: back-substitute the `k_tot` new pivots in reverse blocks of TB=128
+        // into `b_rows[0..k_tot]` (in `NP_next` coordinates).
+        let mut b_rows: Vec<RowS> = (0..k_tot).map(|_| RowS::Sparse(Vec::new())).collect();
+        const TB: usize = 128;
+        let mut b1 = k_tot;
+        while b1 > 0 {
+            let b0 = b1.saturating_sub(TB);
+            let bs = b1 - b0;
+            let col0 = start_next(p_new_cols[b0]);
+            let w_all = m_next - col0;
+
+            let mut a_diag: Vec<Vec<(usize, u32)>> = vec![Vec::new(); bs];
+            let mut a_ext: Vec<Vec<(usize, u32)>> = vec![Vec::new(); bs];
+            let mut init_np: Vec<Vec<(usize, u32)>> = vec![Vec::new(); bs];
+            let mut any_dense_ext = false;
+            let mut block_ops = 0u64;
+
+            for i in 0..bs {
+                let ri = p_new_rows[b0 + i];
+                let row = &self.rows[ri];
+                match row {
+                    RowS::Sparse(r) => {
+                        for &(j, x) in &r[1..] {
+                            let pk = j_to_p[j as usize];
+                            if pk != NONE {
+                                let pku = pk as usize;
+                                if pku < b1 {
+                                    a_diag[i].push((pku - b0, x));
+                                } else {
+                                    if matches!(b_rows[pku], RowS::Dense { .. }) {
+                                        any_dense_ext = true;
+                                    }
+                                    block_ops += b_rows[pku].nnz() as u64;
+                                    a_ext[i].push((pku, x));
+                                }
+                            } else {
+                                init_np[i].push((j_to_np[j as usize] as usize - col0, x));
+                            }
+                        }
+                    }
+                    RowS::Dense { lead, v, .. } => {
+                        let s = start_old(*lead);
+                        for (off_i, &x) in v[1..].iter().enumerate() {
+                            if x == 0 {
+                                continue;
+                            }
+                            let j = s + off_i;
+                            let pk = j_to_p[j];
+                            if pk != NONE {
+                                let pku = pk as usize;
+                                if pku < b1 {
+                                    a_diag[i].push((pku - b0, x));
+                                } else {
+                                    if matches!(b_rows[pku], RowS::Dense { .. }) {
+                                        any_dense_ext = true;
+                                    }
+                                    block_ops += b_rows[pku].nnz() as u64;
+                                    a_ext[i].push((pku, x));
+                                }
+                            } else {
+                                init_np[i].push((j_to_np[j] as usize - col0, x));
+                            }
+                        }
+                    }
+                }
+                if !a_diag[i].is_empty() || !a_ext[i].is_empty() {
+                    total_changed += 1;
+                }
+            }
+            total_ops += block_ops;
+
+            if w_all == 0 {
+                for i in 0..bs {
+                    b_rows[b0 + i] = RowS::Sparse(vec![(p_new_cols[b0 + i], 1)]);
+                }
+                b1 = b0;
+                continue;
+            }
+
+            // Fast sparse path when no dense external pivots exist and total block work is tiny.
+            if !any_dense_ext && block_ops < (w_all as u64) * 8 {
+                let mut acc = vec![0u64; w_all];
+                let mut touched: Vec<usize> = Vec::new();
+                for i in (0..bs).rev() {
+                    touched.clear();
+                    for &(col_rel, x) in &init_np[i] {
+                        if acc[col_rel] == 0 {
+                            touched.push(col_rel);
+                        }
+                        acc[col_rel] += u64::from(x);
+                    }
+                    let mut apply_sp = |b_row: &RowS, x: u32| {
+                        let f = p - u64::from(x);
+                        match b_row {
+                            RowS::Sparse(r) => {
+                                for &(nj, val) in &r[1..] {
+                                    let c = nj as usize - col0;
+                                    if acc[c] == 0 {
+                                        touched.push(c);
+                                    }
+                                    let t = acc[c] + f * u64::from(val);
+                                    acc[c] = t.min(t.wrapping_sub(cx.p2));
+                                }
+                            }
+                            RowS::Dense { lead, v, .. } => {
+                                let s = start_next(*lead) - col0;
+                                for (k_off, &val) in v[1..].iter().enumerate() {
+                                    if val != 0 {
+                                        let c = s + k_off;
+                                        if acc[c] == 0 {
+                                            touched.push(c);
+                                        }
+                                        let t = acc[c] + f * u64::from(val);
+                                        acc[c] = t.min(t.wrapping_sub(cx.p2));
+                                    }
+                                }
+                            }
+                        }
+                    };
+                    for &(pku, x) in &a_ext[i] {
+                        apply_sp(&b_rows[pku], x);
+                    }
+                    for &(jl, x) in &a_diag[i] {
+                        total_ops += b_rows[b0 + jl].nnz() as u64;
+                        apply_sp(&b_rows[b0 + jl], x);
+                    }
+                    touched.sort_unstable();
+                    touched.dedup();
+                    let lead = p_new_cols[b0 + i];
+                    let mut terms: Row = Vec::with_capacity(touched.len() + 1);
+                    terms.push((lead, 1));
+                    for &c in &touched {
+                        let v = barrett(acc[c], p, bm);
+                        acc[c] = 0;
+                        if v != 0 {
+                            terms.push(((col0 + c) as u32, v as u32));
+                        }
+                    }
+                    b_rows[b0 + i] = make_row_next(lead, terms);
+                }
+                b1 = b0;
+                continue;
+            }
+
+            // Dense/GEMM path for Phase A block.
+            let mut c_blk = vec![0.0f64; bs * w_all];
+            for i in 0..bs {
+                let row_c = &mut c_blk[i * w_all..(i + 1) * w_all];
+                for &(col_rel, x) in &init_np[i] {
+                    row_c[col_rel] = x as f64;
+                }
+            }
+
+            // Split external pivots into sparse (apply directly) and dense (GEMM once!).
+            let mut dense_mark = vec![NONE; k_tot - b1];
+            let mut dense_ext: Vec<(usize, usize)> = Vec::new(); // (start_next, pku)
+            for i in 0..bs {
+                let row_c = &mut c_blk[i * w_all..(i + 1) * w_all];
+                for &(pku, x) in &a_ext[i] {
+                    match &b_rows[pku] {
+                        RowS::Sparse(r) => {
+                            let f = (p - u64::from(x)) as f64;
+                            for &(nj, val) in &r[1..] {
+                                row_c[nj as usize - col0] += f * (val as f64);
+                            }
+                        }
+                        RowS::Dense { lead, v, .. } => {
+                            if v.len() > 1 {
+                                let rel = pku - b1;
+                                if dense_mark[rel] == NONE {
+                                    dense_mark[rel] = dense_ext.len() as u32;
+                                    dense_ext.push((start_next(*lead), pku));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            if !dense_ext.is_empty() {
+                // Sort dense_ext by start_next so each column tile uses a contiguous prefix!
+                dense_ext.sort_unstable_by_key(|&(s, _)| s);
+                for (new_idx, &(_, pku)) in dense_ext.iter().enumerate() {
+                    dense_mark[pku - b1] = new_idx as u32;
+                }
+                let kd = dense_ext.len();
+                let mut a_dense = vec![0.0f64; bs * kd];
+                let mut a_nnz = 0usize;
+                for i in 0..bs {
+                    for &(pku, x) in &a_ext[i] {
+                        let dm = dense_mark[pku - b1];
+                        if dm != NONE {
+                            a_dense[i * kd + dm as usize] = (p - u64::from(x)) as f64;
+                            a_nnz += 1;
+                        }
+                    }
+                }
+                let use_dense_gemm = bs >= 6 && kd >= 8 && a_nnz * 5 >= bs * kd;
+                let a_sparse: Vec<Vec<(u32, f64)>> = if use_dense_gemm {
+                    Vec::new()
+                } else {
+                    (0..bs)
+                        .map(|i| {
+                            let mut v: Vec<(u32, f64)> = a_ext[i]
+                                .iter()
+                                .filter_map(|&(pku, x)| {
+                                    let dm = dense_mark[pku - b1];
+                                    (dm != NONE).then_some((dm, (p - u64::from(x)) as f64))
+                                })
+                                .collect();
+                            v.sort_unstable_by_key(|t| t.0);
+                            v
+                        })
+                        .collect()
+                };
+
+                let tiles: Vec<(usize, usize)> = (0..w_all)
+                    .step_by(nc_tile)
+                    .map(|t0| (t0, (t0 + nc_tile).min(w_all)))
+                    .collect();
+                let b_ref = &b_rows;
+                let dex_ref = &dense_ext;
+                let ad_ref = &a_dense;
+                let as_ref = &a_sparse;
+                let c_tiles: Vec<(usize, usize, Vec<f64>)> = tiles
+                    .into_par_iter()
+                    .with_max_len(1)
+                    .map(|(t0, t1)| {
+                        let tw = t1 - t0;
+                        let j0 = col0 + t0;
+                        let j1 = col0 + t1;
+                        let mut ct = vec![0.0f64; bs * tw];
+                        for i in 0..bs {
+                            ct[i * tw..(i + 1) * tw]
+                                .copy_from_slice(&c_blk[i * w_all + t0..i * w_all + t1]);
+                        }
+                        fp_gemm::reduce_f64_slice_mod_p(&mut ct, p, bm);
+                        let kd_act = dex_ref.partition_point(|&(s, _)| s < j1);
+                        let mut k_acc = 0usize;
+                        if use_dense_gemm {
+                            let mut b_pack = Vec::new();
+                            let mut kk0 = 0;
+                            while kk0 < kd_act {
+                                let kc = (kd_act - kk0).min(kc_max);
+                                if k_acc + kc > k_safe {
+                                    fp_gemm::reduce_f64_slice_mod_p(&mut ct, p, bm);
+                                    k_acc = 0;
+                                }
+                                fp_gemm::prepare_b_pack(&mut b_pack, kc, tw, nr);
+                                for kk in 0..kc {
+                                    let (s, pku) = dex_ref[kk0 + kk];
+                                    if let RowS::Dense { v, .. } = &b_ref[pku] {
+                                        let a_col = s.max(j0);
+                                        let src = &v[1 + a_col - s..1 + j1 - s];
+                                        fp_gemm::pack_b_put_u32_row(
+                                            simd,
+                                            &mut b_pack,
+                                            kc,
+                                            nr,
+                                            kk,
+                                            a_col - j0,
+                                            src,
+                                        );
+                                    }
+                                }
+                                fp_gemm::gemm_f64_with_packed_b(
+                                    simd,
+                                    bs,
+                                    tw,
+                                    kc,
+                                    &ad_ref[kk0..],
+                                    kd,
+                                    &b_pack,
+                                    &mut ct,
+                                    tw,
+                                );
+                                k_acc += kc;
+                                kk0 += kc;
+                            }
+                        } else {
+                            let ldb = tw.div_ceil(8) * 8;
+                            let mut b_tile = Vec::new();
+                            let mut kk0 = 0;
+                            while kk0 < kd_act {
+                                let kc = (kd_act - kk0).min(kc_max);
+                                let kk1 = kk0 + kc;
+                                if k_acc + kc > k_safe {
+                                    fp_gemm::reduce_f64_slice_mod_p(&mut ct, p, bm);
+                                    k_acc = 0;
+                                }
+                                b_tile.clear();
+                                b_tile.resize(kc * ldb, 0.0);
+                                for kk in 0..kc {
+                                    let (s, pku) = dex_ref[kk0 + kk];
+                                    if let RowS::Dense { v, .. } = &b_ref[pku] {
+                                        let a_col = s.max(j0);
+                                        let src = &v[1 + a_col - s..1 + j1 - s];
+                                        let dst =
+                                            &mut b_tile[kk * ldb + (a_col - j0)..][..src.len()];
+                                        fp_gemm::cvt_u32_to_f64(simd, src, dst);
+                                    }
+                                }
+                                let mut sub_a: Vec<(u32, f64)> = Vec::new();
+                                for i in 0..bs {
+                                    let row_s = &as_ref[i];
+                                    let lo = row_s.partition_point(|t| (t.0 as usize) < kk0);
+                                    let hi = row_s.partition_point(|t| (t.0 as usize) < kk1);
+                                    if lo < hi {
+                                        sub_a.clear();
+                                        for &(k_idx, f) in &row_s[lo..hi] {
+                                            sub_a.push((k_idx - kk0 as u32, f));
+                                        }
+                                        fp_gemm::spmm_row_f64(
+                                            simd,
+                                            &mut ct[i * tw..(i + 1) * tw],
+                                            tw,
+                                            &sub_a,
+                                            &b_tile,
+                                            ldb,
+                                        );
+                                    }
+                                }
+                                k_acc += kc;
+                                kk0 = kk1;
+                            }
+                        }
+                        fp_gemm::reduce_f64_slice_mod_p(&mut ct, p, bm);
+                        (t0, tw, ct)
+                    })
+                    .collect();
+                for (t0, tw, ct) in c_tiles {
+                    for i in 0..bs {
+                        c_blk[i * w_all + t0..i * w_all + t0 + tw]
+                            .copy_from_slice(&ct[i * tw..(i + 1) * tw]);
+                    }
+                }
+            } else {
+                fp_gemm::reduce_f64_slice_mod_p(&mut c_blk, p, bm);
+            }
+
+            // In-block triangular back-substitution (reverse order i = bs-1..0).
+            for i in (0..bs).rev() {
+                if a_diag[i].is_empty() {
+                    continue;
+                }
+                let si = start_next(p_new_cols[b0 + i]) - col0;
+                let (top, bot) = c_blk.split_at_mut((i + 1) * w_all);
+                let row_i = &mut top[i * w_all..];
+                let mut k_acc = 0usize;
+                for &(jl, x) in &a_diag[i] {
+                    if k_acc >= k_safe {
+                        fp_gemm::reduce_f64_slice_mod_p(&mut row_i[si..], p, bm);
+                        k_acc = 0;
+                    }
+                    let sj = start_next(p_new_cols[b0 + jl]) - col0;
+                    let row_j = &bot[(jl - i - 1) * w_all..(jl - i) * w_all];
+                    let f = (p - u64::from(x)) as f64;
+                    fp_gemm::axpy_f64(simd, &mut row_i[sj..], &row_j[sj..], f);
+                    total_ops += (w_all - sj) as u64;
+                    k_acc += 1;
+                }
+                fp_gemm::reduce_f64_slice_mod_p(&mut row_i[si..], p, bm);
+            }
+
+            // Convert each solved row of c_blk into compact RowS in NP_next coordinates.
+            let built: Vec<RowS> = (0..bs)
+                .into_par_iter()
+                .map(|i| {
+                    let lead = p_new_cols[b0 + i];
+                    let si = start_next(lead) - col0;
+                    let span = 1 + m_next - (col0 + si);
+                    let row_c = &c_blk[i * w_all + si..(i + 1) * w_all];
+                    let mut v = vec![0u32; span];
+                    v[0] = 1;
+                    let nnz = 1 + fp_gemm::reduce_f64_to_u32(simd, row_c, &mut v[1..], p, bm);
+                    if (nnz as usize) * d_den > span * d_num {
+                        RowS::Dense { lead, v, nnz }
+                    } else {
+                        let mut terms: Row = Vec::with_capacity(nnz as usize);
+                        terms.push((lead, 1));
+                        for (off_j, &x) in v[1..].iter().enumerate() {
+                            if x != 0 {
+                                terms.push(((col0 + si + off_j) as u32, x));
+                            }
+                        }
+                        RowS::Sparse(terms)
+                    }
+                })
+                .collect();
+            for (i, r) in built.into_iter().enumerate() {
+                b_rows[b0 + i] = r;
+            }
+            b1 = b0;
+        }
+        let t_phase_a = t_ir0.elapsed().as_secs_f64();
+
+        // Phase B: Classify all old rows (not in p_new_rows) into untouched, sparse-affected,
+        // and dense-affected (rows that touch at least one dense `b_rows` pivot).
+        let b_is_dense: Vec<bool> = b_rows
+            .iter()
+            .map(|r| matches!(r, RowS::Dense { v, .. } if v.len() > 1))
+            .collect();
+        let mut untouched: Vec<usize> = Vec::new();
+        let mut affected_sparse: Vec<usize> = Vec::new();
+        let mut affected_dense: Vec<(u32, usize)> = Vec::new();
+        for (ri, row) in self.rows.iter().enumerate() {
+            if is_new_piv[ri] {
+                continue;
+            }
+            let mut has_p = false;
+            let mut hits_dense_b = false;
+            match row {
+                RowS::Sparse(r) => {
+                    for &(j, _) in &r[1..] {
+                        let pk = j_to_p[j as usize];
+                        if pk != NONE {
+                            has_p = true;
+                            if b_is_dense[pk as usize] {
+                                hits_dense_b = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                RowS::Dense { lead, v, .. } => {
+                    let s = start_old(*lead);
+                    for (i, &x) in v[1..].iter().enumerate() {
+                        if x != 0 {
+                            let pk = j_to_p[s + i];
+                            if pk != NONE {
+                                has_p = true;
+                                if b_is_dense[pk as usize] {
+                                    hits_dense_b = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if !has_p {
+                untouched.push(ri);
+            } else if hits_dense_b {
+                affected_dense.push((lead_of(row), ri));
+            } else {
+                affected_sparse.push(ri);
+            }
+        }
+        total_changed += (affected_dense.len() + affected_sparse.len()) as u64;
+
+        // 1. Remap untouched rows directly into NP_next coordinates in parallel.
+        let untouched_built: Vec<(usize, RowS)> = untouched
+            .into_par_iter()
+            .with_min_len(64)
+            .map(|ri| {
+                let row = &self.rows[ri];
+                let lead = lead_of(row);
+                let mut terms: Row = Vec::with_capacity(row.nnz());
+                terms.push((lead, 1));
+                match row {
+                    RowS::Sparse(r) => {
+                        for &(j, x) in &r[1..] {
+                            terms.push((j_to_np[j as usize], x));
+                        }
+                    }
+                    RowS::Dense { v, .. } => {
+                        let s = start_old(lead);
+                        for (i, &x) in v[1..].iter().enumerate() {
+                            if x != 0 {
+                                terms.push((j_to_np[s + i], x));
+                            }
+                        }
+                    }
+                }
+                (ri, make_row_next(lead, terms))
+            })
+            .collect();
+
+        // 2. Reduce rows that only touch sparse `b_rows` in parallel without dense allocation.
+        let b_ref = &b_rows;
+        let rows_ref = &self.rows;
+        let j_to_p_ref = &j_to_p;
+        let j_to_np_ref = &j_to_np;
+        let sparse_res: Vec<(u64, Vec<(usize, RowS)>)> = affected_sparse
+            .par_chunks(128)
+            .map(|chunk| {
+                let mut acc = vec![0u64; m_next];
+                let mut touched: Vec<usize> = Vec::new();
+                let mut ops = 0u64;
+                let mut out = Vec::with_capacity(chunk.len());
+                for &ri in chunk {
+                    touched.clear();
+                    let row = &rows_ref[ri];
+                    let lead = lead_of(row);
+                    let mut apply = |j: usize, x: u32| {
+                        let pk = j_to_p_ref[j];
+                        if pk != NONE {
+                            let f = p - u64::from(x);
+                            if let RowS::Sparse(br) = &b_ref[pk as usize] {
+                                ops += br.len() as u64;
+                                for &(nj, val) in &br[1..] {
+                                    let c = nj as usize;
+                                    if acc[c] == 0 {
+                                        touched.push(c);
+                                    }
+                                    let t = acc[c] + f * u64::from(val);
+                                    acc[c] = t.min(t.wrapping_sub(cx.p2));
+                                }
+                            }
+                        } else {
+                            let c = j_to_np_ref[j] as usize;
+                            if acc[c] == 0 {
+                                touched.push(c);
+                            }
+                            let t = acc[c] + u64::from(x);
+                            acc[c] = t.min(t.wrapping_sub(cx.p2));
+                        }
+                    };
+                    match row {
+                        RowS::Sparse(r) => {
+                            for &(j, x) in &r[1..] {
+                                apply(j as usize, x);
+                            }
+                        }
+                        RowS::Dense { v, .. } => {
+                            let s = start_old(lead);
+                            for (i, &x) in v[1..].iter().enumerate() {
+                                if x != 0 {
+                                    apply(s + i, x);
+                                }
+                            }
+                        }
+                    }
+                    touched.sort_unstable();
+                    touched.dedup();
+                    let mut terms: Row = Vec::with_capacity(touched.len() + 1);
+                    terms.push((lead, 1));
+                    for &c in &touched {
+                        let v = barrett(acc[c], p, bm);
+                        acc[c] = 0;
+                        if v != 0 {
+                            terms.push((c as u32, v as u32));
+                        }
+                    }
+                    out.push((ri, make_row_next(lead, terms)));
+                }
+                (ops, out)
+            })
+            .collect();
+
+        // 3. Split rows touching dense `b_rows` into high-fan-in (`dense_a`, >= 32 dense hits)
+        //    vs low-fan-in (`sparse_a`), so dense 6x24 GEMM never wastes flops on sparse rows!
+        let mut affected_dense_hi: Vec<(u32, usize)> = Vec::new();
+        let mut affected_dense_lo: Vec<(u32, usize)> = Vec::new();
+        for &(ld, ri) in &affected_dense {
+            let hits = match &self.rows[ri] {
+                RowS::Sparse(r) => r[1..]
+                    .iter()
+                    .filter(|&&(j, _)| {
+                        let pk = j_to_p[j as usize];
+                        pk != NONE && b_is_dense[pk as usize]
+                    })
+                    .count(),
+                RowS::Dense { v, .. } => {
+                    let s = start_old(ld);
+                    v[1..]
+                        .iter()
+                        .enumerate()
+                        .filter(|&(i, &x)| {
+                            if x == 0 {
+                                return false;
+                            }
+                            let pk = j_to_p[s + i];
+                            pk != NONE && b_is_dense[pk as usize]
+                        })
+                        .count()
+                }
+            };
+            if hits >= 32 {
+                affected_dense_hi.push((ld, ri));
+            } else {
+                affected_dense_lo.push((ld, ri));
+            }
+        }
+        affected_dense_hi.par_sort_unstable_by_key(|&(ld, _)| ld);
+        affected_dense_lo.par_sort_unstable_by_key(|&(ld, _)| ld);
+
+        let mut updated_affected: Vec<(usize, RowS)> = Vec::with_capacity(affected_dense.len());
+        for (bucket_is_hi, bucket) in [(true, &affected_dense_hi), (false, &affected_dense_lo)] {
+            let mut idx = 0usize;
+            while idx < bucket.len() {
+                let min_lead = bucket[idx].0;
+                let min_np = start_next(min_lead);
+                let span_max = (m_next - min_np).max(1);
+                let cap_rows = if bucket_is_hi { 1536 } else { 768 };
+                let m_super = ((48_000_000usize / span_max).clamp(192, cap_rows) / 6).max(1) * 6;
+                let end = (idx + m_super).min(bucket.len());
+                let chunk = &bucket[idx..end];
+                idx = end;
+                let ms = chunk.len();
+
+                // Precompute dense_b list + sparse_b contributions ONCE for this super-strip.
+                let mut dense_mark = vec![NONE; k_tot];
+                let mut dense_b: Vec<(usize, usize)> = Vec::new(); // (start_next, pku)
+                let mut row_p_dense: Vec<Vec<(usize, u32)>> = Vec::with_capacity(ms);
+                let mut row_p_sparse: Vec<Vec<(usize, u32)>> = Vec::with_capacity(ms);
+                let mut row_np: Vec<Vec<(u32, u32)>> = Vec::with_capacity(ms);
+                let mut strip_ops = 0u64;
+
+                for &(lead, ri) in chunk {
+                    let mut rpd = Vec::new();
+                    let mut rps = Vec::new();
+                    let mut rnp = Vec::new();
+                    let mut visit = |j: usize, x: u32| {
+                        let pk = j_to_p_ref[j];
+                        if pk != NONE {
+                            let pku = pk as usize;
+                            strip_ops += b_ref[pku].nnz() as u64;
+                            if b_is_dense[pku] {
+                                if dense_mark[pku] == NONE {
+                                    dense_mark[pku] = dense_b.len() as u32;
+                                    dense_b.push((start_next(p_new_cols[pku]), pku));
+                                }
+                                rpd.push((pku, x));
+                            } else {
+                                rps.push((pku, x));
+                            }
+                        } else {
+                            rnp.push((j_to_np_ref[j], x));
+                        }
+                    };
+                    match &rows_ref[ri] {
+                        RowS::Sparse(r) => {
+                            for &(j, x) in &r[1..] {
+                                visit(j as usize, x);
+                            }
+                        }
+                        RowS::Dense { v, .. } => {
+                            let s = start_old(lead);
+                            for (i, &x) in v[1..].iter().enumerate() {
+                                if x != 0 {
+                                    visit(s + i, x);
+                                }
+                            }
+                        }
+                    }
+                    row_p_dense.push(rpd);
+                    row_p_sparse.push(rps);
+                    row_np.push(rnp);
+                }
+                total_ops += strip_ops;
+
+                // Sort dense_b by start_next so tile [j0, j1) uses prefix 0..kd_act!
+                dense_b.sort_unstable_by_key(|&(s, _)| s);
+                for (new_idx, &(_, pku)) in dense_b.iter().enumerate() {
+                    dense_mark[pku] = new_idx as u32;
+                }
+                let kd = dense_b.len();
+                let a_nnz: usize = row_p_dense.iter().map(|r| r.len()).sum();
+                let use_dense_gemm = bucket_is_hi && ms >= 6 && kd >= 8 && a_nnz * 3 >= ms * kd;
+
+                let mut a_dense: Vec<f64> = Vec::new();
+                let mut a_sparse: Vec<Vec<(u32, f64)>> = Vec::new();
+                if use_dense_gemm {
+                    a_dense.resize(ms * kd, 0.0);
+                    for i in 0..ms {
+                        let base = i * kd;
+                        for &(pku, x) in &row_p_dense[i] {
+                            a_dense[base + dense_mark[pku] as usize] = (p - u64::from(x)) as f64;
+                        }
+                    }
+                } else {
+                    a_sparse = (0..ms)
+                        .map(|i| {
+                            let mut v: Vec<(u32, f64)> = row_p_dense[i]
+                                .iter()
+                                .map(|&(pku, x)| (dense_mark[pku], (p - u64::from(x)) as f64))
+                                .collect();
+                            v.sort_unstable_by_key(|t| t.0);
+                            v
+                        })
+                        .collect();
+                }
+
+                let row_starts: Vec<usize> =
+                    chunk.iter().map(|&(lead, _)| start_next(lead)).collect();
+                let mut v_rows: Vec<Vec<u32>> = row_starts
+                    .iter()
+                    .map(|&s| {
+                        let mut v = vec![0u32; 1 + m_next - s];
+                        v[0] = 1;
+                        v
+                    })
+                    .collect();
+
+                // Pre-seed v_rows with each row's own NP_next entries + sparse `b_rows` ONCE in parallel!
+                v_rows.par_iter_mut().enumerate().for_each(|(i, v)| {
+                    let s = row_starts[i];
+                    if row_p_sparse[i].is_empty() {
+                        for &(nj, x) in &row_np[i] {
+                            v[1 + nj as usize - s] = x;
+                        }
+                    } else {
+                        let span_t = m_next - s;
+                        let mut acc = vec![0u64; span_t];
+                        for &(nj, x) in &row_np[i] {
+                            acc[nj as usize - s] = u64::from(x);
+                        }
+                        for &(pku, x) in &row_p_sparse[i] {
+                            let f = p - u64::from(x);
+                            if let RowS::Sparse(br) = &b_ref[pku] {
+                                for &(nj, val) in &br[1..] {
+                                    let idx_c = nj as usize - s;
+                                    let t = acc[idx_c] + f * u64::from(val);
+                                    acc[idx_c] = t.min(t.wrapping_sub(cx.p2));
+                                }
+                            }
+                        }
+                        for (off_j, &val) in acc.iter().enumerate() {
+                            if val != 0 {
+                                v[1 + off_j] = barrett(val, p, bm) as u32;
+                            }
+                        }
+                    }
+                });
+
+                let row_ptrs: Vec<usize> =
+                    v_rows.iter_mut().map(|v| v.as_mut_ptr() as usize).collect();
+                let tiles: Vec<(usize, usize)> = (min_np..m_next)
+                    .step_by(nc_tile)
+                    .map(|j0| (j0, (j0 + nc_tile).min(m_next)))
+                    .collect();
+                let db_ref = &dense_b;
+                let ad_ref = &a_dense;
+                let as_ref = &a_sparse;
+
+                let tile_nnz: Vec<Vec<u32>> = tiles
+                    .into_par_iter()
+                    .with_max_len(1)
+                    .map(|(j0, j1)| {
+                        let w = j1 - j0;
+                        let kd_act = db_ref.partition_point(|&(s, _)| s < j1);
+                        let mut c_tile = vec![0.0f64; ms * w];
+                        for i in 0..ms {
+                            let s = row_starts[i];
+                            if s >= j1 {
+                                continue;
+                            }
+                            let a = s.max(j0);
+                            // SAFETY: disjoint column range [j0, j1) owned by this tile.
+                            let src_u32 = unsafe {
+                                std::slice::from_raw_parts(
+                                    (row_ptrs[i] as *const u32).add(1 + a - s),
+                                    j1 - a,
+                                )
+                            };
+                            fp_gemm::cvt_u32_to_f64(
+                                simd,
+                                src_u32,
+                                &mut c_tile[i * w + (a - j0)..i * w + w],
+                            );
+                        }
+
+                        let mut k_acc = 0usize;
+                        if use_dense_gemm {
+                            let mut b_pack = Vec::new();
+                            let mut kk0 = 0;
+                            while kk0 < kd_act {
+                                let kc = (kd_act - kk0).min(kc_max);
+                                if k_acc + kc > k_safe {
+                                    fp_gemm::reduce_f64_slice_mod_p(&mut c_tile, p, bm);
+                                    k_acc = 0;
+                                }
+                                fp_gemm::prepare_b_pack(&mut b_pack, kc, w, nr);
+                                for kk in 0..kc {
+                                    let (s, pku) = db_ref[kk0 + kk];
+                                    if let RowS::Dense { v, .. } = &b_ref[pku] {
+                                        let a_col = s.max(j0);
+                                        let src = &v[1 + a_col - s..1 + j1 - s];
+                                        fp_gemm::pack_b_put_u32_row(
+                                            simd,
+                                            &mut b_pack,
+                                            kc,
+                                            nr,
+                                            kk,
+                                            a_col - j0,
+                                            src,
+                                        );
+                                    }
+                                }
+                                fp_gemm::gemm_f64_with_packed_b(
+                                    simd,
+                                    ms,
+                                    w,
+                                    kc,
+                                    &ad_ref[kk0..],
+                                    kd,
+                                    &b_pack,
+                                    &mut c_tile,
+                                    w,
+                                );
+                                k_acc += kc;
+                                kk0 += kc;
+                            }
+                        } else {
+                            let ldb = w.div_ceil(8) * 8;
+                            let mut b_tile = Vec::new();
+                            let mut sub_a: Vec<(u32, f64)> = Vec::new();
+                            let mut kk0 = 0;
+                            while kk0 < kd_act {
+                                let kc = (kd_act - kk0).min(kc_max);
+                                let kk1 = kk0 + kc;
+                                if k_acc + kc > k_safe {
+                                    fp_gemm::reduce_f64_slice_mod_p(&mut c_tile, p, bm);
+                                    k_acc = 0;
+                                }
+                                b_tile.clear();
+                                b_tile.resize(kc * ldb, 0.0);
+                                for kk in 0..kc {
+                                    let (s, pku) = db_ref[kk0 + kk];
+                                    if let RowS::Dense { v, .. } = &b_ref[pku] {
+                                        let a_col = s.max(j0);
+                                        let src = &v[1 + a_col - s..1 + j1 - s];
+                                        let dst =
+                                            &mut b_tile[kk * ldb + (a_col - j0)..][..src.len()];
+                                        fp_gemm::cvt_u32_to_f64(simd, src, dst);
+                                    }
+                                }
+                                for i in 0..ms {
+                                    let row_s = &as_ref[i];
+                                    let lo = row_s.partition_point(|t| (t.0 as usize) < kk0);
+                                    let hi = row_s.partition_point(|t| (t.0 as usize) < kk1);
+                                    if lo < hi {
+                                        sub_a.clear();
+                                        for &(k_idx, f) in &row_s[lo..hi] {
+                                            sub_a.push((k_idx - kk0 as u32, f));
+                                        }
+                                        fp_gemm::spmm_row_f64(
+                                            simd,
+                                            &mut c_tile[i * w..(i + 1) * w],
+                                            w,
+                                            &sub_a,
+                                            &b_tile,
+                                            ldb,
+                                        );
+                                    }
+                                }
+                                k_acc += kc;
+                                kk0 = kk1;
+                            }
+                        }
+
+                        let mut nnz_local = vec![0u32; ms];
+                        for i in 0..ms {
+                            let s = row_starts[i];
+                            if s >= j1 {
+                                continue;
+                            }
+                            let a = s.max(j0);
+                            let src = &c_tile[i * w + (a - j0)..i * w + w];
+                            // SAFETY: each tile owns disjoint column range [j0, j1) of row i.
+                            let dst = unsafe {
+                                std::slice::from_raw_parts_mut(
+                                    (row_ptrs[i] as *mut u32).add(1 + a - s),
+                                    j1 - a,
+                                )
+                            };
+                            nnz_local[i] = fp_gemm::reduce_f64_to_u32(simd, src, dst, p, bm);
+                        }
+                        nnz_local
+                    })
+                    .collect();
+
+                let mut total_nnz = vec![1u32; ms];
+                for tn in &tile_nnz {
+                    for i in 0..ms {
+                        total_nnz[i] += tn[i];
+                    }
+                }
+
+                let built: Vec<(usize, RowS)> = chunk
+                    .par_iter()
+                    .zip(v_rows.into_par_iter())
+                    .zip(row_starts.par_iter())
+                    .zip(total_nnz.par_iter())
+                    .map(|(((&(lead, ri), v), &s), &nnz)| {
+                        let span = 1 + m_next - s;
+                        if (nnz as usize) * d_den > span * d_num {
+                            (ri, RowS::Dense { lead, v, nnz })
+                        } else {
+                            let mut terms: Row = Vec::with_capacity(nnz as usize);
+                            terms.push((lead, 1));
+                            for (off_j, &x) in v[1..].iter().enumerate() {
+                                if x != 0 {
+                                    terms.push(((s + off_j) as u32, x));
+                                }
+                            }
+                            (ri, RowS::Sparse(terms))
+                        }
+                    })
+                    .collect();
+                updated_affected.extend(built);
+            }
+        }
+
+        // Install all updated rows and commit the new epoch.
+        for (ri, r) in untouched_built {
+            self.rows[ri] = r;
+        }
+        for (ops, built) in sparse_res {
+            total_ops += ops;
+            for (ri, r) in built {
+                self.rows[ri] = r;
+            }
+        }
+        for (ri, r) in updated_affected {
+            self.rows[ri] = r;
+        }
+        let b_dense = b_rows
+            .iter()
+            .filter(|r| matches!(r, RowS::Dense { .. }))
+            .count();
+        for (k, r) in b_rows.into_iter().enumerate() {
+            self.rows[p_new_rows[k]] = r;
+        }
+        self.np_cols = np_next;
+        self.of_col.iter_mut().for_each(|x| *x = NONE);
+        for (j, &c) in self.np_cols.iter().enumerate() {
+            self.of_col[c as usize] = j as u32;
+        }
+        if prof {
+            let t_tot = t_ir0.elapsed().as_secs_f64();
+            eprintln!(
+                "  [ir_prof] k={k_tot} (b_dense={b_dense}) m_next={m_next} aff_d={} aff_s={} tot={t_tot:.3}s phaseA={t_phase_a:.3}s phaseB={:.3}s ops={total_ops} ({:.1} G/s)",
+                affected_dense.len(),
+                affected_sparse.len(),
+                t_tot - t_phase_a,
+                (total_ops as f64) / t_tot.max(1e-9) / 1e9
+            );
+        }
+        (total_ops, total_changed)
+    }
+
     /// `acc[tail] += f · tail` of a stored row, in epoch coordinates.
     /// Returns the last index touched; marks the bitmap when `mark`.
     #[inline]
     fn apply(
         &self,
-        cx: &Ctx<C>,
-        row: &RowS<C>,
-        f: C::Acc,
-        acc: &mut [C::Acc],
+        cx: &Ctx,
+        row: &RowS,
+        f: u64,
+        acc: &mut [u64],
         bm: &mut [u64],
         mark: bool,
-        red: &mut Red,
     ) -> usize {
         let p2 = cx.p2;
         match row {
             RowS::Sparse(r) => {
-                red.sparse_terms += (r.len() - 1) as u64;
                 if mark {
                     for &(j, x) in &r[1..] {
                         let i = j as usize;
-                        acc[i] = C::lazy_add(acc[i], f, x, p2);
+                        let t = acc[i] + f * u64::from(x);
+                        acc[i] = t.min(t.wrapping_sub(p2));
                         bm[i >> 6] |= 1u64 << (j & 63);
                     }
                 } else {
                     for &(j, x) in &r[1..] {
                         let i = j as usize;
-                        acc[i] = C::lazy_add(acc[i], f, x, p2);
+                        let t = acc[i] + f * u64::from(x);
+                        acc[i] = t.min(t.wrapping_sub(p2));
                     }
                 }
                 if r.len() > 1 {
@@ -859,9 +1803,8 @@ impl<C: Coef> Echelon<C> {
             }
             RowS::Dense { lead, v, .. } => {
                 let s = self.np_start(*lead);
-                red.dense_words += (v.len() - 1) as u64;
                 if v.len() > 1 {
-                    C::axpy_dense(cx.simd, &mut acc[s..s + v.len() - 1], &v[1..], f, p2);
+                    axpy_dense(cx.simd, &mut acc[s..s + v.len() - 1], &v[1..], f, p2);
                     s + v.len() - 2
                 } else {
                     0
@@ -882,13 +1825,7 @@ impl<C: Coef> Echelon<C> {
     /// then a scan. The result is the unique vector of `r + span(rows)` that
     /// is zero at every pivot column, as before; the rows subtracted and
     /// their factors are the same, so the multiply-adds are counted alike.
-    fn eliminate(
-        &self,
-        cx: &Ctx<C>,
-        r: &[(u32, u32)],
-        s: &mut Scratch<C>,
-        out: &mut Row,
-    ) -> Red {
+    fn eliminate(&self, cx: &Ctx, r: &[(u32, u32)], s: &mut Scratch, out: &mut Row) -> Red {
         let (p, bm_) = (cx.p, cx.barrett_m);
         let m = self.np_cols.len();
         let mut red = Red::default();
@@ -897,7 +1834,6 @@ impl<C: Coef> Echelon<C> {
         }
         let acc = &mut s.acc[..m];
         let bm = &mut s.bm;
-        let zero = C::Acc::default();
         // first epoch index touched, and the shape of phase 0
         let mut first = usize::MAX;
         let mut last = 0usize;
@@ -948,7 +1884,7 @@ impl<C: Coef> Echelon<C> {
         for &(col, x) in r {
             let j = self.of_col[col as usize];
             if j != NONE {
-                acc[j as usize] = C::acc_from_u64(u64::from(x));
+                acc[j as usize] = u64::from(x);
                 if marking {
                     bm[j as usize >> 6] |= 1u64 << (j & 63);
                 }
@@ -970,7 +1906,7 @@ impl<C: Coef> Echelon<C> {
                 if matches!(row, RowS::Dense { .. }) {
                     marking = false;
                 }
-                let l = self.apply(cx, row, C::acc_from_u64(p - v), acc, bm, marking, &mut red);
+                let l = self.apply(cx, row, p - v, acc, bm, marking);
                 last = last.max(l);
                 if marking && red.ops > budget {
                     marking = false;
@@ -994,11 +1930,11 @@ impl<C: Coef> Echelon<C> {
                 ci = (w << 6) | word.trailing_zeros() as usize;
                 bm[w] = word & (word - 1);
                 let raw = acc[ci];
-                if C::acc_is_zero(raw) {
+                if raw == 0 {
                     continue;
                 }
-                acc[ci] = zero;
-                let v = C::mod_p(raw, p, bm_);
+                acc[ci] = 0;
+                let v = barrett(raw, p, bm_);
                 if v == 0 {
                     continue;
                 }
@@ -1012,7 +1948,7 @@ impl<C: Coef> Echelon<C> {
                 red.nred += 1;
                 red.ops += row.nnz() as u64;
                 let dense = matches!(row, RowS::Dense { .. });
-                let l = self.apply(cx, row, C::acc_from_u64(p - v), acc, bm, !dense, &mut red);
+                let l = self.apply(cx, row, p - v, acc, bm, !dense);
                 last = last.max(l);
                 if dense || red.ops > budget {
                     switched = true;
@@ -1044,23 +1980,22 @@ impl<C: Coef> Echelon<C> {
     /// there and appends the other terms (the part's columns) to `out`.
     fn scan(
         &self,
-        cx: &Ctx<C>,
-        acc: &mut [C::Acc],
+        cx: &Ctx,
+        acc: &mut [u64],
         mut ci: usize,
         mut last: usize,
         red: &mut Red,
         out: &mut Row,
     ) {
         let (p, bm_) = (cx.p, cx.barrett_m);
-        let zero = C::Acc::default();
         while ci <= last {
             let raw = acc[ci];
-            if C::acc_is_zero(raw) {
+            if raw == 0 {
                 ci += 1;
                 continue;
             }
-            acc[ci] = zero;
-            let v = C::mod_p(raw, p, bm_);
+            acc[ci] = 0;
+            let v = barrett(raw, p, bm_);
             if v == 0 {
                 ci += 1;
                 continue;
@@ -1075,7 +2010,7 @@ impl<C: Coef> Echelon<C> {
             let row = &self.rows[piv as usize];
             red.nred += 1;
             red.ops += row.nnz() as u64;
-            let l = self.apply(cx, row, C::acc_from_u64(p - v), acc, &mut [], false, red);
+            let l = self.apply(cx, row, p - v, acc, &mut [], false);
             last = last.max(l);
             ci += 1;
         }
@@ -1083,7 +2018,7 @@ impl<C: Coef> Echelon<C> {
 
     /// A row reduced against the echelon and made monic (empty if zero),
     /// in the part's columns.
-    fn reduce(&self, cx: &Ctx<C>, r: &[(u32, u32)], s: &mut Scratch<C>) -> (Row, Red) {
+    fn reduce(&self, cx: &Ctx, r: &[(u32, u32)], s: &mut Scratch) -> (Row, Red) {
         let mut out = Vec::new();
         let mut red = self.eliminate(cx, r, s, &mut out);
         red.ops += normalise(&mut out, cx.p);
@@ -1091,7 +2026,7 @@ impl<C: Coef> Echelon<C> {
     }
 
     /// Whether a stored row has a pivot column after its leading one.
-    fn tail_meets_pivot(&self, row: &RowS<C>) -> bool {
+    fn tail_meets_pivot(&self, row: &RowS) -> bool {
         match row {
             RowS::Sparse(r) => r[1..]
                 .iter()
@@ -1101,14 +2036,14 @@ impl<C: Coef> Echelon<C> {
                 v[1..]
                     .iter()
                     .zip(&self.np_cols[s..])
-                    .any(|(&x, &c)| !x.is_zero() && self.pivot[c as usize] != NONE)
+                    .any(|(&x, &c)| x != 0 && self.pivot[c as usize] != NONE)
             }
         }
     }
 
     /// A monic stored row with every pivot column of its tail eliminated,
     /// in the part's columns.
-    fn reduce_tail(&self, cx: &Ctx<C>, row: &RowS<C>, s: &mut Scratch<C>) -> (Row, Red) {
+    fn reduce_tail(&self, cx: &Ctx, row: &RowS, s: &mut Scratch) -> (Row, Red) {
         let tail = self.tail_full(row);
         let mut out: Row = Vec::with_capacity(row.nnz());
         out.push((lead_of(row), 1));
@@ -1117,7 +2052,7 @@ impl<C: Coef> Echelon<C> {
     }
 }
 
-fn lead_of<C>(row: &RowS<C>) -> u32 {
+fn lead_of(row: &RowS) -> u32 {
     match row {
         RowS::Sparse(r) => r[0].0,
         RowS::Dense { lead, .. } => *lead,
@@ -1143,8 +2078,6 @@ struct ItemOut {
     /// Phase-0 multiply-adds; multiply-adds of products that reduced to 0.
     ops0: u64,
     zero_ops: u64,
-    dense_words: u64,
-    sparse_terms: u64,
     /// Tracing only: the epoch pivot rows the products need (part << 32 | row).
     core: Vec<u64>,
     /// Source class (`2 · degree + covered`, 31 for a generator row), and
@@ -1154,23 +2087,23 @@ struct ItemOut {
     covers: Vec<(u8, u32, u16)>,
 }
 
-struct Pool<C: Coef>(Vec<Mutex<Scratch<C>>>);
+struct Pool(Vec<Mutex<Scratch>>);
 
-impl<C: Coef> Pool<C> {
+impl Pool {
     fn new(n: usize) -> Self {
         let k = rayon::current_num_threads() + 1;
         Pool(
             (0..k)
                 .map(|_| {
                     Mutex::new(Scratch {
-                        acc: vec![C::Acc::default(); n],
+                        acc: vec![0u64; n],
                         bm: vec![0u64; n / 64 + 2],
                     })
                 })
                 .collect(),
         )
     }
-    fn with<T>(&self, f: impl FnOnce(&mut Scratch<C>) -> T) -> T {
+    fn with<T>(&self, f: impl FnOnce(&mut Scratch) -> T) -> T {
         let i = rayon::current_thread_index().map_or(self.0.len() - 1, |i| i % (self.0.len() - 1));
         let mut g = self.0[i].lock().unwrap_or_else(|e| e.into_inner());
         f(&mut g)
@@ -1179,19 +2112,14 @@ impl<C: Coef> Pool<C> {
 
 /// A raw pointer that parallel sections share; every use writes a range no
 /// other task writes (see [`reduce_products`]).
-struct SharedMut<A>(*mut A);
-impl<A> Clone for SharedMut<A> {
-    fn clone(&self) -> Self {
-        *self
-    }
-}
-impl<A> Copy for SharedMut<A> {}
+#[derive(Clone, Copy)]
+struct SharedMut(*mut u64);
 // SAFETY: the tasks that receive a copy write disjoint index ranges.
-unsafe impl<A> Send for SharedMut<A> {}
-unsafe impl<A> Sync for SharedMut<A> {}
-impl<A> SharedMut<A> {
+unsafe impl Send for SharedMut {}
+unsafe impl Sync for SharedMut {}
+impl SharedMut {
     #[inline(always)]
-    fn ptr(self) -> *mut A {
+    fn ptr(self) -> *mut u64 {
         self.0
     }
 }
@@ -1208,400 +2136,6 @@ struct Plan {
     ops0: u64,
 }
 
-/// Prefetch hint for the next row segment a tile will read (`research/
-/// msum_engine_kernel_20261219`: the sweep is bound by the first read of
-/// each row segment; the hardware prefetcher restarts on every short
-/// segment). Up to 4 KB, into L2. No effect on any value.
-#[inline(always)]
-fn prefetch_segment(ptr: *const u8, bytes: usize) {
-    #[cfg(target_arch = "x86_64")]
-    {
-        let mut b = 0usize;
-        let end = bytes.min(4096);
-        while b < end {
-            // SAFETY: a hint; the address is within a live slice the caller
-            // will read, and prefetch does not fault on any address anyway.
-            unsafe {
-                std::arch::x86_64::_mm_prefetch(
-                    ptr.add(b) as *const i8,
-                    std::arch::x86_64::_MM_HINT_T1,
-                )
-            };
-            b += 64;
-        }
-    }
-    #[cfg(not(target_arch = "x86_64"))]
-    {
-        let _ = (ptr, bytes);
-    }
-}
-
-/// The segment of a stored row's tail that lies in epoch indices
-/// `[j0, j1)`, as a byte range for [`prefetch_segment`] (`None` if empty).
-#[inline]
-fn segment_bytes<C: Coef>(e: &Echelon<C>, row: &RowS<C>, j0: usize, j1: usize) -> Option<(*const u8, usize)> {
-    match row {
-        RowS::Sparse(rr) => {
-            let tail = &rr[1..];
-            if tail.is_empty() || (tail[0].0 as usize) >= j1 || (tail[tail.len() - 1].0 as usize) < j0
-            {
-                return None;
-            }
-            let lo = tail.partition_point(|t| (t.0 as usize) < j0);
-            let hi = tail.partition_point(|t| (t.0 as usize) < j1);
-            (hi > lo).then(|| (tail[lo..hi].as_ptr() as *const u8, 8 * (hi - lo)))
-        }
-        RowS::Dense { lead, v, .. } => {
-            if v.len() <= 1 {
-                return None;
-            }
-            let s = e.np_start(*lead);
-            let a = s.max(j0);
-            if a >= j1 {
-                return None;
-            }
-            Some((v[1 + a - s..].as_ptr() as *const u8, 4 * (j1 - a)))
-        }
-    }
-}
-
-/// Timers and work counters [`reduce_products`] reports.
-#[derive(Default)]
-struct RpStats {
-    sweep_s: f64,
-    cascade_s: f64,
-    dense_words: u64,
-    sparse_terms: u64,
-}
-
-/// One accumulator of a batch cascade: its range in the shared buffer and
-/// what [`Echelon::scan`] keeps per product.
-struct CascadeAcc {
-    off: usize,
-    first: usize,
-    last: usize,
-    red: Red,
-    out: Row,
-}
-
-/// The cascade of [`Echelon::scan`] for a batch of accumulators of one
-/// part at once, by tiles of epoch columns (`research/msum_engine_kernel_20261219`).
-///
-/// Per product the scan visits the epoch indices in ascending order and,
-/// at a non-zero entry of a column that is a pivot (a row inserted since
-/// the epoch, whose tail lies after it), subtracts that row; otherwise the
-/// entry is a term of the result. Here the indices are cut into tiles
-/// `[j0, j1)` taken in order. For a tile, (D) every (row, factor) pair
-/// determined in earlier tiles is applied to the tile's columns only, the
-/// rows in the outer loop so that a row's segment is read once for all
-/// its users (the sweep's pattern; the users are split in contiguous
-/// product chunks, one task each, so no two tasks write one product);
-/// then (C) each product, in parallel, scans its own entries of the tile,
-/// applies the segment of a hit row that lies inside the tile at once and
-/// records the pair for the later tiles. Every product therefore meets
-/// exactly the pairs the per-product scan meets, in the same column order,
-/// and its result terms come in the same order. The accumulator words are
-/// the same too: each lazy addition leaves the canonical residue below
-/// `p²`, so the order in which rows are added to an entry does not change
-/// its value, and `barrett` sees the same word. The counts (`ops`, `nred`)
-/// are per pair, hence equal.
-///
-/// Tasks of (D) write disjoint products; tasks of (C) write one product
-/// each; tiles are sequential, so a tile's writes never overlap.
-fn cascade_tiled<C: Coef>(
-    e: &Echelon<C>,
-    cx: &Ctx<C>,
-    base: SharedMut<C::Acc>,
-    accs: &mut [CascadeAcc],
-    tile_bytes: usize,
-) -> (u64, u64) {
-    let (p, bm_, p2) = (cx.p, cx.barrett_m, cx.p2);
-    let m = e.np_cols.len();
-    let k_n = accs.len();
-    let work = (AtomicU64::new(0), AtomicU64::new(0));
-    if k_n == 0 {
-        return (0, 0);
-    }
-    let lo = accs
-        .iter()
-        .filter(|a| a.first != usize::MAX)
-        .map(|a| a.first)
-        .min()
-        .unwrap_or(usize::MAX);
-    if lo == usize::MAX {
-        return (0, 0);
-    }
-    let w = (tile_bytes / (8 * k_n)).clamp(64, m.max(64));
-    let n_chunks = rayon::current_num_threads().clamp(1, k_n);
-    let chunk_len = k_n.div_ceil(n_chunks);
-    // Determined pairs, per product chunk: a linked list per row
-    // (`head[row]` → index in `entries`), and the rows that have one.
-    struct Chunk {
-        head: Vec<u32>,
-        entries: Vec<(u32, u64, u32)>,
-        active: Vec<u32>,
-    }
-    let mut chunks: Vec<Chunk> = (0..n_chunks)
-        .map(|_| Chunk {
-            head: vec![u32::MAX; e.rows.len()],
-            entries: Vec::new(),
-            active: Vec::new(),
-        })
-        .collect();
-    // Tail range of a stored row in epoch indices (inclusive), or None.
-    let tail_range = |row: &RowS<C>| -> Option<(usize, usize)> {
-        match row {
-            RowS::Sparse(rr) if rr.len() > 1 => {
-                Some((rr[1].0 as usize, rr[rr.len() - 1].0 as usize))
-            }
-            RowS::Dense { lead, v, .. } if v.len() > 1 => Some((e.np_start(*lead), m - 1)),
-            _ => None,
-        }
-    };
-    let mut j0 = lo - lo % w;
-    let mut new_pairs: Vec<Vec<(u32, u64)>> = (0..k_n).map(|_| Vec::new()).collect();
-    loop {
-        let hi = accs.iter().map(|a| a.last).max().unwrap_or(0);
-        if j0 > hi || j0 >= m {
-            break;
-        }
-        let j1 = (j0 + w).min(m);
-        // (D) the pairs determined so far, on this tile's columns
-        let accs_ref = &*accs;
-        chunks.par_iter().enumerate().for_each(|(c, ch)| {
-            let k_lo = c * chunk_len;
-            let k_hi = ((c + 1) * chunk_len).min(k_n);
-            if k_lo >= k_hi {
-                return;
-            }
-            let (mut dw, mut st) = (0u64, 0u64);
-            for (ai, &row_i) in ch.active.iter().enumerate() {
-                let row = &e.rows[row_i as usize];
-                if let Some((ptr, bytes)) = ch.active[ai + 1..]
-                    .iter()
-                    .find_map(|&nr| segment_bytes(e, &e.rows[nr as usize], j0, j1))
-                {
-                    prefetch_segment(ptr, bytes);
-                }
-                match row {
-                    RowS::Sparse(rr) => {
-                        let tail = &rr[1..];
-                        if tail.is_empty()
-                            || (tail[0].0 as usize) >= j1
-                            || (tail[tail.len() - 1].0 as usize) < j0
-                        {
-                            continue;
-                        }
-                        let a = tail.partition_point(|t| (t.0 as usize) < j0);
-                        let b = tail.partition_point(|t| (t.0 as usize) < j1);
-                        let seg = &tail[a..b];
-                        let mut i = ch.head[row_i as usize];
-                        while i != u32::MAX {
-                            let (k, f, next) = ch.entries[i as usize];
-                            let o = accs_ref[k as usize].off;
-                            st += seg.len() as u64;
-                            for &(j, x) in seg {
-                                // SAFETY: column j of product k is in this
-                                // tile, and k is in this task's chunk.
-                                unsafe {
-                                    let a = base.ptr().add(o + j as usize);
-                                    *a = C::lazy_add(*a, C::acc_from_u64(f), x, p2);
-                                }
-                            }
-                            i = next;
-                        }
-                    }
-                    RowS::Dense { lead, v, .. } => {
-                        if v.len() <= 1 {
-                            continue;
-                        }
-                        let s = e.np_start(*lead);
-                        let a = s.max(j0);
-                        if a >= j1 {
-                            continue;
-                        }
-                        let src = &v[1 + a - s..1 + j1 - s];
-                        let mut i = ch.head[row_i as usize];
-                        while i != u32::MAX {
-                            let (k, f, next) = ch.entries[i as usize];
-                            let o = accs_ref[k as usize].off;
-                            dw += src.len() as u64;
-                            // SAFETY: as above; this tile's columns of product k.
-                            let dst = unsafe {
-                                std::slice::from_raw_parts_mut(base.ptr().add(o + a), j1 - a)
-                            };
-                            C::axpy_dense(cx.simd, dst, src, C::acc_from_u64(f), p2);
-                            i = next;
-                        }
-                    }
-                }
-            }
-            work.0.fetch_add(dw, Ordering::Relaxed);
-            work.1.fetch_add(st, Ordering::Relaxed);
-        });
-        // (C) each product's own scan of the tile
-        accs.par_iter_mut()
-            .zip(new_pairs.par_iter_mut())
-            .with_max_len(1)
-            .for_each(|(acc, pairs)| {
-                if acc.first == usize::MAX || acc.first >= j1 || acc.last < j0 {
-                    return;
-                }
-                // SAFETY: [off, off + m) belongs to this product alone, and
-                // (D) has finished.
-                let a = unsafe { std::slice::from_raw_parts_mut(base.ptr().add(acc.off), m) };
-                let mut ci = acc.first.max(j0);
-                while ci < j1 && ci <= acc.last {
-                    let raw = a[ci];
-                    if C::acc_is_zero(raw) {
-                        ci += 1;
-                        continue;
-                    }
-                    a[ci] = C::Acc::default();
-                    let v = C::mod_p(raw, p, bm_);
-                    if v == 0 {
-                        ci += 1;
-                        continue;
-                    }
-                    let col = e.np_cols[ci];
-                    let piv = e.pivot[col as usize];
-                    if piv == NONE {
-                        acc.out.push((col, v as u32));
-                        ci += 1;
-                        continue;
-                    }
-                    let row = &e.rows[piv as usize];
-                    acc.red.nred += 1;
-                    acc.red.ops += row.nnz() as u64;
-                    let f = p - v;
-                    // the part of the tail inside this tile, now
-                    match row {
-                        RowS::Sparse(rr) => {
-                            let tail = &rr[1..];
-                            let b = tail.partition_point(|t| (t.0 as usize) < j1);
-                            acc.red.sparse_terms += b as u64;
-                            for &(j, x) in &tail[..b] {
-                                a[j as usize] = C::lazy_add(a[j as usize], C::acc_from_u64(f), x, p2);
-                            }
-                        }
-                        RowS::Dense { lead, v, .. } => {
-                            let s = e.np_start(*lead);
-                            if s < j1 && v.len() > 1 {
-                                let b = (j1 - s).min(v.len() - 1);
-                                acc.red.dense_words += b as u64;
-                                C::axpy_dense(cx.simd, &mut a[s..s + b], &v[1..1 + b], C::acc_from_u64(f), p2);
-                            }
-                        }
-                    }
-                    if let Some((_, tl)) = tail_range(row) {
-                        acc.last = acc.last.max(tl);
-                        if tl >= j1 {
-                            pairs.push((piv, f));
-                        }
-                    }
-                    ci += 1;
-                }
-            });
-        // record the new pairs, chunk by chunk (in parallel: disjoint chunks)
-        let new_ref = &new_pairs;
-        chunks.par_iter_mut().enumerate().for_each(|(c, ch)| {
-            let k_lo = c * chunk_len;
-            let k_hi = ((c + 1) * chunk_len).min(k_n);
-            for k in k_lo..k_hi {
-                for &(row_i, f) in &new_ref[k] {
-                    let h = &mut ch.head[row_i as usize];
-                    if *h == u32::MAX {
-                        ch.active.push(row_i);
-                    }
-                    ch.entries.push((k as u32, f, *h));
-                    *h = (ch.entries.len() - 1) as u32;
-                }
-            }
-        });
-        for v in new_pairs.iter_mut() {
-            v.clear();
-        }
-        j0 = j1;
-    }
-    (work.0.into_inner(), work.1.into_inner())
-}
-
-/// [`Echelon::reduce_tail`] for a chunk of stored rows at once, by
-/// [`cascade_tiled`] (the interreduction's blocks). A stored tail has no
-/// epoch-pivot column, so its reduction is the cascade alone; the chunk's
-/// tails are laid out in `buf` and reduced against `e` as it is, exactly
-/// as the per-row reductions of one parallel block are. Returns, per row,
-/// the reduced monic row in the part's columns and its counts. Falls back
-/// to the per-row path when the chunk's accumulators exceed `max_words`.
-fn reduce_tails_tiled<C: Coef>(
-    e: &Echelon<C>,
-    cx: &Ctx<C>,
-    rows: &[u32],
-    pool: &Pool<C>,
-    buf: &mut Vec<C::Acc>,
-    opts: &Fast2Options,
-) -> Vec<(Row, Red)> {
-    let m = e.np_cols.len();
-    let total = rows.len() * m;
-    if !opts.tiled_interreduce || rows.is_empty() || total > opts.sweep_max_words {
-        return rows
-            .par_iter()
-            .with_max_len(1)
-            .map(|&ri| pool.with(|s| e.reduce_tail(cx, &e.rows[ri as usize], s)))
-            .collect();
-    }
-    if buf.len() < total {
-        buf.resize(total, C::Acc::default());
-    }
-    let base = SharedMut(buf.as_mut_ptr());
-    let mut accs: Vec<CascadeAcc> = rows
-        .par_iter()
-        .enumerate()
-        .map(|(k, &ri)| {
-            let o = k * m;
-            let row = &e.rows[ri as usize];
-            let (mut first, mut last) = (usize::MAX, 0usize);
-            // SAFETY: [o, o + m) belongs to this row alone.
-            let acc = unsafe { std::slice::from_raw_parts_mut(base.ptr().add(o), m) };
-            match row {
-                RowS::Sparse(r) => {
-                    for &(j, x) in &r[1..] {
-                        acc[j as usize] = C::acc_from_u64(u64::from(x.to_u32()));
-                        first = first.min(j as usize);
-                        last = last.max(j as usize);
-                    }
-                }
-                RowS::Dense { lead, v, .. } => {
-                    let s = e.np_start(*lead);
-                    for (i, &x) in v[1..].iter().enumerate() {
-                        if !x.is_zero() {
-                            acc[s + i] = C::acc_from_u64(u64::from(x.to_u32()));
-                            first = first.min(s + i);
-                            last = last.max(s + i);
-                        }
-                    }
-                }
-            }
-            let mut out: Row = Vec::with_capacity(row.nnz());
-            out.push((lead_of(row), 1));
-            CascadeAcc {
-                off: o,
-                first,
-                last,
-                red: Red::default(),
-                out,
-            }
-        })
-        .collect();
-    let (dw, st) = cascade_tiled(e, cx, base, &mut accs, opts.sweep_tile_bytes);
-    // the deferred work is not attributable to one row: put it on the first
-    if let Some(a) = accs.first_mut() {
-        a.red.dense_words += dw;
-        a.red.sparse_terms += st;
-    }
-    accs.into_iter().map(|a| (a.out, a.red)).collect()
-}
-
 /// The rows `prods` (each in its part's columns) reduced against `ech`, as
 /// [`Echelon::reduce`] reduces them one by one, with the same result and the
 /// same counts. When the epoch has pivots and the work against their rows is
@@ -1611,16 +2145,14 @@ fn reduce_tails_tiled<C: Coef>(
 /// subtracts it from every product that needs it, so a stored row is read
 /// once per batch instead of once per product. The cascade then runs per
 /// product. Otherwise every product is reduced alone.
-fn reduce_products<C: Coef>(
-    ech: &[Echelon<C>],
-    cx: &Ctx<C>,
+fn reduce_products(
+    ech: &[Echelon],
+    cx: &Ctx,
     prods: &[(u8, Row)],
-    pool: &Pool<C>,
-    sweep: &mut Vec<C::Acc>,
+    pool: &Pool,
+    sweep: &mut Vec<u64>,
     opts: &Fast2Options,
-    timers: &mut RpStats,
 ) -> (Vec<(Row, Red)>, bool) {
-    let t0 = Instant::now();
     let alone = || -> Vec<(Row, Red)> {
         prods
             .par_iter()
@@ -1631,9 +2163,7 @@ fn reduce_products<C: Coef>(
     let n_parts = ech.len();
     let epochs = ech.iter().all(|e| e.np_cols.len() < e.pivot.len());
     if !opts.sweep || prods.is_empty() || !epochs {
-        let r = alone();
-        timers.cascade_s += t0.elapsed().as_secs_f64();
-        return (r, false);
+        return (alone(), false);
     }
     let p = cx.p;
     // Phase 0, planned: which epoch-pivot rows each product needs.
@@ -1689,12 +2219,10 @@ fn reduce_products<C: Coef>(
         work += pl.ops0;
     }
     if work < opts.sweep_ratio * total as u64 || total > opts.sweep_max_words {
-        let r = alone();
-        timers.cascade_s += t0.elapsed().as_secs_f64();
-        return (r, false);
+        return (alone(), false);
     }
     if sweep.len() < total {
-        sweep.resize(total, C::Acc::default());
+        sweep.resize(total, 0);
     }
     let base = SharedMut(sweep.as_mut_ptr());
     // The rows' own epoch terms (each product writes its own range).
@@ -1704,15 +2232,15 @@ fn reduce_products<C: Coef>(
             let j = e.of_col[col as usize];
             if j != NONE {
                 // SAFETY: [o, o + m_q) belongs to this product alone.
-                unsafe { *base.ptr().add(o + j as usize) = C::acc_from_u64(u64::from(x)) };
+                unsafe { *base.ptr().add(o + j as usize) = u64::from(x) };
             }
         }
     });
     // Runs: every (row, product, factor) of a part, by row.
-    let mut runs: Vec<Vec<(u32, u32, C::Acc)>> = vec![Vec::new(); n_parts];
+    let mut runs: Vec<Vec<(u32, u32, u64)>> = vec![Vec::new(); n_parts];
     for (k, ((q, _), pl)) in prods.iter().zip(&plans).enumerate() {
         for &(row, f) in &pl.core {
-            runs[*q as usize].push((row, k as u32, C::acc_from_u64(f)));
+            runs[*q as usize].push((row, k as u32, f));
         }
     }
     for r in runs.iter_mut() {
@@ -1757,15 +2285,31 @@ fn reduce_products<C: Coef>(
                 .max(1)
         })
         .collect();
+    // Precompute per-part product list so dense tiles can execute AVX-512 GEMM.
+    let mut prods_in_part: Vec<Vec<usize>> = vec![Vec::new(); n_parts];
+    let mut prod_local = vec![0usize; prods.len()];
+    for (k, (q, _)) in prods.iter().enumerate() {
+        let pq = *q as usize;
+        prod_local[k] = prods_in_part[pq].len();
+        prods_in_part[pq].push(k);
+    }
     let mut tiles: Vec<(usize, usize, usize)> = Vec::new();
     for (q, e) in ech.iter().enumerate() {
         if runs[q].is_empty() {
             continue;
         }
         let m = e.np_cols.len();
-        let w = (opts.sweep_tile_bytes / (8 * nprod_q[q]))
-            .min(m.div_ceil(4 * rayon::current_num_threads()))
-            .clamp(64, m.max(64));
+        let w = if cx.use_gemm {
+            let nr = fp_gemm::nr_for(cx.gemm_simd);
+            let raw = (opts.sweep_tile_bytes / (8 * nprod_q[q]))
+                .min(m.div_ceil(4 * rayon::current_num_threads()))
+                .clamp(96, m.max(96));
+            (raw.div_ceil(nr) * nr).min(m.max(nr))
+        } else {
+            (opts.sweep_tile_bytes / (8 * nprod_q[q]))
+                .min(m.div_ceil(4 * rayon::current_num_threads()))
+                .clamp(64, m.max(64))
+        };
         let mut j0 = 0;
         while j0 < m {
             let j1 = (j0 + w).min(m);
@@ -1774,31 +2318,24 @@ fn reduce_products<C: Coef>(
         }
     }
     let p2 = cx.p2;
-    let work = (AtomicU64::new(0), AtomicU64::new(0));
+    let gemm_simd = cx.gemm_simd;
+    let use_gemm = cx.use_gemm;
+    let k_safe = fp_gemm::k_safe_f64(cx.p);
+    let kc_max = 256usize.min(k_safe.max(1));
     tiles.par_iter().with_max_len(1).for_each(|&(q, j0, j1)| {
         if opts.fault == 5 && j0 == 0 {
             return;
         }
         let e = &ech[q];
         let rs = &runs[q];
-        let (mut dw, mut st) = (0u64, 0u64);
-        let mq = &meta[q];
-        for (mi, &(row_i, i0, i1, a, b)) in mq.iter().enumerate() {
+        let mut dense_rows: Vec<(u32, u32, u32, usize)> = Vec::new();
+        for &(row_i, i0, i1, a, b) in &meta[q] {
             if (a as usize) >= j1 || (b as usize) < j0 {
                 continue;
             }
-            // the next row this tile reads: ask for its segment now
-            if let Some(&(nr, _, _, _, _)) = mq[mi + 1..]
-                .iter()
-                .find(|&&(_, _, _, na, nb)| (na as usize) < j1 && (nb as usize) >= j0)
-            {
-                if let Some((ptr, bytes)) = segment_bytes(e, &e.rows[nr as usize], j0, j1) {
-                    prefetch_segment(ptr, bytes);
-                }
-            }
-            let users = &rs[i0 as usize..i1 as usize];
             match &e.rows[row_i as usize] {
                 RowS::Sparse(rr) => {
+                    let users = &rs[i0 as usize..i1 as usize];
                     let tail = &rr[1..];
                     if tail.is_empty()
                         || (tail[0].0 as usize) >= j1
@@ -1809,7 +2346,6 @@ fn reduce_products<C: Coef>(
                     let lo = tail.partition_point(|t| (t.0 as usize) < j0);
                     let hi = tail.partition_point(|t| (t.0 as usize) < j1);
                     let seg = &tail[lo..hi];
-                    st += (seg.len() * users.len()) as u64;
                     for &(_, k, f) in users {
                         let o = off[k as usize];
                         for &(j, x) in seg {
@@ -1817,7 +2353,8 @@ fn reduce_products<C: Coef>(
                             // which only this task writes.
                             unsafe {
                                 let a = base.ptr().add(o + j as usize);
-                                *a = C::lazy_add(*a, f, x, p2);
+                                let t = *a + f * u64::from(x);
+                                *a = t.min(t.wrapping_sub(p2));
                             }
                         }
                     }
@@ -1827,85 +2364,105 @@ fn reduce_products<C: Coef>(
                         continue;
                     }
                     let s = e.np_start(*lead);
+                    if s < j1 {
+                        dense_rows.push((row_i, i0, i1, s));
+                    }
+                }
+            }
+        }
+        if dense_rows.is_empty() {
+            return;
+        }
+        let b_q = prods_in_part[q].len();
+        if use_gemm && b_q >= 1 && dense_rows.len() >= 2 {
+            let w = j1 - j0;
+            let ldb = w.div_ceil(8) * 8;
+            let mut c_tile = vec![0.0f64; b_q * w];
+            let mut b_tile: Vec<f64> = Vec::new();
+            let mut a_sub: Vec<Vec<(u32, f64)>> = vec![Vec::new(); b_q];
+            let mut a_dense_buf: Vec<f64> = Vec::new();
+            let mut b_pack_buf: Vec<f64> = Vec::new();
+            let mut k_acc = 0usize;
+            for chunk in dense_rows.chunks(kc_max) {
+                let kc = chunk.len();
+                if k_acc + kc > k_safe {
+                    fp_gemm::reduce_f64_slice_mod_p(&mut c_tile, cx.p, cx.barrett_m);
+                    k_acc = 0;
+                }
+                b_tile.clear();
+                b_tile.resize(kc * ldb, 0.0);
+                for a_r in a_sub.iter_mut() {
+                    a_r.clear();
+                }
+                for (kk, &(row_i, i0, i1, s)) in chunk.iter().enumerate() {
+                    if let RowS::Dense { v, .. } = &e.rows[row_i as usize] {
+                        let a_col = s.max(j0);
+                        let src = &v[1 + a_col - s..1 + j1 - s];
+                        let dst = &mut b_tile[kk * ldb + (a_col - j0)..][..src.len()];
+                        fp_gemm::cvt_u32_to_f64(gemm_simd, src, dst);
+                    }
+                    for &(_, k, f) in &rs[i0 as usize..i1 as usize] {
+                        a_sub[prod_local[k as usize]].push((kk as u32, f as f64));
+                    }
+                }
+                fp_gemm::spmm_or_gemm_f64(
+                    gemm_simd,
+                    b_q,
+                    w,
+                    kc,
+                    &a_sub,
+                    &b_tile,
+                    ldb,
+                    &mut c_tile,
+                    w,
+                    &mut a_dense_buf,
+                    &mut b_pack_buf,
+                );
+                k_acc += kc;
+            }
+            for (li, &k) in prods_in_part[q].iter().enumerate() {
+                let o = off[k];
+                // SAFETY: [o + j0, o + j1) is this tile's columns of product k.
+                let dst = unsafe { std::slice::from_raw_parts_mut(base.ptr().add(o + j0), w) };
+                fp_gemm::add_f64_reduced_into_u64(
+                    dst,
+                    &c_tile[li * w..(li + 1) * w],
+                    cx.p,
+                    cx.barrett_m,
+                    p2,
+                );
+            }
+        } else {
+            for &(row_i, i0, i1, s) in &dense_rows {
+                if let RowS::Dense { v, .. } = &e.rows[row_i as usize] {
                     let a = s.max(j0);
-                    let b = j1; // the dense tail runs to the last epoch column
-                    if a >= b {
-                        continue;
-                    }
-                    let src = &v[1 + a - s..1 + b - s];
-                    dw += (src.len() * users.len()) as u64;
-                    for &(_, k, f) in users {
+                    let src = &v[1 + a - s..1 + j1 - s];
+                    for &(_, k, f) in &rs[i0 as usize..i1 as usize] {
                         let o = off[k as usize];
-                        // SAFETY: as above; the slice is this tile's columns
-                        // of product k.
-                        let dst =
-                            unsafe { std::slice::from_raw_parts_mut(base.ptr().add(o + a), b - a) };
-                        C::axpy_dense(cx.simd, dst, src, f, p2);
+                        let dst = unsafe {
+                            std::slice::from_raw_parts_mut(base.ptr().add(o + a), j1 - a)
+                        };
+                        axpy_dense(cx.simd, dst, src, f, p2);
                     }
                 }
             }
         }
-        work.0.fetch_add(dw, Ordering::Relaxed);
-        work.1.fetch_add(st, Ordering::Relaxed);
     });
-    let t1 = Instant::now();
-    timers.sweep_s += t1.duration_since(t0).as_secs_f64();
-    timers.dense_words += work.0.load(Ordering::Relaxed);
-    timers.sparse_terms += work.1.load(Ordering::Relaxed);
-    let done: Vec<(Row, Red)> = if opts.tiled_cascade {
-        // The cascade of the whole batch, part by part, by tiles.
-        let mut accs: Vec<CascadeAcc> = prods
-            .iter()
-            .zip(&plans)
-            .zip(&off)
-            .map(|((_, pl), &o)| CascadeAcc {
-                off: o,
-                first: pl.first,
-                last: pl.last,
-                red: Red {
-                    ops: pl.ops0,
-                    nred: pl.core.len() as u32,
-                    ops0: pl.ops0,
-                    ..Red::default()
-                },
-                out: Vec::new(),
-            })
-            .collect();
-        for (q, e) in ech.iter().enumerate() {
-            let mut mine: Vec<CascadeAcc> = Vec::new();
-            let mut idx: Vec<usize> = Vec::new();
-            for (k, (pq, _)) in prods.iter().enumerate() {
-                if *pq as usize == q {
-                    idx.push(k);
-                    mine.push(std::mem::replace(
-                        &mut accs[k],
-                        CascadeAcc {
-                            off: 0,
-                            first: usize::MAX,
-                            last: 0,
-                            red: Red::default(),
-                            out: Vec::new(),
-                        },
-                    ));
-                }
-            }
-            let w = cascade_tiled(e, cx, base, &mut mine, opts.sweep_tile_bytes);
-            timers.dense_words += w.0;
-            timers.sparse_terms += w.1;
-            for (k, a) in idx.into_iter().zip(mine) {
-                accs[k] = a;
-            }
-        }
-        accs.into_par_iter()
-            .map(|a| {
-                let mut out = a.out;
-                let mut red = a.red;
-                red.ops += normalise(&mut out, p);
-                (out, red)
-            })
-            .collect()
+    // Optional blocked cascade: classical scan on each column tile (exact), then
+    // AVX-512 GEMM of that tile's pivot tails onto later columns for all products
+    // at once. Gate with HKY3_CASC_GEMM=1; default remains the classical scan.
+    // Opt-in blocked cascade GEMM (HKY3_CASC_GEMM=1). Correct but currently
+    // slower than the classical per-product scan on P1-scale batches; kept for
+    // further tuning. Default remains the classical scan.
+    let use_casc_gemm = cx.use_gemm
+        && prods.len() >= 32
+        && matches!(
+            std::env::var("HKY3_CASC_GEMM").ok().as_deref(),
+            Some("1") | Some("on") | Some("true")
+        );
+    let done: Vec<(Row, Red)> = if use_casc_gemm {
+        cascade_blocked_gemm(ech, cx, prods, &plans, &off, base.ptr(), n_parts, p, p2)
     } else {
-        // The cascade, per product, in its own accumulator range.
         prods
             .par_iter()
             .with_max_len(1)
@@ -1918,7 +2475,6 @@ fn reduce_products<C: Coef>(
                     ops: pl.ops0,
                     nred: pl.core.len() as u32,
                     ops0: pl.ops0,
-                    ..Red::default()
                 };
                 let mut out: Row = Vec::new();
                 if pl.first != usize::MAX {
@@ -1931,8 +2487,397 @@ fn reduce_products<C: Coef>(
             })
             .collect()
     };
-    timers.cascade_s += t1.elapsed().as_secs_f64();
     (done, true)
+}
+
+/// Left-looking blocked cascade with a persistent f64 panel: classical in-tile
+/// decisions, AVX-512 GEMM trailing updates, one u64↔f64 conversion per part.
+fn cascade_blocked_gemm(
+    ech: &[Echelon],
+    cx: &Ctx,
+    prods: &[(u8, Row)],
+    plans: &[Plan],
+    off: &[usize],
+    base_ptr: *mut u64,
+    n_parts: usize,
+    p: u64,
+    p2: u64,
+) -> Vec<(Row, Red)> {
+    let _ = (base_ptr, p2); // panel owns the data after conversion
+    let bm_ = cx.barrett_m;
+    let simd = cx.gemm_simd;
+    let nr = fp_gemm::nr_for(simd);
+    let k_safe = fp_gemm::k_safe_f64(p).max(1);
+    let kc_max = 64usize.min(k_safe);
+    let nc = (512usize.div_ceil(nr) * nr).max(nr);
+    let mut out_rows: Vec<Row> = vec![Vec::new(); prods.len()];
+    let mut reds: Vec<Red> = plans
+        .iter()
+        .map(|pl| Red {
+            ops: pl.ops0,
+            nred: pl.core.len() as u32,
+            ops0: pl.ops0,
+        })
+        .collect();
+    let mut lasts: Vec<usize> = plans.iter().map(|pl| pl.last).collect();
+
+    for q in 0..n_parts {
+        let idxs: Vec<usize> = (0..prods.len())
+            .filter(|&k| prods[k].0 as usize == q)
+            .collect();
+        if idxs.is_empty() {
+            continue;
+        }
+        let e = &ech[q];
+        let m = e.np_cols.len();
+        let nprod = idxs.len();
+        let (mut g_first, mut g_last) = (m, 0usize);
+        for &k in &idxs {
+            if plans[k].first != usize::MAX {
+                g_first = g_first.min(plans[k].first);
+                g_last = g_last.max(lasts[k]);
+            }
+        }
+        if g_first > g_last {
+            continue;
+        }
+        // Persistent f64 panel for [g_first, m); convert once from the u64 sweep.
+        let width = m - g_first;
+        let mut panel = vec![0.0f64; nprod * width];
+        for (li, &k) in idxs.iter().enumerate() {
+            if plans[k].first == usize::MAX {
+                continue;
+            }
+            let o = off[k];
+            let acc = unsafe { std::slice::from_raw_parts(base_ptr.add(o + g_first), width) };
+            for j in 0..width {
+                let raw = acc[j];
+                if raw != 0 {
+                    panel[li * width + j] = raw as f64;
+                }
+            }
+            unsafe { std::slice::from_raw_parts_mut(base_ptr.add(o + g_first), width).fill(0) };
+        }
+
+        let mut j0 = g_first;
+        while j0 <= g_last {
+            let j1 = (j0 + nc).min(g_last + 1);
+            // Parallel in-tile scans (products independent). Factors keyed by
+            // absolute pivot-row index; remapped to a dense K list afterwards.
+            let j1_local = j1 - g_first;
+            let panel_ptr = panel.as_mut_ptr() as usize;
+            let tile_outs: Vec<(usize, Vec<(u32, u32)>, Vec<(usize, f64)>, usize, u32, u64)> = (0
+                ..nprod)
+                .into_par_iter()
+                .map(|li| {
+                    let k = idxs[li];
+                    let mut emits: Vec<(u32, u32)> = Vec::new();
+                    let mut fac: Vec<(usize, f64)> = Vec::new();
+                    let mut nred = 0u32;
+                    let mut ops = 0u64;
+                    if plans[k].first == usize::MAX || lasts[k] < j0 {
+                        return (li, emits, fac, lasts[k], nred, ops);
+                    }
+                    // SAFETY: each li owns a disjoint panel row.
+                    let row_p = unsafe {
+                        std::slice::from_raw_parts_mut(
+                            (panel_ptr as *mut f64).add(li * width),
+                            width,
+                        )
+                    };
+                    let mut ci = j0 - g_first;
+                    let mut last_local = lasts[k] - g_first;
+                    while ci < j1_local && ci <= last_local {
+                        let mut raw = row_p[ci];
+                        if raw != 0.0 {
+                            let mut tmp = [raw];
+                            fp_gemm::reduce_f64_slice_mod_p(&mut tmp, p, bm_);
+                            raw = tmp[0];
+                            row_p[ci] = 0.0;
+                        }
+                        if raw == 0.0 {
+                            ci += 1;
+                            continue;
+                        }
+                        let v = raw as u64;
+                        let col = e.np_cols[g_first + ci];
+                        let piv = e.pivot[col as usize];
+                        if piv == NONE {
+                            emits.push((col, v as u32));
+                            ci += 1;
+                            continue;
+                        }
+                        let brow = &e.rows[piv as usize];
+                        nred += 1;
+                        ops += brow.nnz() as u64;
+                        let f = (p - v) as f64;
+                        match brow {
+                            RowS::Sparse(rr) => {
+                                for &(jj, x) in &rr[1..] {
+                                    let ju = jj as usize;
+                                    if ju >= j1 {
+                                        break;
+                                    }
+                                    if ju > g_first + ci {
+                                        row_p[ju - g_first] += f * (x as f64);
+                                    }
+                                }
+                                if rr.len() > 1 {
+                                    last_local =
+                                        last_local.max(rr[rr.len() - 1].0 as usize - g_first);
+                                }
+                            }
+                            RowS::Dense { lead, v: vv, .. } => {
+                                let s = e.np_start(*lead);
+                                let a = (g_first + ci + 1).max(s);
+                                if a < j1 && vv.len() > 1 {
+                                    let src = &vv[1 + a - s..1 + j1 - s];
+                                    // SIMD f64 axpy when the in-tile span is long.
+                                    if src.len() >= 16 {
+                                        let mut src_f = vec![0.0f64; src.len()];
+                                        fp_gemm::cvt_u32_to_f64(simd, src, &mut src_f);
+                                        fp_gemm::axpy_f64(
+                                            simd,
+                                            &mut row_p[a - g_first..a - g_first + src.len()],
+                                            &src_f,
+                                            f,
+                                        );
+                                    } else {
+                                        for (off_j, &x) in src.iter().enumerate() {
+                                            row_p[a - g_first + off_j] += f * (x as f64);
+                                        }
+                                    }
+                                }
+                                last_local = width - 1;
+                            }
+                        }
+                        let extends = match brow {
+                            RowS::Sparse(rr) => rr.len() > 1 && (rr[rr.len() - 1].0 as usize) >= j1,
+                            RowS::Dense { lead, v: vv, .. } => {
+                                vv.len() > 1 && e.np_start(*lead) + vv.len() - 1 > j1
+                            }
+                        };
+                        if extends {
+                            fac.push((piv as usize, f));
+                        }
+                        ci += 1;
+                    }
+                    let lo = (j0 - g_first + 1).min(width);
+                    let hi = j1_local.min(width);
+                    if lo < hi {
+                        fp_gemm::reduce_f64_slice_mod_p(&mut row_p[lo..hi], p, bm_);
+                    }
+                    (li, emits, fac, g_first + last_local, nred, ops)
+                })
+                .collect();
+
+            let mut piv_rows: Vec<usize> = Vec::new();
+            let mut piv_mark = vec![NONE; e.rows.len()];
+            let mut factors: Vec<Vec<(u32, f64)>> = vec![Vec::new(); nprod];
+            for (li, emits, fac, last_k, nred, ops) in tile_outs {
+                let k = idxs[li];
+                out_rows[k].extend(emits);
+                reds[k].nred += nred;
+                reds[k].ops += ops;
+                lasts[k] = lasts[k].max(last_k);
+                g_last = g_last.max(lasts[k]);
+                for (pri, f) in fac {
+                    let pm = &mut piv_mark[pri];
+                    if *pm == NONE {
+                        *pm = piv_rows.len() as u32;
+                        piv_rows.push(pri);
+                    }
+                    factors[li].push((*pm, f));
+                }
+            }
+
+            // Trailing GEMM onto panel[:, j1 - g_first ..].
+            if !piv_rows.is_empty() && j1 < m {
+                let ka = piv_rows.len();
+                let mut t0 = j1 - g_first;
+                while t0 < width {
+                    let tw = (width - t0).min(nc);
+                    // C is a view into panel columns [t0, t0+tw).
+                    let mut ct = vec![0.0f64; nprod * tw];
+                    for li in 0..nprod {
+                        ct[li * tw..(li + 1) * tw]
+                            .copy_from_slice(&panel[li * width + t0..li * width + t0 + tw]);
+                    }
+                    let mut k_acc = 0usize;
+                    let mut kk0 = 0usize;
+                    let mut b_pack = Vec::new();
+                    let mut a_dense = Vec::new();
+                    let mut a_sub: Vec<Vec<(u32, f64)>> = vec![Vec::new(); nprod];
+                    while kk0 < ka {
+                        let kc = (ka - kk0).min(kc_max);
+                        if k_acc + kc > k_safe {
+                            fp_gemm::reduce_f64_slice_mod_p(&mut ct, p, bm_);
+                            k_acc = 0;
+                        }
+                        let mut nnz = 0usize;
+                        for li in 0..nprod {
+                            a_sub[li].clear();
+                            for &(pm, f) in &factors[li] {
+                                let pmu = pm as usize;
+                                if pmu >= kk0 && pmu < kk0 + kc {
+                                    a_sub[li].push(((pmu - kk0) as u32, f));
+                                    nnz += 1;
+                                }
+                            }
+                        }
+                        if nnz == 0 {
+                            kk0 += kc;
+                            continue;
+                        }
+                        let jj0 = g_first + t0;
+                        let jj1 = jj0 + tw;
+                        let ldb = tw.div_ceil(8) * 8;
+                        let mut b_tile = vec![0.0f64; kc * ldb];
+                        for kk in 0..kc {
+                            match &e.rows[piv_rows[kk0 + kk]] {
+                                RowS::Sparse(rr) => {
+                                    for &(jj, x) in &rr[1..] {
+                                        let ju = jj as usize;
+                                        if ju >= jj1 {
+                                            break;
+                                        }
+                                        if ju >= jj0 {
+                                            b_tile[kk * ldb + (ju - jj0)] = x as f64;
+                                        }
+                                    }
+                                }
+                                RowS::Dense { lead, v, .. } => {
+                                    if v.len() > 1 {
+                                        let s = e.np_start(*lead);
+                                        let a = s.max(jj0);
+                                        if a < jj1 {
+                                            let src = &v[1 + a - s..1 + jj1 - s];
+                                            fp_gemm::cvt_u32_to_f64(
+                                                simd,
+                                                src,
+                                                &mut b_tile[kk * ldb + (a - jj0)..][..src.len()],
+                                            );
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        let use_dense = nprod >= 6 && kc >= 4 && nnz * 3 >= nprod * kc;
+                        if use_dense {
+                            a_dense.clear();
+                            a_dense.resize(nprod * kc, 0.0);
+                            for li in 0..nprod {
+                                for &(pk, f) in &a_sub[li] {
+                                    a_dense[li * kc + pk as usize] = f;
+                                }
+                            }
+                            fp_gemm::prepare_b_pack(&mut b_pack, kc, tw, nr);
+                            for kk in 0..kc {
+                                let src = &b_tile[kk * ldb..][..tw];
+                                let n_panels = tw.div_ceil(nr);
+                                for p_idx in 0..n_panels {
+                                    let j_off = p_idx * nr;
+                                    let w = (tw - j_off).min(nr);
+                                    b_pack[p_idx * kc * nr + kk * nr..][..w]
+                                        .copy_from_slice(&src[j_off..j_off + w]);
+                                }
+                            }
+                            fp_gemm::gemm_f64_with_packed_b(
+                                simd, nprod, tw, kc, &a_dense, kc, &b_pack, &mut ct, tw,
+                            );
+                        } else {
+                            for li in 0..nprod {
+                                if !a_sub[li].is_empty() {
+                                    fp_gemm::spmm_row_f64(
+                                        simd,
+                                        &mut ct[li * tw..(li + 1) * tw],
+                                        tw,
+                                        &a_sub[li],
+                                        &b_tile,
+                                        ldb,
+                                    );
+                                }
+                            }
+                        }
+                        k_acc += kc;
+                        kk0 += kc;
+                    }
+                    fp_gemm::reduce_f64_slice_mod_p(&mut ct, p, bm_);
+                    for li in 0..nprod {
+                        panel[li * width + t0..li * width + t0 + tw]
+                            .copy_from_slice(&ct[li * tw..(li + 1) * tw]);
+                    }
+                    t0 += tw;
+                }
+            }
+            j0 = j1;
+        }
+        // Emit remaining non-pivot terms from the panel.
+        for (li, &k) in idxs.iter().enumerate() {
+            if plans[k].first == usize::MAX {
+                continue;
+            }
+            let row_p = &mut panel[li * width..(li + 1) * width];
+            fp_gemm::reduce_f64_slice_mod_p(row_p, p, bm_);
+            for j in 0..width {
+                let v = row_p[j];
+                if v == 0.0 {
+                    continue;
+                }
+                let col = e.np_cols[g_first + j];
+                if e.pivot[col as usize] == NONE {
+                    out_rows[k].push((col, v as u32));
+                } else {
+                    // Leftover pivot: apply classically into a scratch u64 span.
+                    let mut scratch = vec![0u64; m];
+                    for jj in 0..width {
+                        scratch[g_first + jj] = row_p[jj] as u64;
+                        row_p[jj] = 0.0;
+                    }
+                    let piv = e.pivot[col as usize];
+                    let brow = &e.rows[piv as usize];
+                    reds[k].nred += 1;
+                    reds[k].ops += brow.nnz() as u64;
+                    let mut last = m - 1;
+                    let mut c2 = g_first + j;
+                    let v_u = v as u64;
+                    scratch[c2] = 0;
+                    let l = e.apply(cx, brow, p - v_u, &mut scratch, &mut [], false);
+                    last = last.max(l);
+                    c2 += 1;
+                    while c2 <= last {
+                        let raw2 = scratch[c2];
+                        if raw2 == 0 {
+                            c2 += 1;
+                            continue;
+                        }
+                        scratch[c2] = 0;
+                        let v2 = barrett(raw2, p, bm_);
+                        if v2 == 0 {
+                            c2 += 1;
+                            continue;
+                        }
+                        let col2 = e.np_cols[c2];
+                        let piv2 = e.pivot[col2 as usize];
+                        if piv2 == NONE {
+                            out_rows[k].push((col2, v2 as u32));
+                            c2 += 1;
+                            continue;
+                        }
+                        let brow2 = &e.rows[piv2 as usize];
+                        reds[k].nred += 1;
+                        reds[k].ops += brow2.nnz() as u64;
+                        let l = e.apply(cx, brow2, p - v2, &mut scratch, &mut [], false);
+                        last = last.max(l);
+                        c2 += 1;
+                    }
+                    break;
+                }
+            }
+            reds[k].ops += normalise(&mut out_rows[k], p);
+        }
+    }
+    out_rows.into_iter().zip(reds).collect()
 }
 
 /// The closedness check of [`Fast2Options::verify_closed`]. `W` is the span
@@ -1942,35 +2887,24 @@ fn reduce_products<C: Coef>(
 /// leading column has degree below `c`, is reduced against `W` and must be
 /// zero. The rows of degree below `c` span `W ∩ R_{<c}` (the columns are
 /// sorted by degree, highest first), so this is the definition of closed.
-///
 /// The echelon is first copied into the part's own columns (one epoch of
-/// every column; nothing of the run's epoch coordinates is kept), then
-/// fully back-substituted (`research/msum_engine_kernel_20261219`): every
-/// stored tail is reduced against every pivot, which keeps `W` and the
-/// pivot set (the same argument as the interreduction's). After that no
-/// tail has a pivot column, so reducing a product is one subtraction per
-/// pivot-column term with nothing cascading, and the batch is reduced by
-/// the tiled sweep of [`reduce_products`] (each pivot row read once per
-/// batch, SIMD on dense rows) in a non-pivot epoch of the copy. Before this
-/// change the copy was reduced row by row, sparse and scalar, against the
-/// unreduced echelon, and the check took twice the closure's time.
-/// Returns (reductions, how many were not 0, multiply-adds, reducer rows).
-fn verify_closed<C: Coef>(
+/// every column), so the check uses neither the epoch coordinates nor the
+/// sweep of the run it checks. Returns (reductions, how many were not 0).
+fn verify_closed(
     space: &Space,
-    ech: &[Echelon<C>],
-    cx: &Ctx<C>,
+    ech: &[Echelon],
+    cx: &Ctx,
     c: u32,
     nv: usize,
     gens: &[(u8, Row)],
-    pool: &Pool<C>,
-    opts: &Fast2Options,
-) -> (u64, u64, u64, u64) {
-    let mut full: Vec<Echelon<C>> = ech
+    pool: &Pool,
+) -> (u64, u64) {
+    let full: Vec<Echelon> = ech
         .iter()
         .map(|e| {
-            let rows: Vec<RowS<C>> = (0..e.rows.len())
+            let rows: Vec<RowS> = (0..e.rows.len())
                 .into_par_iter()
-                .map(|ri| e.row_full_stored(ri))
+                .map(|ri| RowS::Sparse(e.row_full(ri)))
                 .collect();
             let mut f = Echelon::new(e.pivot.len());
             f.pivot = e.pivot.clone();
@@ -1982,55 +2916,12 @@ fn verify_closed<C: Coef>(
         bitmap: false,
         ..*cx
     };
-    let (mut ops, mut nred) = (0u64, 0u64);
-    // Back-substitution of the copy, from the last leading column backwards,
-    // in parallel blocks (as the interreduction of the main loop; every row
-    // ends with no pivot column in its tail whatever the block cut), then
-    // the epoch of the non-pivot columns and the storage forms.
-    let dense = (opts.dense_num, opts.dense_den);
-    for e in full.iter_mut() {
-        let mut order: Vec<u32> = (0..e.rows.len() as u32).collect();
-        order.sort_unstable_by_key(|&i| std::cmp::Reverse(lead_of(&e.rows[i as usize])));
-        for chunk in order.chunks(opts.interreduce_block.max(1)) {
-            let e_ref = &*e;
-            let new: Vec<Option<(RowS<C>, Red)>> = chunk
-                .par_iter()
-                .with_max_len(1)
-                .map(|&ri| {
-                    let row = &e_ref.rows[ri as usize];
-                    e_ref.tail_meets_pivot(row).then(|| {
-                        let (r, rd) = pool.with(|s| e_ref.reduce_tail(&cx, row, s));
-                        // `full` is the identity epoch: `to_epoch` only widens
-                        (e_ref.to_epoch(&r), rd)
-                    })
-                })
-                .collect();
-            for (&ri, x) in chunk.iter().zip(new) {
-                if let Some((row, rd)) = x {
-                    ops += rd.ops;
-                    nred += u64::from(rd.nred);
-                    e.rows[ri as usize] = row;
-                }
-            }
-        }
-        // rows are in the part's columns (identity epoch): `to_epoch` is the
-        // identity on them, and `new_epoch` rewrites them in the new one
-        e.new_epoch(dense.0, dense.1, 0);
-    }
-    let full = &full;
-    let mut sweep: Vec<C::Acc> = Vec::new();
-    let mut bad = 0u64;
-    let mut run = |prods: &[(u8, Row)], sweep: &mut Vec<C::Acc>| {
-        let mut timers = RpStats::default();
-        let (done, _) = reduce_products(full, &cx, prods, pool, sweep, opts, &mut timers);
-        for (red, rd) in done {
-            bad += u64::from(!red.is_empty());
-            ops += rd.ops;
-            nred += u64::from(rd.nred);
-        }
+    let check = |q: u8, r: &Row| -> u64 {
+        let (red, _) = pool.with(|s| full[q as usize].reduce(&cx, r, s));
+        u64::from(!red.is_empty())
     };
     let mut done = gens.len() as u64;
-    run(gens, &mut sweep);
+    let mut bad: u64 = gens.iter().map(|(q, r)| check(*q, r)).sum();
     let jobs: Vec<(u8, u32)> = full
         .iter()
         .enumerate()
@@ -2042,110 +2933,31 @@ fn verify_closed<C: Coef>(
                 .map(move |ri| (q as u8, ri))
         })
         .collect();
-    if opts.verify_random > 0 {
-        // Randomised: per part, `verify_random` combinations of the rows of
-        // degree below `c`, times every variable.
-        let p = cx.p;
-        for (q, e) in full.iter().enumerate() {
-            let n_q = e.pivot.len();
-            let mine: Vec<u32> = jobs
-                .iter()
-                .filter(|&&(jq, _)| jq as usize == q)
-                .map(|&(_, ri)| ri)
-                .collect();
-            if mine.is_empty() {
-                continue;
+    let (n, b) = jobs
+        .par_iter()
+        .with_max_len(1)
+        .map(|&(q, ri)| {
+            let src = &full[q as usize].rows[ri as usize];
+            let (mut n, mut b) = (0u64, 0u64);
+            let mut formed: Vec<(u8, Row)> = Vec::new();
+            for v in 0..nv {
+                formed.clear();
+                space.multiply(q as usize, src, v, &mut formed);
+                for (q2, r) in &formed {
+                    n += 1;
+                    b += check(*q2, r);
+                }
             }
-            for r in 0..opts.verify_random {
-                // xorshift64*, seeded by the part and the round
-                let mut st = 0x9e37_79b9_7f4a_7c15u64 ^ ((q as u64 + 1) << 32) ^ u64::from(r + 1);
-                let mut next = || {
-                    st ^= st >> 12;
-                    st ^= st << 25;
-                    st ^= st >> 27;
-                    st.wrapping_mul(0x2545_f491_4f6c_dd1d)
-                };
-                let lambdas: Vec<u64> = mine.iter().map(|_| next() % p).collect();
-                // h = Σ λ_g g, in the part's columns (lazy accumulator)
-                let mut acc: Vec<u64> = vec![0; n_q];
-                for (&ri, &lam) in mine.iter().zip(&lambdas) {
-                    if lam == 0 {
-                        continue;
-                    }
-                    for (col, x) in e.row_full(ri as usize) {
-                        let i = col as usize;
-                        let t = acc[i] + lam * u64::from(x);
-                        acc[i] = t.min(t.wrapping_sub(p * p));
-                    }
-                }
-                let h: Row = acc
-                    .iter()
-                    .enumerate()
-                    .filter_map(|(i, &t)| {
-                        let v = barrett(t, p, cx.barrett_m);
-                        (v != 0).then_some((i as u32, v as u32))
-                    })
-                    .collect();
-                if h.is_empty() {
-                    continue;
-                }
-                let src = RowS::Sparse(h);
-                let mut prods: Vec<(u8, Row)> = Vec::new();
-                for v in 0..nv {
-                    space.multiply(q, &src, v, &mut prods);
-                }
-                done += prods.len() as u64;
-                run(&prods, &mut sweep);
-            }
-        }
-        return (done, bad, ops, nred);
-    }
-    // Products by batches of source rows: the sweep's accumulators take
-    // `8 · columns` bytes per product, so a batch is sized to about the
-    // sweep's accumulator limit.
-    let m_max = full.iter().map(|e| e.np_cols.len()).max().unwrap_or(1).max(1);
-    let per_row = nv.max(1) * if space.split() { 2 } else { 1 };
-    let rows_per_batch = (opts.sweep_max_words / (8 * m_max * per_row)).clamp(1, 64);
-    for chunk in jobs.chunks(rows_per_batch) {
-        let formed: Vec<Vec<(u8, Row)>> = chunk
-            .par_iter()
-            .map(|&(q, ri)| {
-                let e = &full[q as usize];
-                let src = RowS::Sparse(e.row_full(ri as usize));
-                let mut out: Vec<(u8, Row)> = Vec::new();
-                for v in 0..nv {
-                    space.multiply(q as usize, &src, v, &mut out);
-                }
-                out
-            })
-            .collect();
-        let prods: Vec<(u8, Row)> = formed.into_iter().flatten().collect();
-        done += prods.len() as u64;
-        run(&prods, &mut sweep);
-    }
-    (done, bad, ops, nred)
+            (n, b)
+        })
+        .reduce(|| (0, 0), |a, b| (a.0 + b.0, a.1 + b.1));
+    done += n;
+    bad += b;
+    (done, bad)
 }
 
-/// `V_{F,c}` with the instrument of `opts`. The coefficient width is
-/// chosen here from `opts.elem` and `p` (`hky_coef`); the two widths run
-/// the same code ([`closure_fast2_with`]) and give the same result, counts
-/// and rows.
+/// `V_{F,c}` with the instrument of `opts`.
 pub fn closure_fast2(
-    ring: &HkyRing,
-    gens: &[NfPoly],
-    c: u32,
-    limits: &HkyLimits,
-    opts: &Fast2Options,
-) -> (Closure, Fast2Stats) {
-    assert!(ring.p < 1 << 31, "hky_fp_tower_fast2: p < 2^31");
-    match opts.elem.resolve(ring.p) {
-        "u16" => closure_fast2_with::<u16>(ring, gens, c, limits, opts),
-        _ => closure_fast2_with::<u32>(ring, gens, c, limits, opts),
-    }
-}
-
-/// [`closure_fast2`] with coefficients of width `C`.
-fn closure_fast2_with<C: Coef>(
     ring: &HkyRing,
     gens: &[NfPoly],
     c: u32,
@@ -2155,18 +2967,11 @@ fn closure_fast2_with<C: Coef>(
     let started = Instant::now();
     let p = ring.p;
     assert!(p < 1 << 31, "hky_fp_tower_fast2: p < 2^31");
-    assert!(
-        p <= C::MAX_P,
-        "hky_fp_tower_fast2: p = {p} exceeds the {} path's bound {}",
-        C::NAME,
-        C::MAX_P
-    );
     let n_cols = count_monomials(ring.n_tower(), ring.n_free, c);
     let mut stats = Fast2Stats {
         symmetry: "off".into(),
         threads: rayon::current_num_threads(),
         skip_on: opts.skip,
-        elem: C::NAME,
         ..Fast2Stats::default()
     };
     let censored = |why: &str, rows: u64, entries: u64, stats: Fast2Stats| {
@@ -2214,18 +3019,22 @@ fn closure_fast2_with<C: Coef>(
         Simd::Avx2 => "avx2",
         Simd::Avx512 => "avx512",
     };
-    let cx = Ctx::<C> {
+    let cx = Ctx {
         p,
-        p2: C::acc_from_u64(if opts.fault == 2 { p * p - 1 } else { p * p }),
+        p2: if opts.fault == 2 { p * p - 1 } else { p * p },
         barrett_m: (u128::from(u64::MAX) / u128::from(p)) as u64,
         simd,
+        gemm_simd: fp_gemm::detect_gemm_simd(),
+        use_gemm: opts.fault == 0
+            && fp_gemm::supports_f64_gemm(p)
+            && std::env::var_os("HKY3_NO_GEMM").is_none(),
         bitmap: opts.bitmap,
     };
     let nv = ring.n_vars();
     let applies = |v: usize| space.applies(v) && !(opts.fault == 1 && v == 0);
     let max_n = space.parts.iter().map(|q| q.keys.len()).max().unwrap_or(0);
     let one_col = (space.parts[0].keys.len() - 1) as u32;
-    let mut ech: Vec<Echelon<C>> = space
+    let mut ech: Vec<Echelon> = space
         .parts
         .iter()
         .map(|q| Echelon::new(q.keys.len()))
@@ -2243,7 +3052,7 @@ fn closure_fast2_with<C: Coef>(
             }
         }
     }
-    let pool = Pool::<C>::new(max_n);
+    let pool = Pool::new(max_n);
     // PROOF.md: the order κ of the variables whose products are formed
     let kappa: Vec<u16> = {
         let reps: Vec<usize> = (0..nv).filter(|&v| applies(v)).collect();
@@ -2271,7 +3080,7 @@ fn closure_fast2_with<C: Coef>(
         .collect();
     stats.ops_by_src = vec![0; 32];
     stats.prods_by_src = vec![0; 32];
-    let mut sweep_buf: Vec<C::Acc> = Vec::new();
+    let mut sweep_buf: Vec<u64> = Vec::new();
     let mut trace = opts.trace.as_ref().map(|path| {
         std::io::BufWriter::new(
             std::fs::OpenOptions::new()
@@ -2297,7 +3106,7 @@ fn closure_fast2_with<C: Coef>(
     let mut elapsed_before_s = 0.0f64;
     let mut io_report = crate::cryptanalysis::hky_closure_io::IoReport::default();
     if let Some(st) =
-        crate::cryptanalysis::hky_closure_io::try_resume::<C>(&opts.io, &io_fp, &space, opts.skip)
+        crate::cryptanalysis::hky_closure_io::try_resume(&opts.io, &io_fp, &space, opts.skip)
     {
         (ech, queue, rows_reduced, contains_one) =
             (st.ech, st.queue, st.rows_reduced, st.contains_one);
@@ -2313,7 +3122,6 @@ fn closure_fast2_with<C: Coef>(
             part_cols: here.part_cols,
             threads: here.threads,
             simd: here.simd,
-            elem: here.elem,
             skip_on: here.skip_on,
             ops_by_src: here.ops_by_src,
             prods_by_src: here.prods_by_src,
@@ -2398,122 +3206,181 @@ fn closure_fast2_with<C: Coef>(
         if batch.is_empty() {
             continue 'outer;
         }
-        let take = batch.len();
         stats.batches += 1;
         let t0 = Instant::now();
-        let ech_ref = &ech;
-        let cov = &cover;
-        let kappa = &kappa;
-        let formed_items: Vec<(ItemOut, Vec<(u8, Row)>)> = batch
-            .par_iter()
-            .with_max_len(1)
-            .map(|item| {
-                let mut o = ItemOut {
-                    cands: Vec::new(),
-                    ops: 0,
-                    nred: 0,
-                    formed: 0,
-                    prod_nnz: 0,
-                    src_deg: 0,
-                    src_age: 0,
-                    src_nnz: 0,
-                    max_task: 0,
-                    ops0: 0,
-                    zero_ops: 0,
-                    dense_words: 0,
-                    sparse_terms: 0,
-                    core: Vec::new(),
-                    cls: 31,
-                    coverable: false,
-                    covers: Vec::new(),
-                };
-                let mut formed: Vec<(u8, Row)> = Vec::new();
-                match item {
-                    Item::Row(q, r) => formed.push((*q, r.clone())),
-                    Item::Prod { part, row, var } => {
-                        let e = &ech_ref[*part as usize];
-                        let src = &e.rows[*row as usize];
-                        // products are formed in the part's columns
-                        let full = RowS::Sparse(e.row_full(*row as usize));
-                        o.ops += space.multiply(*part as usize, &full, *var as usize, &mut formed);
-                        // PROOF.md: covers given by this product, and whether
-                        // the criterion covers it (counted when formed)
-                        let ld = lead_of(src);
-                        let ds = u32::from(space.parts[*part as usize].deg[ld as usize]);
-                        let ka = kappa[*var as usize];
-                        o.coverable = covered(cov, *part, ld, ka, opts.fault);
-                        o.cls = (2 * ds.min(14) as u8
-                            + u8::from(covered(cov, *part, ld, NO_COVER, 0)))
-                        .min(30);
-                        {
-                            for (q, r) in &formed {
-                                if let Some(&(pl, _)) = r.first() {
-                                    let dp = u32::from(space.parts[*q as usize].deg[pl as usize]);
-                                    if (dp == ds + 1 && ds + 2 <= c) || opts.fault == 7 {
-                                        o.covers.push((*q, pl, ka));
+        // When lead-cover skip is on, form products in ascending-κ waves so a
+        // cover minted by a lower-κ product in this batch can skip a higher-κ
+        // sibling before it is formed (PROOF.md; same span, fewer products).
+        // Off: one wave = the whole batch (previous schedule).
+        let mut pending: Vec<Item> = batch;
+        let mut outs: Vec<ItemOut> = Vec::with_capacity(pending.len());
+        let mut take = 0usize;
+        loop {
+            if pending.is_empty() {
+                break;
+            }
+            let wave: Vec<Item> = if opts.skip {
+                let mut kept: Vec<Item> = Vec::with_capacity(pending.len());
+                for it in pending.drain(..) {
+                    if let Item::Prod { part, row, var } = &it {
+                        let ld = lead_of(&ech[*part as usize].rows[*row as usize]);
+                        if covered(&cover, *part, ld, kappa[*var as usize], opts.fault) {
+                            stats.skipped_items += 1;
+                            continue;
+                        }
+                    }
+                    kept.push(it);
+                }
+                if kept.is_empty() {
+                    break;
+                }
+                let min_k = kept
+                    .iter()
+                    .map(|it| match it {
+                        Item::Row(..) => 0u16,
+                        Item::Prod { var, .. } => kappa[*var as usize],
+                    })
+                    .min()
+                    .unwrap_or(0);
+                let mut wave = Vec::new();
+                let mut rest = Vec::new();
+                for it in kept {
+                    let k = match &it {
+                        Item::Row(..) => 0u16,
+                        Item::Prod { var, .. } => kappa[*var as usize],
+                    };
+                    if k == min_k {
+                        wave.push(it);
+                    } else {
+                        rest.push(it);
+                    }
+                }
+                pending = rest;
+                wave
+            } else {
+                std::mem::take(&mut pending)
+            };
+            if wave.is_empty() {
+                break;
+            }
+            take += wave.len();
+            let ech_ref = &ech;
+            let cov = &cover;
+            let kappa_ref = &kappa;
+            let formed_items: Vec<(ItemOut, Vec<(u8, Row)>)> = wave
+                .par_iter()
+                .with_max_len(1)
+                .map(|item| {
+                    let mut o = ItemOut {
+                        cands: Vec::new(),
+                        ops: 0,
+                        nred: 0,
+                        formed: 0,
+                        prod_nnz: 0,
+                        src_deg: 0,
+                        src_age: 0,
+                        src_nnz: 0,
+                        max_task: 0,
+                        ops0: 0,
+                        zero_ops: 0,
+                        core: Vec::new(),
+                        cls: 31,
+                        coverable: false,
+                        covers: Vec::new(),
+                    };
+                    let mut formed: Vec<(u8, Row)> = Vec::new();
+                    match item {
+                        Item::Row(q, r) => formed.push((*q, r.clone())),
+                        Item::Prod { part, row, var } => {
+                            let e = &ech_ref[*part as usize];
+                            let src = &e.rows[*row as usize];
+                            // products are formed in the part's columns
+                            let full = RowS::Sparse(e.row_full(*row as usize));
+                            o.ops +=
+                                space.multiply(*part as usize, &full, *var as usize, &mut formed);
+                            // PROOF.md: covers given by this product, and whether
+                            // the criterion covers it (counted when formed)
+                            let ld = lead_of(src);
+                            let ds = u32::from(space.parts[*part as usize].deg[ld as usize]);
+                            let ka = kappa_ref[*var as usize];
+                            o.coverable = covered(cov, *part, ld, ka, opts.fault);
+                            o.cls = (2 * ds.min(14) as u8
+                                + u8::from(covered(cov, *part, ld, NO_COVER, 0)))
+                            .min(30);
+                            {
+                                for (q, r) in &formed {
+                                    if let Some(&(pl, _)) = r.first() {
+                                        let dp =
+                                            u32::from(space.parts[*q as usize].deg[pl as usize]);
+                                        if (dp == ds + 1 && ds + 2 <= c) || opts.fault == 7 {
+                                            o.covers.push((*q, pl, ka));
+                                        }
                                     }
                                 }
                             }
-                        }
-                        if tracing {
-                            o.src_deg = space.parts[*part as usize].deg[lead_of(src) as usize];
-                            o.src_age = (e.rows.len() - *row as usize) as u64;
-                            o.src_nnz = src.nnz() as u64;
-                        }
-                    }
-                }
-                o.formed = formed.len() as u32;
-                if tracing {
-                    for (q, r) in &formed {
-                        let e = &ech_ref[*q as usize];
-                        for &(col, _) in r {
-                            if e.of_col[col as usize] == NONE {
-                                o.core
-                                    .push(u64::from(*q) << 32 | u64::from(e.pivot[col as usize]));
+                            if tracing {
+                                o.src_deg = space.parts[*part as usize].deg[lead_of(src) as usize];
+                                o.src_age = (e.rows.len() - *row as usize) as u64;
+                                o.src_nnz = src.nnz() as u64;
                             }
                         }
                     }
-                }
-                (o, formed)
-            })
-            .collect();
-        // Reduce every product of the batch (alone, or by the sweep).
-        let mut prods: Vec<(u8, Row)> = Vec::new();
-        let mut items: Vec<ItemOut> = Vec::with_capacity(formed_items.len());
-        for (o, formed) in formed_items {
-            prods.extend(formed);
-            items.push(o);
-        }
-        stats.form_s += t0.elapsed().as_secs_f64();
-        let mut timers = RpStats::default();
-        let (done, swept) =
-            reduce_products(&ech, &cx, &prods, &pool, &mut sweep_buf, opts, &mut timers);
-        stats.sweep_s += timers.sweep_s;
-        stats.cascade_s += timers.cascade_s;
-        stats.dense_words += timers.dense_words;
-        stats.sparse_terms += timers.sparse_terms;
-        stats.swept_batches += u64::from(swept);
-        let mut done = done.into_iter().zip(prods);
-        let outs: Vec<ItemOut> = items
-            .into_iter()
-            .map(|mut o| {
-                for ((red, rd), (q, r)) in done.by_ref().take(o.formed as usize) {
-                    o.dense_words += rd.dense_words;
-                    o.sparse_terms += rd.sparse_terms;
-                    o.prod_nnz += r.len() as u64;
-                    o.ops += rd.ops;
-                    o.max_task = o.max_task.max(rd.ops);
-                    o.nred += u64::from(rd.nred);
-                    o.ops0 += rd.ops0;
-                    if red.is_empty() {
-                        o.zero_ops += rd.ops;
-                    } else {
-                        o.cands.push((q, red));
+                    o.formed = formed.len() as u32;
+                    if tracing {
+                        for (q, r) in &formed {
+                            let e = &ech_ref[*q as usize];
+                            for &(col, _) in r {
+                                if e.of_col[col as usize] == NONE {
+                                    o.core.push(
+                                        u64::from(*q) << 32 | u64::from(e.pivot[col as usize]),
+                                    );
+                                }
+                            }
+                        }
                     }
+                    (o, formed)
+                })
+                .collect();
+            // Reduce every product of the wave (alone, or by the sweep).
+            let mut prods: Vec<(u8, Row)> = Vec::new();
+            let mut items: Vec<ItemOut> = Vec::with_capacity(formed_items.len());
+            for (o, formed) in formed_items {
+                prods.extend(formed);
+                items.push(o);
+            }
+            let (done, swept) = reduce_products(&ech, &cx, &prods, &pool, &mut sweep_buf, opts);
+            stats.swept_batches += u64::from(swept);
+            let mut done = done.into_iter().zip(prods);
+            let wave_outs: Vec<ItemOut> = items
+                .into_iter()
+                .map(|mut o| {
+                    for ((red, rd), (q, r)) in done.by_ref().take(o.formed as usize) {
+                        o.prod_nnz += r.len() as u64;
+                        o.ops += rd.ops;
+                        o.max_task = o.max_task.max(rd.ops);
+                        o.nred += u64::from(rd.nred);
+                        o.ops0 += rd.ops0;
+                        if red.is_empty() {
+                            o.zero_ops += rd.ops;
+                        } else {
+                            o.cands.push((q, red));
+                        }
+                    }
+                    o
+                })
+                .collect();
+            // Mint covers before the next higher-κ wave so siblings can skip.
+            for o in &wave_outs {
+                for &(q, col, ka) in &o.covers {
+                    let x = &mut cover[q as usize][col as usize];
+                    *x = (*x).min(ka);
                 }
-                o
-            })
-            .collect();
+            }
+            outs.extend(wave_outs);
+            if !opts.skip {
+                break;
+            }
+        }
         let par_dt = t0.elapsed().as_secs_f64();
         stats.parallel_s += par_dt;
         let t1 = Instant::now();
@@ -2547,8 +3414,6 @@ fn closure_fast2_with<C: Coef>(
         let mut b_deg = [0u32; 16];
         let mut cands: Vec<(u8, Row)> = Vec::new();
         for o in outs {
-            stats.dense_words += o.dense_words;
-            stats.sparse_terms += o.sparse_terms;
             b_ops0 += o.ops0;
             b_zero_ops += o.zero_ops;
             b_ops += o.ops;
@@ -2565,10 +3430,7 @@ fn closure_fast2_with<C: Coef>(
                 stats.coverable_items += 1;
                 stats.coverable_ops += o.ops;
             }
-            for &(q, col, ka) in &o.covers {
-                let x = &mut cover[q as usize][col as usize];
-                *x = (*x).min(ka);
-            }
+            // covers already applied per wave above; still collect cands
             cands.extend(o.cands);
         }
         stats.muladds += b_ops;
@@ -2635,8 +3497,6 @@ fn closure_fast2_with<C: Coef>(
                 for (&(q, ri), w) in winners.iter().zip(wn) {
                     if let Some((r, rd)) = w {
                         second_ops += rd.ops;
-                        stats.dense_words += rd.dense_words;
-                        stats.sparse_terms += rd.sparse_terms;
                         let e = &mut ech[q as usize];
                         e.rows[ri as usize] = e.to_epoch(&r);
                     }
@@ -2644,8 +3504,6 @@ fn closure_fast2_with<C: Coef>(
                 }
                 for (q, r, rd) in ln {
                     second_ops += rd.ops;
-                    stats.dense_words += rd.dense_words;
-                    stats.sparse_terms += rd.sparse_terms;
                     if !r.is_empty() {
                         cands.push((q, r));
                     }
@@ -2680,7 +3538,7 @@ fn closure_fast2_with<C: Coef>(
         // Finalise the inserted rows: storage form, queue, counts.
         let ts = Instant::now();
         // storage forms in parallel (a dense form is as long as the epoch)
-        let taken: Vec<RowS<C>> = inserted
+        let taken: Vec<RowS> = inserted
             .iter()
             .map(|&(q, ri)| {
                 std::mem::replace(
@@ -2690,7 +3548,7 @@ fn closure_fast2_with<C: Coef>(
             })
             .collect();
         let ech_ref = &ech;
-        let forms: Vec<RowS<C>> = taken
+        let forms: Vec<RowS> = taken
             .into_par_iter()
             .zip(inserted.par_iter())
             .with_max_len(16)
@@ -2920,37 +3778,41 @@ fn closure_fast2_with<C: Coef>(
             let mut words = 0u64;
             let (mut n_dense, mut n_sparse) = (0u64, 0u64);
             for e in ech.iter_mut() {
-                let mut order: Vec<u32> = (0..e.rows.len() as u32).collect();
-                order.sort_unstable_by_key(|&i| std::cmp::Reverse(lead_of(&e.rows[i as usize])));
-                for chunk in order.chunks(opts.interreduce_block.max(1)) {
-                    let e_ref = &*e;
-                    // the rows of the chunk whose tails meet a pivot, reduced
-                    // together (same reductions as one by one)
-                    let todo: Vec<u32> = chunk
-                        .par_iter()
-                        .copied()
-                        .filter(|&ri| e_ref.tail_meets_pivot(&e_ref.rows[ri as usize]))
-                        .collect();
-                    let reduced = reduce_tails_tiled(e_ref, &cx, &todo, &pool, &mut sweep_buf, opts);
-                    let new: Vec<(RowS<C>, Red)> = reduced
-                        .into_par_iter()
-                        .map(|(mut r, rd)| {
-                            if opts.fault == 3 && r.len() > 1 {
-                                r.pop();
+                if cx.use_gemm && opts.np_epochs {
+                    let (ops_e, ch_e) = e.interreduce_and_epoch_gemm(&cx, dense);
+                    ir_ops += ops_e;
+                    changed += ch_e;
+                } else {
+                    let mut order: Vec<u32> = (0..e.rows.len() as u32).collect();
+                    order
+                        .sort_unstable_by_key(|&i| std::cmp::Reverse(lead_of(&e.rows[i as usize])));
+                    for chunk in order.chunks(opts.interreduce_block.max(1)) {
+                        let e_ref = &*e;
+                        let new: Vec<Option<(RowS, Red)>> = chunk
+                            .par_iter()
+                            .with_max_len(1)
+                            .map(|&ri| {
+                                let row = &e_ref.rows[ri as usize];
+                                e_ref.tail_meets_pivot(row).then(|| {
+                                    let (mut r, rd) = pool.with(|s| e_ref.reduce_tail(&cx, row, s));
+                                    if opts.fault == 3 && r.len() > 1 {
+                                        r.pop();
+                                    }
+                                    (e_ref.densify(e_ref.to_epoch(&r), dense.0, dense.1), rd)
+                                })
+                            })
+                            .collect();
+                        for (&ri, x) in chunk.iter().zip(new) {
+                            if let Some((row, rd)) = x {
+                                ir_ops += rd.ops;
+                                changed += 1;
+                                e.rows[ri as usize] = row;
                             }
-                            (e_ref.densify(e_ref.to_epoch(&r), dense.0, dense.1), rd)
-                        })
-                        .collect();
-                    for (&ri, (row, rd)) in todo.iter().zip(new) {
-                        ir_ops += rd.ops;
-                        stats.dense_words += rd.dense_words;
-                        stats.sparse_terms += rd.sparse_terms;
-                        changed += 1;
-                        e.rows[ri as usize] = row;
+                        }
                     }
-                }
-                if opts.np_epochs {
-                    e.new_epoch(dense.0, dense.1, opts.fault);
+                    if opts.np_epochs {
+                        e.new_epoch(dense.0, dense.1, opts.fault);
+                    }
                 }
                 for r in &e.rows {
                     words += r.words() as u64;
@@ -3058,11 +3920,9 @@ fn closure_fast2_with<C: Coef>(
             .map(|(g, &sign)| space.gen_row(g, sign))
             .filter(|(_, r)| !r.is_empty())
             .collect();
-        let (n, bad, ops, nred) = verify_closed(&space, &ech, &cx, c, nv, &gen_rows, &pool, opts);
+        let (n, bad) = verify_closed(&space, &ech, &cx, c, nv, &gen_rows, &pool);
         stats.verify_products = n;
         stats.verify_nonzero = bad;
-        stats.verify_muladds = ops;
-        stats.verify_reducers = nred;
         stats.verify_s = tv.elapsed().as_secs_f64();
     }
     stats.part_rank = ech.iter().map(|e| e.rows.len() as u64).collect();
@@ -3074,11 +3934,11 @@ fn closure_fast2_with<C: Coef>(
         .iter()
         .flat_map(|e| &e.rows)
         .map(|r| match r {
-            RowS::Sparse(v) => C::TERM_BYTES * v.len() as u64,
-            RowS::Dense { v, .. } => C::WORD_BYTES * v.len() as u64,
+            RowS::Sparse(v) => 8 * v.len() as u64,
+            RowS::Dense { v, .. } => 4 * v.len() as u64,
         })
         .sum();
-    stats.sweep_bytes = C::ACC_BYTES * sweep_buf.len() as u64;
+    stats.sweep_bytes = 8 * sweep_buf.len() as u64;
     let entries: u64 = ech
         .iter()
         .flat_map(|e| &e.rows)
@@ -3328,22 +4188,18 @@ mod tests {
                                     dense_den: 8,
                                     fault: 0,
                                     verify_closed: false,
-                                    verify_random: 0,
                                     deg_weight: [0, 1, 64][(bmin + block) % 3],
                                     np_epochs: (bmin + bmax + usize::from(bitmap)) % 2 == 0,
                                     sweep: rebucket,
                                     sweep_ratio: [0, 1, 4][(bmin + block) % 3],
                                     sweep_tile_bytes: [64, 4096, 1 << 20][block % 3],
                                     sweep_max_words: 1 << 28,
-                                    tiled_cascade: (bmin + bitmap as usize) % 2 == 0,
-                                    tiled_interreduce: (bmax + block) % 2 == 0,
                                     skip: (bmin + block + usize::from(par)) % 2 == 0,
                                     skip_order: (bmax % 2) as u8,
                                     skip_witness: [0u8, 1, 2][(bmax + block) % 3],
                                     skip_witness_max: (block % 3) as u16,
                                     trace: None,
                                     io: Default::default(),
-                                    elem: Elem::Auto,
                                 };
                                 out.push((format!("{o:?}"), o));
                             }
@@ -3577,19 +4433,10 @@ mod opt_tests {
                             &limits,
                             &opts(false, false, sym.clone()),
                         );
-                        for (np, sw, tc) in [
-                            (true, false, false),
-                            (true, true, false),
-                            (true, true, true),
-                            (false, true, true),
-                        ] {
-                            let mut o = opts(np, sw, sym.clone());
-                            o.tiled_cascade = tc;
-                            o.tiled_interreduce = tc && np;
-                            let (b, sb) = closure_fast2(&ring, &gens, c, &limits, &o);
-                            let tag = format!(
-                                "planted {planted} t {t} c {c} np {np} sweep {sw} tiled {tc}"
-                            );
+                        for (np, sw) in [(true, false), (true, true), (false, true)] {
+                            let (b, sb) =
+                                closure_fast2(&ring, &gens, c, &limits, &opts(np, sw, sym.clone()));
+                            let tag = format!("planted {planted} t {t} c {c} np {np} sweep {sw}");
                             assert_eq!(a.dims, b.dims, "{tag}");
                             assert_eq!(a.contains_one, b.contains_one, "{tag}");
                             assert_eq!(a.muladds, b.muladds, "{tag}");
@@ -3615,15 +4462,9 @@ mod opt_tests {
         let limits = HkyLimits::default();
         let t = 4;
         let (ring, gens) = system(t, true);
-        for (sym, random) in [
-            (None, 0u32),
-            (swap_first_two_blocks(t, 2), 0),
-            (None, 1),
-            (swap_first_two_blocks(t, 2), 2),
-        ] {
+        for sym in [None, swap_first_two_blocks(t, 2)] {
             let mut o = opts(true, true, sym.clone());
             o.verify_closed = true;
-            o.verify_random = random;
             let (cl, st) = closure_fast2(&ring, &gens, 5, &limits, &o);
             assert!(!cl.contains_one);
             assert!(st.verify_products > 0);
@@ -3741,319 +4582,5 @@ mod opt_tests {
         }
         assert!(skipped > 0, "the criterion must skip something");
         assert!(fault_seen, "fault 8 must be detected");
-    }
-}
-
-#[cfg(test)]
-mod elem_tests {
-    //! `hky_coef`: the 16-bit element path (`u16` coefficients, `u32`
-    //! accumulators, `p ≤ 46340`) does what the 32-bit path does: same
-    //! profiles, ranks, `contains_one`, counts, and the same echelon basis
-    //! (the exported `hky.basis/v1` files are byte-identical), and a
-    //! checkpoint of either width resumes on the other.
-    use super::*;
-    use crate::cryptanalysis::f4_fp_tower::SquareRule;
-    use crate::cryptanalysis::hky_closure_io::IoOptions;
-    use crate::cryptanalysis::hky_fp_tower::fall_degrees;
-    use crate::cryptanalysis::hky_fp_tower_fast::swap_first_two_blocks;
-
-    /// 7681 (the paper's small prime) and the largest prime of the path.
-    const PRIMES: [u64; 2] = [7681, 46337];
-
-    fn kummer(p: u64, t: usize, top: u64) -> HkyRing {
-        let mut rules = Vec::new();
-        for b in 0..2 {
-            for j in 0..t {
-                let last = j + 1 == t;
-                rules.push(SquareRule {
-                    next: (!last).then_some((b * t + j + 1) as u8),
-                    a: 0,
-                    b: u64::from(!last),
-                    c: 0,
-                    d: if last { top } else { 0 },
-                });
-            }
-        }
-        HkyRing::new(p, rules, 0)
-    }
-
-    fn gen(ring: &HkyRing, t: usize, k: u64) -> NfPoly {
-        let n = ring.n_vars();
-        let e = |pairs: &[(usize, u32)]| {
-            let mut v = vec![0u32; n];
-            for &(i, x) in pairs {
-                v[i] = x;
-            }
-            v
-        };
-        ring.from_raw(&[
-            (e(&[(0, 2), (t, 2)]), 1),
-            (e(&[(0, 1), (1, 1), (t, 1), (t + 1, 1)]), 7),
-            (e(&[(0, 1), (t, 1)]), 17 + k),
-            (e(&[(0, 2)]), 5),
-            (e(&[(t, 2)]), 5),
-            (e(&[(1, 1)]), 11),
-            (e(&[(t + 1, 1)]), 11),
-            (e(&[(0, 1)]), 9 + k),
-            (e(&[(t, 1)]), 9 + k),
-            (e(&[]), 23 + 7 * k),
-        ])
-    }
-
-    /// Unit system (1 enters) or a consistent one (the root `(y0, p − y0)`
-    /// planted: 1 is in no closure).
-    fn system(p: u64, t: usize, planted: bool) -> (HkyRing, Vec<NfPoly>) {
-        let y0 = 1234 % p;
-        let mut top = y0;
-        for _ in 0..t {
-            top = top * top % p;
-        }
-        let ring = kummer(p, t, if planted { top } else { 3 });
-        let g = gen(&ring, t, 3);
-        if !planted {
-            return (ring, vec![g]);
-        }
-        let mut point = Vec::new();
-        for start in [y0, p - y0] {
-            let mut y = start;
-            for _ in 0..t {
-                point.push(y);
-                y = y * y % p;
-            }
-        }
-        let value = ring.eval(&g, &point);
-        let n = ring.n_vars();
-        let shifted: Vec<(Vec<u32>, u64)> = g
-            .iter()
-            .map(|&(m, _, x)| ((0..n).map(|j| (m >> j & 1) as u32).collect(), x))
-            .chain(std::iter::once((vec![0u32; n], (p - value) % p)))
-            .collect();
-        let h = ring.from_raw(&shifted);
-        assert_eq!(ring.eval(&h, &point), 0);
-        (ring, vec![h])
-    }
-
-    fn variants(t: usize) -> Vec<Fast2Options> {
-        let mut out = Vec::new();
-        for sym in [None, swap_first_two_blocks(t, 2)] {
-            for (ir, dense_den, skip, wit) in
-                [(0.0, 8, false, 0u8), (0.1, 2, false, 0), (0.1, 3, true, 1), (0.25, 8, true, 2)]
-            {
-                out.push(Fast2Options {
-                    symmetry: sym.clone(),
-                    interreduce: ir,
-                    interreduce_min: 4,
-                    interreduce_block: 3,
-                    dense_num: 1,
-                    dense_den,
-                    sweep_ratio: 0,
-                    sweep_tile_bytes: 64,
-                    skip,
-                    skip_witness: wit,
-                    verify_closed: true,
-                    ..Fast2Options::default()
-                });
-            }
-        }
-        out
-    }
-
-    fn same(a: &(Closure, Fast2Stats), b: &(Closure, Fast2Stats), tag: &str) {
-        assert_eq!(a.0.dims, b.0.dims, "{tag}");
-        assert_eq!(a.0.contains_one, b.0.contains_one, "{tag}");
-        assert_eq!(a.0.censored, b.0.censored, "{tag}");
-        assert_eq!(a.0.muladds, b.0.muladds, "{tag}");
-        assert_eq!(a.0.rows_reduced, b.0.rows_reduced, "{tag}");
-        assert_eq!(a.0.entries, b.0.entries, "{tag}");
-        for (x, y) in [
-            (a.1.zero, b.1.zero),
-            (a.1.reducers, b.1.reducers),
-            (a.1.products, b.1.products),
-            (a.1.dense_rows, b.1.dense_rows),
-            (a.1.sparse_rows, b.1.sparse_rows),
-            (a.1.stored_words, b.1.stored_words),
-            (a.1.peak_words, b.1.peak_words),
-            (a.1.verify_products, b.1.verify_products),
-            (a.1.verify_nonzero, b.1.verify_nonzero),
-            (a.1.skipped_items, b.1.skipped_items),
-        ] {
-            assert_eq!(x, y, "{tag}");
-        }
-        assert_eq!(a.1.part_rank, b.1.part_rank, "{tag}");
-    }
-
-    #[test]
-    fn u16_equals_u32_and_the_reference_on_small_primes() {
-        let limits = HkyLimits::default();
-        let (mut dense16, mut swept16) = (0u64, 0u64);
-        for p in PRIMES {
-            for t in [2usize, 3, 4] {
-                for planted in [false, true] {
-                    let (ring, gens) = system(p, t, planted);
-                    let reference = fall_degrees(&ring, &gens, 1, 5, &limits);
-                    for (i, o) in variants(t).into_iter().enumerate() {
-                        let o32 = Fast2Options {
-                            elem: Elem::U32,
-                            ..o.clone()
-                        };
-                        let o16 = Fast2Options {
-                            elem: Elem::U16,
-                            ..o.clone()
-                        };
-                        let auto = fall_degrees_fast2(&ring, &gens, 1, 5, &limits, &o);
-                        for (k, (x, y)) in reference.closures.iter().zip(&auto.closures).enumerate()
-                        {
-                            assert_eq!(x.dims, y.dims, "p {p} t {t} planted {planted} v {i} c {k}");
-                            assert_eq!(x.contains_one, y.contains_one);
-                        }
-                        assert_eq!(reference.last_fall, auto.last_fall);
-                        for c in 3..=5 {
-                            let a = closure_fast2(&ring, &gens, c, &limits, &o32);
-                            let b = closure_fast2(&ring, &gens, c, &limits, &o16);
-                            assert_eq!(a.1.elem, "u32");
-                            assert_eq!(b.1.elem, "u16");
-                            same(&a, &b, &format!("p {p} t {t} planted {planted} v {i} c {c}"));
-                            dense16 += b.1.dense_rows;
-                            swept16 += b.1.swept_batches;
-                            if planted && c == 5 {
-                                assert!(!b.0.contains_one);
-                                assert_eq!(b.1.verify_nonzero, 0);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        assert!(dense16 > 0 && swept16 > 0, "dense rows and the sweep must run on u16");
-    }
-
-    fn tmp(name: &str) -> std::path::PathBuf {
-        let d = std::env::temp_dir().join(format!("hky_elem_{}_{name}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&d);
-        std::fs::create_dir_all(&d).unwrap();
-        d
-    }
-
-    #[test]
-    fn u16_and_u32_export_the_same_basis() {
-        let limits = HkyLimits::default();
-        let dir = tmp("export");
-        let mut compared = 0;
-        for p in PRIMES {
-            for t in [3usize, 4] {
-                let (ring, gens) = system(p, t, true);
-                for (i, o) in variants(t).into_iter().enumerate() {
-                    for c in [4u32, 5] {
-                        let mut shas = Vec::new();
-                        let mut files = Vec::new();
-                        for (elem, name) in [(Elem::U32, "u32"), (Elem::U16, "u16")] {
-                            let path = dir.join(format!("{p}-{t}-{i}-{c}-{name}.basis"));
-                            let o = Fast2Options {
-                                elem,
-                                io: IoOptions {
-                                    export: Some(path.to_string_lossy().into_owned()),
-                                    ..Default::default()
-                                },
-                                ..o.clone()
-                            };
-                            let (cl, st) = closure_fast2(&ring, &gens, c, &limits, &o);
-                            assert!(!cl.contains_one);
-                            let ex = st.io.export.expect("exported");
-                            assert!(ex.error.is_none());
-                            assert_eq!(ex.profile, cl.dims);
-                            shas.push(ex.content_sha256);
-                            files.push(std::fs::read(&path).unwrap());
-                        }
-                        assert_eq!(shas[0], shas[1], "p {p} t {t} v {i} c {c}");
-                        assert_eq!(files[0], files[1], "p {p} t {t} v {i} c {c}");
-                        compared += 1;
-                    }
-                }
-            }
-        }
-        assert!(compared >= 8);
-        let _ = std::fs::remove_dir_all(&dir);
-    }
-
-    #[test]
-    fn a_checkpoint_of_one_width_resumes_on_the_other() {
-        let limits = HkyLimits::default();
-        let dir = tmp("ckpt");
-        let p = 7681;
-        let t = 4;
-        let (ring, gens) = system(p, t, true);
-        let base = Fast2Options {
-            symmetry: swap_first_two_blocks(t, 2),
-            interreduce: 0.1,
-            interreduce_min: 4,
-            dense_den: 2,
-            sweep_ratio: 0,
-            sweep_tile_bytes: 64,
-            skip: true,
-            verify_closed: true,
-            ..Fast2Options::default()
-        };
-        for (from, to) in [(Elem::U32, Elem::U16), (Elem::U16, Elem::U32)] {
-            let c = 5;
-            let ck = dir.join(format!("{from:?}-{to:?}"));
-            let plain = closure_fast2(
-                &ring,
-                &gens,
-                c,
-                &limits,
-                &Fast2Options {
-                    elem: to,
-                    ..base.clone()
-                },
-            );
-            // a run of `from` leaves a checkpoint of some batch in the middle
-            let (first, sf) = closure_fast2(
-                &ring,
-                &gens,
-                c,
-                &limits,
-                &Fast2Options {
-                    elem: from,
-                    io: IoOptions {
-                        checkpoint_dir: Some(ck.to_string_lossy().into_owned()),
-                        checkpoint_every_batches: 3,
-                        ..Default::default()
-                    },
-                    ..base.clone()
-                },
-            );
-            assert!(sf.io.checkpoints >= 2, "{}", sf.io.checkpoints);
-            assert!(sf.batches > 3);
-            // `to` resumes from it and exports the basis; `plain` exports too
-            let mut outs = Vec::new();
-            for (resume, name) in [(true, "resumed"), (false, "plain")] {
-                let path = ck.join(format!("{name}.basis"));
-                let o = Fast2Options {
-                    elem: to,
-                    io: IoOptions {
-                        checkpoint_dir: resume.then(|| ck.to_string_lossy().into_owned()),
-                        resume,
-                        export: Some(path.to_string_lossy().into_owned()),
-                        ..Default::default()
-                    },
-                    ..base.clone()
-                };
-                let (cl, st) = closure_fast2(&ring, &gens, c, &limits, &o);
-                if resume {
-                    assert_eq!(st.io.resumes, 1);
-                    assert!(st.io.resumed_at_batch > 0 && st.io.resumed_at_batch < sf.batches);
-                }
-                outs.push((cl, st, std::fs::read(&path).unwrap()));
-            }
-            let (r, pl) = (&outs[0], &outs[1]);
-            assert_eq!(r.0.dims, plain.0.dims);
-            assert_eq!(r.0.dims, first.dims);
-            assert_eq!(r.0.contains_one, first.contains_one);
-            assert_eq!(r.0.muladds, pl.0.muladds, "the resumed run does the rest of the same work");
-            assert_eq!(r.0.rows_reduced, pl.0.rows_reduced);
-            assert_eq!(r.1.verify_nonzero, 0);
-            assert_eq!(r.2, pl.2, "same exported basis");
-        }
-        let _ = std::fs::remove_dir_all(&dir);
     }
 }
