@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   kernel:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
