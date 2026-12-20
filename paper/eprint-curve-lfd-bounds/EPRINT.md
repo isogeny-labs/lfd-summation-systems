@@ -53,7 +53,7 @@ for N12-N49.
 | Title | Last fall degrees of elliptic curve summation systems: machine-checked bounds and exact values |
 | Authors (in order, UTF-8) | Adam Buran <adam@isogenylabs.io> |
 | Affiliation / contact (on page 1) | adam@isogenylabs.io (a contact address; page 1 has no affiliation line, which the archive does not require when a contact address is given) |
-| Abstract | paste `eprint-abstract.txt` (2101 chars; `$…$` math renders with MathJax) |
+| Abstract | paste `eprint-abstract.txt` (2243 chars; `$…$` math renders with MathJax) |
 | Category | Attacks and cryptanalysis |
 | Keywords | last fall degree, index calculus, summation polynomials, elliptic curve discrete logarithm, Lean (96 characters; see the note below) |
 | Publication information | Published nowhere else (the author confirms; this sheet does not attest it) |
@@ -427,11 +427,40 @@ own text and the table reflow it causes. A Type 3 PDF would have been a poor
 submission file; anyone rebuilding this manuscript should check `pdffonts`
 output before trusting the result.
 
+**Revision of 20 December 2026: S10 and S11 applied — the abstract changes.**
+The owner decided both on 20 December, with the review's own suggested
+wording.
+
+*S10.* The abstract said `LFD <= 7` at `k = 14` rests "on a degree lift with a
+written proof". The body says it also rests on an uncertified input: the lift
+needs `W` inside `V_6(14)`, which holds only if the degree-6 engine adds
+nothing but admissible products, and neither property is certified. It now
+reads "resting on a degree lift (written proof) of an input space whose
+derivation is not certified".
+
+*S11.* The abstract said "For the ECDLP this bounds the cost of these attacks
+from below", which reads as a lower bound on the attack. It now bounds "from
+below the cost of the Macaulay-matrix step of these attacks", and the
+abstract adds the body's own disclaimer, "We prove no lower bound on the
+total cost of a discrete logarithm." The claim's label in
+`../proof-status.json` becomes "written proof (degree bound) under a
+column-count cost convention", because cost there is the column count of the
+full Macaulay matrix at the solving degree — a convention, not a theorem
+about every F4 or MutantXL schedule.
+
+**The abstract therefore changed**, for the first time since 24 November: it
+is now 2243 characters, up from 2,101. `eprint-abstract.txt` was regenerated
+with the same transform `scripts/check_publication_artifacts.py` applies when
+it compares the two, and that comparison passes. No other claim moved; no
+`abstract_claims` entry was added or removed. With M1 settled on 19–20
+December, **no item of the pre-submission review is left open to the author**
+except the ePrint form confirmations (M2).
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `0f2cb1a2d2071675dbb964f37e03df6b5cff12f63494f832bab5f218da39fa55` |
-| `paper/curve-lfd-bounds.tex` | `d7563b068e378e8399137e11742692194a068cc6b38198a1e956d9f79d80256b` |
-| `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
+| `paper/curve-lfd-bounds.pdf` | `e1ffb88b4a5aabfb79bebd766b883f425ea8d3d00bba7ce5988540bb7b94ca21` |
+| `paper/curve-lfd-bounds.tex` | `2fddcf19069724fc1311e22f20e01edf53f821c86a49bc8531f06768d7dc17c8` |
+| `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `7c7e3930a61fd8a2752e6373f2e00d41acdf9089dec4ee0722cbc498d8af2e56` |
 
 The digests of the preceding builds were `1d4cb569…aa2c7` (PDF) and
 `cb176bac…1863bc` (source) for the 19 December background expansion,
