@@ -23,7 +23,7 @@ jobs:
           mkdir -p "$out"
           src=docs/session-logs/2026-12-20-jacobian-variance-coverage.rs
           git rev-parse HEAD > "$out/head.txt"
-          test "$(git hash-object "$src")" = 9341ca7cc24042e4d083c804d1a6d040413fd0f7
+          test "$(git hash-object "$src")" = 2253bdf1b7f8f2c990fb6d3f3508125404dbaf06
           test "$(git hash-object docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt)" = 8cc993ce2c351463618fc3d8b29c4f59a0851bdd
           test "$(git hash-object docs/session-logs/2026-12-20-jacobian-moment-variance-cutoff.md)" = ec5f82d7887e901ed9c1842d82148bf60982bec4
           test "$(git hash-object docs/session-logs/2026-12-18-jacobian-exact-feasibility-kernel.rs)" = 0a747e96888806b81562fbba94c8f6538e7f8750
