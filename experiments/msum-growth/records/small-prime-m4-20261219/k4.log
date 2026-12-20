@@ -1,0 +1,16 @@
+instance m=4 k=4 p=40129 a=25704 b=5017 t=30608: deg g=12, terms=6561, |Z|=0, c333=Null, c_tau_ratio=Number(1)
+closure D=12: cols=64839 profile=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] one=false censored=None verify_nonzero=0 elem=u16 0.0s
+exit=0 args=--m 4 --k 4 --p 40129 --seed 0 --D 12 --verify on --sym on --elem u16 --tag S1-k4-D12-u16
+instance m=4 k=4 p=40129 a=25704 b=5017 t=30608: deg g=12, terms=6561, |Z|=0, c333=Null, c_tau_ratio=Number(1)
+closure D=12: cols=64839 profile=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] one=false censored=None verify_nonzero=0 elem=u32 0.0s
+exit=0 args=--m 4 --k 4 --p 40129 --seed 0 --D 12 --verify on --sym on --elem u32 --tag S1-k4-D12-u32
+instance m=4 k=4 p=40129 a=25704 b=5017 t=30608: deg g=12, terms=6561, |Z|=0, c333=Null, c_tau_ratio=Number(1)
+closure D=13: cols=65399 profile=[1, 17, 137, 697, 2517, 6885, 14893, 26333, 39203, 50643, 58651, 63019, 64839, 65399] one=true censored=None verify_nonzero=0 elem=u32 1790.6s
+exit=0 args=--m 4 --k 4 --p 40129 --seed 0 --D 13 --verify on --sym on --elem u32 --tag S1-k4-D13-u32
+instance m=4 k=4 p=40129 a=25704 b=5017 t=30608: deg g=12, terms=6561, |Z|=0, c333=Null, c_tau_ratio=Number(1)
+closure D=13: cols=65399 profile=[1, 17, 137, 697, 2517, 6885, 14893, 26333, 39203, 50643, 58651, 63019, 64839, 65399] one=true censored=None verify_nonzero=0 elem=u16 303.8s
+exit=0 args=--m 4 --k 4 --p 40129 --seed 0 --D 13 --verify on --sym on --elem u16 --tag S1-k4-D13-u16
+instance m=4 k=4 p=2013265921 a=137549545 b=257513864 t=171427433: deg g=12, terms=6561, |Z|=0, c333=Null, c_tau_ratio=Number(1)
+closure D=13: cols=65399 profile=[1, 17, 137, 697, 2517, 6885, 14893, 26333, 39203, 50643, 58651, 63019, 64839, 65399] one=true censored=None verify_nonzero=0 elem=u32 586.4s
+exit=0 args=--m 4 --k 4 --p 2013265921 --seed 0 --D 13 --verify on --sym on --elem u32 --tag ref-U1-k4-D13-u32
+DONE

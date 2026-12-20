@@ -1,0 +1,6 @@
+instance m=4 k=3 p=193 a=167 b=167 t=116: deg g=12, terms=4084, |Z|=0, c333=Null, c_tau_ratio=Number(1)
+closure D=13: cols=4096 profile=[1, 13, 79, 299, 794, 1586, 2510, 3302, 3797, 4017, 4083, 4095, 4096, 4096] one=true censored=None verify_nonzero=0 elem=u32 1.2s
+exit=0 args=--m 4 --k 3 --p 193 --a 167 --b 167 --t 116 --D 13 --verify on --sym on --elem u32 --tag ref-P-m4k3-p193
+instance m=4 k=3 p=2013265921 a=137549545 b=257513864 t=171427433: deg g=12, terms=4096, |Z|=0, c333=Null, c_tau_ratio=Number(1)
+closure D=13: cols=4096 profile=[1, 13, 79, 299, 794, 1586, 2510, 3302, 3797, 4017, 4083, 4095, 4096, 4096] one=true censored=None verify_nonzero=0 elem=u32 2.1s
+exit=0 args=--m 4 --k 3 --p 2013265921 --seed 0 --D 13 --verify on --sym on --elem u32 --tag ref-U1-k3
