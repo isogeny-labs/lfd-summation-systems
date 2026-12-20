@@ -98,6 +98,7 @@ theorem lambdaBound_12 (w : ℕ) : LambdaBound w (12 * w + 18) := by
 open GrowthReduction GrowthSecant HigherSummandFunctionField
 open GrowthNonTorsionInfinitySecant ChainClosureBridge ChainQuotient
 open MvPolynomial FiniteQuotient
+open PrimeM2General (inputs)
 
 theorem actual_fei_13 (p : ℕ) [Fact p.Prime] (hp : 2 < p)
     (a b t Y : ZMod p) (hΔ : (shortCurve a b).Δ ≠ 0)
