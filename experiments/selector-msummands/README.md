@@ -83,3 +83,14 @@ the theorem's hypotheses.
 
 This does not prove the hypothesis. It does mean the obvious degeneracies
 are not counterexamples, which random instances alone would not have shown.
+
+### Does the faster engine change this?
+
+The direct m-summand engine was sped up on the same day (intrinsic
+AVX-512/AVX2 kernels, a 16-bit element path, a tiled cascade): **-12 %**
+wall on the `k = 6` cell and **-17 %** on the closedness check. That does
+not change the conclusion here. The `(7,2)` instance above had not finished
+after 77 minutes, so a 12 % saving leaves it far outside a six-instance
+protocol. The same recalibration puts the `m = 4`, `k = 5`, `D = 13` target
+at about 505 GB, above every machine available, which is why that cell
+stays unrun rather than merely untried.

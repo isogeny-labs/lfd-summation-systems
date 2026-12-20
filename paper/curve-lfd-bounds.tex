@@ -4103,7 +4103,9 @@ and is at least $8$ at $k=7$. The growth of the degree with $k$ for
 $m\ge4$ therefore rests on Corollary~\ref{cor:growthm}, a written proof
 about unit-ideal instances, with no measured instance of it. The cell that
 would test it, $m=4$ at $k=5$, needs the rank of a space with $988{,}116$
-columns, about $440$ gigabytes, and was not run
+columns. A recalibration of the engine's cost model puts that at about
+$505$ gigabytes and $6\cdot10^{15}$ to $1.8\cdot10^{16}$ multiply-adds,
+above the memory of every machine available to us, so it was not run
 (\code{experiments/msum-growth/}). The six-summand cell added in
 Section~\ref{sec:msummands} is at $k=2$ and is forced, so it does not
 change this.
