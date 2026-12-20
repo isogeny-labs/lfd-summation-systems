@@ -1427,11 +1427,18 @@ $8$ at $k=8$, where $\lfd=d+1$ exactly in each case. Every exact value in
 this paper satisfies the bound, and it is attained on the five forced cells
 of Table~\ref{tab:msum} with $k\le m-1$.
 
-The bound is not formalized. Doing so means carrying the Lean development
-of Theorem~\ref{thm:selector} from two blocks to $m$, with the
-interpolation degree $1$ replaced by $\min(k,m-1)$, and taking the degree
-of $S_{m+1}$ as a hypothesis in the manner of
-\code{CarryAllM}. Section~\ref{sec:future} records this.
+The bound as a whole is not formalized, but its degree input is. The step
+that replaces the interpolation degree $1$ of the two-summand proof by
+$\min(k,m-1)$ is the statement that the chain monomial of an exponent below
+$2^d$ has total degree at most $\min(k,d)$, and that is kernel-checked in
+\code{ChainMonomialDegree.lean}
+(\code{chainMonomial\allowbreak\textunderscore totalDegree\allowbreak\textunderscore le}; only
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}). At $d=1$ it
+is the bound the two-summand development already uses. What remains is to
+carry the selector, the fibre and the interpolation of
+Theorem~\ref{thm:selector} from two blocks to $m$, and to take the degree
+of $S_{m+1}$ as a hypothesis in the manner of \code{CarryAllM}.
+Section~\ref{sec:future} records this.
 
 At $k=2$ the two-summand bound is attained: $\lfd=4$ exactly when
 $3t^2+a\ne0$ and $3$
@@ -4159,7 +4166,10 @@ carrying the development of Theorem~\ref{thm:selector}
 the modules around them) from two blocks to $m$: the polynomial ring in
 $mk$ variables, a selector that is a product over $m-1$ blocks, a fibre of
 at most $2^{m-1}$ roots in place of two, and an interpolant of chain degree
-$\min(k,m-1)$ in place of $1$. Two inputs are needed. The degree of
+$\min(k,m-1)$ in place of $1$. Of the new ingredients the degree bound is done: the chain monomial of an
+exponent below $2^d$ has total degree at most $\min(k,d)$
+(\code{ChainMonomialDegree.lean}, kernel-checked), which is what replaces
+the interpolation degree $1$. Two inputs remain. The degree of
 $S_{m+1}$ in each variable is the written step that
 Theorem~\ref{thm:allm} already leaves outside the kernel for $m\ge4$; as
 there, it can enter as a hypothesis on an arbitrary generator. The fibre
