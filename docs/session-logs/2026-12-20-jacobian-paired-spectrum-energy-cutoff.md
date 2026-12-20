@@ -51,7 +51,7 @@ Both cases contradict N>=ell*131^15>2^57*2^105=2^162. The argument is independen
 ## 4. Matched controls and limits
 
 Written same-coordinator checks, not executed code or independent review:
-* Pair energy control: n=2, A=7, packed u=(6,0) gives c=2, active a= (2+sqrt(28))/2 not equal to 5; instead use u=(15,0), c=2, active a=5, A=7. Optimum product (25-15)*4=40. Spread u=(7.5,7.5) at equal a=3.5 (strict concavity) gives (12.25-7.5)^2=361/16<40. This checks packing direction, nonzero energy and cap sensitivity. For cap 7.5 the spread is mandatory and the one-pair pack is inadmissible.
+* Pair energy control: n=2, A=7, packed u=(15,0) gives c=2, active a=5, A=7. Optimum product (25-15)*4=40. Spread u=(7.5,7.5) at equal a=3.5 (strict concavity) gives (12.25-7.5)^2=361/16<40. This checks packing direction, nonzero energy and cap sensitivity. For cap 7.5 the spread is mandatory and the one-pair pack is inadmissible.
 * Row-sum parity: B_j all unit at eight positions yields even E, impossible for d=3 even if signs are altered; nine unit positions allow odd E; one doubled coefficient among eight contributes >=11, not nine. These controls concern parity/energy only, not full root feasibility.
 * Positive spectrum and inherited ell collision essential: without collision the 2^162 lower bound is unavailable; if a_i<=|b_i| logarithms and the product bound cannot be used. No inference about indefinite or rounded-only roots.
 * Q=0 reduces to AM-GM; Q=nU exact fills all entries without a remainder. Packed feasibility comparison uses strict A>sum sqrt(u*) and does not assume that decreasing energy also preserves the original moment constraints (only increases the product in a continuous relaxation).
