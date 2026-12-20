@@ -1372,7 +1372,76 @@ covers every coset base. That extension is not formalized. A numerical
 test of the statement on $149{,}122$ systems is described in
 Appendix~\ref{app:checks}.
 
-At $k=2$ the bound is attained: $\lfd=4$ exactly when $3t^2+a\ne0$ and $3$
+\paragraph{Beyond two summands.} The construction is not special to two
+summands. Selecting on the first $m-1$ blocks instead of the first costs
+$(m-1)k$, and what is left is again one fibre in one block.
+
+\begin{theorem}[Selector bound for every number of summands; written proof]\label{thm:selectorm}
+Let $K$ be a field of characteristic other than two containing a primitive
+$2^k$-th root of unity, let $m\ge2$, $k\ge1$ and $a,b,t\in K$ with
+$4a^3+27b^2\ne0$, and let $g=\NF(S_{m+1}(x_1,\ldots,x_m,t))$ be the direct
+presentation's generator. Suppose that for every
+$\alpha\in\mu_{2^k}^{m-1}$ the fibre $g(\alpha,\cdot)$ does not vanish
+identically on $\mu_{2^k}$. Then
+\[
+ \lfd(G_{m,k}\cup\{g\})\;\le\;(m-1)k+\min(k,m-1)+1
+ \;=\;\min\bigl(mk+1,\ (m-1)k+m\bigr).
+\]
+\end{theorem}
+
+At $m=2$ the fibre hypothesis is automatic, by the discriminant identity in
+the proof of Theorem~\ref{thm:selector}, and the bound is $k+2$: the
+theorem restates Theorem~\ref{thm:selector}. For $k\le m-1$ it is the chain
+bound $mk+1$ of Theorem~\ref{thm:chain}, which the forced cells of
+Section~\ref{sec:msummands} attain. For $k\ge m$ it is smaller by $k+1-m$,
+so it is the first bound of this paper that improves on $mk+1$ at any
+number of summands.
+
+\begin{proof}[Proof sketch]
+Follow the proof of Theorem~\ref{thm:selector}, selecting on the first
+$m-1$ blocks. For $\alpha=(\alpha_1,\ldots,\alpha_{m-1})\in\mu_{2^k}^{m-1}$
+the product $E_\alpha=E_{\alpha_1}\cdots E_{\alpha_{m-1}}$ has degree
+$(m-1)k$ and is the indicator of $\alpha$ on the grid. The fibre
+$g(\alpha,\cdot)$ has degree at most $2^{m-1}$ in the last coordinate,
+because $S_{m+1}$ has degree $2^{m-1}$ in each variable, so it has at most
+$2^{m-1}$ roots in $\mu_{2^k}$ and, by hypothesis, is not identically
+zero. The Lagrange interpolant on those roots has degree below $2^{m-1}$.
+An exponent below $2^{m-1}$ has at most $m-1$ binary digits equal to $1$,
+so the chain normal form of that interpolant has degree at most $m-1$, and
+at most $k$ because the block has $k$ variables. Let $\Pi$ send $h$ to
+$\sum_\alpha E_\alpha\cdot\lambda_\alpha(h)$. Then $\Pi$ is linear, vanishes
+on the ideal, and its values have degree at most
+$(m-1)k+\min(k,m-1)$. As before, $1-\Pi(1)$ and the differences
+$x\,\Pi(h)-\Pi(xh)$ are each one variable times a row of that degree, hence
+derived one degree higher, and an induction on derivations gives
+$I\cap M_{\le D}\subset V_D$ at $D=(m-1)k+\min(k,m-1)+1$. The step that
+closes each fibre is the one-block statement that a chain system whose
+generator has chain degree $d$ has $\lfd\le d+1$.
+\end{proof}
+
+Two parts of this are checked rather than proved here. The degree
+$2^{m-1}$ of $S_{m+1}$ in each variable is the same written step that
+Theorem~\ref{thm:allm} leaves outside the kernel for $m\ge4$. The fibre hypothesis is proved only at $m=2$. On $36$ instances with $m=2,\ldots,6$ and $k=2,\ldots,5$ no fibre is identically zero, and the largest number of roots in $\mu_{2^k}$ of any fibre is $3$, far below the bound $2^{m-1}$. Because the failure mode of such a hypothesis is degeneracy rather than chance, it is also searched on the degenerate loci: $t=0$, which this theorem does not exclude, targets of order two, the curves with $j=0$ and $j=1728$, and the carry-exceptional locus $c_3=0$ of Theorem~\ref{thm:allm}. No fibre vanishes in any of those $54$ cases either (\code{experiments/\allowbreak{}selector-msummands/}). The one-block
+statement was measured on random generators of every ordinary degree up to
+$8$ at $k=8$, where $\lfd=d+1$ exactly in each case. Every exact value in
+this paper satisfies the bound, and it is attained on the five forced cells
+of Table~\ref{tab:msum} with $k\le m-1$.
+
+The bound as a whole is not formalized, but its degree input is. The step
+that replaces the interpolation degree $1$ of the two-summand proof by
+$\min(k,m-1)$ is the statement that the chain monomial of an exponent below
+$2^d$ has total degree at most $\min(k,d)$, and that is kernel-checked in
+\code{ChainMonomialDegree.lean}
+(\code{chainMonomial\allowbreak\textunderscore totalDegree\allowbreak\textunderscore le}; only
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}). At $d=1$ it
+is the bound the two-summand development already uses. What remains is to
+carry the selector, the fibre and the interpolation of
+Theorem~\ref{thm:selector} from two blocks to $m$, and to take the degree
+of $S_{m+1}$ as a hypothesis in the manner of \code{CarryAllM}.
+Section~\ref{sec:future} records this.
+
+At $k=2$ the two-summand bound is attained: $\lfd=4$ exactly when
+$3t^2+a\ne0$ and $3$
 otherwise on all $132{,}303$ systems. For unit ideals with $3t^2+a\ne0$ the
 value $4$ at $k=2$ is kernel-checked. For $k\ge3$ no computed system
 attains it (Table~\ref{tab:profile}), so we do not claim that it is sharp.
@@ -2720,7 +2789,7 @@ cases rest on few instances (sixteen with $2^{20}$ or $2^{21}$ grid points,
 four with $2^{24}$). Depths with more than $2^{24}$ grid points were not
 computed.
 
-\paragraph{Exact closures with four and five summands.}
+\paragraph{Exact closures with four, five and six summands.}
 A second, independent implementation builds the generators by evaluating
 $S_5$ and $S_6$ on the grid, validated against the existing three-summand
 generator. It runs the full closure with a certificate on six prime
@@ -2740,6 +2809,22 @@ scored set, ran before being recorded. Every prime instance with four or
 five summands has $\lfd=\deg g+1$ (empirical). For $k\ge m$ with $m\ge4$ the
 only exact values are at $m=4$, $k=4$.
 
+Six summands were added on 19 December 2026. At $(m,k)=(6,2)$ the same
+engine and certificate rule give $\lfd=13$ on six prime instances
+($p=97$, $193$, $257$, $449$, $641$, $7681$; two unit ideals and four
+proper, with $30$ to $361$ solutions), with $\deg g=12=mk$ and a single
+strict fall. These are the first certified closures of the direct
+presentation with more than five summands. The split presentation reaches
+six summands at the same depth in Table~\ref{tab:splitm}, on two instances
+whose containing closure is accepted on the engine's arithmetic without a
+separate verification pass. They agree with the value $13$ that
+Table~\ref{tab:msum} records for that cell from the generator degree and
+Theorem~\ref{thm:allm}, which until now was the only support for any
+six-summand entry. The value is forced, so the cell tests the
+implementation and the hypotheses rather than closure growth. Depth $3$
+with six summands needs the rank of a space with $2^{18}$ chain monomials
+and was not attempted.
+
 % Figure msummands: exact LFD and generator degree of every prime case with a certified value in
 % experiments/ic-bounds-msummands/records/P-m*.json (six instances per cell, m = 3, 4, 5, k = 2..4) and
 % experiments/ic-bounds-msummands/pod-records/*/out/GP-m*.json (m = 4, k = 4 and m = 5, k = 3, six instances each);
@@ -2747,7 +2832,7 @@ only exact values are at $m=4$, $k=4$.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.62\textwidth]{figures/msummands.pdf}
-\caption{Three, four and five summands: exact LFD (filled) against the
+\caption{Three to six summands: exact LFD (filled) against the
 chain degree of the normalized generator $g$, for the prime instances of
 the computation of Section~\ref{sec:msummands} (six per cell; cells with
 equal values are labelled together). Every certified value lies on
@@ -4005,6 +4090,26 @@ and need no isomorphism with the separate quadratic model. They do not
 formalize the arbitrary-field characteristic-zero growth statement or the
 all-curve target count of Corollary~\ref{cor:growthm}.
 
+\paragraph{What the $m\ge4$ data do and do not show.} For $m\ge4$ every
+cell with an exact value has $k\le m-1$ except one. In that range
+$\deg g=mk$, so Theorem~\ref{thm:allm}(1) forces $\lfd=mk+1$ and the cell
+tests the implementation and the hypotheses rather than how the closures
+grow. The one exception is $m=4$, $k=4$, where $\deg g=12<mk=16$ and the
+certified value is $13$. That value is exactly the onset bound
+$m(m-1)+1=13$ of Theorem~\ref{thm:allm}(2). So no computed cell with
+$m\ge4$ shows the last fall degree above the onset. Departure from the
+onset is seen only at three summands, where the value leaves $7$ at $k=6$
+and is at least $8$ at $k=7$. The growth of the degree with $k$ for
+$m\ge4$ therefore rests on Corollary~\ref{cor:growthm}, a written proof
+about unit-ideal instances, with no measured instance of it. The cell that
+would test it, $m=4$ at $k=5$, needs the rank of a space with $988{,}116$
+columns. A recalibration of the engine's cost model puts that at about
+$505$ gigabytes and $6\cdot10^{15}$ to $1.8\cdot10^{16}$ multiply-adds,
+above the memory of every machine available to us, so it was not run
+(\code{experiments/msum-growth/}). The six-summand cell added in
+Section~\ref{sec:msummands} is at $k=2$ and is forced, so it does not
+change this.
+
 \paragraph{More summands.} The split presentation beyond three summands
 (Table~\ref{tab:splitm}) rests on six instances per cell at
 $(m,k)=(4,2)$, $(4,3)$, $(5,2)$ and on two at $(3,5)$, $(4,4)$, $(6,2)$.
@@ -4055,6 +4160,24 @@ with slope $1/14$, and the measured profile with a slope near $\tfrac14$.
 Closing this gap requires a better account of how the closures grow. The
 main obstacles come first, then computations that could test the proposed
 explanations.
+
+\emph{Formalizing the selector bound for every $m$.}
+Theorem~\ref{thm:selectorm} is a written proof. Its Lean version means
+carrying the development of Theorem~\ref{thm:selector}
+(\code{SelectorBound}, \code{SelectorFibre}, \code{SelectorUnivariate} and
+the modules around them) from two blocks to $m$: the polynomial ring in
+$mk$ variables, a selector that is a product over $m-1$ blocks, a fibre of
+at most $2^{m-1}$ roots in place of two, and an interpolant of chain degree
+$\min(k,m-1)$ in place of $1$. Of the new ingredients the degree bound is done: the chain monomial of an
+exponent below $2^d$ has total degree at most $\min(k,d)$
+(\code{ChainMonomialDegree.lean}, kernel-checked), which is what replaces
+the interpolation degree $1$. Two inputs remain. The degree of
+$S_{m+1}$ in each variable is the written step that
+Theorem~\ref{thm:allm} already leaves outside the kernel for $m\ge4$; as
+there, it can enter as a hypothesis on an arbitrary generator. The fibre
+condition is proved here only at $m=2$, and a proof for every $m$, or an
+explicit exceptional locus, is open. Until both are settled the kernel
+statement would carry them as hypotheses.
 
 \emph{A genericity theorem.} For $k$ above a threshold, show that the
 row reduction of the degree-$D$ closure never pivots on a quantity that
