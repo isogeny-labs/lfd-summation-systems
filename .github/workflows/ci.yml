@@ -462,7 +462,7 @@ jobs:
       - name: Saved hashes, audit report, sweep counts, submission abstract and PDF metadata
         # Before the steps below, which rewrite a timing field and redraw figures in the checkout.
         run: |
-          sudo apt-get install -y -qq poppler-utils
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y -qq poppler-utils
           python scripts/check_publication_artifacts.py
       - name: Kernel-checked growth theorem, 35 exact regressions
         run: |
