@@ -90,4 +90,4 @@ jobs:
           name: jacobian-package-custody-batch2
           path: ${{ runner.temp }}/jacobian-package-custody-batch2/
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 7
