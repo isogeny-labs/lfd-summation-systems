@@ -12,7 +12,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.1
       - name: Reproduce hash-bound H and certify
         shell: bash
         run: |
