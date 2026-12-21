@@ -43,6 +43,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
+          retention-days: 7
           name: jacobian-small-trace-replay
           path: ${{ runner.temp }}/jacobian-small-trace/
           if-no-files-found: error
