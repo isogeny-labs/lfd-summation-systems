@@ -82,15 +82,19 @@ below the ordinary degree. It is superseded by
 `check_univariate_general.py`, which also covers roots in the subgroup and
 the weight-alone counterexamples, and is kept for the record.
 
-## What is not established here
+## Lean status
 
-The reduction is formalized in Lean (`formal/ICFallDegrees/SelectorMBlock.lean`,
-with `SelectorLift.lean`, `SelectorOneBlock.lean`, `SelectorWeights.lean` and
+Theorem `thm:selectorm` is kernel-checked in full. The reduction is
+`formal/ICFallDegrees/SelectorMBlock.lean` (with `SelectorLift.lean`,
+`SelectorOneBlock.lean`, `SelectorWeights.lean` and
 `ChainMonomialDegree.lean`): for every generator with exponents at most
 `2^d` whose fibres are nonzero, `LFD <= (m-1)k + d + 1`. The fibre lemma
 (exponent bound `2^(m-1)` and nonzero fibres for the summation polynomial
-itself) is a hypothesis of the Lean statement; see "Future directions" in
-the manuscript.
+itself) is `SummationPolynomial.lean`, with the Sylvester determinant of
+`SylvesterDet.lean` in place of the resultant; `Summation.selector_lfd_bound`
+is the theorem with no hypothesis beyond nonsingularity and a primitive
+`2^k`-th root of unity. The scripts here remain as independent numerical
+checks of the same statements.
 
 All scripts are deterministic (fixed seeds). `execute_proof.py` takes a few
 minutes (the `m = 4` instances dominate); the others take under a minute.

@@ -504,14 +504,43 @@ so; the modules are deliberately outside the pinned audit set, as
 0 warnings. `check_publication_artifacts.py` passes (497 checks),
 `pytest -q tests` 70 passed.
 
+**Revision of 22 December 2026 (third): the m-summand selector bound is
+kernel-checked in full.** New Lean modules
+`formal/ICFallDegrees/SylvesterDet.lean` and `SummationPolynomial.lean`
+formalize the fibre lemma `lem:fibrem`. The pinned Mathlib has no
+resultant, so the summation polynomials `S_n` are defined by the recursion
+with the resultant taken as the determinant of the explicit Sylvester
+matrix of formal degrees `(2^(n-3), 2)`; the exponent bound `2^(m-1)` per
+variable is a column-sum bound on the degree of a determinant
+(`Summation.degreeOf_S_le`), and the nonvanishing of every fibre over the
+algebraic closure for `4a^3 + 27b^2 != 0` is proved without the product
+formula, through the kernel of the Sylvester map over a field
+(`Sylvester.det_ne_zero_of_isCoprime`, `det_ne_zero_of_roots`;
+`Summation.fibreB_ne_zero`, `fibreC_ne_zero`). These discharge the two
+hypotheses of `SelectorMBlock.lfd_bound_min`, so
+`Summation.selector_lfd_bound` is `thm:selectorm` for the direct
+presentation's generator with no hypothesis beyond nonsingularity and a
+primitive `2^k`-th root of unity (`selector_prime_field` over `ZMod p`).
+The same degree bound makes the inequality of `thm:allm`(2) kernel-checked
+for every `m` (`Summation.allm_onset`); the equality `deg g = m(m-1)` stays
+a written computation. Every declaration depends only on `propext`,
+`Classical.choice` and `Quot.sound`. The formalization paragraph of
+Section 4, the status paragraph of `thm:allm`, the Lean table and the
+remark after `lem:fibrem` say so; the Future-directions paragraph
+"Formalizing the fibre lemma" is removed. No bound, value or evidence label
+changed and **the abstract is unchanged**. The manuscript is 83 pages,
+Type 1 fonts only, 0 warnings. `check_publication_artifacts.py` passes (497 checks),
+`pytest -q tests` 70 passed.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `da9ad9368b4ea2e6cf3410453150f6d409d0d22a9ccc91f4b08f2367240dac17` |
-| `paper/curve-lfd-bounds.tex` | `14eb6bba5310da347361c3067c85f576e70a4aae8c6a794e25da7f99c2dd6b7f` |
+| `paper/curve-lfd-bounds.pdf` | `95630ca72cf88e9b49e59f34d87e4621edf732caaaa6cd142e70b1a419ffe554` |
+| `paper/curve-lfd-bounds.tex` | `a7e343735730f1fadafae8e15e177f3ca1cb39535d462ebca15a221f042181ac` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `7c7e3930a61fd8a2752e6373f2e00d41acdf9089dec4ee0722cbc498d8af2e56` |
 
-The digests of the preceding builds were `1d4cb569…aa2c7` (PDF) and
-`cb176bac…1863bc` (source) for the 19 December background expansion,
+The digests of the preceding builds were `da9ad936…0dac17` (PDF) and
+`14eb6bba…2d6b7f` (source) for PR #711 of 22 December, `1d4cb569…aa2c7` and
+`cb176bac…1863bc` for the 19 December background expansion,
 `6f2ecfd2…f23b` and `8ec136df…22c93` for PR #686 of 17 December, and `a9540a3e…ca3f`
 and `7d7ae463…8f3e` for PR #621 of 12 December; the abstract digest is
 unchanged throughout.

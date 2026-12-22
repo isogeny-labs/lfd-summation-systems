@@ -1478,7 +1478,7 @@ and compared with an independently computed value
 satisfies the bound, and it is attained on the five forced cells of
 Table~\ref{tab:msum} with $k\le m-1$.
 
-The reduction is kernel-checked; the fibre lemma is not. The module
+Theorem~\ref{thm:selectorm} is kernel-checked in full. The module
 \code{SelectorMBlock.lean} proves
 $\lfd(G_{m,k}\cup\{\widetilde S\})\le(m-1)k+d+1$ for every $1\le d\le k$ and
 every generator $S$ in the $m$ summand coordinates whose exponents are all
@@ -1494,15 +1494,37 @@ Its inputs are the block-capped product rule of Lemma~\ref{lem:blockprod}
 Lemma~\ref{lem:oneblock} with the digit-weight bookkeeping of its
 exceptional case (\code{SelectorOneBlock.lean}, \code{SelectorWeights.lean}),
 and the degree statement that the chain monomial of an exponent below $2^d$
-has total degree at most $\min(k,d)$ (\code{ChainMonomialDegree.lean}); all
-depend only on \code{propext}, \code{Classical.choice} and
-\code{Quot.sound}. What the kernel does not check is Lemma~\ref{lem:fibrem}:
-that the normalized summation polynomial has exponents at most $2^{m-1}$
-and nonzero fibres, which the written proof derives from the resultant
-recursion. Both enter the Lean statement as hypotheses on an arbitrary
-generator, in the manner of \code{CarryAllM}, so Theorem~\ref{thm:selectorm}
-is kernel-checked modulo Lemma~\ref{lem:fibrem}.
-Section~\ref{sec:future} records what remains.
+has total degree at most $\min(k,d)$ (\code{ChainMonomialDegree.lean}).
+The two hypotheses are discharged for the summation polynomial itself in
+\code{SummationPolynomial.lean}, which is Lemma~\ref{lem:fibrem} in Lean.
+The pinned Mathlib has no resultant, so $S_n$ is defined there by the
+recursion \eqref{eq:selectorm:rec} with the resultant taken as the
+determinant of the explicit Sylvester matrix of formal degrees
+$(2^{n-3},2)$ (\code{SylvesterDet.lean}; the sign convention of the
+determinant does not affect any statement here). Part~(a) of the lemma is a
+column-sum bound on the degree of a determinant
+(\code{degreeOf\allowbreak\textunderscore S\allowbreak\textunderscore le}).
+Parts~(b) and~(c) are proved without the product formula
+\eqref{eq:selectorm:prod}: a vanishing Sylvester determinant over a field
+gives a kernel vector, that is polynomials $u,v$ with $ur+vB=0$ and
+$\deg u<2$, and when $r$ and $B$ have no common root this forces $u=v=0$
+(\code{det\allowbreak\textunderscore ne\allowbreak\textunderscore zero\allowbreak\textunderscore of\allowbreak\textunderscore isCoprime});
+the specialization from $\bar K[X]$ to $\bar K$ evaluates $X$ at a point
+that avoids finitely many values, which exists because $\bar K$ is infinite
+(\code{det\allowbreak\textunderscore ne\allowbreak\textunderscore zero\allowbreak\textunderscore of\allowbreak\textunderscore roots}),
+and the roots of $r$ exist because $\bar K$ is algebraically closed
+(\code{fibreB\allowbreak\textunderscore ne\allowbreak\textunderscore zero},
+\code{fibreC\allowbreak\textunderscore ne\allowbreak\textunderscore zero}).
+The generator $S_{m+1}(x_1,\ldots,x_m,t)$ then satisfies both hypotheses of
+\code{lfd\allowbreak\textunderscore bound\allowbreak\textunderscore min}, and
+\code{selector\allowbreak\textunderscore lfd\allowbreak\textunderscore bound}
+is Theorem~\ref{thm:selectorm} with no hypothesis beyond $4a^3+27b^2\ne0$
+and a primitive $2^k$-th root of unity in $K$ (prime-field form
+\code{selector\allowbreak\textunderscore prime\allowbreak\textunderscore field}).
+The same degree bound closes the step of Theorem~\ref{thm:allm}(2) that was
+outside Lean (\code{allm\allowbreak\textunderscore onset}). Every declaration
+of the six modules depends only on \code{propext}, \code{Classical.choice}
+and \code{Quot.sound}.
 
 At $k=2$ the two-summand bound is attained: $\lfd=4$ exactly when
 $3t^2+a\ne0$ and $3$
@@ -2750,9 +2772,12 @@ $\lfd\ge m(m-1)+1$ when $S$ has degree at most $2^{m-1}$ in each variable
 and a nonzero coefficient at $\mathbf x^\tau$ (\code{CarryAllM.lfd\_ge\_onset}).
 Part~(1) adds a grid step with a written proof. Part~(2) is kernel-checked
 for $m=3$ (\code{CarryAllM.m3\_onset}, with the kernel expansion of $S_4$).
-For $m\ge4$ it is a written proof with a kernel-checked core, the step
-outside Lean being the bound $2^{m-1}$ on the degree of $S_{m+1}$ in each
-variable. Part~(3) is a written proof, checked numerically for $m\le5$ and,
+For every $m\ge3$ the inequality $\lfd\ge m(m-1)+1$ of Part~(2) is
+kernel-checked for the summation polynomial itself
+(\code{Summation.allm\_onset}): the bound $2^{m-1}$ on the degree of
+$S_{m+1}$ in each variable, previously the step outside Lean, is
+\code{Summation.degreeOf\_S\_le} (Section~\ref{sec:selector}), and the
+equality $\deg g=m(m-1)$ is the written leading-term computation. Part~(3) is a written proof, checked numerically for $m\le5$ and,
 at $a=b=0$, for $m=6$. The characteristic condition is needed: in
 characteristic $5$, $\kappa_3=0$ and $c_3$ vanishes identically in $t$ when
 $a=b=0$. The odd primes dividing $\kappa_m$ are $5$, $47$ and $1487$ for
@@ -4251,21 +4276,6 @@ Closing this gap requires a better account of how the closures grow. The
 main obstacles come first, then computations that could test the proposed
 explanations.
 
-\emph{Formalizing the fibre lemma.}
-Theorem~\ref{thm:selectorm} is kernel-checked modulo Lemma~\ref{lem:fibrem}:
-\code{SelectorMBlock.lean} proves the bound for every generator whose
-exponents are at most $2^d$ and whose fibres are nonzero, with the
-block-capped product rule, the one-block recursion and the degree bound as
-kernel-checked inputs (Section~\ref{sec:selector}). What remains is the
-fibre lemma itself: that the normalized summation polynomial has exponents
-at most $2^{m-1}$ and that none of its fibres over $\mu_{2^k}^{m-1}$
-vanishes identically. The written proof is an induction through the
-resultant recursion, and the Mathlib snapshot pinned here has no resultant
-interface, so a Lean proof would first build one, or replace the resultant
-by the explicit elimination of Appendix~\ref{app:selectorm}. Until then the
-two statements enter as hypotheses on an arbitrary generator, as the degree
-of $S_{m+1}$ does in \code{CarryAllM}.
-
 \emph{A genericity theorem.} For $k$ above a threshold, show that the
 row reduction of the degree-$D$ closure never pivots on a quantity that
 vanishes for an actual curve and target. The curve and target range
@@ -4512,8 +4522,8 @@ name without a namespace prefix lies in the namespace of the preceding name.
 
 \begin{table}[!ht]
 \centering\scriptsize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{p{4.4cm}p{10.2cm}}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{p{4.0cm}p{10.6cm}}
 \toprule
 Statement & Declarations\\
 \midrule
@@ -4530,6 +4540,7 @@ Theorem~\ref{thm:selector} & \code{SelectorBound.lfd\_le\_depth\_add\_two}, \cod
 Theorem~\ref{thm:three} & \code{QuadraticNoLow.no\_one\_at\_three}, \code{GeneralQuadratic\allowbreak{}Classification.\allowbreak{}degree\_three\_syzygy\_zero} (module \code{HomogeneousFirstFall} for the syzygy classification), \code{PrimeM2Lower.no\_one\_at\_three}, \code{lfd\_ge\_four\_of\_unit}\\
 Theorem~\ref{thm:carry} & \code{FiniteQuotient.closure\_le\_quotient\_span} (file \code{QuotientLowerBound.lean}), \code{CarryLower.not\_hasLFDBound\_of\_carry}, \code{chain\_carry\_lower}, \code{M3CarryLower.m3\_lfd\_ge\_seven}, \code{prime\_field\_m3\_lfd\_ge\_seven}\\
 Theorem~\ref{thm:allm} (core) & \code{CarryAllM.lift\_congr}, \code{weight\_two\_pow\_sub\_one}, \code{weight\_le\_pred}, \code{lfd\_ge\_full}, \code{lfd\_eq\_full}, \code{lfd\_ge\_onset}, \code{m3\_onset}; \code{M3CarryLower.coeff\_s4\_333}\\
+Theorem~\ref{thm:selectorm} & \code{Summation.selector\_lfd\_bound}, \code{fibreC\_ne\_zero}, \code{allm\_onset}; \code{SelectorMBlock.lfd\_bound\_min}\\
 Theorem~\ref{thm:bridge} & \code{ChainClosureBridge.chain\_mem\_closure\_iff}\\
 Theorem~\ref{thm:reduction} & \code{DepthReduction.W} (the space $W^{k_0,D}_k(S)$), \code{W\_closed}, \code{single\_zero\_mem\_W\_iff}, \code{ChainModelMap.n5\_lfd\_ge\_five}, \code{prime\_field\_n5\_lfd\_ge\_five}\\
 Depth-$7$ instances & \code{N5CertInstanceP40961.not\_one\_in\_closure}, \code{N5CertInstanceP11.not\_one\_in\_closure}; $\lfd\ge5$: \code{lfd\_ge\_five} in \code{N5CertWitnessInstanceP40961} and \code{N5CertWitnessInstanceP11}; schema \code{GrowthSchema.growth\_schema}\\
@@ -5434,6 +5445,10 @@ most $2^{m-1}$ has at most $2^{m-1}$ roots.
 The induction needs the fibres over the algebraic closure, not only over
 $\mu$: the roots $\rho_i$ of the shorter summation polynomial need not lie
 in $K$. That is why (b) and (c) are stated for $\bar K$.
+The lemma is kernel-checked (\code{SummationPolynomial.lean});
+Section~\ref{sec:selector} describes how the Lean proof replaces the
+resultant by the Sylvester determinant and the product formula
+\eqref{eq:selectorm:prod} by a kernel argument.
 
 \begin{corollary}\label{cor:selectorm:gdeg}
 For $m\ge2$ and $k\ge m$ put $d=m-1$. The generator
