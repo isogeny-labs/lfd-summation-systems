@@ -84,9 +84,13 @@ the weight-alone counterexamples, and is kept for the record.
 
 ## What is not established here
 
-The bound is not formalized in Lean; its degree input
-(`ChainMonomialDegree.lean`) is. See "Future directions" in the
-manuscript for the formalization path.
+The reduction is formalized in Lean (`formal/ICFallDegrees/SelectorMBlock.lean`,
+with `SelectorLift.lean`, `SelectorOneBlock.lean`, `SelectorWeights.lean` and
+`ChainMonomialDegree.lean`): for every generator with exponents at most
+`2^d` whose fibres are nonzero, `LFD <= (m-1)k + d + 1`. The fibre lemma
+(exponent bound `2^(m-1)` and nonzero fibres for the summation polynomial
+itself) is a hypothesis of the Lean statement; see "Future directions" in
+the manuscript.
 
 All scripts are deterministic (fixed seeds). `execute_proof.py` takes a few
 minutes (the `m = 4` instances dominate); the others take under a minute.

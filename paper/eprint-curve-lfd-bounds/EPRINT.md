@@ -483,10 +483,31 @@ pages (previously 77), Type 1 fonts only, 0 warnings and 0 overfull boxes.
 `check_publication_artifacts.py` passes (497 checks), `pytest -q tests` 70
 passed.
 
+**Revision of 22 December 2026 (second): the reduction of the m-summand
+selector bound is kernel-checked.** New Lean modules
+`formal/ICFallDegrees/SelectorMBlock.lean`, `SelectorLift.lean`,
+`SelectorOneBlock.lean` and `SelectorWeights.lean` prove
+`LFD <= (m-1)k + d + 1` for every `1 <= d <= k` and every generator in the
+`m` summand coordinates with exponents at most `2^d` whose fibres over the
+grid are nonzero (`SelectorMBlock.lfd_bound`; `lfd_bound_min` is the paper's
+form `(m-1)k + min(k, m-1) + 1`, `prime_field_lfd_bound` the prime-field
+entry point), with the block-capped product rule, the one-block recursion
+and its digit-weight bookkeeping as kernel-checked lemmas; every declaration
+depends only on `propext`, `Classical.choice` and `Quot.sound`. The fibre
+lemma of the appendix (exponent bound and nonzero fibres for the summation
+polynomial itself) is not formalized and enters the Lean statement as a
+hypothesis, so `thm:selectorm` is kernel-checked modulo that lemma. The
+formalization paragraph of Section 4 and the Future-directions paragraph say
+so; the modules are deliberately outside the pinned audit set, as
+`ChainMonomialDegree.lean` is. No bound, value or evidence label changed and
+**the abstract is unchanged**. The manuscript is 83 pages, Type 1 fonts only,
+0 warnings. `check_publication_artifacts.py` passes (497 checks),
+`pytest -q tests` 70 passed.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `4c85a50ca44386da156666ee689e4c40273db7a0d1d0bd1dc76eac7f694c820e` |
-| `paper/curve-lfd-bounds.tex` | `1290fc08c7878911a7a256384a22ca721799c8238c8449f2e2e11530b3bd3f0c` |
+| `paper/curve-lfd-bounds.pdf` | `da9ad9368b4ea2e6cf3410453150f6d409d0d22a9ccc91f4b08f2367240dac17` |
+| `paper/curve-lfd-bounds.tex` | `14eb6bba5310da347361c3067c85f576e70a4aae8c6a794e25da7f99c2dd6b7f` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `7c7e3930a61fd8a2752e6373f2e00d41acdf9089dec4ee0722cbc498d8af2e56` |
 
 The digests of the preceding builds were `1d4cb569…aa2c7` (PDF) and

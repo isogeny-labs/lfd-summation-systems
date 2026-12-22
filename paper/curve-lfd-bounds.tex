@@ -1478,21 +1478,31 @@ and compared with an independently computed value
 satisfies the bound, and it is attained on the five forced cells of
 Table~\ref{tab:msum} with $k\le m-1$.
 
-The bound is not formalized, but its degree input is. The step that
-replaces the interpolation degree $1$ of the two-summand proof by
-$\min(k,m-1)$ is the statement that the chain monomial of an exponent below
-$2^d$ has total degree at most $\min(k,d)$, and that is kernel-checked in
-\code{ChainMonomialDegree.lean}
-(\code{chainMonomial\allowbreak\textunderscore totalDegree\allowbreak\textunderscore le}; only
-\code{propext}, \code{Classical.choice} and \code{Quot.sound}). At $d=1$ it
-is the bound the two-summand development already uses. What remains is to
-carry the selector, the fibre and the interpolation of
-Theorem~\ref{thm:selector} from two blocks to $m$: the recursion of
-Lemma~\ref{lem:oneblock} in place of the degree-two case of
-\code{SelectorUnivariate}, the block-capped product rule of
-Lemma~\ref{lem:blockprod}, and the fibre lemma, with the degree of
-$S_{m+1}$ taken as a hypothesis in the manner of \code{CarryAllM}.
-Section~\ref{sec:future} records this.
+The reduction is kernel-checked; the fibre lemma is not. The module
+\code{SelectorMBlock.lean} proves
+$\lfd(G_{m,k}\cup\{\widetilde S\})\le(m-1)k+d+1$ for every $1\le d\le k$ and
+every generator $S$ in the $m$ summand coordinates whose exponents are all
+at most $2^d$, where $\widetilde S$ is the chain lift of $S$, under the
+hypothesis that $S(\alpha,\cdot)$ is a nonzero polynomial for every
+$\alpha\in\mu_{2^k}^{m-1}$ (\code{lfd\allowbreak\textunderscore bound}; with
+$d=m-1$ and the case $k<m-1$ from Theorem~\ref{thm:chain},
+\code{lfd\allowbreak\textunderscore bound\allowbreak\textunderscore min} is
+the form $(m-1)k+\min(k,m-1)+1$; prime-field entry point
+\code{prime\allowbreak\textunderscore field\allowbreak\textunderscore lfd\allowbreak\textunderscore bound}).
+Its inputs are the block-capped product rule of Lemma~\ref{lem:blockprod}
+(\code{SelectorLift.lean}), the one-block recursion of
+Lemma~\ref{lem:oneblock} with the digit-weight bookkeeping of its
+exceptional case (\code{SelectorOneBlock.lean}, \code{SelectorWeights.lean}),
+and the degree statement that the chain monomial of an exponent below $2^d$
+has total degree at most $\min(k,d)$ (\code{ChainMonomialDegree.lean}); all
+depend only on \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}. What the kernel does not check is Lemma~\ref{lem:fibrem}:
+that the normalized summation polynomial has exponents at most $2^{m-1}$
+and nonzero fibres, which the written proof derives from the resultant
+recursion. Both enter the Lean statement as hypotheses on an arbitrary
+generator, in the manner of \code{CarryAllM}, so Theorem~\ref{thm:selectorm}
+is kernel-checked modulo Lemma~\ref{lem:fibrem}.
+Section~\ref{sec:future} records what remains.
 
 At $k=2$ the two-summand bound is attained: $\lfd=4$ exactly when
 $3t^2+a\ne0$ and $3$
@@ -4241,24 +4251,20 @@ Closing this gap requires a better account of how the closures grow. The
 main obstacles come first, then computations that could test the proposed
 explanations.
 
-\emph{Formalizing the selector bound for every $m$.}
-Theorem~\ref{thm:selectorm} is a written proof (Appendix~\ref{app:selectorm}). Its Lean version means
-carrying the development of Theorem~\ref{thm:selector}
-(\code{SelectorBound}, \code{SelectorFibre}, \code{SelectorUnivariate} and
-the modules around them) from two blocks to $m$: the polynomial ring in
-$mk$ variables, a selector that is a product over $m-1$ blocks and is
-applied one variable at a time under the block-capped product rule of
-Lemma~\ref{lem:blockprod}, a fibre of at most $2^{m-1}$ roots in place of
-two, and the recursion of Lemma~\ref{lem:oneblock} in place of the
-degree-two case of \code{SelectorUnivariate}. Of the new ingredients the
-degree bound is done: the chain monomial of an exponent below $2^d$ has
-total degree at most $\min(k,d)$ (\code{ChainMonomialDegree.lean},
-kernel-checked), which is what replaces the interpolation degree $1$. The
-fibre lemma (Lemma~\ref{lem:fibrem}) is an induction through the resultant
-recursion, and the degree of $S_{m+1}$ in each variable comes out of the
-same induction; in Lean both would most simply enter as hypotheses on an
-arbitrary generator, in the manner of \code{CarryAllM}, with the recursion
-formalized separately.
+\emph{Formalizing the fibre lemma.}
+Theorem~\ref{thm:selectorm} is kernel-checked modulo Lemma~\ref{lem:fibrem}:
+\code{SelectorMBlock.lean} proves the bound for every generator whose
+exponents are at most $2^d$ and whose fibres are nonzero, with the
+block-capped product rule, the one-block recursion and the degree bound as
+kernel-checked inputs (Section~\ref{sec:selector}). What remains is the
+fibre lemma itself: that the normalized summation polynomial has exponents
+at most $2^{m-1}$ and that none of its fibres over $\mu_{2^k}^{m-1}$
+vanishes identically. The written proof is an induction through the
+resultant recursion, and the Mathlib snapshot pinned here has no resultant
+interface, so a Lean proof would first build one, or replace the resultant
+by the explicit elimination of Appendix~\ref{app:selectorm}. Until then the
+two statements enter as hypotheses on an arbitrary generator, as the degree
+of $S_{m+1}$ does in \code{CarryAllM}.
 
 \emph{A genericity theorem.} For $k$ above a threshold, show that the
 row reduction of the degree-$D$ closure never pivots on a quantity that
