@@ -493,7 +493,8 @@ def run(inst, cap=None, verbose=True):
                     if x == 0:
                         break
                     x &= x - 1
-    prev = {0: c1row.vec.astype(np.int32)}
+    assert p < 65536
+    prev = {0: c1row.vec.astype(np.uint16)}       # residues < p < 2^16; the dict of one level is the memory peak
     n_checked = 1
     maxw_total = m * k
     pow_table = np.array([[pow(g0, (a * e) % N, p) for e in range(N)] for a in range(N)], dtype=np.int64)
@@ -509,7 +510,7 @@ def run(inst, cap=None, verbose=True):
             continue
         Dr = max(D, r_)
         cur = {}
-        CH = 2048
+        CH = 512 if alg.size <= 32768 else 128
         for s0 in range(0, len(ms), CH):
             chunk = ms[s0:s0 + CH]
             L = len(chunk)
@@ -552,7 +553,7 @@ def run(inst, cap=None, verbose=True):
                 expect = np.zeros(alg.size, dtype=np.int64); expect[x] = 1
                 expect = (expect - piA[l]) % p
                 assert np.array_equal(total.vec, expect), f'induction row differs at monomial {x:#x} (weight {r_})'
-                cur[x] = total.vec.astype(np.int32)
+                cur[x] = total.vec.astype(np.uint16)
                 n_checked += 1
         prev = cur
     t2 = time.time()

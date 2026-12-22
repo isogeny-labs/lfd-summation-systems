@@ -1,0 +1,18 @@
+Executing the proof of the selector bound for every number of summands (budget-enforced rows).
+ m  k    p instance                     deg g     blk   D fibres deg q roots   r=0      monomials maxshift  shifts       s
+ 2  2   97 planted                          2  [1, 1]   4      4     2     1     3          16/16        3      39     0.0
+ 2  3  193 random                           2  [1, 1]   5      8     2     0     8          64/64        5     135     0.0
+ 2  4  257 planted, t in mu                 2  [1, 1]   6     16     2     0    16        256/256        7     443     0.0
+ 2  5  257 random                           2  [1, 1]   7     32     2     1    27      1024/1024        9    1503     0.2
+ 2  6  193 planted                          2  [1, 1]   8     64     2     2    42      4096/4096       11    5247     2.5
+ 2  7  257 random, t in mu                  2  [1, 1]   9    128     2     2    65    16384/16384       13   19064    43.0
+ 2  5  257 random, coset base               2  [1, 1]   7     32     2     1    26      1024/1024        9    1503     0.2
+ 3  3   97 planted                          6 [2, 2, 2]   9     64     4     1    63        512/512        8    1663     0.1
+ 3  3  193 random, t in mu                  6 [2, 2, 2]   9     64     4     2    42        512/512        8    1663     0.1
+ 3  4  257 planted                          6 [2, 2, 2]  11    256     4     1   204      4096/4096       11   10239     3.4
+ 3  4  193 random, coset base               6 [2, 2, 2]  11    256     4     2   231      4096/4096       11   10227     3.3
+ 3  5  257 planted                          6 [2, 2, 2]  13   1024     4     2   956    32768/32768       14   63467   261.7
+ 3  5   97 random, t in mu                  6 [2, 2, 2]  13   1024     4     3   722    32768/32768       14   63437   250.4
+ 4  4  257 planted                         12 [3, 3, 3, 3]  16   4096     8     2  3848    65536/65536       15  245687  1296.5
+ 4  4  193 random                          12 [3, 3, 3, 3]  16   4096     8     2  4015    65536/65536       15  245723  1291.0
+ALL PASS

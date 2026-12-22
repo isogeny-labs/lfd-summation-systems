@@ -456,10 +456,37 @@ it compares the two, and that comparison passes. No other claim moved; no
 December, **no item of the pre-submission review is left open to the author**
 except the ePrint form confirmations (M2).
 
+**Revision of 22 December 2026: the m-summand selector bound is proved in
+full.** Theorem `thm:selectorm` (`LFD <= (m-1)k + min(k, m-1) + 1` for the
+direct `m`-summand presentation on nonsingular curves) was stated on 19
+December with a fibre hypothesis and a proof sketch whose one-block step was
+measured rather than proved. Both are now proved, and the sketch had a third
+gap that is also closed: for `m >= 3` the product of the selector with the
+generator exceeds the plain weight budget, and a block-capped product rule
+(a selected block never has weight above `k`) is needed to keep the `m-1`
+successive selections inside one budget. New Appendix "Proof of the
+selector bound for every number of summands" (`app:selectorm`) gives every
+step: the fibre lemma (an induction through the resultant recursion, over
+the algebraic closure), the one-block lemma for generators of ordinary
+degree at most `2^d` (with the remark that chain weight alone does not
+suffice: `1 + X + X^4` over `F_17`, `k = 4`, has LFD 3), the lifting lemma,
+and the projector assembly. The theorem's statement drops the fibre
+hypothesis and gains the coset-base clause; the contributions, the
+bounds overview, the two-sided table (`tab:twosided`) and the
+formalization paragraph of Future directions are updated. **The abstract
+is unchanged**; it could now cite the sharper bound for `m` summands, which
+is the author's decision. The proof is executed with an enforced degree
+budget by `experiments/selector-msummands/execute_proof.py` (every fibre
+and every monomial on `m = 2, 3, 4` instances, all pass), and the one-block
+lemma is measured by `check_univariate_general.py`. The manuscript is 83
+pages (previously 77), Type 1 fonts only, 0 warnings and 0 overfull boxes.
+`check_publication_artifacts.py` passes (497 checks), `pytest -q tests` 70
+passed.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `e1ffb88b4a5aabfb79bebd766b883f425ea8d3d00bba7ce5988540bb7b94ca21` |
-| `paper/curve-lfd-bounds.tex` | `2fddcf19069724fc1311e22f20e01edf53f821c86a49bc8531f06768d7dc17c8` |
+| `paper/curve-lfd-bounds.pdf` | `4c85a50ca44386da156666ee689e4c40273db7a0d1d0bd1dc76eac7f694c820e` |
+| `paper/curve-lfd-bounds.tex` | `1290fc08c7878911a7a256384a22ca721799c8238c8449f2e2e11530b3bd3f0c` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `7c7e3930a61fd8a2752e6373f2e00d41acdf9089dec4ee0722cbc498d8af2e56` |
 
 The digests of the preceding builds were `1d4cb569…aa2c7` (PDF) and

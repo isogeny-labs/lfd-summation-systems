@@ -1471,8 +1471,8 @@ two, $j\in\{0,1728\}$ and $c_3=0$ of Theorem~\ref{thm:allm}, no fibre
 vanishes and the largest number of roots is $4$ against $2^{m-1}$; random
 one-block generators of ordinary degree at most $2^d$, $d\le5$, at $k=7$
 have $\lfd\le d+1$, with equality whenever the degree is $2^d$; and the
-proof itself was executed with an enforced degree budget on instances with
-$m\le5$, each row created only by the three operations the closure allows
+proof itself was executed with an enforced degree budget on $15$ instances with
+$m\le4$, each row created only by the three operations the closure allows
 and compared with an independently computed value
 (Appendix~\ref{app:selectorm:check}). Every exact value in this paper
 satisfies the bound, and it is attained on the five forced cells of
@@ -5710,7 +5710,7 @@ for the multiples of $z_\alpha$ among the level-$k$ rows, builds the
 corrections (C1) and (C2), and finally builds the row $w-\pi(w)$ of the
 induction for every monomial $w$ of $A$ at budget $\max(D,\wt w)$, where
 $\pi$ is computed independently from the roots of the fibre polynomials
-and is checked to vanish on $I$. CHECKCOUNTS
+and is checked to vanish on $I$. The run covers $15$ instances over $\F_{97}$, $\F_{193}$ and $\F_{257}$: $m=2$ with $k=2,\ldots,7$, $m=3$ with $k=3,4,5$ and $m=4$ with $k=4$, including targets $t\in\mu$ (where some fibre polynomials have lower degree) and coset bases; together $11{,}164$ fibres and $228{,}688$ monomials. Every row is derived within its budget, and the largest weight of a row that is multiplied by a variable is one below the budget in every instance, as the proof requires; the largest fibre degree is exactly $2^{m-1}$ in every instance and no fibre has more than $3$ roots; and every derived row equals its independently computed value (\code{execute\_proof.txt}; about an hour, the two $m=4$ instances dominating).
 
 \section{Data and artifacts}\label{app:data}
 The companion repository holds the records and verification reports:
