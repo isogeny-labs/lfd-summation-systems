@@ -171,7 +171,10 @@ about binary curves from an unpublished draft are not claimed here
  (Corollary~\ref{cor:m2}), with the analogous binary and Koblitz bounds
  (Table~\ref{tab:bounds}). A second bound, $\lfd\le k+2$, holds for two
  summands on nonsingular curves in every characteristic other than two
- (Theorem~\ref{thm:selector}).
+ (Theorem~\ref{thm:selector}). For $m$ summands on nonsingular curves a
+ written proof gives $\lfd\le(m-1)k+\min(k,m-1)+1$
+ (Theorem~\ref{thm:selectorm}, Appendix~\ref{app:selectorm}), the first
+ bound below $mk+1$ beyond two summands.
 \item \emph{Lower bounds} (kernel-checked; Section~\ref{sec:bounds}):
  $\lfd\ge4$ at every depth for unit-ideal two-summand systems with
  $3t^2+a\ne0$ (Theorem~\ref{thm:three}). For three summands, $\lfd\ge7$
@@ -1143,7 +1146,9 @@ $\lfd\le2k+1$ for two summands (Corollary~\ref{cor:m2}).
 Table~\ref{tab:bounds} collects the analogous bound for each family
 (Section~\ref{sec:unified}). For two summands on a nonsingular curve, a
 selector argument on the grid of chain points roughly halves this bound, to
-$k+2$ (Theorem~\ref{thm:selector}). From below, Section~\ref{sec:lower}
+$k+2$ (Theorem~\ref{thm:selector}); selecting one block at a time, the same
+argument gives $(m-1)k+\min(k,m-1)+1$ for $m$ summands
+(Theorem~\ref{thm:selectorm}, written proof). From below, Section~\ref{sec:lower}
 shows that $1\notin V_3$ for two summands when $3t^2+a\ne0$
 (Theorem~\ref{thm:three}), and that three-summand systems have $\lfd\ge7$
 when $5t^3+3at+6b\ne0$ (Theorem~\ref{thm:carry}).
@@ -1219,7 +1224,7 @@ analysis on $v\bmod k$), and every input has degree $2$. Apply
 Theorem~\ref{thm:chain} with $\delta=2$.
 \end{proof}
 
-\begin{lemma}[Chain degree of the normalized summation polynomial; written proof]\label{lem:degree}
+\begin{lemma}[Chain degree of the normalized summation polynomial; kernel-checked]\label{lem:degree}
 For $m\ge2$ summands the normalized generator $\NF(S_{m+1}(x_1,\ldots,x_m,t))$
 has chain degree at most $m\min(k,m-1)\le mk$.
 \end{lemma}
@@ -1233,6 +1238,16 @@ itself has one). Summing over the $m$ blocks gives the bound.
 Normalization only reduces exponents modulo $2^k$ and collects terms,
 which cannot increase the weight.
 \end{proof}
+
+The lemma is kernel-checked
+(\code{ChainDegree.gen\allowbreak\textunderscore chainDegree\allowbreak\textunderscore le},
+with \code{coset\allowbreak\textunderscore chainDegree\allowbreak\textunderscore le} for a
+coset base): the digit count is the one of \code{ChainMonomialDegree.lean}, the exponent bound
+$2^{m-1}$ is Lemma~\ref{lem:fibrem}(a), and the parenthesis about the value $2^{m-1}$ itself is
+\code{weight\allowbreak\textunderscore two\allowbreak\textunderscore pow\allowbreak\textunderscore le\allowbreak\textunderscore one}.
+These declarations are in \code{SelectorChainDegree.lean} and, like the other
+selector modules, outside the default audit set of
+Table~\ref{tab:lean}.
 
 \begin{corollary}[Unconditional dimension bound; kernel-checked]\label{cor:allm}
 For every $m\ge2$, $k\ge1$, prime $p\ge5$ with $2^k\mid p-1$, curve and
@@ -1295,7 +1310,7 @@ $r+1$ bound cannot be improved without using the curve.}
 \toprule
 Family ($m=2$) & Proved upper & Proved lower (family) & Written proof & Measured\\
 \midrule
-Prime chains, depth $k$ & $2k+1$; $mk+1$ for all $m$; $k+2$ for $m=2$ on nonsingular curves (Lean, Theorem~\ref{thm:selector}) & $\ge4$ for unit ideals with $3t^2+a\ne0$, every $k$; $=4$ for $y^2=x^3+ax$, target $(0,0)$, $a\ne0$, $a^{2^k}\ne1$ (Lean) & $\le k+2$ for coset bases, nonsingular curve (written) & $4$ ($k\le5$); $5$ ($k=6,\ldots,9$, generic targets); $6$ ($k=10,\ldots,13$, unit instance over $p=65537$); $\ge7$ certified and $\le7$ lifted ($k=14$, three instances)\\
+Prime chains, depth $k$ & $2k+1$; $mk+1$ for all $m$; $k+2$ for $m=2$ on nonsingular curves (Lean, Theorem~\ref{thm:selector}) & $\ge4$ for unit ideals with $3t^2+a\ne0$, every $k$; $=4$ for $y^2=x^3+ax$, target $(0,0)$, $a\ne0$, $a^{2^k}\ne1$ (Lean) & $\le k+2$ for coset bases, nonsingular curve (written); $\le(m-1)k+\min(k,m-1)+1$ for $m$ summands (written, Theorem~\ref{thm:selectorm}) & $4$ ($k\le5$); $5$ ($k=6,\ldots,9$, generic targets); $6$ ($k=10,\ldots,13$, unit instance over $p=65537$); $\ge7$ certified and $\le7$ lifted ($k=14$, three instances)\\
 Binary, spaces of dimension $k,\ell$ & $k+\ell+1$ (Lean) & -- (Remark~\ref{rem:binarydraft}) & -- (Remark~\ref{rem:binarydraft}) & $\le5$ on the earlier grids through $k=10$; $4$ to $6$ at $k=11,\ldots,16$ ($6$ on trace-zero hyperplanes at $k=12,13$); subfield base $6$, $7$ at $k=10,12$\\
 Koblitz, same & $k+\ell+1$ (Lean) & -- & -- & as binary (ordinary and Koblitz curves are mixed in the cells at $k\ge11$)\\
 Boolean abstract, $r$ coordinates & $r+1$ (Lean) & $=r+1$ (Lean) & -- & --\\
@@ -1370,77 +1385,169 @@ needed for the polynomial system. Without the roots of unity, however, the
 system no longer encodes a subgroup factor base, so $2^k\mid p-1$ remains
 the natural hypothesis in the application. The bound $2k+1$ is the only
 kernel-checked bound with no hypothesis on $a,b,t$. The written proof also
-covers every coset base. That extension is not formalized. A numerical
+covers every coset base, and that extension is kernel-checked as well
+(\code{Coset.two\allowbreak\textunderscore summand\allowbreak\textunderscore coset}; the
+scaling argument is described with Theorem~\ref{thm:selectorm} below). A numerical
 test of the statement on $149{,}122$ systems is described in
 Appendix~\ref{app:checks}.
 
 \paragraph{Beyond two summands.} The construction is not special to two
 summands. Selecting on the first $m-1$ blocks instead of the first costs
-$(m-1)k$, and what is left is again one fibre in one block.
+$(m-1)k$, and what is left is again one fibre in one block. Two further
+facts make the count come out. The fibre polynomials have at most $2^{m-1}$
+roots, so the interpolants on them have chain degree at most $m-1$. And a
+product of a row with a selector never has block weight above $k$ in the
+selected block, which is what keeps the $m-1$ successive selections inside
+one budget.
 
 \begin{theorem}[Selector bound for every number of summands; written proof]\label{thm:selectorm}
 Let $K$ be a field of characteristic other than two containing a primitive
 $2^k$-th root of unity, let $m\ge2$, $k\ge1$ and $a,b,t\in K$ with
 $4a^3+27b^2\ne0$, and let $g=\NF(S_{m+1}(x_1,\ldots,x_m,t))$ be the direct
-presentation's generator. Suppose that for every
-$\alpha\in\mu_{2^k}^{m-1}$ the fibre $g(\alpha,\cdot)$ does not vanish
-identically on $\mu_{2^k}$. Then
+presentation's generator. Then
 \[
  \lfd(G_{m,k}\cup\{g\})\;\le\;(m-1)k+\min(k,m-1)+1
  \;=\;\min\bigl(mk+1,\ (m-1)k+m\bigr).
 \]
+The same bound holds for every coset base $x_i=c_i\,u_{i,0}$, $c_i\in K^*$.
 \end{theorem}
 
-At $m=2$ the fibre hypothesis is automatic, by the discriminant identity in
-the proof of Theorem~\ref{thm:selector}, and the bound is $k+2$: the
-theorem restates Theorem~\ref{thm:selector}. For $k\le m-1$ it is the chain
-bound $mk+1$ of Theorem~\ref{thm:chain}, which the forced cells of
+At $m=2$ the bound is $k+2$: the theorem restates
+Theorem~\ref{thm:selector}. For $k\le m-1$ it is the chain bound $mk+1$ of
+Theorem~\ref{thm:chain}, which the forced cells of
 Section~\ref{sec:msummands} attain. For $k\ge m$ it is smaller by $k+1-m$,
 so it is the first bound of this paper that improves on $mk+1$ at any
-number of summands.
+number of summands. There is no hypothesis beyond nonsingularity: an
+earlier version assumed that no fibre polynomial vanishes identically, and
+that is now proved (Lemma~\ref{lem:fibrem}).
 
-\begin{proof}[Proof sketch]
-Follow the proof of Theorem~\ref{thm:selector}, selecting on the first
-$m-1$ blocks. For $\alpha=(\alpha_1,\ldots,\alpha_{m-1})\in\mu_{2^k}^{m-1}$
-the product $E_\alpha=E_{\alpha_1}\cdots E_{\alpha_{m-1}}$ has degree
-$(m-1)k$ and is the indicator of $\alpha$ on the grid. The fibre
-$g(\alpha,\cdot)$ has degree at most $2^{m-1}$ in the last coordinate,
-because $S_{m+1}$ has degree $2^{m-1}$ in each variable, so it has at most
-$2^{m-1}$ roots in $\mu_{2^k}$ and, by hypothesis, is not identically
-zero. The Lagrange interpolant on those roots has degree below $2^{m-1}$.
-An exponent below $2^{m-1}$ has at most $m-1$ binary digits equal to $1$,
-so the chain normal form of that interpolant has degree at most $m-1$, and
-at most $k$ because the block has $k$ variables. Let $\Pi$ send $h$ to
-$\sum_\alpha E_\alpha\cdot\lambda_\alpha(h)$. Then $\Pi$ is linear, vanishes
-on the ideal, and its values have degree at most
-$(m-1)k+\min(k,m-1)$. As before, $1-\Pi(1)$ and the differences
-$x\,\Pi(h)-\Pi(xh)$ are each one variable times a row of that degree, hence
-derived one degree higher, and an induction on derivations gives
-$I\cap M_{\le D}\subset V_D$ at $D=(m-1)k+\min(k,m-1)+1$. The step that
-closes each fibre is the one-block statement that a chain system whose
-generator has chain degree $d$ has $\lfd\le d+1$.
+\begin{proof}[Proof outline]
+Appendix~\ref{app:selectorm} gives the proof in full; this is its shape.
+For $k\le m-1$ the bound is Corollary~\ref{cor:allm}, so let $k\ge m$ and
+$d=m-1$. Work modulo the chains (Theorem~\ref{thm:bridge}). The generator
+has chain degree at most $d$ in each block, because $S_{m+1}$ has degree at
+most $2^{m-1}$ in each variable. For $\alpha\in\mu_{2^k}^{m-1}$ let
+$E_\alpha$ be the product of the selectors of the first $m-1$ blocks, of
+degree $(m-1)k$, and $q_\alpha(X)=S_{m+1}(\alpha,X,t)$ the fibre polynomial.
+Three lemmas carry the two-summand proof over.
+
+\emph{Fibres} (Lemma~\ref{lem:fibrem}). $q_\alpha$ is a nonzero polynomial
+of degree at most $2^{m-1}$, for every $\alpha$ over the algebraic closure.
+This is an induction on $m$ through the resultant recursion that defines
+$S_{m+1}$: a specialized resultant is, up to a power of the leading
+coefficient $(X-t)^2$ of $S_3(X,t,Y)$, a product of values $S_3(X,t,\rho)$
+over the roots $\rho$ of the shorter summation polynomial, and each factor
+is nonzero by the discriminant identity used at $m=2$. So a fibre has at
+most $2^{m-1}$ points, and the interpolant on it has chain degree at most
+$m-1=d$.
+
+\emph{One block} (Lemma~\ref{lem:oneblock}). The chain system of one block
+whose generator is a polynomial $q$ of ordinary degree at most $2^d$
+derives, within degree $d+1$, every row needed to reduce modulo
+$\gcd(q,X^{2^k}-1)$. The recursion of the two-summand proof on the
+remainders of $X^{2^j}$ modulo $q$ runs at every level $j$; the only
+exponent below $2^d$ of weight $d$ is $2^d-1$, and one extra shift handles
+it. The hypothesis is on the ordinary degree, not on the chain degree alone
+(Remark~\ref{rem:oneblockdegree}).
+
+\emph{Selection} (Lemma~\ref{lem:select}). Multiplying a row by the
+selector of block $i$, one chain variable at a time, keeps the weight of
+every intermediate row at most $k$ plus the row's weight outside block $i$,
+because a block has only $k$ variables. Starting from $g$ and selecting
+blocks $1,\ldots,m-1$ in turn, the $i$-th row has weight at most
+$ik+(m-i)d\le(m-1)k+d$, so $E_\alpha g=E_\alpha\,q_\alpha$ is derived within
+$D=(m-1)k+d+1$ with one degree to spare for the shifts of the one-block
+lemma.
+
+With these, the projector $\Pi(h)=\sum_\alpha E_\alpha\lambda_\alpha(h)$
+onto the interpolants has values of degree at most $(m-1)k+d$ and vanishes
+on the ideal, its corrections $1-\Pi(1)$ and $x\,\Pi(h)-\Pi(xh)$ lie in
+$V_D$, and the induction on monomials of the two-summand proof gives
+$I\cap M_{\le D'}\subseteq V_{D'}$ for every $D'\ge D$. For a coset base
+the fibre polynomials are $S_{m+1}(c_1\alpha_1,\ldots,c_mX,t)$, to which the
+same lemmas apply.
 \end{proof}
 
-Two parts of this are checked rather than proved here. The degree
-$2^{m-1}$ of $S_{m+1}$ in each variable is the same written step that
-Theorem~\ref{thm:allm} leaves outside the kernel for $m\ge4$. The fibre hypothesis is proved only at $m=2$. On $36$ instances with $m=2,\ldots,6$ and $k=2,\ldots,5$ no fibre is identically zero, and the largest number of roots in $\mu_{2^k}$ of any fibre is $3$, far below the bound $2^{m-1}$. Because the failure mode of such a hypothesis is degeneracy rather than chance, it is also searched on the degenerate loci: $t=0$, which this theorem does not exclude, targets of order two, the curves with $j=0$ and $j=1728$, and the carry-exceptional locus $c_3=0$ of Theorem~\ref{thm:allm}. No fibre vanishes in any of those $54$ cases either (\code{experiments/\allowbreak{}selector-msummands/}). The one-block
-statement was measured on random generators of every ordinary degree up to
-$8$ at $k=8$, where $\lfd=d+1$ exactly in each case. Every exact value in
-this paper satisfies the bound, and it is attained on the five forced cells
-of Table~\ref{tab:msum} with $k\le m-1$.
+Every step is written out in Appendix~\ref{app:selectorm}. The proof uses
+the kernel-checked chain bridge (Theorem~\ref{thm:bridge}) and chain bound
+(Corollary~\ref{cor:allm}), the discriminant identity of
+Theorem~\ref{thm:selector}, and two standard facts about resultants; the
+degree of $S_{m+1}$ in each variable is proved there from the recursive
+definition. Earlier versions of the theorem carried two steps as a
+hypothesis or as a measurement: that no fibre polynomial vanishes
+identically, and the one-block statement. Both are now lemmas. The
+computations that supported them stay as checks
+(\code{experiments/\allowbreak{}selector-msummands/}): on $90$ instances
+with $m=2,\ldots,6$, including the degenerate loci $t=0$, targets of order
+two, $j\in\{0,1728\}$ and $c_3=0$ of Theorem~\ref{thm:allm}, no fibre
+vanishes and the largest number of roots is $4$ against $2^{m-1}$; random
+one-block generators of ordinary degree at most $2^d$, $d\le5$, at $k=7$
+have $\lfd\le d+1$, with equality whenever the degree is $2^d$; and the
+proof itself was executed with an enforced degree budget on $15$ instances with
+$m\le4$, each row created only by the three operations the closure allows
+and compared with an independently computed value
+(Appendix~\ref{app:selectorm:check}). Every exact value in this paper
+satisfies the bound, and it is attained on the five forced cells of
+Table~\ref{tab:msum} with $k\le m-1$.
 
-The bound as a whole is not formalized, but its degree input is. The step
-that replaces the interpolation degree $1$ of the two-summand proof by
-$\min(k,m-1)$ is the statement that the chain monomial of an exponent below
-$2^d$ has total degree at most $\min(k,d)$, and that is kernel-checked in
-\code{ChainMonomialDegree.lean}
-(\code{chainMonomial\allowbreak\textunderscore totalDegree\allowbreak\textunderscore le}; only
-\code{propext}, \code{Classical.choice} and \code{Quot.sound}). At $d=1$ it
-is the bound the two-summand development already uses. What remains is to
-carry the selector, the fibre and the interpolation of
-Theorem~\ref{thm:selector} from two blocks to $m$, and to take the degree
-of $S_{m+1}$ as a hypothesis in the manner of \code{CarryAllM}.
-Section~\ref{sec:future} records this.
+Theorem~\ref{thm:selectorm} is kernel-checked in full. The module
+\code{SelectorMBlock.lean} proves
+$\lfd(G_{m,k}\cup\{\widetilde S\})\le(m-1)k+d+1$ for every $1\le d\le k$ and
+every generator $S$ in the $m$ summand coordinates whose exponents are all
+at most $2^d$, where $\widetilde S$ is the chain lift of $S$, under the
+hypothesis that $S(\alpha,\cdot)$ is a nonzero polynomial for every
+$\alpha\in\mu_{2^k}^{m-1}$ (\code{lfd\allowbreak\textunderscore bound}; with
+$d=m-1$ and the case $k<m-1$ from Theorem~\ref{thm:chain},
+\code{lfd\allowbreak\textunderscore bound\allowbreak\textunderscore min} is
+the form $(m-1)k+\min(k,m-1)+1$; prime-field entry point
+\code{prime\allowbreak\textunderscore field\allowbreak\textunderscore lfd\allowbreak\textunderscore bound}).
+Its inputs are the block-capped product rule of Lemma~\ref{lem:blockprod}
+(\code{SelectorLift.lean}), the one-block recursion of
+Lemma~\ref{lem:oneblock} with the digit-weight bookkeeping of its
+exceptional case (\code{SelectorOneBlock.lean}, \code{SelectorWeights.lean}),
+and the degree statement that the chain monomial of an exponent below $2^d$
+has total degree at most $\min(k,d)$ (\code{ChainMonomialDegree.lean}).
+The two hypotheses are discharged for the summation polynomial itself in
+\code{SummationPolynomial.lean}, which is Lemma~\ref{lem:fibrem} in Lean.
+The pinned Mathlib has no resultant, so $S_n$ is defined there by the
+recursion \eqref{eq:selectorm:rec} with the resultant taken as the
+determinant of the explicit Sylvester matrix of formal degrees
+$(2^{n-3},2)$ (\code{SylvesterDet.lean}; the sign convention of the
+determinant does not affect any statement here). Part~(a) of the lemma is a
+column-sum bound on the degree of a determinant
+(\code{degreeOf\allowbreak\textunderscore S\allowbreak\textunderscore le}).
+Parts~(b) and~(c) are proved without the product formula
+\eqref{eq:selectorm:prod}: a vanishing Sylvester determinant over a field
+gives a kernel vector, that is polynomials $u,v$ with $ur+vB=0$ and
+$\deg u<2$, and when $r$ and $B$ have no common root this forces $u=v=0$
+(\code{det\allowbreak\textunderscore ne\allowbreak\textunderscore zero\allowbreak\textunderscore of\allowbreak\textunderscore isCoprime});
+the specialization from $\bar K[X]$ to $\bar K$ evaluates $X$ at a point
+that avoids finitely many values, which exists because $\bar K$ is infinite
+(\code{det\allowbreak\textunderscore ne\allowbreak\textunderscore zero\allowbreak\textunderscore of\allowbreak\textunderscore roots}),
+and the roots of $r$ exist because $\bar K$ is algebraically closed
+(\code{fibreB\allowbreak\textunderscore ne\allowbreak\textunderscore zero},
+\code{fibreC\allowbreak\textunderscore ne\allowbreak\textunderscore zero}).
+The generator $S_{m+1}(x_1,\ldots,x_m,t)$ then satisfies both hypotheses of
+\code{lfd\allowbreak\textunderscore bound\allowbreak\textunderscore min}, and
+\code{selector\allowbreak\textunderscore lfd\allowbreak\textunderscore bound}
+is Theorem~\ref{thm:selectorm} with no hypothesis beyond $4a^3+27b^2\ne0$
+and a primitive $2^k$-th root of unity in $K$ (prime-field form
+\code{selector\allowbreak\textunderscore prime\allowbreak\textunderscore field}).
+The coset bases of the theorem are kernel-checked with it
+(\code{SelectorCoset.lean}). A coset base leaves the chain system alone and
+replaces the generator by $S_{m+1}(c_1x_1,\ldots,c_mx_m,t)$, which is the
+generator scaled variable by variable. Scaling only shrinks a support, so
+the exponent bound survives, and the fibre polynomials of the scaled
+generator are the fibre polynomials at the scaled point composed with
+$X\mapsto c_mX$ (\code{Coset.q\allowbreak\textunderscore scale}); they are
+nonzero because the fibre lemma holds at every point of the closure and not
+only on the grid. At $m=2$ this is the coset claim of
+Theorem~\ref{thm:selector}
+(\code{Coset.two\allowbreak\textunderscore summand\allowbreak\textunderscore coset}).
+The same degree bound closes the step of Theorem~\ref{thm:allm}(2) that was
+outside Lean (\code{allm\allowbreak\textunderscore onset}). Every declaration
+of the six modules depends only on \code{propext}, \code{Classical.choice}
+and \code{Quot.sound}.
 
 At $k=2$ the two-summand bound is attained: $\lfd=4$ exactly when
 $3t^2+a\ne0$ and $3$
@@ -2688,9 +2795,15 @@ $\lfd\ge m(m-1)+1$ when $S$ has degree at most $2^{m-1}$ in each variable
 and a nonzero coefficient at $\mathbf x^\tau$ (\code{CarryAllM.lfd\_ge\_onset}).
 Part~(1) adds a grid step with a written proof. Part~(2) is kernel-checked
 for $m=3$ (\code{CarryAllM.m3\_onset}, with the kernel expansion of $S_4$).
-For $m\ge4$ it is a written proof with a kernel-checked core, the step
-outside Lean being the bound $2^{m-1}$ on the degree of $S_{m+1}$ in each
-variable. Part~(3) is a written proof, checked numerically for $m\le5$ and,
+For every $m\ge3$ the inequality $\lfd\ge m(m-1)+1$ of Part~(2) is
+kernel-checked for the summation polynomial itself
+(\code{Summation.allm\_onset}): the bound $2^{m-1}$ on the degree of
+$S_{m+1}$ in each variable, previously the step outside Lean, is
+\code{Summation.degreeOf\_S\_le} (Section~\ref{sec:selector}), and the
+leading-term equality $\deg g=m(m-1)$ is kernel-checked with it
+(\code{Summation.gen\_totalDegree\_eq}). What Part~(2) still takes as a
+hypothesis is $c_m(a,b,t)\ne0$ itself, which the kernel supplies only at
+$m=3$ (\code{CarryAllM.m3\_onset}). Part~(3) is a written proof, checked numerically for $m\le5$ and,
 at $a=b=0$, for $m=6$. The characteristic condition is needed: in
 characteristic $5$, $\kappa_3=0$ and $c_3$ vanishes identically in $t$ when
 $a=b=0$. The odd primes dividing $\kappa_m$ are $5$, $47$ and $1487$ for
@@ -4174,8 +4287,7 @@ measurements exists.
 
 \paragraph{Scope.} Exact values concern the instances computed, and the
 exceptional set is known only at $k=6$, $p=193$. Not kernel-checked: the
-local-to-global step for prime chains, the degree lift,
-Lemma~\ref{lem:degree} and the coset extension of the selector bound. The
+local-to-global step for prime chains and the degree lift. The
 binary observations are associations on small strata, not a causal
 decomposition, and the sweep supports no population inference. The
 solving degree here is that of Macaulay and MutantXL-type algorithms, not
@@ -4188,24 +4300,6 @@ with slope $1/14$, and the measured profile with a slope near $\tfrac14$.
 Closing this gap requires a better account of how the closures grow. The
 main obstacles come first, then computations that could test the proposed
 explanations.
-
-\emph{Formalizing the selector bound for every $m$.}
-Theorem~\ref{thm:selectorm} is a written proof. Its Lean version means
-carrying the development of Theorem~\ref{thm:selector}
-(\code{SelectorBound}, \code{SelectorFibre}, \code{SelectorUnivariate} and
-the modules around them) from two blocks to $m$: the polynomial ring in
-$mk$ variables, a selector that is a product over $m-1$ blocks, a fibre of
-at most $2^{m-1}$ roots in place of two, and an interpolant of chain degree
-$\min(k,m-1)$ in place of $1$. Of the new ingredients the degree bound is done: the chain monomial of an
-exponent below $2^d$ has total degree at most $\min(k,d)$
-(\code{ChainMonomialDegree.lean}, kernel-checked), which is what replaces
-the interpolation degree $1$. Two inputs remain. The degree of
-$S_{m+1}$ in each variable is the written step that
-Theorem~\ref{thm:allm} already leaves outside the kernel for $m\ge4$; as
-there, it can enter as a hypothesis on an arbitrary generator. The fibre
-condition is proved here only at $m=2$, and a proof for every $m$, or an
-explicit exceptional locus, is open. Until both are settled the kernel
-statement would carry them as hypotheses.
 
 \emph{A genericity theorem.} For $k$ above a threshold, show that the
 row reduction of the degree-$D$ closure never pivots on a quantity that
@@ -4453,8 +4547,8 @@ name without a namespace prefix lies in the namespace of the preceding name.
 
 \begin{table}[!ht]
 \centering\scriptsize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{p{4.4cm}p{10.2cm}}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.90}
+\begin{tabular}{p{4.0cm}p{10.6cm}}
 \toprule
 Statement & Declarations\\
 \midrule
@@ -4471,6 +4565,7 @@ Theorem~\ref{thm:selector} & \code{SelectorBound.lfd\_le\_depth\_add\_two}, \cod
 Theorem~\ref{thm:three} & \code{QuadraticNoLow.no\_one\_at\_three}, \code{GeneralQuadratic\allowbreak{}Classification.\allowbreak{}degree\_three\_syzygy\_zero} (module \code{HomogeneousFirstFall} for the syzygy classification), \code{PrimeM2Lower.no\_one\_at\_three}, \code{lfd\_ge\_four\_of\_unit}\\
 Theorem~\ref{thm:carry} & \code{FiniteQuotient.closure\_le\_quotient\_span} (file \code{QuotientLowerBound.lean}), \code{CarryLower.not\_hasLFDBound\_of\_carry}, \code{chain\_carry\_lower}, \code{M3CarryLower.m3\_lfd\_ge\_seven}, \code{prime\_field\_m3\_lfd\_ge\_seven}\\
 Theorem~\ref{thm:allm} (core) & \code{CarryAllM.lift\_congr}, \code{weight\_two\_pow\_sub\_one}, \code{weight\_le\_pred}, \code{lfd\_ge\_full}, \code{lfd\_eq\_full}, \code{lfd\_ge\_onset}, \code{m3\_onset}; \code{M3CarryLower.coeff\_s4\_333}\\
+Theorem~\ref{thm:selectorm} & \code{Summation.selector\_lfd\_bound}, \code{fibreC\_ne\_zero}, \code{allm\_onset}; \code{SelectorMBlock.lfd\_bound\_min}; coset bases \code{Coset.selector\_coset\_lfd\_bound}, \code{two\_summand\_coset}\\
 Theorem~\ref{thm:bridge} & \code{ChainClosureBridge.chain\_mem\_closure\_iff}\\
 Theorem~\ref{thm:reduction} & \code{DepthReduction.W} (the space $W^{k_0,D}_k(S)$), \code{W\_closed}, \code{single\_zero\_mem\_W\_iff}, \code{ChainModelMap.n5\_lfd\_ge\_five}, \code{prime\_field\_n5\_lfd\_ge\_five}\\
 Depth-$7$ instances & \code{N5CertInstanceP40961.not\_one\_in\_closure}, \code{N5CertInstanceP11.not\_one\_in\_closure}; $\lfd\ge5$: \code{lfd\_ge\_five} in \code{N5CertWitnessInstanceP40961} and \code{N5CertWitnessInstanceP11}; schema \code{GrowthSchema.growth\_schema}\\
@@ -5164,6 +5259,504 @@ $k=90$ on and exceeds no value computed in Section~\ref{sec:computations}.
 Its content is the unboundedness and the linear rate. Whether the
 exclusion holds for $2^k<p<2^{k+1}$ is open. Lemma~\ref{lem:straddle}
 fails there.
+
+\section{Proof of the selector bound for every number of summands}\label{app:selectorm}
+This appendix proves Theorem~\ref{thm:selectorm} in full. The argument is
+the one of Theorem~\ref{thm:selector}, with three changes: the selector is
+a product over $m-1$ blocks and is applied one variable at a time
+(Lemma~\ref{lem:blockprod}), the fibre polynomial has degree up to
+$2^{m-1}$ and is shown to be nonzero by an induction through the resultant
+recursion (Lemma~\ref{lem:fibrem}), and the univariate step is a recursion
+on remainders at every level of the chain (Lemma~\ref{lem:oneblock}).
+Section~\ref{app:selectorm:check} describes the computation that executes
+the proof with an enforced degree budget.
+
+\subsection{Setting}\label{app:selectorm:setting}
+Throughout, $K$ is a field of characteristic other than two containing a
+primitive $2^k$-th root of unity, $N=2^k$ and $\mu=\mu_N\subset K^*$ is the
+group of $N$-th roots of unity, of order $N$ because $N$ is invertible in
+$K$. Modulo the chains $G_{m,k}$ the polynomial ring is the group algebra
+\[
+ A=K[(\mathbb Z/N)^m],\qquad
+ \text{monomials }x^{e}=x_1^{e_1}\cdots x_m^{e_m},\ e_i\in\mathbb Z/N,
+\]
+in which $u_{i,j}=x_i^{2^j}$ acts on exponents by adding $2^j$ to $e_i$
+modulo $N$, and $x^e$ is the squarefree chain monomial whose variables in
+block $i$ are the $u_{i,j}$ at the binary digits of $e_i$. The
+\emph{weight} of $x^e$ is $\wt(e)=\sum_i\wt(e_i)$, the total number of
+binary digits equal to one, which is its degree as a chain monomial; the
+\emph{block weight} $\wt_i(x^e)=\wt(e_i)$ is the number of its variables
+in block $i$, so $\wt_i\le k$ always. The weight of an element of $A$ is
+the largest weight in its support, and $M_{\le D}$ is the span of the
+monomials of weight at most $D$. Adding $2^j$ to an exponent increases its
+digit sum by at most one, so for a chain variable $v$ of block $i$ and
+$w\in A$,
+\begin{equation}\label{eq:selectorm:blockwt}
+ \wt_i(vw)\le\min\bigl(k,\wt_i(w)+1\bigr),\qquad
+ \wt_{i'}(vw)\le\wt_{i'}(w)\ (i'\ne i),\qquad
+ \wt(ab)\le\wt(a)+\wt(b).
+\end{equation}
+Because $\mu\subset K$ has order $N$, the algebra $A$ is the algebra of
+$K$-valued functions on the grid $\mu^m$ (evaluation is an isomorphism, by
+the orthogonality of the characters of $(\mathbb Z/N)^m$). Let $g\in A$ be
+the image of the generator and $I=gA$; then $I$ is the ideal of functions
+vanishing on $Z=\{\beta\in\mu^m:g(\beta)=0\}$.
+
+For $D\ge\wt(g)$ let $V_D\subseteq M_{\le D}$ be the smallest subspace that
+contains $g$ and is closed under $w\mapsto vw$ for every chain variable $v$
+and every $w\in V_D$ with $\wt(w)\le D-1$; this is the quotient closure
+$V^q_D$ of Section~\ref{sec:depthred} for the input set $G_{m,k}\cup\{g\}$.
+Clearly $V_D\subseteq V_{D+1}$ and $V_D\subseteq I\cap M_{\le D}$. By the
+chain bridge (Theorem~\ref{thm:bridge}) and the definition of the last
+fall degree, for $D\ge\max(2,\wt(g))$,
+\begin{equation}\label{eq:selectorm:bridge}
+ \lfd(G_{m,k}\cup\{g\})\le D
+ \quad\Longleftrightarrow\quad
+ I\cap M_{\le D'}\subseteq V_{D'}\ \text{for every }D'\ge D.
+\end{equation}
+Indeed, a polynomial of the ideal of degree $d$ has a normal form in $I$ of
+weight at most $d$, which the right side puts in $V_{\max(D,d)}$, and the
+bridge lifts this to the ordinary closure at degree $\max(D,d)$; conversely
+an element of $I\cap M_{\le D'}$ is its own normal form. Everything below
+is stated in $A$.
+
+\begin{lemma}[Block-capped products]\label{lem:blockprod}
+Let $w\in V_D$, let $i$ be a block and let $a\in A$ be a polynomial in the
+chain variables of block $i$ alone. Write $\wt_{\hat\imath}(w)$ for the
+largest weight outside block $i$ of a monomial in the support of $w$. If
+$k+\wt_{\hat\imath}(w)\le D-1$, then $aw\in V_D$, and
+$\wt_{\hat\imath}(aw)\le\wt_{\hat\imath}(w)$.
+\end{lemma}
+\begin{proof}
+By linearity $a$ is a monomial $v_1\cdots v_r$ in distinct variables of
+block $i$. Put $w_0=w$ and $w_s=v_sw_{s-1}$. By
+\eqref{eq:selectorm:blockwt} every $w_s$ has block-$i$ weight at most $k$
+and weight outside block $i$ at most $\wt_{\hat\imath}(w)$, so
+$\wt(w_s)\le k+\wt_{\hat\imath}(w)\le D-1$ for $s<r$, and the closure rule
+applies $r$ times.
+\end{proof}
+
+The lemma is what the two-summand proof does not need: there the selector
+is applied to $g$ of weight $2$ and the plain rule $\wt(a)+\wt(w)\le D$
+suffices. For $m\ge3$ the product $E_\alpha g$ below has
+$\wt(E_\alpha)+\wt(g)$ up to $(m-1)k+m(m-1)$, above the budget, while its
+actual weight is at most $(m-1)k+(m-1)$ because selecting a block caps that
+block at $k$ whatever $g$ contributed there.
+
+\begin{lemma}[Selectors]\label{lem:selectm}
+For a block $i$ and $\alpha\in\mu$ put
+\[
+ e^{(i)}_\alpha=\frac1N\sum_{e=0}^{N-1}\alpha^{-e}x_i^{e}
+ =\frac1{2^k}\prod_{j<k}\bigl(1+\alpha^{-2^j}u_{i,j}\bigr)\in A.
+\]
+Then: (i) $e^{(i)}_\alpha$ is a polynomial in the variables of block $i$
+alone, of weight at most $k$; (ii) $x_i^{e}\,e^{(i)}_\alpha=\alpha^{e}e^{(i)}_\alpha$ for
+every $e$, hence $f\,e^{(i)}_\alpha=f|_{x_i=\alpha}\,e^{(i)}_\alpha$ for
+every $f\in A$; (iii) $e^{(i)}_\alpha e^{(i)}_\beta=\delta_{\alpha\beta}e^{(i)}_\alpha$
+and $\sum_\alpha e^{(i)}_\alpha=1$. For
+$\alpha=(\alpha_1,\ldots,\alpha_{m-1})\in\mu^{m-1}$ let
+$E_\alpha=e^{(1)}_{\alpha_1}\cdots e^{(m-1)}_{\alpha_{m-1}}$. Then
+$\wt(E_\alpha)\le(m-1)k$, $E_\alpha$ is the indicator function of the
+fibre $\{x_1=\alpha_1,\ldots,x_{m-1}=\alpha_{m-1}\}$ of the grid,
+$fE_\alpha=f(\alpha_1,\ldots,\alpha_{m-1},x_m)E_\alpha$, and
+\[
+ A=\bigoplus_{\alpha\in\mu^{m-1}}B\,E_\alpha,\qquad B=K[\mathbb Z/N]
+ \text{ the algebra of block }m,
+\]
+with $b\mapsto bE_\alpha$ injective on $B$.
+\end{lemma}
+\begin{proof}
+The sum is the indicator function of $\{x_i=\alpha\}$ on the grid by the
+orthogonality of the characters of $\mathbb Z/N$, and the product form
+follows from $\sum_e\alpha^{-e}x_i^e=\prod_j(1+\alpha^{-2^j}x_i^{2^j})$
+(binary expansion of $e$). Statements (ii) and (iii) are properties of
+indicator functions, and (i) holds because block $i$ has $k$ variables.
+$E_\alpha$ is a product of indicators of independent conditions, hence the
+indicator of the fibre, of weight at most $(m-1)k$ by
+\eqref{eq:selectorm:blockwt}. A function on the grid is determined by its
+restrictions to the $N^{m-1}$ fibres, each of which is a function of $x_m$
+alone, which is the direct sum.
+\end{proof}
+
+\subsection{The fibre polynomials}\label{app:selectorm:fibre}
+Let $S_n$ be the summation polynomials of the recursion of
+Section~\ref{sec:msummands},
+\begin{equation}\label{eq:selectorm:rec}
+ S_{n}=\operatorname{Res}_Y\bigl(S_{n-1}(x_1,\ldots,x_{n-2},Y),\,S_3(x_{n-1},x_n,Y)\bigr)
+ \qquad(n\ge4),
+\end{equation}
+the Sylvester resultant with formal degrees $2^{n-3}$ and $2$ in $Y$. The
+repository computes $S_{m+1}$ by the same recursion with a different
+grouping of the variables; by Semaev's theorem~\cite{semaev} the two agree
+up to a nonzero constant factor, which changes neither the ideal nor any
+closure, so nothing below depends on the grouping. The polynomial $S_3$ is
+symmetric in its three variables, and as a polynomial in its last variable
+it has leading coefficient $(x_1-x_2)^2$.
+
+For $\beta\in\bar K$ and $t\in\bar K$ write $f=x^3+ax+b$ and recall the
+discriminant identity of the proof of Theorem~\ref{thm:selector}:
+$4a^3+27b^2=(27b-27at-27t^3)f(t)+(4a^2+15at^2+9t^4)f'(t)$. We use two
+standard facts about the resultant of $r\in L[Y]$ of formal degree $a$ and
+$B\in L[Y]$ of formal degree $2$ over a field $L$~\cite{clo15}: if $r$ has
+actual degree $a'\le a$ with leading coefficient $c$ and roots
+$\rho_1,\ldots,\rho_{a'}$ in an extension of $L$, counted with
+multiplicity, then
+\begin{equation}\label{eq:selectorm:prod}
+ \operatorname{Res}^{(a,2)}_Y(r,B)=\pm\,\operatorname{lc}(B)^{a-a'}\,c^{2}\prod_{i=1}^{a'}B(\rho_i),
+\end{equation}
+where $\operatorname{lc}(B)$ is the coefficient of $Y^2$ in $B$; and the
+resultant is the determinant of the Sylvester matrix, whose $2$ rows carry
+the coefficients of $r$ and whose $a$ rows carry those of $B$.
+
+\begin{lemma}[Fibre polynomials]\label{lem:fibrem}
+Let $4a^3+27b^2\ne0$ in $K$. Then for every $n\ge3$:
+\begin{enumerate}
+\item[(a)] $S_n$ has degree at most $2^{n-2}$ in each of its variables;
+\item[(b)] for every $(\beta_1,\ldots,\beta_{n-1})\in\bar K^{\,n-1}$ the
+ polynomial $S_n(\beta_1,\ldots,\beta_{n-1},Y)\in\bar K[Y]$ is nonzero;
+\item[(c)] for every $(\beta_1,\ldots,\beta_{n-2})\in\bar K^{\,n-2}$ and
+ every $t\in\bar K$ the polynomial
+ $S_n(\beta_1,\ldots,\beta_{n-2},X,t)\in\bar K[X]$ is nonzero, of degree at
+ most $2^{n-2}$.
+\end{enumerate}
+In particular, for $m\ge2$ and $\alpha\in\mu^{m-1}$ the fibre polynomial
+$q_\alpha(X)=S_{m+1}(\alpha_1,\ldots,\alpha_{m-1},X,t)\in K[X]$ is nonzero
+of degree at most $2^{m-1}$, and has at most $2^{m-1}$ roots in $\mu$.
+\end{lemma}
+\begin{proof}
+\emph{The case $n=3$.} (a) is read off the formula for $S_3$. For (c), the
+coefficient of $X^2$ in $S_3(\beta,X,t)$ is $(\beta-t)^2$. If $\beta=t$,
+the coefficient of $X$ is $-4f(t)$ and the constant term is
+$f'(t)^2-8tf(t)$; were both zero, $f(t)=f'(t)=0$ and the discriminant
+identity would give $4a^3+27b^2=0$. So $S_3(\beta,X,t)\ne0$. (b) is (c)
+with the variables permuted, by the symmetry of $S_3$.
+
+\emph{Induction, (a).} Let $n\ge4$ and assume (a) for $S_{n-1}$. In
+\eqref{eq:selectorm:rec} each entry of the two rows of coefficients of
+$S_{n-1}(x_1,\ldots,x_{n-2},Y)$ has degree at most $2^{n-3}$ in each
+$x_i$, $i\le n-2$, and does not involve $x_{n-1},x_n$; each entry of the
+$2^{n-3}$ rows of coefficients of $S_3(x_{n-1},x_n,Y)$ has degree at most
+$2$ in $x_{n-1}$ and in $x_n$ and does not involve the other variables. A
+term of the determinant takes one entry from each row, so its degree in
+$x_i$ is at most $2\cdot2^{n-3}=2^{n-2}$ for $i\le n-2$ and at most
+$2^{n-3}\cdot2=2^{n-2}$ for $i\in\{n-1,n\}$.
+
+\emph{Induction, (b) and (c).} Let $n\ge4$ and assume (b) for $S_{n-1}$.
+Fix $\beta_1,\ldots,\beta_{n-2}\in\bar K$ and put
+$r(Y)=S_{n-1}(\beta_1,\ldots,\beta_{n-2},Y)$, which is nonzero by the
+hypothesis, of actual degree $a'\le a=2^{n-3}$, with leading coefficient
+$c\ne0$ and roots $\rho_1,\ldots,\rho_{a'}\in\bar K$. Specializing
+\eqref{eq:selectorm:rec}, which is a polynomial identity, and applying
+\eqref{eq:selectorm:prod} over $L=\bar K(X)$ with $B=S_3(X,t,Y)$,
+\[
+ S_n(\beta_1,\ldots,\beta_{n-2},X,t)
+ =\pm\,(X-t)^{2(a-a')}\,c^{2}\prod_{i=1}^{a'}S_3(X,t,\rho_i).
+\]
+Each factor $S_3(X,t,\rho_i)=S_3(\rho_i,X,t)$ is nonzero by the case
+$n=3$, (c), with $\beta=\rho_i$ and $t$; so the product is nonzero, which
+is (c) for $S_n$, with the degree bound from (a). For (b), fix
+$\beta_1,\ldots,\beta_{n-1}$ and apply the same computation with $B=S_3(\beta_{n-1},Y,Y')$ over
+$L=\bar K(Y)$, the resultant now taken in the variable $Y'$:
+\[
+ S_n(\beta_1,\ldots,\beta_{n-1},Y)
+ =\pm\,(\beta_{n-1}-Y)^{2(a-a')}\,c^{2}\prod_{i=1}^{a'}S_3(\beta_{n-1},Y,\rho_i),
+\]
+and each factor is nonzero by the case $n=3$, (c), with $\beta=\beta_{n-1}$
+and $t=\rho_i$. The last statement is (c) at $n=m+1$: its coefficients lie
+in $K$ because $\alpha\in K^{m-1}$, and a nonzero polynomial of degree at
+most $2^{m-1}$ has at most $2^{m-1}$ roots.
+\end{proof}
+
+The induction needs the fibres over the algebraic closure, not only over
+$\mu$: the roots $\rho_i$ of the shorter summation polynomial need not lie
+in $K$. That is why (b) and (c) are stated for $\bar K$.
+The lemma is kernel-checked (\code{SummationPolynomial.lean});
+Section~\ref{sec:selector} describes how the Lean proof replaces the
+resultant by the Sylvester determinant and the product formula
+\eqref{eq:selectorm:prod} by a kernel argument.
+
+\begin{corollary}\label{cor:selectorm:gdeg}
+For $m\ge2$ and $k\ge m$ put $d=m-1$. The generator
+$g=\NF(S_{m+1}(x_1,\ldots,x_m,t))$ has block weight $\wt_i(g)\le d$ in
+every block $i$, hence $\wt(g)\le md$, and for every $\alpha\in\mu^{m-1}$
+\[
+ gE_\alpha=\bar q_\alpha E_\alpha,
+\]
+where $\bar q_\alpha\in B$ is the image of $q_\alpha$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:fibrem}(a) every exponent of $x_i$ in $S_{m+1}$ is at
+most $2^{m-1}=2^d\le 2^{k-1}$, and an integer $e\le2^d$ has at most $d$
+binary digits equal to one (the value $2^d$ has one); reducing modulo $N$
+does nothing to $e\le2^d<N$. The second statement is
+Lemma~\ref{lem:selectm}(ii) applied to the first $m-1$ blocks.
+\end{proof}
+
+\subsection{One block}\label{app:selectorm:oneblock}
+This subsection concerns the algebra $B=K[X]/(X^N-1)=K[\mathbb Z/N]$ of
+one block, with variables $u_j=X^{2^j}$, $0\le j<k$, and weight the digit
+sum of the exponent. For $h\in K[X]$ write $\bar h$ for its image in $B$.
+Polynomials of degree below $N$ map injectively to $B$.
+
+Let $q\in K[X]$ be nonzero of degree $\delta\le2^d$, where $1\le d\le k$.
+For $h\in K[X]$ let $[h]_q$ be its remainder modulo $q$, of degree below
+$\delta$. Let $z=\gcd(q,X^N-1)$, $r=\deg z$, and $R=\{1,X,\ldots,X^{r-1}\}$.
+The roots of $z$ are the roots of $q$ in $\mu$; they are simple because
+$X^N-1$ is separable. Since $(q,X^N-1)=(z)$ in $K[X]$, the ideal $\bar qB$
+equals $\bar zB$, and $B/\bar qB=K[X]/(z)$ has the basis $R$; let
+$\pi_q:B\to\operatorname{span}R$ be reduction modulo $z$, which is
+interpolation on the roots of $z$. An exponent below $\delta\le2^d$ has
+digit sum at most $d$, so $\wt(\bar q)\le d$ and every element of
+$\operatorname{span}R$ has weight at most $d$; this is the kernel-checked
+degree statement of \code{ChainMonomialDegree.lean}.
+
+For $c\ge d$ let $U_c(q)\subseteq B$ be the smallest subspace containing
+$\bar q$ and closed under $w\mapsto u_jw$ for every $j<k$ and every
+$w\in U_c(q)$ with $\wt(w)\le c-1$; it is the quotient closure of the
+one-block chain system with generator $q$ at budget $c$. The two-summand
+proof needs $U_2(q)$ for $\deg q\le2$ (Lemma~2.3 of the written proof,
+\code{SelectorUnivariate.lean}). Here:
+
+\begin{lemma}[One block]\label{lem:oneblock}
+Let $q\ne0$ have degree $\delta\le2^d$ with $1\le d\le k$, and let $U=U_{d+1}(q)$.
+\begin{enumerate}
+\item[(a)] If $r=0$ then $1\in U$.
+\item[(b)] For every $j<k$ and every $\rho\in R$:
+ $u_j\rho-\pi_q(u_j\rho)\in U$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $\delta=0$ then $q$ is a nonzero constant, $r=0$, $1\in U$ and (b) is
+empty. Let $\delta\ge1$. For $h\in K[X]$ of degree below $\delta$ and
+$0\le j\le k$ define the rows
+\[
+ w_j(h)=\bar h\,u_j-\overline{[hX^{2^j}]_q}\in B,\qquad\text{with }u_k:=1,
+\]
+so that $w_k(h)=\bar h-\overline{[hX^N]_q}$. Each $w_j(h)$ lies in
+$\bar qB$, because $hX^{2^j}-[hX^{2^j}]_q$ is a multiple of $q$ and
+$\overline{X^N}=1$. We show that every $w_j(h)$ lies in $U$, by induction
+on $j$, using two identities. For $j<k$ and $h$ of degree below $\delta$,
+\begin{equation}\label{eq:selectorm:step}
+ w_{j+1}(h)=u_j\,w_j(h)+w_j\bigl([hX^{2^j}]_q\bigr),
+\end{equation}
+because $u_ju_j=u_{j+1}$ in $B$ and $[[hX^{2^j}]_qX^{2^j}]_q=[hX^{2^{j+1}}]_q$.
+Put $i^*=2^d-1$. For $0\le j<k$ and $c=i^*-1+2^{j+1}$,
+\begin{equation}\label{eq:selectorm:top}
+ w_{j+1}(X^{i^*})=X\,w_{j+1}(X^{i^*-1})+\Bigl(\overline{X[X^{c}]_q}-\overline{[X^{c+1}]_q}\Bigr),
+\end{equation}
+because $X\cdot X^{i^*-1}u_{j+1}=X^{i^*}u_{j+1}$ and $[X^{c+1}]_q=[X[X^c]_q]_q$.
+
+\emph{Weights.} Let $i<\delta$. Then $\wt(X^iu_j)$ is the digit sum of
+$(i+2^j)\bmod N$ for $j<k$, and $\wt(X^iu_k)=\wt(i)$. Adding $2^j$ raises
+the digit sum by one when digit $j$ of $i$ is zero, and does not raise it
+otherwise (a carry, or an overflow past $N$, only lowers it). If $j<d$, the
+only $i\le i^*$ with $\wt(i)=d$ is $i^*$, whose digit $j$ is one, so
+$\wt(X^{i}u_j)\le d$ for every $i<\delta$. If $j\ge d$, digit $j$ of $i$
+is zero because $i<2^d\le2^j$, so $\wt(X^iu_j)=\wt(i)+1$, which is at most
+$d$ unless $i=i^*$. Hence
+\[
+ \wt(w_j(X^i))\le d\ \text{ unless } i=i^*\text{ and }j\ge d,\qquad
+ \wt(w_j(X^{i}))\le d+1\ \text{ always},
+\]
+the second because $[hX^{2^j}]_q$ has degree below $2^d$. The exceptional
+case occurs only when $i^*<\delta$, that is $\delta=2^d$. Also
+$\wt(w_{j+1}(X^{i^*-1}))\le d$ for $j\ge d$: the exponent $i^*-1=2^d-2$
+has digit sum $d-1$ and digit $j+1\ge d$ equal to zero.
+
+\emph{Base.} $w_0(X^i)=\overline{X^{i+1}}-\overline{[X^{i+1}]_q}$ is zero
+if $i+1<\delta$ and is $\operatorname{lc}(q)^{-1}\bar q$ if $i+1=\delta$;
+in both cases it lies in $U$ (note $\wt(\bar q)\le d\le d+1$).
+
+\emph{Step.} Let $j<k$ and assume $w_j(h)\in U$ for every $h$ of degree
+below $\delta$. For $i<\delta$ with $(i,j)$ not exceptional,
+$\wt(w_j(X^i))\le d$, so $u_jw_j(X^i)\in U$ by the closure rule, and
+$w_j([X^{i+2^j}]_q)\in U$ by the hypothesis and linearity; by
+\eqref{eq:selectorm:step}, $w_{j+1}(X^i)\in U$. In the exceptional case
+$\delta=2^d$, $i=i^*$, $j\ge d$: the row $w_{j+1}(X^{i^*-1})$ is already
+in $U$ by the non-exceptional case ($i^*-1\ne i^*$) and has weight at most
+$d$, so $X\,w_{j+1}(X^{i^*-1})=u_0w_{j+1}(X^{i^*-1})\in U$; and
+$X[X^c]_q-[X^{c+1}]_q$ is a polynomial of degree at most $\delta$ that is
+a multiple of $q$, hence a constant multiple of $q$, whose image lies in
+$U$. By \eqref{eq:selectorm:top}, $w_{j+1}(X^{i^*})\in U$. By linearity
+$w_{j+1}(h)\in U$ for every $h$.
+
+\emph{Level $k$.} For $h$ of degree below $\delta$, the polynomial
+$h-[hX^N]_q$ has degree below $\delta$ and is congruent to $h(1-X^N)$
+modulo $q$. As $h$ runs over the polynomials of degree below $\delta$ it
+runs over all residues modulo $q$, so $\{h-[hX^N]_q\}$ is the set of
+reduced representatives of the ideal $(X^N-1,q)/(q)=(z)/(q)$ of $K[X]/(q)$,
+that is, the set of multiples of $z$ of degree below $\delta$. Hence
+\[
+ \overline{zs}\in U\qquad\text{for every }s\in K[X]\text{ with }\deg s<\delta-r.
+\]
+(a) If $r=0$ then $z=1$ and $s=1$ gives $1\in U$. (b) Let $j<k$ and
+$\rho=X^i$ with $i<r$, so $i<\delta$ and $w_j(X^i)\in U$. The polynomials
+$[X^{i+2^j}]_q$ and $[X^{i+2^j}]_z=\pi_q(u_jX^i)$ are both congruent to
+$X^{i+2^j}$ modulo $z$, so their difference is a multiple of $z$ of degree
+below $\delta$, and its image lies in $U$. Therefore
+\[
+ u_jX^i-\pi_q(u_jX^i)=w_j(X^i)+\Bigl(\overline{[X^{i+2^j}]_q}-\overline{[X^{i+2^j}]_z}\Bigr)\in U.\qedhere
+\]
+\end{proof}
+
+\begin{remark}[The hypothesis is on the ordinary degree]\label{rem:oneblockdegree}
+The lemma bounds the last fall degree of the one-block system by $d+1$
+when $\deg q\le2^d$. The hypothesis cannot be weakened to the chain weight
+$\wt(\bar q)\le d$, although the two agree for $\deg q\le 2$, the case of
+the two-summand proof. Over $\F_{17}$ with $k=4$ the generator
+$q=1+X+X^4=1+u_0+u_2$ has chain weight $1$ but ordinary degree $4=2^2$. It
+has one root in $\mu_{16}$, and the exact closure gives
+$\dim V_1=1<4=\dim I\cap M_{\le1}$, $\dim V_2=8<10$, and $V_3=I\cap
+M_{\le3}$ of dimension $14$, so the last fall degree is $3=d+1$ for $d=2$,
+not $2$. Random generators of chain weight at most $d$ and larger ordinary
+degree exceed $d+1$ by up to $3$ at $k=7$
+(Appendix~\ref{app:selectorm:check}). The recursion of the proof uses the
+ordinary degree at two places: the remainders $[\,\cdot\,]_q$ have degree
+below $2^d$, which bounds their weight, and the exceptional exponent is
+the single $i^*=2^d-1$.
+\end{remark}
+
+\subsection{Lifting the one-block rows}\label{app:selectorm:lift}
+From here on $m\ge2$, $k\ge m$, $d=m-1$ and
+\[
+ D=(m-1)k+d+1.
+\]
+For $\alpha\in\mu^{m-1}$ let $q_\alpha$ be the fibre polynomial of
+Lemma~\ref{lem:fibrem}, nonzero of degree at most $2^d$, with
+$z_\alpha,r_\alpha,R_\alpha,\pi_\alpha$ the data of
+Section~\ref{app:selectorm:oneblock} for $q=q_\alpha$.
+
+\begin{lemma}[Iterated selection]\label{lem:select}
+For every $\alpha\in\mu^{m-1}$: $gE_\alpha\in V_D$ with
+$\wt(gE_\alpha)\le(m-1)k+d=D-1$, and $U_{d+1}(q_\alpha)E_\alpha\subseteq V_D$.
+\end{lemma}
+\begin{proof}
+Put $w_0=g$ and $w_i=e^{(i)}_{\alpha_i}w_{i-1}$ for $1\le i\le m-1$, so
+$w_{m-1}=E_\alpha g$. We show by induction that $w_i\in V_D$ with block
+weights $\wt_{i'}(w_i)\le k$ for $i'\le i$ and $\wt_{i'}(w_i)\le d$ for
+$i'>i$. For $i=0$ this is Corollary~\ref{cor:selectorm:gdeg}, and $g\in V_D$
+because $\wt(g)\le md\le D$. For the step, $e^{(i)}_{\alpha_i}$ is a
+polynomial in block $i$ alone (Lemma~\ref{lem:selectm}(i)) and
+\[
+ k+\wt_{\hat\imath}(w_{i-1})\le k+(i-1)k+(m-i)d\le(m-1)k+d=D-1,
+\]
+because $(m-i-1)d\le(m-i-1)k$. Lemma~\ref{lem:blockprod} gives
+$w_i\in V_D$, with the block weights as claimed by
+\eqref{eq:selectorm:blockwt}. At $i=m-1$ the weight is at most
+$(m-1)k+d$.
+
+For the second statement let $T=\{w\in B:wE_\alpha\in V_D\}$, a subspace
+of $B$. It contains $\bar q_\alpha$, because $\bar q_\alpha E_\alpha=gE_\alpha$
+(Corollary~\ref{cor:selectorm:gdeg}). If $w\in T$ with $\wt(w)\le d$, then
+$\wt(wE_\alpha)\le d+(m-1)k=D-1$ by \eqref{eq:selectorm:blockwt}, so
+$u_{m,j}(wE_\alpha)=(u_jw)E_\alpha\in V_D$ for every $j<k$, that is
+$u_jw\in T$. So $T$ is closed under the rule that defines $U_{d+1}(q_\alpha)$
+and contains it.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:selectorm}}\label{app:selectorm:proof}
+\emph{The case $k\le m-1$.} Then $(m-1)k+\min(k,m-1)+1=mk+1$. The
+generator is a normal form, a polynomial of degree at most $mk$ in the
+$mk$ chain variables, and the chain equations have degree $2$;
+Theorem~\ref{thm:chain} with $\delta=\max(2,mk)$ gives $\lfd\le mk+1$, as
+in Corollary~\ref{cor:allm}.
+
+\emph{The case $k\ge m$.} Let $d=m-1$ and $D=(m-1)k+d+1$, so the claimed
+bound is $\lfd\le D$. By \eqref{eq:selectorm:bridge} (note
+$D\ge\max(2,\wt(g))$) it suffices to show $I\cap M_{\le D'}\subseteq V_{D'}$
+for every $D'\ge D$.
+
+\emph{Decomposition.} By Lemma~\ref{lem:selectm} and
+Corollary~\ref{cor:selectorm:gdeg},
+\[
+ I=gA=\bigoplus_\alpha\bar q_\alpha B\,E_\alpha=\bigoplus_\alpha\bar z_\alpha B\,E_\alpha,
+ \qquad
+ A=I\oplus S,\quad S=\bigoplus_\alpha\operatorname{span}(R_\alpha)\,E_\alpha,
+\]
+using $\bar q_\alpha B=\bar z_\alpha B$ and $B=\bar z_\alpha B\oplus\operatorname{span}(R_\alpha)$
+from Section~\ref{app:selectorm:oneblock}. Every element of $S$ has weight
+at most $d+(m-1)k=D-1$, because $\operatorname{span}(R_\alpha)$ has weight
+at most $d$. Let $\pi:A\to S$ be the projector along $I$,
+$\pi\bigl(\sum_\alpha b_\alpha E_\alpha\bigr)=\sum_\alpha\pi_\alpha(b_\alpha)E_\alpha$.
+Then $\ker\pi=I$, and $\pi(a\,\pi(c))=\pi(ac)$ for all $a,c\in A$ because
+$I$ is an ideal.
+
+\emph{Corrections.} (C1) $1-\pi(1)=\sum_{\alpha:\,r_\alpha=0}E_\alpha$, since
+$\pi_\alpha(1)=1$ when $r_\alpha\ge1$ and $0$ when $r_\alpha=0$; each term
+lies in $V_D$ by Lemma~\ref{lem:oneblock}(a) and Lemma~\ref{lem:select}.
+(C2) For every chain variable $v$ and every basis element $\rho E_\alpha$
+of $S$ ($\rho\in R_\alpha$): $v\rho E_\alpha-\pi(v\rho E_\alpha)\in V_D$.
+For $v=u_{i,j}$ with $i<m$, Lemma~\ref{lem:selectm}(ii) gives
+$vE_\alpha=\alpha_i^{2^j}E_\alpha$, so $v\rho E_\alpha\in S$ and the
+difference is zero. For $v=u_{m,j}$ it is
+$(u_j\rho-\pi_\alpha(u_j\rho))E_\alpha$, which lies in
+$U_{d+1}(q_\alpha)E_\alpha\subseteq V_D$ by Lemma~\ref{lem:oneblock}(b) and
+Lemma~\ref{lem:select}.
+
+\emph{Induction.} We claim that for every monomial $w$ of $A$ of weight
+$r$, $w-\pi(w)\in V_{\max(D,r)}$. For $r=0$, $w=1$ and this is (C1). For
+$r\ge1$ write $w=vw'$ with $v$ a chain variable at a digit of $w$ and $w'$
+the monomial of weight $r-1$ with that digit removed. By induction
+$w'-\pi(w')\in V_{\max(D,r-1)}\subseteq V_{\max(D,r)}$, and its weight is
+at most $\max(r-1,D-1)=\max(D,r)-1$, so $v(w'-\pi(w'))\in V_{\max(D,r)}$ by
+the closure rule. By (C2) and linearity,
+$v\pi(w')-\pi(v\pi(w'))\in V_D\subseteq V_{\max(D,r)}$, and
+$\pi(v\pi(w'))=\pi(vw')=\pi(w)$. Adding the two memberships gives
+$w-\pi(w)\in V_{\max(D,r)}$.
+
+\emph{Conclusion.} Let $D'\ge D$ and $h\in I\cap M_{\le D'}$. Then
+$h=h-\pi(h)=\sum_wc_w\,(w-\pi(w))$ over the monomials $w$ of weight at most
+$D'$ in the support of $h$, and each term lies in
+$V_{\max(D,\wt w)}\subseteq V_{D'}$. So $I\cap M_{\le D'}\subseteq V_{D'}$,
+and \eqref{eq:selectorm:bridge} gives $\lfd\le D$.
+
+\emph{Coset bases.} For $x_i=c_iu_{i,0}$ with $c_i\in K^*$ the generator is
+$\NF(S_{m+1}(c_1x_1,\ldots,c_mx_m,t))$, whose exponents are those of
+$S_{m+1}$, so Corollary~\ref{cor:selectorm:gdeg} holds verbatim, and the
+fibre polynomial over $\alpha$ is
+$S_{m+1}(c_1\alpha_1,\ldots,c_{m-1}\alpha_{m-1},c_mX,t)$, nonzero of degree
+at most $2^d$ by Lemma~\ref{lem:fibrem}(c) applied at the point
+$(c_i\alpha_i)_i\in K^{m-1}$ and the substitution $X\mapsto c_mX$. The rest
+of the proof is unchanged. \qed
+
+The proof uses nonsingularity only through the discriminant identity in
+Lemma~\ref{lem:fibrem}, and $k\ge m$ only to have $d=m-1\le k$. At $m=3$ the
+bound is $2k+3$, which is $9$, $11$ and $13$ at $k=3,4,5$, against the
+exact value $7$ at each of these depths (Section~\ref{sec:msummands}): as
+at $m=2$, the gap between the bound and the measured value grows with
+$k$.
+
+\subsection{Executing the proof}\label{app:selectorm:check}
+Two scripts in \code{experiments/\allowbreak{}selector-msummands/} test the
+proof as written rather than its conclusion.
+
+\code{check\_univariate\_general.py} measures the one-block statement
+(Lemma~\ref{lem:oneblock}) at $k=7$ over $\F_{257}$: for every $d\le6$ and
+random generators of ordinary degree exactly $2^d$ and below, with
+prescribed numbers of roots in $\mu_{128}$, the exact last fall degree of
+the one-block chain system is at most $d+1$ in every case, with equality
+in every case of degree exactly $2^d$. The same script samples generators
+of chain weight at most $d$ whose ordinary degree exceeds $2^d$ and
+reports the violations of $d+1$ that Remark~\ref{rem:oneblockdegree}
+describes, and verifies the $\F_{17}$ example.
+
+\code{execute\_proof.py} executes the proof of
+Section~\ref{app:selectorm:proof} with an enforced degree budget, in the
+manner of the two-summand check of Appendix~\ref{app:checks}. A row of $A$
+can be created only by the three operations the closure allows: the
+generator at budget $D\ge\wt(g)$, a linear combination of rows at one
+budget, and the product of a row of weight at most $D-1$ with one chain
+variable; each creation asserts its budget. For each instance and every
+$\alpha\in\mu^{m-1}$ the script builds $E_\alpha g$ one variable at a time
+(Lemma~\ref{lem:select}), compares it with $\bar q_\alpha E_\alpha$ computed
+from the fibre polynomial, builds every row $w_j(h)E_\alpha$ of
+Lemma~\ref{lem:oneblock} by the identities \eqref{eq:selectorm:step} and
+\eqref{eq:selectorm:top} and compares each with its defining value, solves
+for the multiples of $z_\alpha$ among the level-$k$ rows, builds the
+corrections (C1) and (C2), and finally builds the row $w-\pi(w)$ of the
+induction for every monomial $w$ of $A$ at budget $\max(D,\wt w)$, where
+$\pi$ is computed independently from the roots of the fibre polynomials
+and is checked to vanish on $I$. The run covers $15$ instances over $\F_{97}$, $\F_{193}$ and $\F_{257}$: $m=2$ with $k=2,\ldots,7$, $m=3$ with $k=3,4,5$ and $m=4$ with $k=4$, including targets $t\in\mu$ (where some fibre polynomials have lower degree) and coset bases; together $11{,}164$ fibres and $228{,}688$ monomials. Every row is derived within its budget, and the largest weight of a row that is multiplied by a variable is one below the budget in every instance, as the proof requires; the largest fibre degree is exactly $2^{m-1}$ in every instance and no fibre has more than $3$ roots; and every derived row equals its independently computed value (\code{execute\_proof.txt}; about an hour, the two $m=4$ instances dominating).
 
 \section{Data and artifacts}\label{app:data}
 The companion repository holds the records and verification reports:

@@ -57,7 +57,7 @@ for N12-N49.
 | Category | Attacks and cryptanalysis |
 | Keywords | last fall degree, index calculus, summation polynomials, elliptic curve discrete logarithm, Lean (96 characters; see the note below) |
 | Publication information | Published nowhere else (the author confirms; this sheet does not attest it) |
-| Content | `../curve-lfd-bounds.pdf` (77 pages, A4; revised candidate, author review pending) |
+| Content | `../curve-lfd-bounds.pdf` (83 pages, A4; revised candidate, author review pending) |
 | Additional notes (public) | empty for a first version; on a revision, what changed |
 | Message to editors (private) | empty unless something needs explaining |
 | License | CC BY (form option `CC BY: Creative Commons Attribution`), the licence of `paper/` in this repository (CC BY 4.0, `../../LICENSE-CC-BY-4.0.txt`); the author confirms, and checks it against any later venue's copyright agreement |
@@ -456,14 +456,133 @@ it compares the two, and that comparison passes. No other claim moved; no
 December, **no item of the pre-submission review is left open to the author**
 except the ePrint form confirmations (M2).
 
+**Revision of 22 December 2026: the m-summand selector bound is proved in
+full.** Theorem `thm:selectorm` (`LFD <= (m-1)k + min(k, m-1) + 1` for the
+direct `m`-summand presentation on nonsingular curves) was stated on 19
+December with a fibre hypothesis and a proof sketch whose one-block step was
+measured rather than proved. Both are now proved, and the sketch had a third
+gap that is also closed: for `m >= 3` the product of the selector with the
+generator exceeds the plain weight budget, and a block-capped product rule
+(a selected block never has weight above `k`) is needed to keep the `m-1`
+successive selections inside one budget. New Appendix "Proof of the
+selector bound for every number of summands" (`app:selectorm`) gives every
+step: the fibre lemma (an induction through the resultant recursion, over
+the algebraic closure), the one-block lemma for generators of ordinary
+degree at most `2^d` (with the remark that chain weight alone does not
+suffice: `1 + X + X^4` over `F_17`, `k = 4`, has LFD 3), the lifting lemma,
+and the projector assembly. The theorem's statement drops the fibre
+hypothesis and gains the coset-base clause; the contributions, the
+bounds overview, the two-sided table (`tab:twosided`) and the
+formalization paragraph of Future directions are updated. **The abstract
+is unchanged**; it could now cite the sharper bound for `m` summands, which
+is the author's decision. The proof is executed with an enforced degree
+budget by `experiments/selector-msummands/execute_proof.py` (every fibre
+and every monomial on `m = 2, 3, 4` instances, all pass), and the one-block
+lemma is measured by `check_univariate_general.py`. The manuscript is 83
+pages (previously 77), Type 1 fonts only, 0 warnings and 0 overfull boxes.
+`check_publication_artifacts.py` passes (497 checks), `pytest -q tests` 70
+passed.
+
+**Revision of 22 December 2026 (second): the reduction of the m-summand
+selector bound is kernel-checked.** New Lean modules
+`formal/ICFallDegrees/SelectorMBlock.lean`, `SelectorLift.lean`,
+`SelectorOneBlock.lean` and `SelectorWeights.lean` prove
+`LFD <= (m-1)k + d + 1` for every `1 <= d <= k` and every generator in the
+`m` summand coordinates with exponents at most `2^d` whose fibres over the
+grid are nonzero (`SelectorMBlock.lfd_bound`; `lfd_bound_min` is the paper's
+form `(m-1)k + min(k, m-1) + 1`, `prime_field_lfd_bound` the prime-field
+entry point), with the block-capped product rule, the one-block recursion
+and its digit-weight bookkeeping as kernel-checked lemmas; every declaration
+depends only on `propext`, `Classical.choice` and `Quot.sound`. The fibre
+lemma of the appendix (exponent bound and nonzero fibres for the summation
+polynomial itself) is not formalized and enters the Lean statement as a
+hypothesis, so `thm:selectorm` is kernel-checked modulo that lemma. The
+formalization paragraph of Section 4 and the Future-directions paragraph say
+so; the modules are deliberately outside the pinned audit set, as
+`ChainMonomialDegree.lean` is. No bound, value or evidence label changed and
+**the abstract is unchanged**. The manuscript is 83 pages, Type 1 fonts only,
+0 warnings. `check_publication_artifacts.py` passes (497 checks),
+`pytest -q tests` 70 passed.
+
+**Revision of 22 December 2026 (third): the m-summand selector bound is
+kernel-checked in full.** New Lean modules
+`formal/ICFallDegrees/SylvesterDet.lean` and `SummationPolynomial.lean`
+formalize the fibre lemma `lem:fibrem`. The pinned Mathlib has no
+resultant, so the summation polynomials `S_n` are defined by the recursion
+with the resultant taken as the determinant of the explicit Sylvester
+matrix of formal degrees `(2^(n-3), 2)`; the exponent bound `2^(m-1)` per
+variable is a column-sum bound on the degree of a determinant
+(`Summation.degreeOf_S_le`), and the nonvanishing of every fibre over the
+algebraic closure for `4a^3 + 27b^2 != 0` is proved without the product
+formula, through the kernel of the Sylvester map over a field
+(`Sylvester.det_ne_zero_of_isCoprime`, `det_ne_zero_of_roots`;
+`Summation.fibreB_ne_zero`, `fibreC_ne_zero`). These discharge the two
+hypotheses of `SelectorMBlock.lfd_bound_min`, so
+`Summation.selector_lfd_bound` is `thm:selectorm` for the direct
+presentation's generator with no hypothesis beyond nonsingularity and a
+primitive `2^k`-th root of unity (`selector_prime_field` over `ZMod p`).
+The same degree bound makes the inequality of `thm:allm`(2) kernel-checked
+for every `m` (`Summation.allm_onset`), together with the leading-term
+equality `deg g = m(m-1)` (`Summation.gen_totalDegree_eq`); the hypothesis
+`c_m(a,b,t) != 0` of that part is kernel-checked only at `m = 3`. Every declaration depends only on `propext`,
+`Classical.choice` and `Quot.sound`. The formalization paragraph of
+Section 4, the status paragraph of `thm:allm`, the Lean table and the
+remark after `lem:fibrem` say so; the Future-directions paragraph
+"Formalizing the fibre lemma" is removed. No bound, value or evidence label
+changed and **the abstract is unchanged**. The manuscript is 83 pages,
+Type 1 fonts only, 0 warnings. `check_publication_artifacts.py` passes (497 checks),
+`pytest -q tests` 70 passed.
+
+**Revision of 23 December 2026: the coset extension of the selector bound
+is kernel-checked.** New Lean module `formal/ICFallDegrees/SelectorCoset.lean`
+proves `thm:selectorm` for every coset factor base `x_i = c_i u_i` with
+`c_i` in `K*` (`Coset.selector_coset_lfd_bound`, prime-field form
+`selector_coset_prime_field`), and at `m = 2` the coset claim of
+`thm:selector` (`Coset.two_summand_coset`). A coset base leaves the chain
+system alone and scales the generator variable by variable, so the exponent
+hypothesis survives by support inclusion and the fibre polynomials of the
+scaled generator are the fibre polynomials at the scaled point composed with
+`X -> c_m X` (`Coset.q_scale`), nonzero because the fibre lemma holds at
+every point of the algebraic closure. Every declaration depends only on
+`propext`, `Classical.choice` and `Quot.sound`. The Scope paragraph of
+Section 8 no longer lists the coset extension as not kernel-checked; the
+formalization paragraph of Section 4, the note after `thm:selector` and the
+Lean table say so. No bound, value or evidence label changed and **the
+abstract is unchanged**. The manuscript is 83 pages, Type 1 fonts only,
+0 warnings. `check_publication_artifacts.py` passes (497 checks),
+`pytest -q tests` 70 passed.
+
+**Revision of 23 December 2026 (second): the chain-degree lemma is
+kernel-checked.** New Lean module
+`formal/ICFallDegrees/SelectorChainDegree.lean` proves `lem:degree`, that the
+normalized generator `NF(S_{m+1}(x_1, …, x_m, t))` has chain degree at most
+`m min(k, m-1)`, hence at most `mk`
+(`ChainDegree.gen_chainDegree_le`, `gen_chainDegree_le_mul`, and
+`coset_chainDegree_le` for a coset base). The digit count is the one of
+`ChainMonomialDegree.lean`, the exponent bound `2^(m-1)` is `lem:fibrem`(a)
+through `Summation.degreeOf_S_le`, and the boundary value `2^(m-1)` itself,
+a parenthesis in the written proof, is `weight_two_pow_le_one`. Every
+declaration depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The lemma's evidence label changes from "written proof" to "kernel-checked"
+and the Scope paragraph of Section 8 no longer lists it; what Scope still
+lists as not kernel-checked is the local-to-global step for prime chains and
+the degree lift. No bound or value changed and **the abstract is
+unchanged**. The manuscript is 83 pages, Type 1 fonts only, 0 warnings.
+`check_publication_artifacts.py` passes (497 checks), `pytest -q tests`
+70 passed.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `e1ffb88b4a5aabfb79bebd766b883f425ea8d3d00bba7ce5988540bb7b94ca21` |
-| `paper/curve-lfd-bounds.tex` | `2fddcf19069724fc1311e22f20e01edf53f821c86a49bc8531f06768d7dc17c8` |
+| `paper/curve-lfd-bounds.pdf` | `42cbfd0dde77daaec74fdce8bdb6498bc1af095464b8202fbd544c29b60b2355` |
+| `paper/curve-lfd-bounds.tex` | `23e2294f8dcd429fbb20a9b1c49c1bc6ab606e6bddffe4ac964e0bda92a3a732` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `7c7e3930a61fd8a2752e6373f2e00d41acdf9089dec4ee0722cbc498d8af2e56` |
 
-The digests of the preceding builds were `1d4cb569…aa2c7` (PDF) and
-`cb176bac…1863bc` (source) for the 19 December background expansion,
+The digests of the preceding builds were `59e406b1…773cd7` (PDF) and
+`99b49f65…b86a3e` (source) for PR #713 of 23 December,
+`a7336f41…a981f8` (PDF) and
+`83715b3e…7bee1b` (source) for PR #712 of 22 December,
+`da9ad936…0dac17` and `14eb6bba…2d6b7f` for PR #711 of the same day, `1d4cb569…aa2c7` and
+`cb176bac…1863bc` for the 19 December background expansion,
 `6f2ecfd2…f23b` and `8ec136df…22c93` for PR #686 of 17 December, and `a9540a3e…ca3f`
 and `7d7ae463…8f3e` for PR #621 of 12 December; the abstract digest is
 unchanged throughout.
