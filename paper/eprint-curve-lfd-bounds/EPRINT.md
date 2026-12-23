@@ -552,13 +552,34 @@ abstract is unchanged**. The manuscript is 83 pages, Type 1 fonts only,
 0 warnings. `check_publication_artifacts.py` passes (497 checks),
 `pytest -q tests` 70 passed.
 
+**Revision of 23 December 2026 (second): the chain-degree lemma is
+kernel-checked.** New Lean module
+`formal/ICFallDegrees/SelectorChainDegree.lean` proves `lem:degree`, that the
+normalized generator `NF(S_{m+1}(x_1, …, x_m, t))` has chain degree at most
+`m min(k, m-1)`, hence at most `mk`
+(`ChainDegree.gen_chainDegree_le`, `gen_chainDegree_le_mul`, and
+`coset_chainDegree_le` for a coset base). The digit count is the one of
+`ChainMonomialDegree.lean`, the exponent bound `2^(m-1)` is `lem:fibrem`(a)
+through `Summation.degreeOf_S_le`, and the boundary value `2^(m-1)` itself,
+a parenthesis in the written proof, is `weight_two_pow_le_one`. Every
+declaration depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The lemma's evidence label changes from "written proof" to "kernel-checked"
+and the Scope paragraph of Section 8 no longer lists it; what Scope still
+lists as not kernel-checked is the local-to-global step for prime chains and
+the degree lift. No bound or value changed and **the abstract is
+unchanged**. The manuscript is 83 pages, Type 1 fonts only, 0 warnings.
+`check_publication_artifacts.py` passes (497 checks), `pytest -q tests`
+70 passed.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `59e406b1ecd7cd883aca214ad4ad6679133c41f93729a85a0f3b36a192773cd7` |
-| `paper/curve-lfd-bounds.tex` | `99b49f65f3072d75d8d833821b6d5e810805089e0e8e4d855cfd6378cdb86a3e` |
+| `paper/curve-lfd-bounds.pdf` | `82b7f24e1497b57670e0333917f53b753caf4c562bb41365edb320c910e7d5e8` |
+| `paper/curve-lfd-bounds.tex` | `59229529c7b983dea129d8d938edc88440f689717e67c4cce54f1972f28333b2` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `7c7e3930a61fd8a2752e6373f2e00d41acdf9089dec4ee0722cbc498d8af2e56` |
 
-The digests of the preceding builds were `a7336f41…a981f8` (PDF) and
+The digests of the preceding builds were `59e406b1…773cd7` (PDF) and
+`99b49f65…b86a3e` (source) for PR #713 of 23 December,
+`a7336f41…a981f8` (PDF) and
 `83715b3e…7bee1b` (source) for PR #712 of 22 December,
 `da9ad936…0dac17` and `14eb6bba…2d6b7f` for PR #711 of the same day, `1d4cb569…aa2c7` and
 `cb176bac…1863bc` for the 19 December background expansion,

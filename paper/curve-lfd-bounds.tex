@@ -1224,7 +1224,7 @@ analysis on $v\bmod k$), and every input has degree $2$. Apply
 Theorem~\ref{thm:chain} with $\delta=2$.
 \end{proof}
 
-\begin{lemma}[Chain degree of the normalized summation polynomial; written proof]\label{lem:degree}
+\begin{lemma}[Chain degree of the normalized summation polynomial; kernel-checked]\label{lem:degree}
 For $m\ge2$ summands the normalized generator $\NF(S_{m+1}(x_1,\ldots,x_m,t))$
 has chain degree at most $m\min(k,m-1)\le mk$.
 \end{lemma}
@@ -1238,6 +1238,16 @@ itself has one). Summing over the $m$ blocks gives the bound.
 Normalization only reduces exponents modulo $2^k$ and collects terms,
 which cannot increase the weight.
 \end{proof}
+
+The lemma is kernel-checked
+(\code{ChainDegree.gen\allowbreak\textunderscore chainDegree\allowbreak\textunderscore le},
+with \code{coset\allowbreak\textunderscore chainDegree\allowbreak\textunderscore le} for a
+coset base): the digit count is the one of \code{ChainMonomialDegree.lean}, the exponent bound
+$2^{m-1}$ is Lemma~\ref{lem:fibrem}(a), and the parenthesis about the value $2^{m-1}$ itself is
+\code{weight\allowbreak\textunderscore two\allowbreak\textunderscore pow\allowbreak\textunderscore le\allowbreak\textunderscore one}.
+These declarations are in \code{SelectorChainDegree.lean} and, like the other
+selector modules, outside the default audit set of
+Table~\ref{tab:lean}.
 
 \begin{corollary}[Unconditional dimension bound; kernel-checked]\label{cor:allm}
 For every $m\ge2$, $k\ge1$, prime $p\ge5$ with $2^k\mid p-1$, curve and
@@ -4277,8 +4287,7 @@ measurements exists.
 
 \paragraph{Scope.} Exact values concern the instances computed, and the
 exceptional set is known only at $k=6$, $p=193$. Not kernel-checked: the
-local-to-global step for prime chains, the degree lift and
-Lemma~\ref{lem:degree}. The
+local-to-global step for prime chains and the degree lift. The
 binary observations are associations on small strata, not a causal
 decomposition, and the sweep supports no population inference. The
 solving degree here is that of Macaulay and MutantXL-type algorithms, not
