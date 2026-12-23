@@ -2777,7 +2777,10 @@ kernel-checked for the summation polynomial itself
 (\code{Summation.allm\_onset}): the bound $2^{m-1}$ on the degree of
 $S_{m+1}$ in each variable, previously the step outside Lean, is
 \code{Summation.degreeOf\_S\_le} (Section~\ref{sec:selector}), and the
-equality $\deg g=m(m-1)$ is the written leading-term computation. Part~(3) is a written proof, checked numerically for $m\le5$ and,
+leading-term equality $\deg g=m(m-1)$ is kernel-checked with it
+(\code{Summation.gen\_totalDegree\_eq}). What Part~(2) still takes as a
+hypothesis is $c_m(a,b,t)\ne0$ itself, which the kernel supplies only at
+$m=3$ (\code{CarryAllM.m3\_onset}). Part~(3) is a written proof, checked numerically for $m\le5$ and,
 at $a=b=0$, for $m=6$. The characteristic condition is needed: in
 characteristic $5$, $\kappa_3=0$ and $c_3$ vanishes identically in $t$ when
 $a=b=0$. The odd primes dividing $\kappa_m$ are $5$, $47$ and $1487$ for

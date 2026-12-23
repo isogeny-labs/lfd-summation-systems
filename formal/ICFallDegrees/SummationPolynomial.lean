@@ -626,6 +626,42 @@ theorem selector_prime_field (p : ℕ) [Fact p.Prime] (n k : ℕ) (hk : n + 1 �
   have h := selector_lfd_bound a b t n k (by omega) hζ ns
   rwa [min_eq_right hk] at h
 
+/-- The ordinary degree of the direct presentation's generator is exactly `m(m-1)`, `m = n+2`:
+the exponent bound of `degreeOf_S_le` gives `≤`, and a nonzero coefficient at
+`∏ x_i^(2^(m-1)-1)` gives `≥`. This is the leading-term computation of `thm:allm` (2). -/
+theorem gen_totalDegree_eq (n k : ℕ) (hn : 1 ≤ n) (hk : n + 2 ≤ k)
+    (top : coeff (CarryAllM.topExp (n+2)) (gen a b t n) ≠ 0) :
+    (CarryAllM.lift (n+2) k (gen a b t n)).totalDegree = (n+2) * (n+1) := by
+  have hm : 3 ≤ n + 2 := by omega
+  have bound : ∀ s ∈ (gen a b t n).support, ∀ i, s i ≤ 2 ^ (n+1) :=
+    fun s hs i => gen_exponent_le a b t n s hs i
+  refine le_antisymm ?_ ?_
+  · exact CarryAllM.lift_totalDegree_le (n+2) k (n+1) _ (fun s hs i =>
+      CarryAllM.weight_small hm hk ((bound s hs i).trans (Nat.le_succ _)))
+  · have below : 2 ^ (n+1) + 1 < 2 ^ k :=
+      lt_of_lt_of_le (lt_of_lt_of_le (CarryAllM.two_pow_pred_add_one_lt hm) (Nat.sub_le _ _))
+        (CarryAllM.two_pow_le hk)
+    have topSmall : ∀ i, CarryAllM.topExp (n+2) i < 2 ^ k := by
+      intro i
+      rw [CarryAllM.topExp_apply]
+      exact lt_of_le_of_lt (Nat.sub_le _ _) (lt_trans (Nat.lt_succ_self _) below)
+    have small : ∀ s ∈ (gen a b t n).support, ∀ i, s i < 2 ^ k := fun s hs i => by
+      have := bound s hs i; omega
+    have coefficient :
+        coeff (CarryAllM.maskExp (n+2) k (CarryAllM.topExp (n+2)))
+          (CarryAllM.lift (n+2) k (gen a b t n)) ≠ 0 := by
+      rw [CarryAllM.coeff_lift small topSmall]
+      exact top
+    have key := le_totalDegree (mem_support_iff.mpr coefficient)
+    rw [CarryAllM.maskExp_sum] at key
+    simp only [CarryAllM.topExp_apply, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      smul_eq_mul] at key
+    have hw : CarryAllM.weight k (2 ^ (n + 2 - 1) - 1) = n + 1 := by
+      rw [show n + 2 - 1 = n + 1 from rfl]
+      exact CarryAllM.weight_two_pow_sub_one (show n + 1 ≤ k by omega)
+    rw [hw] at key
+    exact key
+
 /-- Part (2) of `thm:allm` for the summation polynomial itself, `m = n+2`: if the coefficient
 of `∏ x_i^(2^(m-1)-1)` in `S_{m+1}(x_1, …, x_m, t)` is nonzero and `k ≥ m ≥ 3`, then
 `LFD ≥ m(m-1) + 1`. The degree bound that `CarryAllM.lfd_ge_onset` takes as a hypothesis is
@@ -650,4 +686,5 @@ three of classical logic. The `#print axioms` lines are kept here instead. -/
 #print axioms ICFallDegrees.Summation.fibreC_ne_zero
 #print axioms ICFallDegrees.Summation.selector_lfd_bound
 #print axioms ICFallDegrees.Summation.selector_prime_field
+#print axioms ICFallDegrees.Summation.gen_totalDegree_eq
 #print axioms ICFallDegrees.Summation.allm_onset

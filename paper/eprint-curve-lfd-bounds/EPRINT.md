@@ -522,8 +522,9 @@ hypotheses of `SelectorMBlock.lfd_bound_min`, so
 presentation's generator with no hypothesis beyond nonsingularity and a
 primitive `2^k`-th root of unity (`selector_prime_field` over `ZMod p`).
 The same degree bound makes the inequality of `thm:allm`(2) kernel-checked
-for every `m` (`Summation.allm_onset`); the equality `deg g = m(m-1)` stays
-a written computation. Every declaration depends only on `propext`,
+for every `m` (`Summation.allm_onset`), together with the leading-term
+equality `deg g = m(m-1)` (`Summation.gen_totalDegree_eq`); the hypothesis
+`c_m(a,b,t) != 0` of that part is kernel-checked only at `m = 3`. Every declaration depends only on `propext`,
 `Classical.choice` and `Quot.sound`. The formalization paragraph of
 Section 4, the status paragraph of `thm:allm`, the Lean table and the
 remark after `lem:fibrem` say so; the Future-directions paragraph
@@ -534,8 +535,8 @@ Type 1 fonts only, 0 warnings. `check_publication_artifacts.py` passes (497 chec
 
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `95630ca72cf88e9b49e59f34d87e4621edf732caaaa6cd142e70b1a419ffe554` |
-| `paper/curve-lfd-bounds.tex` | `a7e343735730f1fadafae8e15e177f3ca1cb39535d462ebca15a221f042181ac` |
+| `paper/curve-lfd-bounds.pdf` | `a7336f41db72b041ae8c39ff4463b8766c733f9e88f6fb4cde2e1044d3a981f8` |
+| `paper/curve-lfd-bounds.tex` | `83715b3eab1785ae1d312e8a7fa2f65f0ededde4bfedaf4052197575457bee1b` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `7c7e3930a61fd8a2752e6373f2e00d41acdf9089dec4ee0722cbc498d8af2e56` |
 
 The digests of the preceding builds were `da9ad936…0dac17` (PDF) and
