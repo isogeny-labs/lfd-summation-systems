@@ -93,8 +93,10 @@ Theorem `thm:selectorm` is kernel-checked in full. The reduction is
 itself) is `SummationPolynomial.lean`, with the Sylvester determinant of
 `SylvesterDet.lean` in place of the resultant; `Summation.selector_lfd_bound`
 is the theorem with no hypothesis beyond nonsingularity and a primitive
-`2^k`-th root of unity. The scripts here remain as independent numerical
-checks of the same statements.
+`2^k`-th root of unity, and `SelectorCoset.lean` carries it to every coset
+factor base `x_i = c_i u_i` (`Coset.selector_coset_lfd_bound`; at `m = 2`
+the coset claim of `thm:selector`). The scripts here remain as independent
+numerical checks of the same statements.
 
 All scripts are deterministic (fixed seeds). `execute_proof.py` takes a few
 minutes (the `m = 4` instances dominate); the others take under a minute.

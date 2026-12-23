@@ -1375,7 +1375,9 @@ needed for the polynomial system. Without the roots of unity, however, the
 system no longer encodes a subgroup factor base, so $2^k\mid p-1$ remains
 the natural hypothesis in the application. The bound $2k+1$ is the only
 kernel-checked bound with no hypothesis on $a,b,t$. The written proof also
-covers every coset base. That extension is not formalized. A numerical
+covers every coset base, and that extension is kernel-checked as well
+(\code{Coset.two\allowbreak\textunderscore summand\allowbreak\textunderscore coset};
+Section~\ref{sec:msummands} for the construction). A numerical
 test of the statement on $149{,}122$ systems is described in
 Appendix~\ref{app:checks}.
 
@@ -1521,6 +1523,17 @@ The generator $S_{m+1}(x_1,\ldots,x_m,t)$ then satisfies both hypotheses of
 is Theorem~\ref{thm:selectorm} with no hypothesis beyond $4a^3+27b^2\ne0$
 and a primitive $2^k$-th root of unity in $K$ (prime-field form
 \code{selector\allowbreak\textunderscore prime\allowbreak\textunderscore field}).
+The coset bases of the theorem are kernel-checked with it
+(\code{SelectorCoset.lean}). A coset base leaves the chain system alone and
+replaces the generator by $S_{m+1}(c_1x_1,\ldots,c_mx_m,t)$, which is the
+generator scaled variable by variable. Scaling only shrinks a support, so
+the exponent bound survives, and the fibre polynomials of the scaled
+generator are the fibre polynomials at the scaled point composed with
+$X\mapsto c_mX$ (\code{Coset.q\allowbreak\textunderscore scale}); they are
+nonzero because the fibre lemma holds at every point of the closure and not
+only on the grid. At $m=2$ this is the coset claim of
+Theorem~\ref{thm:selector}
+(\code{Coset.two\allowbreak\textunderscore summand\allowbreak\textunderscore coset}).
 The same degree bound closes the step of Theorem~\ref{thm:allm}(2) that was
 outside Lean (\code{allm\allowbreak\textunderscore onset}). Every declaration
 of the six modules depends only on \code{propext}, \code{Classical.choice}
@@ -4264,8 +4277,8 @@ measurements exists.
 
 \paragraph{Scope.} Exact values concern the instances computed, and the
 exceptional set is known only at $k=6$, $p=193$. Not kernel-checked: the
-local-to-global step for prime chains, the degree lift,
-Lemma~\ref{lem:degree} and the coset extension of the selector bound. The
+local-to-global step for prime chains, the degree lift and
+Lemma~\ref{lem:degree}. The
 binary observations are associations on small strata, not a causal
 decomposition, and the sweep supports no population inference. The
 solving degree here is that of Macaulay and MutantXL-type algorithms, not
@@ -4525,7 +4538,7 @@ name without a namespace prefix lies in the namespace of the preceding name.
 
 \begin{table}[!ht]
 \centering\scriptsize
-\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.90}
 \begin{tabular}{p{4.0cm}p{10.6cm}}
 \toprule
 Statement & Declarations\\
@@ -4543,7 +4556,7 @@ Theorem~\ref{thm:selector} & \code{SelectorBound.lfd\_le\_depth\_add\_two}, \cod
 Theorem~\ref{thm:three} & \code{QuadraticNoLow.no\_one\_at\_three}, \code{GeneralQuadratic\allowbreak{}Classification.\allowbreak{}degree\_three\_syzygy\_zero} (module \code{HomogeneousFirstFall} for the syzygy classification), \code{PrimeM2Lower.no\_one\_at\_three}, \code{lfd\_ge\_four\_of\_unit}\\
 Theorem~\ref{thm:carry} & \code{FiniteQuotient.closure\_le\_quotient\_span} (file \code{QuotientLowerBound.lean}), \code{CarryLower.not\_hasLFDBound\_of\_carry}, \code{chain\_carry\_lower}, \code{M3CarryLower.m3\_lfd\_ge\_seven}, \code{prime\_field\_m3\_lfd\_ge\_seven}\\
 Theorem~\ref{thm:allm} (core) & \code{CarryAllM.lift\_congr}, \code{weight\_two\_pow\_sub\_one}, \code{weight\_le\_pred}, \code{lfd\_ge\_full}, \code{lfd\_eq\_full}, \code{lfd\_ge\_onset}, \code{m3\_onset}; \code{M3CarryLower.coeff\_s4\_333}\\
-Theorem~\ref{thm:selectorm} & \code{Summation.selector\_lfd\_bound}, \code{fibreC\_ne\_zero}, \code{allm\_onset}; \code{SelectorMBlock.lfd\_bound\_min}\\
+Theorem~\ref{thm:selectorm} & \code{Summation.selector\_lfd\_bound}, \code{fibreC\_ne\_zero}, \code{allm\_onset}; \code{SelectorMBlock.lfd\_bound\_min}; coset bases \code{Coset.selector\_coset\_lfd\_bound}, \code{two\_summand\_coset}\\
 Theorem~\ref{thm:bridge} & \code{ChainClosureBridge.chain\_mem\_closure\_iff}\\
 Theorem~\ref{thm:reduction} & \code{DepthReduction.W} (the space $W^{k_0,D}_k(S)$), \code{W\_closed}, \code{single\_zero\_mem\_W\_iff}, \code{ChainModelMap.n5\_lfd\_ge\_five}, \code{prime\_field\_n5\_lfd\_ge\_five}\\
 Depth-$7$ instances & \code{N5CertInstanceP40961.not\_one\_in\_closure}, \code{N5CertInstanceP11.not\_one\_in\_closure}; $\lfd\ge5$: \code{lfd\_ge\_five} in \code{N5CertWitnessInstanceP40961} and \code{N5CertWitnessInstanceP11}; schema \code{GrowthSchema.growth\_schema}\\

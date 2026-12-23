@@ -533,14 +533,34 @@ changed and **the abstract is unchanged**. The manuscript is 83 pages,
 Type 1 fonts only, 0 warnings. `check_publication_artifacts.py` passes (497 checks),
 `pytest -q tests` 70 passed.
 
+**Revision of 23 December 2026: the coset extension of the selector bound
+is kernel-checked.** New Lean module `formal/ICFallDegrees/SelectorCoset.lean`
+proves `thm:selectorm` for every coset factor base `x_i = c_i u_i` with
+`c_i` in `K*` (`Coset.selector_coset_lfd_bound`, prime-field form
+`selector_coset_prime_field`), and at `m = 2` the coset claim of
+`thm:selector` (`Coset.two_summand_coset`). A coset base leaves the chain
+system alone and scales the generator variable by variable, so the exponent
+hypothesis survives by support inclusion and the fibre polynomials of the
+scaled generator are the fibre polynomials at the scaled point composed with
+`X -> c_m X` (`Coset.q_scale`), nonzero because the fibre lemma holds at
+every point of the algebraic closure. Every declaration depends only on
+`propext`, `Classical.choice` and `Quot.sound`. The Scope paragraph of
+Section 8 no longer lists the coset extension as not kernel-checked; the
+formalization paragraph of Section 4, the note after `thm:selector` and the
+Lean table say so. No bound, value or evidence label changed and **the
+abstract is unchanged**. The manuscript is 83 pages, Type 1 fonts only,
+0 warnings. `check_publication_artifacts.py` passes (497 checks),
+`pytest -q tests` 70 passed.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `a7336f41db72b041ae8c39ff4463b8766c733f9e88f6fb4cde2e1044d3a981f8` |
-| `paper/curve-lfd-bounds.tex` | `83715b3eab1785ae1d312e8a7fa2f65f0ededde4bfedaf4052197575457bee1b` |
+| `paper/curve-lfd-bounds.pdf` | `59e406b1ecd7cd883aca214ad4ad6679133c41f93729a85a0f3b36a192773cd7` |
+| `paper/curve-lfd-bounds.tex` | `99b49f65f3072d75d8d833821b6d5e810805089e0e8e4d855cfd6378cdb86a3e` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `7c7e3930a61fd8a2752e6373f2e00d41acdf9089dec4ee0722cbc498d8af2e56` |
 
-The digests of the preceding builds were `da9ad936…0dac17` (PDF) and
-`14eb6bba…2d6b7f` (source) for PR #711 of 22 December, `1d4cb569…aa2c7` and
+The digests of the preceding builds were `a7336f41…a981f8` (PDF) and
+`83715b3e…7bee1b` (source) for PR #712 of 22 December,
+`da9ad936…0dac17` and `14eb6bba…2d6b7f` for PR #711 of the same day, `1d4cb569…aa2c7` and
 `cb176bac…1863bc` for the 19 December background expansion,
 `6f2ecfd2…f23b` and `8ec136df…22c93` for PR #686 of 17 December, and `a9540a3e…ca3f`
 and `7d7ae463…8f3e` for PR #621 of 12 December; the abstract digest is
