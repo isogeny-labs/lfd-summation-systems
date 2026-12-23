@@ -594,10 +594,33 @@ The manuscript is 83 pages, Type 1 fonts only, 0 warnings.
 `check_publication_artifacts.py` passes (497 checks), `pytest -q tests`
 70 passed.
 
+**Revision of 23 December 2026 (fourth): the onset coefficients beyond three
+summands are reproduced from the formalized recursion.** New experiment
+`experiments/onset-coefficients/` recomputes the onset coefficient `c_m` of
+`thm:allm`(2) from the Sylvester-determinant definition the Lean modules use
+(`Summation.S`, `Sylvester.res`), rather than from the note's own `S_{m+1}`:
+the determinant is evaluated over a prime field, the top coefficient is
+extracted by tensor Lagrange interpolation on `2^(m-1)+1` nodes per summand
+variable, valid by `Summation.degreeOf_S_le`, and `c_m` is solved on the
+weighted monomial basis of weight `m`. It returns the note's closed forms for
+`c_2` through `c_5` exactly, over both `2^61 - 1` and `2^31 - 1`, with check
+points outside the solve set; `c_m(0,0,1)` equals `kappa_m` from the partition
+formula for every `m` computed, and the three recorded four-summand instances
+U1, U2 and `P-m4k3-p193` reproduce their recorded values, so `c_4 != 0` on each.
+The determinant of the formalization and the resultant of the note therefore
+agree on these coefficients, sign and normalization included. This is a
+computation, not a proof: `thm:allm`(2) stays kernel-checked at `m = 3` only,
+and the experiment's README records why a kernel check at `m >= 4` is out of
+reach of the present modules. The note's numerics paragraph and the paper's
+evidence table name the script. No bound, value or evidence label changed and
+**the abstract is unchanged**. The manuscript is 83 pages, Type 1 fonts only,
+0 warnings. `check_publication_artifacts.py` passes (497 checks),
+`pytest -q tests` 70 passed.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `9c03eee2acb6622abe61c81509a5fbdd5002233239a102d22ddee1e39507cf56` |
-| `paper/curve-lfd-bounds.tex` | `db21e2b4975ce7fc8792014d517883eb42eb0814edeab8200562135de2780dfb` |
+| `paper/curve-lfd-bounds.pdf` | `3340923fa3b9446b393375b8479ac0191e7067efe681bf8a6d6ec7d7ece1ae09` |
+| `paper/curve-lfd-bounds.tex` | `857dc5303cdb6dff88a71844f621e7281ae2453a21ddcf57edb14a806cee1f53` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `7c7e3930a61fd8a2752e6373f2e00d41acdf9089dec4ee0722cbc498d8af2e56` |
 
 The digests of the preceding builds were `42cbfd0d…0b2355` (PDF) and
