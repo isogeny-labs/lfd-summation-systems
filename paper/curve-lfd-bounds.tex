@@ -1051,8 +1051,11 @@ evaluation of the monomials of degree below $D$ is onto $K^Z$ and $\dim V_D=|M_{
 D}|-|Z|$. Then every polynomial of degree at most $D$
 reduces at budget $D$ to a representative of lower degree, so the full
 ideal has $\lfd\le D$. The exact value is then the last strict fall. This
-criterion is kernel-checked for Boolean systems. For prime chains it is a
-written instantiation of the kernel theorem. Unit ideals are exact at the
+criterion is kernel-checked (\code{RankCriterion.lfd\allowbreak\textunderscore bound\allowbreak\textunderscore of\allowbreak\textunderscore rank}),
+with the chain instantiation
+(\code{chain\allowbreak\textunderscore lfd\allowbreak\textunderscore bound\allowbreak\textunderscore of\allowbreak\textunderscore rank});
+the evaluation rank and the closure dimension enter as hypotheses, since a run is what
+certifies them. Unit ideals are exact at the
 first degree deriving $1$.
 
 % Figure 1(b): values of the unit instance over p = 65537 (y^2 = x^3 + x, R = (4271, 11720)), from
@@ -4287,7 +4290,7 @@ measurements exists.
 
 \paragraph{Scope.} Exact values concern the instances computed, and the
 exceptional set is known only at $k=6$, $p=193$. Not kernel-checked: the
-local-to-global step for prime chains and the degree lift. The
+degree lift. The
 binary observations are associations on small strata, not a causal
 decomposition, and the sweep supports no population inference. The
 solving degree here is that of Macaulay and MutantXL-type algorithms, not
@@ -4605,7 +4608,11 @@ splitting property for nonsingular short curves over $\F_p$ with $tY\ne0$.
 \code{HigherSummandGrowth.exists\_prime\_lfd\_window} has no splitting,
 unit-ideal, curve-model or height premise. The growth schema retains one
 base certificate per degree. The local-to-global step for prime chains is
-a written instantiation of \code{LocalReductionBound.lfd\_bound\_of\_local}.
+\code{RankCriterion.chain\_lfd\_bound\_of\_rank}, which builds the quotient algebra and the
+section of \code{LocalReductionBound.lfd\_bound\_of\_local} from the evaluation rank and the
+closure dimension, and discharges the chain equations at the tower of squares of a grid point
+(\code{eval\_chainPolynomial\_tower}). Those two numbers stay hypotheses, as the recorded
+closures do in \code{DepthFourteen}.
 
 \paragraph{Certificates checked in the kernel.} Depth-$7$ certificates are
 checked by the kernel without \code{native\_decide}. The certificate packs

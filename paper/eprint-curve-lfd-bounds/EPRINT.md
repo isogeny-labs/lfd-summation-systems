@@ -571,13 +571,38 @@ unchanged**. The manuscript is 83 pages, Type 1 fonts only, 0 warnings.
 `check_publication_artifacts.py` passes (497 checks), `pytest -q tests`
 70 passed.
 
+**Revision of 23 December 2026 (third): the local-to-global rank criterion
+is kernel-checked.** New Lean module `formal/ICFallDegrees/RankCriterion.lean`
+proves the upper-bound criterion of Section 2 in general
+(`RankCriterion.lfd_bound_of_rank`): if evaluation at a finite zero set `Z`
+is onto `K^Z` from the polynomials of degree at most `s0 < D`, and if
+`dim V_D + |Z| = dim M_{<=D}`, then `LFD <= D`. It builds the quotient
+algebra and the linear section that
+`LocalReductionBound.lfd_bound_of_local` needs, puts the closure inside the
+degree-bounded vanishing space by `closure_minimal`, and identifies the two
+by rank-nullity on the restricted evaluation map
+(`finrank_vanishingSpace_add_card`) together with
+`Submodule.eq_of_le_of_finrank_eq`. `chain_lfd_bound_of_rank` is the
+instantiation for a prime chain system, with the chain equations discharged
+at the tower of squares of a grid point (`eval_chainPolynomial_tower`). The
+evaluation rank and the closure dimension stay hypotheses, as the recorded
+closures do in `DepthFourteen`: a run is what certifies them. Every
+declaration depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The Scope paragraph of Section 8 now lists only the degree lift as not
+kernel-checked. No bound or value changed and **the abstract is unchanged**.
+The manuscript is 83 pages, Type 1 fonts only, 0 warnings.
+`check_publication_artifacts.py` passes (497 checks), `pytest -q tests`
+70 passed.
+
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `42cbfd0dde77daaec74fdce8bdb6498bc1af095464b8202fbd544c29b60b2355` |
-| `paper/curve-lfd-bounds.tex` | `23e2294f8dcd429fbb20a9b1c49c1bc6ab606e6bddffe4ac964e0bda92a3a732` |
+| `paper/curve-lfd-bounds.pdf` | `9c03eee2acb6622abe61c81509a5fbdd5002233239a102d22ddee1e39507cf56` |
+| `paper/curve-lfd-bounds.tex` | `db21e2b4975ce7fc8792014d517883eb42eb0814edeab8200562135de2780dfb` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `7c7e3930a61fd8a2752e6373f2e00d41acdf9089dec4ee0722cbc498d8af2e56` |
 
-The digests of the preceding builds were `59e406b1…773cd7` (PDF) and
+The digests of the preceding builds were `42cbfd0d…0b2355` (PDF) and
+`23e2294f…a3a732` (source) for PR #714 of 23 December,
+`59e406b1…773cd7` (PDF) and
 `99b49f65…b86a3e` (source) for PR #713 of 23 December,
 `a7336f41…a981f8` (PDF) and
 `83715b3e…7bee1b` (source) for PR #712 of 22 December,
