@@ -573,8 +573,8 @@ unchanged**. The manuscript is 83 pages, Type 1 fonts only, 0 warnings.
 
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `82b7f24e1497b57670e0333917f53b753caf4c562bb41365edb320c910e7d5e8` |
-| `paper/curve-lfd-bounds.tex` | `59229529c7b983dea129d8d938edc88440f689717e67c4cce54f1972f28333b2` |
+| `paper/curve-lfd-bounds.pdf` | `42cbfd0dde77daaec74fdce8bdb6498bc1af095464b8202fbd544c29b60b2355` |
+| `paper/curve-lfd-bounds.tex` | `23e2294f8dcd429fbb20a9b1c49c1bc6ab606e6bddffe4ac964e0bda92a3a732` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `7c7e3930a61fd8a2752e6373f2e00d41acdf9089dec4ee0722cbc498d8af2e56` |
 
 The digests of the preceding builds were `59e406b1…773cd7` (PDF) and
