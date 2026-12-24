@@ -56,25 +56,13 @@ jobs:
           grep -F '3 passed; 0 failed; 0 ignored' "$out/run.log"
           test "$(grep -Ec '(^|\.\.\. )terminal,v3,' "$out/run.log")" = 1
           test "$(grep -Ec '(^|\.\.\. )terminal,(witness|exhausted_negative),' "$out/run.log")" = 1
-          grep -E '(^|\.\.\. )terminal,v3,scanned=424270,checks=[0-9]+,overlaps=[0-9]+,matches=[0-9]+,rejected=[0-9]+,positive=[0-9]+,undecided=[0-9]+,censors=0
+          grep -E '(^|\.\.\. )terminal,v3,scanned=424270,checks=[0-9]+,overlaps=[0-9]+,matches=[0-9]+,rejected=[0-9]+,positive=[0-9]+,undecided=[0-9]+,censors=0$' "$out/run.log"
           sha256sum -c "$out/inputs.sha256"
       - name: Preserve evidence including failures
         if: always() && env.BALANCED_OUT != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: jacobian-balanced-first-v3
-          path: |
-            ${{ env.BALANCED_OUT }}/*.txt
-            ${{ env.BALANCED_OUT }}/*.log
-            ${{ env.BALANCED_OUT }}/*.status
-            ${{ env.BALANCED_OUT }}/*.sha256
- "$out/run.log"
-          sha256sum -c "$out/inputs.sha256"
-      - name: Preserve evidence including failures
-        if: always() && env.BALANCED_OUT != ''
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: jacobian-balanced-first-v2
           path: |
             ${{ env.BALANCED_OUT }}/*.txt
             ${{ env.BALANCED_OUT }}/*.log
