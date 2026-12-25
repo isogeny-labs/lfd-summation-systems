@@ -18,7 +18,8 @@ concurrency:
 jobs:
   python:
     name: Python self-tests
-    runs-on: ubuntu-24.04
+    if: ${{ ((github.event_name != 'pull_request' && github.event_name != 'pull_request_target') || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -461,7 +462,7 @@ jobs:
       - name: Saved hashes, audit report, sweep counts, submission abstract and PDF metadata
         # Before the steps below, which rewrite a timing field and redraw figures in the checkout.
         run: |
-          sudo apt-get install -y -qq poppler-utils
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y -qq poppler-utils
           python scripts/check_publication_artifacts.py
       - name: Kernel-checked growth theorem, 35 exact regressions
         run: |
@@ -509,7 +510,8 @@ jobs:
 
   jacobian_orbit_jet:
     name: Jacobian orbit, jet and genus-three controls
-    runs-on: ubuntu-24.04
+    if: ${{ ((github.event_name != 'pull_request' && github.event_name != 'pull_request_target') || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -524,6 +526,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          retention-days: 7
           name: jacobian-orbit-jet
           path: |
             ${{ runner.temp }}/jacobian-orbit-jet/*.log
@@ -533,7 +536,8 @@ jobs:
 
   lean:
     name: Lean build and axiom audit
-    runs-on: ubuntu-24.04
+    if: ${{ ((github.event_name != 'pull_request' && github.event_name != 'pull_request_target') || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 300
     defaults:
       run:
@@ -568,6 +572,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          retention-days: 7
           name: lean-audit
           path: |
             experiments/ic-lean/verification.json
@@ -577,9 +582,9 @@ jobs:
 
   check:
     name: check
-    if: ${{ always() }}
+    if: ${{ (always()) && ((github.event_name != 'pull_request' && github.event_name != 'pull_request_target') || github.event.pull_request.head.repo.full_name == github.repository) }}
     needs: [python, lean, jacobian_orbit_jet]
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 5
     steps:
       - name: Require every CI job to pass

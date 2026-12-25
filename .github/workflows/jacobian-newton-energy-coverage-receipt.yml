@@ -1,0 +1,53 @@
+name: Jacobian exact Newton energy coverage replay
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-newton-energy-coverage-receipt.yml'
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Bounded exact coverage replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-newton-energy-coverage"
+          mkdir -p "$out"
+          src=docs/session-logs/2026-12-20-jacobian-newton-energy-coverage.rs
+          git rev-parse HEAD > "$out/head.txt"
+          test "$(git hash-object "$src")" = 5e6a66972ce972d1a6e7d9202920cc6b6b8b25d8
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt)" = 8cc993ce2c351463618fc3d8b29c4f59a0851bdd
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-paired-spectrum-energy-cutoff.md)" = 611740617fb21158d5a3ad730fbc0c739409cd67
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-exact-feasibility-kernel.rs)" = 0a747e96888806b81562fbba94c8f6538e7f8750
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-signed-multiset-moments.md)" = 560f38c476bcb8216f8686e81723a47bc3931acb
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-paired-energy-coverage.rs)" = 88b3905f2b500ab1f0f631dceacdee0e9fb272bd
+          sha256sum "$src" docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          status=0
+          (ulimit -v 524288; timeout 90s rustc +1.85.1 --edition=2021 --test -O "$src" -o "$RUNNER_TEMP/paired-check") > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$RUNNER_TEMP/paired-check" > "$out/binary.sha256"
+          status=0
+          (ulimit -v 524288; timeout 90s "$RUNNER_TEMP/paired-check" --test-threads=1 --nocapture paired_) > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          test "$status" = 0
+          grep -F '2 passed; 0 failed; 0 ignored' "$out/run.log"
+          sha256sum -c "$out/inputs.sha256"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          retention-days: 7
+          name: jacobian-newton-energy-coverage-receipt
+          path: ${{ runner.temp }}/jacobian-newton-energy-coverage/

@@ -5,7 +5,7 @@ Writes five vector PDFs into paper/figures/ (the pipeline diagram is TikZ in the
                      (redraws the provisional plot of scripts/build_ic_curve_paper.py, which runs first)
   lfd-depth.pdf      two-summand LFD against the depth k, with bounds and the conjecture
   closure-dims.pdf   closure dimensions d_D(k) against |M_<=D|, and the codimension at depth 4D-10
-  msummands.pdf      LFD against deg g for m = 3, 4, 5 summands, with the kernel bound mk+1
+  msummands.pdf      LFD against deg g for m = 3..6 summands, with the kernel bound mk+1
   binary-deep.pdf    certified binary LFD at k = 11..16 by coordinate-space class
 
 Deterministic: no randomness except a fixed-seed jitter, and PDF metadata dates removed.
@@ -146,7 +146,7 @@ def msummand_points():
     assert all(lfd == deg + 1 for _, _, deg, lfd, _ in pts), pts
     cells = sorted({(m, k, deg, lfd) for m, k, deg, lfd, _ in pts})
     assert cells == [(3, 2, 6, 7), (3, 3, 6, 7), (3, 4, 6, 7), (4, 2, 8, 9), (4, 3, 12, 13), (4, 4, 12, 13),
-                     (5, 2, 10, 11), (5, 3, 15, 16)], cells
+                     (5, 2, 10, 11), (5, 3, 15, 16), (6, 2, 12, 13)], cells
     count = {c: sum(1 for p in pts if p[:4] == c) for c in cells}
     return cells, count
 

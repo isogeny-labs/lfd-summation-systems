@@ -1,0 +1,55 @@
+name: Jacobian nonsplit F16 kernel trace control replay
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-nonsplit-trace-receipt.yml'
+permissions:
+  contents: read
+jobs:
+  control_replay:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Frozen graph-section control checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-nonsplit-trace"
+          mkdir -p "$out"
+          src=docs/session-logs/2026-12-17-jacobian-nonsplit-trace-replay.rs
+          expected=f69be5dc8353e107443610e924460d7f83e1be8a
+          git rev-parse HEAD > "$out/head.txt"
+          git hash-object "$src" | tee "$out/source-blob.txt"
+          test "$(git hash-object "$src")" = "$expected"
+          test "$(git rev-parse "HEAD:$src")" = "$expected"
+          base=docs/session-logs/2026-12-17-jacobian-degree-three-graph-replay.rs
+          test "$(git hash-object "$base")" = f1aa39cceefb804b53996de6419705126df0d456
+          test "$(git hash-object docs/session-logs/2026-12-17-jacobian-symmetric-graph-replay.rs)" = 7b4d5e1fd5d244013cec717bc62688b9591c627e
+          sha256sum "$base" > "$out/base.sha256"
+          sha256sum "$src" > "$out/source.sha256"
+          rustc +1.85.1 --version --verbose | tee "$out/toolchain.txt"
+          status=0
+          timeout 120s rustc +1.85.1 --edition=2021 --test "$src" -o "$RUNNER_TEMP/jacobian-degree-three-check" > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$RUNNER_TEMP/jacobian-degree-three-check" > "$out/binary.sha256"
+          status=0
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/jacobian-degree-three-check" --test-threads=1 --nocapture) > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          sha256sum -c "$out/source.sha256"
+          test "$status" = 0
+          grep -F '5 passed; 0 failed; 0 ignored' "$out/run.log"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          retention-days: 7
+          name: jacobian-nonsplit-trace-receipt
+          path: ${{ runner.temp }}/jacobian-nonsplit-trace/

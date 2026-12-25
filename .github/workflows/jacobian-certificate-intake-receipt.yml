@@ -1,0 +1,54 @@
+name: Jacobian certificate intake receipt
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-certificate-intake-receipt.yml'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Verify frozen input and run bounded intake controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-certificate-intake"
+          mkdir -p "$out"
+          src=docs/session-logs/2026-12-18-jacobian-certificate-intake.rs
+          git rev-parse HEAD > "$out/head.txt"
+          test "$(git hash-object "$src")" = 9fa092bfbfed76e7fe9a5d66e86a96b42aea0c18
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt)" = 8cc993ce2c351463618fc3d8b29c4f59a0851bdd
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-exact-feasibility-kernel.rs)" = 0a747e96888806b81562fbba94c8f6538e7f8750
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-dyadic-table.rs)" = 5d972d3ee64c2118588e251039ee52439113afd0
+          test "$(git hash-object docs/session-logs/2026-12-17-jacobian-two-pair-filter.rs)" = 3e66b47f72d8d2d480a822b5a49765dbfef76a27
+          echo 'f0bef32a46e15cc0e5e4561f3eea90a15798c9eb13ddc7aec7bf0843348f888c  docs/session-logs/2026-12-18-jacobian-dyadic-table.txt' | sha256sum -c -
+          sha256sum "$src" docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt docs/session-logs/2026-12-18-jacobian-exact-feasibility-kernel.rs docs/session-logs/2026-12-18-jacobian-dyadic-table.rs docs/session-logs/2026-12-18-jacobian-dyadic-table.txt docs/session-logs/2026-12-17-jacobian-two-pair-filter.rs > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose | tee "$out/toolchain.txt"
+          dpkg-query -W libgmp10 libgmp-dev | tee "$out/gmp.txt"
+          status=0
+          timeout 120s rustc +1.85.1 --edition=2021 --test -O "$src" -o "$RUNNER_TEMP/intake-check" > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$RUNNER_TEMP/intake-check" > "$out/binary.sha256"
+          status=0
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/intake-check" --test-threads=1 --nocapture intake_) > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          test "$status" = 0
+          grep -F '2 passed; 0 failed; 0 ignored' "$out/run.log"
+          sha256sum -c "$out/inputs.sha256"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          retention-days: 7
+          name: jacobian-certificate-intake-receipt
+          path: ${{ runner.temp }}/jacobian-certificate-intake/

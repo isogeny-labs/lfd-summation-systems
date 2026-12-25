@@ -127,9 +127,9 @@
         "source": "Sections sec:depth10, sec:depth14; Table tab:profile rows 10-13; unit ideal kernel-checked (UnitInstance.unit_p65537)"
       },
       {
-        "claim": "LFD >= 7 at k = 14 certified; LFD <= 7 rests on a degree lift with a written proof",
-        "label": "exact computation (lower bound); lifted, written proof (upper bound)",
-        "source": "Section sec:depth14; Table tab:profile row 14; not certified: second- and third-engine runs are corroborations"
+        "claim": "LFD >= 7 at k = 14 certified; LFD <= 7 rests on a degree lift (written proof) of an input space whose derivation is not certified",
+        "label": "exact computation (lower bound); lifted, written proof over an uncertified input space (upper bound)",
+        "source": "Section sec:depth14; Table tab:profile row 14; not certified: second- and third-engine runs are corroborations. S10 of the pre-submission review, applied 2026-12-20 at the owner's direction: the lift needs W contained in V_6(14), which holds only if the degree-6 engine adds nothing but admissible products, and neither property is certified (completion-requirements.json, depth14_input_certificates[*].complete false)."
       },
       {
         "claim": "the values match the corrected breakpoints of Petit, Kosters and Messeng and the law LFD(k) = floor((k+14)/4), fitted on k <= 13",
@@ -142,9 +142,9 @@
         "source": "Theorems thm:growth (Appendix C) and thm:sd in their stated written scope; order-two families and the separate E0 prime-family endpoint are kernel-checked. N48 actual spread/FEI covers nonsingular short curves over prime fields with rational t*Y != 0."
       },
       {
-        "claim": "in the two-summand relation search of Petit, Kosters and Messeng, attempts that find no relation each cost a Macaulay-matrix solver an amount exponential in k",
-        "label": "written proof",
-        "source": "Section sec:meaning, from Theorems thm:growth and thm:sd; no total discrete-logarithm cost and no comparison with Pollard rho is claimed"
+        "claim": "for the ECDLP this bounds from below the cost of the Macaulay-matrix step of these attacks: in the two-summand relation search of Petit, Kosters and Messeng, attempts that find no relation each cost a Macaulay-matrix solver an amount exponential in k",
+        "label": "written proof (degree bound) under a column-count cost convention",
+        "source": "Section sec:meaning, from Theorems thm:growth and thm:sd; no total discrete-logarithm cost and no comparison with Pollard rho is claimed. S11 of the pre-submission review, applied 2026-12-20 at the owner's direction: the theorems bound one step, the relation search, for solvers in the Macaulay model, and the abstract now says so and adds that no lower bound on the total cost of a discrete logarithm is proved. Cost is the column count of the full Macaulay matrix at the solving degree, a convention and not a theorem about every F4 or MutantXL schedule. The growth needs t != 0 and exceeds the kernel-checked floor 4 only from k = 52 (form k >= k_D) or k = 66 (linear form), so exponential in k is an asymptotic statement."
       },
       {
         "claim": "for the direct presentation with m >= 3 summands, LFD >= m min(k,m-1)+1 under explicit nondegeneracy conditions",
@@ -168,7 +168,7 @@
       "abstract block of paper/curve-lfd-bounds.tex": "1f034486341cab314404da19eac6975e8623a747f24df5af928f0a0908d13ad8",
       "paper/curve-lfd-bounds.pdf": "6f2ecfd22f425e66b35a737546c4c936c57664f28dab1980639d5664a5fcf23b"
     },
-    "abstract_claims_open": "S10-S12 of the pre-submission review of 1 December 2026 (the qualifier on LFD <= 7 at k = 14, the breadth of the ECDLP sentence, and the independence wording at the split (5,3) cell) are author decisions and are not applied here.",
+    "abstract_claims_open": "None remain. S10 and S11 were decided by the owner on 2026-12-20 (\"use your recommended wording for both\") and are applied with the review's own suggested wording; the two claims above carry the new text and labels. M1 was decided by the owner on 2026-12-20 as option (b) and applied: the split (m,k)=(5,3) cell is reported as LFD >= 8 with LFD <= 8 as a corroboration, not as an exact value, the degree-8 obligation stays open, and S12 is applied with it (the cross-repository study is no longer presented as independent at that cell). The abstract makes no claim about that cell, so the claim mapping is unchanged.",
     "higher_summand_qualification": {
       "status": "local kernel qualification complete; hosted audit of the 689-name default registration passed on 16 December 2026 and the revised PDF was rebuilt on 17 December 2026",
       "source_family": "Canonical fixed-degree resultant recursion, stage j=m-2, literal original variable order and target t, rawEmbed and chain normalForm; no native interpolation/DFT correctness assertion.",
