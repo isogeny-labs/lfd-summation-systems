@@ -9,7 +9,7 @@
 //!
 //! Usage:
 //!   msum_direct_opt --m 3 --k 6 (--p P --a A --b B --t T [--y Y] | --p P --seed I)
-//!               [--D d] [--verify on|off|random[:r]] [--sym on|off] [--ev-ranks D]
+//!               [--D d] [--verify on|off] [--sym on|off] [--ev-ranks D]
 //!               [--dense-den N] [--tile-kb N]
 //!               [--skip on|off] [--skip-witness 0|1|2] [--skip-order 0|1]
 //!               [--budget S] [--max-entries N] [--out FILE] [--tag NAME]
@@ -31,7 +31,6 @@ use crypto_lib::cryptanalysis::hky_fp_tower::{count_monomials, HkyLimits, HkyRin
 use crypto_lib::cryptanalysis::hky_fp_tower_fast::swap_first_two_blocks;
 use crypto_lib::cryptanalysis::hky_coef::Elem;
 use crypto_lib::cryptanalysis::hky_fp_tower_fast2::{closure_fast2, Fast2Options};
-use crypto_lib::cryptanalysis::hky_fp_tower_sym3::{closure_sym3, Sym3Mode, Sym3Options};
 use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 use serde_json::{json, Value};
@@ -330,9 +329,6 @@ struct Args {
     seed: Option<u64>,
     d: Option<u32>,
     verify: bool,
-    /// `--verify random[:r]`: the randomised closedness check with `r`
-    /// combinations (default 2); 0 is the exact check.
-    verify_random: u32,
     /// Engine tuning that changes no result (storage form of a row:
     /// dense when `nnz * dense_den > span`; sweep tile bytes / 1024).
     /// 0 keeps the engine's default.
@@ -364,7 +360,6 @@ fn parse() -> Args {
         seed: None,
         d: None,
         verify: true,
-        verify_random: 0,
         dense_den: 0,
         tile_kb: 0,
         sym: true,
@@ -394,14 +389,10 @@ fn parse() -> Args {
             "--D" => a.d = Some(v.parse().unwrap()),
             "--dense-den" => a.dense_den = v.parse().unwrap(),
             "--tile-kb" => a.tile_kb = v.parse().unwrap(),
-            "--verify" => {
-                a.verify = v == "on" || v.starts_with("random");
-                a.verify_random = if v == "random" {
-                    2
-                } else {
-                    v.strip_prefix("random:").map_or(0, |n| n.parse().unwrap())
-                };
-            }
+            // upstream's `Fast2Options` has no randomised closedness
+            // check, so `--verify` is on or off (see the engine's
+            // `verify_closed`).
+            "--verify" => a.verify = v == "on",
             "--sym" => a.sym = v == "on",
             "--engine" => a.engine = v,
             "--ev-ranks" => a.ev_ranks = Some(v.parse().unwrap()),
@@ -746,60 +737,16 @@ fn main() {
             budget: Duration::from_secs(args.budget),
             ..HkyLimits::default()
         };
-        if args.engine == "sym3" || args.engine == "sym3naive" {
-            assert_eq!(m, 3, "the S_3 prototype engine needs m = 3");
-            let mode = if args.engine == "sym3naive" {
-                Sym3Mode::NaiveTrivial
-            } else {
-                Sym3Mode::Full
-            };
-            let s3opts = Sym3Options {
-                mode,
-                verify: args.verify,
-            };
-            let tc = Instant::now();
-            let s3 = closure_sym3(&ring, &[g.clone()], d, k, &s3opts);
-            let closure_s = tc.elapsed().as_secs_f64();
-            rec["D"] = json!(d);
-            rec["columns"] = json!(count_monomials(nt, 0, d) as u64);
-            rec["closure"] = json!({
-                "engine": args.engine,
-                "cols": s3.cols,
-                "profile": s3.dims,
-                "rank": s3.dims.last().copied(),
-                "contains_one": s3.contains_one,
-                "block_cols": s3.block_cols,
-                "block_rank": s3.block_rank,
-                "muladds": s3.muladds,
-                "products": s3.products,
-                "inserted": s3.inserted,
-                "verify_products": s3.verify_products,
-                "verify_nonzero": s3.verify_nonzero,
-                "simd": s3.simd,
-                "seconds": closure_s,
-            });
-            if args.verify && !s3.contains_one {
-                assert_eq!(s3.verify_nonzero, 0, "sym3 closedness check failed");
-            }
-            eprintln!(
-                "sym3({}) D={d}: profile={:?} one={} block_rank={:?} verify_nonzero={} {:.1}s",
-                args.engine, s3.dims, s3.contains_one, s3.block_rank, s3.verify_nonzero, closure_s
-            );
-            rec["wall_s"] = json!(started.elapsed().as_secs_f64());
-            rec["maxrss_mb"] = json!(status_kb("VmHWM:").map(|kb| kb / 1024));
-            let line = rec.to_string();
-            println!("{line}");
-            if let Some(o) = &args.out {
-                let mut f = std::fs::OpenOptions::new().create(true).append(true).open(o).expect("--out");
-                writeln!(f, "{line}").unwrap();
-            }
-            return;
-        }
+        assert!(
+            args.engine == "fast2",
+            "the only engine in this extract is fast2 (the S_3 isotypic \
+             prototype `hky_fp_tower_sym3` is not part of the refreshed \
+             upstream extract)"
+        );
         let dflt = Fast2Options::default();
         let opts = Fast2Options {
             symmetry: if args.sym { swap_first_two_blocks(k, m) } else { None },
             verify_closed: args.verify,
-            verify_random: args.verify_random,
             dense_den: if args.dense_den > 0 { args.dense_den } else { dflt.dense_den },
             sweep_tile_bytes: if args.tile_kb > 0 { args.tile_kb << 10 } else { dflt.sweep_tile_bytes },
             elem: args.elem,
@@ -822,7 +769,6 @@ fn main() {
             "censored": cl.censored,
             "closed": low_profile_ok,
             "verify_closed": args.verify && !cl.contains_one && low_profile_ok,
-            "verify_random": args.verify_random,
             "dense_den": opts.dense_den,
             "sweep_tile_bytes": opts.sweep_tile_bytes,
             "verify_products": st.verify_products,
