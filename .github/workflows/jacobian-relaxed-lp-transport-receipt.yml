@@ -1,0 +1,87 @@
+name: Jacobian relaxed LP transport receipt
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-relaxed-lp-transport-receipt.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.1
+      - name: Exact relaxed LP transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-relaxed-lp"
+          mkdir -p "$out"
+          cd docs/session-logs
+          src=2026-12-19-jacobian-relaxed-root-transport.rs
+          test "$(git hash-object "$src")" = 0ce8b540270aee158b53b3cd54c56bd6f82d9cdc
+          test "$(git hash-object 2026-12-19-jacobian-spectral-rounding.rs)" = bc7853732ed34ebf7d3b8d271622bbb249799492
+          test "$(git hash-object 2026-12-18-jacobian-exact-feasibility-kernel.rs)" = 0a747e96888806b81562fbba94c8f6538e7f8750
+          test "$(git hash-object 2026-12-18-jacobian-discriminant-coverage.txt)" = 8cc993ce2c351463618fc3d8b29c4f59a0851bdd
+          test "$(git hash-object 2026-12-18-jacobian-dyadic-table.rs)" = 5d972d3ee64c2118588e251039ee52439113afd0
+          test "$(git hash-object 2026-12-17-jacobian-two-pair-filter.rs)" = 3e66b47f72d8d2d480a822b5a49765dbfef76a27
+          echo 'f0bef32a46e15cc0e5e4561f3eea90a15798c9eb13ddc7aec7bf0843348f888c  2026-12-18-jacobian-dyadic-table.txt' | sha256sum -c -
+          git rev-parse HEAD > "$out/head.txt"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          dpkg-query -W libgmp10 libgmp-dev > "$out/gmp.txt"
+
+          lp=2026-12-19-jacobian-relaxed-lp-transport.rs
+          original=2026-12-18-jacobian-sparse-root-transport.rs
+          test "$(git hash-object "$lp")" = 491e37f3a5bc2de9d3ecac46a0fbf14c318d1dc0
+          test "$(git hash-object "$original")" = 4ae6673a8914d59fd82648d523f9d9b0c000d00b
+          compile() {
+            local label="$1"; shift
+            local status=0
+            timeout 120s rustc +1.85.1 --edition=2021 -O "$@" > "$out/$label.stdout" 2> "$out/$label.stderr" || status=$?
+            echo "$status" > "$out/$label.status"
+            cat "$out/$label.stderr"
+            test "$status" = 0
+          }
+          compile build-tests --test "$lp" -o "$RUNNER_TEMP/lp-tests"
+          status=0
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/lp-tests" --test-threads=1 --nocapture) > "$out/tests.stdout" 2> "$out/tests.stderr" || status=$?
+          echo "$status" > "$out/tests.status"
+          cat "$out/tests.stdout" "$out/tests.stderr"
+          test "$status" = 0
+          grep -F '2 passed; 0 failed; 0 ignored' "$out/tests.stdout"
+          compile build-lp "$lp" -o "$RUNNER_TEMP/relaxed-lp"
+          compile build-relaxed "$src" -o "$RUNNER_TEMP/relaxed-root"
+          compile build-original "$original" -o "$RUNNER_TEMP/original-root"
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/original-root" export) > "$out/original.root" 2> "$out/original-export.stderr"
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/relaxed-root" export) > "$out/relaxed.root" 2> "$out/relaxed-export.stderr"
+          echo 'a16aa8956a163d8dda88c806809deba49e11cd12bcb16ea09f4f988743f735f0  original.root' > "$out/root.sha256"
+          echo '13f443bc4785041cd577630c82732a6cca1fc5796ed581f15c99356568ef5669  relaxed.root' >> "$out/root.sha256"
+          (cd "$out"; sha256sum -c root.sha256)
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/relaxed-root" verify) < "$out/relaxed.root" 2> "$out/relaxed-verify.stderr"
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/original-root" verify) < "$out/original.root" 2> "$out/original-verify.stderr"
+          sed -n '2,59812p' "$out/original.root" > "$RUNNER_TEMP/original-prefix"
+          sed -n '2,59812p' "$out/relaxed.root" > "$RUNNER_TEMP/relaxed-prefix"
+          cmp "$RUNNER_TEMP/original-prefix" "$RUNNER_TEMP/relaxed-prefix"
+          test "$(wc -l < "$RUNNER_TEMP/original-prefix")" = 59811
+          sha256sum "$RUNNER_TEMP/original-prefix" "$RUNNER_TEMP/relaxed-prefix" | tee "$out/prefix.sha256"
+          echo PREFIX_59811_BYTE_EQUAL | tee "$out/prefix.status"
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/relaxed-lp" export "$out/relaxed.root") > "$out/relaxed.lp" 2> "$out/lp-export.stderr"
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/relaxed-lp" verify "$out/relaxed.root" "$out/relaxed.lp") 2> "$out/lp-verify.stderr"
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/relaxed-lp" export "$out/relaxed.root") > "$RUNNER_TEMP/repeat.lp" 2> "$out/lp-repeat.stderr"
+          cmp "$out/relaxed.lp" "$RUNNER_TEMP/repeat.lp"
+          cat "$out/"*.stderr | grep -E 'TRANSPORT_OK' | tee "$out/replay-summary.txt"
+          sha256sum "$out/relaxed.lp" | tee "$out/lp.sha256"
+          wc -c "$out/relaxed.lp" | tee "$out/lp.bytes"
+      - name: Preserve replay evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          retention-days: 7
+          name: jacobian-relaxed-lp-transport-receipt
+          path: ${{ runner.temp }}/jacobian-relaxed-lp/

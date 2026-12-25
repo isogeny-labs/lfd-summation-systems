@@ -53,11 +53,11 @@ for N12-N49.
 | Title | Last fall degrees of elliptic curve summation systems: machine-checked bounds and exact values |
 | Authors (in order, UTF-8) | Adam Buran <adam@isogenylabs.io> |
 | Affiliation / contact (on page 1) | adam@isogenylabs.io (a contact address; page 1 has no affiliation line, which the archive does not require when a contact address is given) |
-| Abstract | paste `eprint-abstract.txt` (2101 chars; `$…$` math renders with MathJax) |
+| Abstract | paste `eprint-abstract.txt` (2243 chars; `$…$` math renders with MathJax) |
 | Category | Attacks and cryptanalysis |
 | Keywords | last fall degree, index calculus, summation polynomials, elliptic curve discrete logarithm, Lean (96 characters; see the note below) |
 | Publication information | Published nowhere else (the author confirms; this sheet does not attest it) |
-| Content | `../curve-lfd-bounds.pdf` (74 pages, A4; revised candidate, author review pending) |
+| Content | `../curve-lfd-bounds.pdf` (77 pages, A4; revised candidate, author review pending) |
 | Additional notes (public) | empty for a first version; on a revision, what changed |
 | Message to editors (private) | empty unless something needs explaining |
 | License | CC BY (form option `CC BY: Creative Commons Attribution`), the licence of `paper/` in this repository (CC BY 4.0, `../../LICENSE-CC-BY-4.0.txt`); the author confirms, and checks it against any later venue's copyright agreement |
@@ -150,7 +150,7 @@ appendices, and moved the not-certified larger split-cell readings into a
 compact table. No theorem, lemma, definition, proposition, conjecture body,
 proof, table value, figure, label, citation or evidence label changed, and
 every numeric value of the previous version is preserved somewhere in the
-text. The manuscript is now 59 pages (previously 60). The abstract and the
+text. Limitations gains a paragraph saying what the m>=4 data do and do not show: every exact cell with m>=4 but one is forced, the exception (4,4) lands on the onset bound, so no computed cell with m>=4 shows the degree above the onset, and the cell that would test it needs about 440 GB. Future directions gains the Lean path for the new theorem. The manuscript is now 59 pages (previously 60). The abstract and the
 "Use of AI tools" paragraph are byte-identical to the previous version.
 
 Revision of 20 November 2026, discrete-logarithm consequence (abstract
@@ -292,6 +292,27 @@ audited declarations, 3005 sweep systems) against the digests below. This is
 a build, layout and consistency check, not the author's final publication
 review, and it does not resolve M1.
 
+**Selector bound beyond two summands, and six-summand closures, 19
+December 2026 (PR #696).** Two additions. (1) Section 4.3 gains Theorem
+"Selector bound for every number of summands" (written proof):
+LFD <= (m-1)k + min(k,m-1) + 1 = min(mk+1, (m-1)k+m) for the direct
+m-summand presentation, under the hypothesis that no fibre of the generator
+vanishes identically. At m=2 it restates the kernel-checked k+2; for
+k <= m-1 it is the chain bound mk+1; for k >= m it is smaller by k+1-m and
+is the first bound here that improves on mk+1 at any number of summands.
+Its two checked steps are recorded in `../../experiments/selector-msummands/`:
+no fibre identically zero and at most 3 roots on 36 instances (m=2..6,
+k=2..5), and LFD = d+1 exactly for one-block systems of chain degree d.
+The bound is not formalized; the manuscript says so and records the Lean
+path. (2) First certified closures with six summands: LFD = 13 at
+(m,k)=(6,2) on six prime instances, agreeing with the value that
+Table 10 previously carried from the generator degree and `thm:allm`
+alone. The msummands figure and its guard now cover m=3..6. No existing
+bound, numeric value, theorem statement or evidence label changed; the
+abstract is byte-identical, so the claim mapping in `../proof-status.json`
+is unchanged. The manuscript is now 76 A4 pages. Same toolchain, no Type 3
+fonts, build gate clean. Digests and page count below updated.
+
 **Significance pass of 19 December 2026 (PR #695).** Prose only, no new
 result. The introduction gains a "Why this matters" paragraph stating the
 assumption the published cost estimates rest on, the verdict, and the
@@ -372,17 +393,78 @@ openers varied, filler removed, the introduction's ECDLP sentence given
 the hypotheses $t\ne0$ and $p>2^{k+1}$ that its evidence carries. Every
 label, reference, citation, maths fragment, number and theorem statement
 was checked mechanically to be unchanged; the abstract is byte-identical.
-Same toolchain as the preceding build; digests and page count below
-updated.
+Same toolchain as the preceding build.
+
+**Revision of 20 December 2026: M1 decided as option (b).** The owner chose
+option (b) of must-fix item M1 in the pre-submission review of 1 December.
+The split `(m,k)=(5,3)` cell is no longer reported as an exact 8. It is
+reported as `LFD >= 8`, certified by independently replayed degree-7
+exclusions, with `LFD <= 8` as a corroboration: that upper half rests on one
+F4 engine trace-replayed in the same source, not on an independently written
+implementation, and the repository's completion record keeps the degree-8
+obligation open. The blanket claim that all LFD intervals are singletons is
+withdrawn for that cell, Tables 7 and 9 carry the new reading, and the
+limitations say so. S12 is applied with it: the preregistered study in the
+other repository is no longer presented as independent at that cell, because
+its reading comes from the degree at which F4 ends and its F4 modes include
+the same source as our trace-replay witness.
+
+The abstract makes no claim about that cell and is byte-identical, so the
+claim mapping in `../proof-status.json` is unchanged. The manuscript is now
+77 pages; the digests below are of this revision. Items **S10** and **S11**
+remain open author decisions and are not applied.
+
+*Font note, recorded because it nearly shipped.* The first rebuild on this
+host embedded **Type 3 bitmap** fonts, because the Type 1 outlines for the
+`T1` encoding were missing: the text layer then lost every `fi`/`fl`
+ligature (100 occurrences extracted as `certi`, `nd`, `eld` and so on) and
+the file was 277 KB smaller. Installing `cm-super` and rebuilding restored
+the same **Type 1** subsets as the 19 December build (`SNYQVZ+SFRM1728`,
+`TGOMFO+SFRM1200`, …), with Unicode maps. The committed PDF is that second
+build: ligature loss 0, floor brackets and `≠` extracting correctly, and a
+word-stream diff against the 19 December PDF showing only this revision's
+own text and the table reflow it causes. A Type 3 PDF would have been a poor
+submission file; anyone rebuilding this manuscript should check `pdffonts`
+output before trusting the result.
+
+**Revision of 20 December 2026: S10 and S11 applied — the abstract changes.**
+The owner decided both on 20 December, with the review's own suggested
+wording.
+
+*S10.* The abstract said `LFD <= 7` at `k = 14` rests "on a degree lift with a
+written proof". The body says it also rests on an uncertified input: the lift
+needs `W` inside `V_6(14)`, which holds only if the degree-6 engine adds
+nothing but admissible products, and neither property is certified. It now
+reads "resting on a degree lift (written proof) of an input space whose
+derivation is not certified".
+
+*S11.* The abstract said "For the ECDLP this bounds the cost of these attacks
+from below", which reads as a lower bound on the attack. It now bounds "from
+below the cost of the Macaulay-matrix step of these attacks", and the
+abstract adds the body's own disclaimer, "We prove no lower bound on the
+total cost of a discrete logarithm." The claim's label in
+`../proof-status.json` becomes "written proof (degree bound) under a
+column-count cost convention", because cost there is the column count of the
+full Macaulay matrix at the solving degree — a convention, not a theorem
+about every F4 or MutantXL schedule.
+
+**The abstract therefore changed**, for the first time since 24 November: it
+is now 2243 characters, up from 2,101. `eprint-abstract.txt` was regenerated
+with the same transform `scripts/check_publication_artifacts.py` applies when
+it compares the two, and that comparison passes. No other claim moved; no
+`abstract_claims` entry was added or removed. With M1 settled on 19–20
+December, **no item of the pre-submission review is left open to the author**
+except the ePrint form confirmations (M2).
 
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `a75ce431d7c7f1106b0dce9bca59d34cdb7fae1652bb770b319689cab1bc7947` |
-| `paper/curve-lfd-bounds.tex` | `1169a60b8ba9e0ea7005bdef9a600535ee5e30a3c7e8475c8631806956a87352` |
-| `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `ea051cdd2141c242c17c4761b69071f63c0e465aaf749e8b390f4ecb58e6f124` |
+| `paper/curve-lfd-bounds.pdf` | `e1ffb88b4a5aabfb79bebd766b883f425ea8d3d00bba7ce5988540bb7b94ca21` |
+| `paper/curve-lfd-bounds.tex` | `2fddcf19069724fc1311e22f20e01edf53f821c86a49bc8531f06768d7dc17c8` |
+| `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `7c7e3930a61fd8a2752e6373f2e00d41acdf9089dec4ee0722cbc498d8af2e56` |
 
-The digests of the preceding builds were `6f2ecfd2…f23b` (PDF) and
-`8ec136df…22c93` (source) for PR #686 of 17 December, and `a9540a3e…ca3f`
+The digests of the preceding builds were `1d4cb569…aa2c7` (PDF) and
+`cb176bac…1863bc` (source) for the 19 December background expansion,
+`6f2ecfd2…f23b` and `8ec136df…22c93` for PR #686 of 17 December, and `a9540a3e…ca3f`
 and `7d7ae463…8f3e` for PR #621 of 12 December; the abstract digest is
 unchanged throughout.
 

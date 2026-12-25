@@ -1,0 +1,53 @@
+name: Jacobian normalized local geometry frozen controls
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-normalized-local-geometry-receipt.yml'
+permissions:
+  contents: read
+jobs:
+  local_geometry:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.1
+      - name: Frozen normalized local geometry checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-normalized-local-geometry"
+          mkdir -p "$out"
+          src=docs/session-logs/2026-12-13-jacobian-normalized-local-geometry-check.rs
+          expected=6885a2dc4e5b851b4559f5afd436fbcc73c857cb
+          git rev-parse HEAD > "$out/head.txt"
+          git hash-object "$src" | tee "$out/source-blob.txt"
+          test "$(git hash-object "$src")" = "$expected"
+          test "$(git rev-parse "HEAD:$src")" = "$expected"
+          sha256sum "$src" > "$out/source.sha256"
+          rustc +1.85.1 --version --verbose | tee "$out/toolchain.txt"
+          status=0
+          timeout 120s rustc +1.85.1 --edition=2021 --test "$src" -o "$RUNNER_TEMP/jacobian-local-check" > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$RUNNER_TEMP/jacobian-local-check" > "$out/binary.sha256"
+          status=0
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/jacobian-local-check" --test-threads=1) > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          sha256sum -c "$out/source.sha256"
+          test "$status" = 0
+          grep -F '3 passed; 0 failed; 0 ignored' "$out/run.log"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          retention-days: 7
+          name: jacobian-normalized-local-geometry-receipt
+          path: ${{ runner.temp }}/jacobian-normalized-local-geometry/

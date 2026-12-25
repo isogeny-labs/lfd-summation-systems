@@ -52,17 +52,19 @@ curves at every depth $k\ge2$. Exact computation certifies
 $\mathrm{LFD}=4$ for $k\le5$ and $5$ for $6\le k\le9$ on random instances,
 and $6$ for $10\le k\le13$ on a unit instance over $\mathbb{F}_{65537}$; at
 $k=14$ we certify $\mathrm{LFD}\ge7$, with $\mathrm{LFD}\le7$ resting on a
-degree lift with a written proof. These values match the corrected
+degree lift (written proof) of an input space whose derivation is not
+certified. These values match the corrected
 breakpoints of Petit, Kosters and Messeng and the law
 $\mathrm{LFD}(k)=\lfloor(k+14)/4\rfloor$, fitted on $k\le13$. A written
 proof shows that the LFD of unit-ideal instances with $t\ne0$, which equals
 their solving degree, is unbounded in $k$ when $p>2^{k+1}$. The degree
 therefore grows with the factor base, though slowly. For the ECDLP this
-bounds the cost of these attacks from below: in the two-summand relation
-search of Petit, Kosters and Messeng, the attempts that find no relation
-each cost a Macaulay-matrix solver an amount exponential in $k$, so
-complexity estimates that assume a bounded solver degree understate the
-cost of the relation search by a factor exponential in $k$. For the direct
+bounds from below the cost of the Macaulay-matrix step of these attacks: in
+the two-summand relation search of Petit, Kosters and Messeng, the attempts
+that find no relation each cost a Macaulay-matrix solver an amount
+exponential in $k$, so complexity estimates that assume a bounded solver
+degree understate the cost of the relation search by a factor exponential in
+$k$. We prove no lower bound on the total cost of a discrete logarithm. For the direct
 presentation with $m\ge3$ summands, a written proof with a kernel-checked
 core gives $\mathrm{LFD}\ge m\min(k,m-1)+1$ under explicit nondegeneracy
 conditions, and a two-summand slice extends the unbounded growth to
@@ -1372,7 +1374,76 @@ covers every coset base. That extension is not formalized. A numerical
 test of the statement on $149{,}122$ systems is described in
 Appendix~\ref{app:checks}.
 
-At $k=2$ the bound is attained: $\lfd=4$ exactly when $3t^2+a\ne0$ and $3$
+\paragraph{Beyond two summands.} The construction is not special to two
+summands. Selecting on the first $m-1$ blocks instead of the first costs
+$(m-1)k$, and what is left is again one fibre in one block.
+
+\begin{theorem}[Selector bound for every number of summands; written proof]\label{thm:selectorm}
+Let $K$ be a field of characteristic other than two containing a primitive
+$2^k$-th root of unity, let $m\ge2$, $k\ge1$ and $a,b,t\in K$ with
+$4a^3+27b^2\ne0$, and let $g=\NF(S_{m+1}(x_1,\ldots,x_m,t))$ be the direct
+presentation's generator. Suppose that for every
+$\alpha\in\mu_{2^k}^{m-1}$ the fibre $g(\alpha,\cdot)$ does not vanish
+identically on $\mu_{2^k}$. Then
+\[
+ \lfd(G_{m,k}\cup\{g\})\;\le\;(m-1)k+\min(k,m-1)+1
+ \;=\;\min\bigl(mk+1,\ (m-1)k+m\bigr).
+\]
+\end{theorem}
+
+At $m=2$ the fibre hypothesis is automatic, by the discriminant identity in
+the proof of Theorem~\ref{thm:selector}, and the bound is $k+2$: the
+theorem restates Theorem~\ref{thm:selector}. For $k\le m-1$ it is the chain
+bound $mk+1$ of Theorem~\ref{thm:chain}, which the forced cells of
+Section~\ref{sec:msummands} attain. For $k\ge m$ it is smaller by $k+1-m$,
+so it is the first bound of this paper that improves on $mk+1$ at any
+number of summands.
+
+\begin{proof}[Proof sketch]
+Follow the proof of Theorem~\ref{thm:selector}, selecting on the first
+$m-1$ blocks. For $\alpha=(\alpha_1,\ldots,\alpha_{m-1})\in\mu_{2^k}^{m-1}$
+the product $E_\alpha=E_{\alpha_1}\cdots E_{\alpha_{m-1}}$ has degree
+$(m-1)k$ and is the indicator of $\alpha$ on the grid. The fibre
+$g(\alpha,\cdot)$ has degree at most $2^{m-1}$ in the last coordinate,
+because $S_{m+1}$ has degree $2^{m-1}$ in each variable, so it has at most
+$2^{m-1}$ roots in $\mu_{2^k}$ and, by hypothesis, is not identically
+zero. The Lagrange interpolant on those roots has degree below $2^{m-1}$.
+An exponent below $2^{m-1}$ has at most $m-1$ binary digits equal to $1$,
+so the chain normal form of that interpolant has degree at most $m-1$, and
+at most $k$ because the block has $k$ variables. Let $\Pi$ send $h$ to
+$\sum_\alpha E_\alpha\cdot\lambda_\alpha(h)$. Then $\Pi$ is linear, vanishes
+on the ideal, and its values have degree at most
+$(m-1)k+\min(k,m-1)$. As before, $1-\Pi(1)$ and the differences
+$x\,\Pi(h)-\Pi(xh)$ are each one variable times a row of that degree, hence
+derived one degree higher, and an induction on derivations gives
+$I\cap M_{\le D}\subset V_D$ at $D=(m-1)k+\min(k,m-1)+1$. The step that
+closes each fibre is the one-block statement that a chain system whose
+generator has chain degree $d$ has $\lfd\le d+1$.
+\end{proof}
+
+Two parts of this are checked rather than proved here. The degree
+$2^{m-1}$ of $S_{m+1}$ in each variable is the same written step that
+Theorem~\ref{thm:allm} leaves outside the kernel for $m\ge4$. The fibre hypothesis is proved only at $m=2$. On $36$ instances with $m=2,\ldots,6$ and $k=2,\ldots,5$ no fibre is identically zero, and the largest number of roots in $\mu_{2^k}$ of any fibre is $3$, far below the bound $2^{m-1}$. Because the failure mode of such a hypothesis is degeneracy rather than chance, it is also searched on the degenerate loci: $t=0$, which this theorem does not exclude, targets of order two, the curves with $j=0$ and $j=1728$, and the carry-exceptional locus $c_3=0$ of Theorem~\ref{thm:allm}. No fibre vanishes in any of those $54$ cases either (\code{experiments/\allowbreak{}selector-msummands/}). The one-block
+statement was measured on random generators of every ordinary degree up to
+$8$ at $k=8$, where $\lfd=d+1$ exactly in each case. Every exact value in
+this paper satisfies the bound, and it is attained on the five forced cells
+of Table~\ref{tab:msum} with $k\le m-1$.
+
+The bound as a whole is not formalized, but its degree input is. The step
+that replaces the interpolation degree $1$ of the two-summand proof by
+$\min(k,m-1)$ is the statement that the chain monomial of an exponent below
+$2^d$ has total degree at most $\min(k,d)$, and that is kernel-checked in
+\code{ChainMonomialDegree.lean}
+(\code{chainMonomial\allowbreak\textunderscore totalDegree\allowbreak\textunderscore le}; only
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}). At $d=1$ it
+is the bound the two-summand development already uses. What remains is to
+carry the selector, the fibre and the interpolation of
+Theorem~\ref{thm:selector} from two blocks to $m$, and to take the degree
+of $S_{m+1}$ as a hypothesis in the manner of \code{CarryAllM}.
+Section~\ref{sec:future} records this.
+
+At $k=2$ the two-summand bound is attained: $\lfd=4$ exactly when
+$3t^2+a\ne0$ and $3$
 otherwise on all $132{,}303$ systems. For unit ideals with $3t^2+a\ne0$ the
 value $4$ at $k=2$ is kernel-checked. For $k\ge3$ no computed system
 attains it (Table~\ref{tab:profile}), so we do not claim that it is sharp.
@@ -1649,16 +1720,20 @@ Frozen track & Cells & Systems & $\ffd$ & $\lfd$\\
 \midrule
 Curve sweep, prime and binary & 21 & $3{,}015^{*}$ & $1$--$4^{\dagger}$ & $0$--$5$\\
 Fixed six-coordinate $S_3$, binary & 6 & $1{,}977$ & $2$--$3$ & $2$--$4$\\
-Split prime protocol & 17 & $26$ & $4$ & $6$--$8$\\
+Split prime protocol & 17 & $26$ & $4$ & $6$--$8^{\ddagger}$\\
 \bottomrule
 \end{tabular}
-\caption{Certified finite FFD/LFD grid. All LFD intervals are singletons.
+\caption{Certified finite FFD/LFD grid. Every LFD interval is a singleton
+except the split $m=5$, $k=3$ cell, which is open above.
 $^{*}$The sweep has $3{,}005$ distinct systems; ten occur in both a binary
 and a Koblitz cell. $^{\dagger}$FFD is undefined for 64 distinct
 constant-input systems (65 cell assignments) under the stated convention.
-The split track includes two $m=5$, $k=3$ instances whose degree-$8$
-upper bounds use source-bound exact F4 trace replay. Per-cell histograms,
-input hashes, and audit receipts are in
+$^{\ddagger}$At $m=5$, $k=3$ the two instances have $\lfd\ge8$ certified; the
+matching upper bound $\lfd\le8$ comes from one F4 engine, trace-replayed in
+the same source, so it is a corroboration and not a certificate of this
+paper. The repository's completion record keeps that obligation open
+(\code{experiments/\allowbreak{}lfd-completion-20261118/}). Per-cell
+histograms, input hashes, and audit receipts are in
 \code{experiments/ffd-lfd-grid-20261124/}.}
 \label{tab:ffdlfdgrid}
 \end{table}
@@ -2393,9 +2468,14 @@ $S_3(x_1,x_2,u_1)$, $S_3(u_j,x_{j+2},u_{j+1})$, $S_3(u_{m-2},x_m,t)$. We
 computed its LFD on unit instances with the batched closure engine of
 the three-summand sweep, on a monomial space with several free auxiliaries
 (Table~\ref{tab:splitm}). An entry is the least $D$ with $1\in V_D$, every
-smaller closure verified closed without $1$. At $(m,k)=(5,3)$, the
-degree-$7$ exclusions were independently replayed. The degree-$8$ unit
-witnesses were replayed by the source-bound F4 trace path. The engine was
+smaller closure verified closed without $1$, except at $(m,k)=(5,3)$. There
+the degree-$7$ exclusions were independently replayed and certify
+$\lfd\ge8$, but the degree-$8$ unit witnesses were replayed only by the
+source-bound F4 trace path, that is by a second exact path through the same
+F4 source and not by an independently written implementation. We therefore
+report that cell as $\lfd\ge8$ with $\lfd\le8$ as a corroboration, and leave
+the degree-$8$ obligation open; the repository's completion record says the
+same (\code{experiments/\allowbreak{}lfd-completion-20261118/}). The engine was
 checked against twelve recorded three-summand cases (equal generators, value
 and quotient rank at every degree). It was also checked against five
 planted instances, where no closure through degree $7$ contains $1$. The
@@ -2410,25 +2490,34 @@ $m$ & $k=2$ & $k=3$ & $k=4$ & $k=5$ & $k=6$\\
 \midrule
 $3$ & $5$ \ ($63$) & $6$ \ ($51$) & $6$ \ ($27$) & $7$ \ ($2$) & $\ge7^{\dagger}$\\
 $4$ & $6$ \ ($6$) & $7$ \ ($6$) & $7$ \ ($2$) & $\ge7^{\dagger}$ & \\
-$5$ & $6$ \ ($6$) & $8$ \ ($2$) & $\ge8^{\dagger}$ & & \\
+$5$ & $6$ \ ($6$) & $\ge8^{\ddagger}$ \ ($2$) & $\ge8^{\dagger}$ & & \\
 $6$ & $7$ \ ($2$) & & & & \\
 \bottomrule
 \end{tabular}
 \caption{Exact values and lower bounds for the split presentation with $m$ summands
 and $m-2$ free auxiliaries on unit instances, with the number of instances
-in parentheses; every instance of a cell has the value shown. The
-three-summand cells at $k\le4$ are those of the seeded sweep. At $m=5$,
-$k=3$ two primes have independently replayed degree-$7$ exclusions and
-source-bound exact F4 trace replays placing $1$ in degree $8$; the original
-batched degree-$8$ closures did not finish. Entries marked $\dagger$ are
-readings of the engines of the other repository (next paragraph); our
-closures there stopped at a resource limit.}
+in parentheses; every instance of a cell with an exact entry has the value
+shown. The three-summand cells at $k\le4$ are those of the seeded sweep.
+Entries marked $\dagger$ are readings of the engines of the other repository
+(next paragraph); our closures there stopped at a resource limit.
+$^{\ddagger}$At $m=5$, $k=3$ we report $\lfd\ge8$, not an exact value. Both
+primes have independently replayed degree-$7$ exclusions, which certify the
+lower bound. The matching upper bound $\lfd\le8$ rests on one F4 engine,
+trace-replayed in the same source rather than by an independently written
+implementation, so by the labelling rule of Section~\ref{sec:certs} it is a
+corroboration; the original batched degree-$8$ closures did not finish, and
+the repository's completion record keeps the obligation open
+(\code{experiments/\allowbreak{}lfd-completion-20261118/}).}
 \label{tab:splitm}
 \end{table}
 
 A preregistered study in another repository measured the same cells
 with a closure engine and an F4 implementation written in Rust. These share
-no code with the engines of this paper. The study used coset bases
+no code with the engines of this paper, with one exception: at $m=5$, $k=3$
+its reading comes from the degree at which F4 ends, and its F4 modes include
+the same \code{f4\_fp\_tower} source from which our trace-replay witness is
+built. We therefore do not treat its $(5,3)$ reading as independent of our
+own upper bound. The study used coset bases
 $g\mu_{2^k}$ and random targets over $p=786433$ and $p=2013265921$, two
 draws per cell and prime. Its readings were the predictions of our runs.
 They equal the certified value in every cell of Table~\ref{tab:splitm} with
@@ -2436,8 +2525,9 @@ an exact entry, on different primes, curves and bases. Where both record
 them, the closure dimensions agree as well (at $m=4$, $k=4$: $38$, $530$
 and $3672$ at degrees $4$, $5$ and $6$). At $m=5$, $k=3$ it reads $8$, from
 a closure without $1$ through degree $7$ and the degree at which F4 ends.
-Its reading agrees with the exact value on our two instances over other
-primes.
+That reading matches our own bounds on two instances over other primes, but
+for the reason just given it corroborates the upper half rather than
+confirming it independently; the exclusion half is independent.
 
 % Later single-engine readings: isogeny-labs/crypto at commit 89a2a70, second-engine/records/hky_pod_runs_20261117/
 % RESULTS.md and LAUNCH.md ("m-sweep"), records results/prog_m6-T2.jsonl (m = 6, k = 2, 3),
@@ -2455,7 +2545,7 @@ next did not finish. This bounds the LFD only if the ideal is the unit
 ideal. The reading $7$ at $(6,2)$ is the certified value. The readings are
 nondecreasing in $m$ at $k=2$ ($6$, $6$, $7$, $8$, $8$ for $m=4,\ldots,8$).
 The summary also records value $8$ at $(5,3)$ ($226{,}325$ columns,
-consistent with our exact values on other instances). It records agreement
+consistent with the bounds we report there, which are not an exact value). It records agreement
 on the calibration cells $(4,2)$, $(4,3)$, $(5,2)$, for which no
 per-closure record is committed.
 
@@ -2720,7 +2810,7 @@ cases rest on few instances (sixteen with $2^{20}$ or $2^{21}$ grid points,
 four with $2^{24}$). Depths with more than $2^{24}$ grid points were not
 computed.
 
-\paragraph{Exact closures with four and five summands.}
+\paragraph{Exact closures with four, five and six summands.}
 A second, independent implementation builds the generators by evaluating
 $S_5$ and $S_6$ on the grid, validated against the existing three-summand
 generator. It runs the full closure with a certificate on six prime
@@ -2740,6 +2830,22 @@ scored set, ran before being recorded. Every prime instance with four or
 five summands has $\lfd=\deg g+1$ (empirical). For $k\ge m$ with $m\ge4$ the
 only exact values are at $m=4$, $k=4$.
 
+Six summands were added on 19 December 2026. At $(m,k)=(6,2)$ the same
+engine and certificate rule give $\lfd=13$ on six prime instances
+($p=97$, $193$, $257$, $449$, $641$, $7681$; two unit ideals and four
+proper, with $30$ to $361$ solutions), with $\deg g=12=mk$ and a single
+strict fall. These are the first certified closures of the direct
+presentation with more than five summands. The split presentation reaches
+six summands at the same depth in Table~\ref{tab:splitm}, on two instances
+whose containing closure is accepted on the engine's arithmetic without a
+separate verification pass. They agree with the value $13$ that
+Table~\ref{tab:msum} records for that cell from the generator degree and
+Theorem~\ref{thm:allm}, which until now was the only support for any
+six-summand entry. The value is forced, so the cell tests the
+implementation and the hypotheses rather than closure growth. Depth $3$
+with six summands needs the rank of a space with $2^{18}$ chain monomials
+and was not attempted.
+
 % Figure msummands: exact LFD and generator degree of every prime case with a certified value in
 % experiments/ic-bounds-msummands/records/P-m*.json (six instances per cell, m = 3, 4, 5, k = 2..4) and
 % experiments/ic-bounds-msummands/pod-records/*/out/GP-m*.json (m = 4, k = 4 and m = 5, k = 3, six instances each);
@@ -2747,7 +2853,7 @@ only exact values are at $m=4$, $k=4$.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.62\textwidth]{figures/msummands.pdf}
-\caption{Three, four and five summands: exact LFD (filled) against the
+\caption{Three to six summands: exact LFD (filled) against the
 chain degree of the normalized generator $g$, for the prime instances of
 the computation of Section~\ref{sec:msummands} (six per cell; cells with
 equal values are labelled together). Every certified value lies on
@@ -4005,6 +4111,26 @@ and need no isomorphism with the separate quadratic model. They do not
 formalize the arbitrary-field characteristic-zero growth statement or the
 all-curve target count of Corollary~\ref{cor:growthm}.
 
+\paragraph{What the $m\ge4$ data do and do not show.} For $m\ge4$ every
+cell with an exact value has $k\le m-1$ except one. In that range
+$\deg g=mk$, so Theorem~\ref{thm:allm}(1) forces $\lfd=mk+1$ and the cell
+tests the implementation and the hypotheses rather than how the closures
+grow. The one exception is $m=4$, $k=4$, where $\deg g=12<mk=16$ and the
+certified value is $13$. That value is exactly the onset bound
+$m(m-1)+1=13$ of Theorem~\ref{thm:allm}(2). So no computed cell with
+$m\ge4$ shows the last fall degree above the onset. Departure from the
+onset is seen only at three summands, where the value leaves $7$ at $k=6$
+and is at least $8$ at $k=7$. The growth of the degree with $k$ for
+$m\ge4$ therefore rests on Corollary~\ref{cor:growthm}, a written proof
+about unit-ideal instances, with no measured instance of it. The cell that
+would test it, $m=4$ at $k=5$, needs the rank of a space with $988{,}116$
+columns. A recalibration of the engine's cost model puts that at about
+$505$ gigabytes and $6\cdot10^{15}$ to $1.8\cdot10^{16}$ multiply-adds,
+above the memory of every machine available to us, so it was not run
+(\code{experiments/msum-growth/}). The six-summand cell added in
+Section~\ref{sec:msummands} is at $k=2$ and is forced, so it does not
+change this.
+
 \paragraph{More summands.} The split presentation beyond three summands
 (Table~\ref{tab:splitm}) rests on six instances per cell at
 $(m,k)=(4,2)$, $(4,3)$, $(5,2)$ and on two at $(3,5)$, $(4,4)$, $(6,2)$.
@@ -4014,9 +4140,16 @@ verification pass. The certified bound $\lfd\ge8$ at $k=6$ for three
 summands is one instance. The value $8$ on five instances, $\lfd\ge8$ at
 $k=7$ and the four-summand values at $k=4,5$ on U1, U2 come from one engine
 on one host, without certificates or replay.
-The two $(5,3)$ unit instances in Table~\ref{tab:splitm} have independently
-replayed degree-$7$ exclusions and source-bound degree-$8$ F4 trace replays.
-The latter share an implementation with their producer.
+The split $(m,k)=(5,3)$ cell of Table~\ref{tab:splitm} is reported as
+$\lfd\ge8$, not as an exact value, and its degree-$8$ obligation stays open.
+Both unit instances have independently replayed degree-$7$ exclusions, which
+certify the lower bound. The matching upper bound rests on source-bound
+degree-$8$ F4 trace replays, which share an implementation with their
+producer, so under the labelling rule of Section~\ref{sec:certs} it is a
+corroboration and not a certificate of this paper. The preregistered study
+of another repository reads $8$ there too, but from the same F4 source, so
+it does not make the upper half independent. What would close the cell is an
+independently written degree-$8$ check; it is listed in the next section.
 Theorem~\ref{thm:allm} is
 kernel-checked only for an arbitrary generator and, in part~(2), for $m=3$.
 For $m\ge4$ the degree bound on $S_{m+1}$, the grid step and the genericity
@@ -4055,6 +4188,24 @@ with slope $1/14$, and the measured profile with a slope near $\tfrac14$.
 Closing this gap requires a better account of how the closures grow. The
 main obstacles come first, then computations that could test the proposed
 explanations.
+
+\emph{Formalizing the selector bound for every $m$.}
+Theorem~\ref{thm:selectorm} is a written proof. Its Lean version means
+carrying the development of Theorem~\ref{thm:selector}
+(\code{SelectorBound}, \code{SelectorFibre}, \code{SelectorUnivariate} and
+the modules around them) from two blocks to $m$: the polynomial ring in
+$mk$ variables, a selector that is a product over $m-1$ blocks, a fibre of
+at most $2^{m-1}$ roots in place of two, and an interpolant of chain degree
+$\min(k,m-1)$ in place of $1$. Of the new ingredients the degree bound is done: the chain monomial of an
+exponent below $2^d$ has total degree at most $\min(k,d)$
+(\code{ChainMonomialDegree.lean}, kernel-checked), which is what replaces
+the interpolation degree $1$. Two inputs remain. The degree of
+$S_{m+1}$ in each variable is the written step that
+Theorem~\ref{thm:allm} already leaves outside the kernel for $m\ge4$; as
+there, it can enter as a hypothesis on an arbitrary generator. The fibre
+condition is proved here only at $m=2$, and a proof for every $m$, or an
+explicit exceptional locus, is open. Until both are settled the kernel
+statement would carry them as hypotheses.
 
 \emph{A genericity theorem.} For $k$ above a threshold, show that the
 row reduction of the degree-$D$ closure never pivots on a quantity that
