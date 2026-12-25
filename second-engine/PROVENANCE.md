@@ -100,6 +100,28 @@ Only the crate around the unchanged engine files is new:
    tests `elem_tests` compare the two widths (profiles, counts, exported bases,
    cross-width resume) and both against the reference on `p = 7681` and `p = 46337`.
 
+7. **The isotypic closure modules (2026-12-25, re-applied to the refreshed
+   engine).** `hky_fp_tower_sym3.rs` (the `S_3` prototype, branch
+   `claude/msum-engine-symm-20261219`) and `hky_fp_tower_symm.rs` (the generic
+   `S_m` engine, branch `claude/msum-mem-s4-20261219`) were written against the
+   November file and are brought onto upstream `d6b9ed2753` here. Both are
+   **additions**: they add rows to `cryptanalysis/mod.rs` and change no line of
+   the four engine files except one. That one line is the `#[cfg(test)]` gate on
+   `hky_fp_tower_fast::mul_tower_var_pub`, which upstream added so its own tests
+   could reach the private `mul_tower_var`; the gate is dropped here because the
+   symmetry modules need the normal form outside tests (the November extract had
+   instead widened `mul_tower_var` itself, a larger change). The modules import
+   it as `mul_tower_var_pub as mul_tower_var`, so their own bodies are unchanged.
+   `hky_fp_tower_symm.rs` also gained two read-only output fields (`row_words`,
+   `row_nnz`, a density census of the stored echelons taken after the run); no
+   arithmetic changed, and the recorded `S_3` cells reproduce bit-for-bit
+   (`records/hky_engine_sym3_20261219/README.md`,
+   `records/hky_engine_sym4_20261220/README.md` §6).
+   The linear-algebra helpers and the echelon types (`inverse`, `mat_inverse`,
+   `make_proj`, `image_basis`, `mat_vec`, `ERow`, `Ech`, `Ctx`) live in
+   `hky_fp_tower_sym3.rs` as `pub(in crate::cryptanalysis)` and are used, not
+   duplicated, by `hky_fp_tower_symm.rs`.
+
 Not extracted: the pilot's other modes (F4, `f4_fp_tower`, `sig_fp_tower`,
 `f4_tower_generic`, the field backends, the Dickson and isogeny towers, the
 controls and the `--wide` and `--aux-search` paths). The 2026-11-17 runs on

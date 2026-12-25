@@ -113,8 +113,11 @@ fn inv(a: u64, p: u64) -> u64 {
     r
 }
 
-/// [`mul_tower_var`] for the unit tests of `hky_fp_tower_fast2`.
-#[cfg(test)]
+/// [`mul_tower_var`] for the unit tests of `hky_fp_tower_fast2` and for the
+/// isotypic closure modules (`hky_fp_tower_sym3`, `hky_fp_tower_symm`).
+/// Upstream (crypto `d6b9ed2753`) gates this on `#[cfg(test)]`; the extract
+/// drops that gate so the symmetry modules can use it outside tests. See
+/// `../../PROVENANCE.md`.
 pub(super) fn mul_tower_var_pub(
     ring: &HkyRing,
     m: u64,
