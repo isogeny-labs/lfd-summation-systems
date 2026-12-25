@@ -7,6 +7,7 @@
 pub mod f4_fp_tower;
 pub mod fp_gemm;
 pub mod hky_closure_io;
+pub mod hky_coef;
 pub mod hky_fp_tower;
 pub mod hky_fp_tower_fast;
 pub mod hky_fp_tower_fast2;
