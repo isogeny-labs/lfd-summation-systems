@@ -45,9 +45,11 @@ jobs:
         run: |
           rustc --version
           python -m pytest -q experiments/lfd-completion-20261118/test_replay.py
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.90.0
       - name: ECC2K non-Galois sign-cover residue and arithmetic controls
         run: |
-          rustup toolchain install 1.90.0 --profile minimal --no-self-update
           RUSTUP_TOOLCHAIN=1.90.0 bash research/ecc2k130-nongalois-followup/sign-ramification-20261201/verify.sh "$RUNNER_TEMP/ecc2k130-sign-residue"
       - name: ECC2K S5 sign-lift replay (not a target cover verdict)
         timeout-minutes: 6
@@ -74,6 +76,9 @@ jobs:
       - name: ECC2K-130 short-transfer verifier qualification (not SVP replay)
         timeout-minutes: 6
         run: bash experiments/ecc2k130-weil-factor/short-transfer-search/verifier-candidate/qualify.sh
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.1
       - name: ECC2K-130 frozen theta projector replay (not Jacobian verdict)
         timeout-minutes: 6
         run: |
@@ -81,7 +86,6 @@ jobs:
           src=docs/session-logs/2026-12-01-jacobian-theta-projector-replay.rs
           test "$(git hash-object "$src")" = 38c2d06e047de14904818d33f51ac3171ffcc218
           sha256sum "$src"
-          rustup toolchain install 1.85.1 --profile minimal --no-self-update
           rustc +1.85.1 --version --verbose
           rustc +1.85.1 --edition=2021 -C opt-level=2 "$src" -o "$RUNNER_TEMP/jacobian-theta-replay"
           set +e
@@ -175,9 +179,11 @@ jobs:
           echo "cubic_cusp_exit=$status"
           test "$status" = 0
           grep -Fx 'PASS: frozen cubic cusp replay (not a genus-130 Jacobian verdict)' "$RUNNER_TEMP/jacobian-cubic-cusp.log"
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.90.0
       - name: ECC2K modified quintic exact Hasse-Witt rational-primary gate
         run: |
-          rustup toolchain install 1.90.0 --profile minimal --no-self-update
           src=research/ecc2k130-nongalois-followup/sign-quintic-hasse-witt-20261202/controls.rs
           sha256sum "$src"
           rustc +1.90.0 --edition=2021 -O -C overflow-checks=yes -D warnings --test "$src" -o "$RUNNER_TEMP/quintic-hasse-witt"
@@ -519,7 +525,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install pinned Rust compiler
-        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.1
       - name: Reproduce frozen arithmetic and bounded normalization candidates
         run: bash scripts/check_jacobian_orbit_jet_replay.sh "$RUNNER_TEMP/jacobian-orbit-jet"
       - name: Keep exact replay evidence

@@ -1,0 +1,70 @@
+name: Jacobian first pinned balanced completion V3
+on:
+  push:
+    branches:
+      - research/jacobian-e7-qualification-receipt-20261222
+    paths:
+      - '.github/workflows/jacobian-balanced-first-v3.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Pinned bounded Rust qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=$(mktemp -d "$RUNNER_TEMP/jacobian-balanced-v3.XXXXXXXX")
+          echo "BALANCED_OUT=$out" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$out/head.txt"
+          printf '%s\n' "$RUNNER_NAME" > "$out/runner.txt"
+          src=docs/session-logs/2026-12-24-jacobian-balanced-first-v3.rs
+          v2=docs/session-logs/2026-12-23-jacobian-balanced-first-v2.rs
+          v3proof=docs/session-logs/2026-12-24-jacobian-balanced-first-v3-proof.md
+          rejection=docs/session-logs/2026-12-24-jacobian-balanced-first-v2-spectral-rejection.md
+          csv=docs/session-logs/2026-12-22-jacobian-normalized-e7-supports.csv
+          proof=docs/session-logs/2026-12-22-jacobian-e7-scale-lift-audit.md
+          defect=docs/session-logs/2026-12-23-jacobian-balanced-first-v2-defect.md
+          test "$(git hash-object "$defect")" = 650337fc4c2826967395f30374b64ec75403ef06
+          test "$(git hash-object "$src")" = 5f8bdf304d18bb74c3e6209eb0359bac419b33da
+          test "$(git hash-object "$v2")" = ec5fa218734a02a6fc7af8ae726b461092524a30
+          test "$(git hash-object "$v3proof")" = 7694280b20b1dd26456d7585daf2c9f87612ae89
+          test "$(git hash-object "$rejection")" = e2675229d5dad60330506928395f5aa8a46bb5a6
+          test "$(git hash-object "$csv")" = 4ce349341310fc08bf00005c9bec0467d08f6307
+          test "$(git hash-object "$proof")" = 34736611ccc71d035bd26be4e477972a2922ec12
+          printf '%s  %s\n' a08c2fda7bc9a41e770b9378c3848c17ab37daac16d592e1c810f3eb5d8be099 "$csv" | sha256sum -c -
+          sha256sum "$src" "$v2" "$csv" "$proof" "$defect" "$v3proof" "$rejection" > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt" 2>&1
+          cat "$out/toolchain.txt"
+          status=0
+          (ulimit -v 524288; timeout 90s rustc +1.85.1 --edition=2021 --test -O "$src" -o "$out/balanced") > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$out/balanced" > "$out/binary.sha256"
+          status=0
+          (ulimit -v 524288; timeout 90s "$out/balanced" --test-threads=1 --nocapture) > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          sha256sum "$out/build.log" "$out/run.log" > "$out/logs.sha256"
+          test "$status" = 0
+          grep -F '3 passed; 0 failed; 0 ignored' "$out/run.log"
+          test "$(grep -Ec '(^|\.\.\. )terminal,v3,' "$out/run.log")" = 1
+          test "$(grep -Ec '(^|\.\.\. )terminal,(witness|exhausted_negative),' "$out/run.log")" = 1
+          grep -E '(^|\.\.\. )terminal,v3,scanned=424270,checks=[0-9]+,overlaps=[0-9]+,matches=[0-9]+,rejected=[0-9]+,positive=[0-9]+,undecided=[0-9]+,censors=0$' "$out/run.log"
+          sha256sum -c "$out/inputs.sha256"
+      - name: Preserve evidence including failures
+        if: always() && env.BALANCED_OUT != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-balanced-first-v3
+          path: |
+            ${{ env.BALANCED_OUT }}/*.txt
+            ${{ env.BALANCED_OUT }}/*.log
+            ${{ env.BALANCED_OUT }}/*.status
+            ${{ env.BALANCED_OUT }}/*.sha256
