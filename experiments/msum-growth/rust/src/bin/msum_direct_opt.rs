@@ -365,7 +365,7 @@ fn parse() -> Args {
         sym: true,
         engine: "fast2".into(),
         ev_ranks: None,
-        skip: false,
+        skip: true,
         skip_witness: 1,
         skip_order: 1,
         budget: 7200,
