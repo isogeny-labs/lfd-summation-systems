@@ -125,3 +125,24 @@ Unit + integration tests (idempotent matrix-unit relations, orbit
 lift/project round-trip, and `sym3` vs `fast2` profile/`contains_one`/verify on
 small cells): `cargo test --release` in `second-engine/engine`
 (`cryptanalysis::hky_fp_tower_sym3::tests`).
+
+---
+
+## 5. Reproduced on the refreshed engine extract (2026-12-25)
+
+`second-engine/engine` was refreshed from crypto `7014d5dd2a` to
+`d6b9ed2753`, and `hky_fp_tower_sym3.rs` was re-applied to the new file (one
+import line changed: the chain normal form now comes from upstream's
+`mul_tower_var_pub`). Both cells of §1 reproduce **exactly** — same profiles,
+same `contains_one`, same `block_rank` `2992, 5456, 2480` and `3635, 6649,
+3025` — and so does the generic `S_m` engine run at `m = 3`. The driver is
+`experiments/msum-growth/rust/src/bin/msum_sym_repro.rs` (new; `src/main.rs`
+is frozen by the n12-recursion custody record and `src/bin/msum_direct_opt.rs`
+was under repair elsewhere). Details, the four-summand cells and the port's
+cost assessment: `records/hky_engine_sym4_20261220/README.md` §6-§7.
+
+The §3 line "≈ 37 GB-order" for `m4 k5 D13` was superseded on 2026-12-20: the
+honest projection for the prototype as it stands is **≈ 164 GB**, because it
+stores echelon rows densely from the lead while the production engine is
+sparse with skipping. See `records/hky_engine_sym4_20261220/README.md` §3 and
+§6.5.

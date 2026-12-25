@@ -191,7 +191,9 @@ sit near the `N/|G|` heuristic (`triv 2992` vs `2730`, `std 5456` vs `5461`,
   structure; it is exact and makes no toy/scale claim beyond the instance run.
 - The prototype implements `S_3` only. `S_4` is specified in §2.2 but not
   coded; the branching is multiplicity-free so the same lift/project machinery
-  applies with five blocks and up to three copies.
+  applies with five blocks and up to three copies. (Coded since, 2026-12-20:
+  the generic `S_m` engine `hky_fp_tower_symm.rs`, through Gelfand-Tsetlin /
+  Young-Jucys-Murphy idempotents; `records/hky_engine_sym4_20261220/`.)
 - Memory factors are a dense-style model (`Σ block²`); the production engine is
   sparse with skipping, so the realised factor differs and must be measured.
   The copy-factor overhead `d_λ` in product formation is real and is why the

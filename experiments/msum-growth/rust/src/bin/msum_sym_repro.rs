@@ -508,7 +508,7 @@ fn main() {
             let sm = closure_symm(&ring, &[g], d, k, m, &SymmOptions { mode, verify });
             println!(
                 "{engine} m={m} k={k} D={d}: profile={:?} rank={:?} one={} names={:?} dims={:?} \
-                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} verify_nonzero={} {:.1}s",
+                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} products={} inserted={} muladds={} verify_nonzero={} {:.1}s",
                 sm.dims,
                 sm.dims.last().copied(),
                 sm.contains_one,
@@ -518,6 +518,9 @@ fn main() {
                 sm.block_rank,
                 sm.row_words,
                 sm.row_nnz,
+                sm.products,
+                sm.inserted,
+                sm.muladds,
                 sm.verify_nonzero,
                 tc.elapsed().as_secs_f64()
             );
