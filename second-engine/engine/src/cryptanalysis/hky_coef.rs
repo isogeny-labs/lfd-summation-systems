@@ -52,6 +52,9 @@
 //! `p² − 1` in place of `p²`; it is a deliberate miscomputation and the
 //! bound above still holds for it.
 
+use super::fp_gemm::{
+    add_f64_reduced_into_u64, cvt_u32_to_f64, pack_b_put_u32_row, reduce_f64_to_u32, GemmSimd,
+};
 use super::hky_fp_tower_fast::{axpy_dense as axpy_dense_u32, barrett, Simd};
 
 /// The largest `p` the 16-bit path is exact for: `p² ≤ 2³¹`.
@@ -121,6 +124,66 @@ pub(super) trait Coef:
     /// `acc[i] ← lazy(acc[i] + f·row[i])` for every `i`, vectorised.
     fn axpy_dense(simd: Simd, acc: &mut [Self::Acc], row: &[Self], f: Self::Acc, p2: Self::Acc);
 
+    /// `self as f64` (the value is below `p`, so exact).
+    fn to_f64(self) -> f64;
+
+    /// `dst[i] ← src[i] as f64` for every `i`, for the f64 GEMM cascade
+    /// (`fp_gemm`). The 32-bit path keeps upstream's vectorised
+    /// conversion; the 16-bit path widens term by term (the cascade is
+    /// bounded by the GEMM, not by this).
+    fn cvt_to_f64(simd: GemmSimd, src: &[Self], dst: &mut [f64]);
+
+    /// `dst[i] ← lazy(dst[i] + (c[i] mod p))` for the dense GEMM tiles of
+    /// the sweep (`fp_gemm`); `c[i]` is a non-negative integer below
+    /// `2⁵²`. The 32-bit path keeps upstream's kernel; the 16-bit path
+    /// adds term by term, exact because `dst[i] < p² ≤ 2³¹` and the
+    /// added residue is below `p`.
+    fn add_f64_reduced_into_acc(dst: &mut [Self::Acc], c: &[f64], p: u64, m: u64, p2: Self::Acc);
+
+    /// `dst[i] ← src[i] mod p`, returning how many are not zero: the way a
+    /// dense stored row is read off an f64 panel (`fp_gemm`). The default
+    /// is the scalar form; the 32-bit path overrides it with upstream's
+    /// kernel.
+    fn reduce_f64_into(_simd: GemmSimd, src: &[f64], dst: &mut [Self], p: u64, m: u64) -> u32 {
+        let mut nnz = 0u32;
+        for (d, &x) in dst.iter_mut().zip(src.iter()) {
+            let v = barrett(x as u64, p, m) as u32;
+            *d = Self::from_u32(v);
+            if v != 0 {
+                nnz += 1;
+            }
+        }
+        nnz
+    }
+
+    /// `fp_gemm::pack_b_put_u32_row` for a row of width `Self`: writes
+    /// `src` into row `kk` of a packed B panel at tile column `col_off`.
+    /// The default re-packs through [`Coef::cvt_to_f64`]; the 32-bit path
+    /// overrides it with upstream's kernel.
+    fn pack_b_put_row(
+        simd: GemmSimd,
+        b_pack: &mut [f64],
+        kc: usize,
+        nr: usize,
+        kk: usize,
+        col_off: usize,
+        src: &[Self],
+    ) {
+        if src.is_empty() {
+            return;
+        }
+        let end = col_off + src.len();
+        let mut c = col_off;
+        while c < end {
+            let p_idx = c / nr;
+            let in_p = c - p_idx * nr;
+            let take = (nr - in_p).min(end - c);
+            let dst = &mut b_pack[p_idx * kc * nr + kk * nr + in_p..][..take];
+            Self::cvt_to_f64(simd, &src[c - col_off..][..take], dst);
+            c += take;
+        }
+    }
+
     /// `a mod p` for `a < p²`; `m = ⌊2⁶⁴ / p⌋`.
     #[inline(always)]
     fn mod_p(a: Self::Acc, p: u64, m: u64) -> u64 {
@@ -172,6 +235,38 @@ impl Coef for u32 {
         // the kernel of the 32-bit engine, unchanged
         axpy_dense_u32(simd, acc, row, f, p2)
     }
+    #[inline(always)]
+    fn to_f64(self) -> f64 {
+        self as f64
+    }
+    #[inline(always)]
+    fn cvt_to_f64(simd: GemmSimd, src: &[u32], dst: &mut [f64]) {
+        // the kernel of the 32-bit engine, unchanged
+        cvt_u32_to_f64(simd, src, dst)
+    }
+    #[inline(always)]
+    fn add_f64_reduced_into_acc(dst: &mut [u64], c: &[f64], p: u64, m: u64, p2: u64) {
+        // the kernel of the 32-bit engine, unchanged
+        add_f64_reduced_into_u64(dst, c, p, m, p2)
+    }
+    #[inline(always)]
+    fn reduce_f64_into(simd: GemmSimd, src: &[f64], dst: &mut [u32], p: u64, m: u64) -> u32 {
+        // the kernel of the 32-bit engine, unchanged
+        reduce_f64_to_u32(simd, src, dst, p, m)
+    }
+    #[inline]
+    fn pack_b_put_row(
+        simd: GemmSimd,
+        b_pack: &mut [f64],
+        kc: usize,
+        nr: usize,
+        kk: usize,
+        col_off: usize,
+        src: &[u32],
+    ) {
+        // the kernel of the 32-bit engine, unchanged
+        pack_b_put_u32_row(simd, b_pack, kc, nr, kk, col_off, src)
+    }
 }
 
 impl Coef for u16 {
@@ -214,6 +309,26 @@ impl Coef for u16 {
     #[inline(always)]
     fn axpy_dense(simd: Simd, acc: &mut [u32], row: &[u16], f: u32, p2: u32) {
         axpy_dense_u16(simd, acc, row, f, p2)
+    }
+    #[inline(always)]
+    fn to_f64(self) -> f64 {
+        f64::from(self)
+    }
+    #[inline(always)]
+    fn cvt_to_f64(_simd: GemmSimd, src: &[u16], dst: &mut [f64]) {
+        for (d, &x) in dst.iter_mut().zip(src.iter()) {
+            *d = f64::from(x);
+        }
+    }
+    #[inline(always)]
+    fn add_f64_reduced_into_acc(dst: &mut [u32], c: &[f64], p: u64, m: u64, p2: u32) {
+        for (d, &x) in dst.iter_mut().zip(c.iter()) {
+            if x != 0.0 {
+                // d < p² ≤ 2³¹ and the residue is below p: no overflow
+                let t = *d + barrett(x as u64, p, m) as u32;
+                *d = if t >= p2 { t - p2 } else { t };
+            }
+        }
     }
 }
 
