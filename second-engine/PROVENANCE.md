@@ -3,7 +3,15 @@
 Everything in this directory was written in the repository `isogeny-labs/crypto`
 (branch `claude/lfd-ffd-paper-eprint-status-qq8fit`, PR #4735) and moved here on
 19 November 2026 by owner decision ("paper material only"). The source of every
-file is commit **`7014d5dd2a008f07132eaa1e916dce7f5f73f05c`** of that repository.
+file was commit **`7014d5dd2a008f07132eaa1e916dce7f5f73f05c`** of that repository.
+
+**Refreshed 20 December 2026.** Upstream had moved on by about 1,900 lines of
+`hky_fp_tower_fast2.rs`, and work here had been building on the stale copy, so
+part of the kernel pass merged in PR #693 duplicated code that already existed
+in crypto. The engine files now come from commit
+**`d6b9ed2753a6c2c62b525c3b5c0363703d9cce73`**. Everything else in this
+directory (the records, `lift/`, `paper.rs`, the pilot extract) is still from
+`7014d5dd2a` and is unchanged.
 
 ## The runs and the binaries that made them
 
@@ -20,10 +28,17 @@ not kept; the hashes above are the recorded ones.
 
 ## What was copied unchanged
 
-Byte-identical to commit `7014d5dd2a` (SHA-256 compared after the copy):
+Byte-identical to commit `d6b9ed2753a6` (SHA-256 compared after the copy, at the
+refresh commit `6266fab`, before the 16-bit path of item 6 is applied on top):
 
 - `engine/src/cryptanalysis/hky_fp_tower.rs`, `hky_fp_tower_fast.rs`,
-  `hky_fp_tower_fast2.rs`, `hky_closure_io.rs` (crypto `src/cryptanalysis/`);
+  `hky_fp_tower_fast2.rs`, `hky_closure_io.rs`, `fp_gemm.rs`
+  (crypto `src/cryptanalysis/`). `fp_gemm.rs` is new to the extract: the
+  refreshed `hky_fp_tower_fast2.rs` depends on it, and it has no other
+  crate-internal dependency.
+
+Byte-identical to commit `7014d5dd2a` (SHA-256 compared after the copy):
+
 - `engine/examples/pkm_tower_paper/paper.rs` (crypto `examples/pkm_tower_paper/`);
 - `records/hky_paper_runs_20261118/tools/hky_basis_check.rs`, `hky_paper_instance.rs`;
 - `lift/` (crypto `tools/hky_lift/`: sources, `Cargo.toml`, `Cargo.lock`, `scripts/`).
@@ -83,8 +98,9 @@ Only the crate around the unchanged engine files is new:
 5. **`engine/gate/extract_gate.sh`** (new): the gate of the extract; it calls the
    record's own `gate/run_gate.sh` and `gate/ckpt_test.sh` unchanged.
 
-6. **The 16-bit element path (2026-12-19, branch `claude/msum-engine-elem16`).** The
-   first change to the engine files themselves since the extract. `hky_coef.rs` (new)
+6. **The 16-bit element path** (first written 2026-12-19 against `7014d5dd2a`,
+   re-applied 2026-12-25 to the refreshed `d6b9ed2753a6` files). The only change to
+   the engine files themselves; upstream has no 16-bit path. `hky_coef.rs` (new)
    defines the trait `Coef` (a coefficient width with its accumulator type: `u32`/`u64`,
    the engine as it was; `u16`/`u32` for `p ≤ 46340`, exact because `2p² ≤ 2³²` keeps
    the lazy reduction below `p²` in `u32`; the argument is in that file's module
@@ -99,6 +115,15 @@ Only the crate around the unchanged engine files is new:
    arithmetic as before (`<u32 as Coef>::axpy_dense` is the old `axpy_dense`); the unit
    tests `elem_tests` compare the two widths (profiles, counts, exported bases,
    cross-width resume) and both against the reference on `p = 7681` and `p = 46337`.
+   Two points for a reviewer, both commented in `hky_coef.rs`. `fp_gemm` works in
+   `f64` and serves both widths unchanged, but its *conversion* kernels are
+   `u32`-shaped and AVX-512; `Coef` gained four methods for them, the `u32` impl
+   delegating to upstream's kernels verbatim and the `u16` impl using scalar loops,
+   so the 16-bit path does identical arithmetic but loses the vectorised conversion
+   around the GEMM. And the sweep's tile budget now reads `sweep_tile_bytes` in
+   bytes of the accumulator in use (`C::ACC_BYTES`) instead of a hardcoded 8; the
+   tiles partition the epoch columns and `Plan` fixes the ops, so nothing counted
+   changes, which the width-equality of every counter confirms.
 
 Not extracted: the pilot's other modes (F4, `f4_fp_tower`, `sig_fp_tower`,
 `f4_tower_generic`, the field backends, the Dickson and isogeny towers, the
@@ -108,6 +133,13 @@ scale g), so their generator is not in the extract; their engine
 (`hky_fp_tower_fast.rs`, `--engine hky2` in `paper.rs`) is.
 
 ## Engine source between the runs and `7014d5dd2a`
+
+(The refresh to `d6b9ed2753a6` is later than everything in this section; it
+changes the reduction schedule, so the counters of a run made with the refreshed
+engine are not comparable with the ones below. The reproduced *profiles* are:
+`experiments/msum-growth/records/extract-refresh-20261220/` records both
+certified cells under the refreshed engine, profiles exact and the closedness
+check clean, with the new counters.)
 
 - From `43d5c40d1f` (J4s) to `7014d5dd2a`: `#[cfg_attr(…, allow(dead_code))]` on two
   SIMD variants (a merge of crypto `main`, `73566fe220`), `rustfmt` (`eda588ab34`) and
