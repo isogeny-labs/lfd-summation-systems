@@ -19,18 +19,43 @@ lines.
   open draft PR already covers. State the choice in one line and start; ask
   only for decisions the brief marks as the owner's.
 
-### First step of every task: record it in `docs/ACTIVE.md` and open a draft PR
+### First step of every task: record it, open a draft PR, then claim it
 
-Owner instruction, 2026-11-16. Before any other work on a task, every
-session, skill and agent, in every runtime, does these steps first:
+Owner instruction, 2026-11-16; the claim step added 2026-12-26. Before any
+other work on a task, every session, skill and agent, in every runtime, does
+these steps first:
 
 1. Fetch the default branch and create the task branch.
 2. Add one line for the task under "Active items" in `docs/ACTIVE.md`:
    `- [ ] <task> (<runtime>, started <YYYY-MM-DD>, branch <branch>)`. If the
    task is already listed, mark that line in progress instead.
 3. Commit that change alone, push, and open a **draft** PR named after the
-   task. Its body says what will be done and how it will be checked. Add
-   `PR #<n>` to the line in the next commit.
+   task. Its body says what will be done and how it will be checked, and
+   contains `<!-- goal-task:<task-id> -->`. Add `PR #<n>` to the line in the
+   next commit.
+4. **Claim the task before doing any of the work**:
+
+   ```sh
+   python3 tools/goal_tasks.py next                 # live claims and open PRs
+   python3 tools/goal_tasks.py claim <id> --pr <n>  # after the draft PR exists
+   ```
+
+   Only `claimed` or `resume` permits starting. If another branch wins the
+   race, leave your PR as a tracking-only draft, close it with the winner
+   linked, and select again. Never force or delete another branch's claim;
+   elapsed time never authorises a takeover.
+
+   Why this exists: on 2026-12-26 two sessions each followed steps 1-3
+   correctly and still rewrote the same engine loop in parallel (PR #721 and
+   PR #725). Merging the second on top of the first left `main` unable to
+   parse until PR #727. Recording a task does not reserve it; claiming does.
+
+   A claim is an annotated tag under `refs/tags/goal-claims/<task-id>`, and
+   the task id is a hash of the line's title, so **do not retitle a claimed
+   line** — rewrite it only when finishing, after releasing. When the work is
+   done and the PR is ready for review, run
+   `python3 tools/goal_tasks.py release <id>`; an open PR continues to
+   reserve the task either way.
 
 The draft PR is the tracking record: push to it as the work goes and keep
 the line current. When the work is finished and checked, tick the line
