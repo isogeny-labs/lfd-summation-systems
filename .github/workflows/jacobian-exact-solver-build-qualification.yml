@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   build-qualification:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -50,7 +50,7 @@ jobs:
           # Retry 50499269270: noble-updates Boost package returned HTTP 404.
           # Explicit noble base Boost version, same MPFR pin; no unpinned fallback.
           apt-cache policy libmpfr-dev libboost1.83-dev > "$out/dependency-policy.txt"
-          stage dependencies-install 45 sudo apt-get install -y --no-install-recommends libmpfr-dev=4.2.1-1build1.1 libboost1.83-dev=1.83.0-2.1ubuntu3
+          stage dependencies-install 45 sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends libmpfr-dev=4.2.1-1build1.1 libboost1.83-dev=1.83.0-2.1ubuntu3
           dpkg-query -W libmpfr-dev libboost1.83-dev libgmp-dev zlib1g-dev > "$out/dependencies-installed.txt"
           cat "$out/dependencies-installed.txt"
           pin soplex 13e2ab2467e0016d02116802ac4dc7a89560dbc1
@@ -92,5 +92,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
+          retention-days: 7
           name: jacobian-exact-solver-build-qualification
           path: ${{ runner.temp }}/jacobian-exact-build/
