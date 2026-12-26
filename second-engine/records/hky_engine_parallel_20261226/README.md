@@ -1,5 +1,35 @@
 # Parallelising the isotypic closure engine — what it buys, and its ceiling
 
+> **Superseded in part, 2026-12-26.** The implementation this record
+> measures — parallelism over blocks, one worker per irrep — is **not the
+> engine in the tree**. PR #721 (`claude/msum-symm-skip-par-20261226`) was
+> developed concurrently and unknown to this work, landed first, and goes
+> further: it parallelises the product formation as well, which §3 below
+> identifies as the sequential remainder, and adds the witness spaces,
+> batching and `parreduce` that §5 lists as untouched. When PR #725 was
+> merged on top of it with an administrator bypass, git auto-merged the two
+> rewrites of the same loop into a file that did not parse, and `main` was
+> briefly broken; the engine source was then restored to #721's.
+>
+> What still holds, and why it is kept:
+>
+> - **§7's `m4 k4 D13` closure is a fact about the cell**: it closes, with
+>   the profile, rank, `block_cols` and `(dim)` identity exact against
+>   `fast2` and the combinatorial census. The 3,680.8 s and 378 MB were
+>   measured with the superseded engine, so treat them as an upper bound on
+>   time for a four-summand closure, not as the current engine's figures.
+> - **§7.1's correction is independent of either engine.** `fast2` was not
+>   touched by #721 or #725; its clean 1,258.0 s against
+>   `hky_engine_sym4_20261220/` §6.6's contended 3,303 s stands, and so does
+>   the conclusion that the speed gap was understated.
+> - **§1's failed premise stands as a warning** about the branching, whoever
+>   writes the parallel schedule.
+>
+> §3's and §4's thread-scaling tables describe code no longer present and
+> should not be quoted for the current engine. Re-measure against
+> `hky_engine_symm_parreduce_20261226/`.
+
+
 Date 2026-12-26. Engine `src/cryptanalysis/hky_fp_tower_symm.rs`
 (`closure_symm`), option `SymmOptions::threads`. This is the lever
 `records/hky_engine_sparse_skip_20261226/` §6 left first in the queue: the
