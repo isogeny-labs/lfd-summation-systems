@@ -1,0 +1,24 @@
+m = 2: c_2 = -2*t^2 -2*a
+        note:  -2*(t^2+a)
+        c_2(0,0,1) = -2, kappa_2 = -2, match = True, primes agree = True
+        check (a,b,t)=(3,2,8): agrees
+        check (a,b,t)=(10,7,6): agrees
+m = 3: c_3 = -40*t^3 -24*ta -48*b
+        note:  -8*(5t^3+3at+6b)
+        c_3(0,0,1) = -40, kappa_3 = -40, match = True, primes agree = True
+        check (a,b,t)=(3,2,8): agrees
+        check (a,b,t)=(10,7,6): agrees
+m = 4: c_4 = -752*t^4 -1344*t^2a +192*tb +48*a^2
+        note:  -16*(47t^4+84at^2-12bt-3a^2)
+        c_4(0,0,1) = -752, kappa_4 = -752, match = True, primes agree = True
+        check (a,b,t)=(3,2,8): agrees
+        check (a,b,t)=(10,7,6): agrees
+m = 5: c_5 = -190336*t^5 +46720*t^3a -197760*t^2b -40704*ta^2 -7296*ab
+        note:  -128*(1487t^5-365at^3+1545bt^2+318a^2t+57ab)
+        c_5(0,0,1) = -190336, kappa_5 = -190336, match = True, primes agree = True
+        check (a,b,t)=(3,2,8): agrees
+        check (a,b,t)=(10,7,6): agrees
+instance U1: c_4 = 431449230 (note 431449230), agrees = True, nonzero = True
+instance U2: c_4 = 430513295 (note 430513295), agrees = True, nonzero = True
+instance P-m4k3-p193: c_4 = 164 (note 164), agrees = True, nonzero = True
+kappa_1..8 (partition formula): {'kappa_1': -1, 'kappa_2': -2, 'kappa_3': -40, 'kappa_4': -752, 'kappa_5': -190336, 'kappa_6': 255410944, 'kappa_7': -1638966823936, 'kappa_8': 37420631410321408}

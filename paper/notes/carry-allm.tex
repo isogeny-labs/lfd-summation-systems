@@ -409,9 +409,18 @@ above $\deg g$.
 \paragraph{Coefficients.} The values in this paragraph are
 \emph{computed}, not proved: $c_4$, $c_5$ and $c_6(0,0,1)$ are results of
 exact modular interpolation. The producer's program was a scratch C program
-that was not committed (the repository forbids new Python, and this computation is a
-check, not a result); in proof-carrying-claim terms its outputs alone would be
-unverified assertions. They were reproduced by the independent review
+that was not committed; in proof-carrying-claim terms its outputs alone would be
+unverified assertions. They are now also reproduced by a committed,
+deterministic script,
+\code{experiments/onset-coefficients/onset\_coefficients.py}, which evaluates
+$S_{m+1}$ by the \emph{formalized} recursion instead: the Sylvester-determinant
+definition \code{Summation.S} of the Lean modules, row and column layout
+included, which the pinned Mathlib forced in place of a resultant. It returns
+exactly the closed forms of $c_2,\ldots,c_5$ below over both $\F_{2^{61}-1}$
+and $\F_{2^{31}-1}$, with two check points per $m$ outside the solve set, and
+the recorded four-summand instances U1, U2 and \code{P-m4k3-p193} to their
+recorded values. So the determinant of the formalization and the resultant of
+this note agree on these coefficients, sign and normalization included. They were reproduced by the independent review
 (2026-11-20) with two independent implementations of the recursion over
 $\F_{2^{61}-1}$ (Sylvester determinants by Gaussian elimination, and the
 norm formula $\Res=b_2^{\,n}A(\theta_1)A(\theta_2)$), which agree at three random
