@@ -1,0 +1,27 @@
+# LFD-ECC2K130-JACOBIAN — fourth normalized support, exact written obstruction
+
+2026-12-24 UTC. A new actual frozen support is conditionally excluded, rather than another hypothetical threshold improvement. This is a written certificate applying the already published fourth-moment bound, not a panel execution or independent scientific review.
+
+## Custody and scope
+Live main b071f987cd338c90c9c701252dc6d975cdb9532a, root AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615 and goal_brief 3a3e94b050f1960a7ea721aea729f582f8885dfd read; docs and session-logs AGENTS returned 404. #165/#168/#173 merged, #700 review-held, #709 matching open draft 41fe4719bae5024b2d0f880c4481314db886af62 at start, ACTIVE-only claim ddee8d896c4adeefd6e12c662f997865beed6f7c. Workspace #876 draft ae79e5a77d59a8ff74bd13aa5d48ca90c01b131f. Dedicated KB/atlas tools not exposed; exact research-kb search returned empty; historical workspace survey f333372088d5594863730105a074b84431d4ebb9 read, not current standing. Public search returned adjacent lab material, no new applicable result. Local git ls-remote could not resolve github.com, rustc/cargo/gh not on PATH; connected isolated branch used, no local worktree. V3 51576308242 job 159407061196 queued, zero artifacts. No duplicate dispatch, no scientific computation or RNG, no change to frozen source/workflows.
+
+Source: frozen normalized CSV blob 4ce349341310fc08bf00005c9bec0467d08f6307, fourth line fetched at the claim commit. Prior fourth-moment proof 611e90cf838f697cf917d8360922ddce54adf450, panel d3a96d9501a912e03956893d4886054c53c12729, overlay 45908a9f966584fd08cc2a84d70aa7cfe2ceb186, entropy proof 802525a2dc59423e0bd35dc63892c58d73946a74. Row 4 is support,2,41,84,9:19:23:37:74:103:128, distinct from rows 1–3. Use the already accepted normalized CSV custody; do not claim independent normalization or root qualification here.
+
+## Exact certificate
+For R=(9,19,23,37,74,103,128), write F=sum(X^r-X^-r) in the integral cyclic group ring of order 131 and h=F^2. For nonzero indices use min(t,131-t) after reduction. The following complete list of 21 unordered pairs, ordered by the first root and then increasing second root, contributes +2 to each sum representative and -2 to each difference representative (and equally at their negatives).
+
+| r | sum representatives | difference representatives |
+|---|---|---|
+|9|28,32,46,48,19,6|10,14,28,65,37,12|
+|19|42,56,38,9,16|4,18,55,47,22|
+|23|60,34,5,20|14,51,51,26|
+|37|20,9,34|37,65,40|
+|74|46,60|29,54|
+|103|31|25|
+
+Diagonal representatives in root order: 18,38,46,57,17,56,6. Each adds +1. h0=-14. All seven representatives are distinct and nonzero, no opposite roots. Base squared sum over 65 reps before collisions is 7+42*4=175. Five duplicate sums (46,20,9,34,60) add 40; four duplicate differences (14,65,37,51) add 32; opposite contribution at 28 subtracts 8. Diagonal at 46 meets +4 (adds 8), at 6,56,38 meets +2 (adds 12), at 18 meets -2 (subtracts 4). No other overlaps. Thus 175+40+32-8+16=255. Independent presentation of the same hand table: frequencies h=+5,+4,+3,+2,+1,0,-1,-2,-4 are respectively 1,4,3,7,2,32,1,11,4. They sum to 65; weighted sum =7, weighted square sum=255. Including the negative indices and h0 gives M=196+510=706 (2 mod 8); h sums to zero. These two reductions are same-coordinator checks, not independent review.
+
+Under the inherited integral positive Gram hypotheses at d=3, T=393/2, L^2>=41203561/(2M), N<=B^65 with B=(T^2-L^2)/4225. For this exact support M=706 gives B<9/4: T^2-4225*(9/4)=29106 and 29106*1412=41097672<41203561. If L>=T, positivity already fails. Otherwise N<(9/4)^65<2^78 because 9^5=59049<65536=4^5*64. The inherited (3,7) collision/valuation lower bound N>=ell*131^7>2^106 contradicts this, with over 28 bits of separation in these strict bounds. This uses the stronger branch norm premise, unlike the first three integrality-only support exclusions; the simple norm>=1 cutoff does not reject M=706. Do not transfer it to unqualified branches. Dilation permutes h; therefore this covers all 130 signed lifts of row 4, conditional on the existing lift certificate.
+
+## Disposition and next
+Four of 317 normalized rows / 520 of 41,210 signed lifts now have explicit written conditional cuts (three integrality-only and one inherited-norm); no solver-certified or measured panel exclusions. 426/585 conditional branches, 159 unresolved, 94 relaxed histograms unchanged. Matched controls: h sum, parity, both square reductions, strict rational bound, positive-vs-L>=T split, and weaker norm premise insufficient. Original panel must classify row 4 as inherited_norm (not norm1); subsequent overlays must report it in the existing baseline, not an incremental gain. Any disagreement is a discrepancy to investigate, not a reason to relabel output. No new Rust execution; frozen 317-row panel remains uncompiled/unexecuted. Next terminal V3 receipt with strict margin check, then unchanged original panel/overlays with row-4 cross-check under Rust 1.85.1, 512 MiB/90s and authorized self-hosted one-thread limits. No new dispatch while queued. Independent review, general realization, labeled-lift/ICU/exact-reader/root/VIPR gates, official workspace index regeneration and aggregate CI remain open. GPT-6.2, exact served build/effort/session/cap unknown; one coordinator, zero delegates/new jobs, no effort override. Run hash not recomputed. Keep draft, release bounded writer, no merge.

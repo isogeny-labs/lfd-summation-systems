@@ -1,0 +1,64 @@
+name: Jacobian normalized e7 frozen qualification
+on:
+  push:
+    branches:
+      - research/jacobian-moment-offset-20261220
+    paths:
+      - '.github/workflows/jacobian-normalized-e7-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Bounded frozen replay and separate receipt readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=$(mktemp -d "$RUNNER_TEMP/jacobian-e7.XXXXXXXX")
+          echo "E7_OUT=$out" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$out/head.txt"
+          git rev-parse HEAD
+          printf '%s\n' "$RUNNER_NAME" > "$out/runner.txt"
+          test "$(git hash-object 'docs/session-logs/2026-12-21-jacobian-normalized-e7.rs')" = 'bac6cc13a00a5cbe57ea6f817d88675cca1da6c5'
+          test "$(git hash-object 'docs/session-logs/2026-12-20-jacobian-normalized-support-recovery.md')" = '566b56530e08096b95e2db362ccb69eba73b5b0b'
+          test "$(git hash-object 'docs/session-logs/2026-12-20-jacobian-unsaturated-histogram-receipt.md')" = 'ef28dee21425b80abff434bd5a53b7f2fb5877d4'
+          test "$(git hash-object 'docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt')" = '8cc993ce2c351463618fc3d8b29c4f59a0851bdd'
+          test "$(git hash-object 'docs/session-logs/2026-12-21-jacobian-normalized-e7-readback.rs')" = '7cd4d740ba777502273629530d71add5a90249c5'
+          sha256sum docs/session-logs/2026-12-21-jacobian-normalized-e7.rs docs/session-logs/2026-12-20-jacobian-normalized-support-recovery.md docs/session-logs/2026-12-20-jacobian-unsaturated-histogram-receipt.md docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt docs/session-logs/2026-12-21-jacobian-normalized-e7-readback.rs > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt" 2>&1
+          cat "$out/toolchain.txt"
+          src=docs/session-logs/2026-12-21-jacobian-normalized-e7.rs
+          readback=docs/session-logs/2026-12-21-jacobian-normalized-e7-readback.rs
+          for arm in frozen readback; do
+            if test "$arm" = frozen; then file="$src"; else file="$readback"; fi
+            status=0
+            (ulimit -v 524288; timeout 90s rustc +1.85.1 --edition=2021 --test -O "$file" -o "$out/$arm") > "$out/$arm.build.log" 2>&1 || status=$?
+            echo "$status" > "$out/$arm.build.status"
+            cat "$out/$arm.build.log"
+            test "$status" = 0
+            sha256sum "$out/$arm" > "$out/$arm.binary.sha256"
+            export JACOBIAN_E7_LOG="$out/frozen.run.log"
+            status=0
+            (ulimit -v 524288; timeout 90s "$out/$arm" --test-threads=1 --nocapture) > "$out/$arm.run.log" 2>&1 || status=$?
+            echo "$status" > "$out/$arm.run.status"
+            cat "$out/$arm.run.log"
+            sha256sum "$out/$arm.build.log" "$out/$arm.run.log" > "$out/$arm.logs.sha256"
+            test "$status" = 0
+            grep -F '2 passed; 0 failed; 0 ignored' "$out/$arm.run.log"
+          done
+          sha256sum -c "$out/inputs.sha256"
+      - name: Preserve evidence including failures
+        if: always() && env.E7_OUT != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-normalized-e7-qualification
+          path: |
+            ${{ env.E7_OUT }}/*.txt
+            ${{ env.E7_OUT }}/*.log
+            ${{ env.E7_OUT }}/*.status
+            ${{ env.E7_OUT }}/*.sha256
