@@ -90,8 +90,23 @@
 //! space and collapses far below `V`.
 //!
 //! Exact, single pass, no skipping, no interreduction: a pilot instrument.
-//! It is a **memory** construction; no sparse or skip path is implemented, so
-//! no speed claim is made for it.
+//! It is a **memory** construction; no sparse path is implemented, so no
+//! speed claim is made for it against the split engine.
+//!
+//! ## Parallelism
+//!
+//! The closure loop is parallel in both of its stages, and the schedule --
+//! which products are formed, and the order in which rows meet the echelons
+//! -- is the single-threaded one, whatever the thread count and whatever
+//! `SymmOptions::batch` is (`symm_schedule_does_not_depend_on_the_thread_count`
+//! pins `products`, `inserted` and `muladds`). A batch of queue items has its
+//! copies, products and projections formed by rayon into per-worker buffers
+//! (none of that reads a mutable echelon); its rows are then inserted in
+//! queue order, one serial chain per block, the chains running in parallel
+//! because rows for different blocks commute exactly. The ceiling is
+//! therefore the widest block's share of the reduction work, not the thread
+//! count: on a shared 4-vCPU host, `m = 4, k = 3, D = 13` runs 3.0 s -> 0.8 s
+//! but `m = 3, k = 6, D = 7` only 117.5 s -> 93.8 s.
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
@@ -1054,8 +1069,8 @@ fn closure_symm_in_pool(
     // Batched, and parallel in the two pure stages. A queue item's copies
     // (`row_copies`) read one echelon row that was frozen when it was
     // inserted -- `Ech::insert` only pushes, nothing interreduces -- and
-    // product formation and `project` read no echelon at all. Only
-    // `insert_row` touches the echelons and the queue. So a batch's products
+    // product formation and `project` read no echelon at all. Only the
+    // insertion touches the echelons and the queue. So a batch's products
     // are formed and projected in parallel into per-worker buffers; the rows
     // are then inserted **in queue order**, one serial chain per block, the
     // chains in parallel (`insert_batch` -- rows for different blocks commute
