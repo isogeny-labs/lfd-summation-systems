@@ -133,3 +133,66 @@ cd experiments/msum-growth/rust && cargo build --release
 `--threads N` (1 = sequential, 0 = rayon default). Note that `/usr/bin/time`
 is not installed in this container; the driver prints its own wall time and
 peak RSS.
+
+## 7. `m4 k4 D13` closes — and a correction that reverses its headline
+
+`records/hky_engine_sym4_20261220/` §6.6 recorded this cell as **killed at a
+5,400 s cap, incomplete**, with the isotypic engine single-threaded. It now
+closes. It is the first four-summand cell beyond the trivial `m4 k3 D13` this
+engine has ever closed.
+
+| engine | threads | wall | peak RSS |
+|:--|--:|--:|--:|
+| `symm` | 4 | **3,680.8 s** | **378 MB** |
+| `fast2` split (rayon) | 4 | **1,258.0 s** | 2,718 MB |
+
+Both runs had the host to themselves, one after the other.
+
+The closure agrees with the definitional engine on every independent check:
+
+- `profile = [1, 17, 137, 697, 2517, 6885, 14893, 26333, 39203, 50643, 58651,
+  63019, 64839, 65399]`, which is digit for digit the profile §6.6 recorded
+  for `fast2`, and the one `fast2` reproduced here;
+- `rank = 65,399`, `contains_one = true`;
+- `block_cols = block_rank = [3855, 9154, 5430, 7134, 1820]`, exactly the
+  `m4 k4 D13` row of the exact census in `hky_engine_sym4_20261220/` §2, which
+  was computed combinatorially and never from a run;
+- the `(dim)` identity: `3855 + 3·9154 + 2·5430 + 3·7134 + 1820 = 65,399`.
+
+### 7.1 The correction
+
+**§6.6's `fast2` figure of 3,303 s is inflated by contention.** That record
+says plainly that its two engines shared the host — "`symm` ran about half the
+run alongside `fast2`" — and warns its time column is not a fair comparison.
+Measured alone, `fast2` closes this cell in **1,258.0 s**: §6.6 overstates it
+by **2.63×**.
+
+So the honest comparison is not the favourable one. With four threads the
+isotypic engine is **2.93× slower** than the production engine on this cell,
+at **0.139×** its peak memory. §6.6's conclusion — that compute, not memory,
+is the binding constraint — is not softened by this round. It is **confirmed,
+and was understated**: the real speed gap at `m4 k4 D13` is wider than the
+contended numbers suggested, and parallelism has already been spent.
+
+Anyone quoting a speed comparison from §6.6 should use 1,258.0 s instead.
+
+### 7.2 What the memory number is worth
+
+The `378 MB` is the first **measured** four-summand memory figure for this
+engine; everything before it was a projection from the `Σ col² · 4 B` model
+that `hky_engine_sparse_skip_20261226/` §5 showed to be loose by 5.0× where it
+could be checked.
+
+Two things it does not settle. The cell is **saturated** (`1 ∈ V`): its rows
+are 96 % dense (`row_nnz/row_words = 0.961`) and only **49 of 27,393** were
+stored sparse, so the hybrid store of the previous round contributes almost
+nothing here and the measured ratio is the isotypic representation's alone. A
+proper closure at four summands may behave differently in both directions.
+
+And applying the measured `0.139` to the production engine's projected 505 GB
+for `m4 k5 D13` gives about **70 GB** — against §6.5's model-based 164 GB, and
+under the 256 GB ceiling. That is a **one-point extrapolation across a change
+of `k`**, from a saturated cell to one that may not be, and it is recorded as
+an extrapolation, not a projection to plan on. The memory case for the
+four-summand target cell now has a measurement behind it for the first time;
+the compute case is worse than it looked.
