@@ -145,3 +145,122 @@ was stopped, so it is reported as **not attempted to completion**, not as a
 pass. The closedness evidence for the skip is therefore the unit-test cells
 plus the equality of the profile, rank and per-block ranks at `m 3 k 6 D 7`,
 which is a proper closure (rank well below the column count).
+
+## 6. Reconciliation with PR #720, 2026-12-26
+
+PR #720 (`second-engine/records/hky_engine_sparse_skip_20261226/`) landed on
+`main` the same day as this work and, independently, gave the same engine its
+own lead-cover skip. The two were reconciled onto **this** one when `main` was
+merged into the branch of PRs #721/#723. What follows is what that cost.
+
+### 6.1 Why this implementation was kept
+
+#720's rule is `source 1` alone: covers minted from the raw projections of
+formed products, read once when a queue item is served, no witness source and
+no fault injection. That is a strict subset of the rule proved here — the same
+source 1 (§1), plus the witness source of `PROOF.md` §2.3 and the three
+negative controls 6/7/8. Keeping the subset would have dropped the only source
+that actually bites on these cells (§3) and the only proof document. So the
+reconciled engine runs this implementation, and #720's skip code is gone.
+
+The subset relation is not an argument from reading the code; it is measured.
+At `m 4 k 3 D 13` with `--skip on --skip-witness 0` — the engine restricted to
+#720's source — the reconciled engine records **2,320 covers and skips 0
+items**, which is exactly the census #720's own README §3 reports for that
+cell. With the witness pass on (the default, `--skip-witness 1`) the same cell
+skips 90 items.
+
+### 6.2 What was dropped, and why
+
+* **`SymmOptions::skip_order_desc: bool`** (#720). It is this branch's
+  `skip_order: u8` under another name: #720's `true` is `skip_order == 1`
+  (κ decreasing in the block-0 variable index), its `false` is
+  `skip_order == 0`. Two fields for one knob would have been two ways to
+  spell the same run. The driver flag `--skip-order` now accepts both
+  spellings — `desc`/`asc` from #720 and `1`/`0` from here — and they were
+  checked to agree run for run (`desc` ≡ `1`: 12,102 products, 90 skipped;
+  `asc` ≡ `0`: 10,493 products, 799 skipped, at `m 4 k 3 D 13`).
+  `--skip-order-desc` is gone; nothing else took a flag away.
+* **`SymmClosure::served_items`** (#720). It is identically
+  `queued_items - skipped_items`, both of which this engine already counts,
+  so it was a third name for a difference of two. #720's test and the driver
+  now derive it; the driver still prints a `served=` field with the same
+  meaning.
+
+**Kept from #720 in full:** the hybrid sparse/dense row store (`RowStore`,
+`SymmOptions::store`, `Ech::new`/`new_dense`/`new_sparse`), the counters
+`sparse_rows`, `dense_rows` and `row_bytes`, the source-1 census counters
+`covers_set` and `cover_falls`, and the test `skip_reproduces_full_closure`
+(mapped onto `skip_order` and the derived `served`).
+
+`covers_set` counts source 1 only. With the witness pass on it reads **0** on
+all three cells, because the witness covers are minted at the batch boundary
+before the batch's own products are projected and are never higher, so source
+1 has nothing left to lower. That is a fact about the two sources' relative
+timing, not a dead counter: `--skip-witness 0` restores #720's census (§6.1).
+
+### 6.3 A counter #720 changed, and that was changed back
+
+#720 rewrote `Ech::reduce` so that the dense branch counts `nnz` multiply-adds
+instead of the width of the slice `axpy_dense` actually touches. That made
+`muladds` independent of the row store, which is what #720's README §3 reports
+("`muladds` unchanged to the digit" across the three stores), but it is not
+the work done — `axpy_dense` runs over the whole stored slice, zeros included
+— and it broke the regression anchor that `RowStore::Dense` exists to
+reproduce. Measured three ways at `m 3 k 5 D 7`, `--skip off`, serial:
+
+| build | `muladds` |
+|:--|--:|
+| pre-2026-12-26 engine (`0002a4a4`) | 316,476,730,066 |
+| `origin/main` at `5060fecc`, `--store dense` | 222,376,464,101 |
+| this branch after the merge, `--store dense --parreduce off` | 316,476,730,066 |
+
+The dense branch now counts the slice again. `muladds` therefore depends on
+the row store, which is what `SymmOptions::store`'s own doc comment says it
+may do. The consequence for #720's recorded numbers is written up there
+(§3.1 of that record); no number in either record was edited.
+
+### 6.4 The three certified cells after the merge
+
+`--p 2013265921 --seed 0 --engine symm`, defaults otherwise (`--batch 64`,
+`--parreduce on`, `--skip-witness 1`). Profile, rank, `contains_one` and
+`block_rank` are the certified values in all **36** runs
+(3 cells × {hybrid, dense} × {skip off, on} × {1, 2, 4} threads), and **every
+counter is identical at 1, 2 and 4 threads** in all 12 configurations — zero
+mismatches. Naive control `--engine symmnaive --m 4 --k 3 --D 13` still
+collapses to rank 330, `block_rank [330, 0, 0, 0, 0]`.
+
+| cell | store | skip | products | muladds | skipped / queued | `row_bytes` | sparse/dense rows |
+|:--|:--|:--|--:|--:|--:|--:|--:|
+| `m 3 k 5 D 7` | hybrid | off | 49,745 | 268,031,757,566 | 0 / 33,190 | 79,834,164 | 1,478 / 9,450 |
+| `m 3 k 5 D 7` | hybrid | on | 42,266 | 233,569,242,993 | 5,535 / 33,190 | 79,831,320 | 1,478 / 9,450 |
+| `m 3 k 5 D 7` | dense | off | 49,745 | 317,222,365,060 | 0 / 33,190 | 89,575,260 | 0 / 10,928 |
+| `m 3 k 5 D 7` | dense | on | 42,266 | 278,589,141,412 | 5,535 / 33,190 | 89,572,416 | 0 / 10,928 |
+| `m 3 k 6 D 7` | hybrid | off | 14,250 | 76,560,185,982 | 0 / 9,522 | 357,110,164 | 6,842 / 6,467 |
+| `m 3 k 6 D 7` | hybrid | on | 14,127 | 76,367,216,702 | 82 / 9,522 | 357,026,404 | 6,846 / 6,463 |
+| `m 3 k 6 D 7` | dense | off | 14,250 | 191,642,933,476 | 0 / 9,522 | 525,018,712 | 0 / 13,309 |
+| `m 3 k 6 D 7` | dense | on | 14,127 | 190,825,698,639 | 82 / 9,522 | 525,018,272 | 0 / 13,309 |
+| `m 4 k 3 D 13` | hybrid | off | 12,288 | 1,248,207,726 | 0 / 5,232 | 1,536,448 | 0 / 1,744 |
+| `m 4 k 3 D 13` | hybrid | on | 12,102 | 1,236,108,736 | 90 / 5,232 | 1,536,448 | 0 / 1,744 |
+| `m 4 k 3 D 13` | dense | off | 12,288 | 1,248,207,726 | 0 / 5,232 | 1,536,448 | 0 / 1,744 |
+| `m 4 k 3 D 13` | dense | on | 12,102 | 1,236,108,736 | 90 / 5,232 | 1,536,448 | 0 / 1,744 |
+
+`m 4 k 3 D 13` has no row below half density, so the hybrid store picks dense
+for all 1,744 rows and the two stores agree to the digit there.
+
+### 6.5 What §2's table now needs to reproduce
+
+§2 was measured before the round scheme (PR #723) and before the row store
+existed, so its figures are the serial, dense-store ones: they reproduce with
+`--store dense --parreduce off --threads 1`, not with today's defaults. The
+skip-off anchor `products 49,745 / inserted 10,928 / muladds 316,476,730,066 /
+row_words 22,393,104 / row_nnz 15,527,548` was re-run that way after the merge
+and is exact. Under the defaults the same cell reads the §6.4 row instead.
+No number in §2 was changed.
+
+### 6.6 What this does not do
+
+Nothing here is a new measurement of the skip's value; §2 to §4 stand as
+written. This section records only that two independent implementations of the
+same criterion met, that the weaker one was removed, and what its removal cost
+in API surface and in counters. The claim ceiling of §4 is unchanged.

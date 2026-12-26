@@ -142,3 +142,31 @@ thread, 22.6 s at four (4.0x), with every counter identical.
   in hours or a parallel `verify_closed`, which is separate work.
 * No run at four summands beyond `k=3`, and no extrapolation to the
   `m=4, k=5, D=13` target cell.
+
+## 7. Note added 2026-12-26 after the merge with PR #720
+
+`origin/main` merged PR #720 into this branch the same day, bringing the
+hybrid sparse/dense row store (`--store hybrid|dense|sparse`, default
+**hybrid**). Every number in §3, §4 and §5 above was measured before that
+store existed, i.e. with all rows dense, so they reproduce with `--store
+dense` and not under today's default:
+
+* §3's certified profiles, ranks, `contains_one` and `block_rank` are
+  store-independent and were re-checked after the merge on all three cells
+  with both stores at 1, 2 and 4 threads — exact, with every counter
+  identical across thread counts.
+* §4's `muladds` table reproduces **exactly** with `--store dense`:
+  317,222,365,060 at `m 3 k 5 D 7`, 191,642,933,476 at `m 3 k 6 D 7`,
+  1,248,207,726 at `m 4 k 3 D 13`, and the base column likewise with
+  `--store dense --parreduce off`. With `--store hybrid` the same runs read
+  268,031,757,566, 76,560,185,982 and 1,248,207,726 — the hybrid store does
+  less arithmetic per elimination, so the deltas in §4 are specific to the
+  dense store.
+* §5's wall-clock comparison is between two binaries that both stored rows
+  dense; it says nothing about the hybrid store and was not re-run.
+
+#720 had briefly made `muladds` store-independent by counting non-zeros in
+the dense branch; that was changed back in the reconciliation, which is why
+§4 reproduces at all. See
+`second-engine/records/hky_engine_symm_skip_20261226/README.md` §6.3. No
+number above was edited.

@@ -19,11 +19,14 @@
 //!   msum_sym_repro --m M --k K --p P --seed I --D d
 //!                  --engine fast2|sym3|sym3naive|symm|symmnaive [--verify on|off]
 //!                  [--threads N] [--batch N]   (`symm` only; 0 = ambient pool)
-//!                  [--skip on|off] [--skip-order 0|1] [--skip-witness 0|1]
+//!                  [--store hybrid|dense|sparse]  (`dense` = the pre-2026-12-26 store)
+//!                  [--skip on|off] [--skip-order desc|asc|1|0] [--skip-witness 0|1]
 //!                  [--skip-fault 0|6|7|8] [--parreduce on|off]
 //!
 //! The `symm` knobs apply to `--engine symm` only; the other engines ignore
-//! them.
+//! them. `--skip-order` takes main's `desc`/`asc` spelling (PR #720) as well
+//! as this branch's `1`/`0`; `desc` is `1`. `--skip-order-desc` is gone: it
+//! was main's boolean form of the same knob.
 
 use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
@@ -33,7 +36,7 @@ use crypto_lib::cryptanalysis::hky_fp_tower::{HkyLimits, HkyRing, NfPoly};
 use crypto_lib::cryptanalysis::hky_fp_tower_fast::swap_first_two_blocks;
 use crypto_lib::cryptanalysis::hky_fp_tower_fast2::{closure_fast2, Fast2Options};
 use crypto_lib::cryptanalysis::hky_fp_tower_sym3::{closure_sym3, Sym3Mode, Sym3Options};
-use crypto_lib::cryptanalysis::hky_fp_tower_symm::{closure_symm, SymmMode, SymmOptions};
+use crypto_lib::cryptanalysis::hky_fp_tower_symm::{RowStore, closure_symm, SymmMode, SymmOptions};
 use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 use sha2::{Digest, Sha256};
@@ -335,6 +338,8 @@ fn main() {
     // `symm` only: workers for its parallel product/projection pass, and the
     // queue items taken at once. Neither changes the schedule or the answers.
     let (mut threads, mut batch) = (0usize, 64usize);
+    // `symm` only: the row store (main's PR #720)
+    let mut store = "hybrid".to_string();
     // `symm` only: the lead-cover skip (default off, as in the engine)
     let (mut skip, mut skip_order, mut skip_fault) = (false, 1u8, 0u8);
     let mut skip_witness = 1u8;
@@ -353,8 +358,16 @@ fn main() {
             "--verify" => verify = v == "on",
             "--threads" => threads = v.parse().unwrap(),
             "--batch" => batch = v.parse().unwrap(),
+            "--store" => store = v,
             "--skip" => skip = v == "on",
-            "--skip-order" => skip_order = v.parse().unwrap(),
+            // main's `desc`/`asc` spelling and this branch's `1`/`0`
+            "--skip-order" => {
+                skip_order = match v.as_str() {
+                    "desc" => 1,
+                    "asc" => 0,
+                    o => o.parse().expect("--skip-order: desc|asc|1|0"),
+                }
+            }
             "--skip-fault" => skip_fault = v.parse().unwrap(),
             "--skip-witness" => skip_witness = v.parse().unwrap(),
             "--parreduce" => par_reduce = v == "on",
@@ -535,6 +548,12 @@ fn main() {
                 &SymmOptions {
                     mode,
                     verify,
+                    store: match store.as_str() {
+                        "hybrid" => RowStore::Hybrid,
+                        "dense" => RowStore::Dense,
+                        "sparse" => RowStore::Sparse,
+                        o => panic!("unknown --store {o}"),
+                    },
                     threads,
                     batch,
                     skip,
@@ -544,9 +563,12 @@ fn main() {
                     par_reduce,
                 },
             );
+            // `served` is `queued_items - skipped_items`: main's
+            // `served_items` counter went in the reconciliation.
             println!(
                 "{engine} m={m} k={k} D={d}: profile={:?} rank={:?} one={} names={:?} dims={:?} \
-                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} products={} inserted={} muladds={} verify_nonzero={} \
+                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} row_bytes={} sparse_rows={} dense_rows={} \
+                 products={} inserted={} muladds={} skipped={} served={} covers={} falls={} verify_nonzero={} \
                  threads={} batches={} skip={} queued_items={} skipped_items={} covered_cols={} witness_products={} witness_ms={:.0} \
                  par_reduce={} rounds={} requeued={} requeue_muladds={} {:.1}s",
                 sm.dims,
@@ -558,9 +580,16 @@ fn main() {
                 sm.block_rank,
                 sm.row_words,
                 sm.row_nnz,
+                sm.row_bytes,
+                sm.sparse_rows,
+                sm.dense_rows,
                 sm.products,
                 sm.inserted,
                 sm.muladds,
+                sm.skipped_items,
+                sm.queued_items - sm.skipped_items,
+                sm.covers_set,
+                sm.cover_falls,
                 sm.verify_nonzero,
                 sm.threads,
                 sm.batches,

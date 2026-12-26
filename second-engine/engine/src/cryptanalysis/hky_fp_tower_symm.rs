@@ -124,7 +124,7 @@ use rayon::prelude::*;
 
 use crate::cryptanalysis::hky_fp_tower::{HkyRing, NfPoly};
 use crate::cryptanalysis::hky_fp_tower_fast::{
-    detect_simd, mul_tower_var_pub as mul_tower_var, Simd,
+    detect_simd, mul_tower_var_pub as mul_tower_var, RowS, Simd,
 };
 use crate::cryptanalysis::hky_fp_tower_sym3::{
     image_basis, inverse, make_proj, mat_vec, Ctx, Ech,
@@ -151,6 +151,16 @@ fn covered(cover: &[Vec<u16>], lam: usize, lead: u32, kb: u16, fault: u8) -> boo
 pub const TRIV: usize = 0;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum RowStore {
+    /// Upstream's rule: dense when `nnz · 3 > span`.
+    Hybrid,
+    /// Every row dense from its lead (the pre-2026-12-26 store).
+    Dense,
+    /// Every row sparse.
+    Sparse,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SymmMode {
     /// All multiplicity spaces (sound).
     Full,
@@ -163,6 +173,13 @@ pub struct SymmOptions {
     pub mode: SymmMode,
     /// Closedness check of the reconstructed `M`-space under every variable.
     pub verify: bool,
+    /// Which row store the per-block echelons use. The hybrid sparse/dense
+    /// store is the default; `Dense` is the representation this engine used
+    /// before 2026-12-26, kept so a run can be compared against the one the
+    /// recorded numbers were taken with, and `Sparse` is the floor. The
+    /// choice must not change any output but `row_words`, `row_bytes`,
+    /// `sparse_rows`, `dense_rows`, `muladds` and the time.
+    pub store: RowStore,
     /// Worker threads for the parallel product/projection pass. `0` uses the
     /// ambient rayon pool (what [`Fast2Options`](super::hky_fp_tower_fast2)
     /// does: there the caller installs a pool); any other value builds a
@@ -200,7 +217,9 @@ pub struct SymmOptions {
     /// buys the saving; upstream's labelled semi-echelon is not implemented.
     pub skip: bool,
     /// `κ`: 0 increasing in the block-0 variable index, anything else
-    /// (the upstream default) decreasing.
+    /// (the upstream default) decreasing. Main's `skip_order_desc: bool`
+    /// (PR #720), dropped in the 2026-12-26 reconciliation, is this field:
+    /// its `true` is `skip_order == 1`, its `false` is `skip_order == 0`.
     pub skip_order: u8,
     /// Witnesses at insertion (PROOF.md §2.3, upstream's `skip_witness`).
     /// 0: only the covers of formed products — which on these cells is
@@ -252,6 +271,7 @@ impl Default for SymmOptions {
         SymmOptions {
             mode: SymmMode::Full,
             verify: false,
+            store: RowStore::Hybrid,
             threads: 0,
             batch: 64,
             skip: false,
@@ -277,11 +297,25 @@ pub struct SymmClosure {
     pub block_dim: Vec<u64>,
     pub block_cols: Vec<u64>,
     pub block_rank: Vec<u64>,
-    /// Density census of the stored echelons: `Σ row.data.len()` (what the
-    /// dense-from-lead rows occupy) and `Σ` non-zeros (what a sparse row
-    /// representation would occupy). Read-only, computed after the run.
+    /// Density census of the stored echelons: `Σ` stored width and `Σ`
+    /// non-zeros. Read-only, computed after the run. With the hybrid store
+    /// `row_words` is what the rows actually occupy; with `dense_rows` it is
+    /// what a dense-from-lead store occupies, which is what the 2026-12-25
+    /// census measured.
     pub row_words: u64,
     pub row_nnz: u64,
+    /// How the stored rows split between the two representations.
+    pub sparse_rows: u64,
+    pub dense_rows: u64,
+    /// Bytes the stored rows actually occupy (sparse entries cost 8, dense
+    /// words 4). This, not `row_words`, is what the stores cost.
+    pub row_bytes: u64,
+    /// Covers recorded by source 1 (formed products), and projections whose
+    /// lead fell below `deg(s) + 1` so that they covered nothing (a degree
+    /// fall). Source 1 only: the witness pass has its own counter,
+    /// `witness_products`.
+    pub covers_set: u64,
+    pub cover_falls: u64,
     pub muladds: u64,
     pub products: u64,
     pub inserted: u64,
@@ -291,6 +325,8 @@ pub struct SymmClosure {
     pub skip_on: bool,
     /// Product items (stored row × block-0 variable) that reached the
     /// server, and of those the ones dropped by the lead-cover criterion.
+    /// The items actually served are `queued_items - skipped_items` (what
+    /// main's `served_items` counted before the two skips were reconciled).
     pub queued_items: u64,
     pub skipped_items: u64,
     /// [`SymmOptions::skip_witness`]: products formed by the witness pass
@@ -1053,7 +1089,9 @@ fn insert_block_serial(
 /// column, every column below it zero.
 enum Cand {
     Sparse(Vec<(u32, u32)>),
-    Reduced(u32, Vec<u32>),
+    /// A row as `Ech::reduce` handed it back: its leading column, then the
+    /// row in the echelon's own store (`RowS`, main's hybrid representation).
+    Reduced(u32, RowS<u32>),
 }
 
 impl Cand {
@@ -1070,9 +1108,7 @@ impl Cand {
                 from
             }
             Cand::Reduced(lead, data) => {
-                for (i, &x) in data.iter().enumerate() {
-                    acc[*lead as usize + i] = u64::from(x);
-                }
+                data.for_each(|c, x| acc[c as usize] = u64::from(x));
                 *lead as usize
             }
         }
@@ -1135,7 +1171,7 @@ fn insert_block_rounds(
         let frozen: &Ech = e;
         // One private accumulator per rayon job, reused across its items;
         // `reduce` leaves it clean (we zero the tail it returns dirty).
-        let red: Vec<(Option<(u32, Vec<u32>)>, u64)> = pending
+        let red: Vec<(Option<(u32, RowS<u32>)>, u64)> = pending
             .par_iter()
             .map_init(
                 || vec![0u64; ncol],
@@ -1248,12 +1284,10 @@ fn row_copies_part(
 ) -> Vec<(usize, Vec<(u32, u32)>)> {
     let lam = td.block as usize;
     let r = &ech.rows[td.row as usize];
+    // the stored block row's non-zeros, whichever representation it is in
     let cols: Vec<(u32, u64)> = r
-        .data
-        .iter()
-        .enumerate()
-        .filter(|(_, &x)| x != 0)
-        .map(|(i, &x)| (r.lead + i as u32, x as u64))
+        .entries()
+        .into_iter()
         .filter(|&(col, _)| top.is_none_or(|d| sp.col_deg[lam][col as usize] == d))
         .collect();
     let p = sp.p;
@@ -1384,7 +1418,16 @@ fn closure_symm_in_pool(
     let sp = Space::build(ring, m, t, c);
     let nmono = sp.monos.len();
     let nblk = sp.nblk;
-    let mut ech: Vec<Ech> = (0..nblk).map(|b| Ech::new(sp.col_orbit[b].len())).collect();
+    let mut ech: Vec<Ech> = (0..nblk)
+        .map(|b| {
+            let n = sp.col_orbit[b].len();
+            match opts.store {
+                RowStore::Hybrid => Ech::new(n),
+                RowStore::Dense => Ech::new_dense(n),
+                RowStore::Sparse => Ech::new_sparse(n),
+            }
+        })
+        .collect();
     let mut out = SymmClosure {
         m,
         c,
@@ -1592,9 +1635,17 @@ fn closure_symm_in_pool(
                 if skip_on && !naive {
                     if let Some(&(pl, _)) = row.first() {
                         let dp = u32::from(sp.col_deg[lam2][pl as usize]);
+                        // main's #720 census of source 1: a projection whose
+                        // top degree fell certifies nothing at `ds + 1`.
+                        if dp != ds + 1 {
+                            out.cover_falls += 1;
+                        }
                         if (dp == ds + 1 && ds + 2 <= c) || opts.skip_fault == 7 {
                             let x = &mut cover[lam2][pl as usize];
-                            *x = (*x).min(kappa[v as usize]);
+                            if kappa[v as usize] < *x {
+                                *x = kappa[v as usize];
+                                out.covers_set += 1;
+                            }
                         }
                     }
                 }
@@ -1617,8 +1668,10 @@ fn closure_symm_in_pool(
     // what the dense-from-lead rows occupy, `nnz` what a sparse row would.
     for b in 0..nblk {
         for r in &ech[b].rows {
-            out.row_words += r.data.len() as u64;
-            out.row_nnz += r.data.iter().filter(|&&x| x != 0).count() as u64;
+            out.row_words += r.words() as u64;
+            out.row_nnz += r.nnz() as u64;
+            out.row_bytes += r.bytes() as u64;
+            if r.is_sparse() { out.sparse_rows += 1 } else { out.dense_rows += 1 }
         }
     }
     let mut dims = vec![0u64; c as usize + 1];
@@ -1872,6 +1925,78 @@ mod tests {
         }
     }
 
+    /// The lead-cover skip must not change what is computed: same profile,
+    /// same `contains_one`, same per-block ranks as the unskipped run, in
+    /// both `κ` orders. The run is also required to skip something and to
+    /// stay closed, so a skip that silently did nothing — or one that
+    /// dropped a needed item — fails here rather than passing vacuously.
+    ///
+    /// Main's test (PR #720), carried over onto the reconciled skip: its
+    /// `skip_order_desc: desc` is `skip_order: desc as u8` (`true` ↔ 1), and
+    /// its `served_items` is `queued_items - skipped_items`.
+    #[test]
+    fn skip_reproduces_full_closure() {
+        let (mut total_skipped, mut total_served) = (0u64, 0u64);
+        for (m, t, c) in [
+            (3usize, 2usize, 3u32),
+            (3, 3, 4),
+            (3, 3, 5),
+            (3, 4, 5),
+            (4, 2, 3),
+            (4, 2, 4),
+            (4, 3, 5),
+        ] {
+            let ring = HkyRing::new(P, kummer_rules(t, m), 0);
+            let g = symmetric_gen(&ring, m, t, c);
+            let base = closure_symm(
+                &ring,
+                std::slice::from_ref(&g),
+                c,
+                t,
+                m,
+                &SymmOptions { mode: SymmMode::Full, verify: false, ..Default::default() },
+            );
+            assert_eq!(base.skipped_items, 0, "skip off must skip nothing");
+            for desc in [true, false] {
+                let sk = closure_symm(
+                    &ring,
+                    std::slice::from_ref(&g),
+                    c,
+                    t,
+                    m,
+                    &SymmOptions {
+                        mode: SymmMode::Full,
+                        verify: true,
+                        skip: true,
+                        skip_order: u8::from(desc),
+                        ..Default::default()
+                    },
+                );
+                assert_eq!(base.dims, sk.dims, "profile m={m} t={t} c={c} desc={desc}");
+                assert_eq!(
+                    base.contains_one, sk.contains_one,
+                    "contains_one m={m} t={t} c={c} desc={desc}"
+                );
+                assert_eq!(
+                    base.block_rank, sk.block_rank,
+                    "block ranks m={m} t={t} c={c} desc={desc}"
+                );
+                if !sk.contains_one {
+                    assert_eq!(sk.verify_nonzero, 0, "closedness m={m} t={t} c={c}");
+                }
+                let served = sk.queued_items - sk.skipped_items;
+                total_served += served;
+                total_skipped += sk.skipped_items;
+                println!(
+                    "m={m} t={t} c={c} desc={desc}: served={served} skipped={} covers={} falls={} inserted={}",
+                    sk.skipped_items, sk.covers_set, sk.cover_falls, sk.inserted
+                );
+            }
+        }
+        assert!(total_served > 0, "no item was ever served: the test is vacuous");
+        assert!(total_skipped > 0, "the skip never fired: the test is vacuous");
+    }
+
     /// At `m = 3` the generic engine agrees with the frozen `S_3` prototype,
     /// component by component (the prototype itself is untouched).
     #[test]
@@ -1910,7 +2035,12 @@ mod tests {
         for (m, t, c) in [(3usize, 3usize, 4u32), (4, 2, 4)] {
             let ring = HkyRing::new(P, kummer_rules(t, m), 0);
             let g = symmetric_gen(&ring, m, t, c);
-            let run = |threads: usize, batch: usize, mode: SymmMode, skip: bool, par: bool| {
+            let run = |threads: usize,
+                       batch: usize,
+                       mode: SymmMode,
+                       skip: bool,
+                       par: bool,
+                       store: RowStore| {
                 closure_symm(
                     &ring,
                     std::slice::from_ref(&g),
@@ -1920,6 +2050,7 @@ mod tests {
                     &SymmOptions {
                         mode,
                         verify: false,
+                        store,
                         threads,
                         batch,
                         skip,
@@ -1928,7 +2059,29 @@ mod tests {
                     },
                 )
             };
+            // The row store (main's PR #720) is a representation choice: it
+            // may move `row_words`, `row_bytes`, `sparse_rows`, `dense_rows`
+            // and `muladds`, and nothing else.
+            for skip in [false, true] {
+                for par in [false, true] {
+                    let base = run(1, 64, SymmMode::Full, skip, par, RowStore::Dense);
+                    for store in [RowStore::Hybrid, RowStore::Sparse] {
+                        let x = run(1, 64, SymmMode::Full, skip, par, store);
+                        let at = format!("m={m} t={t} c={c} {store:?} skip={skip} par={par}");
+                        assert_eq!(base.dims, x.dims, "profile {at}");
+                        assert_eq!(base.block_rank, x.block_rank, "block_rank {at}");
+                        assert_eq!(base.contains_one, x.contains_one, "contains_one {at}");
+                        assert_eq!(base.inserted, x.inserted, "inserted {at}");
+                        assert_eq!(base.products, x.products, "products {at}");
+                        assert_eq!(base.row_nnz, x.row_nnz, "row_nnz {at}");
+                        assert_eq!(base.skipped_items, x.skipped_items, "skipped_items {at}");
+                        assert_eq!(base.queued_items, x.queued_items, "queued_items {at}");
+                        assert_eq!(base.covered_cols, x.covered_cols, "covered_cols {at}");
+                    }
+                }
+            }
             for mode in [SymmMode::Full, SymmMode::NaiveTrivial] {
+            for store in [RowStore::Dense, RowStore::Hybrid] {
                 // With the skip on too: the batch reads `cover` only at its
                 // boundary, so which items are dropped must not depend on the
                 // thread count either.
@@ -1937,12 +2090,12 @@ mod tests {
                 // Every counter, cost counters included, at every thread
                 // count — for each batch size separately.
                 for batch in [1usize, 64, 1024] {
-                    let base = run(1, batch, mode, skip, par);
+                    let base = run(1, batch, mode, skip, par, store);
                     for threads in [1usize, 2, 4] {
-                        let x = run(threads, batch, mode, skip, par);
+                        let x = run(threads, batch, mode, skip, par, store);
                         let at = format!(
                             "m={m} t={t} c={c} {mode:?} threads={threads} batch={batch} \
-                             skip={skip} par_reduce={par}"
+                             skip={skip} par_reduce={par} store={store:?}"
                         );
                         assert_eq!(base.dims, x.dims, "profile {at}");
                         assert_eq!(base.block_rank, x.block_rank, "block_rank {at}");
@@ -1952,7 +2105,13 @@ mod tests {
                         assert_eq!(base.muladds, x.muladds, "muladds {at}");
                         assert_eq!(base.row_words, x.row_words, "row_words {at}");
                         assert_eq!(base.row_nnz, x.row_nnz, "row_nnz {at}");
+                        assert_eq!(base.row_bytes, x.row_bytes, "row_bytes {at}");
+                        assert_eq!(base.sparse_rows, x.sparse_rows, "sparse_rows {at}");
+                        assert_eq!(base.dense_rows, x.dense_rows, "dense_rows {at}");
+                        assert_eq!(base.queued_items, x.queued_items, "queued_items {at}");
                         assert_eq!(base.skipped_items, x.skipped_items, "skipped_items {at}");
+                        assert_eq!(base.covers_set, x.covers_set, "covers_set {at}");
+                        assert_eq!(base.cover_falls, x.cover_falls, "cover_falls {at}");
                         assert_eq!(base.covered_cols, x.covered_cols, "covered_cols {at}");
                         assert_eq!(base.rounds, x.rounds, "rounds {at}");
                         assert_eq!(base.requeued, x.requeued, "requeued {at}");
@@ -1969,11 +2128,12 @@ mod tests {
                 // cost counters are allowed to move — and `inserted` is not,
                 // because the echelon only ever pushes rows and the total
                 // inserted is the final rank.
-                let base = run(4, 64, mode, skip, par);
+                let base = run(4, 64, mode, skip, par, store);
                 for batch in [1usize, 1024] {
-                    let x = run(4, batch, mode, skip, par);
+                    let x = run(4, batch, mode, skip, par, store);
                     let at = format!(
-                        "m={m} t={t} c={c} {mode:?} batch={batch} skip={skip} par_reduce={par}"
+                        "m={m} t={t} c={c} {mode:?} batch={batch} skip={skip} \
+                         par_reduce={par} store={store:?}"
                     );
                     assert_eq!(base.dims, x.dims, "profile {at}");
                     assert_eq!(base.block_rank, x.block_rank, "block_rank {at}");
@@ -1995,6 +2155,7 @@ mod tests {
                 }
                 }
                 }
+            }
             }
         }
     }
