@@ -97,16 +97,24 @@
 //!
 //! The closure loop is parallel in both of its stages, and the schedule --
 //! which products are formed, and the order in which rows meet the echelons
-//! -- is the single-threaded one, whatever the thread count and whatever
-//! `SymmOptions::batch` is (`symm_schedule_does_not_depend_on_the_thread_count`
-//! pins `products`, `inserted` and `muladds`). A batch of queue items has its
-//! copies, products and projections formed by rayon into per-worker buffers
-//! (none of that reads a mutable echelon); its rows are then inserted in
-//! queue order, one serial chain per block, the chains running in parallel
-//! because rows for different blocks commute exactly. The ceiling is
-//! therefore the widest block's share of the reduction work, not the thread
-//! count: on a shared 4-vCPU host, `m = 4, k = 3, D = 13` runs 3.0 s -> 0.8 s
-//! but `m = 3, k = 6, D = 7` only 117.5 s -> 93.8 s.
+//! -- is the single-threaded one, whatever the thread count
+//! (`symm_schedule_does_not_depend_on_the_thread_count` pins `products`,
+//! `inserted` and `muladds`). A batch of queue items has its copies,
+//! products and projections formed by rayon into per-worker buffers (none of
+//! that reads a mutable echelon); its rows are then reduced and inserted,
+//! one chain per block, the chains running in parallel because rows for
+//! different blocks commute exactly.
+//!
+//! Blocks alone do not fill a machine: at `m = 3` there are three of them and
+//! the `(2,1)` block carries most of the work. So the reduction **inside** a
+//! block is parallel too (`SymmOptions::par_reduce`, on by default, after
+//! `par_second` of [`hky_fp_tower_fast2`](super::hky_fp_tower_fast2)): the
+//! batch's candidates are reduced against a frozen echelon in parallel and
+//! accepted serially in a fixed order, round by round. Re-reducing the
+//! candidates a round rejected is repeated work, so the cost counters
+//! (`muladds`, `products`) move, and they depend on `SymmOptions::batch`;
+//! the space -- `dims`, `block_rank`, `contains_one`, `inserted` -- does
+//! not, at any thread count or batch size.
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
@@ -162,10 +170,13 @@ pub struct SymmOptions {
     /// depend on it: see `symm_schedule_does_not_depend_on_the_thread_count`.
     pub threads: usize,
     /// Queue items taken at once (their products are formed and projected in
-    /// parallel, then inserted serially in queue order). The schedule does
-    /// not depend on this either -- product formation reads no echelon row
-    /// that the batch itself could add -- so it only trades peak memory for
-    /// parallel slack.
+    /// parallel, then reduced and inserted). Which products are formed does
+    /// not depend on it -- product formation reads no echelon row that the
+    /// batch itself could add -- so with [`SymmOptions::par_reduce`] off the
+    /// whole schedule is independent of it and it only trades peak memory
+    /// for parallel slack. With `par_reduce` on it also sets how many
+    /// candidates a reduction round sees, so it moves the cost counters
+    /// (not the space): see `par_reduce`.
     pub batch: usize,
     /// The lead-cover skip (`records/hky_engine_symm_skip_20261226/PROOF.md`,
     /// the isotypic adaptation of
@@ -207,6 +218,33 @@ pub struct SymmOptions {
     /// `κ₀ = κ(b)`, 7 takes covers from leads of any degree, 8 skips
     /// whenever the leading column is covered at all. 0: the proved rule.
     pub skip_fault: u8,
+    /// Parallelise the reduction **inside** a block (round scheme, after
+    /// `hky_fp_tower_fast2`'s `par_second`). With it off, a block's batch is
+    /// one serial reduce-and-insert chain, as before 2026-12-26; blocks still
+    /// run in parallel with each other. With it on, a block's batch is driven
+    /// in deterministic rounds: every pending candidate is reduced against a
+    /// *frozen* echelon in parallel, then, serially and in the candidates'
+    /// fixed order, a candidate whose leading column is still free is
+    /// inserted; the rest are re-reduced in the next round against the
+    /// enlarged echelon.
+    ///
+    /// The re-reduction is repeated work, so `muladds` rises
+    /// ([`SymmClosure::requeue_muladds`] is exactly how much). The span is
+    /// not affected: a batch still ends with the same echelon span, and the
+    /// set of leading columns of a space is independent of the order rows
+    /// meet it, so `dims`, `block_rank`, `contains_one` and `inserted` are
+    /// the same. The *stored rows* differ above their leads (an echelon is
+    /// not unique), so later products, and with them `products`, `muladds`
+    /// and the skip's covers, do differ.
+    ///
+    /// Rounds are deterministic: the parallel phase only reads an immutable
+    /// echelon and the serial phase runs in a fixed order, so every counter
+    /// is identical at 1, 2 and 4 threads
+    /// (`symm_schedule_does_not_depend_on_the_thread_count`). Unlike the
+    /// serial path, the cost counters **do** depend on [`SymmOptions::batch`]
+    /// — a wider batch offers more candidates per round, so more of them
+    /// collide and are re-reduced. The space does not.
+    pub par_reduce: bool,
 }
 
 impl Default for SymmOptions {
@@ -220,6 +258,7 @@ impl Default for SymmOptions {
             skip_order: 1,
             skip_witness: 1,
             skip_fault: 0,
+            par_reduce: true,
         }
     }
 }
@@ -267,6 +306,18 @@ pub struct SymmClosure {
     pub threads: usize,
     /// Batches the BFS loop consumed (not answer-bearing).
     pub batches: u64,
+    /// [`SymmOptions::par_reduce`]: reduction rounds run (summed over blocks
+    /// and batches; one per block-batch with the round scheme off), pending
+    /// candidates sent to a later round because their leading column was
+    /// claimed first, and the `muladds` spent in rounds after a block-batch's
+    /// first. A requeued candidate resumes where the round left it
+    /// ([`Cand::Reduced`]), so `requeue_muladds` is continuation, not
+    /// repetition; what the scheme costs against the serial chain is the
+    /// difference in total `muladds` (and the per-round rescan, which is not
+    /// a `muladd`).
+    pub rounds: u64,
+    pub requeued: u64,
+    pub requeue_muladds: u64,
 }
 
 // ── permutations of the m blocks ────────────────────────────────────────
@@ -946,15 +997,201 @@ fn insert_row(
     }
 }
 
-/// Insert one batch's rows: per block, in queue order, blocks in parallel.
+/// What one block's batch did, merged by [`insert_batch`].
+#[derive(Default)]
+struct BlockOut {
+    muladds: u64,
+    inserted: u64,
+    /// (position in the batch's serial order, row index in the echelon)
+    made: Vec<(u32, u32)>,
+    rounds: u64,
+    requeued: u64,
+    requeue_muladds: u64,
+}
+
+/// One block's batch as a single serial reduce-and-insert chain
+/// ([`SymmOptions::par_reduce`] off): the pre-2026-12-26 path.
+fn insert_block_serial(
+    sp: &Space,
+    e: &mut Ech,
+    cx: &Ctx,
+    block: usize,
+    list: Vec<(u32, Vec<(u32, u32)>)>,
+) -> BlockOut {
+    let ncol = sp.col_orbit[block].len();
+    let mut acc = vec![0u64; ncol];
+    let mut o = BlockOut { rounds: 1, ..BlockOut::default() };
+    for (gi, row) in list {
+        let mut from = ncol;
+        for &(c, x) in &row {
+            acc[c as usize] = u64::from(x);
+            from = from.min(c as usize);
+        }
+        let (rem, ma) = e.reduce(cx, &mut acc[..ncol], from);
+        o.muladds += ma;
+        match rem {
+            // `reduce` returns early at a new pivot, leaving acc[lead..] dirty.
+            Some((lead, data)) => {
+                for x in acc[lead as usize..ncol].iter_mut() {
+                    *x = 0;
+                }
+                let deg = sp.col_deg[block][lead as usize];
+                o.made.push((gi, e.rows.len() as u32));
+                e.insert(lead, deg, data);
+                o.inserted += 1;
+            }
+            // the None path already zeroed acc[from..ncol]
+            None => debug_assert!(acc[..ncol].iter().all(|&x| x == 0)),
+        }
+    }
+    o
+}
+
+/// A candidate row waiting to be inserted into a block's echelon: either as
+/// the caller handed it over (sparse, ascending) or as a round left it —
+/// reduced against that round's echelon, monic, dense from its leading
+/// column, every column below it zero.
+enum Cand {
+    Sparse(Vec<(u32, u32)>),
+    Reduced(u32, Vec<u32>),
+}
+
+impl Cand {
+    /// Load into the (clean) dense accumulator; return the first column that
+    /// can be non-zero.
+    fn load(&self, acc: &mut [u64]) -> usize {
+        match self {
+            Cand::Sparse(row) => {
+                let mut from = acc.len();
+                for &(c, x) in row {
+                    acc[c as usize] = u64::from(x);
+                    from = from.min(c as usize);
+                }
+                from
+            }
+            Cand::Reduced(lead, data) => {
+                for (i, &x) in data.iter().enumerate() {
+                    acc[*lead as usize + i] = u64::from(x);
+                }
+                *lead as usize
+            }
+        }
+    }
+}
+
+/// One block's batch in deterministic parallel rounds
+/// ([`SymmOptions::par_reduce`] on), after `par_second` of
+/// [`hky_fp_tower_fast2`](super::hky_fp_tower_fast2).
+///
+/// Each round reduces **every** pending candidate against the block's
+/// echelon frozen as it stands, in parallel (`Ech::reduce` takes `&self` and
+/// a private accumulator, so this reads only immutable state); then,
+/// serially and in the candidates' fixed order, a candidate whose leading
+/// column is still free — not a pivot, and not claimed by an earlier
+/// candidate accepted in this same round — is inserted. The rest wait for
+/// the next round, which reduces them further against the echelon this one
+/// enlarged.
+///
+/// A rejected candidate is carried forward **as the round reduced it**
+/// (`Cand::Reduced`), not as it arrived, so the next round resumes at its
+/// leading column instead of redoing the elimination below it: the work a
+/// round does is never thrown away. What the scheme does cost against one
+/// serial chain is the rescan of the candidate's dense tail once per round
+/// it survives, and the arithmetic that follows from the different stored
+/// rows (below).
+///
+/// Why the span is unaffected. Every candidate is either reduced to zero
+/// (already in the span) or inserted, having only been scaled and had
+/// multiples of echelon rows subtracted, so after the batch the echelon
+/// spans exactly `span(before) + span(batch rows)` — what the serial chain
+/// spans. The set of leading columns of an echelon basis is an invariant of
+/// the space it spans, so the pivots, their degrees, the per-block ranks and
+/// `inserted` are the same as the serial chain's. Only the entries of a
+/// stored row *above* its lead can differ: accepting two candidates in one
+/// round leaves each unreduced against the other, which a non-interreduced
+/// echelon (`Ech::insert` only pushes) allows. Those differences do reach
+/// the counters, because later products are formed from stored rows.
+///
+/// Why it is deterministic. The parallel phase is a pure map over an
+/// immutable echelon and `collect` keeps the order; the serial phase walks
+/// that order. So the rounds, the winners, and every counter are the same at
+/// any thread count. They are **not** the same at every `opts.batch`: a
+/// wider batch puts more candidates in a round, so more of them collide.
+fn insert_block_rounds(
+    sp: &Space,
+    e: &mut Ech,
+    cx: &Ctx,
+    block: usize,
+    list: Vec<(u32, Vec<(u32, u32)>)>,
+) -> BlockOut {
+    let ncol = sp.col_orbit[block].len();
+    let mut o = BlockOut::default();
+    let mut pending: Vec<(u32, Cand)> =
+        list.into_iter().map(|(gi, row)| (gi, Cand::Sparse(row))).collect();
+    let mut next: Vec<(u32, Cand)> = Vec::new();
+    while !pending.is_empty() {
+        let first = o.rounds == 0;
+        o.rounds += 1;
+        let frozen: &Ech = e;
+        // One private accumulator per rayon job, reused across its items;
+        // `reduce` leaves it clean (we zero the tail it returns dirty).
+        let red: Vec<(Option<(u32, Vec<u32>)>, u64)> = pending
+            .par_iter()
+            .map_init(
+                || vec![0u64; ncol],
+                |acc, (_gi, cand)| {
+                    let from = cand.load(&mut acc[..ncol]);
+                    let (rem, ma) = frozen.reduce(cx, &mut acc[..ncol], from);
+                    match &rem {
+                        // `reduce` returns early at a new pivot, leaving acc[lead..] dirty.
+                        Some((lead, _)) => {
+                            for x in acc[*lead as usize..ncol].iter_mut() {
+                                *x = 0;
+                            }
+                        }
+                        // the None path already zeroed acc[from..ncol]
+                        None => debug_assert!(acc[..ncol].iter().all(|&x| x == 0)),
+                    }
+                    (rem, ma)
+                },
+            )
+            .collect();
+        next.clear();
+        for ((gi, _), (rem, ma)) in pending.drain(..).zip(red) {
+            o.muladds += ma;
+            if !first {
+                o.requeue_muladds += ma;
+            }
+            let Some((lead, data)) = rem else { continue };
+            if e.pivot[lead as usize] == NONE {
+                let deg = sp.col_deg[block][lead as usize];
+                o.made.push((gi, e.rows.len() as u32));
+                e.insert(lead, deg, data);
+                o.inserted += 1;
+            } else {
+                // claimed this round (or already a pivot): carry the reduced
+                // row to the next round, which resumes at `lead`.
+                o.requeued += 1;
+                next.push((gi, Cand::Reduced(lead, data)));
+            }
+        }
+        std::mem::swap(&mut pending, &mut next);
+    }
+    o
+}
+
+/// Insert one batch's rows: per block, blocks in parallel.
 ///
 /// Rows headed for different blocks touch different echelons and nothing
 /// else, so the per-block chains commute **exactly**: block `λ`'s echelon
 /// sees the same prior rows as it would in one serial pass (every row that
-/// can affect it is a `λ` row, and those stay in order), `muladds` is a sum
-/// over the same reductions, and the new queue entries are merged back by
-/// their position in the serial order. Same pivots, same stored rows, same
-/// counters.
+/// can affect it is a `λ` row, and those stay in order), and the new queue
+/// entries are merged back by their position in the serial order.
+///
+/// Within a block the work is either one serial chain or
+/// [`insert_block_rounds`] ([`SymmOptions::par_reduce`]); either way the
+/// batch ends with the same span and the same pivots, and the queue is
+/// extended in the batch's serial order.
 ///
 /// `rows[block]` is `(position in the serial order, row)`, ascending; empty
 /// rows are dropped by the caller (the serial path returned early on them).
@@ -965,50 +1202,30 @@ fn insert_batch(
     rows: Vec<Vec<(u32, Vec<(u32, u32)>)>>,
     queue: &mut Vec<Todo>,
     out: &mut SymmClosure,
+    par_reduce: bool,
 ) {
-    let done: Vec<(u64, u64, Vec<(u32, u32)>)> = ech
+    let done: Vec<BlockOut> = ech
         .par_iter_mut()
         .zip(rows.into_par_iter())
         .enumerate()
         .map(|(block, (e, list))| {
             if list.is_empty() {
-                return (0, 0, Vec::new());
+                BlockOut::default()
+            } else if par_reduce {
+                insert_block_rounds(sp, e, cx, block, list)
+            } else {
+                insert_block_serial(sp, e, cx, block, list)
             }
-            let ncol = sp.col_orbit[block].len();
-            let mut acc = vec![0u64; ncol];
-            let (mut muladds, mut inserted) = (0u64, 0u64);
-            let mut made: Vec<(u32, u32)> = Vec::new();
-            for (gi, row) in list {
-                let mut from = ncol;
-                for &(c, x) in &row {
-                    acc[c as usize] = u64::from(x);
-                    from = from.min(c as usize);
-                }
-                let (rem, ma) = e.reduce(cx, &mut acc[..ncol], from);
-                muladds += ma;
-                match rem {
-                    // `reduce` returns early at a new pivot, leaving acc[lead..] dirty.
-                    Some((lead, data)) => {
-                        for x in acc[lead as usize..ncol].iter_mut() {
-                            *x = 0;
-                        }
-                        let deg = sp.col_deg[block][lead as usize];
-                        made.push((gi, e.rows.len() as u32));
-                        e.insert(lead, deg, data);
-                        inserted += 1;
-                    }
-                    // the None path already zeroed acc[from..ncol]
-                    None => debug_assert!(acc[..ncol].iter().all(|&x| x == 0)),
-                }
-            }
-            (muladds, inserted, made)
         })
         .collect();
     let mut merged: Vec<(u32, u16, u32)> = Vec::new();
-    for (block, (muladds, inserted, made)) in done.into_iter().enumerate() {
-        out.muladds += muladds;
-        out.inserted += inserted;
-        merged.extend(made.into_iter().map(|(gi, ri)| (gi, block as u16, ri)));
+    for (block, o) in done.into_iter().enumerate() {
+        out.muladds += o.muladds;
+        out.inserted += o.inserted;
+        out.rounds += o.rounds;
+        out.requeued += o.requeued;
+        out.requeue_muladds += o.requeue_muladds;
+        merged.extend(o.made.into_iter().map(|(gi, ri)| (gi, block as u16, ri)));
     }
     merged.sort_unstable();
     queue.extend(merged.into_iter().map(|(_, block, row)| Todo { block, row }));
@@ -1387,7 +1604,7 @@ fn closure_symm_in_pool(
                 gi += 1;
             }
         }
-        insert_batch(&sp, &mut ech, &cx, by_block, &mut queue, &mut out);
+        insert_batch(&sp, &mut ech, &cx, by_block, &mut queue, &mut out, opts.par_reduce);
     }
     out.threads = rayon::current_num_threads();
 
@@ -1693,14 +1910,22 @@ mod tests {
         for (m, t, c) in [(3usize, 3usize, 4u32), (4, 2, 4)] {
             let ring = HkyRing::new(P, kummer_rules(t, m), 0);
             let g = symmetric_gen(&ring, m, t, c);
-            let run = |threads: usize, batch: usize, mode: SymmMode, skip: bool| {
+            let run = |threads: usize, batch: usize, mode: SymmMode, skip: bool, par: bool| {
                 closure_symm(
                     &ring,
                     std::slice::from_ref(&g),
                     c,
                     t,
                     m,
-                    &SymmOptions { mode, verify: false, threads, batch, skip, ..SymmOptions::default() },
+                    &SymmOptions {
+                        mode,
+                        verify: false,
+                        threads,
+                        batch,
+                        skip,
+                        par_reduce: par,
+                        ..SymmOptions::default()
+                    },
                 )
             };
             for mode in [SymmMode::Full, SymmMode::NaiveTrivial] {
@@ -1708,25 +1933,110 @@ mod tests {
                 // boundary, so which items are dropped must not depend on the
                 // thread count either.
                 for skip in [false, true] {
-                let base = run(1, 64, mode, skip);
-                for (threads, batch) in [(1usize, 1usize), (2, 64), (4, 64), (4, 1), (4, 1024)] {
-                    let x = run(threads, batch, mode, skip);
-                    let at =
-                        format!("m={m} t={t} c={c} {mode:?} threads={threads} batch={batch} skip={skip}");
+                for par in [false, true] {
+                // Every counter, cost counters included, at every thread
+                // count — for each batch size separately.
+                for batch in [1usize, 64, 1024] {
+                    let base = run(1, batch, mode, skip, par);
+                    for threads in [1usize, 2, 4] {
+                        let x = run(threads, batch, mode, skip, par);
+                        let at = format!(
+                            "m={m} t={t} c={c} {mode:?} threads={threads} batch={batch} \
+                             skip={skip} par_reduce={par}"
+                        );
+                        assert_eq!(base.dims, x.dims, "profile {at}");
+                        assert_eq!(base.block_rank, x.block_rank, "block_rank {at}");
+                        assert_eq!(base.contains_one, x.contains_one, "contains_one {at}");
+                        assert_eq!(base.products, x.products, "products {at}");
+                        assert_eq!(base.inserted, x.inserted, "inserted {at}");
+                        assert_eq!(base.muladds, x.muladds, "muladds {at}");
+                        assert_eq!(base.row_words, x.row_words, "row_words {at}");
+                        assert_eq!(base.row_nnz, x.row_nnz, "row_nnz {at}");
+                        assert_eq!(base.skipped_items, x.skipped_items, "skipped_items {at}");
+                        assert_eq!(base.covered_cols, x.covered_cols, "covered_cols {at}");
+                        assert_eq!(base.rounds, x.rounds, "rounds {at}");
+                        assert_eq!(base.requeued, x.requeued, "requeued {at}");
+                        assert_eq!(
+                            base.requeue_muladds, x.requeue_muladds,
+                            "requeue_muladds {at}"
+                        );
+                    }
+                }
+                // The batch size never moves the space. With `par_reduce`
+                // off it does not move the cost counters either (the
+                // pre-2026-12-26 guarantee, unchanged); with it on a wider
+                // batch offers a round more candidates to collide, so the
+                // cost counters are allowed to move — and `inserted` is not,
+                // because the echelon only ever pushes rows and the total
+                // inserted is the final rank.
+                let base = run(4, 64, mode, skip, par);
+                for batch in [1usize, 1024] {
+                    let x = run(4, batch, mode, skip, par);
+                    let at = format!(
+                        "m={m} t={t} c={c} {mode:?} batch={batch} skip={skip} par_reduce={par}"
+                    );
                     assert_eq!(base.dims, x.dims, "profile {at}");
                     assert_eq!(base.block_rank, x.block_rank, "block_rank {at}");
                     assert_eq!(base.contains_one, x.contains_one, "contains_one {at}");
-                    assert_eq!(base.products, x.products, "products {at}");
                     assert_eq!(base.inserted, x.inserted, "inserted {at}");
-                    assert_eq!(base.muladds, x.muladds, "muladds {at}");
-                    assert_eq!(base.row_words, x.row_words, "row_words {at}");
-                    assert_eq!(base.row_nnz, x.row_nnz, "row_nnz {at}");
-                    assert_eq!(base.skipped_items, x.skipped_items, "skipped_items {at}");
-                    assert_eq!(base.covered_cols, x.covered_cols, "covered_cols {at}");
+                    assert_eq!(
+                        base.inserted,
+                        base.block_rank.iter().sum::<u64>(),
+                        "inserted is the final rank {at}"
+                    );
+                    if !par {
+                        assert_eq!(base.products, x.products, "products {at}");
+                        assert_eq!(base.muladds, x.muladds, "muladds {at}");
+                        assert_eq!(base.row_words, x.row_words, "row_words {at}");
+                        assert_eq!(base.row_nnz, x.row_nnz, "row_nnz {at}");
+                        assert_eq!(base.skipped_items, x.skipped_items, "skipped_items {at}");
+                        assert_eq!(base.covered_cols, x.covered_cols, "covered_cols {at}");
+                    }
+                }
                 }
                 }
             }
         }
+    }
+
+    /// The round scheme ([`SymmOptions::par_reduce`]) spans the same space as
+    /// the serial chain, block for block, and pays for it in repeated work.
+    #[test]
+    fn par_reduce_keeps_the_space() {
+        let mut requeued = 0u64;
+        for (m, t, c) in [(3usize, 3usize, 4u32), (3, 3, 5), (4, 2, 4), (3, 4, 4)] {
+            let ring = HkyRing::new(P, kummer_rules(t, m), 0);
+            let g = symmetric_gen(&ring, m, t, c);
+            for skip in [false, true] {
+                let run = |par: bool| {
+                    closure_symm(
+                        &ring,
+                        std::slice::from_ref(&g),
+                        c,
+                        t,
+                        m,
+                        &SymmOptions {
+                            verify: true,
+                            skip,
+                            par_reduce: par,
+                            ..SymmOptions::default()
+                        },
+                    )
+                };
+                let (a, b) = (run(false), run(true));
+                let at = format!("m={m} t={t} c={c} skip={skip}");
+                assert_eq!(a.dims, b.dims, "profile {at}");
+                assert_eq!(a.block_cols, b.block_cols, "block_cols {at}");
+                assert_eq!(a.block_rank, b.block_rank, "block_rank {at}");
+                assert_eq!(a.contains_one, b.contains_one, "contains_one {at}");
+                assert_eq!(a.inserted, b.inserted, "inserted {at}");
+                assert_eq!(0, b.verify_nonzero, "closedness {at}");
+                assert_eq!(0, a.requeued, "the serial chain never re-queues {at}");
+                assert!(b.requeue_muladds <= b.muladds, "later rounds {at}");
+                requeued += b.requeued;
+            }
+        }
+        assert!(requeued > 0, "the round scheme must actually collide somewhere");
     }
 
     fn skip_opts(order: u8, witness: u8, fault: u8) -> SymmOptions {

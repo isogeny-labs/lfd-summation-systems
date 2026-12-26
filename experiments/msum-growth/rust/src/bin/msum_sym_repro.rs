@@ -20,7 +20,7 @@
 //!                  --engine fast2|sym3|sym3naive|symm|symmnaive [--verify on|off]
 //!                  [--threads N] [--batch N]   (`symm` only; 0 = ambient pool)
 //!                  [--skip on|off] [--skip-order 0|1] [--skip-witness 0|1]
-//!                  [--skip-fault 0|6|7|8]
+//!                  [--skip-fault 0|6|7|8] [--parreduce on|off]
 //!
 //! The `symm` knobs apply to `--engine symm` only; the other engines ignore
 //! them.
@@ -338,6 +338,8 @@ fn main() {
     // `symm` only: the lead-cover skip (default off, as in the engine)
     let (mut skip, mut skip_order, mut skip_fault) = (false, 1u8, 0u8);
     let mut skip_witness = 1u8;
+    // `symm` only: parallelise the reduction inside a block (round scheme)
+    let mut par_reduce = true;
     let mut i = 1;
     while i < argv.len() {
         let v = argv.get(i + 1).cloned().unwrap_or_default();
@@ -355,6 +357,7 @@ fn main() {
             "--skip-order" => skip_order = v.parse().unwrap(),
             "--skip-fault" => skip_fault = v.parse().unwrap(),
             "--skip-witness" => skip_witness = v.parse().unwrap(),
+            "--parreduce" => par_reduce = v == "on",
             o => panic!("unknown flag {o}"),
         }
         i += 2;
@@ -538,12 +541,14 @@ fn main() {
                     skip_order,
                     skip_witness,
                     skip_fault,
+                    par_reduce,
                 },
             );
             println!(
                 "{engine} m={m} k={k} D={d}: profile={:?} rank={:?} one={} names={:?} dims={:?} \
                  block_cols={:?} block_rank={:?} row_words={} row_nnz={} products={} inserted={} muladds={} verify_nonzero={} \
-                 threads={} batches={} skip={} queued_items={} skipped_items={} covered_cols={} witness_products={} witness_ms={:.0} {:.1}s",
+                 threads={} batches={} skip={} queued_items={} skipped_items={} covered_cols={} witness_products={} witness_ms={:.0} \
+                 par_reduce={} rounds={} requeued={} requeue_muladds={} {:.1}s",
                 sm.dims,
                 sm.dims.last().copied(),
                 sm.contains_one,
@@ -565,6 +570,10 @@ fn main() {
                 sm.covered_cols,
                 sm.witness_products,
                 sm.witness_ms,
+                par_reduce,
+                sm.rounds,
+                sm.requeued,
+                sm.requeue_muladds,
                 tc.elapsed().as_secs_f64()
             );
         }
