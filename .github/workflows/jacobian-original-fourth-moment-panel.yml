@@ -1,0 +1,64 @@
+name: Jacobian original frozen fourth-moment panel
+on:
+  push:
+    branches:
+      - research/jacobian-support-certificate-continuation-20261225
+    paths:
+      - '.github/workflows/jacobian-original-fourth-moment-panel.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Pinned bounded Rust qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=$(mktemp -d "$RUNNER_TEMP/jacobian-original-panel.XXXXXXXX")
+          echo "PANEL_OUT=$out" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$out/head.txt"
+          printf '%s\n' "$RUNNER_NAME" > "$out/runner.txt"
+          src=docs/session-logs/2026-12-24-jacobian-support-fourth-moment-panel.rs
+          csv=docs/session-logs/2026-12-22-jacobian-normalized-e7-supports.csv
+          gate=docs/session-logs/2026-12-25-jacobian-fourth-moment-panel-accept.awk
+          test "$(git hash-object 'docs/session-logs/2026-12-24-jacobian-support-fourth-moment-panel.rs')" = d3a96d9501a912e03956893d4886054c53c12729
+          test "$(git hash-object 'docs/session-logs/2026-12-22-jacobian-normalized-e7-supports.csv')" = 4ce349341310fc08bf00005c9bec0467d08f6307
+          test "$(git hash-object 'docs/session-logs/2026-12-24-jacobian-support-fourth-moment-panel.md')" = e51f6b67bbe78efc624e3e8a374ae94cabef779b
+          test "$(git hash-object 'docs/session-logs/2026-12-22-jacobian-e7-scale-lift-audit.md')" = 34736611ccc71d035bd26be4e477972a2922ec12
+          test "$(git hash-object 'docs/session-logs/2026-12-25-jacobian-v3-1-terminal-receipt.md')" = 1a226313002a726ea8b7d255656cff7a24fc96e7
+          test "$(git hash-object 'docs/session-logs/2026-12-25-jacobian-fourth-moment-panel-accept.awk')" = 714b567aca23fdfcf8791592bfcf80b194e57ae1
+          printf '%s  %s\n' a08c2fda7bc9a41e770b9378c3848c17ab37daac16d592e1c810f3eb5d8be099 "$csv" | sha256sum -c -
+          printf '%s  %s\n' 0e05e7ae7792b99201b74e2fa98313c080afde0d0f4c5522469e6b8153596636 "$gate" | sha256sum -c -
+          sha256sum docs/session-logs/2026-12-24-jacobian-support-fourth-moment-panel.rs docs/session-logs/2026-12-22-jacobian-normalized-e7-supports.csv docs/session-logs/2026-12-24-jacobian-support-fourth-moment-panel.md docs/session-logs/2026-12-22-jacobian-e7-scale-lift-audit.md docs/session-logs/2026-12-25-jacobian-v3-1-terminal-receipt.md docs/session-logs/2026-12-25-jacobian-fourth-moment-panel-accept.awk > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt" 2>&1
+          cat "$out/toolchain.txt"
+          status=0
+          (ulimit -v 524288; timeout 90s rustc +1.85.1 --edition=2021 --test -O "$src" -o "$out/panel") > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$out/panel" > "$out/binary.sha256"
+          status=0
+          (ulimit -v 524288; timeout 90s "$out/panel" --test-threads=1 --nocapture) > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          sha256sum "$out/build.log" "$out/run.log" > "$out/logs.sha256"
+          test "$status" = 0
+          grep -F '2 passed; 0 failed; 0 ignored' "$out/run.log"
+          awk -f "$gate" "$out/run.log" | tee "$out/acceptance.txt"
+          sha256sum -c "$out/inputs.sha256"
+      - name: Preserve evidence including failures
+        if: always() && env.PANEL_OUT != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-original-fourth-moment-panel
+          path: |
+            ${{ env.PANEL_OUT }}/*.txt
+            ${{ env.PANEL_OUT }}/*.log
+            ${{ env.PANEL_OUT }}/*.status
+            ${{ env.PANEL_OUT }}/*.sha256
