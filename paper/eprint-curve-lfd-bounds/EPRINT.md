@@ -619,8 +619,8 @@ evidence table name the script. No bound, value or evidence label changed and
 
 | file | SHA-256 |
 |---|---|
-| `paper/curve-lfd-bounds.pdf` | `3340923fa3b9446b393375b8479ac0191e7067efe681bf8a6d6ec7d7ece1ae09` |
-| `paper/curve-lfd-bounds.tex` | `857dc5303cdb6dff88a71844f621e7281ae2453a21ddcf57edb14a806cee1f53` |
+| `paper/curve-lfd-bounds.pdf` | `644b1c9253250b119d7ac317d2b77c6bc1ef4f4f43590a027f9664a889af9268` |
+| `paper/curve-lfd-bounds.tex` | `e3e123b8ded71ce5800e000af4688f620432b464481ef230cfa63f1f0bfa55c9` |
 | `paper/eprint-curve-lfd-bounds/eprint-abstract.txt` | `7c7e3930a61fd8a2752e6373f2e00d41acdf9089dec4ee0722cbc498d8af2e56` |
 
 The digests of the preceding builds were `42cbfd0d…0b2355` (PDF) and
