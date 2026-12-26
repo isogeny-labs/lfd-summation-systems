@@ -856,6 +856,74 @@ fn insert_row(
     }
 }
 
+/// Insert one batch's rows: per block, in queue order, blocks in parallel.
+///
+/// Rows headed for different blocks touch different echelons and nothing
+/// else, so the per-block chains commute **exactly**: block `λ`'s echelon
+/// sees the same prior rows as it would in one serial pass (every row that
+/// can affect it is a `λ` row, and those stay in order), `muladds` is a sum
+/// over the same reductions, and the new queue entries are merged back by
+/// their position in the serial order. Same pivots, same stored rows, same
+/// counters.
+///
+/// `rows[block]` is `(position in the serial order, row)`, ascending; empty
+/// rows are dropped by the caller (the serial path returned early on them).
+fn insert_batch(
+    sp: &Space,
+    ech: &mut [Ech],
+    cx: &Ctx,
+    rows: Vec<Vec<(u32, Vec<(u32, u32)>)>>,
+    queue: &mut Vec<Todo>,
+    out: &mut SymmClosure,
+) {
+    let done: Vec<(u64, u64, Vec<(u32, u32)>)> = ech
+        .par_iter_mut()
+        .zip(rows.into_par_iter())
+        .enumerate()
+        .map(|(block, (e, list))| {
+            if list.is_empty() {
+                return (0, 0, Vec::new());
+            }
+            let ncol = sp.col_orbit[block].len();
+            let mut acc = vec![0u64; ncol];
+            let (mut muladds, mut inserted) = (0u64, 0u64);
+            let mut made: Vec<(u32, u32)> = Vec::new();
+            for (gi, row) in list {
+                let mut from = ncol;
+                for &(c, x) in &row {
+                    acc[c as usize] = u64::from(x);
+                    from = from.min(c as usize);
+                }
+                let (rem, ma) = e.reduce(cx, &mut acc[..ncol], from);
+                muladds += ma;
+                match rem {
+                    // `reduce` returns early at a new pivot, leaving acc[lead..] dirty.
+                    Some((lead, data)) => {
+                        for x in acc[lead as usize..ncol].iter_mut() {
+                            *x = 0;
+                        }
+                        let deg = sp.col_deg[block][lead as usize];
+                        made.push((gi, e.rows.len() as u32));
+                        e.insert(lead, deg, data);
+                        inserted += 1;
+                    }
+                    // the None path already zeroed acc[from..ncol]
+                    None => debug_assert!(acc[..ncol].iter().all(|&x| x == 0)),
+                }
+            }
+            (muladds, inserted, made)
+        })
+        .collect();
+    let mut merged: Vec<(u32, u16, u32)> = Vec::new();
+    for (block, (muladds, inserted, made)) in done.into_iter().enumerate() {
+        out.muladds += muladds;
+        out.inserted += inserted;
+        merged.extend(made.into_iter().map(|(gi, ri)| (gi, block as u16, ri)));
+    }
+    merged.sort_unstable();
+    queue.extend(merged.into_iter().map(|(_, block, row)| Todo { block, row }));
+}
+
 /// The `M`-space copies a stored row contributes: one per tableau of its
 /// shape, tagged with the `H`-isotypic type it lives in.
 fn row_copies(sp: &Space, ech: &Ech, td: Todo) -> Vec<(usize, Vec<(u32, u32)>)> {
@@ -988,11 +1056,12 @@ fn closure_symm_in_pool(
     // inserted -- `Ech::insert` only pushes, nothing interreduces -- and
     // product formation and `project` read no echelon at all. Only
     // `insert_row` touches the echelons and the queue. So a batch's products
-    // are formed and projected in parallel into per-worker buffers, then the
-    // rows are inserted **serially, in queue order**, which is exactly the
-    // order the single-threaded loop used. Hence the schedule -- which
-    // products are formed, in which order rows meet the echelon -- depends on
-    // neither the thread count nor `opts.batch`.
+    // are formed and projected in parallel into per-worker buffers; the rows
+    // are then inserted **in queue order**, one serial chain per block, the
+    // chains in parallel (`insert_batch` -- rows for different blocks commute
+    // exactly). Hence the schedule -- which products are formed, in which
+    // order rows meet the echelon -- depends on neither the thread count nor
+    // `opts.batch`.
     let pool = BufPool::new(nmono, sp.orbits.len());
     let naive = opts.mode == SymmMode::NaiveTrivial;
     let batch = opts.batch.max(1);
@@ -1057,12 +1126,21 @@ fn closure_symm_in_pool(
                 })
             })
             .collect();
+        // Serial order of the batch's rows; the insert chains then run one
+        // per block, in parallel (`insert_batch`).
+        let mut by_block: Vec<Vec<(u32, Vec<(u32, u32)>)>> =
+            (0..nblk).map(|_| Vec::new()).collect();
+        let mut gi = 0u32;
         for rows in formed {
             out.products += 1;
             for (lam2, row) in rows {
-                insert_row(&sp, &mut ech[lam2], &cx, lam2, row, &mut racc, &mut queue, &mut out);
+                if !row.is_empty() {
+                    by_block[lam2].push((gi, row));
+                }
+                gi += 1;
             }
         }
+        insert_batch(&sp, &mut ech, &cx, by_block, &mut queue, &mut out);
     }
     out.threads = rayon::current_num_threads();
 
