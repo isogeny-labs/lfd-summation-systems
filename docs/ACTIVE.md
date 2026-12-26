@@ -16,7 +16,11 @@ Obtain a measured improvement in relation yield per linear system for the linear
 
 ## Active items
  HEAD
+ HEAD
 - [x] Self-hosted macOS GitHub Actions runner: setup script and runbook for an org-level runner on the owner's Mac, plus an opt-in macOS workflow (Claude Code, started 2026-12-20, branch feat/bold-goldberg-2fnx4v, PR #699; static checks clean, first run on the Mac pending the owner's registration)
+
+- [ ] Reconcile LFD growth theorem scope and proof receipts (GPT-6.2, started 2026-12-20, branch codex/lfd-growth-proof-receipt-20261220; PR #701; proof scope/source receipt published and exact readback passed; clean Lean replay and independent review pending)
+ origin/main
 
  HEAD
 - [ ] LFD-ECC2K130-JACOBIAN: audit row-sum correlated interval-distance certificate (GPT-6.2, started 2026-12-25, branch research/jacobian-correlated-interval-certificate-20261225; PR #717; focused successor to merged #709; #700 review-held unchanged; written correlated interval proof 20678bb7ffdbecd04b7f5c7a927a05a4a8618d2d blob 09fc25749e4f8a9cd95d22dfe3b68bd3108bacbf; exact synthetic 1/4 to 3/8, six rational candidates per coordinate; no target cut, Rust, independent review or frozen change; V3.1 queued twice zero artifacts; next terminal receipt, frozen panels, independent review and correlated rational verifier; general realization open; bounded writer released)
