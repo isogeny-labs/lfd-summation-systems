@@ -90,22 +90,60 @@
 //! space and collapses far below `V`.
 //!
 //! Exact, single pass, no skipping, no interreduction: a pilot instrument.
-//! It is a **memory** construction; no sparse or skip path is implemented, so
-//! no speed claim is made for it.
+//! It is a **memory** construction; no sparse path is implemented, so no
+//! speed claim is made for it against the split engine.
+//!
+//! ## Parallelism
+//!
+//! The closure loop is parallel in both of its stages, and the schedule --
+//! which products are formed, and the order in which rows meet the echelons
+//! -- is the single-threaded one, whatever the thread count
+//! (`symm_schedule_does_not_depend_on_the_thread_count` pins `products`,
+//! `inserted` and `muladds`). A batch of queue items has its copies,
+//! products and projections formed by rayon into per-worker buffers (none of
+//! that reads a mutable echelon); its rows are then reduced and inserted,
+//! one chain per block, the chains running in parallel because rows for
+//! different blocks commute exactly.
+//!
+//! Blocks alone do not fill a machine: at `m = 3` there are three of them and
+//! the `(2,1)` block carries most of the work. So the reduction **inside** a
+//! block is parallel too (`SymmOptions::par_reduce`, on by default, after
+//! `par_second` of [`hky_fp_tower_fast2`](super::hky_fp_tower_fast2)): the
+//! batch's candidates are reduced against a frozen echelon in parallel and
+//! accepted serially in a fixed order, round by round. Re-reducing the
+//! candidates a round rejected is repeated work, so the cost counters
+//! (`muladds`, `products`) move, and they depend on `SymmOptions::batch`;
+//! the space -- `dims`, `block_rank`, `contains_one`, `inserted` -- does
+//! not, at any thread count or batch size.
 
 use std::collections::HashMap;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::Instant;
+
+use rayon::prelude::*;
 
 use crate::cryptanalysis::hky_fp_tower::{HkyRing, NfPoly};
 use crate::cryptanalysis::hky_fp_tower_fast::{
-    detect_simd, mul_tower_var_pub as mul_tower_var, Simd,
+    detect_simd, mul_tower_var_pub as mul_tower_var, RowS, Simd,
 };
 use crate::cryptanalysis::hky_fp_tower_sym3::{
     image_basis, inverse, make_proj, mat_vec, Ctx, Ech,
 };
 
 const NONE: u32 = u32::MAX;
+
+/// A block column that no formed product covers ([`SymmOptions::skip`]).
+const NO_COVER: u16 = u16::MAX;
+
+/// PROOF.md §3 case 3: the products of a row of block `lam` whose leading
+/// block column is `lead` need not be formed for a variable of order `kb`,
+/// because the column is covered with a strictly smaller order. Faults 6 and
+/// 8 (negative controls) accept an equal order and any order; the proof
+/// covers neither.
+fn covered(cover: &[Vec<u16>], lam: usize, lead: u32, kb: u16, fault: u8) -> bool {
+    let x = cover[lam][lead as usize];
+    x != NO_COVER && (x < kb || (fault == 6 && x == kb) || fault == 8)
+}
 
 /// Index of the trivial irrep (shape `(m)`); it is first by construction
 /// (partitions are generated in descending lexicographic order), matching the
@@ -135,22 +173,97 @@ pub struct SymmOptions {
     pub mode: SymmMode,
     /// Closedness check of the reconstructed `M`-space under every variable.
     pub verify: bool,
-    /// Which row store to use. The hybrid sparse/dense store is the
-    /// default; `Dense` is the representation this engine used before
-    /// 2026-12-26, kept so a run can be compared against the one the
+    /// Which row store the per-block echelons use. The hybrid sparse/dense
+    /// store is the default; `Dense` is the representation this engine used
+    /// before 2026-12-26, kept so a run can be compared against the one the
     /// recorded numbers were taken with, and `Sparse` is the floor. The
-    /// choice must not change any output but `row_words`, `sparse_rows`,
-    /// `dense_rows`, `muladds` and the time.
+    /// choice must not change any output but `row_words`, `row_bytes`,
+    /// `sparse_rows`, `dense_rows`, `muladds` and the time.
     pub store: RowStore,
-    /// The lead-cover skip of `records/hky_engine_skip_20261118/PROOF.md`,
-    /// transferred to isotypic blocks by `records/hky_engine_sym4_20261220/`
-    /// §7.2. Source 1 only (covers from formed products); the witness
-    /// spaces of `PROOF.md` §2.3 are not implemented. Default off, as
-    /// upstream's is.
+    /// Worker threads for the parallel product/projection pass. `0` uses the
+    /// ambient rayon pool (what [`Fast2Options`](super::hky_fp_tower_fast2)
+    /// does: there the caller installs a pool); any other value builds a
+    /// private pool of that size for the run. The schedule does **not**
+    /// depend on it: see `symm_schedule_does_not_depend_on_the_thread_count`.
+    pub threads: usize,
+    /// Queue items taken at once (their products are formed and projected in
+    /// parallel, then reduced and inserted). Which products are formed does
+    /// not depend on it -- product formation reads no echelon row that the
+    /// batch itself could add -- so with [`SymmOptions::par_reduce`] off the
+    /// whole schedule is independent of it and it only trades peak memory
+    /// for parallel slack. With `par_reduce` on it also sets how many
+    /// candidates a reduction round sees, so it moves the cost counters
+    /// (not the space): see `par_reduce`.
+    pub batch: usize,
+    /// The lead-cover skip (`records/hky_engine_symm_skip_20261226/PROOF.md`,
+    /// the isotypic adaptation of
+    /// `records/hky_engine_skip_20261118/PROOF.md`). Fix an injective order
+    /// `κ` on the `t` block-0 variables. When a formed product's raw
+    /// projection into block `λ` has its leading column `ℓ` one degree above
+    /// the source row, `ℓ` is *covered* in `λ` with `κ(a)` for the variable
+    /// `a` that made it; a queued item `(r, b)` whose row `r` of block `λ`
+    /// has leading column covered with some `κ₀ < κ(b)` is dropped — before
+    /// `r` is lifted to its `d_λ` copies, so the whole fan-out is saved.
+    /// The final span, hence `dims`, `block_rank` and `contains_one`, is
+    /// unchanged; only the counters and the stored basis differ.
+    ///
+    /// **Default `false`.** Only honoured in [`SymmMode::Full`]: the proof
+    /// is about the true closure, not about the `NaiveTrivial` control.
+    ///
+    /// Covers from formed products alone turn out to skip almost nothing
+    /// here (46 of 33,190 items at m=3, k=5), because this engine serves one
+    /// row at a time, so a cover minted while an item is served arrives after
+    /// the rows that could have used it. The witness source below is what
+    /// buys the saving; upstream's labelled semi-echelon is not implemented.
     pub skip: bool,
-    /// `κ` on the `t` block-0 variables. `true` (upstream's default
-    /// `skip_order` 1): `κ` decreasing in the variable index.
-    pub skip_order_desc: bool,
+    /// `κ`: 0 increasing in the block-0 variable index, anything else
+    /// (the upstream default) decreasing. Main's `skip_order_desc: bool`
+    /// (PR #720), dropped in the 2026-12-26 reconciliation, is this field:
+    /// its `true` is `skip_order == 1`, its `false` is `skip_order == 0`.
+    pub skip_order: u8,
+    /// Witnesses at insertion (PROOF.md §2.3, upstream's `skip_witness`).
+    /// 0: only the covers of formed products — which on these cells is
+    /// almost nothing, because a cover minted while an item is served
+    /// arrives after the rows that could use it were served. 1: when a row
+    /// `s` of degree `d − 1 ≤ c − 2` is inserted, the leading column of
+    /// every projection of `x_a · (copy of s)` that has degree `d` covers
+    /// that column with `κ(a)`. Only `top_{d−1}(s)` decides those leads, so
+    /// the pass lifts and multiplies the top-degree part alone and never
+    /// reduces; the saving it buys is the echelon work of the items it lets
+    /// the server drop. Upstream's labelled semi-echelon (`skip_witness 2`)
+    /// is not implemented here.
+    pub skip_witness: u8,
+    /// Negative controls outside the proof, as upstream: 6 also skips when
+    /// `κ₀ = κ(b)`, 7 takes covers from leads of any degree, 8 skips
+    /// whenever the leading column is covered at all. 0: the proved rule.
+    pub skip_fault: u8,
+    /// Parallelise the reduction **inside** a block (round scheme, after
+    /// `hky_fp_tower_fast2`'s `par_second`). With it off, a block's batch is
+    /// one serial reduce-and-insert chain, as before 2026-12-26; blocks still
+    /// run in parallel with each other. With it on, a block's batch is driven
+    /// in deterministic rounds: every pending candidate is reduced against a
+    /// *frozen* echelon in parallel, then, serially and in the candidates'
+    /// fixed order, a candidate whose leading column is still free is
+    /// inserted; the rest are re-reduced in the next round against the
+    /// enlarged echelon.
+    ///
+    /// The re-reduction is repeated work, so `muladds` rises
+    /// ([`SymmClosure::requeue_muladds`] is exactly how much). The span is
+    /// not affected: a batch still ends with the same echelon span, and the
+    /// set of leading columns of a space is independent of the order rows
+    /// meet it, so `dims`, `block_rank`, `contains_one` and `inserted` are
+    /// the same. The *stored rows* differ above their leads (an echelon is
+    /// not unique), so later products, and with them `products`, `muladds`
+    /// and the skip's covers, do differ.
+    ///
+    /// Rounds are deterministic: the parallel phase only reads an immutable
+    /// echelon and the serial phase runs in a fixed order, so every counter
+    /// is identical at 1, 2 and 4 threads
+    /// (`symm_schedule_does_not_depend_on_the_thread_count`). Unlike the
+    /// serial path, the cost counters **do** depend on [`SymmOptions::batch`]
+    /// — a wider batch offers more candidates per round, so more of them
+    /// collide and are re-reduced. The space does not.
+    pub par_reduce: bool,
 }
 
 impl Default for SymmOptions {
@@ -159,8 +272,13 @@ impl Default for SymmOptions {
             mode: SymmMode::Full,
             verify: false,
             store: RowStore::Hybrid,
+            threads: 0,
+            batch: 64,
             skip: false,
-            skip_order_desc: true,
+            skip_order: 1,
+            skip_witness: 1,
+            skip_fault: 0,
+            par_reduce: true,
         }
     }
 }
@@ -192,12 +310,10 @@ pub struct SymmClosure {
     /// Bytes the stored rows actually occupy (sparse entries cost 8, dense
     /// words 4). This, not `row_words`, is what the stores cost.
     pub row_bytes: u64,
-    /// Items `(row, variable)` the lead-cover skip dropped, and the items
-    /// that were served. `skipped_items = 0` whenever `skip` is off.
-    pub skipped_items: u64,
-    pub served_items: u64,
-    /// Covers recorded by source 1, and projections whose lead fell below
-    /// `deg(s) + 1` so that they covered nothing (a degree fall).
+    /// Covers recorded by source 1 (formed products), and projections whose
+    /// lead fell below `deg(s) + 1` so that they covered nothing (a degree
+    /// fall). Source 1 only: the witness pass has its own counter,
+    /// `witness_products`.
     pub covers_set: u64,
     pub cover_falls: u64,
     pub muladds: u64,
@@ -205,8 +321,39 @@ pub struct SymmClosure {
     pub inserted: u64,
     pub verify_products: u64,
     pub verify_nonzero: u64,
+    /// [`SymmOptions::skip`]: whether the skip was active in this run.
+    pub skip_on: bool,
+    /// Product items (stored row × block-0 variable) that reached the
+    /// server, and of those the ones dropped by the lead-cover criterion.
+    /// The items actually served are `queued_items - skipped_items` (what
+    /// main's `served_items` counted before the two skips were reconciled).
+    pub queued_items: u64,
+    pub skipped_items: u64,
+    /// [`SymmOptions::skip_witness`]: products formed by the witness pass
+    /// (top-degree parts, never reduced) and the seconds it took.
+    pub witness_products: u64,
+    pub witness_ms: f64,
+    /// Block columns carrying a cover at the end of the run (0 with the
+    /// skip off, where no cover is recorded).
+    pub covered_cols: u64,
     pub ms: f64,
     pub simd: &'static str,
+    /// Threads the parallel pass actually ran on (not answer-bearing).
+    pub threads: usize,
+    /// Batches the BFS loop consumed (not answer-bearing).
+    pub batches: u64,
+    /// [`SymmOptions::par_reduce`]: reduction rounds run (summed over blocks
+    /// and batches; one per block-batch with the round scheme off), pending
+    /// candidates sent to a later round because their leading column was
+    /// claimed first, and the `muladds` spent in rounds after a block-batch's
+    /// first. A requeued candidate resumes where the round left it
+    /// ([`Cand::Reduced`]), so `requeue_muladds` is continuation, not
+    /// repetition; what the scheme costs against the serial chain is the
+    /// difference in total `muladds` (and the per-round rescan, which is not
+    /// a `muladd`).
+    pub rounds: u64,
+    pub requeued: u64,
+    pub requeue_muladds: u64,
 }
 
 // ── permutations of the m blocks ────────────────────────────────────────
@@ -806,6 +953,23 @@ impl Buf {
     }
 }
 
+/// One scatter buffer per worker, as [`hky_fp_tower_fast2`]'s `Pool` does:
+/// the buffers are `|M|`-sized, so they are reused across the whole run
+/// rather than allocated per task.
+struct BufPool(Vec<Mutex<Buf>>);
+
+impl BufPool {
+    fn new(nmono: usize, norb: usize) -> BufPool {
+        let k = rayon::current_num_threads() + 1;
+        BufPool((0..k).map(|_| Mutex::new(Buf::new(nmono, norb))).collect())
+    }
+    fn with<T>(&self, f: impl FnOnce(&mut Buf) -> T) -> T {
+        let i = rayon::current_thread_index().map_or(self.0.len() - 1, |i| i % (self.0.len() - 1));
+        let mut g = self.0[i].lock().unwrap_or_else(|e| e.into_inner());
+        f(&mut g)
+    }
+}
+
 /// Project the bucketed monomial values onto `U_λ` through `e_{T1(λ), T_i}`.
 fn project(sp: &Space, buf: &Buf, lam: usize, ti: usize, p: u64) -> Vec<(u32, u32)> {
     let mut row: Vec<(u32, u32)> = Vec::new();
@@ -869,12 +1033,263 @@ fn insert_row(
     }
 }
 
+/// What one block's batch did, merged by [`insert_batch`].
+#[derive(Default)]
+struct BlockOut {
+    muladds: u64,
+    inserted: u64,
+    /// (position in the batch's serial order, row index in the echelon)
+    made: Vec<(u32, u32)>,
+    rounds: u64,
+    requeued: u64,
+    requeue_muladds: u64,
+}
+
+/// One block's batch as a single serial reduce-and-insert chain
+/// ([`SymmOptions::par_reduce`] off): the pre-2026-12-26 path.
+fn insert_block_serial(
+    sp: &Space,
+    e: &mut Ech,
+    cx: &Ctx,
+    block: usize,
+    list: Vec<(u32, Vec<(u32, u32)>)>,
+) -> BlockOut {
+    let ncol = sp.col_orbit[block].len();
+    let mut acc = vec![0u64; ncol];
+    let mut o = BlockOut { rounds: 1, ..BlockOut::default() };
+    for (gi, row) in list {
+        let mut from = ncol;
+        for &(c, x) in &row {
+            acc[c as usize] = u64::from(x);
+            from = from.min(c as usize);
+        }
+        let (rem, ma) = e.reduce(cx, &mut acc[..ncol], from);
+        o.muladds += ma;
+        match rem {
+            // `reduce` returns early at a new pivot, leaving acc[lead..] dirty.
+            Some((lead, data)) => {
+                for x in acc[lead as usize..ncol].iter_mut() {
+                    *x = 0;
+                }
+                let deg = sp.col_deg[block][lead as usize];
+                o.made.push((gi, e.rows.len() as u32));
+                e.insert(lead, deg, data);
+                o.inserted += 1;
+            }
+            // the None path already zeroed acc[from..ncol]
+            None => debug_assert!(acc[..ncol].iter().all(|&x| x == 0)),
+        }
+    }
+    o
+}
+
+/// A candidate row waiting to be inserted into a block's echelon: either as
+/// the caller handed it over (sparse, ascending) or as a round left it —
+/// reduced against that round's echelon, monic, dense from its leading
+/// column, every column below it zero.
+enum Cand {
+    Sparse(Vec<(u32, u32)>),
+    /// A row as `Ech::reduce` handed it back: its leading column, then the
+    /// row in the echelon's own store (`RowS`, main's hybrid representation).
+    Reduced(u32, RowS<u32>),
+}
+
+impl Cand {
+    /// Load into the (clean) dense accumulator; return the first column that
+    /// can be non-zero.
+    fn load(&self, acc: &mut [u64]) -> usize {
+        match self {
+            Cand::Sparse(row) => {
+                let mut from = acc.len();
+                for &(c, x) in row {
+                    acc[c as usize] = u64::from(x);
+                    from = from.min(c as usize);
+                }
+                from
+            }
+            Cand::Reduced(lead, data) => {
+                data.for_each(|c, x| acc[c as usize] = u64::from(x));
+                *lead as usize
+            }
+        }
+    }
+}
+
+/// One block's batch in deterministic parallel rounds
+/// ([`SymmOptions::par_reduce`] on), after `par_second` of
+/// [`hky_fp_tower_fast2`](super::hky_fp_tower_fast2).
+///
+/// Each round reduces **every** pending candidate against the block's
+/// echelon frozen as it stands, in parallel (`Ech::reduce` takes `&self` and
+/// a private accumulator, so this reads only immutable state); then,
+/// serially and in the candidates' fixed order, a candidate whose leading
+/// column is still free — not a pivot, and not claimed by an earlier
+/// candidate accepted in this same round — is inserted. The rest wait for
+/// the next round, which reduces them further against the echelon this one
+/// enlarged.
+///
+/// A rejected candidate is carried forward **as the round reduced it**
+/// (`Cand::Reduced`), not as it arrived, so the next round resumes at its
+/// leading column instead of redoing the elimination below it: the work a
+/// round does is never thrown away. What the scheme does cost against one
+/// serial chain is the rescan of the candidate's dense tail once per round
+/// it survives, and the arithmetic that follows from the different stored
+/// rows (below).
+///
+/// Why the span is unaffected. Every candidate is either reduced to zero
+/// (already in the span) or inserted, having only been scaled and had
+/// multiples of echelon rows subtracted, so after the batch the echelon
+/// spans exactly `span(before) + span(batch rows)` — what the serial chain
+/// spans. The set of leading columns of an echelon basis is an invariant of
+/// the space it spans, so the pivots, their degrees, the per-block ranks and
+/// `inserted` are the same as the serial chain's. Only the entries of a
+/// stored row *above* its lead can differ: accepting two candidates in one
+/// round leaves each unreduced against the other, which a non-interreduced
+/// echelon (`Ech::insert` only pushes) allows. Those differences do reach
+/// the counters, because later products are formed from stored rows.
+///
+/// Why it is deterministic. The parallel phase is a pure map over an
+/// immutable echelon and `collect` keeps the order; the serial phase walks
+/// that order. So the rounds, the winners, and every counter are the same at
+/// any thread count. They are **not** the same at every `opts.batch`: a
+/// wider batch puts more candidates in a round, so more of them collide.
+fn insert_block_rounds(
+    sp: &Space,
+    e: &mut Ech,
+    cx: &Ctx,
+    block: usize,
+    list: Vec<(u32, Vec<(u32, u32)>)>,
+) -> BlockOut {
+    let ncol = sp.col_orbit[block].len();
+    let mut o = BlockOut::default();
+    let mut pending: Vec<(u32, Cand)> =
+        list.into_iter().map(|(gi, row)| (gi, Cand::Sparse(row))).collect();
+    let mut next: Vec<(u32, Cand)> = Vec::new();
+    while !pending.is_empty() {
+        let first = o.rounds == 0;
+        o.rounds += 1;
+        let frozen: &Ech = e;
+        // One private accumulator per rayon job, reused across its items;
+        // `reduce` leaves it clean (we zero the tail it returns dirty).
+        let red: Vec<(Option<(u32, RowS<u32>)>, u64)> = pending
+            .par_iter()
+            .map_init(
+                || vec![0u64; ncol],
+                |acc, (_gi, cand)| {
+                    let from = cand.load(&mut acc[..ncol]);
+                    let (rem, ma) = frozen.reduce(cx, &mut acc[..ncol], from);
+                    match &rem {
+                        // `reduce` returns early at a new pivot, leaving acc[lead..] dirty.
+                        Some((lead, _)) => {
+                            for x in acc[*lead as usize..ncol].iter_mut() {
+                                *x = 0;
+                            }
+                        }
+                        // the None path already zeroed acc[from..ncol]
+                        None => debug_assert!(acc[..ncol].iter().all(|&x| x == 0)),
+                    }
+                    (rem, ma)
+                },
+            )
+            .collect();
+        next.clear();
+        for ((gi, _), (rem, ma)) in pending.drain(..).zip(red) {
+            o.muladds += ma;
+            if !first {
+                o.requeue_muladds += ma;
+            }
+            let Some((lead, data)) = rem else { continue };
+            if e.pivot[lead as usize] == NONE {
+                let deg = sp.col_deg[block][lead as usize];
+                o.made.push((gi, e.rows.len() as u32));
+                e.insert(lead, deg, data);
+                o.inserted += 1;
+            } else {
+                // claimed this round (or already a pivot): carry the reduced
+                // row to the next round, which resumes at `lead`.
+                o.requeued += 1;
+                next.push((gi, Cand::Reduced(lead, data)));
+            }
+        }
+        std::mem::swap(&mut pending, &mut next);
+    }
+    o
+}
+
+/// Insert one batch's rows: per block, blocks in parallel.
+///
+/// Rows headed for different blocks touch different echelons and nothing
+/// else, so the per-block chains commute **exactly**: block `λ`'s echelon
+/// sees the same prior rows as it would in one serial pass (every row that
+/// can affect it is a `λ` row, and those stay in order), and the new queue
+/// entries are merged back by their position in the serial order.
+///
+/// Within a block the work is either one serial chain or
+/// [`insert_block_rounds`] ([`SymmOptions::par_reduce`]); either way the
+/// batch ends with the same span and the same pivots, and the queue is
+/// extended in the batch's serial order.
+///
+/// `rows[block]` is `(position in the serial order, row)`, ascending; empty
+/// rows are dropped by the caller (the serial path returned early on them).
+fn insert_batch(
+    sp: &Space,
+    ech: &mut [Ech],
+    cx: &Ctx,
+    rows: Vec<Vec<(u32, Vec<(u32, u32)>)>>,
+    queue: &mut Vec<Todo>,
+    out: &mut SymmClosure,
+    par_reduce: bool,
+) {
+    let done: Vec<BlockOut> = ech
+        .par_iter_mut()
+        .zip(rows.into_par_iter())
+        .enumerate()
+        .map(|(block, (e, list))| {
+            if list.is_empty() {
+                BlockOut::default()
+            } else if par_reduce {
+                insert_block_rounds(sp, e, cx, block, list)
+            } else {
+                insert_block_serial(sp, e, cx, block, list)
+            }
+        })
+        .collect();
+    let mut merged: Vec<(u32, u16, u32)> = Vec::new();
+    for (block, o) in done.into_iter().enumerate() {
+        out.muladds += o.muladds;
+        out.inserted += o.inserted;
+        out.rounds += o.rounds;
+        out.requeued += o.requeued;
+        out.requeue_muladds += o.requeue_muladds;
+        merged.extend(o.made.into_iter().map(|(gi, ri)| (gi, block as u16, ri)));
+    }
+    merged.sort_unstable();
+    queue.extend(merged.into_iter().map(|(_, block, row)| Todo { block, row }));
+}
+
 /// The `M`-space copies a stored row contributes: one per tableau of its
 /// shape, tagged with the `H`-isotypic type it lives in.
 fn row_copies(sp: &Space, ech: &Ech, td: Todo) -> Vec<(usize, Vec<(u32, u32)>)> {
+    row_copies_part(sp, ech, td, None)
+}
+
+/// `row_copies`, optionally restricted to the columns of one degree
+/// (`top`): the witness pass of PROOF.md §2.3 needs `top_{d−1}(s)` only,
+/// because `top_d(x_a · s)` depends on nothing else.
+fn row_copies_part(
+    sp: &Space,
+    ech: &Ech,
+    td: Todo,
+    top: Option<u8>,
+) -> Vec<(usize, Vec<(u32, u32)>)> {
     let lam = td.block as usize;
     let r = &ech.rows[td.row as usize];
-    let cols: Vec<(u32, u64)> = r.entries();
+    // the stored block row's non-zeros, whichever representation it is in
+    let cols: Vec<(u32, u64)> = r
+        .entries()
+        .into_iter()
+        .filter(|&(col, _)| top.is_none_or(|d| sp.col_deg[lam][col as usize] == d))
+        .collect();
     let p = sp.p;
     (0..sp.dim[lam] as usize)
         .map(|ti| {
@@ -901,7 +1316,84 @@ fn row_copies(sp: &Space, ech: &Ech, td: Todo) -> Vec<(usize, Vec<(u32, u32)>)> 
         .collect()
 }
 
+/// PROOF.md §2.3, source (1) in isotypic form: for the newly inserted row
+/// `s = ech[λ].rows[ri]` of degree `d − 1 ≤ c − 2` and every block-0 variable
+/// `a`, the leading column of each projection of `x_a · e_{T,T1} s` covers
+/// that column with `κ(a)` when it has degree `d`. `top_d(x_a · s)` depends
+/// only on `top_{d−1}(s)`, so the pass lifts the top-degree part alone; it
+/// never reduces and never inserts, so it changes no stored row.
+#[allow(clippy::too_many_arguments)]
+fn mint_witness_covers(
+    sp: &Space,
+    ech: &[Ech],
+    td: Todo,
+    c: u32,
+    kappa: &[u16],
+    fault: u8,
+    buf: &mut Buf,
+    cover: &mut [Vec<u16>],
+    out: &mut SymmClosure,
+) {
+    let lam = td.block as usize;
+    let ds = ech[lam].rows[td.row as usize].deg;
+    if u32::from(ds) + 2 > c {
+        return; // the proof needs s ∈ U_{≤d−1} with d ≤ c − 1
+    }
+    let p = sp.p;
+    let p2 = p * p;
+    for (ht, mvec) in &row_copies_part(sp, &ech[lam], td, Some(ds)) {
+        if mvec.is_empty() {
+            continue;
+        }
+        for (v, &ka) in kappa.iter().enumerate() {
+            out.witness_products += 1;
+            for &(mono, coeff) in mvec {
+                let f = coeff as u64;
+                for &(col, pc) in sp.prod(v, mono as usize) {
+                    buf.note(col as usize);
+                    let a = &mut buf.acc[col as usize];
+                    *a += f * pc as u64;
+                    if *a >= p2 {
+                        *a -= p2;
+                    }
+                }
+            }
+            buf.bucketise(sp, p);
+            for ti in 0..sp.targets[*ht].len() {
+                let (lam2, ti2) = sp.targets[*ht][ti];
+                let row = project(sp, buf, lam2, ti2, p);
+                if let Some(&(pl, _)) = row.first() {
+                    if sp.col_deg[lam2][pl as usize] == ds + 1 || fault == 7 {
+                        let x = &mut cover[lam2][pl as usize];
+                        *x = (*x).min(ka);
+                    }
+                }
+            }
+            buf.clear_buckets();
+        }
+    }
+}
+
 pub fn closure_symm(
+    ring: &HkyRing,
+    gens: &[NfPoly],
+    c: u32,
+    t: usize,
+    m: usize,
+    opts: &SymmOptions,
+) -> SymmClosure {
+    if opts.threads == 0 {
+        closure_symm_in_pool(ring, gens, c, t, m, opts)
+    } else {
+        rayon::ThreadPoolBuilder::new()
+            .num_threads(opts.threads)
+            .build()
+            .expect("symm: could not build the thread pool")
+            .install(|| closure_symm_in_pool(ring, gens, c, t, m, opts))
+    }
+}
+
+fn closure_symm_in_pool(
     ring: &HkyRing,
     gens: &[NfPoly],
     c: u32,
@@ -956,6 +1448,23 @@ pub fn closure_symm(
     let mut racc = vec![0u64; widest];
     let mut queue: Vec<Todo> = Vec::new();
 
+    // ── the lead-cover skip (PROOF.md of records/hky_engine_symm_skip_20261226)
+    // The proof is about the true closure; the NaiveTrivial control is out of
+    // its scope, so the skip is inert there.
+    let skip_on = opts.skip && opts.mode == SymmMode::Full;
+    out.skip_on = skip_on;
+    // κ on the t block-0 variables — fact (A): they are the only variables
+    // whose products the engine forms, so they are the proof's representatives.
+    let kappa: Vec<u16> = (0..sp.t)
+        .map(|v| if opts.skip_order == 0 { v } else { sp.t - 1 - v } as u16)
+        .collect();
+    // one u16 per block column; empty (and never read) with the skip off
+    let mut cover: Vec<Vec<u16>> = if skip_on {
+        (0..nblk).map(|b| vec![NO_COVER; sp.col_orbit[b].len()]).collect()
+    } else {
+        Vec::new()
+    };
+
     // ── the generators are S_m-invariant: pure trivial component ──
     for gpoly in gens {
         if HkyRing::degree(gpoly) > c {
@@ -978,107 +1487,177 @@ pub fn closure_symm(
         insert_row(&sp, &mut ech[TRIV], &cx, TRIV, row, &mut racc, &mut queue, &mut out);
     }
 
-    // ── the lead-cover skip (PROOF.md §2, sym4 README §7.2) ──
-    // `cover[λ][ℓ]` is the least `κ₀` for which the engine has formed a
-    // `w = π_{λ,T1} T_a s` with `lead(w) = ℓ` and `κ(a) ≤ κ₀` (source 1).
-    // `κ` runs over the `t` block-0 variables, which fact (A) makes the
-    // only variables whose products this engine forms.
-    let kappa = |v: usize| -> u16 {
-        if opts.skip_order_desc { (sp.t - 1 - v) as u16 } else { v as u16 }
-    };
-    let mut cover: Vec<Vec<u16>> = if opts.skip {
-        (0..nblk).map(|b| vec![u16::MAX; sp.col_orbit[b].len()]).collect()
-    } else {
-        Vec::new()
-    };
-
     // ── BFS closure ──
+    //
+    // Batched, and parallel in the two pure stages. A queue item's copies
+    // (`row_copies`) read one echelon row that was frozen when it was
+    // inserted -- `Ech::insert` only pushes, nothing interreduces -- and
+    // product formation and `project` read no echelon at all. Only the
+    // insertion touches the echelons and the queue. So a batch's products
+    // are formed and projected in parallel into per-worker buffers; the rows
+    // are then inserted **in queue order**, one serial chain per block, the
+    // chains in parallel (`insert_batch` -- rows for different blocks commute
+    // exactly). Hence the schedule -- which products are formed, in which
+    // order rows meet the echelon -- depends on neither the thread count nor
+    // `opts.batch`.
+    let pool = BufPool::new(nmono, sp.orbits.len());
+    let naive = opts.mode == SymmMode::NaiveTrivial;
+    let batch = opts.batch.max(1);
     let mut qi = 0usize;
+    // (index into `items`, copy index, variable)
+    let mut tasks: Vec<(u32, u32, u32)> = Vec::new();
+    let mut item_vars: Vec<Vec<usize>> = Vec::new();
+    let mut wpend = 0usize;
+    let do_witness = skip_on && opts.skip_witness == 1;
     while qi < queue.len() {
-        let td = queue[qi];
-        qi += 1;
-        let (lead_deg, lead_col) = {
+        // Witnesses for every row queued so far, minted at the batch
+        // boundary, before the batch's skip decisions read `cover`. PROOF.md:
+        // a cover is sound whenever it is minted; minting early is only what
+        // makes it useful. `buf` is clean here (the parallel pass uses the
+        // per-worker buffers of `pool`, never this one).
+        if do_witness {
+            let w0 = Instant::now();
+            while wpend < queue.len() {
+                let t2 = queue[wpend];
+                wpend += 1;
+                mint_witness_covers(
+                    &sp, &ech, t2, c, &kappa, opts.skip_fault, &mut buf, &mut cover, &mut out,
+                );
+            }
+            out.witness_ms += w0.elapsed().as_secs_f64() * 1e3;
+        }
+        let hi = (qi + batch).min(queue.len());
+        // Which items of this batch are formed, and for which block-0
+        // variables. Both decisions are taken here, against the `cover` table
+        // as it stands at the batch boundary, and for the whole row at once:
+        // PROOF.md case 2 needs *all* `d_λ` copies of a formed item, so a
+        // variable is either formed for every copy or for none. Reading
+        // `cover` only at the boundary is what keeps the schedule independent
+        // of the thread count -- a cover minted by this batch's own products
+        // is applied from the next batch. It costs almost nothing: covers
+        // from formed products skip 46 of 33,190 items at m=3, k=5, against
+        // the witness pass's thousands.
+        let mut items: Vec<Todo> = Vec::new();
+        item_vars.clear();
+        for &td in &queue[qi..hi] {
             let r = &ech[td.block as usize].rows[td.row as usize];
-            (r.deg, r.lead as usize)
-        };
-        if lead_deg as u32 >= c {
-            continue; // products would leave M_{≤c}
+            // products would leave M_{≤c} for a lead degree already at c
+            if u32::from(r.deg) >= c {
+                continue;
+            }
+            let lead = r.lead;
+            out.queued_items += sp.t as u64;
+            let mut vars: Vec<usize> = Vec::with_capacity(sp.t);
+            for (v, &ka) in kappa.iter().enumerate() {
+                if skip_on && covered(&cover, td.block as usize, lead, ka, opts.skip_fault) {
+                    out.skipped_items += 1;
+                } else {
+                    vars.push(v);
+                }
+            }
+            if vars.is_empty() {
+                continue; // dropped before the lift: the whole fan-out is saved
+            }
+            items.push(td);
+            item_vars.push(vars);
         }
-        // Drop the item `(r, v)` iff `r`'s lead is covered with some
-        // `κ₀ < κ(v)`. Decided before the row is lifted, so an item that
-        // is dropped costs none of the `d_λ`-fold fan-out.
-        // Read once, when the item is served. Covers are only ever
-        // lowered, so the final cover is `≤ cov`: a skip taken on `cov`
-        // is still a skip on the final value, which is what (W) needs.
-        let cov = if opts.skip {
-            cover[td.block as usize][lead_col]
-        } else {
-            u16::MAX
-        };
-        let drop_v = |v: usize| -> bool { opts.skip && cov < kappa(v) };
-        let n_drop = (0..sp.t).filter(|&v| drop_v(v)).count();
-        out.skipped_items += n_drop as u64;
-        out.served_items += (sp.t - n_drop) as u64;
-        if n_drop == sp.t {
-            continue; // nothing to form: never lift the row
+        qi = hi;
+        if items.is_empty() {
+            continue;
         }
-        let copies = row_copies(&sp, &ech[td.block as usize], td);
-        for (ht, mvec) in &copies {
-            for v in 0..sp.t {
-                if drop_v(v) {
-                    continue;
+        out.batches += 1;
+        let ech_ref = &ech;
+        let copies: Vec<Vec<(usize, Vec<(u32, u32)>)>> = items
+            .par_iter()
+            .with_max_len(1)
+            .map(|&td| row_copies(&sp, &ech_ref[td.block as usize], td))
+            .collect();
+        tasks.clear();
+        for (i, cs) in copies.iter().enumerate() {
+            for ci in 0..cs.len() {
+                for &v in &item_vars[i] {
+                    tasks.push((i as u32, ci as u32, v as u32));
                 }
-                out.products += 1;
-                for &(mono, coeff) in mvec {
-                    let f = coeff as u64;
-                    for &(col, pc) in sp.prod(v, mono as usize) {
-                        buf.note(col as usize);
-                        let a = &mut buf.acc[col as usize];
-                        *a += f * pc as u64;
-                        if *a >= cx.p2 {
-                            *a -= cx.p2;
-                        }
-                    }
-                }
-                buf.bucketise(&sp, p);
-                if opts.mode == SymmMode::NaiveTrivial {
-                    let row = project(&sp, &buf, TRIV, 0, p);
-                    buf.clear_buckets();
-                    insert_row(
-                        &sp, &mut ech[TRIV], &cx, TRIV, row, &mut racc, &mut queue, &mut out,
-                    );
-                    continue;
-                }
-                for ti in 0..sp.targets[*ht].len() {
-                    let (lam2, ti2) = sp.targets[*ht][ti];
-                    let row = project(&sp, &buf, lam2, ti2, p);
-                    // Source 1: this projection is itself a `w` of (W). It
-                    // covers its own lead, when that lead sits in degree
-                    // `deg(s) + 1` — the degree (G) allows the product to
-                    // reach, and the degree (W) asks of the cover.
-                    if opts.skip {
-                        if let Some(&(lead, _)) = row.first() {
-                            if u32::from(sp.col_deg[lam2][lead as usize])
-                                == u32::from(lead_deg) + 1
-                            {
-                                let e = &mut cover[lam2][lead as usize];
-                                if kappa(v) < *e {
-                                    *e = kappa(v);
-                                    out.covers_set += 1;
-                                }
-                            } else {
-                                out.cover_falls += 1;
+            }
+        }
+        let formed: Vec<Vec<(usize, Vec<(u32, u32)>)>> = tasks
+            .par_iter()
+            .with_max_len(1)
+            .map(|&(i, ci, v)| {
+                let (ht, mvec) = &copies[i as usize][ci as usize];
+                pool.with(|buf| {
+                    for &(mono, coeff) in mvec {
+                        let f = coeff as u64;
+                        for &(col, pc) in sp.prod(v as usize, mono as usize) {
+                            buf.note(col as usize);
+                            let a = &mut buf.acc[col as usize];
+                            *a += f * pc as u64;
+                            if *a >= cx.p2 {
+                                *a -= cx.p2;
                             }
                         }
                     }
-                    insert_row(
-                        &sp, &mut ech[lam2], &cx, lam2, row, &mut racc, &mut queue, &mut out,
-                    );
+                    buf.bucketise(&sp, p);
+                    let rows: Vec<(usize, Vec<(u32, u32)>)> = if naive {
+                        vec![(TRIV, project(&sp, buf, TRIV, 0, p))]
+                    } else {
+                        sp.targets[*ht]
+                            .iter()
+                            .map(|&(lam2, ti2)| (lam2, project(&sp, buf, lam2, ti2, p)))
+                            .collect()
+                    };
+                    buf.clear_buckets();
+                    rows
+                })
+            })
+            .collect();
+        // Serial order of the batch's rows; the insert chains then run one
+        // per block, in parallel (`insert_batch`).
+        let mut by_block: Vec<Vec<(u32, Vec<(u32, u32)>)>> =
+            (0..nblk).map(|_| Vec::new()).collect();
+        let mut gi = 0u32;
+        for (ti_, rows) in formed.into_iter().enumerate() {
+            out.products += 1;
+            // PROOF.md (W), source 1: the *raw* projection
+            // `e_{T1(λ₂),T'} · x_v · e_{T,T1} · s` is a one-term covering
+            // vector. It is a cover for its leading column only when that
+            // column has degree `deg s + 1` (a product whose top degree fell
+            // certifies nothing at this degree -- fault 7), and only below
+            // the truncation, since `s ∈ U_{≤d−1}` needs `d − 1 ≤ c − 2`.
+            // Recorded here, before `insert_batch` reduces anything:
+            // reduction mixes in rows of `W` that are not of the form (W)
+            // asks for. This runs in the batch's serial order, so the table
+            // does not depend on how the parallel pass interleaved.
+            let (i, _ci, v) = tasks[ti_];
+            let src = items[i as usize];
+            let ds = u32::from(ech[src.block as usize].rows[src.row as usize].deg);
+            for (lam2, row) in rows {
+                if skip_on && !naive {
+                    if let Some(&(pl, _)) = row.first() {
+                        let dp = u32::from(sp.col_deg[lam2][pl as usize]);
+                        // main's #720 census of source 1: a projection whose
+                        // top degree fell certifies nothing at `ds + 1`.
+                        if dp != ds + 1 {
+                            out.cover_falls += 1;
+                        }
+                        if (dp == ds + 1 && ds + 2 <= c) || opts.skip_fault == 7 {
+                            let x = &mut cover[lam2][pl as usize];
+                            if kappa[v as usize] < *x {
+                                *x = kappa[v as usize];
+                                out.covers_set += 1;
+                            }
+                        }
+                    }
                 }
-                buf.clear_buckets();
+                if !row.is_empty() {
+                    by_block[lam2].push((gi, row));
+                }
+                gi += 1;
             }
         }
+        insert_batch(&sp, &mut ech, &cx, by_block, &mut queue, &mut out, opts.par_reduce);
     }
+    out.threads = rayon::current_num_threads();
 
     // ── results ──
     for b in 0..nblk {
@@ -1104,6 +1683,7 @@ pub fn closure_symm(
         }
     }
     out.dims = dims;
+    out.covered_cols = cover.iter().flatten().filter(|&&x| x != NO_COVER).count() as u64;
     out.contains_one = sp.col_orbit[TRIV]
         .iter()
         .position(|&(o, _)| sp.orbits[o as usize].deg == 0)
@@ -1332,7 +1912,7 @@ mod tests {
                 c,
                 t,
                 m,
-                &SymmOptions { mode: SymmMode::Full, verify: true, ..Default::default() },
+                &SymmOptions { mode: SymmMode::Full, verify: true, ..SymmOptions::default() },
             );
             assert_eq!(dims, s.dims, "profile m={m} t={t} c={c}");
             assert_eq!(one, s.contains_one, "contains_one m={m} t={t} c={c}");
@@ -1350,6 +1930,10 @@ mod tests {
     /// both `κ` orders. The run is also required to skip something and to
     /// stay closed, so a skip that silently did nothing — or one that
     /// dropped a needed item — fails here rather than passing vacuously.
+    ///
+    /// Main's test (PR #720), carried over onto the reconciled skip: its
+    /// `skip_order_desc: desc` is `skip_order: desc as u8` (`true` ↔ 1), and
+    /// its `served_items` is `queued_items - skipped_items`.
     #[test]
     fn skip_reproduces_full_closure() {
         let (mut total_skipped, mut total_served) = (0u64, 0u64);
@@ -1384,7 +1968,7 @@ mod tests {
                         mode: SymmMode::Full,
                         verify: true,
                         skip: true,
-                        skip_order_desc: desc,
+                        skip_order: u8::from(desc),
                         ..Default::default()
                     },
                 );
@@ -1400,11 +1984,12 @@ mod tests {
                 if !sk.contains_one {
                     assert_eq!(sk.verify_nonzero, 0, "closedness m={m} t={t} c={c}");
                 }
-                total_served += sk.served_items;
+                let served = sk.queued_items - sk.skipped_items;
+                total_served += served;
                 total_skipped += sk.skipped_items;
                 println!(
-                    "m={m} t={t} c={c} desc={desc}: served={} skipped={} covers={} falls={} inserted={}",
-                    sk.served_items, sk.skipped_items, sk.covers_set, sk.cover_falls, sk.inserted
+                    "m={m} t={t} c={c} desc={desc}: served={served} skipped={} covers={} falls={} inserted={}",
+                    sk.skipped_items, sk.covers_set, sk.cover_falls, sk.inserted
                 );
             }
         }
@@ -1432,13 +2017,298 @@ mod tests {
                 c,
                 t,
                 3,
-                &SymmOptions { mode: SymmMode::Full, verify: false, ..Default::default() },
+                &SymmOptions { mode: SymmMode::Full, verify: false, ..SymmOptions::default() },
             );
             assert_eq!(s3.dims, sm.dims, "profile t={t} c={c}");
             assert_eq!(s3.contains_one, sm.contains_one, "contains_one t={t} c={c}");
             assert_eq!(s3.block_cols.to_vec(), sm.block_cols, "block_cols t={t} c={c}");
             assert_eq!(s3.block_rank.to_vec(), sm.block_rank, "block_rank t={t} c={c}");
         }
+    }
+
+    /// The parallel schedule is the single-threaded one: identical answers
+    /// **and** identical answer-bearing counters at 1, 2 and 4 threads, and
+    /// across batch sizes. Mirrors
+    /// `hky_fp_tower_fast2::tests::v2_schedule_does_not_depend_on_the_thread_count`.
+    #[test]
+    fn symm_schedule_does_not_depend_on_the_thread_count() {
+        for (m, t, c) in [(3usize, 3usize, 4u32), (4, 2, 4)] {
+            let ring = HkyRing::new(P, kummer_rules(t, m), 0);
+            let g = symmetric_gen(&ring, m, t, c);
+            let run = |threads: usize,
+                       batch: usize,
+                       mode: SymmMode,
+                       skip: bool,
+                       par: bool,
+                       store: RowStore| {
+                closure_symm(
+                    &ring,
+                    std::slice::from_ref(&g),
+                    c,
+                    t,
+                    m,
+                    &SymmOptions {
+                        mode,
+                        verify: false,
+                        store,
+                        threads,
+                        batch,
+                        skip,
+                        par_reduce: par,
+                        ..SymmOptions::default()
+                    },
+                )
+            };
+            // The row store (main's PR #720) is a representation choice: it
+            // may move `row_words`, `row_bytes`, `sparse_rows`, `dense_rows`
+            // and `muladds`, and nothing else.
+            for skip in [false, true] {
+                for par in [false, true] {
+                    let base = run(1, 64, SymmMode::Full, skip, par, RowStore::Dense);
+                    for store in [RowStore::Hybrid, RowStore::Sparse] {
+                        let x = run(1, 64, SymmMode::Full, skip, par, store);
+                        let at = format!("m={m} t={t} c={c} {store:?} skip={skip} par={par}");
+                        assert_eq!(base.dims, x.dims, "profile {at}");
+                        assert_eq!(base.block_rank, x.block_rank, "block_rank {at}");
+                        assert_eq!(base.contains_one, x.contains_one, "contains_one {at}");
+                        assert_eq!(base.inserted, x.inserted, "inserted {at}");
+                        assert_eq!(base.products, x.products, "products {at}");
+                        assert_eq!(base.row_nnz, x.row_nnz, "row_nnz {at}");
+                        assert_eq!(base.skipped_items, x.skipped_items, "skipped_items {at}");
+                        assert_eq!(base.queued_items, x.queued_items, "queued_items {at}");
+                        assert_eq!(base.covered_cols, x.covered_cols, "covered_cols {at}");
+                    }
+                }
+            }
+            for mode in [SymmMode::Full, SymmMode::NaiveTrivial] {
+            for store in [RowStore::Dense, RowStore::Hybrid] {
+                // With the skip on too: the batch reads `cover` only at its
+                // boundary, so which items are dropped must not depend on the
+                // thread count either.
+                for skip in [false, true] {
+                for par in [false, true] {
+                // Every counter, cost counters included, at every thread
+                // count — for each batch size separately.
+                for batch in [1usize, 64, 1024] {
+                    let base = run(1, batch, mode, skip, par, store);
+                    for threads in [1usize, 2, 4] {
+                        let x = run(threads, batch, mode, skip, par, store);
+                        let at = format!(
+                            "m={m} t={t} c={c} {mode:?} threads={threads} batch={batch} \
+                             skip={skip} par_reduce={par} store={store:?}"
+                        );
+                        assert_eq!(base.dims, x.dims, "profile {at}");
+                        assert_eq!(base.block_rank, x.block_rank, "block_rank {at}");
+                        assert_eq!(base.contains_one, x.contains_one, "contains_one {at}");
+                        assert_eq!(base.products, x.products, "products {at}");
+                        assert_eq!(base.inserted, x.inserted, "inserted {at}");
+                        assert_eq!(base.muladds, x.muladds, "muladds {at}");
+                        assert_eq!(base.row_words, x.row_words, "row_words {at}");
+                        assert_eq!(base.row_nnz, x.row_nnz, "row_nnz {at}");
+                        assert_eq!(base.row_bytes, x.row_bytes, "row_bytes {at}");
+                        assert_eq!(base.sparse_rows, x.sparse_rows, "sparse_rows {at}");
+                        assert_eq!(base.dense_rows, x.dense_rows, "dense_rows {at}");
+                        assert_eq!(base.queued_items, x.queued_items, "queued_items {at}");
+                        assert_eq!(base.skipped_items, x.skipped_items, "skipped_items {at}");
+                        assert_eq!(base.covers_set, x.covers_set, "covers_set {at}");
+                        assert_eq!(base.cover_falls, x.cover_falls, "cover_falls {at}");
+                        assert_eq!(base.covered_cols, x.covered_cols, "covered_cols {at}");
+                        assert_eq!(base.rounds, x.rounds, "rounds {at}");
+                        assert_eq!(base.requeued, x.requeued, "requeued {at}");
+                        assert_eq!(
+                            base.requeue_muladds, x.requeue_muladds,
+                            "requeue_muladds {at}"
+                        );
+                    }
+                }
+                // The batch size never moves the space. With `par_reduce`
+                // off it does not move the cost counters either (the
+                // pre-2026-12-26 guarantee, unchanged); with it on a wider
+                // batch offers a round more candidates to collide, so the
+                // cost counters are allowed to move — and `inserted` is not,
+                // because the echelon only ever pushes rows and the total
+                // inserted is the final rank.
+                let base = run(4, 64, mode, skip, par, store);
+                for batch in [1usize, 1024] {
+                    let x = run(4, batch, mode, skip, par, store);
+                    let at = format!(
+                        "m={m} t={t} c={c} {mode:?} batch={batch} skip={skip} \
+                         par_reduce={par} store={store:?}"
+                    );
+                    assert_eq!(base.dims, x.dims, "profile {at}");
+                    assert_eq!(base.block_rank, x.block_rank, "block_rank {at}");
+                    assert_eq!(base.contains_one, x.contains_one, "contains_one {at}");
+                    assert_eq!(base.inserted, x.inserted, "inserted {at}");
+                    assert_eq!(
+                        base.inserted,
+                        base.block_rank.iter().sum::<u64>(),
+                        "inserted is the final rank {at}"
+                    );
+                    if !par {
+                        assert_eq!(base.products, x.products, "products {at}");
+                        assert_eq!(base.muladds, x.muladds, "muladds {at}");
+                        assert_eq!(base.row_words, x.row_words, "row_words {at}");
+                        assert_eq!(base.row_nnz, x.row_nnz, "row_nnz {at}");
+                        assert_eq!(base.skipped_items, x.skipped_items, "skipped_items {at}");
+                        assert_eq!(base.covered_cols, x.covered_cols, "covered_cols {at}");
+                    }
+                }
+                }
+                }
+            }
+            }
+        }
+    }
+
+    /// The round scheme ([`SymmOptions::par_reduce`]) spans the same space as
+    /// the serial chain, block for block, and pays for it in repeated work.
+    #[test]
+    fn par_reduce_keeps_the_space() {
+        let mut requeued = 0u64;
+        for (m, t, c) in [(3usize, 3usize, 4u32), (3, 3, 5), (4, 2, 4), (3, 4, 4)] {
+            let ring = HkyRing::new(P, kummer_rules(t, m), 0);
+            let g = symmetric_gen(&ring, m, t, c);
+            for skip in [false, true] {
+                let run = |par: bool| {
+                    closure_symm(
+                        &ring,
+                        std::slice::from_ref(&g),
+                        c,
+                        t,
+                        m,
+                        &SymmOptions {
+                            verify: true,
+                            skip,
+                            par_reduce: par,
+                            ..SymmOptions::default()
+                        },
+                    )
+                };
+                let (a, b) = (run(false), run(true));
+                let at = format!("m={m} t={t} c={c} skip={skip}");
+                assert_eq!(a.dims, b.dims, "profile {at}");
+                assert_eq!(a.block_cols, b.block_cols, "block_cols {at}");
+                assert_eq!(a.block_rank, b.block_rank, "block_rank {at}");
+                assert_eq!(a.contains_one, b.contains_one, "contains_one {at}");
+                assert_eq!(a.inserted, b.inserted, "inserted {at}");
+                assert_eq!(0, b.verify_nonzero, "closedness {at}");
+                assert_eq!(0, a.requeued, "the serial chain never re-queues {at}");
+                assert!(b.requeue_muladds <= b.muladds, "later rounds {at}");
+                requeued += b.requeued;
+            }
+        }
+        assert!(requeued > 0, "the round scheme must actually collide somewhere");
+    }
+
+    fn skip_opts(order: u8, witness: u8, fault: u8) -> SymmOptions {
+        SymmOptions {
+            mode: SymmMode::Full,
+            verify: true,
+            skip: true,
+            skip_order: order,
+            skip_witness: witness,
+            skip_fault: fault,
+            ..SymmOptions::default()
+        }
+    }
+
+    /// The lead-cover skip gives the same space as the engine without it —
+    /// profile, `contains_one`, per-block columns and ranks — and the
+    /// independent closedness check passes, for both orders of `κ` and with
+    /// and without the witness pass. It must skip something, and the
+    /// negative controls outside the proof (faults 6 and 8, which skip on an
+    /// equal order and on any order) must be visible to those same checks.
+    #[test]
+    fn the_skip_keeps_the_space() {
+        let mut skipped = 0u64;
+        let mut closedness_cells = 0u32;
+        let mut fault_seen = [false; 2];
+        for (m, t, c) in [
+            (3usize, 2usize, 3u32),
+            (3, 3, 4),
+            (3, 3, 5),
+            (3, 3, 6),
+            (3, 4, 4),
+            (3, 4, 5),
+            (4, 2, 3),
+            (4, 2, 4),
+            (4, 2, 5),
+        ] {
+            let ring = HkyRing::new(P, kummer_rules(t, m), 0);
+            let g = symmetric_gen(&ring, m, t, c);
+            let base = closure_symm(
+                &ring,
+                std::slice::from_ref(&g),
+                c,
+                t,
+                m,
+                &SymmOptions { mode: SymmMode::Full, verify: true, ..SymmOptions::default() },
+            );
+            assert!(!base.skip_on && base.skipped_items == 0, "skip is off by default");
+            for order in [0u8, 1] {
+                for witness in [0u8, 1] {
+                    let tag = format!("m={m} t={t} c={c} order={order} witness={witness}");
+                    let sk = closure_symm(
+                        &ring,
+                        std::slice::from_ref(&g),
+                        c,
+                        t,
+                        m,
+                        &skip_opts(order, witness, 0),
+                    );
+                    assert_eq!(base.dims, sk.dims, "profile {tag}");
+                    assert_eq!(base.contains_one, sk.contains_one, "contains_one {tag}");
+                    assert_eq!(base.block_cols, sk.block_cols, "block_cols {tag}");
+                    assert_eq!(base.block_rank, sk.block_rank, "block_rank {tag}");
+                    if !sk.contains_one {
+                        assert_eq!(sk.verify_nonzero, 0, "closedness {tag}");
+                        closedness_cells += u32::from(sk.verify_products > 0);
+                    }
+                    assert!(sk.products <= base.products, "the skip may not add products {tag}");
+                    skipped += sk.skipped_items;
+                    for (i, fault) in [6u8, 8].into_iter().enumerate() {
+                        let f = closure_symm(
+                            &ring,
+                            std::slice::from_ref(&g),
+                            c,
+                            t,
+                            m,
+                            &skip_opts(order, witness, fault),
+                        );
+                        fault_seen[i] |= f.dims != base.dims
+                            || f.contains_one != base.contains_one
+                            || f.block_rank != base.block_rank
+                            || f.verify_nonzero > 0;
+                    }
+                }
+            }
+        }
+        assert!(skipped > 0, "the criterion must skip something");
+        // The independent closedness check is the real guard against a skip
+        // that drops a product it should not; it only runs on a closure that
+        // is not all of `M_{≤c}`, so insist that some cell is one.
+        assert!(closedness_cells > 0, "some cell must exercise the closedness check");
+        assert!(fault_seen[0], "fault 6 must be detected");
+        assert!(fault_seen[1], "fault 8 must be detected");
+    }
+
+    /// The skip is inert in the `NaiveTrivial` control: the proof is about
+    /// the true closure, so the option must not change that engine's answer.
+    #[test]
+    fn the_skip_is_inert_in_the_naive_control() {
+        let (m, t, c) = (3usize, 3usize, 4u32);
+        let ring = HkyRing::new(P, kummer_rules(t, m), 0);
+        let g = symmetric_gen(&ring, m, t, c);
+        let mut o = skip_opts(1, 1, 0);
+        o.mode = SymmMode::NaiveTrivial;
+        o.verify = false;
+        let a = closure_symm(&ring, std::slice::from_ref(&g), c, t, m, &o);
+        o.skip = false;
+        let b = closure_symm(&ring, std::slice::from_ref(&g), c, t, m, &o);
+        assert!(!a.skip_on && a.skipped_items == 0);
+        assert_eq!(a.dims, b.dims);
+        assert_eq!(a.products, b.products);
+        assert_eq!(a.muladds, b.muladds);
     }
 
     /// The negative control collapses: closing `U_triv` alone under
@@ -1454,7 +2324,7 @@ mod tests {
                 c,
                 t,
                 m,
-                &SymmOptions { mode: SymmMode::Full, verify: false, ..Default::default() },
+                &SymmOptions { mode: SymmMode::Full, verify: false, ..SymmOptions::default() },
             );
             let naive = closure_symm(
                 &ring,
@@ -1462,7 +2332,7 @@ mod tests {
                 c,
                 t,
                 m,
-                &SymmOptions { mode: SymmMode::NaiveTrivial, verify: false, ..Default::default() },
+                &SymmOptions { mode: SymmMode::NaiveTrivial, verify: false, ..SymmOptions::default() },
             );
             let (fr, nr) = (*full.dims.last().unwrap(), *naive.dims.last().unwrap());
             assert!(nr < fr, "naive control must collapse: m={m} {nr} vs {fr}");

@@ -90,6 +90,58 @@ Three things to read off it.
 `fast2` on the full profile, and the skip drops **0** items there against
 2,320 covers recorded.
 
+### 3.1 Note added 2026-12-26 after the reconciliation with PRs #721/#723
+
+PR #720 was merged with the branch of PRs #721/#723, which had given the same
+engine a batched parallel closure loop, a parallel in-block echelon reduction
+(`--parreduce`, **on by default**) and its own, stronger lead-cover skip. Two
+things in §3 above therefore no longer reproduce from the command line in §7
+as it stands. Nothing above was edited; this note says what changed.
+
+**1. The `muladds` column.** #720 also changed `Ech::reduce` so that the dense
+branch counted `nnz` rather than the width of the slice `axpy_dense` actually
+runs over. That is what made the three stores report the same
+45,461,646,972 and licensed the reading "the three no-skip runs do identical
+arithmetic". The reconciliation changed it back, because `axpy_dense` does
+touch the whole slice, zeros included, and because the `nnz` count broke the
+pre-2026-12-26 regression anchor that `RowStore::Dense` exists to reproduce
+(`m 3 k 5 D 7`, serial, `--skip off`: 316,476,730,066 before #720,
+222,376,464,101 on #720, 316,476,730,066 again after the merge). `muladds` is
+now the work done, so it depends on the store.
+
+Re-measured after the merge, `--store <s> --parreduce off --skip off
+--threads 1`, i.e. #720's own schedule:
+
+| store | `row_words` | `row_bytes` | `muladds` (now) | `muladds` (as §3 reports it) |
+|:--|--:|--:|--:|--:|
+| dense (old) | 131,255,023 | 525,020,092 (500.7 MiB) | 187,592,706,301 | 45,461,646,972 |
+| hybrid | 76,469,834 | 352,087,752 (335.8 MiB) | 73,364,975,540 | 45,461,646,972 |
+| sparse | 46,905,256 | 375,242,048 (357.9 MiB) | 45,461,646,972 | 45,461,646,972 |
+
+Every `row_words` and `row_bytes` figure in §3 reproduces **exactly**; so do
+`products = 14,250`, `inserted = 13,309`, the profile, the rank and the block
+ranks. §3's single `muladds` value is the all-sparse one, which is the true
+non-zero count — the quantity §6's "this round does not change the arithmetic
+at all" was really about. That conclusion stands: the stores still perform the
+same multiplications on the same non-zeros; what the restored counter now also
+charges the dense rows for is the zeros their slices carry. The `×0.61` wall
+figure and the RSS figures are unaffected (they were never counts).
+
+**2. The default schedule.** `--parreduce` now defaults to **on**, and the
+round scheme moves the cost counters and the stored rows (not the space). To
+reproduce §3 as measured, pass `--parreduce off --threads 1` alongside
+`--store`. Under the defaults the same cell reads the table in
+`second-engine/records/hky_engine_symm_skip_20261226/README.md` §6.4.
+
+**3. The skip.** `--skip on` now runs the proved rule of
+`hky_engine_symm_skip_20261226/PROOF.md`, which is #720's source 1 **plus** a
+witness source and three fault injections. `--skip-witness 0` restricts it to
+#720's source 1; that configuration reproduces §3's census for `m4 k3 D13`
+exactly (2,320 covers, 0 items dropped). §4's conclusion — that source 1 alone
+does almost nothing on these cells — is reproduced, not overturned: it is what
+motivated the witness source. `--skip-order-desc` is gone; `--skip-order`
+takes `desc`/`asc` (and `1`/`0`) and means the same thing.
+
 ## 4. Why source 1 alone does so little, and what would not fix it
 
 A cover is recorded at the lead of a *formed projection*. A row enters the

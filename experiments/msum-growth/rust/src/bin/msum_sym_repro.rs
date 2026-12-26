@@ -18,8 +18,15 @@
 //! Usage:
 //!   msum_sym_repro --m M --k K --p P --seed I --D d
 //!                  --engine fast2|sym3|sym3naive|symm|symmnaive [--verify on|off]
+//!                  [--threads N] [--batch N]   (`symm` only; 0 = ambient pool)
 //!                  [--store hybrid|dense|sparse]  (`dense` = the pre-2026-12-26 store)
-//!                  [--skip on|off] [--skip-order desc|asc]
+//!                  [--skip on|off] [--skip-order desc|asc|1|0] [--skip-witness 0|1]
+//!                  [--skip-fault 0|6|7|8] [--parreduce on|off]
+//!
+//! The `symm` knobs apply to `--engine symm` only; the other engines ignore
+//! them. `--skip-order` takes main's `desc`/`asc` spelling (PR #720) as well
+//! as this branch's `1`/`0`; `desc` is `1`. `--skip-order-desc` is gone: it
+//! was main's boolean form of the same knob.
 
 use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
@@ -328,9 +335,16 @@ fn main() {
     let argv: Vec<String> = std::env::args().collect();
     let (mut m, mut k, mut p, mut seed, mut d) = (3usize, 0usize, 0u64, 0u64, 0u32);
     let (mut engine, mut verify) = ("sym3".to_string(), false);
+    // `symm` only: workers for its parallel product/projection pass, and the
+    // queue items taken at once. Neither changes the schedule or the answers.
+    let (mut threads, mut batch) = (0usize, 64usize);
+    // `symm` only: the row store (main's PR #720)
     let mut store = "hybrid".to_string();
-    let mut skip = false;
-    let mut skip_order_desc = true;
+    // `symm` only: the lead-cover skip (default off, as in the engine)
+    let (mut skip, mut skip_order, mut skip_fault) = (false, 1u8, 0u8);
+    let mut skip_witness = 1u8;
+    // `symm` only: parallelise the reduction inside a block (round scheme)
+    let mut par_reduce = true;
     let mut i = 1;
     while i < argv.len() {
         let v = argv.get(i + 1).cloned().unwrap_or_default();
@@ -342,9 +356,21 @@ fn main() {
             "--D" => d = v.parse().unwrap(),
             "--engine" => engine = v,
             "--verify" => verify = v == "on",
+            "--threads" => threads = v.parse().unwrap(),
+            "--batch" => batch = v.parse().unwrap(),
             "--store" => store = v,
             "--skip" => skip = v == "on",
-            "--skip-order" => skip_order_desc = v != "asc",
+            // main's `desc`/`asc` spelling and this branch's `1`/`0`
+            "--skip-order" => {
+                skip_order = match v.as_str() {
+                    "desc" => 1,
+                    "asc" => 0,
+                    o => o.parse().expect("--skip-order: desc|asc|1|0"),
+                }
+            }
+            "--skip-fault" => skip_fault = v.parse().unwrap(),
+            "--skip-witness" => skip_witness = v.parse().unwrap(),
+            "--parreduce" => par_reduce = v == "on",
             o => panic!("unknown flag {o}"),
         }
         i += 2;
@@ -513,15 +539,38 @@ fn main() {
         }
         "symm" | "symmnaive" => {
             let mode = if engine == "symmnaive" { SymmMode::NaiveTrivial } else { SymmMode::Full };
-            let sm = closure_symm(&ring, &[g], d, k, m, &SymmOptions { mode, verify, store: match store.as_str() {
-                "hybrid" => RowStore::Hybrid,
-                "dense" => RowStore::Dense,
-                "sparse" => RowStore::Sparse,
-                o => panic!("unknown --store {o}"),
-            }, skip, skip_order_desc });
+            let sm = closure_symm(
+                &ring,
+                &[g],
+                d,
+                k,
+                m,
+                &SymmOptions {
+                    mode,
+                    verify,
+                    store: match store.as_str() {
+                        "hybrid" => RowStore::Hybrid,
+                        "dense" => RowStore::Dense,
+                        "sparse" => RowStore::Sparse,
+                        o => panic!("unknown --store {o}"),
+                    },
+                    threads,
+                    batch,
+                    skip,
+                    skip_order,
+                    skip_witness,
+                    skip_fault,
+                    par_reduce,
+                },
+            );
+            // `served` is `queued_items - skipped_items`: main's
+            // `served_items` counter went in the reconciliation.
             println!(
                 "{engine} m={m} k={k} D={d}: profile={:?} rank={:?} one={} names={:?} dims={:?} \
-                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} row_bytes={} sparse_rows={} dense_rows={} products={} inserted={} muladds={} skipped={} served={} covers={} falls={} verify_nonzero={} {:.1}s",
+                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} row_bytes={} sparse_rows={} dense_rows={} \
+                 products={} inserted={} muladds={} skipped={} served={} covers={} falls={} verify_nonzero={} \
+                 threads={} batches={} skip={} queued_items={} skipped_items={} covered_cols={} witness_products={} witness_ms={:.0} \
+                 par_reduce={} rounds={} requeued={} requeue_muladds={} {:.1}s",
                 sm.dims,
                 sm.dims.last().copied(),
                 sm.contains_one,
@@ -538,10 +587,22 @@ fn main() {
                 sm.inserted,
                 sm.muladds,
                 sm.skipped_items,
-                sm.served_items,
+                sm.queued_items - sm.skipped_items,
                 sm.covers_set,
                 sm.cover_falls,
                 sm.verify_nonzero,
+                sm.threads,
+                sm.batches,
+                sm.skip_on,
+                sm.queued_items,
+                sm.skipped_items,
+                sm.covered_cols,
+                sm.witness_products,
+                sm.witness_ms,
+                par_reduce,
+                sm.rounds,
+                sm.requeued,
+                sm.requeue_muladds,
                 tc.elapsed().as_secs_f64()
             );
         }

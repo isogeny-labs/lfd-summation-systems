@@ -762,9 +762,18 @@ impl Ech {
             }
             let f = p - v;
             match &self.rows[r as usize].data {
-                RowS::Dense { v: dv, nnz, .. } => {
+                // `axpy_dense` touches the whole stored slice, zeros
+                // included, so the dense branch costs `dv.len()` multiply-adds,
+                // not `nnz`. Counting `nnz` here (as #720 did) made `muladds`
+                // independent of the store but no longer the work done, and it
+                // broke the pre-2026-12-26 regression anchor that
+                // `RowStore::Dense` exists to reproduce. Restored in the
+                // 2026-12-26 reconciliation; `nnz` is still what the sparse
+                // branch costs, so `muladds` now depends on the store, which is
+                // what `SymmOptions::store` documents.
+                RowS::Dense { v: dv, .. } => {
                     axpy_dense(cx.simd, &mut acc[col..col + dv.len()], dv, f, cx.p2);
-                    muladds += u64::from(*nnz);
+                    muladds += dv.len() as u64;
                 }
                 // Scatter-subtract: the lead entry is handled by the
                 // explicit zeroing below, exactly as in the dense branch.
