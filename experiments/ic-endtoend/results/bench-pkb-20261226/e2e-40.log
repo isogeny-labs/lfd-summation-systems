@@ -1,0 +1,29 @@
+b=40 m=2 k=12 f=2053 t=0 ok=true att=152727961 rel=1156 GA=156947686 native=615150050 LA=15276 core=36 62.8s+0.0s
+b=40 m=2 k=12 f=2053 t=1 ok=true att=149453829 rel=1170 GA=153673552 native=602039890 LA=1442 core=11 73.9s+0.0s
+b=40 m=2 k=12 f=2053 t=2 ok=true att=76013088 rel=604 GA=80232254 native=308271395 LA=65 core=2 30.7s+0.0s
+b=40 m=2 k=13 f=4104 t=0 ok=true att=72248326 rel=2265 GA=89097214 native=305870961 LA=18884 core=41 44.3s+0.0s
+b=40 m=2 k=13 f=4104 t=1 ok=true att=70965584 rel=2208 GA=87814383 native=300734378 LA=13676 core=34 34.0s+0.0s
+b=40 m=2 k=13 f=4104 t=2 ok=true att=79151103 rel=2399 GA=96000132 native=333502986 LA=38618 core=58 42.5s+0.0s
+	Command being timed: "timeout 1200 ./target/release/ic-endtoend e2e --bits 40 --targets 3 --m 2"
+	User time (seconds): 286.71
+	System time (seconds): 4.66
+	Percent of CPU this job got: 242%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:00.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1236840
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1274789
+	Voluntary context switches: 731
+	Involuntary context switches: 3433
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
