@@ -1,0 +1,60 @@
+name: Jacobian first pinned balanced completion
+on:
+  push:
+    branches:
+      - research/jacobian-e7-qualification-receipt-20261222
+    paths:
+      - '.github/workflows/jacobian-balanced-first.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Pinned bounded Rust qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=$(mktemp -d "$RUNNER_TEMP/jacobian-balanced.XXXXXXXX")
+          echo "BALANCED_OUT=$out" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$out/head.txt"
+          printf '%s\n' "$RUNNER_NAME" > "$out/runner.txt"
+          src=docs/session-logs/2026-12-22-jacobian-balanced-first.rs
+          csv=docs/session-logs/2026-12-22-jacobian-normalized-e7-supports.csv
+          proof=docs/session-logs/2026-12-22-jacobian-e7-scale-lift-audit.md
+          test "$(git hash-object "$src")" = df1d8bfcb43c522d6c268092d097142053604606
+          test "$(git hash-object "$csv")" = 4ce349341310fc08bf00005c9bec0467d08f6307
+          test "$(git hash-object "$proof")" = 34736611ccc71d035bd26be4e477972a2922ec12
+          printf '%s  %s\n' a08c2fda7bc9a41e770b9378c3848c17ab37daac16d592e1c810f3eb5d8be099 "$csv" | sha256sum -c -
+          sha256sum "$src" "$csv" "$proof" > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt" 2>&1
+          cat "$out/toolchain.txt"
+          status=0
+          (ulimit -v 524288; timeout 90s rustc +1.85.1 --edition=2021 --test -O "$src" -o "$out/balanced") > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$out/balanced" > "$out/binary.sha256"
+          status=0
+          (ulimit -v 524288; timeout 90s "$out/balanced" --test-threads=1 --nocapture) > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          sha256sum "$out/build.log" "$out/run.log" > "$out/logs.sha256"
+          test "$status" = 0
+          grep -F '2 passed; 0 failed; 0 ignored' "$out/run.log"
+          test "$(grep -c '^terminal,\|\.\.\. terminal,' "$out/run.log")" = 1
+          sha256sum -c "$out/inputs.sha256"
+      - name: Preserve evidence including failures
+        if: always() && env.BALANCED_OUT != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-balanced-first
+          path: |
+            ${{ env.BALANCED_OUT }}/*.txt
+            ${{ env.BALANCED_OUT }}/*.log
+            ${{ env.BALANCED_OUT }}/*.status
+            ${{ env.BALANCED_OUT }}/*.sha256

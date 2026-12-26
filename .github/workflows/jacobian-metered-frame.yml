@@ -14,14 +14,16 @@ permissions:
   contents: read
 jobs:
   bind:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 15
     steps:
       - name: Record monotonic job-step origin
         shell: bash
         run: awk '{print int($1)}' /proc/uptime > "$RUNNER_TEMP/jacobian-job-origin"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.1
       - name: Qualify pinned metered writer and input binding
         shell: bash
         run: |
@@ -226,5 +228,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
+          retention-days: 7
           name: jacobian-metered-frame
           path: ${{ runner.temp }}/jacobian-target-binding/

@@ -51,10 +51,14 @@ built 277 modules, audited 1496 declarations and found no axiom beyond
 rebuilt from the revised source and is the committed 70-page A4 file; the
 engine change and the new digests are recorded in
 [`eprint-curve-lfd-bounds/EPRINT.md`](eprint-curve-lfd-bounds/EPRINT.md).
-What remains is the author's own review of the ePrint form and the
-submission itself, which only an author can make, and the must-fix item M1
-of the pre-submission review (the degree-8 certificate for the split
-`(m,k)=(5,3)` cell).
+Must-fix item M1 of the pre-submission review was decided by the owner on
+20 December 2026 as **option (b)** and applied: the split `(m,k)=(5,3)` cell
+is reported as `LFD >= 8` with `LFD <= 8` as a corroboration rather than as
+an exact value, the degree-8 obligation stays open, and S12 is applied with
+it. What remains is the author's own review of the ePrint form and the
+submission itself, which only an author can make, and the two open author
+decisions S10 and S11 (the abstract's qualifier on `LFD <= 7` at `k = 14`,
+and the breadth of its ECDLP sentence).
 **Revision, 19 December 2026 (PR #694): background expansion.** Section 2
 of the manuscript is now a self-contained account of the four degree
 invariants the paper's results are stated in. It gives the Macaulay-matrix
