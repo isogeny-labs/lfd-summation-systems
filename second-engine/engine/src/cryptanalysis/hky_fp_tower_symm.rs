@@ -124,6 +124,19 @@ use crate::cryptanalysis::hky_fp_tower_sym3::{
 
 const NONE: u32 = u32::MAX;
 
+/// A block column that no formed product covers ([`SymmOptions::skip`]).
+const NO_COVER: u16 = u16::MAX;
+
+/// PROOF.md §3 case 3: the products of a row of block `lam` whose leading
+/// block column is `lead` need not be formed for a variable of order `kb`,
+/// because the column is covered with a strictly smaller order. Faults 6 and
+/// 8 (negative controls) accept an equal order and any order; the proof
+/// covers neither.
+fn covered(cover: &[Vec<u16>], lam: usize, lead: u32, kb: u16, fault: u8) -> bool {
+    let x = cover[lam][lead as usize];
+    x != NO_COVER && (x < kb || (fault == 6 && x == kb) || fault == 8)
+}
+
 /// Index of the trivial irrep (shape `(m)`); it is first by construction
 /// (partitions are generated in descending lexicographic order), matching the
 /// `S_3` prototype's `TRIV = 0`.
@@ -154,11 +167,60 @@ pub struct SymmOptions {
     /// that the batch itself could add -- so it only trades peak memory for
     /// parallel slack.
     pub batch: usize,
+    /// The lead-cover skip (`records/hky_engine_symm_skip_20261226/PROOF.md`,
+    /// the isotypic adaptation of
+    /// `records/hky_engine_skip_20261118/PROOF.md`). Fix an injective order
+    /// `κ` on the `t` block-0 variables. When a formed product's raw
+    /// projection into block `λ` has its leading column `ℓ` one degree above
+    /// the source row, `ℓ` is *covered* in `λ` with `κ(a)` for the variable
+    /// `a` that made it; a queued item `(r, b)` whose row `r` of block `λ`
+    /// has leading column covered with some `κ₀ < κ(b)` is dropped — before
+    /// `r` is lifted to its `d_λ` copies, so the whole fan-out is saved.
+    /// The final span, hence `dims`, `block_rank` and `contains_one`, is
+    /// unchanged; only the counters and the stored basis differ.
+    ///
+    /// **Default `false`.** Only honoured in [`SymmMode::Full`]: the proof
+    /// is about the true closure, not about the `NaiveTrivial` control.
+    ///
+    /// Covers from formed products alone turn out to skip almost nothing
+    /// here (46 of 33,190 items at m=3, k=5), because this engine serves one
+    /// row at a time, so a cover minted while an item is served arrives after
+    /// the rows that could have used it. The witness source below is what
+    /// buys the saving; upstream's labelled semi-echelon is not implemented.
+    pub skip: bool,
+    /// `κ`: 0 increasing in the block-0 variable index, anything else
+    /// (the upstream default) decreasing.
+    pub skip_order: u8,
+    /// Witnesses at insertion (PROOF.md §2.3, upstream's `skip_witness`).
+    /// 0: only the covers of formed products — which on these cells is
+    /// almost nothing, because a cover minted while an item is served
+    /// arrives after the rows that could use it were served. 1: when a row
+    /// `s` of degree `d − 1 ≤ c − 2` is inserted, the leading column of
+    /// every projection of `x_a · (copy of s)` that has degree `d` covers
+    /// that column with `κ(a)`. Only `top_{d−1}(s)` decides those leads, so
+    /// the pass lifts and multiplies the top-degree part alone and never
+    /// reduces; the saving it buys is the echelon work of the items it lets
+    /// the server drop. Upstream's labelled semi-echelon (`skip_witness 2`)
+    /// is not implemented here.
+    pub skip_witness: u8,
+    /// Negative controls outside the proof, as upstream: 6 also skips when
+    /// `κ₀ = κ(b)`, 7 takes covers from leads of any degree, 8 skips
+    /// whenever the leading column is covered at all. 0: the proved rule.
+    pub skip_fault: u8,
 }
 
 impl Default for SymmOptions {
     fn default() -> Self {
-        SymmOptions { mode: SymmMode::Full, verify: false, threads: 0, batch: 64 }
+        SymmOptions {
+            mode: SymmMode::Full,
+            verify: false,
+            threads: 0,
+            batch: 64,
+            skip: false,
+            skip_order: 1,
+            skip_witness: 1,
+            skip_fault: 0,
+        }
     }
 }
 
@@ -186,6 +248,19 @@ pub struct SymmClosure {
     pub inserted: u64,
     pub verify_products: u64,
     pub verify_nonzero: u64,
+    /// [`SymmOptions::skip`]: whether the skip was active in this run.
+    pub skip_on: bool,
+    /// Product items (stored row × block-0 variable) that reached the
+    /// server, and of those the ones dropped by the lead-cover criterion.
+    pub queued_items: u64,
+    pub skipped_items: u64,
+    /// [`SymmOptions::skip_witness`]: products formed by the witness pass
+    /// (top-degree parts, never reduced) and the seconds it took.
+    pub witness_products: u64,
+    pub witness_ms: f64,
+    /// Block columns carrying a cover at the end of the run (0 with the
+    /// skip off, where no cover is recorded).
+    pub covered_cols: u64,
     pub ms: f64,
     pub simd: &'static str,
     /// Threads the parallel pass actually ran on (not answer-bearing).
@@ -942,6 +1017,18 @@ fn insert_batch(
 /// The `M`-space copies a stored row contributes: one per tableau of its
 /// shape, tagged with the `H`-isotypic type it lives in.
 fn row_copies(sp: &Space, ech: &Ech, td: Todo) -> Vec<(usize, Vec<(u32, u32)>)> {
+    row_copies_part(sp, ech, td, None)
+}
+
+/// `row_copies`, optionally restricted to the columns of one degree
+/// (`top`): the witness pass of PROOF.md §2.3 needs `top_{d−1}(s)` only,
+/// because `top_d(x_a · s)` depends on nothing else.
+fn row_copies_part(
+    sp: &Space,
+    ech: &Ech,
+    td: Todo,
+    top: Option<u8>,
+) -> Vec<(usize, Vec<(u32, u32)>)> {
     let lam = td.block as usize;
     let r = &ech.rows[td.row as usize];
     let cols: Vec<(u32, u64)> = r
@@ -950,6 +1037,7 @@ fn row_copies(sp: &Space, ech: &Ech, td: Todo) -> Vec<(usize, Vec<(u32, u32)>)> 
         .enumerate()
         .filter(|(_, &x)| x != 0)
         .map(|(i, &x)| (r.lead + i as u32, x as u64))
+        .filter(|&(col, _)| top.is_none_or(|d| sp.col_deg[lam][col as usize] == d))
         .collect();
     let p = sp.p;
     (0..sp.dim[lam] as usize)
@@ -975,6 +1063,64 @@ fn row_copies(sp: &Space, ech: &Ech, td: Todo) -> Vec<(usize, Vec<(u32, u32)>)> 
             (sp.htype[lam][ti], v)
         })
         .collect()
+}
+
+/// PROOF.md §2.3, source (1) in isotypic form: for the newly inserted row
+/// `s = ech[λ].rows[ri]` of degree `d − 1 ≤ c − 2` and every block-0 variable
+/// `a`, the leading column of each projection of `x_a · e_{T,T1} s` covers
+/// that column with `κ(a)` when it has degree `d`. `top_d(x_a · s)` depends
+/// only on `top_{d−1}(s)`, so the pass lifts the top-degree part alone; it
+/// never reduces and never inserts, so it changes no stored row.
+#[allow(clippy::too_many_arguments)]
+fn mint_witness_covers(
+    sp: &Space,
+    ech: &[Ech],
+    td: Todo,
+    c: u32,
+    kappa: &[u16],
+    fault: u8,
+    buf: &mut Buf,
+    cover: &mut [Vec<u16>],
+    out: &mut SymmClosure,
+) {
+    let lam = td.block as usize;
+    let ds = ech[lam].rows[td.row as usize].deg;
+    if u32::from(ds) + 2 > c {
+        return; // the proof needs s ∈ U_{≤d−1} with d ≤ c − 1
+    }
+    let p = sp.p;
+    let p2 = p * p;
+    for (ht, mvec) in &row_copies_part(sp, &ech[lam], td, Some(ds)) {
+        if mvec.is_empty() {
+            continue;
+        }
+        for (v, &ka) in kappa.iter().enumerate() {
+            out.witness_products += 1;
+            for &(mono, coeff) in mvec {
+                let f = coeff as u64;
+                for &(col, pc) in sp.prod(v, mono as usize) {
+                    buf.note(col as usize);
+                    let a = &mut buf.acc[col as usize];
+                    *a += f * pc as u64;
+                    if *a >= p2 {
+                        *a -= p2;
+                    }
+                }
+            }
+            buf.bucketise(sp, p);
+            for ti in 0..sp.targets[*ht].len() {
+                let (lam2, ti2) = sp.targets[*ht][ti];
+                let row = project(sp, buf, lam2, ti2, p);
+                if let Some(&(pl, _)) = row.first() {
+                    if sp.col_deg[lam2][pl as usize] == ds + 1 || fault == 7 {
+                        let x = &mut cover[lam2][pl as usize];
+                        *x = (*x).min(ka);
+                    }
+                }
+            }
+            buf.clear_buckets();
+        }
+    }
 }
 
 pub fn closure_symm(
@@ -1042,6 +1188,23 @@ fn closure_symm_in_pool(
     let mut racc = vec![0u64; widest];
     let mut queue: Vec<Todo> = Vec::new();
 
+    // ── the lead-cover skip (PROOF.md of records/hky_engine_symm_skip_20261226)
+    // The proof is about the true closure; the NaiveTrivial control is out of
+    // its scope, so the skip is inert there.
+    let skip_on = opts.skip && opts.mode == SymmMode::Full;
+    out.skip_on = skip_on;
+    // κ on the t block-0 variables — fact (A): they are the only variables
+    // whose products the engine forms, so they are the proof's representatives.
+    let kappa: Vec<u16> = (0..sp.t)
+        .map(|v| if opts.skip_order == 0 { v } else { sp.t - 1 - v } as u16)
+        .collect();
+    // one u16 per block column; empty (and never read) with the skip off
+    let mut cover: Vec<Vec<u16>> = if skip_on {
+        (0..nblk).map(|b| vec![NO_COVER; sp.col_orbit[b].len()]).collect()
+    } else {
+        Vec::new()
+    };
+
     // ── the generators are S_m-invariant: pure trivial component ──
     for gpoly in gens {
         if HkyRing::degree(gpoly) > c {
@@ -1083,14 +1246,61 @@ fn closure_symm_in_pool(
     let mut qi = 0usize;
     // (index into `items`, copy index, variable)
     let mut tasks: Vec<(u32, u32, u32)> = Vec::new();
+    let mut item_vars: Vec<Vec<usize>> = Vec::new();
+    let mut wpend = 0usize;
+    let do_witness = skip_on && opts.skip_witness == 1;
     while qi < queue.len() {
+        // Witnesses for every row queued so far, minted at the batch
+        // boundary, before the batch's skip decisions read `cover`. PROOF.md:
+        // a cover is sound whenever it is minted; minting early is only what
+        // makes it useful. `buf` is clean here (the parallel pass uses the
+        // per-worker buffers of `pool`, never this one).
+        if do_witness {
+            let w0 = Instant::now();
+            while wpend < queue.len() {
+                let t2 = queue[wpend];
+                wpend += 1;
+                mint_witness_covers(
+                    &sp, &ech, t2, c, &kappa, opts.skip_fault, &mut buf, &mut cover, &mut out,
+                );
+            }
+            out.witness_ms += w0.elapsed().as_secs_f64() * 1e3;
+        }
         let hi = (qi + batch).min(queue.len());
-        // products would leave M_{≤c} for a lead degree already at c
-        let items: Vec<Todo> = queue[qi..hi]
-            .iter()
-            .copied()
-            .filter(|td| u32::from(ech[td.block as usize].rows[td.row as usize].deg) < c)
-            .collect();
+        // Which items of this batch are formed, and for which block-0
+        // variables. Both decisions are taken here, against the `cover` table
+        // as it stands at the batch boundary, and for the whole row at once:
+        // PROOF.md case 2 needs *all* `d_λ` copies of a formed item, so a
+        // variable is either formed for every copy or for none. Reading
+        // `cover` only at the boundary is what keeps the schedule independent
+        // of the thread count -- a cover minted by this batch's own products
+        // is applied from the next batch. It costs almost nothing: covers
+        // from formed products skip 46 of 33,190 items at m=3, k=5, against
+        // the witness pass's thousands.
+        let mut items: Vec<Todo> = Vec::new();
+        item_vars.clear();
+        for &td in &queue[qi..hi] {
+            let r = &ech[td.block as usize].rows[td.row as usize];
+            // products would leave M_{≤c} for a lead degree already at c
+            if u32::from(r.deg) >= c {
+                continue;
+            }
+            let lead = r.lead;
+            out.queued_items += sp.t as u64;
+            let mut vars: Vec<usize> = Vec::with_capacity(sp.t);
+            for (v, &ka) in kappa.iter().enumerate() {
+                if skip_on && covered(&cover, td.block as usize, lead, ka, opts.skip_fault) {
+                    out.skipped_items += 1;
+                } else {
+                    vars.push(v);
+                }
+            }
+            if vars.is_empty() {
+                continue; // dropped before the lift: the whole fan-out is saved
+            }
+            items.push(td);
+            item_vars.push(vars);
+        }
         qi = hi;
         if items.is_empty() {
             continue;
@@ -1105,7 +1315,7 @@ fn closure_symm_in_pool(
         tasks.clear();
         for (i, cs) in copies.iter().enumerate() {
             for ci in 0..cs.len() {
-                for v in 0..sp.t {
+                for &v in &item_vars[i] {
                     tasks.push((i as u32, ci as u32, v as u32));
                 }
             }
@@ -1146,9 +1356,31 @@ fn closure_symm_in_pool(
         let mut by_block: Vec<Vec<(u32, Vec<(u32, u32)>)>> =
             (0..nblk).map(|_| Vec::new()).collect();
         let mut gi = 0u32;
-        for rows in formed {
+        for (ti_, rows) in formed.into_iter().enumerate() {
             out.products += 1;
+            // PROOF.md (W), source 1: the *raw* projection
+            // `e_{T1(λ₂),T'} · x_v · e_{T,T1} · s` is a one-term covering
+            // vector. It is a cover for its leading column only when that
+            // column has degree `deg s + 1` (a product whose top degree fell
+            // certifies nothing at this degree -- fault 7), and only below
+            // the truncation, since `s ∈ U_{≤d−1}` needs `d − 1 ≤ c − 2`.
+            // Recorded here, before `insert_batch` reduces anything:
+            // reduction mixes in rows of `W` that are not of the form (W)
+            // asks for. This runs in the batch's serial order, so the table
+            // does not depend on how the parallel pass interleaved.
+            let (i, _ci, v) = tasks[ti_];
+            let src = items[i as usize];
+            let ds = u32::from(ech[src.block as usize].rows[src.row as usize].deg);
             for (lam2, row) in rows {
+                if skip_on && !naive {
+                    if let Some(&(pl, _)) = row.first() {
+                        let dp = u32::from(sp.col_deg[lam2][pl as usize]);
+                        if (dp == ds + 1 && ds + 2 <= c) || opts.skip_fault == 7 {
+                            let x = &mut cover[lam2][pl as usize];
+                            *x = (*x).min(kappa[v as usize]);
+                        }
+                    }
+                }
                 if !row.is_empty() {
                     by_block[lam2].push((gi, row));
                 }
@@ -1181,6 +1413,7 @@ fn closure_symm_in_pool(
         }
     }
     out.dims = dims;
+    out.covered_cols = cover.iter().flatten().filter(|&&x| x != NO_COVER).count() as u64;
     out.contains_one = sp.col_orbit[TRIV]
         .iter()
         .position(|&(o, _)| sp.orbits[o as usize].deg == 0)
@@ -1460,21 +1693,26 @@ mod tests {
         for (m, t, c) in [(3usize, 3usize, 4u32), (4, 2, 4)] {
             let ring = HkyRing::new(P, kummer_rules(t, m), 0);
             let g = symmetric_gen(&ring, m, t, c);
-            let run = |threads: usize, batch: usize, mode: SymmMode| {
+            let run = |threads: usize, batch: usize, mode: SymmMode, skip: bool| {
                 closure_symm(
                     &ring,
                     std::slice::from_ref(&g),
                     c,
                     t,
                     m,
-                    &SymmOptions { mode, verify: false, threads, batch },
+                    &SymmOptions { mode, verify: false, threads, batch, skip, ..SymmOptions::default() },
                 )
             };
             for mode in [SymmMode::Full, SymmMode::NaiveTrivial] {
-                let base = run(1, 64, mode);
+                // With the skip on too: the batch reads `cover` only at its
+                // boundary, so which items are dropped must not depend on the
+                // thread count either.
+                for skip in [false, true] {
+                let base = run(1, 64, mode, skip);
                 for (threads, batch) in [(1usize, 1usize), (2, 64), (4, 64), (4, 1), (4, 1024)] {
-                    let x = run(threads, batch, mode);
-                    let at = format!("m={m} t={t} c={c} {mode:?} threads={threads} batch={batch}");
+                    let x = run(threads, batch, mode, skip);
+                    let at =
+                        format!("m={m} t={t} c={c} {mode:?} threads={threads} batch={batch} skip={skip}");
                     assert_eq!(base.dims, x.dims, "profile {at}");
                     assert_eq!(base.block_rank, x.block_rank, "block_rank {at}");
                     assert_eq!(base.contains_one, x.contains_one, "contains_one {at}");
@@ -1483,9 +1721,123 @@ mod tests {
                     assert_eq!(base.muladds, x.muladds, "muladds {at}");
                     assert_eq!(base.row_words, x.row_words, "row_words {at}");
                     assert_eq!(base.row_nnz, x.row_nnz, "row_nnz {at}");
+                    assert_eq!(base.skipped_items, x.skipped_items, "skipped_items {at}");
+                    assert_eq!(base.covered_cols, x.covered_cols, "covered_cols {at}");
+                }
                 }
             }
         }
+    }
+
+    fn skip_opts(order: u8, witness: u8, fault: u8) -> SymmOptions {
+        SymmOptions {
+            mode: SymmMode::Full,
+            verify: true,
+            skip: true,
+            skip_order: order,
+            skip_witness: witness,
+            skip_fault: fault,
+            ..SymmOptions::default()
+        }
+    }
+
+    /// The lead-cover skip gives the same space as the engine without it —
+    /// profile, `contains_one`, per-block columns and ranks — and the
+    /// independent closedness check passes, for both orders of `κ` and with
+    /// and without the witness pass. It must skip something, and the
+    /// negative controls outside the proof (faults 6 and 8, which skip on an
+    /// equal order and on any order) must be visible to those same checks.
+    #[test]
+    fn the_skip_keeps_the_space() {
+        let mut skipped = 0u64;
+        let mut closedness_cells = 0u32;
+        let mut fault_seen = [false; 2];
+        for (m, t, c) in [
+            (3usize, 2usize, 3u32),
+            (3, 3, 4),
+            (3, 3, 5),
+            (3, 3, 6),
+            (3, 4, 4),
+            (3, 4, 5),
+            (4, 2, 3),
+            (4, 2, 4),
+            (4, 2, 5),
+        ] {
+            let ring = HkyRing::new(P, kummer_rules(t, m), 0);
+            let g = symmetric_gen(&ring, m, t, c);
+            let base = closure_symm(
+                &ring,
+                std::slice::from_ref(&g),
+                c,
+                t,
+                m,
+                &SymmOptions { mode: SymmMode::Full, verify: true, ..SymmOptions::default() },
+            );
+            assert!(!base.skip_on && base.skipped_items == 0, "skip is off by default");
+            for order in [0u8, 1] {
+                for witness in [0u8, 1] {
+                    let tag = format!("m={m} t={t} c={c} order={order} witness={witness}");
+                    let sk = closure_symm(
+                        &ring,
+                        std::slice::from_ref(&g),
+                        c,
+                        t,
+                        m,
+                        &skip_opts(order, witness, 0),
+                    );
+                    assert_eq!(base.dims, sk.dims, "profile {tag}");
+                    assert_eq!(base.contains_one, sk.contains_one, "contains_one {tag}");
+                    assert_eq!(base.block_cols, sk.block_cols, "block_cols {tag}");
+                    assert_eq!(base.block_rank, sk.block_rank, "block_rank {tag}");
+                    if !sk.contains_one {
+                        assert_eq!(sk.verify_nonzero, 0, "closedness {tag}");
+                        closedness_cells += u32::from(sk.verify_products > 0);
+                    }
+                    assert!(sk.products <= base.products, "the skip may not add products {tag}");
+                    skipped += sk.skipped_items;
+                    for (i, fault) in [6u8, 8].into_iter().enumerate() {
+                        let f = closure_symm(
+                            &ring,
+                            std::slice::from_ref(&g),
+                            c,
+                            t,
+                            m,
+                            &skip_opts(order, witness, fault),
+                        );
+                        fault_seen[i] |= f.dims != base.dims
+                            || f.contains_one != base.contains_one
+                            || f.block_rank != base.block_rank
+                            || f.verify_nonzero > 0;
+                    }
+                }
+            }
+        }
+        assert!(skipped > 0, "the criterion must skip something");
+        // The independent closedness check is the real guard against a skip
+        // that drops a product it should not; it only runs on a closure that
+        // is not all of `M_{≤c}`, so insist that some cell is one.
+        assert!(closedness_cells > 0, "some cell must exercise the closedness check");
+        assert!(fault_seen[0], "fault 6 must be detected");
+        assert!(fault_seen[1], "fault 8 must be detected");
+    }
+
+    /// The skip is inert in the `NaiveTrivial` control: the proof is about
+    /// the true closure, so the option must not change that engine's answer.
+    #[test]
+    fn the_skip_is_inert_in_the_naive_control() {
+        let (m, t, c) = (3usize, 3usize, 4u32);
+        let ring = HkyRing::new(P, kummer_rules(t, m), 0);
+        let g = symmetric_gen(&ring, m, t, c);
+        let mut o = skip_opts(1, 1, 0);
+        o.mode = SymmMode::NaiveTrivial;
+        o.verify = false;
+        let a = closure_symm(&ring, std::slice::from_ref(&g), c, t, m, &o);
+        o.skip = false;
+        let b = closure_symm(&ring, std::slice::from_ref(&g), c, t, m, &o);
+        assert!(!a.skip_on && a.skipped_items == 0);
+        assert_eq!(a.dims, b.dims);
+        assert_eq!(a.products, b.products);
+        assert_eq!(a.muladds, b.muladds);
     }
 
     /// The negative control collapses: closing `U_triv` alone under

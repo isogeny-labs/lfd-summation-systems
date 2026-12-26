@@ -19,6 +19,11 @@
 //!   msum_sym_repro --m M --k K --p P --seed I --D d
 //!                  --engine fast2|sym3|sym3naive|symm|symmnaive [--verify on|off]
 //!                  [--threads N] [--batch N]   (`symm` only; 0 = ambient pool)
+//!                  [--skip on|off] [--skip-order 0|1] [--skip-witness 0|1]
+//!                  [--skip-fault 0|6|7|8]
+//!
+//! The `symm` knobs apply to `--engine symm` only; the other engines ignore
+//! them.
 
 use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
@@ -330,6 +335,9 @@ fn main() {
     // `symm` only: workers for its parallel product/projection pass, and the
     // queue items taken at once. Neither changes the schedule or the answers.
     let (mut threads, mut batch) = (0usize, 64usize);
+    // `symm` only: the lead-cover skip (default off, as in the engine)
+    let (mut skip, mut skip_order, mut skip_fault) = (false, 1u8, 0u8);
+    let mut skip_witness = 1u8;
     let mut i = 1;
     while i < argv.len() {
         let v = argv.get(i + 1).cloned().unwrap_or_default();
@@ -343,6 +351,10 @@ fn main() {
             "--verify" => verify = v == "on",
             "--threads" => threads = v.parse().unwrap(),
             "--batch" => batch = v.parse().unwrap(),
+            "--skip" => skip = v == "on",
+            "--skip-order" => skip_order = v.parse().unwrap(),
+            "--skip-fault" => skip_fault = v.parse().unwrap(),
+            "--skip-witness" => skip_witness = v.parse().unwrap(),
             o => panic!("unknown flag {o}"),
         }
         i += 2;
@@ -511,10 +523,27 @@ fn main() {
         }
         "symm" | "symmnaive" => {
             let mode = if engine == "symmnaive" { SymmMode::NaiveTrivial } else { SymmMode::Full };
-            let sm = closure_symm(&ring, &[g], d, k, m, &SymmOptions { mode, verify, threads, batch });
+            let sm = closure_symm(
+                &ring,
+                &[g],
+                d,
+                k,
+                m,
+                &SymmOptions {
+                    mode,
+                    verify,
+                    threads,
+                    batch,
+                    skip,
+                    skip_order,
+                    skip_witness,
+                    skip_fault,
+                },
+            );
             println!(
                 "{engine} m={m} k={k} D={d}: profile={:?} rank={:?} one={} names={:?} dims={:?} \
-                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} products={} inserted={} muladds={} verify_nonzero={} threads={} batches={} {:.1}s",
+                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} products={} inserted={} muladds={} verify_nonzero={} \
+                 threads={} batches={} skip={} queued_items={} skipped_items={} covered_cols={} witness_products={} witness_ms={:.0} {:.1}s",
                 sm.dims,
                 sm.dims.last().copied(),
                 sm.contains_one,
@@ -530,6 +559,12 @@ fn main() {
                 sm.verify_nonzero,
                 sm.threads,
                 sm.batches,
+                sm.skip_on,
+                sm.queued_items,
+                sm.skipped_items,
+                sm.covered_cols,
+                sm.witness_products,
+                sm.witness_ms,
                 tc.elapsed().as_secs_f64()
             );
         }
