@@ -1,0 +1,476 @@
+{
+  "results": {
+    "m2": {
+      "summands": 2,
+      "top_exponent": 1,
+      "note_closed_form": "-2*(t^2+a)",
+      "per_prime": {
+        "p31": {
+          "prime": 2147483647,
+          "solve_points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              5
+            ]
+          ],
+          "weighted_terms": {
+            "t^2 a^0 b^0": -2,
+            "t^0 a^1 b^0": -2
+          },
+          "printed": "-2*t^2 -2*a",
+          "checks": [
+            {
+              "a": 3,
+              "b": 2,
+              "t": 8,
+              "computed": -134,
+              "from_closed_form": -134,
+              "agree": true
+            },
+            {
+              "a": 10,
+              "b": 7,
+              "t": 6,
+              "computed": -92,
+              "from_closed_form": -92,
+              "agree": true
+            }
+          ],
+          "c_m_at_0_0_1": -2
+        },
+        "p61": {
+          "prime": 2305843009213693951,
+          "solve_points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              5
+            ]
+          ],
+          "weighted_terms": {
+            "t^2 a^0 b^0": -2,
+            "t^0 a^1 b^0": -2
+          },
+          "printed": "-2*t^2 -2*a",
+          "checks": [
+            {
+              "a": 3,
+              "b": 2,
+              "t": 8,
+              "computed": -134,
+              "from_closed_form": -134,
+              "agree": true
+            },
+            {
+              "a": 10,
+              "b": 7,
+              "t": 6,
+              "computed": -92,
+              "from_closed_form": -92,
+              "agree": true
+            }
+          ],
+          "c_m_at_0_0_1": -2
+        }
+      },
+      "kappa_partition_formula": -2,
+      "kappa_matches": true,
+      "primes_agree": true
+    },
+    "m3": {
+      "summands": 3,
+      "top_exponent": 3,
+      "note_closed_form": "-8*(5t^3+3at+6b)",
+      "per_prime": {
+        "p31": {
+          "prime": 2147483647,
+          "solve_points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              7,
+              11,
+              13
+            ]
+          ],
+          "weighted_terms": {
+            "t^3 a^0 b^0": -40,
+            "t^1 a^1 b^0": -24,
+            "t^0 a^0 b^1": -48
+          },
+          "printed": "-40*t^3 -24*ta -48*b",
+          "checks": [
+            {
+              "a": 3,
+              "b": 2,
+              "t": 8,
+              "computed": -21152,
+              "from_closed_form": -21152,
+              "agree": true
+            },
+            {
+              "a": 10,
+              "b": 7,
+              "t": 6,
+              "computed": -10416,
+              "from_closed_form": -10416,
+              "agree": true
+            }
+          ],
+          "c_m_at_0_0_1": -40
+        },
+        "p61": {
+          "prime": 2305843009213693951,
+          "solve_points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              7,
+              11,
+              13
+            ]
+          ],
+          "weighted_terms": {
+            "t^3 a^0 b^0": -40,
+            "t^1 a^1 b^0": -24,
+            "t^0 a^0 b^1": -48
+          },
+          "printed": "-40*t^3 -24*ta -48*b",
+          "checks": [
+            {
+              "a": 3,
+              "b": 2,
+              "t": 8,
+              "computed": -21152,
+              "from_closed_form": -21152,
+              "agree": true
+            },
+            {
+              "a": 10,
+              "b": 7,
+              "t": 6,
+              "computed": -10416,
+              "from_closed_form": -10416,
+              "agree": true
+            }
+          ],
+          "c_m_at_0_0_1": -40
+        }
+      },
+      "kappa_partition_formula": -40,
+      "kappa_matches": true,
+      "primes_agree": true
+    },
+    "m4": {
+      "summands": 4,
+      "top_exponent": 7,
+      "note_closed_form": "-16*(47t^4+84at^2-12bt-3a^2)",
+      "per_prime": {
+        "p31": {
+          "prime": 2147483647,
+          "solve_points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              7,
+              11,
+              13
+            ],
+            [
+              4,
+              9,
+              2
+            ]
+          ],
+          "weighted_terms": {
+            "t^4 a^0 b^0": -752,
+            "t^2 a^1 b^0": -1344,
+            "t^1 a^0 b^1": 192,
+            "t^0 a^2 b^0": 48
+          },
+          "printed": "-752*t^4 -1344*t^2a +192*tb +48*a^2",
+          "checks": [
+            {
+              "a": 3,
+              "b": 2,
+              "t": 8,
+              "computed": -3334736,
+              "from_closed_form": -3334736,
+              "agree": true
+            },
+            {
+              "a": 10,
+              "b": 7,
+              "t": 6,
+              "computed": -1445568,
+              "from_closed_form": -1445568,
+              "agree": true
+            }
+          ],
+          "c_m_at_0_0_1": -752
+        },
+        "p61": {
+          "prime": 2305843009213693951,
+          "solve_points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              7,
+              11,
+              13
+            ],
+            [
+              4,
+              9,
+              2
+            ]
+          ],
+          "weighted_terms": {
+            "t^4 a^0 b^0": -752,
+            "t^2 a^1 b^0": -1344,
+            "t^1 a^0 b^1": 192,
+            "t^0 a^2 b^0": 48
+          },
+          "printed": "-752*t^4 -1344*t^2a +192*tb +48*a^2",
+          "checks": [
+            {
+              "a": 3,
+              "b": 2,
+              "t": 8,
+              "computed": -3334736,
+              "from_closed_form": -3334736,
+              "agree": true
+            },
+            {
+              "a": 10,
+              "b": 7,
+              "t": 6,
+              "computed": -1445568,
+              "from_closed_form": -1445568,
+              "agree": true
+            }
+          ],
+          "c_m_at_0_0_1": -752
+        }
+      },
+      "kappa_partition_formula": -752,
+      "kappa_matches": true,
+      "primes_agree": true
+    },
+    "m5": {
+      "summands": 5,
+      "top_exponent": 15,
+      "note_closed_form": "-128*(1487t^5-365at^3+1545bt^2+318a^2t+57ab)",
+      "per_prime": {
+        "p31": {
+          "prime": 2147483647,
+          "solve_points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              7,
+              11,
+              13
+            ],
+            [
+              4,
+              9,
+              2
+            ],
+            [
+              6,
+              5,
+              3
+            ]
+          ],
+          "weighted_terms": {
+            "t^5 a^0 b^0": -190336,
+            "t^3 a^1 b^0": 46720,
+            "t^2 a^0 b^1": -197760,
+            "t^1 a^2 b^0": -40704,
+            "t^0 a^1 b^1": -7296
+          },
+          "printed": "-190336*t^5 +46720*t^3a -197760*t^2b -40704*ta^2 -7296*ab",
+          "checks": [
+            {
+              "a": 3,
+              "b": 2,
+              "t": 8,
+              "computed": 248995069,
+              "from_closed_form": 248995069,
+              "agree": true
+            },
+            {
+              "a": 10,
+              "b": 7,
+              "t": 6,
+              "computed": 693577471,
+              "from_closed_form": 693577471,
+              "agree": true
+            }
+          ],
+          "c_m_at_0_0_1": -190336
+        },
+        "p61": {
+          "prime": 2305843009213693951,
+          "solve_points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              7,
+              11,
+              13
+            ],
+            [
+              4,
+              9,
+              2
+            ],
+            [
+              6,
+              5,
+              3
+            ]
+          ],
+          "weighted_terms": {
+            "t^5 a^0 b^0": -190336,
+            "t^3 a^1 b^0": 46720,
+            "t^2 a^0 b^1": -197760,
+            "t^1 a^2 b^0": -40704,
+            "t^0 a^1 b^1": -7296
+          },
+          "printed": "-190336*t^5 +46720*t^3a -197760*t^2b -40704*ta^2 -7296*ab",
+          "checks": [
+            {
+              "a": 3,
+              "b": 2,
+              "t": 8,
+              "computed": -6193455872,
+              "from_closed_form": -6193455872,
+              "agree": true
+            },
+            {
+              "a": 10,
+              "b": 7,
+              "t": 6,
+              "computed": -1453906176,
+              "from_closed_form": -1453906176,
+              "agree": true
+            }
+          ],
+          "c_m_at_0_0_1": -190336
+        }
+      },
+      "kappa_partition_formula": -190336,
+      "kappa_matches": true,
+      "primes_agree": true
+    }
+  },
+  "kappa_1_to_8": {
+    "kappa_1": -1,
+    "kappa_2": -2,
+    "kappa_3": -40,
+    "kappa_4": -752,
+    "kappa_5": -190336,
+    "kappa_6": 255410944,
+    "kappa_7": -1638966823936,
+    "kappa_8": 37420631410321408
+  },
+  "recorded_instances": [
+    {
+      "name": "U1",
+      "m": 4,
+      "p": 2013265921,
+      "a": 137549545,
+      "b": 257513864,
+      "t": 171427433,
+      "note_value": 431449230,
+      "computed": 431449230,
+      "agrees": true,
+      "nonzero": true
+    },
+    {
+      "name": "U2",
+      "m": 4,
+      "p": 998244353,
+      "a": 538530846,
+      "b": 574242499,
+      "t": 522220447,
+      "note_value": 430513295,
+      "computed": 430513295,
+      "agrees": true,
+      "nonzero": true
+    },
+    {
+      "name": "P-m4k3-p193",
+      "m": 4,
+      "p": 193,
+      "a": 167,
+      "b": 167,
+      "t": 116,
+      "note_value": 164,
+      "computed": 164,
+      "agrees": true,
+      "nonzero": true
+    }
+  ]
+}
