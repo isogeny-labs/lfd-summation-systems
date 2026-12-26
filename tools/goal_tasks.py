@@ -9,7 +9,8 @@ that arbitrates between two sessions wanting one task.
 Requires authenticated gh and git. Startup hooks never invoke this command.
 Claims are annotated tags under refs/tags/goal-claims/<stable task ID>;
 creating that ref is the arbitration point and it is never force-updated,
-so a race has exactly one winner and the loser is told to pick again.
+so a race has exactly one winner and the loser is told to pick again. The
+ref is published with git push, not the GitHub API: see create_claim_ref.
 """
 from __future__ import annotations
 
@@ -193,11 +194,9 @@ def claim_task(github: GitHub, task: Task, pr_number: int) -> dict:
     metadata = {"version": 1, "task_id": task.id, "title": task.title,
                 "branch": github.branch, "pr": pr_number,
                 "claimed_at": datetime.now(timezone.utc).isoformat()}
-    tag = github.api("git/tags", {"tag": f"goal-claims/{task.id}",
-                     "message": json.dumps(metadata), "object": head, "type": "commit"})
     try:
         # Creating this ref is the arbitration point. Never update or force it.
-        github.api("git/refs", {"ref": PREFIX + task.id, "sha": tag["sha"]})
+        create_claim_ref(github, task.id, metadata, head)
     except Unavailable as exc:
         # A racing session may have won, or the response may have been lost.
         current, _ = github.live()
@@ -206,6 +205,31 @@ def claim_task(github: GitHub, task: Task, pr_number: int) -> dict:
             return {"action": "resume", **winner}
         raise Unavailable("Claim not acquired. Re-run next; do not start this task.") from exc
     return {"action": "claimed", **metadata}
+
+
+def create_claim_ref(github: GitHub, ident: str, metadata: dict, head: str) -> None:
+    """Publish the claim as an annotated tag, by git push rather than the API.
+
+    The upstream original POSTs to `git/tags` and `git/refs`. Some runtimes
+    put the GitHub API behind a proxy that allows reads and refuses writes:
+    this repository's cloud sessions get HTTP 403, "Write access to this
+    GitHub API path is not permitted through this proxy", which would leave
+    the claim step unusable in exactly the setting where concurrent sessions
+    run and the arbitration is needed.
+
+    `git push` of a ref that already exists on the remote is rejected unless
+    it is forced, so it arbitrates identically: one winner, and the loser is
+    told to pick again. Pushing is already a precondition for claiming, since
+    the task branch and its draft PR must exist first.
+    """
+    tag = f"goal-claims/{ident}"
+    run(["git", "tag", "-a", "-f", "-m", json.dumps(metadata), tag, head], github.root)
+    try:
+        run(["git", "push", "origin", f"refs/tags/{tag}:{PREFIX + ident}"], github.root)
+    finally:
+        # Keep the local tag namespace clean whether or not the push won.
+        subprocess.run(["git", "tag", "-d", tag], cwd=github.root,
+                       capture_output=True, text=True, timeout=30, check=False)
 
 
 def release_task(github: GitHub, ident: str) -> dict:

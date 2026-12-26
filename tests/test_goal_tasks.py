@@ -180,6 +180,47 @@ def test_select_is_idle_when_nothing_is_eligible():
     assert out["action"] == "idle" and out["task_id"] is None
 
 
+# --- how the claim ref is published -----------------------------------
+
+def test_claim_ref_is_pushed_without_force(monkeypatch):
+    """The push must be plain: a ref that already exists has to be rejected,
+    because that rejection is the whole arbitration."""
+    calls = []
+
+    def fake_run(args, root, data=None):
+        calls.append(args)
+        return ""
+
+    monkeypatch.setattr(G, "run", fake_run)
+    monkeypatch.setattr(G.subprocess, "run",
+                        lambda *a, **k: type("R", (), {"returncode": 0})())
+    github = type("GH", (), {"root": Path(".")})()
+    G.create_claim_ref(github, "a" * 24, {"version": 1}, "headsha")
+
+    tag = [c for c in calls if c[:2] == ["git", "tag"]]
+    push = [c for c in calls if c[:2] == ["git", "push"]]
+    assert tag and push, calls
+    assert tag[0][-1] == "headsha"
+    assert push[0] == ["git", "push", "origin",
+                       f"refs/tags/goal-claims/{'a' * 24}:{G.PREFIX}{'a' * 24}"]
+    # no force anywhere in the push: that is what makes the race safe
+    assert not any(a.startswith("--force") or a == "-f" for a in push[0])
+    assert not push[0][-1].startswith("+")
+
+
+def test_release_uses_compare_and_delete(monkeypatch):
+    """Release must not destroy a replacement claim created during a race."""
+    ident = "b" * 24
+    calls = []
+    monkeypatch.setattr(G, "run", lambda args, root, data=None: calls.append(args))
+    github = type("GH", (), {"root": Path("."), "branch": "mine"})()
+    github.live = lambda: ({ident: {"branch": "mine", "pr": 1,
+                                    "ref_sha": "oldsha"}}, [])
+    G.release_task(github, ident)
+    assert any("--force-with-lease=" in a for c in calls for a in c), calls
+    assert any("oldsha" in a for c in calls for a in c), calls
+
+
 # --- remote parsing ---------------------------------------------------
 
 @pytest.mark.parametrize("url", [
