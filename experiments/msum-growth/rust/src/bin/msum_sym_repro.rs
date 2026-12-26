@@ -18,6 +18,11 @@
 //! Usage:
 //!   msum_sym_repro --m M --k K --p P --seed I --D d
 //!                  --engine fast2|sym3|sym3naive|symm|symmnaive [--verify on|off]
+//!                  [--skip on|off] [--skip-order 0|1] [--skip-witness 0|1]
+//!                  [--skip-fault 0|6|7|8]
+//!
+//! `--skip` (and the two knobs that go with it) apply to `--engine symm`
+//! only; they are ignored by the other engines.
 
 use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
@@ -326,6 +331,9 @@ fn main() {
     let argv: Vec<String> = std::env::args().collect();
     let (mut m, mut k, mut p, mut seed, mut d) = (3usize, 0usize, 0u64, 0u64, 0u32);
     let (mut engine, mut verify) = ("sym3".to_string(), false);
+    // `--engine symm` only: the lead-cover skip (default off, as in the engine)
+    let (mut skip, mut skip_order, mut skip_fault) = (false, 1u8, 0u8);
+    let mut skip_witness = 1u8;
     let mut i = 1;
     while i < argv.len() {
         let v = argv.get(i + 1).cloned().unwrap_or_default();
@@ -337,6 +345,10 @@ fn main() {
             "--D" => d = v.parse().unwrap(),
             "--engine" => engine = v,
             "--verify" => verify = v == "on",
+            "--skip" => skip = v == "on",
+            "--skip-order" => skip_order = v.parse().unwrap(),
+            "--skip-fault" => skip_fault = v.parse().unwrap(),
+            "--skip-witness" => skip_witness = v.parse().unwrap(),
             o => panic!("unknown flag {o}"),
         }
         i += 2;
@@ -505,10 +517,18 @@ fn main() {
         }
         "symm" | "symmnaive" => {
             let mode = if engine == "symmnaive" { SymmMode::NaiveTrivial } else { SymmMode::Full };
-            let sm = closure_symm(&ring, &[g], d, k, m, &SymmOptions { mode, verify });
+            let sm = closure_symm(
+                &ring,
+                &[g],
+                d,
+                k,
+                m,
+                &SymmOptions { mode, verify, skip, skip_order, skip_witness, skip_fault },
+            );
             println!(
                 "{engine} m={m} k={k} D={d}: profile={:?} rank={:?} one={} names={:?} dims={:?} \
-                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} products={} inserted={} muladds={} verify_nonzero={} {:.1}s",
+                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} products={} inserted={} muladds={} verify_nonzero={} \
+                 skip={} queued_items={} skipped_items={} covered_cols={} witness_products={} witness_ms={:.0} {:.1}s",
                 sm.dims,
                 sm.dims.last().copied(),
                 sm.contains_one,
@@ -522,6 +542,12 @@ fn main() {
                 sm.inserted,
                 sm.muladds,
                 sm.verify_nonzero,
+                sm.skip_on,
+                sm.queued_items,
+                sm.skipped_items,
+                sm.covered_cols,
+                sm.witness_products,
+                sm.witness_ms,
                 tc.elapsed().as_secs_f64()
             );
         }
