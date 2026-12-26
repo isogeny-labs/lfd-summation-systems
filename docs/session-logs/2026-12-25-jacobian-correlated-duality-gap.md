@@ -1,0 +1,34 @@
+# LFD-ECC2K130-JACOBIAN — exactness limit of the correlated interval dual
+
+2026-12-25 UTC. Written counterexample to general strong duality, not a target exclusion. The weak-duality certificate in #717 remains valid.
+
+## Custody
+Main at branch creation 5da9c3c58e5375f0f1e9ca2e4a194d3d92a9ed3c, canonical blob eb9dc69373dc9c0d993269b2e540d38d338fe99a, root AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615, goal brief 3a3e94b050f1960a7ea721aea729f582f8885dfd. Scoped docs/AGENTS.md and docs/session-logs/AGENTS.md returned 404. #165/#168/#173/#709 merged; #717 open non-draft (review-frozen, prior writer released) at 879d6e322c1deab0ddf9592a179a834feb85eb23, correlated proof blob 09fc25749e4f8a9cd95d22dfe3b68bd3108bacbf; #700 also non-draft and unchanged. Exact lead open search found those two held PRs only before new tracking claim. #719 opened from main after ACTIVE-only commit 5387543d2a00831cfd9b35a2a1a5aefb95d0389e; binding commit 50e2c0e69f1a7eb170082684dc30b55e48475b14. Workspace #876 externally merged at head be1d36dd3688556bf6e565322c441d125284caa2; maintainer reported official generated index custody (336 checkpoints), not scientific verification. Research-kb README accessible; exact lead code searches in research-kb and crypto-autoresearcher returned no hits; dedicated KB/atlas interface unavailable. Public search located lab Weil-descent discussion, no bearing on this duality question; no novelty claim from search. V3.1 job 159902420515 in run 51725617007 still queued/null at two checks, no artifacts, no duplicate dispatch.
+
+## Exact duality gap even after coordinate tightening
+Use the definitions of the frozen source [correlated interval certificate](https://github.com/isogeny-labs/lfd-summation-systems/blob/879d6e322c1deab0ddf9592a179a834feb85eb23/docs/session-logs/2026-12-25-jacobian-correlated-interval-dual.md). Let m=4, K=2 and I_1=I_2=[8,36]/40, I_3=I_4=[13,29]/40. The sum of lower endpoints is 42/40 and of uppers 130/40. Every endpoint can be extended to a point of sum 80/40: for type A, r+sum other l=70/40 and l+sum other r=102/40; for type B, these are 58/40 and 114/40. Thus exact coordinate projection onto the row-sum slice leaves every interval unchanged.
+
+For any feasible v, all coordinates lie strictly between 0 and 1. A nearest integer vector n of sum 2 can be chosen with exactly two ones, the other entries zero. Indeed if n_i<=-1, a donor n_j>=1 exists; transfer from j to i reduces squared distance since e_i=n_i-v_i<-1 and e_j=n_j-v_j>0, and change is 2(e_i-e_j)+2<0. If n_j>=2, some n_i<=0 exists and e_j>1,e_i<0, so the same transfer strictly reduces the cost. Hence every minimizer has the asserted form. The correlated primal has only three patterns up to within-type exchange. For a fixed pattern let v0 be the unconstrained box projection of n. The constrained projection is obtained by clamping n_j minus a common shift, choosing the shift so that sum v=2 (the quadratic KKT condition; convexity suffices). In units of 1/40:
+
+| Ones in A | Box projection v0 | Correlated projection v | Cost times 1600 |
+|---|---|---|---:|
+| 2 | (36,36,13,13) | (27,27,13,13) | 676 |
+| 1 | (36,8,29,13) | (30,8,29,13) | 454 |
+| 0 | (8,8,29,29) | (11,11,29,29) | 484 |
+
+For the first and mixed rows the common shift is respectively 13/40 and 10/40 (clamp n-shift); for the last it is -11/40. Direct substitution produces the listed projections and sum 80/40. Thus F_corr=454/1600=227/800.
+
+For the prior dual G(lambda,mu), take lambda=48/1600=3/100, mu=0. Type A per-coordinate minima for n=0 and 1 both equal 64/1600, and type B both equal 169/1600. For n<=-1, squared distance to the lower endpoint plus lambda*n strictly increases as n decreases from 0; for n>=2, squared distance to the upper endpoint plus lambda*n strictly increases as n increases from 1. Therefore the six-candidate minimizer gives G=(2*64+2*169-2*48)/1600=370/1600=37/160.
+
+This is the **global** dual optimum, not merely a poor choice of multipliers: take pattern with two A ones and its v0 (row sum 98/40), and pattern with two B ones and its v0 (row sum 74/40). Each has n sum 2 and cost 370/1600. The convex mixture with weights 1/4 and 3/4 has mean v sum (98+3*74)/160=2. For every rational or real pair (lambda,mu), the infimum defining G is at most each of their Lagrangian values after subtraction of (lambda+mu)K. Hence it is at most their weighted mean, 370/1600, since both multiplier residuals cancel. Consequently
+
+    sup G = F_box = 37/160 < F_corr = 227/800,
+    gap = 84/1600 = 21/400.
+
+The exact dual accounts for only 370/454 of the correlated optimum. Unlike a two-dimensional example whose gap disappears under interval tightening, this control survives exact coordinate projections. The earlier m=3, K=1, [0,1/2]^3 control attaining 3/8 remains a positive equality control; singleton integral centres still have zero distance. This new counterexample is synthetic, not claimed to arise from the actual Fourier model.
+
+## Implication and next action
+An optimizer over all rational multipliers cannot guarantee the correlated primal optimum, even on a coordinate-tightened box. Do not use dual stagnation as evidence of integral feasibility, nor label a non-rejecting result complete. The weak-duality lower bound and the outward scalar norm cut from #717 remain sound. An exact optional continuation is to retain the floor/ceil assignment for ambiguous coordinates, split the finite integer choices and certify each branch with a lower bound; branch count and budgets require separate review. No such implementation or experiment is claimed here. Next verify terminal V3.1 cross-certificate, qualify frozen panel and overlays, and review the correlated certificate with this negative control before separate pinned Rust implementation; report dual-only cuts as sufficient, not complete. General Jacobian realization remains open.
+
+## Run report
+Same-coordinator written verification: four endpoint projection checks, exchange proof, three clamped KKT patterns, exact integer cost comparisons, per-coordinate minimum and convex-mixture upper bound on every multiplier, prior equality/zero controls. No Rust compilation or execution, RNG, benchmark, target count, independent review, new job or frozen contract change. Counts unchanged: 16/317 written conditional supports, 2080 lifts, 426/585 conditional branches,159 unresolved,94 histograms,0 solver-certified. Model GPT-6.2; served build, session ID, effort and concurrency cap unavailable; one coordinator, zero delegated workers. Rust and gh absent from PATH; isolated connected GitHub branch used. Run hash using frozen text model=gpt, version=6.2, thinking=unknown: rh1-d45a57b7e2894da2 (not a served-build identity). Keep draft; no merge. Independent scientific review, general realization, aggregate CI, official workspace regeneration and inherited gates remain open.
