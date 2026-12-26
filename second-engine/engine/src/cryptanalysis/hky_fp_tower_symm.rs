@@ -113,6 +113,16 @@ const NONE: u32 = u32::MAX;
 pub const TRIV: usize = 0;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum RowStore {
+    /// Upstream's rule: dense when `nnz · 3 > span`.
+    Hybrid,
+    /// Every row dense from its lead (the pre-2026-12-26 store).
+    Dense,
+    /// Every row sparse.
+    Sparse,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SymmMode {
     /// All multiplicity spaces (sound).
     Full,
@@ -125,11 +135,33 @@ pub struct SymmOptions {
     pub mode: SymmMode,
     /// Closedness check of the reconstructed `M`-space under every variable.
     pub verify: bool,
+    /// Which row store to use. The hybrid sparse/dense store is the
+    /// default; `Dense` is the representation this engine used before
+    /// 2026-12-26, kept so a run can be compared against the one the
+    /// recorded numbers were taken with, and `Sparse` is the floor. The
+    /// choice must not change any output but `row_words`, `sparse_rows`,
+    /// `dense_rows`, `muladds` and the time.
+    pub store: RowStore,
+    /// The lead-cover skip of `records/hky_engine_skip_20261118/PROOF.md`,
+    /// transferred to isotypic blocks by `records/hky_engine_sym4_20261220/`
+    /// §7.2. Source 1 only (covers from formed products); the witness
+    /// spaces of `PROOF.md` §2.3 are not implemented. Default off, as
+    /// upstream's is.
+    pub skip: bool,
+    /// `κ` on the `t` block-0 variables. `true` (upstream's default
+    /// `skip_order` 1): `κ` decreasing in the variable index.
+    pub skip_order_desc: bool,
 }
 
 impl Default for SymmOptions {
     fn default() -> Self {
-        SymmOptions { mode: SymmMode::Full, verify: false }
+        SymmOptions {
+            mode: SymmMode::Full,
+            verify: false,
+            store: RowStore::Hybrid,
+            skip: false,
+            skip_order_desc: true,
+        }
     }
 }
 
@@ -147,11 +179,27 @@ pub struct SymmClosure {
     pub block_dim: Vec<u64>,
     pub block_cols: Vec<u64>,
     pub block_rank: Vec<u64>,
-    /// Density census of the stored echelons: `Σ row.data.len()` (what the
-    /// dense-from-lead rows occupy) and `Σ` non-zeros (what a sparse row
-    /// representation would occupy). Read-only, computed after the run.
+    /// Density census of the stored echelons: `Σ` stored width and `Σ`
+    /// non-zeros. Read-only, computed after the run. With the hybrid store
+    /// `row_words` is what the rows actually occupy; with `dense_rows` it is
+    /// what a dense-from-lead store occupies, which is what the 2026-12-25
+    /// census measured.
     pub row_words: u64,
     pub row_nnz: u64,
+    /// How the stored rows split between the two representations.
+    pub sparse_rows: u64,
+    pub dense_rows: u64,
+    /// Bytes the stored rows actually occupy (sparse entries cost 8, dense
+    /// words 4). This, not `row_words`, is what the stores cost.
+    pub row_bytes: u64,
+    /// Items `(row, variable)` the lead-cover skip dropped, and the items
+    /// that were served. `skipped_items = 0` whenever `skip` is off.
+    pub skipped_items: u64,
+    pub served_items: u64,
+    /// Covers recorded by source 1, and projections whose lead fell below
+    /// `deg(s) + 1` so that they covered nothing (a degree fall).
+    pub covers_set: u64,
+    pub cover_falls: u64,
     pub muladds: u64,
     pub products: u64,
     pub inserted: u64,
@@ -826,13 +874,7 @@ fn insert_row(
 fn row_copies(sp: &Space, ech: &Ech, td: Todo) -> Vec<(usize, Vec<(u32, u32)>)> {
     let lam = td.block as usize;
     let r = &ech.rows[td.row as usize];
-    let cols: Vec<(u32, u64)> = r
-        .data
-        .iter()
-        .enumerate()
-        .filter(|(_, &x)| x != 0)
-        .map(|(i, &x)| (r.lead + i as u32, x as u64))
-        .collect();
+    let cols: Vec<(u32, u64)> = r.entries();
     let p = sp.p;
     (0..sp.dim[lam] as usize)
         .map(|ti| {
@@ -884,7 +926,16 @@ pub fn closure_symm(
     let sp = Space::build(ring, m, t, c);
     let nmono = sp.monos.len();
     let nblk = sp.nblk;
-    let mut ech: Vec<Ech> = (0..nblk).map(|b| Ech::new(sp.col_orbit[b].len())).collect();
+    let mut ech: Vec<Ech> = (0..nblk)
+        .map(|b| {
+            let n = sp.col_orbit[b].len();
+            match opts.store {
+                RowStore::Hybrid => Ech::new(n),
+                RowStore::Dense => Ech::new_dense(n),
+                RowStore::Sparse => Ech::new_sparse(n),
+            }
+        })
+        .collect();
     let mut out = SymmClosure {
         m,
         c,
@@ -927,18 +978,56 @@ pub fn closure_symm(
         insert_row(&sp, &mut ech[TRIV], &cx, TRIV, row, &mut racc, &mut queue, &mut out);
     }
 
+    // ── the lead-cover skip (PROOF.md §2, sym4 README §7.2) ──
+    // `cover[λ][ℓ]` is the least `κ₀` for which the engine has formed a
+    // `w = π_{λ,T1} T_a s` with `lead(w) = ℓ` and `κ(a) ≤ κ₀` (source 1).
+    // `κ` runs over the `t` block-0 variables, which fact (A) makes the
+    // only variables whose products this engine forms.
+    let kappa = |v: usize| -> u16 {
+        if opts.skip_order_desc { (sp.t - 1 - v) as u16 } else { v as u16 }
+    };
+    let mut cover: Vec<Vec<u16>> = if opts.skip {
+        (0..nblk).map(|b| vec![u16::MAX; sp.col_orbit[b].len()]).collect()
+    } else {
+        Vec::new()
+    };
+
     // ── BFS closure ──
     let mut qi = 0usize;
     while qi < queue.len() {
         let td = queue[qi];
         qi += 1;
-        let lead_deg = ech[td.block as usize].rows[td.row as usize].deg;
+        let (lead_deg, lead_col) = {
+            let r = &ech[td.block as usize].rows[td.row as usize];
+            (r.deg, r.lead as usize)
+        };
         if lead_deg as u32 >= c {
             continue; // products would leave M_{≤c}
+        }
+        // Drop the item `(r, v)` iff `r`'s lead is covered with some
+        // `κ₀ < κ(v)`. Decided before the row is lifted, so an item that
+        // is dropped costs none of the `d_λ`-fold fan-out.
+        // Read once, when the item is served. Covers are only ever
+        // lowered, so the final cover is `≤ cov`: a skip taken on `cov`
+        // is still a skip on the final value, which is what (W) needs.
+        let cov = if opts.skip {
+            cover[td.block as usize][lead_col]
+        } else {
+            u16::MAX
+        };
+        let drop_v = |v: usize| -> bool { opts.skip && cov < kappa(v) };
+        let n_drop = (0..sp.t).filter(|&v| drop_v(v)).count();
+        out.skipped_items += n_drop as u64;
+        out.served_items += (sp.t - n_drop) as u64;
+        if n_drop == sp.t {
+            continue; // nothing to form: never lift the row
         }
         let copies = row_copies(&sp, &ech[td.block as usize], td);
         for (ht, mvec) in &copies {
             for v in 0..sp.t {
+                if drop_v(v) {
+                    continue;
+                }
                 out.products += 1;
                 for &(mono, coeff) in mvec {
                     let f = coeff as u64;
@@ -963,6 +1052,25 @@ pub fn closure_symm(
                 for ti in 0..sp.targets[*ht].len() {
                     let (lam2, ti2) = sp.targets[*ht][ti];
                     let row = project(&sp, &buf, lam2, ti2, p);
+                    // Source 1: this projection is itself a `w` of (W). It
+                    // covers its own lead, when that lead sits in degree
+                    // `deg(s) + 1` — the degree (G) allows the product to
+                    // reach, and the degree (W) asks of the cover.
+                    if opts.skip {
+                        if let Some(&(lead, _)) = row.first() {
+                            if u32::from(sp.col_deg[lam2][lead as usize])
+                                == u32::from(lead_deg) + 1
+                            {
+                                let e = &mut cover[lam2][lead as usize];
+                                if kappa(v) < *e {
+                                    *e = kappa(v);
+                                    out.covers_set += 1;
+                                }
+                            } else {
+                                out.cover_falls += 1;
+                            }
+                        }
+                    }
                     insert_row(
                         &sp, &mut ech[lam2], &cx, lam2, row, &mut racc, &mut queue, &mut out,
                     );
@@ -981,8 +1089,10 @@ pub fn closure_symm(
     // what the dense-from-lead rows occupy, `nnz` what a sparse row would.
     for b in 0..nblk {
         for r in &ech[b].rows {
-            out.row_words += r.data.len() as u64;
-            out.row_nnz += r.data.iter().filter(|&&x| x != 0).count() as u64;
+            out.row_words += r.words() as u64;
+            out.row_nnz += r.nnz() as u64;
+            out.row_bytes += r.bytes() as u64;
+            if r.is_sparse() { out.sparse_rows += 1 } else { out.dense_rows += 1 }
         }
     }
     let mut dims = vec![0u64; c as usize + 1];
@@ -1222,7 +1332,7 @@ mod tests {
                 c,
                 t,
                 m,
-                &SymmOptions { mode: SymmMode::Full, verify: true },
+                &SymmOptions { mode: SymmMode::Full, verify: true, ..Default::default() },
             );
             assert_eq!(dims, s.dims, "profile m={m} t={t} c={c}");
             assert_eq!(one, s.contains_one, "contains_one m={m} t={t} c={c}");
@@ -1233,6 +1343,73 @@ mod tests {
                 assert_eq!(s.verify_nonzero, 0, "closedness m={m} t={t} c={c}");
             }
         }
+    }
+
+    /// The lead-cover skip must not change what is computed: same profile,
+    /// same `contains_one`, same per-block ranks as the unskipped run, in
+    /// both `κ` orders. The run is also required to skip something and to
+    /// stay closed, so a skip that silently did nothing — or one that
+    /// dropped a needed item — fails here rather than passing vacuously.
+    #[test]
+    fn skip_reproduces_full_closure() {
+        let (mut total_skipped, mut total_served) = (0u64, 0u64);
+        for (m, t, c) in [
+            (3usize, 2usize, 3u32),
+            (3, 3, 4),
+            (3, 3, 5),
+            (3, 4, 5),
+            (4, 2, 3),
+            (4, 2, 4),
+            (4, 3, 5),
+        ] {
+            let ring = HkyRing::new(P, kummer_rules(t, m), 0);
+            let g = symmetric_gen(&ring, m, t, c);
+            let base = closure_symm(
+                &ring,
+                std::slice::from_ref(&g),
+                c,
+                t,
+                m,
+                &SymmOptions { mode: SymmMode::Full, verify: false, ..Default::default() },
+            );
+            assert_eq!(base.skipped_items, 0, "skip off must skip nothing");
+            for desc in [true, false] {
+                let sk = closure_symm(
+                    &ring,
+                    std::slice::from_ref(&g),
+                    c,
+                    t,
+                    m,
+                    &SymmOptions {
+                        mode: SymmMode::Full,
+                        verify: true,
+                        skip: true,
+                        skip_order_desc: desc,
+                        ..Default::default()
+                    },
+                );
+                assert_eq!(base.dims, sk.dims, "profile m={m} t={t} c={c} desc={desc}");
+                assert_eq!(
+                    base.contains_one, sk.contains_one,
+                    "contains_one m={m} t={t} c={c} desc={desc}"
+                );
+                assert_eq!(
+                    base.block_rank, sk.block_rank,
+                    "block ranks m={m} t={t} c={c} desc={desc}"
+                );
+                if !sk.contains_one {
+                    assert_eq!(sk.verify_nonzero, 0, "closedness m={m} t={t} c={c}");
+                }
+                total_served += sk.served_items;
+                total_skipped += sk.skipped_items;
+                println!(
+                    "m={m} t={t} c={c} desc={desc}: served={} skipped={} covers={} falls={} inserted={}",
+                    sk.served_items, sk.skipped_items, sk.covers_set, sk.cover_falls, sk.inserted
+                );
+            }
+        }
+        assert!(total_served > 0, "no item was ever served: the test is vacuous");
+        assert!(total_skipped > 0, "the skip never fired: the test is vacuous");
     }
 
     /// At `m = 3` the generic engine agrees with the frozen `S_3` prototype,
@@ -1255,7 +1432,7 @@ mod tests {
                 c,
                 t,
                 3,
-                &SymmOptions { mode: SymmMode::Full, verify: false },
+                &SymmOptions { mode: SymmMode::Full, verify: false, ..Default::default() },
             );
             assert_eq!(s3.dims, sm.dims, "profile t={t} c={c}");
             assert_eq!(s3.contains_one, sm.contains_one, "contains_one t={t} c={c}");
@@ -1277,7 +1454,7 @@ mod tests {
                 c,
                 t,
                 m,
-                &SymmOptions { mode: SymmMode::Full, verify: false },
+                &SymmOptions { mode: SymmMode::Full, verify: false, ..Default::default() },
             );
             let naive = closure_symm(
                 &ring,
@@ -1285,7 +1462,7 @@ mod tests {
                 c,
                 t,
                 m,
-                &SymmOptions { mode: SymmMode::NaiveTrivial, verify: false },
+                &SymmOptions { mode: SymmMode::NaiveTrivial, verify: false, ..Default::default() },
             );
             let (fr, nr) = (*full.dims.last().unwrap(), *naive.dims.last().unwrap());
             assert!(nr < fr, "naive control must collapse: m={m} {nr} vs {fr}");
