@@ -17,7 +17,7 @@ pub struct E2e {
     pub ga_setup: u64, pub ga_table: u64, pub ga_walk: u64, pub ga_search: u64, pub ga_resolve: u64,
     pub hash_inserts: u64, pub hash_lookups: u64, pub bookkeeping: u64,
     pub la: LaCost, pub la_bookkeeping: u64, pub table_entries: u64, pub table_bytes: u64,
-    pub secs_table: f64, pub secs_search: f64, pub secs_la: f64,
+    pub secs_base: f64, pub secs_table: f64, pub secs_search: f64, pub secs_la: f64, pub secs_run: f64,
     pub grob_cols_cert: f64, pub grob_d_cert: u32, pub grob_cols_ceiling: f64, pub grob_lower_paper: f64,
 }
 impl E2e {
@@ -69,6 +69,7 @@ fn merge(mut row: Vec<(u32, i64)>) -> Row {
 }
 
 pub fn run(c: &Curve, b: u32, m: u32, k: u32, base: &Base, table: &Table, g: Pt, ti: u64, x_true: u64) -> E2e {
+    let run_started = Instant::now();
     let n = c.n;
     let reps = &base.reps;
     let f = reps.len();
@@ -187,5 +188,6 @@ pub fn run(c: &Curve, b: u32, m: u32, k: u32, base: &Base, table: &Table, g: Pt,
     }
     e.secs_search = t0.elapsed().as_secs_f64() - la_secs;
     e.secs_la = la_secs;
+    e.secs_run = run_started.elapsed().as_secs_f64();
     e
 }

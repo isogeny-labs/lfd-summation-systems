@@ -54,10 +54,13 @@ fn main() {
                 let g = generator(c, b);
                 for &m in &ms {
                     for k in e2e_ks(c.n, kk, m) {
+                        let base_started = std::time::Instant::now();
                         let base = Base::pkm(c, k, c.f.one);
+                        let secs_base = base_started.elapsed().as_secs_f64();
                         let table = e2e::build_table(c, &base.reps);
                         let res: Vec<e2e::E2e> = (0..ntargets).into_par_iter().map(|ti| e2e::run(c, b, m, k, &base, &table, g, ti, target(c, b, ti))).collect();
-                        for r in res {
+                        for mut r in res {
+                            r.secs_base = secs_base;
                             eprintln!("b={} m={} k={} f={} t={} ok={} att={} rel={} GA={} native={} LA={} core={} {:.1}s+{:.1}s", b, m, k, r.f, r.target_idx, r.verified, r.attempts, r.relations, r.group_adds(), r.native(), r.la.muladds, r.la.n_core, r.secs_search, r.secs_la);
                             writeln!(fh, "{}", serde_json::to_string(&r).unwrap()).unwrap();
                         }
