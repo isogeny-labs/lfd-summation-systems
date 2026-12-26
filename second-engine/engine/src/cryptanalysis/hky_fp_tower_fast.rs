@@ -113,8 +113,11 @@ fn inv(a: u64, p: u64) -> u64 {
     r
 }
 
-/// [`mul_tower_var`] for the unit tests of `hky_fp_tower_fast2`.
-#[cfg(test)]
+/// [`mul_tower_var`] for the unit tests of `hky_fp_tower_fast2` and for the
+/// isotypic closure modules (`hky_fp_tower_sym3`, `hky_fp_tower_symm`).
+/// Upstream (crypto `d6b9ed2753`) gates this on `#[cfg(test)]`; the extract
+/// drops that gate so the symmetry modules can use it outside tests. See
+/// `../../PROVENANCE.md`.
 pub(super) fn mul_tower_var_pub(
     ring: &HkyRing,
     m: u64,
@@ -274,18 +277,20 @@ pub struct FastStats {
     pub simd: &'static str,
 }
 
-/// A stored echelon row, monic, leading column first.
-pub(super) enum RowS {
-    Sparse(Vec<(u32, u32)>),
+/// A stored echelon row, monic, leading column first. `C` is the
+/// coefficient width (`u32` here and in `hky2`; `u32` or `u16` in `hky3`,
+/// see `hky_coef`).
+pub(super) enum RowS<C = u32> {
+    Sparse(Vec<(u32, C)>),
     /// `v[i]` is the coefficient of column `lead + i`; `v[0] = 1`.
     Dense {
         lead: u32,
-        v: Vec<u32>,
+        v: Vec<C>,
         nnz: u32,
     },
 }
 
-impl RowS {
+impl<C> RowS<C> {
     pub(super) fn nnz(&self) -> usize {
         match self {
             RowS::Sparse(r) => r.len(),
@@ -298,6 +303,9 @@ impl RowS {
             RowS::Dense { v, .. } => v.len(),
         }
     }
+}
+
+impl RowS<u32> {
     pub(super) fn for_each(&self, mut f: impl FnMut(u32, u32)) {
         match self {
             RowS::Sparse(r) => {
@@ -376,7 +384,49 @@ unsafe fn axpy_avx2(acc: &mut [u64], row: &[u32], f: u64, p2: u64) {
 #[target_feature(enable = "avx512f,avx512dq,avx512vl")]
 #[inline(never)]
 unsafe fn axpy_avx512(acc: &mut [u64], row: &[u32], f: u64, p2: u64) {
-    axpy_body(acc, row, f, p2)
+    use std::arch::x86_64::*;
+    let n = acc.len().min(row.len());
+    let ap = acc.as_mut_ptr();
+    let rp = row.as_ptr();
+    let vf = _mm512_set1_epi64(f as i64);
+    let vp2 = _mm512_set1_epi64(p2 as i64);
+    let mut i = 0;
+    unsafe {
+        while i + 32 <= n {
+            let x0 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(rp.add(i) as *const __m256i));
+            let x1 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(rp.add(i + 8) as *const __m256i));
+            let x2 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(rp.add(i + 16) as *const __m256i));
+            let x3 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(rp.add(i + 24) as *const __m256i));
+            let a0 = _mm512_loadu_si512(ap.add(i) as *const __m512i);
+            let a1 = _mm512_loadu_si512(ap.add(i + 8) as *const __m512i);
+            let a2 = _mm512_loadu_si512(ap.add(i + 16) as *const __m512i);
+            let a3 = _mm512_loadu_si512(ap.add(i + 24) as *const __m512i);
+            let t0 = _mm512_add_epi64(a0, _mm512_mul_epu32(vf, x0));
+            let t1 = _mm512_add_epi64(a1, _mm512_mul_epu32(vf, x1));
+            let t2 = _mm512_add_epi64(a2, _mm512_mul_epu32(vf, x2));
+            let t3 = _mm512_add_epi64(a3, _mm512_mul_epu32(vf, x3));
+            let r0 = _mm512_min_epu64(t0, _mm512_sub_epi64(t0, vp2));
+            let r1 = _mm512_min_epu64(t1, _mm512_sub_epi64(t1, vp2));
+            let r2 = _mm512_min_epu64(t2, _mm512_sub_epi64(t2, vp2));
+            let r3 = _mm512_min_epu64(t3, _mm512_sub_epi64(t3, vp2));
+            _mm512_storeu_si512(ap.add(i) as *mut __m512i, r0);
+            _mm512_storeu_si512(ap.add(i + 8) as *mut __m512i, r1);
+            _mm512_storeu_si512(ap.add(i + 16) as *mut __m512i, r2);
+            _mm512_storeu_si512(ap.add(i + 24) as *mut __m512i, r3);
+            i += 32;
+        }
+        while i + 8 <= n {
+            let x0 = _mm512_cvtepu32_epi64(_mm256_loadu_si256(rp.add(i) as *const __m256i));
+            let a0 = _mm512_loadu_si512(ap.add(i) as *const __m512i);
+            let t0 = _mm512_add_epi64(a0, _mm512_mul_epu32(vf, x0));
+            let r0 = _mm512_min_epu64(t0, _mm512_sub_epi64(t0, vp2));
+            _mm512_storeu_si512(ap.add(i) as *mut __m512i, r0);
+            i += 8;
+        }
+    }
+    if i < n {
+        axpy_body(&mut acc[i..n], &row[i..n], f, p2);
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

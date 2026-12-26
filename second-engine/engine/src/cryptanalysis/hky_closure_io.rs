@@ -28,6 +28,7 @@ use std::time::Instant;
 
 use sha2::{Digest, Sha256};
 
+use super::hky_coef::Coef;
 use super::hky_fp_tower::{HkyRing, NfPoly};
 use super::hky_fp_tower_fast::{Row, RowS, Space, NONE};
 use super::hky_fp_tower_fast2::{ClosureState, Echelon, Fast2Options, Fast2Stats, Item};
@@ -407,23 +408,28 @@ fn pack(buf: &mut Vec<u8>, x: u32, w: usize) {
 /// needs; 3 + 3 bytes per sparse term and 3 per dense word for p < 2^24 and
 /// fewer than 2^24 columns, against 8 and 4); tags 0 and 1 (unpacked, the
 /// earlier format) are still read.
-fn write_row<W: Write>(w: &mut HW<W>, r: &RowS) {
+///
+/// The format does not depend on the coefficient width `C` (`hky_coef`):
+/// values are packed by their size, so a checkpoint written by the 32-bit
+/// path is read by the 16-bit path and conversely (the schedule is the
+/// same, so the resumed closure is the same).
+fn write_row<W: Write, C: Coef>(w: &mut HW<W>, r: &RowS<C>) {
     match r {
         RowS::Sparse(r) => {
             let cw = width(r.iter().map(|t| t.0).max().unwrap_or(0));
-            let vw = width(r.iter().map(|t| t.1).max().unwrap_or(0));
+            let vw = width(r.iter().map(|t| t.1.to_u32()).max().unwrap_or(0));
             w.u8(2);
             w.u32(r.len() as u32);
             w.u8((cw | vw << 4) as u8);
             let mut buf = Vec::with_capacity(r.len() * (cw + vw));
             for &(c, x) in r {
                 pack(&mut buf, c, cw);
-                pack(&mut buf, x, vw);
+                pack(&mut buf, x.to_u32(), vw);
             }
             w.put(&buf);
         }
         RowS::Dense { lead, v, nnz } => {
-            let vw = width(v.iter().copied().max().unwrap_or(0));
+            let vw = width(v.iter().map(|x| x.to_u32()).max().unwrap_or(0));
             w.u8(3);
             w.u32(*lead);
             w.u32(v.len() as u32);
@@ -431,7 +437,7 @@ fn write_row<W: Write>(w: &mut HW<W>, r: &RowS) {
             w.u8(vw as u8);
             let mut buf = Vec::with_capacity(v.len() * vw);
             for &x in v {
-                pack(&mut buf, x, vw);
+                pack(&mut buf, x.to_u32(), vw);
             }
             w.put(&buf);
         }
@@ -444,11 +450,21 @@ fn unpack(b: &[u8]) -> u32 {
     u32::from_le_bytes(x)
 }
 
-fn read_row<R: Read>(r: &mut HR<R>) -> RowS {
+/// Reads a row; a coefficient that does not fit `C` is a corrupt
+/// checkpoint (or one of a larger prime, which the fingerprint excludes).
+fn read_row<R: Read, C: Coef>(r: &mut HR<R>) -> RowS<C> {
+    let narrow = |x: u32| -> C {
+        assert!(
+            u64::from(x) <= C::MAX_P,
+            "hky_closure_io: coefficient {x} does not fit the {} path",
+            C::NAME
+        );
+        C::from_u32(x)
+    };
     match r.u8() {
         0 => {
             let n = r.u32() as usize;
-            RowS::Sparse(r.pairs(n))
+            RowS::Sparse(r.pairs(n).into_iter().map(|(c, x)| (c, narrow(x))).collect())
         }
         1 => {
             let lead = r.u32();
@@ -456,7 +472,7 @@ fn read_row<R: Read>(r: &mut HR<R>) -> RowS {
             let nnz = r.u32();
             RowS::Dense {
                 lead,
-                v: r.u32s(n),
+                v: r.u32s(n).into_iter().map(narrow).collect(),
                 nnz,
             }
         }
@@ -471,7 +487,7 @@ fn read_row<R: Read>(r: &mut HR<R>) -> RowS {
             let b = r.get(n * (cw + vw));
             RowS::Sparse(
                 b.chunks_exact(cw + vw)
-                    .map(|c| (unpack(&c[..cw]), unpack(&c[cw..])))
+                    .map(|c| (unpack(&c[..cw]), narrow(unpack(&c[cw..]))))
                     .collect(),
             )
         }
@@ -484,7 +500,7 @@ fn read_row<R: Read>(r: &mut HR<R>) -> RowS {
             let b = r.get(n * vw);
             RowS::Dense {
                 lead,
-                v: b.chunks_exact(vw).map(unpack).collect(),
+                v: b.chunks_exact(vw).map(|c| narrow(unpack(c))).collect(),
                 nnz,
             }
         }
@@ -492,7 +508,7 @@ fn read_row<R: Read>(r: &mut HR<R>) -> RowS {
     }
 }
 
-fn lead_of(r: &RowS) -> u32 {
+fn lead_of<C>(r: &RowS<C>) -> u32 {
     match r {
         RowS::Sparse(r) => r[0].0,
         RowS::Dense { lead, .. } => *lead,
@@ -500,7 +516,12 @@ fn lead_of(r: &RowS) -> u32 {
 }
 
 /// Writes `st` atomically to `<dir>/state.ckpt` (no-op without a dir).
-pub(super) fn checkpoint_now(io: &IoOptions, fp: &[u8; 32], st: &ClosureState, rep: &mut IoReport) {
+pub(super) fn checkpoint_now<C: Coef>(
+    io: &IoOptions,
+    fp: &[u8; 32],
+    st: &ClosureState<C>,
+    rep: &mut IoReport,
+) {
     let Some(dir) = io.checkpoint_dir.as_deref() else {
         return;
     };
@@ -621,12 +642,12 @@ pub(super) fn checkpoint_now(io: &IoOptions, fp: &[u8; 32], st: &ClosureState, r
 
 /// The checkpoint of `io`, if resuming is asked for and one exists.
 /// Panics on a corrupt checkpoint or one of another closure (fingerprint).
-pub(super) fn try_resume(
+pub(super) fn try_resume<C: Coef>(
     io: &IoOptions,
     fp: &[u8; 32],
     space: &Space,
     skip: bool,
-) -> Option<ClosureState> {
+) -> Option<ClosureState<C>> {
     if !io.resume {
         return None;
     }
@@ -725,7 +746,7 @@ pub(super) fn try_resume(
         let mut rows = Vec::with_capacity(nr);
         let mut pivot = vec![NONE; n];
         for i in 0..nr {
-            let row = read_row(&mut r);
+            let row = read_row::<_, C>(&mut r);
             let l = lead_of(&row) as usize;
             assert!(l < n && pivot[l] == NONE, "hky_closure_io: bad pivot");
             pivot[l] = i as u32;
@@ -845,11 +866,11 @@ fn merge(a: &[(u32, u64)], b: &[(u32, u64)], s_neg: bool, scale: u64, p: u64) ->
 }
 
 /// Writes the closed basis of `ech` as `hky.basis/v1` (BASIS_FORMAT.md).
-pub(super) fn export_basis(
+pub(super) fn export_basis<C: Coef>(
     path: &str,
     ring: &HkyRing,
     space: &Space,
-    ech: &[Echelon],
+    ech: &[Echelon<C>],
     perm: Option<&[usize]>,
     contains_one: bool,
     c: u32,

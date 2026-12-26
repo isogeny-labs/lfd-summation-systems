@@ -1,0 +1,38 @@
+# Ordinary Kummer-theta parity controls and product law
+
+2026-12-16 UTC; LFD-ECC2K130-JACOBIAN only. Written exact small-model qualification of the preceding Kummer parity checkpoint, not a target experiment or a claim of same-class discrimination.
+
+## Preflight
+
+Live default main 6adf75f7ee7d162e501e4f140aab39844caa2dcc; root AGENTS 16dce767a08cc83c1157f1f9f2465051ba118615, scoped docs/AGENTS.md and docs/session-logs/AGENTS.md 404, goal_brief 3a3e94b050f1960a7ea721aea729f582f8885dfd. #165/#168/#173 merged, sole open search match #523, draft head a33b8147e689f5d74647ef773ca7bc500430b5df, prior canonical blob 9beec2963a48225f862a690e8e8346d1fe52d223 and proof 536194119519a66e3bb638f84e17add9abef5e84. Branch marker released; tracking claim 7dcd82b1022a9db984dc7d7a0886475bdbc07f0e. Workspace #432 draft at 751ae35db746d2e953b17a64ccdcf8c994e2bddc, index c7afc86dd1e33e231234dfc14ef001ef7a3cbcab, exact incumbent record RES-ecc2k130-jacobian-orbit-jet-independent-replay-20261202, workspace claim 7daefd906ff3202b187ae0ba635454d383c405b7. Workspace main 354a056b4c5221a75ef4ebe56b7838d23e2f80c3; workspace instructions read at main and branch. Knowledge README and research-kb sources.toml fetched; atlas path ledger/lead-atlas.json returned 404 in knowledge, dedicated service not exposed. Default code search did not establish exhaustive novelty. Connected branch edits rather than cloning. No new target dispatch, frozen contract change or evidence-standing upgrade.
+
+## 1. Actual ordinary positive control with free rational inversion
+
+Let C be the smooth projective model over F2 of y^2+y=1/(x^3+x+1). The denominator is irreducible (no F2 root), separable, and has three simple poles geometrically. The Artin-Schreier extension is nontrivial (a simple pole cannot be a pole of h^2+h), with different exponent two at each pole and no other ramification, hence 2g-2=-4+6=2, g=2.
+
+For x=0,1 the right side is 1, giving no F2 affine solutions; infinity has two points (right side zero). Thus N1=2. Over F4 write w^2+w+1=0. At x=0,1 the right side 1 has trace zero; at x=w,w^2 the denominator is x, inverse is the other nontrivial cube root and has trace one. Infinity again contributes two. Thus N2=6. No poles are rational over either field. Quadratic twist C' by y^2+y=1/(x^3+x+1)+1 exchanges the split and nonsplit rational fibers over F2, so N1'=4, N2'=6. These are complete hand enumerations of base fibers including infinity, not sampled point counts.
+
+Newton p1=1, p2=-1 and reciprocity yield P(X)=X^4-X^3+X^2-2X+4. Its reduction mod 2 is X^2(X^2+X+1), so the Jacobian A is ordinary by the unit-root/p-rank criterion, and its etale 2-torsion has no fixed vectors over F2 or F4. Independently P(1)=3, P(-1)=9, so #A(F2)=3, #A'(F2)=9, #A(F4)=27. The latter odd orders also certify absence of rational 2-torsion. As another check the effective degree-two counts are (N1^2+N2)/2=5 and (N1'^2+N2')/2=11; the hyperelliptic pencil replaces its three effective F2 representatives by one Abel point, giving 3 and 9.
+
+There exists a unique F2-rational degree-one theta characteristic L with 2L=K_C: Pic^1(F2) is nonempty from the infinity points, and doubling is bijective on A(F2). If L effective, its unique effective representative is a rational point P with 2P in the hyperelliptic pencil, hence a branch point. There are none. Thus the symmetric theta Theta=W1-L is disjoint from zero. Inversion on it is precisely the hyperelliptic involution, since K_C is a fiber. Therefore Theta is the actual embedded C, its inversion twist is C', and its geometric quotient is P1. In particular R=2, S=4, U=#Theta(F4)=6, Q=#(Theta/{+1,-1})(F2)=3. All fixed points of inversion on Theta correspond to the three degree-three branch points; none lies over F2 or F4. This verifies the rational boundary premise rather than assuming the action globally free. Direct quotient count P1(F2)=3 agrees with (R+S)/2, and U=R+S+4k with k=0. This is a small genuine ordinary Jacobian positive, not the same Weil polynomial as the target.
+
+## 2. Actual ordinary negative control with the same free-inversion hypotheses
+
+Take B=A x A with the product principal polarization, whose symmetric theta is (Theta x A) union (A x Theta). This is a geometrically decomposable dimension-four ppav, ordinary, with no rational 2-torsion over F2 or F4 other than zero, and zero off theta. The inversion twist is the product of the two inversion twists. Complement counting is exact, including the overlap:
+- R_B=3^2-(3-2)^2=8.
+- S_B=9^2-(9-4)^2=56.
+- U_B=27^2-(27-6)^2=288.
+- Q_B=(8+56)/2=32, even; k=(288-64)/4=56.
+
+The quotient count is complete by the rational orbit correspondence proved in the preceding checkpoint: every rational quotient point either lifts to two rational points or to a pair exchanged by F2 Frobenius, and none has singleton lift. Geometric branch points elsewhere do not contribute singleton rational orbits. Counting only rational lifts gives 4 instead of 32, a boundary-negative control. The sign of the target necessary parity condition is therefore NOT a universal property of all ordinary ppavs with zero off theta and no F4 rational 2-torsion. This does not prove variation within dimension 130, the target Weil class or the geometrically indecomposable locus. The dimension-four negative has different Frobenius and polarization geometry.
+
+## 3. Exact additive product law and dimension-matched scope check
+
+For two such ppavs X,Y with unique rational symmetric divisors, let n_i=#A_i(F2) and n_i'=number for the inversion twist, both odd, and R_i,S_i their theta counts, both even by free inversion. For the product divisor,
+R_XY=n_X R_Y+n_Y R_X-R_X R_Y, and the same formula holds for S using n'_i. Reducing modulo four gives R_XY=R_X+R_Y mod4, S_XY=S_X+S_Y mod4, since multiplying an even integer by an odd one leaves it unchanged mod4. Consequently Q_XY=Q_X+Q_Y mod2. Iteration proves that the product A^m has Q parity m mod2. For m=65 this is dimension 130, ordinary, no rational fixed theta points over F2 or F4, and an odd Q despite geometric decomposability. Indeed R=3^65-1=2 mod4, S=9^65-5^65=0 mod4. This is a concrete dimension-matched false positive for the two necessary target congruences if the actual Weil-class restriction is dropped. It is not an in-class counterexample or a sufficiency statement. The product of two A factors gives the even control, and the product of three gives odd; the parity law matches the direct counts. The genus-three hyperelliptic fixed-pencil example in the preceding checkpoint remains a premise-negative control.
+
+## 4. Disposition
+
+The requested small ordinary boundary-complete qualification is now met deductively on explicit curves and products. It discriminates in the larger ordinary category, but target-class discrimination and universality at fixed dimension and Frobenius remain open. No fresh executable experiment, Rust compilation, sample, independent reviewer, target evaluation or aggregate CI; written field enumeration, Newton, effective-divisor, quotient and product-law cross-checks only. No random seed required. Next choose a genuine dimension-matched, preferably same-Weil-class indecomposable negative or prove a fixed-class parity identity; separately qualify an identity-bound complete quotient count method under existing containment/replay gates. Do not infer target rejection from these products. General realization remains open and standing unchanged.
+
+Model GPT-6.2; exact model version, effort, provider session ID and worker cap not exposed; no delegation or effort controls, peak one coordinator, no hosted jobs. Keep draft, no merge requested.

@@ -1,0 +1,57 @@
+case                       m  k     p     a     b     t  idzero maxroot  verdict
+t=0                        3  2    97     1     1     0       0       1  OK
+order-two target (Y=0)     3  2    97     2    59     5       0       0  OK
+j=0 curve (a=0)            3  2    97     0     3     7       0       0  OK
+j=1728 curve (b=0)         3  2    97     5     0     7       0       0  OK
+c_3 = 0 locus              3  2    97     1    74     4       0       0  OK
+t=0                        3  3    97     1     1     0       0       2  OK
+order-two target (Y=0)     3  3    97     2    59     5       0       0  OK
+j=0 curve (a=0)            3  3    97     0     3     7       0       0  OK
+j=1728 curve (b=0)         3  3    97     5     0     7       0       0  OK
+c_3 = 0 locus              3  3    97     1    74     4       0       0  OK
+t=0                        4  2    97     1     1     0       0       1  OK
+order-two target (Y=0)     4  2    97     2    59     5       0       0  OK
+j=0 curve (a=0)            4  2    97     0     3     7       0       0  OK
+j=1728 curve (b=0)         4  2    97     5     0     7       0       0  OK
+t=0                        4  3    97     1     1     0       0       4  OK
+order-two target (Y=0)     4  3    97     2    59     5       0       2  OK
+j=0 curve (a=0)            4  3    97     0     3     7       0       0  OK
+j=1728 curve (b=0)         4  3    97     5     0     7       0       1  OK
+t=0                        3  2   193     1     1     0       0       1  OK
+order-two target (Y=0)     3  2   193     2    58     5       0       0  OK
+j=0 curve (a=0)            3  2   193     0     3     7       0       0  OK
+j=1728 curve (b=0)         3  2   193     5     0     7       0       1  OK
+c_3 = 0 locus              3  2   193     1     9     4       0       0  OK
+t=0                        3  3   193     1     1     0       0       1  OK
+order-two target (Y=0)     3  3   193     2    58     5       0       0  OK
+j=0 curve (a=0)            3  3   193     0     3     7       0       0  OK
+j=1728 curve (b=0)         3  3   193     5     0     7       0       2  OK
+c_3 = 0 locus              3  3   193     1     9     4       0       0  OK
+t=0                        4  2   193     1     1     0       0       1  OK
+order-two target (Y=0)     4  2   193     2    58     5       0       0  OK
+j=0 curve (a=0)            4  2   193     0     3     7       0       0  OK
+j=1728 curve (b=0)         4  2   193     5     0     7       0       1  OK
+t=0                        4  3   193     1     1     0       0       1  OK
+order-two target (Y=0)     4  3   193     2    58     5       0       0  OK
+j=0 curve (a=0)            4  3   193     0     3     7       0       0  OK
+j=1728 curve (b=0)         4  3   193     5     0     7       0       3  OK
+t=0                        3  2   257     1     1     0       0       1  OK
+order-two target (Y=0)     3  2   257     2   122     5       0       1  OK
+j=0 curve (a=0)            3  2   257     0     3     7       0       0  OK
+j=1728 curve (b=0)         3  2   257     5     0     7       0       0  OK
+c_3 = 0 locus              3  2   257     1   116     4       0       0  OK
+t=0                        3  3   257     1     1     0       0       1  OK
+order-two target (Y=0)     3  3   257     2   122     5       0       1  OK
+j=0 curve (a=0)            3  3   257     0     3     7       0       0  OK
+j=1728 curve (b=0)         3  3   257     5     0     7       0       0  OK
+c_3 = 0 locus              3  3   257     1   116     4       0       1  OK
+t=0                        4  2   257     1     1     0       0       1  OK
+order-two target (Y=0)     4  2   257     2   122     5       0       0  OK
+j=0 curve (a=0)            4  2   257     0     3     7       0       0  OK
+j=1728 curve (b=0)         4  2   257     5     0     7       0       0  OK
+t=0                        4  3   257     1     1     0       0       2  OK
+order-two target (Y=0)     4  3   257     2   122     5       0       1  OK
+j=0 curve (a=0)            4  3   257     0     3     7       0       0  OK
+j=1728 curve (b=0)         4  3   257     5     0     7       0       0  OK
+
+fibre-vanishing cases: NONE

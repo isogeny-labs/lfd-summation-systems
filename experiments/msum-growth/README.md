@@ -91,7 +91,7 @@ U1 and U2 are also unit for `m = 4` at `k = 2..5`. All targets have
 | 4 | 12 | 6 | `span(g)` | contains 1 | – | **7** | U1 U2 U3 | exact |
 | 5 | 15 | 6 | `span(g)` | contains 1 | – | **7** | U1 U2 U3 | exact |
 | 6 | 18 | 6 | `span(g)` | 19,958; `0 0 0 0 0 3 2375 19958`; closed, verified, no 1 | contains 1 (U1, U2, U3) | **8** | U1 U2 U3 | exact on all three |
-| 7 | 21 | 6 | `span(g)` | 27,092; `0 0 0 0 0 3 2384 27092`; closed, verified, no 1 | not computed (memory) | **`>= 8`** | U1 | lower bound certified |
+| 7 | 21 | 6 | `span(g)` | 27,092; `0 0 0 0 0 3 2384 27092`; closed, verified, no 1 (U1, U2) | contains 1 (U1, U2; 401,930 columns, pod runs of 2026-12-18) | **8** | U1 U2 | exact on both |
 
 Proper instances (reported separately):
 
@@ -99,6 +99,7 @@ Proper instances (reported separately):
 |---|---|---|---|---|---|---|
 | P1 `p7681-r` | 5 | 12 | `= I ∩ M_{<=7}` (recorded profile reproduced) | – | 7 | exact (recorded; reproduced) |
 | P1 `p7681-r` | 6 | 48 | 19,958, closed, verified, deficient (`dim(I∩M_{<=7}) = 62,956`) | 106,714 `= 106,762 - 48`, closed, verified; `rank ev(M_{<8}) = 48 = |Z|`; profile `0 0 124 940 4000 12568 31132 62956 106714` | **8** | exact (local-to-global at 8; the strict fall at 8 is the last) |
+| P1 `p7681-r` | 7 | 345 | 27,092, closed, verified, deficient (`dim(I∩M_{<=7}) = 198,095`) | 401,585 `= 401,930 - 345`, closed, verified; `rank ev(M_{<8}) = 345 = |Z|`; profile `0 0 0 1217 7202 27551 81815 198095 401585` (pod run, 16 h, 84 GB) | **8** | exact (local-to-global at 8; the strict fall at 8 is the last) |
 | 65537 seed 0 | 6 | 6 | 19,958, closed, verified, deficient (`dim(I∩M_{<=7}) = 62,998`) | 106,756 `= 106,762 - 6`, closed, verified; `rank ev(M_{<8}) = 6 = |Z|`; profile `0 14 166 982 4042 12610 31174 62998 106756` | **8** | exact (local-to-global at 8; last strict fall at 8) |
 
 Observations (exact on these instances):
@@ -142,7 +143,7 @@ variables (the columns of the degree-`D` closure); `C(mk, D)` is its top layer.
 | 4 | 4, 163, 70 | 7, 3,302, 792 | 13, 65,399, 560 |
 | 5 | 4, 386, 210 | 7, 16,384, 6,435 | `>= 13`, `>=` 988,116, 77,520 |
 | 6 | 5, 1,586, 792 | 8, 106,762, 43,758 | – |
-| 7 | 5, 3,473, 2,002 | `>= 8`, `>=` 401,930, 203,490 | – |
+| 7 | 5, 3,473, 2,002 | 8, 401,930, 203,490 | – |
 | 8 | 5, 6,885, 4,368 | (P4: 8) 1,271,626, 735,471 | – |
 
 `m = 2` values are the paper's (`floor((k+14)/4)`, exact on its instances through
@@ -173,17 +174,19 @@ average up to 6.7); the other numbers were taken at load average about 4.
 | P1 | `LFD = 7` at `k = 2..5`, unit | **held** on U1, U2, U3 (12 systems) |
 | P2 | `1 ∉ V_7` at `k = 6`, unit | **held** on U1, U2, U3 (closed, verified) |
 | P3 | `LFD = 8` at `k = 6`, unit | **held** on U1, U2, U3 |
-| P4 | `LFD(3,k) = floor((k+14)/4) + 3`; testable: `LFD(3,7) = 8` | **not decided**: `LFD(3,7) >= 8` certified (consistent with P4 and with the linear alternative `k + 2`); `V_8` at `k = 7` needs about 73 GB (below). The `k = 2..6` values agree with P4 and are also consistent with `k + 2` only from `k = 5` on (`k + 2 = 7, 8` at `k = 5, 6`, but 4, 5, 6 at `k = 2..4` against measured 7), so a plain linear law `k + 2` is already ruled out at `k <= 4`; the alternative still open is a slope-one growth starting at `k = 5`. |
-| P5 | proper = unit value at equal `k` | **held** for P1 at `k = 5` (7) and `k = 6` (8); 65537 seed 0 at `k = 6` (8): **held** |
+| P4 | `LFD(3,k) = floor((k+14)/4) + 3`; testable: `LFD(3,7) = 8` | **held**: `LFD(3,7) = 8` on U1, U2 and P1 (pod runs of 2026-12-18, `pod-m3k7-rerun/`). The `k = 2..6` values agree with P4; a plain linear law `k + 2` was already ruled out at `k <= 4`, and slope-one growth from `k = 5` (`LFD(3,7) = 9`) is now ruled out too. P4's second step (`9` at `k = 10`) is untested. |
+| P5 | proper = unit value at equal `k` | **held** for P1 at `k = 5` (7), `k = 6` (8) and `k = 7` (8); 65537 seed 0 at `k = 6` (8): **held** |
 | P6 | `m = 4`: 13 at `k = 4` and `k = 5` | `k = 4`: **held** (U1, U2). `k = 5`: **not tested** (`>= 13` only) |
 
 Nothing was falsified. The new facts: the three-summand LFD grows with the depth
-(`7 -> 8` between `k = 5` and `k = 6`, exact on three unit and two proper instances, a
-lower bound on all five), at the same depth as the two-summand step, and stays at least
-`8` at `k = 7`. Two data points (`k = 6, 7`) cannot fix a rate; they are consistent with
-one step per four depths (P4) and with the slower end of anything faster.
+(`7 -> 8` between `k = 5` and `k = 6`, exact on three unit and two proper instances), at
+the same depth as the two-summand step, and stays exactly `8` at `k = 7` (two unit
+instances and P1). The values at `k = 2..7` all equal `floor((k+14)/4) + 3`, and the
+first plateau (`8` at `k = 6, 7`) rules out slope-one growth from `k = 5`. The
+second step (P4: `9` at `k = 10`) is out of reach of this engine, so the rate beyond one
+step is still not measured.
 
-## What deciding the slope would cost (estimate, no spend)
+## What deciding the slope would cost (estimate of 2026-11-20; the first cell has since run)
 
 Model from the measured closures: a closure that runs until `1` enters near full rank
 costs about `c n^3` multiply-adds with `n` the column count (`c = 4.5e-3` from
@@ -196,16 +199,16 @@ than this model (`k = 7, D = 7`: 1.7e11 multiply-adds, 2.8 GB).
 
 | cell | columns | multiply-adds | memory | 32 vCPU / 256 GB | decides |
 |---|---|---|---|---|---|
-| m=3 k=7 D=8 | 401,930 | 2.9e14 (to 4.9e14 if it runs to the end) | about 73 GB | 2.5–5.5 h | P4 (`1 ∈ V_8`: LFD(3,7) = 8) against slope-one growth from `k = 5` (`1 ∉ V_8`) |
-| m=3 k=7 D=9 (only if `1 ∉ V_8`) | 695,860 | 1.5–2.5e15 | about 220 GB | 13–28 h, at the memory limit | LFD(3,7) = 9 |
+| m=3 k=7 D=8 | 401,930 | 2.9e14 (to 4.9e14 if it runs to the end); **measured 4.03e14 (unit), 5.22e14 (P1)** | about 73 GB; **measured 82–84 GB** | 2.5–5.5 h; **measured 4.0 and 6.4 h (unit), 16 h (P1, no AVX-512, with the exact check)** | P4 (`1 ∈ V_8`: LFD(3,7) = 8) against slope-one growth from `k = 5` (`1 ∉ V_8`): **decided, LFD(3,7) = 8** |
+| m=3 k=7 D=9 (only if `1 ∉ V_8`) | 695,860 | 1.5–2.5e15 | about 220 GB | 13–28 h, at the memory limit | not needed (`1 ∈ V_8`) |
 | m=3 k=8 D=8 | 1,271,626 | 9e15 | about 730 GB | does not fit | whether 8 persists to `k = 8` |
 | m=3 k=10 D=9 (P4's second step) | 22,964,087 | – | – | out of reach of this engine | the second step |
 | m=4 k=5 D=13 | 988,116 | 4e15–2e16 | about 440 GB | does not fit | P6 at `k = 5` |
 
-So one pod job, `m = 3`, `k = 7`, `D = 8` on U1 (about 3 to 6 hours of a 32-vCPU,
-256 GB host, roughly US$6–12 at the US$2.08/h of the 2026-11-17 pods), decides between
-P4 and faster growth; with the instance independence observed above, one instance is
-likely to speak for all, but the reading rule asks for two. Beyond `k = 7` the dense
+The first cell was run on 2026-12-18 (three pods, U1, U2 and P1; "The pod runs
+(2026-12-18)" below and `pod-m3k7-rerun/README.md`) and decided P4's first step; the
+two unit closures agree counter for counter, as the instance independence above
+suggested, and the reading rule's two instances are met. Beyond `k = 7` the dense
 closure does not fit 256 GB; a second step (P4: `k = 10`) is not reachable with this
 engine, and the slope beyond one step needs either a structural argument (the closures
 are instance independent, so the obstruction is combinatorial) or a different
@@ -228,9 +231,31 @@ neither produced a closure.
   output lived on the pod's container disk, so the run left no record. It had run
   about 4 h 20 min, inside the 2.5–5.5 h estimate above.
 
-`LFD(3,7) >= 8` therefore stands as certified and `LFD(3,7) = 8` (P4) against `>= 9`
-remains open. A rerun should write its output to a network volume or copy it off the
-host periodically, and the job script must stop on a censored record.
+After these two attempts `LFD(3,7) >= 8` stood as certified and `LFD(3,7) = 8` (P4)
+against `>= 9` remained open; the rerun below writes its output to a served directory
+that is copied off the host, and its job script stops on a censored record.
+
+### The pod runs (2026-12-18): decided, `LFD(3,7) = 8`
+
+Three RunPod CPU pods (`cpu3m`, 32 vCPU, 256 GB, US$1.76/h each; plan, job script and
+records in `pod-m3k7-rerun/`) ran the degree-8 closure at `m = 3`, `k = 7` on U1, U2 and
+the proper instance P1 with `job.sh` (`--max-entries 4e10`, output served and copied
+off, stop on a censored record). All three completed without censoring:
+
+* U1 (pod `3nytlmzb1hoklx`): `1 ∈ V_8` after 2,037,053 reduced rows, 4.03e14
+  multiply-adds, 6 h 25 min, peak 82.1 GB.
+* U2 (pod `515iqo7s5dx509`): `1 ∈ V_8`, the same rows, part ranks and entries as U1,
+  3 h 58 min on a faster host, peak 83.5 GB.
+* P1 `p7681-r` (pod `bjrz1lynrari7h`): `1 ∉ V_8`, `dim V_8 = 401,585 = 401,930 - |Z|`,
+  closed and verified (6,933,326 products, none nonzero), 5.22e14 multiply-adds, 16 h
+  5 min (of which 7 h in the closedness check, on a host without AVX-512), peak
+  84.2 GB; the depth-7 closure of P1 (`pod-20261218/local-P1-k7-D7.jsonl`, this host)
+  has `dim V_7 = 27,092` against `dim(I ∩ M_{<=7}) = 198,095`.
+
+With `1 ∉ V_7` on U1 and U2 (`records/m3-unit.jsonl`, `pod-m3k7-rerun/calibration-20261218.jsonl`,
+`pod-20261218/local-U2-k7-D7.jsonl`), `LFD(3,7) = 8` on both unit instances, and the
+local-to-global certificate at `D = 8` with a deficient `V_7` gives `LFD = 8` on P1 as
+well. P4's testable step and P5 at `k = 7` both hold; `D = 9` was not run.
 
 ## Files
 
@@ -243,7 +268,8 @@ host periodically, and the job script must stop on a censored record.
 * `records/*.jsonl`: one JSON record per run (instance, generator checks, `|Z|`,
   evaluation ranks, closure profile, `contains_one`, closedness check, timings, peak
   RSS, multiply-adds, binary SHA-256); `records/*.log`: the run logs, including the
-  killed `k = 7, D = 8` run and the runs lost to a container restart and rerun.
+  killed `k = 7, D = 8` run and the runs lost to a container restart and rerun;
+  `pod-m3k7-rerun/pod-20261218/`: the records and logs of the 2026-12-18 pod runs.
 * [`lfd-vs-depth.svg`](lfd-vs-depth.svg): LFD against `k` for `m = 2` (paper), `m = 3`
   and `m = 4` (this study), with P4 and the linear alternative.
 

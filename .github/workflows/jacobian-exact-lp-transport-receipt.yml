@@ -1,0 +1,77 @@
+name: Jacobian exact LP transport receipt
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-exact-lp-transport-receipt.yml'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.1
+      - name: Verify frozen inputs, compile both CLIs and replay exact sparse rows
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-exact-lp-transport"
+          mkdir -p "$out"
+          src=docs/session-logs/2026-12-18-jacobian-certificate-intake.rs
+          git rev-parse HEAD > "$out/head.txt"
+          test "$(git hash-object "$src")" = 9fa092bfbfed76e7fe9a5d66e86a96b42aea0c18
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt)" = 8cc993ce2c351463618fc3d8b29c4f59a0851bdd
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-exact-feasibility-kernel.rs)" = 0a747e96888806b81562fbba94c8f6538e7f8750
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-dyadic-table.rs)" = 5d972d3ee64c2118588e251039ee52439113afd0
+          test "$(git hash-object docs/session-logs/2026-12-17-jacobian-two-pair-filter.rs)" = 3e66b47f72d8d2d480a822b5a49765dbfef76a27
+          echo 'f0bef32a46e15cc0e5e4561f3eea90a15798c9eb13ddc7aec7bf0843348f888c  docs/session-logs/2026-12-18-jacobian-dyadic-table.txt' | sha256sum -c -
+          sha256sum "$src" docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt docs/session-logs/2026-12-18-jacobian-exact-feasibility-kernel.rs docs/session-logs/2026-12-18-jacobian-dyadic-table.rs docs/session-logs/2026-12-18-jacobian-dyadic-table.txt docs/session-logs/2026-12-17-jacobian-two-pair-filter.rs > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose | tee "$out/toolchain.txt"
+          dpkg-query -W libgmp10 libgmp-dev | tee "$out/gmp.txt"
+
+          transport=docs/session-logs/2026-12-18-jacobian-sparse-root-transport.rs
+          test "$(git hash-object "$transport")" = 4ae6673a8914d59fd82648d523f9d9b0c000d00b
+          sha256sum "$transport" >> "$out/inputs.sha256"
+          # All execution deterministic; no solver or target geometry.
+          run_capped() {
+            local name="$1"; shift
+            local status=0
+            (if [[ "$name" != build-* ]]; then ulimit -v 524288; fi; timeout 120s "$@") > "$out/$name.stdout" 2> "$out/$name.stderr" || status=$?
+            echo "$status" > "$out/$name.status"
+            cat "$out/$name.stderr"
+            test "$status" = 0
+          }
+          lp=docs/session-logs/2026-12-18-jacobian-exact-lp-transport.rs
+          test "$(git hash-object "$lp")" = e33ab86b95c4cc611e2edb9986802d829f91b06b
+          sha256sum "$lp" >> "$out/inputs.sha256"
+          run_capped build-root rustc +1.85.1 --edition=2021 -O "$transport" -o "$RUNNER_TEMP/root-cli"
+          run_capped build-lp rustc +1.85.1 --edition=2021 -O "$lp" -o "$RUNNER_TEMP/lp-cli"
+          run_capped build-tests rustc +1.85.1 --edition=2021 -O --test "$lp" -o "$RUNNER_TEMP/lp-tests"
+          run_capped tests "$RUNNER_TEMP/lp-tests" --test-threads=1 --nocapture
+          cat "$out/tests.stdout"
+          grep -F '1 passed; 0 failed; 0 ignored' "$out/tests.stdout"
+          run_capped root "$RUNNER_TEMP/root-cli" export
+          echo "a16aa8956a163d8dda88c806809deba49e11cd12bcb16ea09f4f988743f735f0  $out/root.stdout" | sha256sum -c -
+          run_capped root-verify "$RUNNER_TEMP/root-cli" verify < "$out/root.stdout"
+          run_capped lp "$RUNNER_TEMP/lp-cli" export "$out/root.stdout"
+          run_capped lp-verify "$RUNNER_TEMP/lp-cli" verify "$out/root.stdout" "$out/lp.stdout"
+          grep -F 'LP_TRANSPORT_OK rows=59941 variables=149' "$out/lp-verify.stderr"
+          run_capped lp-repeat "$RUNNER_TEMP/lp-cli" export "$out/root.stdout"
+          cmp "$out/lp.stdout" "$out/lp-repeat.stdout"
+          sha256sum "$out/root.stdout" "$out/lp.stdout" "$RUNNER_TEMP/root-cli" "$RUNNER_TEMP/lp-cli" > "$out/outputs.sha256"
+          cat "$out/outputs.sha256"
+          sha256sum -c "$out/inputs.sha256"
+          if command -v scip; then scip --version > "$out/scip-version.txt" 2>&1 || true; else echo 'SCIP absent; no solver dispatched' | tee "$out/solver.status"; fi
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          retention-days: 7
+          name: jacobian-exact-lp-transport-receipt
+          path: ${{ runner.temp }}/jacobian-exact-lp-transport/
