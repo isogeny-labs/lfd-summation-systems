@@ -1,0 +1,39 @@
+# Jacobian double-point Hasse jet certificate (2026-12-17 UTC)
+
+## What was done
+Lead LFD-ECC2K130-JACOBIAN only, draft #523. Predecessor c1abbdcf28890de8152ef8ec8a719b0086a05b18; tracking claim f4c8b053d4950fe4a7649bde6b652de36aee86d1. Continue the pointwise theta layer certificate (5c4f08b78c56e870b88ef01c15cfbc1bdd9bc315, blob d866192d80a231e7c378245655f737112b8c5c79). This is a written necessary-condition and evaluator-interface qualification, not an executed target evaluator.
+
+## 1. Intrinsic receipt
+Let x be a point of a ppav over a finite characteristic-two field k. In a smooth local chart with parameters z_i, trivialize the actual theta line bundle and write its actual section f modulo (z)^3. A receipt that certifies f(0)=0, all degree-one coefficients zero and a nonzero homogeneous quadratic Q certifies multiplicity exactly two. Use Hasse coefficients, not ordinary second derivatives: the latter lose squares in characteristic two. A unit change multiplies Q by its nonzero constant, and a change of smooth parameters acts by its invertible linear part. Thus the projective quadratic form and the following invariants are intrinsic. A certified etale pullback at a specified lift gives the same result after its invertible tangent transport; this statement does not apply to a ramified/inseparable pullback or an arbitrary surrogate section. Zero through order two is only a lower bound >=3, not an exact height. Receipt must bind the ppav, polarization, quotient map/kernel, point/lift, actual section, chart and tangent transport with the existing containment/replay gates.
+
+## 2. Necessary forms at a Jacobian double point
+Assume an actual smooth geometrically connected curve C and a degree g-1 line bundle L with h0(L)=2. Riemann-Roch gives h0(K-L)=2. The characteristic-independent Riemann-Kempf tangent cone formula (inherited premise, independent review still required) identifies Q, up to a nonzero scalar, with the determinant of the 2x2 matrix of linear forms dual to products s_i t_j of bases of these spaces.
+
+The multiplication map from the four-dimensional tensor space has no nonzero rank-one tensor in its kernel, even after algebraic closure: products of nonzero sections on an integral curve are nonzero. If the kernel had dimension >=2, a projective line in it would meet the rank-one determinant quadric over the algebraic closure (a homogeneous binary quadratic has a zero there, including the identically zero case). Contradiction. Thus the product space has dimension 3 or 4.
+
+If dimension 4, the four forms are independent, and Q is equivalent to ad+bc in four variables with g-4 unused variables. If dimension 3, its one relation has invertible coefficient matrix. Invertible basis changes put the relation in the form l12=l21 in characteristic two; the three remaining independent forms give Q=ac+b^2. This works over k itself when L and the two spaces descend to k. Over an algebraic closure the same two possibilities hold unconditionally for a geometric Jacobian. A rational quadratic twist can interchange rulings of a rank-four cone, so do not impose rational split type on an unqualified geometrically Jacobian twist.
+
+For the polar bilinear form B(u,v)=Q(u+v)-Q(u)-Q(v), let R=rad B. The only geometric possibilities at an exact double point are:
+- rank B=4 and Q|R=0;
+- rank B=2 and Q|R is nonzero (a square of a linear form over a perfect field).
+All other cases give an obstruction from a single authenticated point, not merely a rejected translation direction. The test is necessary, not sufficient. The geometric rank-four type alone cannot distinguish split from nonsplit over k. For an actual k-Jacobian with rational Pic identification (finite-field Brauer group zero), the split type is necessary as above.
+
+## 3. Exact binary controls and rational census
+For q=|k|, the four-variable determinant zero count is 1+(q^2-1)^2/(q-1)=q^3+q^2-q: nonzero matrices of rank one factor as column times row with q-1 equivalent factorizations. The three-variable ac+b^2 has q^2 zeros because squaring is bijective. Multiply by q^(g-4) or q^(g-3) for the unused variables. For g=130 and q=2 the affine zero counts including origin are 10*2^126 and 4*2^127 respectively; projective counts subtract one at q=2. These are local tangent-space counts, not theta point counts.
+
+Written controls, no execution:
+- ac+b^2: for each a,c in F2 exactly one b, four zeros in eight. Polar rank two and nonzero radical restriction. This is the actual algebraic type at the archived genus-three hyperelliptic pencil: H0(L) has basis 1,x up to a section and K=2L; products span 1,x,x^2. This does not assume hyperellipticity of the target.
+- ad+bc: one zero matrix plus nine nonzero rank-one matrices, ten zeros of sixteen. Rank four and zero radical; positive determinantal control, not a newly constructed curve.
+- xy: three zeros of four, rank two and zero radical. Negative local type realized at the intersection of two smooth factor theta divisors in a product, with other factors off theta.
+- x1*x2+x3^2+x3*x4+x4^2: rank four, radical zero, six zeros of sixteen (three when x3=x4=0, one for each other pair); rational split-type negative, not a geometric negative.
+- x1*x2+x3*x4+x5*x6: rank six, 36 zeros of 64 (even number of the three pair products equal to one: 3^3+3*3=36). Geometric negative synthetic jet, not an actual ppav.
+- z1^2: polar matrix zero although multiplicity two; rejects, and illustrates why a Hessian-only receipt cannot certify a correct quadratic. Multiplying any Q by a unit or changing parameters with invertible linear part preserves the stated invariants.
+
+For F2, rank and radical tests require only a binary alternating matrix and square coefficients; no enumeration of 2^130 tangent vectors is required once the actual complete second jet is authenticated. A rank-two radical test must evaluate Q on a radical basis, since its restriction is additive and Frobenius-semilinear. Do not evaluate the rank-four rational type without descent qualification.
+
+## 4. Decisions made and limitations
+Selected a singular-jet necessary condition and local receipt interface rather than searching every rational shift. This is classical determinantal geometry specialized into a characteristic-two certificate; no novelty claim for Kempf's theorem or rank-four bound. Public literature context checked via search: Kempf and Schreyer, A Torelli theorem for osculating cones to the theta divisor (1988), https://www.numdam.org/item/CM_1988__67_3_343_0/ (rank context, characteristic restriction); Smith/Varley, Parametrizing exceptional tangent cones, https://www.math.uga.edu/sites/default/files/inline-files/onparam.pdf (Riemann-Kempf context). The arbitrary-characteristic formula remains an inherited premise; neither search excerpt is independent certification of that premise. Deductive same-coordinator proof and hand controls only. No new Rust, random experiment, target dispatch, actual jet, independent reviewer or aggregate CI. No claimed rejection of an actual target ppav. No frozen contract changed. Dedicated research-KB/atlas evidence not fully retrieved (atlas path HTTP 404); knowledge README read. Model GPT-6.2; exact build/effort/provider session ID/concurrency cap unknown; no effort or delegation interface found; peak one coordinator.
+
+## Open threads
+- Qualify complete degree-two Hasse receipt with an actual identity-bound section on the archived positive pencil and an actual negative control, including parameter and unit invariance. Obtain independent review of characteristic-independent Riemann-Kempf and descent. Then only under existing gates evaluate a certified double point on a target ppav; a nonallowed geometric type excludes that candidate. A pass is not a Jacobian proof. Higher multiplicity and absence of a known double point remain unresolved.
+- General genus-130 Jacobian realization open; no standing upgrade or merge request.

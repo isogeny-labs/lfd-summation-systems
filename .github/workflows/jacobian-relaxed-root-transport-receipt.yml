@@ -1,0 +1,67 @@
+name: Jacobian relaxed root transport receipt
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-relaxed-root-transport-receipt.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.1
+      - name: Exact relaxed-root transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-relaxed-root"
+          mkdir -p "$out"
+          cd docs/session-logs
+          src=2026-12-19-jacobian-relaxed-root-transport.rs
+          test "$(git hash-object "$src")" = 0ce8b540270aee158b53b3cd54c56bd6f82d9cdc
+          test "$(git hash-object 2026-12-19-jacobian-spectral-rounding.rs)" = bc7853732ed34ebf7d3b8d271622bbb249799492
+          test "$(git hash-object 2026-12-18-jacobian-exact-feasibility-kernel.rs)" = 0a747e96888806b81562fbba94c8f6538e7f8750
+          test "$(git hash-object 2026-12-18-jacobian-discriminant-coverage.txt)" = 8cc993ce2c351463618fc3d8b29c4f59a0851bdd
+          test "$(git hash-object 2026-12-18-jacobian-dyadic-table.rs)" = 5d972d3ee64c2118588e251039ee52439113afd0
+          test "$(git hash-object 2026-12-17-jacobian-two-pair-filter.rs)" = 3e66b47f72d8d2d480a822b5a49765dbfef76a27
+          echo 'f0bef32a46e15cc0e5e4561f3eea90a15798c9eb13ddc7aec7bf0843348f888c  2026-12-18-jacobian-dyadic-table.txt' | sha256sum -c -
+          git rev-parse HEAD > "$out/head.txt"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          dpkg-query -W libgmp10 libgmp-dev > "$out/gmp.txt"
+          status=0
+          timeout 120s rustc +1.85.1 --edition=2021 -O --test "$src" -o "$RUNNER_TEMP/relaxed-tests" > "$out/build-tests.stdout" 2> "$out/build-tests.stderr" || status=$?
+          echo "$status" > "$out/build-tests.status"
+          cat "$out/build-tests.stderr"
+          test "$status" = 0
+          status=0
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/relaxed-tests" --test-threads=1 --nocapture relaxed_transport_) > "$out/tests.stdout" 2> "$out/tests.stderr" || status=$?
+          echo "$status" > "$out/tests.status"
+          cat "$out/tests.stdout" "$out/tests.stderr"
+          test "$status" = 0
+          grep -F '2 passed; 0 failed; 0 ignored' "$out/tests.stdout"
+          status=0
+          timeout 120s rustc +1.85.1 --edition=2021 -O "$src" -o "$RUNNER_TEMP/relaxed-root" > "$out/build-cli.stdout" 2> "$out/build-cli.stderr" || status=$?
+          echo "$status" > "$out/build-cli.status"
+          cat "$out/build-cli.stderr"
+          test "$status" = 0
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/relaxed-root" export) > "$out/relaxed.root" 2> "$out/export.stderr"
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/relaxed-root" verify) < "$out/relaxed.root" 2> "$out/verify.stderr"
+          cat "$out/export.stderr" "$out/verify.stderr"
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/relaxed-root" export) > "$RUNNER_TEMP/relaxed-repeat.root"
+          cmp "$out/relaxed.root" "$RUNNER_TEMP/relaxed-repeat.root"
+          sha256sum "$out/relaxed.root" | tee "$out/relaxed.sha256"
+          wc -c "$out/relaxed.root" | tee "$out/relaxed.bytes"
+      - name: Preserve replay evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          retention-days: 7
+          name: jacobian-relaxed-root-transport-receipt
+          path: ${{ runner.temp }}/jacobian-relaxed-root/

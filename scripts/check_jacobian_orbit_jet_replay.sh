@@ -337,3 +337,53 @@ test "$(wc -l < "$replayOut/exact-h-v2-principal.txt")" -eq 260
 test "$(sha256sum "$replayOut/exact-h-v2-principal.txt" | cut -d' ' -f1)" = 4ab7dd31504657e5ad4f180a96dbd9e5838d4cfaeb9c7fe7fccde26b988b94a4
 test "$(tail -n 1 "$replayOut/exact-h-v2-run.log")" = 'PASS: exact H reconstruction internal checks; external principal digest required'
 echo 'PASS: exact H reconstruction and archived principal digest; no Jacobian verdict'
+
+# Separate deterministic normalized second-jet adapter test. Reconstructed
+# inputs only; this does not evaluate an actual Klein theta section.
+jetSource=docs/session-logs/2026-12-11-jacobian-normalized-second-jet.rs
+jetBlob=$(git hash-object "$jetSource")
+printf '%s\n' "$jetBlob" > "$replayOut/normalized-jet-git-blob.txt"
+test "$jetBlob" = 9f1afa9e00ffe4ca374e47fe5ab412f949e5138d
+sha256sum "$jetSource" > "$replayOut/normalized-jet-input.sha256"
+jetCompile=0
+rustc +1.85.1 --edition=2021 -D warnings -C overflow-checks=yes -C opt-level=2 \
+  --test "$jetSource" -o "$replayOut/normalized-jet-tests" > "$replayOut/normalized-jet-compile.log" 2>&1 || jetCompile=$?
+printf '%s\n' "$jetCompile" > "$replayOut/normalized-jet-compile-status.txt"
+cat "$replayOut/normalized-jet-compile.log"
+jetRun=not-run
+if [ "$jetCompile" -eq 0 ]; then
+  jetRun=0
+  (ulimit -v 524288; timeout 120s "$replayOut/normalized-jet-tests" --test-threads=1) > "$replayOut/normalized-jet-run.log" 2>&1 || jetRun=$?
+  cat "$replayOut/normalized-jet-run.log"
+fi
+printf '%s\n' "$jetRun" > "$replayOut/normalized-jet-run-status.txt"
+sha256sum "$replayOut"/normalized-jet-*.log "$replayOut"/normalized-jet-*.txt > "$replayOut/normalized-jet-outputs.sha256"
+cat "$replayOut/normalized-jet-input.sha256" "$replayOut/normalized-jet-outputs.sha256"
+test "$jetCompile" -eq 0
+test "$jetRun" -eq 0
+grep -F 'test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;' "$replayOut/normalized-jet-run.log"
+echo 'PASS: normalized second-jet adapter reconstructed inputs only; no theta evaluation or Jacobian verdict'
+
+# Separate actual Abel coframe control. Previous reconstructed-input gates unchanged.
+actualJetSource=docs/session-logs/2026-12-11-jacobian-actual-abel-coframe-replay.rs
+test "$(git hash-object "$actualJetSource")" = 73f9ab40b876d67c1655dd4ac0bce767d2fc6cda
+test "$(git hash-object "$jetSource")" = 9f1afa9e00ffe4ca374e47fe5ab412f949e5138d
+sha256sum "$actualJetSource" "$jetSource" > "$replayOut/actual-abel-jet-input.sha256"
+actualJetCompile=0
+rustc +1.85.1 --edition=2021 -D warnings -C overflow-checks=yes -C opt-level=2 \
+  --test "$actualJetSource" -o "$replayOut/actual-abel-jet-tests" > "$replayOut/actual-abel-jet-compile.log" 2>&1 || actualJetCompile=$?
+printf '%s\n' "$actualJetCompile" > "$replayOut/actual-abel-jet-compile-status.txt"
+cat "$replayOut/actual-abel-jet-compile.log"
+actualJetRun=not-run
+if [ "$actualJetCompile" -eq 0 ]; then
+  actualJetRun=0
+  (ulimit -v 524288; timeout 120s "$replayOut/actual-abel-jet-tests" --test-threads=1 actual_abel_coframe_replay) > "$replayOut/actual-abel-jet-run.log" 2>&1 || actualJetRun=$?
+  cat "$replayOut/actual-abel-jet-run.log"
+fi
+printf '%s\n' "$actualJetRun" > "$replayOut/actual-abel-jet-run-status.txt"
+sha256sum "$replayOut"/actual-abel-jet-*.log "$replayOut"/actual-abel-jet-*.txt > "$replayOut/actual-abel-jet-outputs.sha256"
+cat "$replayOut/actual-abel-jet-input.sha256" "$replayOut/actual-abel-jet-outputs.sha256"
+test "$actualJetCompile" -eq 0
+test "$actualJetRun" -eq 0
+grep -F 'test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out;' "$replayOut/actual-abel-jet-run.log"
+echo 'PASS: actual small-genus Abel coframe controls; no target theta evaluation or Jacobian verdict'

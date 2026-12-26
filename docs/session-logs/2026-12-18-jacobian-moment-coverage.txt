@@ -1,0 +1,20 @@
+jacobian-moment-coverage/v1
+kernel_blob 0a747e96888806b81562fbba94c8f6538e7f8750
+cutoff_proof_blob 6df2f993730231d426c82dfe8c1af6012dd9cc47
+moment_proof_blob a62e5ab0560709a7c7fe2a6c0136477101c1edc1
+dyadic_table_sha256 f0bef32a46e15cc0e5e4561f3eea90a15798c9eb13ddc7aec7bf0843348f888c
+ell 146505763881528721
+branch_order d=3..11,k=1..129_step2
+classification k<=max:unresolved;k>max:conditional_norm_exclusion
+# d max retained excluded
+3 21 11 54
+4 29 15 50
+5 35 18 47
+6 39 20 45
+7 43 22 43
+8 47 24 41
+9 49 25 40
+10 53 27 38
+11 55 28 37
+total 190 395
+solver_certified 0

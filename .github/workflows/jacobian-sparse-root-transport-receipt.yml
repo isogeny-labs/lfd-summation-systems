@@ -1,0 +1,76 @@
+name: Jacobian sparse root transport receipt
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-sparse-root-transport-receipt.yml'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.1
+      - name: Verify frozen inputs, compile both CLIs and replay exact sparse rows
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-sparse-root-transport"
+          mkdir -p "$out"
+          src=docs/session-logs/2026-12-18-jacobian-certificate-intake.rs
+          git rev-parse HEAD > "$out/head.txt"
+          test "$(git hash-object "$src")" = 9fa092bfbfed76e7fe9a5d66e86a96b42aea0c18
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt)" = 8cc993ce2c351463618fc3d8b29c4f59a0851bdd
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-exact-feasibility-kernel.rs)" = 0a747e96888806b81562fbba94c8f6538e7f8750
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-dyadic-table.rs)" = 5d972d3ee64c2118588e251039ee52439113afd0
+          test "$(git hash-object docs/session-logs/2026-12-17-jacobian-two-pair-filter.rs)" = 3e66b47f72d8d2d480a822b5a49765dbfef76a27
+          echo 'f0bef32a46e15cc0e5e4561f3eea90a15798c9eb13ddc7aec7bf0843348f888c  docs/session-logs/2026-12-18-jacobian-dyadic-table.txt' | sha256sum -c -
+          sha256sum "$src" docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt docs/session-logs/2026-12-18-jacobian-exact-feasibility-kernel.rs docs/session-logs/2026-12-18-jacobian-dyadic-table.rs docs/session-logs/2026-12-18-jacobian-dyadic-table.txt docs/session-logs/2026-12-17-jacobian-two-pair-filter.rs > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose | tee "$out/toolchain.txt"
+          dpkg-query -W libgmp10 libgmp-dev | tee "$out/gmp.txt"
+
+          transport=docs/session-logs/2026-12-18-jacobian-sparse-root-transport.rs
+          test "$(git hash-object "$transport")" = 4ae6673a8914d59fd82648d523f9d9b0c000d00b
+          sha256sum "$transport" >> "$out/inputs.sha256"
+          # All execution deterministic; no solver or target geometry.
+          run_capped() {
+            local name="$1"; shift
+            local status=0
+            (if [[ "$name" != build-* ]]; then ulimit -v 524288; fi; timeout 120s "$@") > "$out/$name.stdout" 2> "$out/$name.stderr" || status=$?
+            echo "$status" > "$out/$name.status"
+            cat "$out/$name.stderr"
+            test "$status" = 0
+          }
+          run_capped build-intake rustc +1.85.1 --edition=2021 -O "$src" -o "$RUNNER_TEMP/intake-cli"
+          run_capped build-transport rustc +1.85.1 --edition=2021 -O "$transport" -o "$RUNNER_TEMP/transport-cli"
+          run_capped build-tests rustc +1.85.1 --edition=2021 -O --test "$transport" -o "$RUNNER_TEMP/transport-tests"
+          run_capped tests "$RUNNER_TEMP/transport-tests" --test-threads=1 --nocapture transport_
+          cat "$out/tests.stdout"
+          grep -F '2 passed; 0 failed; 0 ignored' "$out/tests.stdout"
+          run_capped export "$RUNNER_TEMP/transport-cli" export
+          run_capped verify "$RUNNER_TEMP/transport-cli" verify < "$out/export.stdout"
+          grep -F 'ROOT_TRANSPORT_OK rows=59941 variables=149' "$out/verify.stderr"
+          sha256sum "$out/export.stdout" "$RUNNER_TEMP/intake-cli" "$RUNNER_TEMP/transport-cli" > "$out/outputs.sha256"
+          cat "$out/outputs.sha256"
+          # Exercise actual standalone certificate CLI, not only test harness.
+          status=0
+          printf '%s\nblock\ncontradiction 0\n' 'jacobian-intake/v1 3 17 0a747e96888806b81562fbba94c8f6538e7f8750 8cc993ce2c351463618fc3d8b29c4f59a0851bdd' |
+            (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/intake-cli") > "$out/fake.stdout" 2> "$out/fake.stderr" || status=$?
+          echo "$status" > "$out/fake.status"
+          cat "$out/fake.stderr"
+          test "$status" = 2
+          grep -F 'UNRESOLVED KernelUnresolved' "$out/fake.stderr"
+          sha256sum -c "$out/inputs.sha256"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          retention-days: 7
+          name: jacobian-sparse-root-transport-receipt
+          path: ${{ runner.temp }}/jacobian-sparse-root-transport/

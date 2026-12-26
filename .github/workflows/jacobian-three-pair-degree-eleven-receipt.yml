@@ -1,0 +1,54 @@
+name: Jacobian bounded three-pair degree-eleven certificate
+on:
+  push:
+    branches:
+      - research/jacobian-signature-receipt-20261210
+    paths:
+      - '.github/workflows/jacobian-three-pair-degree-eleven-receipt.yml'
+permissions:
+  contents: read
+jobs:
+  bounded_filter:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.1
+      - name: Exact deterministic necessary filter
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-three-pair"
+          mkdir -p "$out"
+          src=docs/session-logs/2026-12-18-jacobian-three-pair-degree-eleven.rs
+          git rev-parse HEAD > "$out/head.txt"
+          git hash-object "$src" | tee "$out/source-blob.txt"
+          test "$(git hash-object "$src")" = "de0892edb44ad7f2039acadba07bc15f54411645"
+          test "$(git hash-object docs/session-logs/2026-12-17-jacobian-full-hom-fourier.md)" = "5b8ad2ad254407ace737a6a734fc74794e21a9f5"
+          test "$(git hash-object docs/session-logs/2026-12-17-jacobian-two-pair-filter.rs)" = "3e66b47f72d8d2d480a822b5a49765dbfef76a27"
+          test "$(git hash-object docs/session-logs/2026-12-17-jacobian-two-pair-spectrum.rs)" = "ad1843286eab2f1a6c8e31e2218a94c4ccccacc3"
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-three-pair-moments.rs)" = "64acc96db59e94a7e31885e4575b453b72723e73"
+          sha256sum "$src" > "$out/source.sha256"
+          rustc +1.85.1 --version --verbose | tee "$out/toolchain.txt"
+          status=0
+          timeout 120s rustc +1.85.1 --edition=2021 -O --test "$src" -o "$RUNNER_TEMP/jacobian-three-pair-check" > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$RUNNER_TEMP/jacobian-three-pair-check" > "$out/binary.sha256"
+          status=0
+          (ulimit -v 524288; timeout 120s "$RUNNER_TEMP/jacobian-three-pair-check" --test-threads=1 --nocapture eleven_pair_) > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          test "$status" = 0
+          grep -F '2 passed; 0 failed; 0 ignored' "$out/run.log"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          retention-days: 7
+          name: jacobian-three-pair-degree-eleven-receipt
+          path: ${{ runner.temp }}/jacobian-three-pair/
