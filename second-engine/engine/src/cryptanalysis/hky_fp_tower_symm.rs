@@ -94,8 +94,10 @@
 //! no speed claim is made for it.
 
 use std::collections::HashMap;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::Instant;
+
+use rayon::prelude::*;
 
 use crate::cryptanalysis::hky_fp_tower::{HkyRing, NfPoly};
 use crate::cryptanalysis::hky_fp_tower_fast::{
@@ -125,11 +127,23 @@ pub struct SymmOptions {
     pub mode: SymmMode,
     /// Closedness check of the reconstructed `M`-space under every variable.
     pub verify: bool,
+    /// Worker threads for the parallel product/projection pass. `0` uses the
+    /// ambient rayon pool (what [`Fast2Options`](super::hky_fp_tower_fast2)
+    /// does: there the caller installs a pool); any other value builds a
+    /// private pool of that size for the run. The schedule does **not**
+    /// depend on it: see `symm_schedule_does_not_depend_on_the_thread_count`.
+    pub threads: usize,
+    /// Queue items taken at once (their products are formed and projected in
+    /// parallel, then inserted serially in queue order). The schedule does
+    /// not depend on this either -- product formation reads no echelon row
+    /// that the batch itself could add -- so it only trades peak memory for
+    /// parallel slack.
+    pub batch: usize,
 }
 
 impl Default for SymmOptions {
     fn default() -> Self {
-        SymmOptions { mode: SymmMode::Full, verify: false }
+        SymmOptions { mode: SymmMode::Full, verify: false, threads: 0, batch: 64 }
     }
 }
 
@@ -159,6 +173,10 @@ pub struct SymmClosure {
     pub verify_nonzero: u64,
     pub ms: f64,
     pub simd: &'static str,
+    /// Threads the parallel pass actually ran on (not answer-bearing).
+    pub threads: usize,
+    /// Batches the BFS loop consumed (not answer-bearing).
+    pub batches: u64,
 }
 
 // ── permutations of the m blocks ────────────────────────────────────────
@@ -758,6 +776,23 @@ impl Buf {
     }
 }
 
+/// One scatter buffer per worker, as [`hky_fp_tower_fast2`]'s `Pool` does:
+/// the buffers are `|M|`-sized, so they are reused across the whole run
+/// rather than allocated per task.
+struct BufPool(Vec<Mutex<Buf>>);
+
+impl BufPool {
+    fn new(nmono: usize, norb: usize) -> BufPool {
+        let k = rayon::current_num_threads() + 1;
+        BufPool((0..k).map(|_| Mutex::new(Buf::new(nmono, norb))).collect())
+    }
+    fn with<T>(&self, f: impl FnOnce(&mut Buf) -> T) -> T {
+        let i = rayon::current_thread_index().map_or(self.0.len() - 1, |i| i % (self.0.len() - 1));
+        let mut g = self.0[i].lock().unwrap_or_else(|e| e.into_inner());
+        f(&mut g)
+    }
+}
+
 /// Project the bucketed monomial values onto `U_λ` through `e_{T1(λ), T_i}`.
 fn project(sp: &Space, buf: &Buf, lam: usize, ti: usize, p: u64) -> Vec<(u32, u32)> {
     let mut row: Vec<(u32, u32)> = Vec::new();
@@ -867,6 +902,25 @@ pub fn closure_symm(
     m: usize,
     opts: &SymmOptions,
 ) -> SymmClosure {
+    if opts.threads == 0 {
+        closure_symm_in_pool(ring, gens, c, t, m, opts)
+    } else {
+        rayon::ThreadPoolBuilder::new()
+            .num_threads(opts.threads)
+            .build()
+            .expect("symm: could not build the thread pool")
+            .install(|| closure_symm_in_pool(ring, gens, c, t, m, opts))
+    }
+}
+
+fn closure_symm_in_pool(
+    ring: &HkyRing,
+    gens: &[NfPoly],
+    c: u32,
+    t: usize,
+    m: usize,
+    opts: &SymmOptions,
+) -> SymmClosure {
     let started = Instant::now();
     assert!(m >= 2, "symm: need at least two blocks");
     assert_eq!(ring.n_tower(), m * t, "symm: ring must have m blocks of t");
@@ -928,49 +982,89 @@ pub fn closure_symm(
     }
 
     // ── BFS closure ──
+    //
+    // Batched, and parallel in the two pure stages. A queue item's copies
+    // (`row_copies`) read one echelon row that was frozen when it was
+    // inserted -- `Ech::insert` only pushes, nothing interreduces -- and
+    // product formation and `project` read no echelon at all. Only
+    // `insert_row` touches the echelons and the queue. So a batch's products
+    // are formed and projected in parallel into per-worker buffers, then the
+    // rows are inserted **serially, in queue order**, which is exactly the
+    // order the single-threaded loop used. Hence the schedule -- which
+    // products are formed, in which order rows meet the echelon -- depends on
+    // neither the thread count nor `opts.batch`.
+    let pool = BufPool::new(nmono, sp.orbits.len());
+    let naive = opts.mode == SymmMode::NaiveTrivial;
+    let batch = opts.batch.max(1);
     let mut qi = 0usize;
+    // (index into `items`, copy index, variable)
+    let mut tasks: Vec<(u32, u32, u32)> = Vec::new();
     while qi < queue.len() {
-        let td = queue[qi];
-        qi += 1;
-        let lead_deg = ech[td.block as usize].rows[td.row as usize].deg;
-        if lead_deg as u32 >= c {
-            continue; // products would leave M_{≤c}
+        let hi = (qi + batch).min(queue.len());
+        // products would leave M_{≤c} for a lead degree already at c
+        let items: Vec<Todo> = queue[qi..hi]
+            .iter()
+            .copied()
+            .filter(|td| u32::from(ech[td.block as usize].rows[td.row as usize].deg) < c)
+            .collect();
+        qi = hi;
+        if items.is_empty() {
+            continue;
         }
-        let copies = row_copies(&sp, &ech[td.block as usize], td);
-        for (ht, mvec) in &copies {
-            for v in 0..sp.t {
-                out.products += 1;
-                for &(mono, coeff) in mvec {
-                    let f = coeff as u64;
-                    for &(col, pc) in sp.prod(v, mono as usize) {
-                        buf.note(col as usize);
-                        let a = &mut buf.acc[col as usize];
-                        *a += f * pc as u64;
-                        if *a >= cx.p2 {
-                            *a -= cx.p2;
+        out.batches += 1;
+        let ech_ref = &ech;
+        let copies: Vec<Vec<(usize, Vec<(u32, u32)>)>> = items
+            .par_iter()
+            .with_max_len(1)
+            .map(|&td| row_copies(&sp, &ech_ref[td.block as usize], td))
+            .collect();
+        tasks.clear();
+        for (i, cs) in copies.iter().enumerate() {
+            for ci in 0..cs.len() {
+                for v in 0..sp.t {
+                    tasks.push((i as u32, ci as u32, v as u32));
+                }
+            }
+        }
+        let formed: Vec<Vec<(usize, Vec<(u32, u32)>)>> = tasks
+            .par_iter()
+            .with_max_len(1)
+            .map(|&(i, ci, v)| {
+                let (ht, mvec) = &copies[i as usize][ci as usize];
+                pool.with(|buf| {
+                    for &(mono, coeff) in mvec {
+                        let f = coeff as u64;
+                        for &(col, pc) in sp.prod(v as usize, mono as usize) {
+                            buf.note(col as usize);
+                            let a = &mut buf.acc[col as usize];
+                            *a += f * pc as u64;
+                            if *a >= cx.p2 {
+                                *a -= cx.p2;
+                            }
                         }
                     }
-                }
-                buf.bucketise(&sp, p);
-                if opts.mode == SymmMode::NaiveTrivial {
-                    let row = project(&sp, &buf, TRIV, 0, p);
+                    buf.bucketise(&sp, p);
+                    let rows: Vec<(usize, Vec<(u32, u32)>)> = if naive {
+                        vec![(TRIV, project(&sp, buf, TRIV, 0, p))]
+                    } else {
+                        sp.targets[*ht]
+                            .iter()
+                            .map(|&(lam2, ti2)| (lam2, project(&sp, buf, lam2, ti2, p)))
+                            .collect()
+                    };
                     buf.clear_buckets();
-                    insert_row(
-                        &sp, &mut ech[TRIV], &cx, TRIV, row, &mut racc, &mut queue, &mut out,
-                    );
-                    continue;
-                }
-                for ti in 0..sp.targets[*ht].len() {
-                    let (lam2, ti2) = sp.targets[*ht][ti];
-                    let row = project(&sp, &buf, lam2, ti2, p);
-                    insert_row(
-                        &sp, &mut ech[lam2], &cx, lam2, row, &mut racc, &mut queue, &mut out,
-                    );
-                }
-                buf.clear_buckets();
+                    rows
+                })
+            })
+            .collect();
+        for rows in formed {
+            out.products += 1;
+            for (lam2, row) in rows {
+                insert_row(&sp, &mut ech[lam2], &cx, lam2, row, &mut racc, &mut queue, &mut out);
             }
         }
     }
+    out.threads = rayon::current_num_threads();
 
     // ── results ──
     for b in 0..nblk {
@@ -1222,7 +1316,7 @@ mod tests {
                 c,
                 t,
                 m,
-                &SymmOptions { mode: SymmMode::Full, verify: true },
+                &SymmOptions { mode: SymmMode::Full, verify: true, ..SymmOptions::default() },
             );
             assert_eq!(dims, s.dims, "profile m={m} t={t} c={c}");
             assert_eq!(one, s.contains_one, "contains_one m={m} t={t} c={c}");
@@ -1255,12 +1349,49 @@ mod tests {
                 c,
                 t,
                 3,
-                &SymmOptions { mode: SymmMode::Full, verify: false },
+                &SymmOptions { mode: SymmMode::Full, verify: false, ..SymmOptions::default() },
             );
             assert_eq!(s3.dims, sm.dims, "profile t={t} c={c}");
             assert_eq!(s3.contains_one, sm.contains_one, "contains_one t={t} c={c}");
             assert_eq!(s3.block_cols.to_vec(), sm.block_cols, "block_cols t={t} c={c}");
             assert_eq!(s3.block_rank.to_vec(), sm.block_rank, "block_rank t={t} c={c}");
+        }
+    }
+
+    /// The parallel schedule is the single-threaded one: identical answers
+    /// **and** identical answer-bearing counters at 1, 2 and 4 threads, and
+    /// across batch sizes. Mirrors
+    /// `hky_fp_tower_fast2::tests::v2_schedule_does_not_depend_on_the_thread_count`.
+    #[test]
+    fn symm_schedule_does_not_depend_on_the_thread_count() {
+        for (m, t, c) in [(3usize, 3usize, 4u32), (4, 2, 4)] {
+            let ring = HkyRing::new(P, kummer_rules(t, m), 0);
+            let g = symmetric_gen(&ring, m, t, c);
+            let run = |threads: usize, batch: usize, mode: SymmMode| {
+                closure_symm(
+                    &ring,
+                    std::slice::from_ref(&g),
+                    c,
+                    t,
+                    m,
+                    &SymmOptions { mode, verify: false, threads, batch },
+                )
+            };
+            for mode in [SymmMode::Full, SymmMode::NaiveTrivial] {
+                let base = run(1, 64, mode);
+                for (threads, batch) in [(1usize, 1usize), (2, 64), (4, 64), (4, 1), (4, 1024)] {
+                    let x = run(threads, batch, mode);
+                    let at = format!("m={m} t={t} c={c} {mode:?} threads={threads} batch={batch}");
+                    assert_eq!(base.dims, x.dims, "profile {at}");
+                    assert_eq!(base.block_rank, x.block_rank, "block_rank {at}");
+                    assert_eq!(base.contains_one, x.contains_one, "contains_one {at}");
+                    assert_eq!(base.products, x.products, "products {at}");
+                    assert_eq!(base.inserted, x.inserted, "inserted {at}");
+                    assert_eq!(base.muladds, x.muladds, "muladds {at}");
+                    assert_eq!(base.row_words, x.row_words, "row_words {at}");
+                    assert_eq!(base.row_nnz, x.row_nnz, "row_nnz {at}");
+                }
+            }
         }
     }
 
@@ -1277,7 +1408,7 @@ mod tests {
                 c,
                 t,
                 m,
-                &SymmOptions { mode: SymmMode::Full, verify: false },
+                &SymmOptions { mode: SymmMode::Full, verify: false, ..SymmOptions::default() },
             );
             let naive = closure_symm(
                 &ring,
@@ -1285,7 +1416,7 @@ mod tests {
                 c,
                 t,
                 m,
-                &SymmOptions { mode: SymmMode::NaiveTrivial, verify: false },
+                &SymmOptions { mode: SymmMode::NaiveTrivial, verify: false, ..SymmOptions::default() },
             );
             let (fr, nr) = (*full.dims.last().unwrap(), *naive.dims.last().unwrap());
             assert!(nr < fr, "naive control must collapse: m={m} {nr} vs {fr}");

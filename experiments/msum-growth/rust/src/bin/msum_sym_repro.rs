@@ -18,6 +18,7 @@
 //! Usage:
 //!   msum_sym_repro --m M --k K --p P --seed I --D d
 //!                  --engine fast2|sym3|sym3naive|symm|symmnaive [--verify on|off]
+//!                  [--threads N] [--batch N]   (`symm` only; 0 = ambient pool)
 
 use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
@@ -326,6 +327,9 @@ fn main() {
     let argv: Vec<String> = std::env::args().collect();
     let (mut m, mut k, mut p, mut seed, mut d) = (3usize, 0usize, 0u64, 0u64, 0u32);
     let (mut engine, mut verify) = ("sym3".to_string(), false);
+    // `symm` only: workers for its parallel product/projection pass, and the
+    // queue items taken at once. Neither changes the schedule or the answers.
+    let (mut threads, mut batch) = (0usize, 64usize);
     let mut i = 1;
     while i < argv.len() {
         let v = argv.get(i + 1).cloned().unwrap_or_default();
@@ -337,6 +341,8 @@ fn main() {
             "--D" => d = v.parse().unwrap(),
             "--engine" => engine = v,
             "--verify" => verify = v == "on",
+            "--threads" => threads = v.parse().unwrap(),
+            "--batch" => batch = v.parse().unwrap(),
             o => panic!("unknown flag {o}"),
         }
         i += 2;
@@ -505,10 +511,10 @@ fn main() {
         }
         "symm" | "symmnaive" => {
             let mode = if engine == "symmnaive" { SymmMode::NaiveTrivial } else { SymmMode::Full };
-            let sm = closure_symm(&ring, &[g], d, k, m, &SymmOptions { mode, verify });
+            let sm = closure_symm(&ring, &[g], d, k, m, &SymmOptions { mode, verify, threads, batch });
             println!(
                 "{engine} m={m} k={k} D={d}: profile={:?} rank={:?} one={} names={:?} dims={:?} \
-                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} products={} inserted={} muladds={} verify_nonzero={} {:.1}s",
+                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} products={} inserted={} muladds={} verify_nonzero={} threads={} batches={} {:.1}s",
                 sm.dims,
                 sm.dims.last().copied(),
                 sm.contains_one,
@@ -522,6 +528,8 @@ fn main() {
                 sm.inserted,
                 sm.muladds,
                 sm.verify_nonzero,
+                sm.threads,
+                sm.batches,
                 tc.elapsed().as_secs_f64()
             );
         }
