@@ -67,7 +67,7 @@ use std::time::Instant;
 
 use crate::cryptanalysis::hky_fp_tower::{HkyRing, NfPoly};
 use crate::cryptanalysis::hky_fp_tower_fast::{
-    axpy_dense, detect_simd, mul_tower_var_pub as mul_tower_var, Simd,
+    axpy_dense, detect_simd, mul_tower_var_pub as mul_tower_var, RowS, Simd,
 };
 
 pub const TRIV: usize = 0;
@@ -616,12 +616,58 @@ pub(in crate::cryptanalysis) fn mat_vec(a: &[Vec<u64>], v: &[u64], p: u64) -> Ve
 pub(in crate::cryptanalysis) struct ERow {
     pub(in crate::cryptanalysis) lead: u32,
     pub(in crate::cryptanalysis) deg: u8,
-    pub(in crate::cryptanalysis) data: Vec<u32>, // monic, dense from lead, trailing zeros trimmed
+    /// Monic, leading column first. Upstream's hybrid representation
+    /// (`hky_fp_tower_fast::RowS`): `Sparse` is an ascending `(column,
+    /// coefficient)` list whose first entry is the lead; `Dense` is
+    /// dense-from-lead with trailing zeros trimmed, as this store was
+    /// before 2026-12-26.
+    pub(in crate::cryptanalysis) data: RowS<u32>,
+}
+
+impl ERow {
+    /// The row's non-zero `(column, coefficient)` entries, ascending.
+    pub(in crate::cryptanalysis) fn for_each(&self, f: impl FnMut(u32, u32)) {
+        self.data.for_each(f);
+    }
+    /// Non-zero count, the width a sparse row would occupy.
+    pub(in crate::cryptanalysis) fn nnz(&self) -> usize {
+        self.data.nnz()
+    }
+    /// Stored width, the width the row actually occupies.
+    pub(in crate::cryptanalysis) fn words(&self) -> usize {
+        self.data.words()
+    }
+    /// Bytes the row's coefficient store actually occupies. A sparse entry
+    /// is a `(u32, u32)` pair, so it costs **8** bytes against a dense
+    /// word's 4: a sparse row is smaller only below half density. The
+    /// 2026-12-25 census compared `words`, which hides this factor.
+    pub(in crate::cryptanalysis) fn bytes(&self) -> usize {
+        match &self.data {
+            RowS::Sparse(r) => r.len() * 8,
+            RowS::Dense { v, .. } => v.len() * 4,
+        }
+    }
+    pub(in crate::cryptanalysis) fn is_sparse(&self) -> bool {
+        matches!(self.data, RowS::Sparse(_))
+    }
+    /// The entries as a vector, for the lift paths that need to iterate twice.
+    pub(in crate::cryptanalysis) fn entries(&self) -> Vec<(u32, u64)> {
+        let mut v = Vec::with_capacity(self.nnz());
+        self.for_each(|c, x| v.push((c, u64::from(x))));
+        v
+    }
 }
 
 pub(in crate::cryptanalysis) struct Ech {
     pub(in crate::cryptanalysis) pivot: Vec<u32>,
     pub(in crate::cryptanalysis) rows: Vec<ERow>,
+    /// A reduced row is stored dense when `nnz · dense_den > span ·
+    /// dense_num`, the rule and the `1/3` default of the production engine
+    /// (`Fast2Options::dense_num`, `dense_den`). `dense_num == 0` forces every
+    /// row dense, which reproduces the pre-2026-12-26 store exactly;
+    /// `dense_den == 0` forces every row sparse.
+    pub(in crate::cryptanalysis) dense_num: usize,
+    pub(in crate::cryptanalysis) dense_den: usize,
 }
 
 pub(in crate::cryptanalysis) struct Ctx {
@@ -635,12 +681,61 @@ impl Ech {
         Ech {
             pivot: vec![NONE; n],
             rows: Vec::new(),
+            dense_num: 1,
+            dense_den: 3,
+        }
+    }
+
+    /// An echelon whose rows are all stored dense, i.e. the row store as it
+    /// was before the hybrid path; kept so a run can be compared against it.
+    pub(in crate::cryptanalysis) fn new_dense(n: usize) -> Ech {
+        Ech {
+            pivot: vec![NONE; n],
+            rows: Vec::new(),
+            dense_num: 0,
+            dense_den: 1,
+        }
+    }
+
+    /// An echelon whose rows are all stored sparse: the floor of the row
+    /// store, and the upper bound on what a sparse path can save.
+    pub(in crate::cryptanalysis) fn new_sparse(n: usize) -> Ech {
+        Ech {
+            pivot: vec![NONE; n],
+            rows: Vec::new(),
+            dense_num: 1,
+            dense_den: 0,
+        }
+    }
+
+    /// Build the stored form of a reduced row given as ascending
+    /// `(column, coefficient)` entries with a non-zero first entry.
+    fn store(&self, lead: u32, entries: Vec<(u32, u32)>, ncol: usize) -> RowS<u32> {
+        let span = ncol - lead as usize;
+        if entries.len() * self.dense_den > span * self.dense_num {
+            let last = entries[entries.len() - 1].0 as usize;
+            let mut v = vec![0u32; last + 1 - lead as usize];
+            for &(c, x) in &entries {
+                v[(c - lead) as usize] = x;
+            }
+            RowS::Dense {
+                lead,
+                v,
+                nnz: entries.len() as u32,
+            }
+        } else {
+            RowS::Sparse(entries)
         }
     }
 
     /// Reduce the dense accumulator `acc` (entries below `p²`) against the
     /// rows from column `from`; return the normalised remainder and muladds.
-    pub(in crate::cryptanalysis) fn reduce(&self, cx: &Ctx, acc: &mut [u64], from: usize) -> (Option<(u32, Vec<u32>)>, u64) {
+    pub(in crate::cryptanalysis) fn reduce(
+        &self,
+        cx: &Ctx,
+        acc: &mut [u64],
+        from: usize,
+    ) -> (Option<(u32, RowS<u32>)>, u64) {
         let p = cx.p;
         let n = acc.len();
         let mut muladds = 0u64;
@@ -655,23 +750,40 @@ impl Ech {
             let r = self.pivot[col];
             if r == NONE {
                 let inv = inverse(v, p);
-                let mut data: Vec<u32> =
-                    acc[col..].iter().map(|&a| (a % p * inv % p) as u32).collect();
-                while data.last() == Some(&0) {
-                    data.pop();
+                let mut entries: Vec<(u32, u32)> = Vec::new();
+                for (i, &a) in acc[col..].iter().enumerate() {
+                    let x = a % p * inv % p;
+                    if x != 0 {
+                        entries.push((col as u32 + i as u32, x as u32));
+                    }
                 }
-                return (Some((col as u32, data)), muladds);
+                debug_assert_eq!(entries.first().map(|e| e.1), Some(1));
+                return (Some((col as u32, self.store(col as u32, entries, n))), muladds);
             }
-            let row = &self.rows[r as usize].data;
-            axpy_dense(cx.simd, &mut acc[col..col + row.len()], row, p - v, cx.p2);
+            let f = p - v;
+            match &self.rows[r as usize].data {
+                RowS::Dense { v: dv, nnz, .. } => {
+                    axpy_dense(cx.simd, &mut acc[col..col + dv.len()], dv, f, cx.p2);
+                    muladds += u64::from(*nnz);
+                }
+                // Scatter-subtract: the lead entry is handled by the
+                // explicit zeroing below, exactly as in the dense branch.
+                RowS::Sparse(row) => {
+                    for &(c2, x) in &row[1..] {
+                        let i = c2 as usize;
+                        let t = acc[i] + f * u64::from(x);
+                        acc[i] = t.min(t.wrapping_sub(cx.p2));
+                    }
+                    muladds += row.len() as u64;
+                }
+            }
             acc[col] = 0;
-            muladds += row.len() as u64;
             col += 1;
         }
         (None, muladds)
     }
 
-    pub(in crate::cryptanalysis) fn insert(&mut self, lead: u32, deg: u8, data: Vec<u32>) {
+    pub(in crate::cryptanalysis) fn insert(&mut self, lead: u32, deg: u8, data: RowS<u32>) {
         debug_assert_eq!(self.pivot[lead as usize], NONE);
         self.pivot[lead as usize] = self.rows.len() as u32;
         self.rows.push(ERow { lead, deg, data });
@@ -929,14 +1041,8 @@ fn insert_row(
 /// `τ`-eigenspace (`true` = `M⁻`). Returned as sparse monomial vectors.
 fn row_copies(sp: &Space, ech: &Ech, td: Todo) -> Vec<(bool, Vec<(u32, u32)>)> {
     let r = &ech.rows[td.row as usize];
-    // reconstruct the sparse block row from the stored dense data
-    let cols: Vec<(u32, u64)> = r
-        .data
-        .iter()
-        .enumerate()
-        .filter(|(_, &x)| x != 0)
-        .map(|(i, &x)| (r.lead + i as u32, x as u64))
-        .collect();
+    // the stored block row's non-zeros, whichever representation it is in
+    let cols: Vec<(u32, u64)> = r.entries();
     let p = sp.p;
     let lift =
         |choose: &dyn Fn(&Orbit) -> &Vec<Vec<u64>>| -> Vec<(u32, u32)> {
@@ -1247,7 +1353,7 @@ mod tests {
             .map(|(i, &oc)| (i as u32, oc))
             .expect("sym3: a degree-1 trivial column exists");
         let mut ech: Vec<Ech> = (0..3).map(|b| Ech::new(sp.col_orbit[b].len())).collect();
-        ech[TRIV].insert(col, 1, vec![1]); // the degree-1 invariant, monic
+        ech[TRIV].insert(col, 1, RowS::Sparse(vec![(col, 1)])); // the degree-1 invariant, monic
         let (products, nonzero) = verify_closed(&sp, &ech, &cx, c);
         assert!(products > 0, "verify must form products for a degree-1 row");
         assert!(nonzero > 0, "a lone degree-1 invariant is not closed");
