@@ -93,6 +93,8 @@
 //! It is a **memory** construction; no sparse or skip path is implemented, so
 //! no speed claim is made for it.
 
+use rayon::prelude::*;
+
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::Instant;
@@ -104,6 +106,7 @@ use crate::cryptanalysis::hky_fp_tower_fast::{
 use crate::cryptanalysis::hky_fp_tower_sym3::{
     image_basis, inverse, make_proj, mat_vec, Ctx, Ech,
 };
+use crate::cryptanalysis::hky_fp_tower_fast::RowS;
 
 const NONE: u32 = u32::MAX;
 
@@ -151,6 +154,13 @@ pub struct SymmOptions {
     /// `κ` on the `t` block-0 variables. `true` (upstream's default
     /// `skip_order` 1): `κ` decreasing in the variable index.
     pub skip_order_desc: bool,
+    /// Worker threads for the per-target reductions. `1` is the
+    /// single-threaded engine as it was before 2026-12-26; `0` uses
+    /// rayon's default pool; `n > 1` builds a pool of `n`. The choice must
+    /// not change any output at all, `muladds` included — the targets of
+    /// one `(copy, variable)` go to distinct irreps, so running them
+    /// together reorders no arithmetic.
+    pub threads: usize,
 }
 
 impl Default for SymmOptions {
@@ -161,6 +171,7 @@ impl Default for SymmOptions {
             store: RowStore::Hybrid,
             skip: false,
             skip_order_desc: true,
+            threads: 1,
         }
     }
 }
@@ -540,6 +551,14 @@ impl Reps {
                 targets[h].push((li, ti));
             }
         }
+        // NOTE. `targets[χ]` can name the same irrep twice. The branching
+        // `S_m ↓ S_{m-1}` is multiplicity-free as a sum of irreps, but an
+        // `H`-irrep `χ` of dimension `d > 1` occupies `d` Gelfand-Tsetlin
+        // rows, all tagged with shape `χ`: for `λ = (3,1)` of `S_4`,
+        // removing the box holding 4 leaves `(2,1)`, which has two
+        // standard tableaux. So the parallel path groups the targets by
+        // irrep and gives each group exclusive use of its echelon; it must
+        // not assume one target per irrep.
         Reps { irreps, targets }
     }
 }
@@ -901,6 +920,44 @@ fn row_copies(sp: &Space, ech: &Ech, td: Todo) -> Vec<(usize, Vec<(u32, u32)>)> 
         .collect()
 }
 
+/// Project onto one target `(λ, T)` and reduce it against that block's
+/// echelon. Reads the echelons, mutates only its own scratch, and so may
+/// run beside the other targets of the same item: `Space::build` asserts
+/// that the `λ` of one target list are distinct, which is what makes the
+/// echelons they touch disjoint.
+#[allow(clippy::too_many_arguments)]
+fn reduce_target(
+    sp: &Space,
+    buf: &Buf,
+    e: &Ech,
+    lam2: usize,
+    ti2: usize,
+    cx: &Ctx,
+    acc: &mut [u64],
+) -> (usize, Option<(u32, RowS<u32>)>, u64, Option<u32>) {
+    let row = project(sp, buf, lam2, ti2, sp.p);
+    let Some(&(first, _)) = row.first() else {
+        return (lam2, None, 0, None);
+    };
+    let ncol = sp.col_orbit[lam2].len();
+    let mut from = ncol;
+    for &(c, x) in &row {
+        acc[c as usize] = u64::from(x);
+        from = from.min(c as usize);
+    }
+    let (rem, ma) = e.reduce(cx, &mut acc[..ncol], from);
+    match &rem {
+        // `reduce` returns early at a new pivot, leaving acc[lead..] dirty.
+        Some((lead, _)) => {
+            for x in acc[*lead as usize..ncol].iter_mut() {
+                *x = 0;
+            }
+        }
+        None => debug_assert!(acc[..ncol].iter().all(|&x| x == 0)),
+    }
+    (lam2, rem, ma, Some(first))
+}
+
 pub fn closure_symm(
     ring: &HkyRing,
     gens: &[NfPoly],
@@ -954,6 +1011,23 @@ pub fn closure_symm(
     let mut buf = Buf::new(nmono, sp.orbits.len());
     let widest = (0..nblk).map(|b| sp.col_orbit[b].len()).max().unwrap_or(0);
     let mut racc = vec![0u64; widest];
+    // One accumulator per block, reused across items: each block's
+    // echelon is served by one worker, so one scratch per block suffices.
+    let mut taccs: Vec<Vec<u64>> = (0..nblk).map(|_| vec![0u64; widest]).collect();
+    let pool = match opts.threads {
+        1 => None,
+        0 => Some(
+            rayon::ThreadPoolBuilder::new()
+                .build()
+                .expect("symm: rayon pool"),
+        ),
+        n => Some(
+            rayon::ThreadPoolBuilder::new()
+                .num_threads(n)
+                .build()
+                .expect("symm: rayon pool"),
+        ),
+    };
     let mut queue: Vec<Todo> = Vec::new();
 
     // ── the generators are S_m-invariant: pure trivial component ──
@@ -1049,15 +1123,62 @@ pub fn closure_symm(
                     );
                     continue;
                 }
-                for ti in 0..sp.targets[*ht].len() {
-                    let (lam2, ti2) = sp.targets[*ht][ti];
-                    let row = project(&sp, &buf, lam2, ti2, p);
-                    // Source 1: this projection is itself a `w` of (W). It
+                // The targets of this item are grouped by irrep: each
+                // block's echelon is touched by exactly one worker, which
+                // walks that block's targets in their original order, so
+                // every echelon evolves exactly as it does single-threaded.
+                // The per-target results are merged back in target order,
+                // so the queue and `muladds` come out identical too.
+                let tg = &sp.targets[*ht];
+                let mut merged: Vec<(usize, Option<(u32, u8, u32)>, u64, Option<u32>)> =
+                    {
+                        let work = |(b, e): (usize, &mut Ech), acc: &mut Vec<u64>| {
+                            let mut got = Vec::new();
+                            for (oi, &(lam2, ti2)) in tg.iter().enumerate() {
+                                if lam2 != b {
+                                    continue;
+                                }
+                                let (_, rem, ma, first) =
+                                    reduce_target(&sp, &buf, e, lam2, ti2, &cx, acc);
+                                let ins = rem.map(|(lead, data)| {
+                                    let deg = sp.col_deg[lam2][lead as usize];
+                                    let ri = e.rows.len() as u32;
+                                    e.insert(lead, deg, data);
+                                    (lead, deg, ri)
+                                });
+                                got.push((oi, ins, ma, first));
+                            }
+                            got
+                        };
+                        let chunks: Vec<Vec<_>> = match &pool {
+                            Some(pl) => pl.install(|| {
+                                ech.par_iter_mut()
+                                    .enumerate()
+                                    .zip(taccs.par_iter_mut())
+                                    .map(|(be, acc)| work(be, acc))
+                                    .collect()
+                            }),
+                            None => ech
+                                .iter_mut()
+                                .enumerate()
+                                .zip(taccs.iter_mut())
+                                .map(|(be, acc)| work(be, acc))
+                                .collect(),
+                        };
+                        chunks.into_iter().flatten().collect()
+                    };
+                merged.sort_unstable_by_key(|r| r.0);
+                for (oi, ins, ma, first) in merged {
+                    let lam2 = tg[oi].0;
+                    out.muladds += ma;
+                    // Source 1: the projection is itself a `w` of (W). It
                     // covers its own lead, when that lead sits in degree
                     // `deg(s) + 1` — the degree (G) allows the product to
-                    // reach, and the degree (W) asks of the cover.
+                    // reach, and the degree (W) asks of the cover. Every
+                    // target here carries the same `v`, so the `min` does
+                    // not depend on the order they are taken in.
                     if opts.skip {
-                        if let Some(&(lead, _)) = row.first() {
+                        if let Some(lead) = first {
                             if u32::from(sp.col_deg[lam2][lead as usize])
                                 == u32::from(lead_deg) + 1
                             {
@@ -1071,9 +1192,10 @@ pub fn closure_symm(
                             }
                         }
                     }
-                    insert_row(
-                        &sp, &mut ech[lam2], &cx, lam2, row, &mut racc, &mut queue, &mut out,
-                    );
+                    if let Some((_, _, ri)) = ins {
+                        queue.push(Todo { block: lam2 as u16, row: ri });
+                        out.inserted += 1;
+                    }
                 }
                 buf.clear_buckets();
             }
@@ -1410,6 +1532,46 @@ mod tests {
         }
         assert!(total_served > 0, "no item was ever served: the test is vacuous");
         assert!(total_skipped > 0, "the skip never fired: the test is vacuous");
+    }
+
+    /// Running the targets of an item together must change nothing at
+    /// all. Grouping them by irrep keeps each echelon with one worker and
+    /// in its original order, so the run is not merely equivalent but
+    /// identical: same profile, same per-block ranks, and the same
+    /// `muladds`, `products` and `inserted` counts to the digit. The
+    /// counters are the sharp part — an equivalent closure reached by a
+    /// different route would still match the profile.
+    #[test]
+    fn threads_change_nothing() {
+        for (m, t, c) in [(3usize, 3usize, 5u32), (3, 4, 5), (4, 2, 4), (4, 3, 5)] {
+            let ring = HkyRing::new(P, kummer_rules(t, m), 0);
+            let g = symmetric_gen(&ring, m, t, c);
+            let one = |threads: usize, skip: bool| {
+                closure_symm(
+                    &ring,
+                    std::slice::from_ref(&g),
+                    c,
+                    t,
+                    m,
+                    &SymmOptions { mode: SymmMode::Full, skip, threads, ..Default::default() },
+                )
+            };
+            for skip in [false, true] {
+                let seq = one(1, skip);
+                for threads in [2usize, 4] {
+                    let par = one(threads, skip);
+                    let w = format!("m={m} t={t} c={c} skip={skip} threads={threads}");
+                    assert_eq!(seq.dims, par.dims, "profile {w}");
+                    assert_eq!(seq.contains_one, par.contains_one, "contains_one {w}");
+                    assert_eq!(seq.block_rank, par.block_rank, "block ranks {w}");
+                    assert_eq!(seq.muladds, par.muladds, "muladds {w}");
+                    assert_eq!(seq.products, par.products, "products {w}");
+                    assert_eq!(seq.inserted, par.inserted, "inserted {w}");
+                    assert_eq!(seq.row_bytes, par.row_bytes, "row_bytes {w}");
+                    assert_eq!(seq.skipped_items, par.skipped_items, "skipped {w}");
+                }
+            }
+        }
     }
 
     /// At `m = 3` the generic engine agrees with the frozen `S_3` prototype,

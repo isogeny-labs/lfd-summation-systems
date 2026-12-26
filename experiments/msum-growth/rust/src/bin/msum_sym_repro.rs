@@ -19,7 +19,7 @@
 //!   msum_sym_repro --m M --k K --p P --seed I --D d
 //!                  --engine fast2|sym3|sym3naive|symm|symmnaive [--verify on|off]
 //!                  [--store hybrid|dense|sparse]  (`dense` = the pre-2026-12-26 store)
-//!                  [--skip on|off] [--skip-order desc|asc]
+//!                  [--skip on|off] [--skip-order desc|asc] [--threads N]
 
 use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
@@ -331,6 +331,7 @@ fn main() {
     let mut store = "hybrid".to_string();
     let mut skip = false;
     let mut skip_order_desc = true;
+    let mut threads = 1usize;
     let mut i = 1;
     while i < argv.len() {
         let v = argv.get(i + 1).cloned().unwrap_or_default();
@@ -345,6 +346,7 @@ fn main() {
             "--store" => store = v,
             "--skip" => skip = v == "on",
             "--skip-order" => skip_order_desc = v != "asc",
+            "--threads" => threads = v.parse().unwrap(),
             o => panic!("unknown flag {o}"),
         }
         i += 2;
@@ -518,10 +520,10 @@ fn main() {
                 "dense" => RowStore::Dense,
                 "sparse" => RowStore::Sparse,
                 o => panic!("unknown --store {o}"),
-            }, skip, skip_order_desc });
+            }, skip, skip_order_desc, threads });
             println!(
                 "{engine} m={m} k={k} D={d}: profile={:?} rank={:?} one={} names={:?} dims={:?} \
-                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} row_bytes={} sparse_rows={} dense_rows={} products={} inserted={} muladds={} skipped={} served={} covers={} falls={} verify_nonzero={} {:.1}s",
+                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} row_bytes={} sparse_rows={} dense_rows={} threads={} products={} inserted={} muladds={} skipped={} served={} covers={} falls={} verify_nonzero={} {:.1}s",
                 sm.dims,
                 sm.dims.last().copied(),
                 sm.contains_one,
@@ -534,6 +536,7 @@ fn main() {
                 sm.row_bytes,
                 sm.sparse_rows,
                 sm.dense_rows,
+                threads,
                 sm.products,
                 sm.inserted,
                 sm.muladds,
