@@ -20,13 +20,7 @@
 //!                  --engine fast2|sym3|sym3naive|symm|symmnaive [--verify on|off]
 //!                  [--threads N] [--batch N]   (`symm` only; 0 = ambient pool)
 //!                  [--store hybrid|dense|sparse]  (`dense` = the pre-2026-12-26 store)
-//!                  [--skip on|off] [--skip-order desc|asc|1|0] [--skip-witness 0|1]
-//!                  [--skip-fault 0|6|7|8] [--parreduce on|off]
-//!
-//! The `symm` knobs apply to `--engine symm` only; the other engines ignore
-//! them. `--skip-order` takes main's `desc`/`asc` spelling (PR #720) as well
-//! as this branch's `1`/`0`; `desc` is `1`. `--skip-order-desc` is gone: it
-//! was main's boolean form of the same knob.
+//!                  [--skip on|off] [--skip-order desc|asc] [--threads N]
 
 use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
@@ -340,11 +334,9 @@ fn main() {
     let (mut threads, mut batch) = (0usize, 64usize);
     // `symm` only: the row store (main's PR #720)
     let mut store = "hybrid".to_string();
-    // `symm` only: the lead-cover skip (default off, as in the engine)
-    let (mut skip, mut skip_order, mut skip_fault) = (false, 1u8, 0u8);
-    let mut skip_witness = 1u8;
-    // `symm` only: parallelise the reduction inside a block (round scheme)
-    let mut par_reduce = true;
+    let mut skip = false;
+    let mut skip_order_desc = true;
+    let mut threads = 1usize;
     let mut i = 1;
     while i < argv.len() {
         let v = argv.get(i + 1).cloned().unwrap_or_default();
@@ -360,17 +352,8 @@ fn main() {
             "--batch" => batch = v.parse().unwrap(),
             "--store" => store = v,
             "--skip" => skip = v == "on",
-            // main's `desc`/`asc` spelling and this branch's `1`/`0`
-            "--skip-order" => {
-                skip_order = match v.as_str() {
-                    "desc" => 1,
-                    "asc" => 0,
-                    o => o.parse().expect("--skip-order: desc|asc|1|0"),
-                }
-            }
-            "--skip-fault" => skip_fault = v.parse().unwrap(),
-            "--skip-witness" => skip_witness = v.parse().unwrap(),
-            "--parreduce" => par_reduce = v == "on",
+            "--skip-order" => skip_order_desc = v != "asc",
+            "--threads" => threads = v.parse().unwrap(),
             o => panic!("unknown flag {o}"),
         }
         i += 2;
@@ -539,38 +522,15 @@ fn main() {
         }
         "symm" | "symmnaive" => {
             let mode = if engine == "symmnaive" { SymmMode::NaiveTrivial } else { SymmMode::Full };
-            let sm = closure_symm(
-                &ring,
-                &[g],
-                d,
-                k,
-                m,
-                &SymmOptions {
-                    mode,
-                    verify,
-                    store: match store.as_str() {
-                        "hybrid" => RowStore::Hybrid,
-                        "dense" => RowStore::Dense,
-                        "sparse" => RowStore::Sparse,
-                        o => panic!("unknown --store {o}"),
-                    },
-                    threads,
-                    batch,
-                    skip,
-                    skip_order,
-                    skip_witness,
-                    skip_fault,
-                    par_reduce,
-                },
-            );
-            // `served` is `queued_items - skipped_items`: main's
-            // `served_items` counter went in the reconciliation.
+            let sm = closure_symm(&ring, &[g], d, k, m, &SymmOptions { mode, verify, store: match store.as_str() {
+                "hybrid" => RowStore::Hybrid,
+                "dense" => RowStore::Dense,
+                "sparse" => RowStore::Sparse,
+                o => panic!("unknown --store {o}"),
+            }, skip, skip_order_desc, threads });
             println!(
                 "{engine} m={m} k={k} D={d}: profile={:?} rank={:?} one={} names={:?} dims={:?} \
-                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} row_bytes={} sparse_rows={} dense_rows={} \
-                 products={} inserted={} muladds={} skipped={} served={} covers={} falls={} verify_nonzero={} \
-                 threads={} batches={} skip={} queued_items={} skipped_items={} covered_cols={} witness_products={} witness_ms={:.0} \
-                 par_reduce={} rounds={} requeued={} requeue_muladds={} {:.1}s",
+                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} row_bytes={} sparse_rows={} dense_rows={} threads={} products={} inserted={} muladds={} skipped={} served={} covers={} falls={} verify_nonzero={} {:.1}s",
                 sm.dims,
                 sm.dims.last().copied(),
                 sm.contains_one,
@@ -583,6 +543,7 @@ fn main() {
                 sm.row_bytes,
                 sm.sparse_rows,
                 sm.dense_rows,
+                threads,
                 sm.products,
                 sm.inserted,
                 sm.muladds,
