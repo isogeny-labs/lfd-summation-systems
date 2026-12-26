@@ -170,3 +170,38 @@ the dense branch; that was changed back in the reconciliation, which is why
 §4 reproduces at all. See
 `second-engine/records/hky_engine_symm_skip_20261226/README.md` §6.3. No
 number above was edited.
+
+## 8. Wall clock after the merge: this branch against `origin/main`
+
+§5 compared two binaries that both stored rows dense and is not re-run here.
+What follows is a different comparison, taken after the merge by a second
+author: the merged branch (`f3ffb5a0`: hybrid store, batched parallel loop,
+round scheme) against `origin/main` (`5060fecc`: hybrid store, serial loop,
+no round scheme), both at their own defaults, `--store hybrid --skip off`,
+the merged branch at `--threads 4`. Interleaved on the same shared 4 vCPU
+container, every individual run:
+
+| cell | `origin/main` (s) | merged branch (s) | ratio of medians |
+|:--|--:|--:|--:|
+| `m 3 k 5 D 7` | 190.8, 190.8 | 34.4, 33.9 | **5.6x** |
+| `m 3 k 6 D 7` | 86.9, 88.7 | 23.4, 22.9 | **3.8x** |
+
+Two things these numbers do **not** say.
+
+* They are not a measurement of the round scheme alone. The merged branch
+  differs from `origin/main` in the batched parallel loop, the round scheme
+  and the restored dense `muladds` accounting at once; §5 is the isolated
+  comparison, and it is dense-store only.
+* The hybrid store is not uniformly faster than the dense one. At
+  `m 3 k 5 D 7` the merged branch runs 34 s on `--store hybrid` against 23 s
+  on `--store dense` at four threads, while storing 79.8 MB of rows against
+  89.6 MB: the sparse scatter costs more per eliminated column than the dense
+  `axpy` saves. At `m 3 k 6 D 7` it wins on both, 23 s against 26 s and
+  357 MB against 525 MB. Which store is right is therefore a per-cell
+  question, not a default to settle once.
+
+Peak RSS, same runs: `m 3 k 5 D 7` 88 MB on `origin/main` against 137-139 MB
+merged; `m 3 k 6 D 7` 415 MB against 431-432 MB. The batch is what costs it.
+That gap is small here and is **not** extrapolated to the four-summand target
+cell, where the ceiling binds; sizing it there is separate work and has not
+been done.
