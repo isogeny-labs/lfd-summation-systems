@@ -36,7 +36,9 @@ use crypto_lib::cryptanalysis::hky_fp_tower::{HkyLimits, HkyRing, NfPoly};
 use crypto_lib::cryptanalysis::hky_fp_tower_fast::swap_first_two_blocks;
 use crypto_lib::cryptanalysis::hky_fp_tower_fast2::{closure_fast2, Fast2Options};
 use crypto_lib::cryptanalysis::hky_fp_tower_sym3::{closure_sym3, Sym3Mode, Sym3Options};
-use crypto_lib::cryptanalysis::hky_fp_tower_symm::{RowStore, closure_symm, SymmMode, SymmOptions};
+use crypto_lib::cryptanalysis::hky_fp_tower_symm::{
+    RowStore, closure_symm, symm_space_census, SymmMode, SymmOptions,
+};
 use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 use sha2::{Digest, Sha256};
@@ -345,6 +347,9 @@ fn main() {
     let mut skip_witness = 1u8;
     // `symm` only: parallelise the reduction inside a block (round scheme)
     let mut par_reduce = true;
+    // `symm` only: print the cell's column structure and stop, running no
+    // closure. For cells whose closure cannot be run at all.
+    let mut space_only = false;
     let mut i = 1;
     while i < argv.len() {
         let v = argv.get(i + 1).cloned().unwrap_or_default();
@@ -371,6 +376,7 @@ fn main() {
             "--skip-fault" => skip_fault = v.parse().unwrap(),
             "--skip-witness" => skip_witness = v.parse().unwrap(),
             "--parreduce" => par_reduce = v == "on",
+            "--space-only" => space_only = v == "on",
             o => panic!("unknown flag {o}"),
         }
         i += 2;
@@ -538,6 +544,27 @@ fn main() {
             );
         }
         "symm" | "symmnaive" => {
+            if space_only {
+                let cen = symm_space_census(&ring, d, k, m);
+                let total_rows: u64 = cen.block_cols.iter().sum();
+                println!(
+                    "census m={m} k={k} D={d}: cols={} names={:?} dims={:?} block_cols={:?} \
+                     sum_block_cols={} cols_by_deg={:?} {:.1}s",
+                    cen.cols,
+                    cen.block_name,
+                    cen.block_dim,
+                    cen.block_cols,
+                    total_rows,
+                    cen.cols_by_deg,
+                    started.elapsed().as_secs_f64()
+                );
+                eprintln!(
+                    "wall {:.1}s maxrss {:?} MB",
+                    started.elapsed().as_secs_f64(),
+                    status_kb("VmHWM:").map(|kb| kb / 1024)
+                );
+                return;
+            }
             let mode = if engine == "symmnaive" { SymmMode::NaiveTrivial } else { SymmMode::Full };
             let sm = closure_symm(
                 &ring,
@@ -570,7 +597,8 @@ fn main() {
                  block_cols={:?} block_rank={:?} row_words={} row_nnz={} row_bytes={} sparse_rows={} dense_rows={} \
                  products={} inserted={} muladds={} skipped={} served={} covers={} falls={} verify_nonzero={} \
                  threads={} batches={} skip={} queued_items={} skipped_items={} covered_cols={} witness_products={} witness_ms={:.0} \
-                 par_reduce={} rounds={} requeued={} requeue_muladds={} {:.1}s",
+                 par_reduce={} rounds={} requeued={} requeue_muladds={} \
+                 copies_bytes_peak={} formed_bytes_peak={} pending_bytes_peak={} {:.1}s",
                 sm.dims,
                 sm.dims.last().copied(),
                 sm.contains_one,
@@ -603,6 +631,9 @@ fn main() {
                 sm.rounds,
                 sm.requeued,
                 sm.requeue_muladds,
+                sm.copies_bytes_peak,
+                sm.formed_bytes_peak,
+                sm.pending_bytes_peak,
                 tc.elapsed().as_secs_f64()
             );
         }
