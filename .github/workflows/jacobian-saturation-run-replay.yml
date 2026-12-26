@@ -1,0 +1,50 @@
+name: Jacobian saturation grammar exact replay
+on:
+  push:
+    branches:
+      - research/jacobian-moment-offset-20261220
+    paths:
+      - '.github/workflows/jacobian-saturation-run-replay.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Bounded deterministic exact replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-saturation-run"
+          mkdir -p "$out"
+          src=docs/session-logs/2026-12-20-jacobian-saturation-run-replay.rs
+          git rev-parse HEAD > "$out/head.txt"
+          test "$(git hash-object "$src")" = 86280f76a770f1f963f190d0774225865fdac451
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-saturation-run-grammar.md)" = 63807cea78d655222972f6db32a7b3ce7e46f1b3
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-minimum-multiplier-propagation.md)" = d8b8878bb617d6c4f99560bb7dc9755faedfdf37
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-full-odd-shell-receipt.md)" = 9ba92d73e242e49d6aab5ff6229b514b28ee78ae
+          sha256sum "$src" docs/session-logs/2026-12-20-jacobian-saturation-run-grammar.md docs/session-logs/2026-12-20-jacobian-minimum-multiplier-propagation.md docs/session-logs/2026-12-20-jacobian-full-odd-shell-receipt.md > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          status=0
+          (ulimit -v 524288; timeout 90s rustc +1.85.1 --edition=2021 --test -O "$src" -o "$RUNNER_TEMP/grammar-check") > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$RUNNER_TEMP/grammar-check" > "$out/binary.sha256"
+          status=0
+          (ulimit -v 524288; timeout 90s "$RUNNER_TEMP/grammar-check" --test-threads=1 --nocapture) > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          test "$status" = 0
+          grep -F '2 passed; 0 failed; 0 ignored' "$out/run.log"
+          sha256sum -c "$out/inputs.sha256"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-saturation-run-replay
+          path: ${{ runner.temp }}/jacobian-saturation-run/

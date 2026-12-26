@@ -1,0 +1,53 @@
+name: Jacobian unsaturated histogram exact intersection
+on:
+  push:
+    branches:
+      - research/jacobian-moment-offset-20261220
+    paths:
+      - '.github/workflows/jacobian-unsaturated-histogram.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Pin Rust
+        run: rustup toolchain install 1.85.1 --profile minimal --no-self-update
+      - name: Bounded deterministic exact intersection
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jacobian-unsaturated-histogram"
+          mkdir -p "$out"
+          src=docs/session-logs/2026-12-20-jacobian-unsaturated-histogram.rs
+          git rev-parse HEAD > "$out/head.txt"
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-unsaturated-histogram.rs)" = 54124b1e4b051831db33df743f543531a58a8860
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-newton-energy-coverage.rs)" = 5e6a66972ce972d1a6e7d9202920cc6b6b8b25d8
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-joint-energy-coverage.rs)" = 9f69ecc1559d4d167b7fd10017fe1504e23db2cf
+          test "$(git hash-object docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt)" = 8cc993ce2c351463618fc3d8b29c4f59a0851bdd
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-saturation-run-replay-receipt.md)" = 26d68cf76b4c90e624fa0330b8e6aa363498e278
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-full-odd-shell-receipt.md)" = 9ba92d73e242e49d6aab5ff6229b514b28ee78ae
+          test "$(git hash-object docs/session-logs/2026-12-20-jacobian-focused-moment-cap-receipt.md)" = 6653a5d2d82a5d0a72c1068ea21217d6841717e8
+          sha256sum docs/session-logs/2026-12-20-jacobian-unsaturated-histogram.rs docs/session-logs/2026-12-20-jacobian-newton-energy-coverage.rs docs/session-logs/2026-12-20-jacobian-joint-energy-coverage.rs docs/session-logs/2026-12-18-jacobian-discriminant-coverage.txt docs/session-logs/2026-12-20-jacobian-saturation-run-replay-receipt.md docs/session-logs/2026-12-20-jacobian-full-odd-shell-receipt.md docs/session-logs/2026-12-20-jacobian-focused-moment-cap-receipt.md > "$out/inputs.sha256"
+          rustc +1.85.1 --version --verbose > "$out/toolchain.txt"
+          status=0
+          (ulimit -v 524288; timeout 90s rustc +1.85.1 --edition=2021 --test -O "$src" -o "$RUNNER_TEMP/histogram-check") > "$out/build.log" 2>&1 || status=$?
+          echo "$status" > "$out/build.status"
+          cat "$out/build.log"
+          test "$status" = 0
+          sha256sum "$RUNNER_TEMP/histogram-check" > "$out/binary.sha256"
+          status=0
+          (ulimit -v 524288; timeout 90s "$RUNNER_TEMP/histogram-check" --test-threads=1 --nocapture unsaturated_) > "$out/run.log" 2>&1 || status=$?
+          echo "$status" > "$out/run.status"
+          cat "$out/run.log"
+          test "$status" = 0
+          grep -F '2 passed; 0 failed; 0 ignored' "$out/run.log"
+          sha256sum -c "$out/inputs.sha256"
+      - name: Preserve evidence including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jacobian-unsaturated-histogram
+          path: ${{ runner.temp }}/jacobian-unsaturated-histogram/

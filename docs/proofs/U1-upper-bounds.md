@@ -20,8 +20,9 @@ data), **conjecture**. Scripts and outputs: `experiments/ic-bounds-upper/`.
 | C1 | LFD(k) = ⌊(k+14)/4⌋ for generic systems: equivalent, for unit ideals, to 1 ∈ V_D(4D−11) and 1 ∉ V_D(4D−10) for every D ≥ 4. No inductive mechanism was found; the candidates tested are listed in Section 5. | **conjecture** |
 
 What failed or is not claimed: no bound with slope below 1 is proved; no derivation of the
-slope 1/4 is given (Section 6 explains what the dimension counts do and do not show); the m ≥ 3
-analogue of T1 is only sketched (Remark 2.9).
+slope 1/4 is given (Section 6 explains what the dimension counts do and do not show). The m ≥ 3
+analogue of Theorem 1, once only sketched here, is now proved in the paper's Appendix
+`app:selectorm` (Remark 2.9).
 
 ---
 
@@ -278,14 +279,37 @@ So the selector method gives slope exactly 1, as in the binary case. The exact v
 
 ### 2.9 Remark: more summands
 
-For m summands the same construction with the selector Π_{i<m} e_{α_i} (weight (m−1)k) and a
-univariate lemma for fibre polynomials of degree ≤ 2^{m−1} in x_m would give
-LFD ≤ (m−1)k + c_m with c_m depending only on m, against the kernel bound mk + 1. This is **not
-proved here**: it needs (i) the analogue of Lemma 2.2 (no fibre polynomial S_{m+1}(α₁,…,α_{m−1},X,t)
-vanishes identically; where one does, the fibre is all of H and the section needs weight mk), and
-(ii) the univariate lemma for degree 2^{m−1}, whose budget is about 2(m−1) because the remainder
-basis 1, X, …, X^{2^{m−1}−1} has weight up to m−1. For m = 3 the exact data (LFD = 7 at k = 3, 4, 5,
-`experiments/ic-bounds-m3/`, and LFD = 7 at k = 2 on 105 systems) forces c_3 ≥ 3.
+For m summands the same construction with the selector Π_{i<m} e_{α_i} (weight (m−1)k) gives
+
+    LFD ≤ (m−1)k + min(k, m−1) + 1
+
+against the kernel bound mk + 1. This is now **proved in full** in the paper's Appendix "Proof of the
+selector bound for every number of summands" (`paper/curve-lfd-bounds.tex`, `app:selectorm`,
+Theorem `thm:selectorm`), without any hypothesis beyond nonsingularity. The two gaps named in earlier
+versions of this remark are closed there:
+
+(i) *no fibre polynomial S_{m+1}(α₁,…,α_{m−1},X,t) vanishes identically*: an induction on m through the
+resultant recursion S_n = Res_Y(S_{n−1}(x₁..x_{n−2},Y), S_3(x_{n−1},x_n,Y)). A specialized resultant is
+±(X−t)^{2(a−a′)} c² Π_i S_3(X,t,ρ_i) over the roots ρ_i of the shorter summation polynomial, and each
+factor is nonzero by Lemma 2.2 (over the algebraic closure). The same induction gives degree ≤ 2^{n−2}
+in each variable.
+
+(ii) *the univariate lemma for degree 2^{m−1}*: the one-block lemma says that a chain system whose
+generator has **ordinary** degree ≤ 2^d (1 ≤ d ≤ k) has LFD ≤ d+1, by the recursion of Lemma 2.3 on the
+rows w_j(h) = h·u_j − [h X^{2^j}]_q at every level j; the only exponent below 2^d of weight d is 2^d − 1
+and one extra shift handles it. So c_m = m with d = m−1 ≤ k (not 2(m−1) as guessed above): the
+remainder basis 1, X, …, X^{2^{m−1}−1} has weight ≤ m−1 and each correction costs one more degree. The
+hypothesis is on the ordinary degree: over F_17, k = 4, the generator 1 + X + X^4 has chain weight 1 and
+LFD 3 (`experiments/selector-msummands/check_univariate_general.py`).
+
+A third change is needed for m ≥ 3: Lemma 1.1 (wt(a) + wt(w) ≤ D) is too weak for E_α·g, whose formal
+weight (m−1)k + m(m−1) exceeds the budget. The selector is applied one chain variable at a time, and a
+block-capped product rule (block weight never exceeds k) keeps every intermediate row within
+(m−1)k + (m−1) = D − 1.
+
+For m = 3 the bound is 2k + 3 (9, 11, 13 at k = 3, 4, 5) against the exact value 7 at those depths.
+The proof is executed with an enforced budget by `experiments/selector-msummands/execute_proof.py`
+(the m-summand analogue of Section 2.6).
 
 ---
 

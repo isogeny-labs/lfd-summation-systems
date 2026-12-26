@@ -12,14 +12,60 @@ kernel-checked `k+2` of `thm:selector`; for `k <= m-1` it is the chain
 bound `mk+1`; for `k >= m` it is smaller by `k+1-m`.
 
 The proof selects on the first `m-1` blocks and interpolates on one fibre
-in the last. Two of its steps are checked here rather than proved.
+in the last. It is now **written out in full** in the paper's Appendix
+"Proof of the selector bound for every number of summands"
+(`app:selectorm`); the theorem has no hypothesis beyond nonsingularity of
+the curve. The two steps that this directory once only checked are lemmas
+there: the fibre polynomials never vanish identically (an induction through
+the resultant recursion, Lemma `lem:fibrem`), and the one-block statement
+holds for generators of **ordinary** degree at most `2^d` (Lemma
+`lem:oneblock`). The scripts below remain as independent checks of the
+proof's inputs and of the proof itself.
+
+## `execute_proof.py` -> `execute_proof.txt`
+
+Executes the proof with an enforced degree budget, in the manner of the
+two-summand check `experiments/ic-bounds-upper/selector_bound_check.py`. A
+row can only be created by the three operations the closure allows (the
+generator at budget `D >= wt(g)`, a linear combination at one budget, the
+product of a row of weight `<= D-1` with one chain variable), and every
+creation asserts its budget. For every `alpha` in `mu^(m-1)`: `E_alpha g`
+is built one chain variable at a time and compared with
+`qbar_alpha E_alpha`; the fibre polynomial is checked to be nonzero of
+degree `<= 2^(m-1)`; every row `w_j(h) E_alpha` of the one-block recursion
+is built by the two identities of the proof and compared with its defining
+value; the level-`k` rows are solved for the multiples of
+`z_alpha = gcd(q_alpha, X^N - 1)`; the corrections (a), (b), (C1), (C2) are
+built; and the row `w - pi(w)` of the final induction is built for
+**every** monomial `w` of the group algebra and compared with `w - pi(w)`
+for a projector `pi` computed from the roots of the fibre polynomials and
+checked to agree with the identity on the zero set. Instances: `m = 2`
+(`k = 2..7`, including `t` in `mu` and a coset base), `m = 3` (`k = 3, 4, 5`,
+including `t` in `mu` and a coset base) and `m = 4` (`k = 4`), over
+`p = 97, 193, 257`. All pass; the largest weight of any row multiplied by a
+variable is `D - 1` within the budget `D`, as the proof requires. Rows
+supported on one fibre are kept as `b (x) E_alpha` with `b` in the block-`m`
+algebra; their weight is `wt(b) + wt(E_alpha)`, and `wt(E_alpha) = (m-1)k`
+is measured directly for every `alpha`.
+
+## `check_univariate_general.py` -> `univariate-general.txt`
+
+Measures the one-block lemma at `k = 7` over `p = 257`: for every
+`d <= 6`, random generators of ordinary degree exactly `2^d` and below with
+prescribed numbers of roots in `mu_128` have exact `LFD <= d+1` in all 87
+cases, with equality in all 27 cases of degree exactly `2^d`. Part B shows
+that the chain weight alone does not bound the LFD: of 48 random generators
+of chain weight `<= d` and ordinary degree above `2^d`, 22 exceed `d+1`,
+by up to 3. Part C verifies the example of the paper's remark: over `F_17`
+with `k = 4`, `q = 1 + X + X^4` has chain weight 1, one root in `mu_16`, and
+LFD 3.
 
 ## `check_fibres.py` -> `fibres.txt`
 
 The argument needs, for every `alpha` in `mu_{2^k}^(m-1)`, that the fibre
 `g(alpha, .)` is **not identically zero** and has at most `2^(m-1)` roots
-in `mu_{2^k}`. At `m = 2` this follows from the discriminant identity in
-the proof of `thm:selector`; beyond that it is a hypothesis of the theorem.
+in `mu_{2^k}`. This is now Lemma `lem:fibrem` of the paper; the script is
+an independent check of it on the grid.
 
 Run over 36 instances (`m = 2..6`, `k = 2..5`, `p = 97, 193, 7681`, planted
 and random targets): **no fibre is identically zero in any instance**, and
@@ -29,23 +75,31 @@ inspects each fibre directly; it does not use the closure.
 
 ## `check_univariate.py` -> `univariate.txt`
 
-The argument closes each fibre with the one-block statement: a chain system
-of depth `k` whose generator has chain degree `d` has `LFD <= d+1`.
+The earlier one-block measurement: at `k = 8` over `p = 65537`, random
+generators of ordinary degree 1 to 8 with no root in the subgroup have
+`LFD = d+1` exactly, where `d` is the largest popcount of an exponent
+below the ordinary degree. It is superseded by
+`check_univariate_general.py`, which also covers roots in the subgroup and
+the weight-alone counterexamples, and is kept for the record.
 
-Run at `k = 8` over `p = 65537` on random generators of ordinary degree 1
-to 8 with no root in the subgroup (so the ideal is the unit ideal and the
-LFD is the least `D` with `1` in `V_D`): `LFD = d+1` in every case, so the
-statement holds and is tight. Here `d` is the largest popcount of an
-exponent below the ordinary degree, which equals `floor(log2(D+1))`.
+## Lean status
 
-## What is not established here
+Theorem `thm:selectorm` is kernel-checked in full. The reduction is
+`formal/ICFallDegrees/SelectorMBlock.lean` (with `SelectorLift.lean`,
+`SelectorOneBlock.lean`, `SelectorWeights.lean` and
+`ChainMonomialDegree.lean`): for every generator with exponents at most
+`2^d` whose fibres are nonzero, `LFD <= (m-1)k + d + 1`. The fibre lemma
+(exponent bound `2^(m-1)` and nonzero fibres for the summation polynomial
+itself) is `SummationPolynomial.lean`, with the Sylvester determinant of
+`SylvesterDet.lean` in place of the resultant; `Summation.selector_lfd_bound`
+is the theorem with no hypothesis beyond nonsingularity and a primitive
+`2^k`-th root of unity, and `SelectorCoset.lean` carries it to every coset
+factor base `x_i = c_i u_i` (`Coset.selector_coset_lfd_bound`; at `m = 2`
+the coset claim of `thm:selector`). The scripts here remain as independent
+numerical checks of the same statements.
 
-The degree `2^(m-1)` of `S_{m+1}` in each variable is used by the proof and
-is the same written step that `thm:allm` leaves outside the Lean kernel for
-`m >= 4`. The bound itself is not formalized; see "Future directions" in
-the manuscript.
-
-Both scripts are deterministic (fixed seeds) and take under a minute each.
+All scripts are deterministic (fixed seeds). `execute_proof.py` takes a few
+minutes (the `m = 4` instances dominate); the others take under a minute.
 Run them from the repository root.
 
 ## Seven summands: attempted, not feasible here
@@ -81,8 +135,9 @@ identically zero in any of them**, and the largest root count is 4 against
 bounds `2^(m-1)` of 4 and 8. Singular `(a,b)` are skipped, being outside
 the theorem's hypotheses.
 
-This does not prove the hypothesis. It does mean the obvious degeneracies
-are not counterexamples, which random instances alone would not have shown.
+The hypothesis is now proved (Lemma `lem:fibrem`); these cases remain as
+checks on the degenerate loci, which random instances alone would not have
+covered.
 
 ### Does the faster engine change this?
 
