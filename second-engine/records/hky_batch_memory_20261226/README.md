@@ -82,15 +82,24 @@ payload, at `--threads 4 --skip off --store hybrid`:
 | `m 3 k 5 D 7` | 7.49 | 0.78 | 1.50 |
 | `m 3 k 6 D 7` | 8.98 | **0.12** | 2.24 |
 | `m 4 k 3 D 13` | 7.05 | 1.36 | 1.69 |
-| `m 4 k 4 D 13` | 9.55 | 1.20 | 0.95 |
+| `m 4 k 4 D 13`, batch 64 | 9.55 | 1.20 | 0.95 |
+| `m 4 k 4 D 13`, batch 256 | 9.55 | 1.13 | 1.22 |
 
 The middle column exceeds 1 because a product projects into several targets
 per block, not because a row is more than dense. `m 3 k 6 D 7` is an order of
 magnitude below the rest: it is the one cell that does not saturate, its
 products land in a thin degree band, and its projections are nearly empty.
 **That cell is why this section is a band and not a number.** The two
-four-summand cells, which are the target's shape, agree closely: 1.36 and
-1.20, with 7.05 and 9.55 products per item.
+four-summand cells, which are the target's shape, agree closely: 1.36, 1.20 and
+1.13, with 7.05 and 9.55 products per item.
+
+`m 4 k 4 D 13` was run at two batch sizes as a held-out check of the band
+before it was applied to the target. Its payload per item is 2.51 MB at
+batch 64 and 2.36 MB at batch 256 — flat, as the model assumes — and its
+RSS/payload factors, 0.95 and 1.22, both fall inside the 0.95 to 1.69 band
+taken from the other cells. Peak RSS 538 MB and 1122 MB; `row_bytes`
+364.23 MB both times, so raising the batch sixteenfold moved the stored
+echelon by 912 bytes and the peak by 584 MB.
 
 ## 4. The projection
 
