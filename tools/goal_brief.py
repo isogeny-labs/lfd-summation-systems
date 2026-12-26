@@ -198,60 +198,186 @@ def open_threads(path: Path) -> list[tuple[str, list[str]]]:
     return out
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--entries", type=int, default=6,
-                    help="most recent entries with open threads to show (default 6)")
-    ap.add_argument("--max-lines", type=int, default=120,
-                    help="cap on printed lines, to keep session context small (default 120)")
-    ap.add_argument("--hook-json", action="store_true",
-                    help="emit SessionStart hookSpecificOutput JSON (Codex hooks)")
-    args = ap.parse_args()
+# --- rendering ---------------------------------------------------------
+# Every block below is a list of single lines, never a block of text with
+# embedded newlines: --max-lines counts list elements, so one multi-line
+# string would count as one line and the cap would not bind.
 
-    root = repo_root()
-    lines: list[str] = ["# Goal brief (tools/goal_brief.py)", ""]
+UNCHECKED = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+\[ \]")
+COMPLETED = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+\[[xX]\]")
 
+PROTOCOL = [
+    "## Protocol",
+    "This brief is offline context. It does not establish that a task is free:",
+    "run `python3 tools/goal_tasks.py next` for live claims and open PRs.",
+    "Work the first unchecked item in docs/ACTIVE.md; if there is none, pick the",
+    "most recent open thread in docs/session-logs/ (shown above where the",
+    "budget allowed) that is not owned by another live session.",
+    "State the choice in one line. First step, before any other work: add or mark",
+    "the task's line in docs/ACTIVE.md, commit it alone, push, and open a draft PR",
+    "named after the task, with `<!-- goal-task:<id> -->` in its body.",
+    "Then claim it: `python3 tools/goal_tasks.py claim <id> --pr <n>`. Only",
+    "`claimed` or `resume` permits starting the work; if the claim is lost, pick",
+    "another task. Do not retitle a claimed line: the id is a hash of the title.",
+    "Mark the PR ready when done, then `python3 tools/goal_tasks.py release <id>`.",
+    "(AGENTS.md, \"First step of every task\".)",
+]
+
+
+def fit(head: list[str], body: list[str], limit: int | None, note) -> list[str]:
+    """Head first, then as much of body as fits; `note` labels what was cut.
+
+    The head (a section title and its summary) survives whole or not at all,
+    and the body is cut from the tail, because both files this brief renders
+    put the most relevant lines first. `note(dropped)` returns the one line
+    that replaces everything dropped, so the result never exceeds `limit`.
+    """
+    if limit is None:
+        return head + body
+    if limit <= 0:
+        return []
+    if len(head) >= limit:
+        return head[:limit]
+    room = limit - len(head)
+    if len(body) <= room:
+        return head + body
+    kept = body[:room - 1]
+    return head + kept + [note(body[len(kept):])]
+
+
+def active_section(root: Path) -> tuple[list[str], list[str], int, int]:
+    """(head, body, unchecked, completed) for the docs/ACTIVE.md block."""
     active = root / "docs" / "ACTIVE.md"
-    if active.is_file():
-        text = active.read_text(encoding="utf-8", errors="replace")
-        # Skip the file's preamble; the brief needs only the goal and items.
-        i = text.find("## Current goal")
-        text = (text[i:] if i >= 0 else text).strip()
-        lines += ["## Pinned goal and active items (docs/ACTIVE.md)", "", text, ""]
-    else:
-        lines += ["No docs/ACTIVE.md: no pinned goal; falling back to open threads.", ""]
+    if not active.is_file():
+        return ["No docs/ACTIVE.md: no pinned goal; falling back to open threads.",
+                ""], [], 0, 0
+    text = active.read_text(encoding="utf-8", errors="replace")
+    # Skip the file's preamble; the brief needs only the goal and items.
+    i = text.find("## Current goal")
+    body = (text[i:] if i >= 0 else text).strip().splitlines()
+    pending = sum(1 for line in body if UNCHECKED.match(line))
+    done = sum(1 for line in body if COMPLETED.match(line))
+    head = ["## Pinned goal and active items (docs/ACTIVE.md)", ""]
+    if pending or done:
+        head += [f"({pending} unchecked, {done} ticked; newest first, so the first"
+                 " unchecked item below is the next one.)", ""]
+    return head, body + [""], pending, done
 
+
+def threads_section(root: Path, entries: int) -> tuple[list[str], list[str], int]:
+    """(head, body, entries found) for the open-threads block."""
     by_date = dated_logs(root / "docs" / "session-logs")
     found: list[tuple[str, list[str]]] = []
     for date in sorted(by_date)[-2:]:  # oldest first, so the list tail is newest
         for f in by_date[date]:
             found += open_threads(f)
-    recent = found[-args.entries:] if len(found) > args.entries else found
-    if recent:
-        dates = ", ".join(sorted(by_date, reverse=True)[:2])
-        lines += [f"## Open threads from the newest session logs ({dates})", ""]
-        for title, body in reversed(recent):
-            lines += [f"### {title}", *body, ""]
-    else:
-        lines += ["No open threads found in docs/session-logs/.", ""]
+    if not found:
+        return ["No open threads found in docs/session-logs/.", ""], [], 0
+    recent = found[-entries:] if len(found) > entries else found
+    dates = ", ".join(sorted(by_date, reverse=True)[:2])
+    head = [f"## Open threads from the newest session logs ({dates})", ""]
+    body: list[str] = []
+    for title, lines in reversed(recent):
+        body += [f"### {title}", *lines, ""]
+    return head, body, len(found)
 
-    lines += [
-        "## Protocol",
-        "This brief is offline context. It does not establish that a task is free:",
-        "run `python3 tools/goal_tasks.py next` for live claims and open PRs.",
-        "Work the first unchecked item in docs/ACTIVE.md; if there is none, pick the",
-        "open thread above that is most recent and not owned by another live session.",
-        "State the choice in one line. First step, before any other work: add or mark",
-        "the task's line in docs/ACTIVE.md, commit it alone, push, and open a draft PR",
-        "named after the task, with `<!-- goal-task:<id> -->` in its body.",
-        "Then claim it: `python3 tools/goal_tasks.py claim <id> --pr <n>`. Only",
-        "`claimed` or `resume` permits starting the work; if the claim is lost, pick",
-        "another task. Do not retitle a claimed line: the id is a hash of the title.",
-        "Mark the PR ready when done, then `python3 tools/goal_tasks.py release <id>`.",
-        "(AGENTS.md, \"First step of every task\".)",
-    ]
-    if len(lines) > args.max_lines:
-        lines = lines[: args.max_lines - 1] + [f"... (truncated at {args.max_lines} lines; rerun with --max-lines)"]
+
+def plural(n: int, one: str, many: str) -> str:
+    return f"{n} {one if n == 1 else many}"
+
+
+def active_note(dropped: list[str]) -> str:
+    pending = sum(1 for line in dropped if UNCHECKED.match(line))
+    return (f"... DROPPED: {plural(len(dropped), 'further line', 'further lines')}"
+            f" of docs/ACTIVE.md, holding {plural(pending, 'unchecked item', 'unchecked items')},"
+            " not shown. Read docs/ACTIVE.md for the whole queue, or rerun with"
+            " --max-lines 0 --max-chars 0.")
+
+
+def thread_note(dropped: list[str]) -> str:
+    entries = sum(1 for line in dropped if line.startswith("### "))
+    return (f"... DROPPED: {plural(len(dropped), 'further line', 'further lines')}"
+            f" of open threads ({plural(entries, 'entry', 'entries')}) not shown;"
+            " rerun with --max-lines 0 --max-chars 0.")
+
+
+def thread_status(found: int, shown: int) -> str:
+    if not found:
+        return "Open threads: none in docs/session-logs/."
+    if shown >= found:
+        return f"Open threads: all {plural(found, 'recent entry', 'recent entries')} shown above."
+    return (f"Open threads: {shown} of {plural(found, 'recent entry', 'recent entries')}"
+            " shown above; read docs/session-logs/, or rerun with"
+            " --max-lines 0 --max-chars 0.")
+
+
+def size(lines: list[str]) -> int:
+    return sum(map(len, lines)) + max(len(lines) - 1, 0)
+
+
+def render(header, a_head, a_body, pending, t_head, t_body, found, room):
+    """Assemble the brief with `room` lines for the two variable sections.
+
+    The protocol, and the line saying what was left out, are what a session
+    needs in order to act on a truncated brief, so they are budgeted first
+    and printed whole. The queue is next: by AGENTS.md a session takes the
+    first unchecked item in docs/ACTIVE.md, and only falls back to the open
+    threads when there is none, so the threads get what the queue leaves.
+    """
+    if room is None or pending:
+        active = fit(a_head, a_body, room, active_note)
+        threads = fit(t_head, t_body, None if room is None else room - len(active),
+                      thread_note)
+    else:
+        threads = fit(t_head, t_body, room, thread_note)
+        active = fit(a_head, a_body, room - len(threads), active_note)
+    shown = sum(1 for line in threads if line.startswith("### "))
+    return header + active + threads + [thread_status(found, shown), ""] + PROTOCOL
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--entries", type=int, default=6,
+                    help="most recent entries with open threads to show (default 6)")
+    ap.add_argument("--max-lines", type=int, default=120,
+                    help="cap on printed lines, to keep session context small "
+                         "(default 120; 0 or less removes this cap)")
+    ap.add_argument("--max-chars", type=int, default=24000,
+                    help="cap on printed characters (default 24000; 0 or less "
+                         "removes it). A queue line here averages several "
+                         "hundred characters, so the line cap alone does not "
+                         "bound how much context the brief costs.")
+    ap.add_argument("--hook-json", action="store_true",
+                    help="emit SessionStart hookSpecificOutput JSON (Codex hooks)")
+    args = ap.parse_args()
+
+    root = repo_root()
+    header = ["# Goal brief (tools/goal_brief.py)", ""]
+    a_head, a_body, pending, _done = active_section(root)
+    t_head, t_body, found = threads_section(root, args.entries)
+
+    cap = args.max_lines
+    parts = (header, a_head, a_body, pending, t_head, t_body, found)
+    full = len(a_head) + len(a_body) + len(t_head) + len(t_body)
+    room = max(cap - len(header) - len(PROTOCOL) - 2, 0) if cap > 0 else full
+    lines = render(*parts, room)
+    # The two caps shrink the same tails and leave the same notices, so a brief
+    # cut by either still says what was dropped and where the rest is. Lines
+    # here run to hundreds of characters, so the size cap is what actually
+    # bounds the context this brief costs a session.
+    if args.max_chars > 0 and size(lines) > args.max_chars:
+        low, high = 0, room          # size is non-decreasing in room
+        while low < high:
+            middle = (low + high + 1) // 2
+            if size(render(*parts, middle)) <= args.max_chars:
+                low = middle
+            else:
+                high = middle - 1
+        lines = render(*parts, low)
+    if cap <= 0 and args.max_chars <= 0:
+        lines = render(*parts, None)
+    if cap > 0 and len(lines) > cap:  # a cap too small even for the protocol
+        lines = lines[:cap - 1] + [f"... (truncated at {cap} lines; rerun with --max-lines)"]
     text = "\n".join(lines)
     if args.hook_json:
         print(json.dumps({"hookSpecificOutput": {

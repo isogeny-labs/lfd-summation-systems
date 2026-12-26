@@ -5,8 +5,13 @@
 Sessions should never need a prompt to find their work. `docs/ACTIVE.md`
 holds the owner's pinned goal and ordered active items; the newest session
 logs in `docs/session-logs/` (where they exist) hold the open threads.
-`python3 tools/goal_brief.py` prints both, pinned items first, capped at 120
-lines.
+`python3 tools/goal_brief.py` prints both, pinned items first, under two
+caps: 120 lines (`--max-lines`) and 24,000 characters (`--max-chars`). Queue
+lines here run to several hundred characters each, so the size cap is usually
+the one that binds, and the brief then shows the pinned goal and the head of
+the newest-first queue. It always ends with a line naming how many lines and
+unchecked items were dropped, and with the protocol. Pass `--max-lines 0
+--max-chars 0` for the whole brief, or read `docs/ACTIVE.md` directly.
 
 - **Claude** gets the brief from the SessionStart hook in
   `.claude/settings.json`. `/goal` (`.claude/commands/goal.md`) re-reads it
