@@ -18,6 +18,8 @@
 //! Usage:
 //!   msum_sym_repro --m M --k K --p P --seed I --D d
 //!                  --engine fast2|sym3|sym3naive|symm|symmnaive [--verify on|off]
+//!                  [--store hybrid|dense|sparse]  (`dense` = the pre-2026-12-26 store)
+//!                  [--skip on|off] [--skip-order desc|asc]
 
 use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
@@ -27,7 +29,7 @@ use crypto_lib::cryptanalysis::hky_fp_tower::{HkyLimits, HkyRing, NfPoly};
 use crypto_lib::cryptanalysis::hky_fp_tower_fast::swap_first_two_blocks;
 use crypto_lib::cryptanalysis::hky_fp_tower_fast2::{closure_fast2, Fast2Options};
 use crypto_lib::cryptanalysis::hky_fp_tower_sym3::{closure_sym3, Sym3Mode, Sym3Options};
-use crypto_lib::cryptanalysis::hky_fp_tower_symm::{closure_symm, SymmMode, SymmOptions};
+use crypto_lib::cryptanalysis::hky_fp_tower_symm::{RowStore, closure_symm, SymmMode, SymmOptions};
 use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 use sha2::{Digest, Sha256};
@@ -326,6 +328,9 @@ fn main() {
     let argv: Vec<String> = std::env::args().collect();
     let (mut m, mut k, mut p, mut seed, mut d) = (3usize, 0usize, 0u64, 0u64, 0u32);
     let (mut engine, mut verify) = ("sym3".to_string(), false);
+    let mut store = "hybrid".to_string();
+    let mut skip = false;
+    let mut skip_order_desc = true;
     let mut i = 1;
     while i < argv.len() {
         let v = argv.get(i + 1).cloned().unwrap_or_default();
@@ -337,6 +342,9 @@ fn main() {
             "--D" => d = v.parse().unwrap(),
             "--engine" => engine = v,
             "--verify" => verify = v == "on",
+            "--store" => store = v,
+            "--skip" => skip = v == "on",
+            "--skip-order" => skip_order_desc = v != "asc",
             o => panic!("unknown flag {o}"),
         }
         i += 2;
@@ -505,10 +513,15 @@ fn main() {
         }
         "symm" | "symmnaive" => {
             let mode = if engine == "symmnaive" { SymmMode::NaiveTrivial } else { SymmMode::Full };
-            let sm = closure_symm(&ring, &[g], d, k, m, &SymmOptions { mode, verify });
+            let sm = closure_symm(&ring, &[g], d, k, m, &SymmOptions { mode, verify, store: match store.as_str() {
+                "hybrid" => RowStore::Hybrid,
+                "dense" => RowStore::Dense,
+                "sparse" => RowStore::Sparse,
+                o => panic!("unknown --store {o}"),
+            }, skip, skip_order_desc });
             println!(
                 "{engine} m={m} k={k} D={d}: profile={:?} rank={:?} one={} names={:?} dims={:?} \
-                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} products={} inserted={} muladds={} verify_nonzero={} {:.1}s",
+                 block_cols={:?} block_rank={:?} row_words={} row_nnz={} row_bytes={} sparse_rows={} dense_rows={} products={} inserted={} muladds={} skipped={} served={} covers={} falls={} verify_nonzero={} {:.1}s",
                 sm.dims,
                 sm.dims.last().copied(),
                 sm.contains_one,
@@ -518,9 +531,16 @@ fn main() {
                 sm.block_rank,
                 sm.row_words,
                 sm.row_nnz,
+                sm.row_bytes,
+                sm.sparse_rows,
+                sm.dense_rows,
                 sm.products,
                 sm.inserted,
                 sm.muladds,
+                sm.skipped_items,
+                sm.served_items,
+                sm.covers_set,
+                sm.cover_falls,
                 sm.verify_nonzero,
                 tc.elapsed().as_secs_f64()
             );
