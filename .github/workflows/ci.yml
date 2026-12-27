@@ -590,7 +590,15 @@ jobs:
 
   check:
     name: check
-    if: ${{ (always()) && ((github.event_name != 'pull_request' && github.event_name != 'pull_request_target') || github.event.pull_request.head.repo.full_name == github.repository) }}
+    # `!cancelled()`, not `always()`. With always() this job runs even when the
+    # run itself was cancelled, and since a cancelled dependency's result is
+    # "cancelled" rather than "success", the step below fails. The workflow sets
+    # cancel-in-progress for pull requests, so every superseded push left a
+    # permanently failed required check behind it: 31 of the last 100 ci runs
+    # are cancelled, and their aggregators report failure. `!cancelled()` skips
+    # this job when the run is cancelled while still running it — and still
+    # failing — whenever a dependency genuinely failed.
+    if: ${{ (!cancelled()) && ((github.event_name != 'pull_request' && github.event_name != 'pull_request_target') || github.event.pull_request.head.repo.full_name == github.repository) }}
     needs: [python, lean, jacobian_orbit_jet]
     runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 5

@@ -203,7 +203,12 @@ def claim_task(github: GitHub, task: Task, pr_number: int) -> dict:
         winner = current.get(task.id)
         if winner and winner["branch"] == github.branch and winner["pr"] == pr_number:
             return {"action": "resume", **winner}
-        raise Unavailable("Claim not acquired. Re-run next; do not start this task.") from exc
+        # Say why. A bare "not acquired" cannot be told apart from a lost
+        # race, and the operator needs to know which it was before deciding
+        # whether to pick another task or fix their environment.
+        raise Unavailable(
+            f"Claim not acquired ({exc}). Re-run next; do not start this task."
+        ) from exc
     return {"action": "claimed", **metadata}
 
 
@@ -221,6 +226,20 @@ def create_claim_ref(github: GitHub, ident: str, metadata: dict, head: str) -> N
     it is forced, so it arbitrates identically: one winner, and the loser is
     told to pick again. Pushing is already a precondition for claiming, since
     the task branch and its draft PR must exist first.
+
+    CORRECTION, 2026-12-26, measured after this route was first written and
+    merged: the proxy refuses this push too, with
+
+        error: RPC failed; HTTP 403 curl 22 ... send-pack: unexpected
+        disconnect while reading sideband packet
+
+    Branch pushes under refs/heads/ are allowed; this ref is not. So **no
+    claim can be created from a cloud session in this environment**, by
+    either route. `next` and `release`-side reads are unaffected, since they
+    only read. The claim step works where ref writes are allowed, and the
+    failure is loud rather than silent: claim_task reports the cause and
+    refuses to report the task as claimed. See AGENTS.md for what a session
+    should do when it cannot claim.
     """
     tag = f"goal-claims/{ident}"
     run(["git", "tag", "-a", "-f", "-m", json.dumps(metadata), tag, head], github.root)

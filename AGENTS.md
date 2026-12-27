@@ -57,6 +57,17 @@ these steps first:
    `python3 tools/goal_tasks.py release <id>`; an open PR continues to
    reserve the task either way.
 
+   **If the claim cannot be created**, the command says so and names the
+   cause; it never reports a task as claimed when it is not. Cloud sessions
+   in this project currently hit this: the proxy allows branch pushes but
+   refuses the claim ref, with `HTTP 403`, and refuses the equivalent
+   GitHub API write. `next` still works, because it only reads. When that
+   happens, do not proceed as though claimed: run
+   `python3 tools/goal_tasks.py next`, check the open PRs it reports, say in
+   one line that the task could not be claimed and why, and only then decide
+   whether to start. Two sessions can still collide that way, so prefer
+   leaving a contested task to the session that holds its PR.
+
 The draft PR is the tracking record: push to it as the work goes and keep
 the line current. When the work is finished and checked, tick the line
 (`- [x]`) or remove it, then **mark the PR ready for review** and enable
