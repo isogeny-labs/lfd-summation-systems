@@ -28,6 +28,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Point the tool cache at a directory this runner owns
+        # actions/setup-python installs into RUNNER_TOOL_CACHE, which on macOS
+        # defaults to the GitHub-hosted layout /Users/runner/hostedtoolcache.
+        # A self-hosted Mac does not run as `runner`, so the action's install
+        # script fails at "mkdir: /Users/runner: Permission denied" and every
+        # run dies before the tests (observed in run 52009981067). The actions
+        # toolkit honours AGENT_TOOLSDIRECTORY ahead of that default; point it
+        # inside the runner's own _work tree, which it owns and which persists
+        # between jobs so the download is cached.
+        run: |
+          set -euo pipefail
+          tools="$(cd "$RUNNER_TEMP/.." && pwd)/_tool"
+          mkdir -p "$tools"
+          echo "AGENT_TOOLSDIRECTORY=$tools" >> "$GITHUB_ENV"
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
