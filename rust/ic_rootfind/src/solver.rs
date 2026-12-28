@@ -17,13 +17,15 @@ use crate::field::{Fe, Field};
 pub type Pt = (Fe, Fe);
 
 pub struct LMap<T> {
-    t: Vec<[T; 256]>,
+    nb: usize,
+    t: Box<[[T; 256]; 24]>,
 }
 
 impl<T: Copy + Default + std::ops::BitXor<Output = T>> LMap<T> {
     pub fn new(images: &[T], n: usize) -> Self {
-        let nb = (n + 7) / 8;
-        let mut t = vec![[T::default(); 256]; nb];
+        let nb = n.div_ceil(8);
+        assert!(nb <= 24, "LMap supports n <= 192");
+        let mut t = Box::new([[T::default(); 256]; 24]);
         for j in 0..nb {
             for x in 1usize..256 {
                 let bit = 8 * j + x.trailing_zeros() as usize;
@@ -31,13 +33,37 @@ impl<T: Copy + Default + std::ops::BitXor<Output = T>> LMap<T> {
                 t[j][x] = t[j][x & (x - 1)] ^ im;
             }
         }
-        LMap { t }
+        LMap { nb, t }
     }
     #[inline(always)]
     pub fn at(&self, x: Fe) -> T {
-        let mut r = T::default();
-        for (j, tab) in self.t.iter().enumerate() {
-            r = r ^ tab[((x.0[j >> 3] >> ((j & 7) * 8)) & 255) as usize];
+        let t = &*self.t;
+        let w0 = x.0[0];
+        let mut r = t[0][(w0 & 0xff) as usize]
+            ^ t[1][((w0 >> 8) & 0xff) as usize]
+            ^ t[2][((w0 >> 16) & 0xff) as usize]
+            ^ t[3][((w0 >> 24) & 0xff) as usize]
+            ^ t[4][((w0 >> 32) & 0xff) as usize]
+            ^ t[5][((w0 >> 40) & 0xff) as usize]
+            ^ t[6][((w0 >> 48) & 0xff) as usize]
+            ^ t[7][(w0 >> 56) as usize];
+        if self.nb > 8 {
+            let w1 = x.0[1];
+            r = r
+                ^ t[8][(w1 & 0xff) as usize]
+                ^ t[9][((w1 >> 8) & 0xff) as usize]
+                ^ t[10][((w1 >> 16) & 0xff) as usize]
+                ^ t[11][((w1 >> 24) & 0xff) as usize]
+                ^ t[12][((w1 >> 32) & 0xff) as usize]
+                ^ t[13][((w1 >> 40) & 0xff) as usize]
+                ^ t[14][((w1 >> 48) & 0xff) as usize]
+                ^ t[15][(w1 >> 56) as usize];
+            if self.nb > 16 {
+                let w2 = x.0[2];
+                for (j, tab) in t[16..self.nb].iter().enumerate() {
+                    r = r ^ tab[((w2 >> (j * 8)) & 0xff) as usize];
+                }
+            }
         }
         r
     }
@@ -73,9 +99,9 @@ fn quotient_map(basis: &[Fe], n: usize) -> (Vec<u128>, usize) {
     let piv = echelon(basis.iter().copied());
     let mut pos = vec![usize::MAX; n];
     let mut nfree = 0;
-    for b in 0..n {
+    for (b, slot) in pos.iter_mut().enumerate().take(n) {
         if !piv.iter().any(|&(pb, _)| pb == b) {
-            pos[b] = nfree;
+            *slot = nfree;
             nfree += 1;
         }
     }
@@ -86,9 +112,9 @@ fn quotient_map(basis: &[Fe], n: usize) -> (Vec<u128>, usize) {
             imgs[b] = 1u128 << pos[b];
         } else {
             let pv = piv.iter().find(|&&(pb, _)| pb == b).unwrap().1;
-            for c in 0..n {
+            for (c, &pc) in pos.iter().enumerate().take(n) {
                 if c != b && pv.bit(c) {
-                    imgs[b] ^= 1u128 << pos[c];
+                    imgs[b] ^= 1u128 << pc;
                 }
             }
         }
@@ -139,6 +165,9 @@ pub struct Solver {
     sqrt: LMap<Fe>,
     chk: LMap<u128>,
     pi: LMap<u64>,
+    v_map: LMap<Fe>,
+    std_basis: bool,
+    std_keep0: u64,
     /// Row form of the linear system (see `d2_rows`); None when V2's annihilator is not delta <1, w, ..>.
     rows: Option<RowForm>,
     /// Use the row form when it exists (default); false forces the generic column form.
@@ -240,7 +269,7 @@ impl Solver {
         }
         let v2: Vec<Fe> = echelon(prods).into_iter().map(|x| x.1).collect();
         let (pi128, wq) = quotient_map(&v2, n);
-        assert!(wq + 1 <= 63, "n - dim V2 must be at most 62");
+        assert!(wq < 63, "n - dim V2 must be at most 62");
         let pi64: Vec<u64> = pi128.iter().map(|&x| x as u64).collect();
         let (chkimg, _) = quotient_map(&basis, n);
         let wv: Vec<Fe> = basis.iter().map(|&v| q.at(v) ^ v).collect();
@@ -279,8 +308,8 @@ impl Solver {
                         .map(|bit| {
                             let e = Fe::unit(bit);
                             let mut r = if tr(e) { 1u64 << k } else { 0 };
-                            for i in 0..k {
-                                if tr(f.mul(e, wv[i])) {
+                            for (i, &wvi) in wv.iter().enumerate().take(k) {
+                                if tr(f.mul(e, wvi)) {
                                     r |= 1 << i;
                                 }
                             }
@@ -299,10 +328,13 @@ impl Solver {
                 }
             }
         };
+        let std_basis = (0..k).all(|i| basis[i] == Fe::unit(i));
+        let std_keep0 = (1u64 << k) - 1;
+        let v_map = LMap::new(&basis, k);
         Solver {
             rows, use_rows: true,
             n, k, a, b, sqrtb, dim_v2: v2.len(), w: wq + 1, wv, trv, trmask, q, sqrt,
-            chk: LMap::new(&chkimg, n), pi: LMap::new(&pi64, n), basis, f,
+            chk: LMap::new(&chkimg, n), pi: LMap::new(&pi64, n), v_map, std_basis, std_keep0, basis, f,
         }
     }
 
@@ -312,7 +344,11 @@ impl Solver {
     }
     #[inline(always)]
     pub fn in_v(&self, x: Fe) -> bool {
-        self.chk.at(x) == 0
+        if self.std_basis {
+            ((x.0[0] & !self.std_keep0) | x.0[1] | x.0[2]) == 0
+        } else {
+            self.chk.at(x) == 0
+        }
     }
 
     /// The element of V with Gray-code index g.
@@ -381,14 +417,15 @@ impl Solver {
     }
 
     #[inline(always)]
+    #[allow(clippy::too_many_arguments)]
     fn push_candidate(&self, sol: u64, t: Pt, ym: Fe, c1: Fe, c2: Fe, p3: Pt, queue: &mut Vec<Cand>) {
         let k = self.k;
-        let mut e1 = Fe::ZERO;
-        let mut tm = sol & ((1u64 << k) - 1);
-        while tm != 0 {
-            e1 ^= self.basis[tm.trailing_zeros() as usize];
-            tm &= tm - 1;
-        }
+        let tm = sol & self.std_keep0;
+        let e1 = if self.std_basis {
+            Fe([tm, 0, 0])
+        } else {
+            self.v_map.at(Fe([tm, 0, 0]))
+        };
         let mut lam = self.q.at(e1 ^ c1);
         if (sol >> k) & 1 == 1 {
             lam ^= Fe::ONE;
@@ -409,58 +446,22 @@ impl Solver {
         let mut z = f.mul(rf.delta, t.0);
         let rhs = rf.g.at(f.mul(z, self.q.at(c1) ^ c1) ^ f.mul(rf.delta, c2));
         let varmask = (1u64 << (k + 1)) - 1;
-        // all rows first (the right-hand side in bit 63), then Gauss-Jordan: each pivot row is cleared from
-        // every other row in one pass with no dependency between rows, which the compiler vectorizes
+        // Build all rows first (RHS in bit 63), then upper-triangular elimination on rows below each pivot
+        // followed by popcount-parity back-substitution (half the row XORs of full Gauss-Jordan, and early
+        // exit on inconsistent systems before any upper-row work).
         let mut rows = [0u64; 64];
         let nrows = rf.nq + 1;
-        let nr8 = (nrows + 7) & !7;
         rows[0] = self.trv | ((self.tr(c1) as u64) << 63);
         for j in 0..rf.nq {
             rows[j + 1] = rf.l.at(z) | (((rhs >> j) & 1) << 63);
-            z = f.mulx(z);
-        }
-        let mut pivrow = [0u8; 64];
-        let mut piv = [0u32; 64];
-        let mut nb = 0usize;
-        let mut pivmask = 0u64;
-        for p in 0..nrows {
-            let r = rows[p];
-            let low = r & varmask;
-            if low == 0 {
-                if r >> 63 != 0 {
-                    return;
-                }
-                continue;
+            if j + 1 < rf.nq {
+                z = f.mulx(z);
             }
-            let c = low.trailing_zeros();
-            for row in rows[..nr8].iter_mut() {
-                let mk = ((*row >> c) & 1).wrapping_neg();
-                *row ^= r & mk;
-            }
-            rows[p] = r;
-            pivrow[nb] = p as u8;
-            piv[nb] = c;
-            pivmask |= 1 << c;
-            nb += 1;
         }
+        let Some((part, kern, nk)) = solve_rows_f2(&mut rows, nrows, varmask) else {
+            return;
+        };
         st.lin_solvable += 1;
-        let mut part = 0u64;
-        for i in 0..nb {
-            part |= (rows[pivrow[i] as usize] >> 63) << piv[i];
-        }
-        let mut free = varmask & !pivmask;
-        let mut kern = [0u64; 64];
-        let mut nk = 0usize;
-        while free != 0 {
-            let c = free.trailing_zeros();
-            let mut kv = 1u64 << c;
-            for i in 0..nb {
-                kv |= ((rows[pivrow[i] as usize] >> c) & 1) << piv[i];
-            }
-            kern[nk] = kv;
-            nk += 1;
-            free &= free - 1;
-        }
         st.max_kernel_dim = st.max_kernel_dim.max(nk as u64);
         let mut sol = part;
         for g in 0u64..(1u64 << nk) {
@@ -533,17 +534,27 @@ impl Solver {
 
     /// The quadratics of the queued candidates, with shared inversions of e1.
     fn flush(&self, queue: &mut Vec<Cand>, out: &mut Vec<[Pt; 3]>, st: &mut Stats) {
+        let mut e1 = Vec::with_capacity(queue.len());
+        let mut ie = Vec::with_capacity(queue.len());
+        self.flush_buf(queue, &mut e1, &mut ie, out, st);
+    }
+
+    fn flush_buf(&self, queue: &mut Vec<Cand>, e1: &mut Vec<Fe>, ie: &mut Vec<Fe>, out: &mut Vec<[Pt; 3]>, st: &mut Stats) {
+        if queue.is_empty() {
+            return;
+        }
         let f = &self.f;
-        let e1: Vec<Fe> = queue.iter().map(|c| c.e1).collect();
-        let mut ie = vec![Fe::ZERO; e1.len()];
-        f.batch_inv(&e1, &mut ie);
-        for (c, ie) in queue.iter().zip(ie) {
+        e1.clear();
+        e1.extend(queue.iter().map(|c| c.e1));
+        ie.resize(e1.len(), Fe::ZERO);
+        f.batch_inv(e1, ie);
+        for (c, &ie_val) in queue.iter().zip(ie.iter()) {
             let (x1, x2);
             if c.e1.is_zero() {
                 x1 = self.sqrt.at(c.e2);
                 x2 = x1;
             } else {
-                let d = f.mul(c.e2, f.sq(ie));
+                let d = f.mul(c.e2, f.sq(ie_val));
                 if self.tr(d) {
                     continue;
                 }
@@ -622,6 +633,8 @@ impl Solver {
         let mut st = Stats::default();
         let mut out = Vec::new();
         let mut queue: Vec<Cand> = Vec::with_capacity(512);
+        let mut e1_buf: Vec<Fe> = Vec::with_capacity(512);
+        let mut ie_buf: Vec<Fe> = Vec::with_capacity(512);
         let mut x = self.gray(lo);
         let mut xs = [Fe::ZERO; BLK];
         let mut dens = [Fe::ZERO; 2 * BLK];
@@ -683,12 +696,12 @@ impl Solver {
                     self.d2_core(t, itx[i], p3, &mut queue, &mut st);
                 }
                 if queue.len() >= 256 {
-                    self.flush(&mut queue, &mut out, &mut st);
+                    self.flush_buf(&mut queue, &mut e1_buf, &mut ie_buf, &mut out, &mut st);
                 }
             }
             g += cnt as u64;
         }
-        self.flush(&mut queue, &mut out, &mut st);
+        self.flush_buf(&mut queue, &mut e1_buf, &mut ie_buf, &mut out, &mut st);
         (out, st)
     }
 
@@ -749,5 +762,195 @@ impl Solver {
             }
         }
         fb
+    }
+}
+
+/// Upper-triangular F_2 elimination + popcount-parity back-substitution on `nrows` equations (RHS in bit 63,
+/// variables in `varmask`). Returns `Some((particular, kernel_basis, kernel_dim))` iff consistent.
+#[inline(always)]
+fn solve_rows_f2(rows: &mut [u64; 64], nrows: usize, varmask: u64) -> Option<(u64, [u64; 64], usize)> {
+    let mut pivrow = [0u8; 64];
+    let mut piv = [0u32; 64];
+    let mut nb = 0usize;
+    let mut pivmask = 0u64;
+    for p in 0..nrows {
+        let r = rows[p];
+        let low = r & varmask;
+        if low == 0 {
+            if r >> 63 != 0 {
+                return None;
+            }
+            continue;
+        }
+        let c = low.trailing_zeros();
+        for row in rows[p + 1..nrows].iter_mut() {
+            let mk = ((*row >> c) & 1).wrapping_neg();
+            *row ^= r & mk;
+        }
+        pivrow[nb] = p as u8;
+        piv[nb] = c;
+        pivmask |= 1u64 << c;
+        nb += 1;
+    }
+    let mut part = 0u64;
+    for i in (0..nb).rev() {
+        let r = rows[pivrow[i] as usize];
+        let bit = ((r >> 63) ^ ((r & part).count_ones() as u64)) & 1;
+        part |= bit << piv[i];
+    }
+    let mut free = varmask & !pivmask;
+    let mut kern = [0u64; 64];
+    let mut nk = 0usize;
+    while free != 0 {
+        let c = free.trailing_zeros();
+        let mut kv = 1u64 << c;
+        for i in (0..nb).rev() {
+            let r = rows[pivrow[i] as usize];
+            let bit = ((r & kv).count_ones() as u64) & 1;
+            kv |= bit << piv[i];
+        }
+        kern[nk] = kv;
+        nk += 1;
+        free &= free - 1;
+    }
+    Some((part, kern, nk))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn solve_rows_gauss_jordan_ref(mut rows: [u64; 64], nrows: usize, varmask: u64) -> Option<(u64, [u64; 64], usize)> {
+        let nr8 = (nrows + 7) & !7;
+        let mut pivrow = [0u8; 64];
+        let mut piv = [0u32; 64];
+        let mut nb = 0usize;
+        let mut pivmask = 0u64;
+        for p in 0..nrows {
+            let r = rows[p];
+            let low = r & varmask;
+            if low == 0 {
+                if r >> 63 != 0 {
+                    return None;
+                }
+                continue;
+            }
+            let c = low.trailing_zeros();
+            for row in rows[..nr8].iter_mut() {
+                let mk = ((*row >> c) & 1).wrapping_neg();
+                *row ^= r & mk;
+            }
+            rows[p] = r;
+            pivrow[nb] = p as u8;
+            piv[nb] = c;
+            pivmask |= 1u64 << c;
+            nb += 1;
+        }
+        let mut part = 0u64;
+        for i in 0..nb {
+            part |= (rows[pivrow[i] as usize] >> 63) << piv[i];
+        }
+        let mut free = varmask & !pivmask;
+        let mut kern = [0u64; 64];
+        let mut nk = 0usize;
+        while free != 0 {
+            let c = free.trailing_zeros();
+            let mut kv = 1u64 << c;
+            for i in 0..nb {
+                kv |= ((rows[pivrow[i] as usize] >> c) & 1) << piv[i];
+            }
+            kern[nk] = kv;
+            nk += 1;
+            free &= free - 1;
+        }
+        Some((part, kern, nk))
+    }
+
+    fn next_u64(state: &mut u64) -> u64 {
+        *state = state.wrapping_add(0x9E3779B97F4A7C15);
+        let mut z = *state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB);
+        z ^ (z >> 31)
+    }
+
+    #[test]
+    fn solve_rows_f2_matches_gauss_jordan_identically() {
+        let mut st = 99u64;
+        for &(nrows, nvars) in &[(1usize, 1usize), (4, 6), (12, 10), (31, 31), (44, 45), (62, 63), (63, 63)] {
+            let varmask = (1u64 << nvars) - 1;
+            for trial in 0..400 {
+                let mut rows = [0u64; 64];
+                for p in 0..nrows {
+                    if trial % 7 == 0 && p >= nrows / 2 && p > 0 {
+                        // Force linear dependencies (consistent and inconsistent) and high kernel dimensions.
+                        let a = (next_u64(&mut st) as usize) % p;
+                        let b = (next_u64(&mut st) as usize) % p;
+                        rows[p] = rows[a] ^ rows[b] ^ ((next_u64(&mut st) & 1) << 63);
+                    } else if trial % 19 == 0 {
+                        // Zero system edge case.
+                        rows[p] = 0;
+                    } else {
+                        let rhs = (next_u64(&mut st) & 1) << 63;
+                        rows[p] = (next_u64(&mut st) & varmask) | rhs;
+                    }
+                }
+                let mut r_opt = rows;
+                let got = solve_rows_f2(&mut r_opt, nrows, varmask);
+                let want = solve_rows_gauss_jordan_ref(rows, nrows, varmask);
+                assert_eq!(got.is_some(), want.is_some(), "solvability mismatch nrows={nrows} nvars={nvars}");
+                if let (Some((p_got, k_got, nk_got)), Some((p_want, k_want, nk_want))) = (got, want) {
+                    assert_eq!(nk_got, nk_want);
+                    assert_eq!(p_got, p_want);
+                    assert_eq!(&k_got[..nk_got], &k_want[..nk_want]);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn solver_std_basis_and_exceptional_branches_match_reference() {
+        let mut st = 777u64;
+        for &(n, k) in &[(9usize, 4usize), (16, 4), (17, 5), (65, 10), (131, 44)] {
+            let f = Field::new(n);
+            let basis: Vec<Fe> = (0..k).map(Fe::unit).collect();
+            let mut s = Solver::new(f, Fe::ONE, Fe::ONE, basis);
+            assert!(s.std_basis);
+            // Verify fast `in_v` against generic `chk.at` across random & boundary elements.
+            for i in 0..n {
+                let u = Fe::unit(i);
+                assert_eq!(s.in_v(u), s.chk.at(u) == 0);
+            }
+            for _ in 0..300 {
+                let x = Fe([
+                    next_u64(&mut st) & if n < 64 { (1u64 << n) - 1 } else { u64::MAX },
+                    if n <= 64 { 0 } else if n < 128 { next_u64(&mut st) & ((1u64 << (n - 64)) - 1) } else { next_u64(&mut st) },
+                    if n <= 128 { 0 } else { next_u64(&mut st) & ((1u64 << (n - 128)) - 1) },
+                ]);
+                assert_eq!(s.in_v(x), s.chk.at(x) == 0);
+            }
+            if n <= 20 {
+                // Verify 2-torsion target x(T) = 0, repeated summand P + P (e1 = 0), and row vs column equivalence.
+                let fb = s.factor_base();
+                let t_zero = s.lift(Fe::ZERO).unwrap();
+                assert!(s.on_curve(t_zero));
+                let (d2_zero, st_zero) = s.decompose2(t_zero);
+                assert_eq!(st_zero.degenerate, 1);
+                for pair in &d2_zero {
+                    assert_eq!(s.add(Some(pair[0]), Some(pair[1])), Some(t_zero));
+                }
+                // Repeated summand T = 2*P (so P1 = P2 => e1 = 0 branch in flush).
+                for &p in fb.iter().take(6) {
+                    if let Some(dbl) = s.add(Some(p), Some(p)) {
+                        s.use_rows = true;
+                        let (r_rows, _) = s.decompose2(dbl);
+                        s.use_rows = false;
+                        let (r_cols, _) = s.decompose2(dbl);
+                        assert_eq!(r_rows, r_cols);
+                        assert!(r_rows.contains(&[p, p]));
+                    }
+                }
+            }
+        }
     }
 }

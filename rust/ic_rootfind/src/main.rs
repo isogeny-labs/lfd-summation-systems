@@ -27,12 +27,12 @@ impl Rng {
     }
     fn fe(&mut self, n: usize) -> Fe {
         let mut v = [self.next(), self.next(), self.next()];
-        for i in 0..3 {
+        for (i, w) in v.iter_mut().enumerate() {
             let base = 64 * i;
             if base >= n {
-                v[i] = 0;
+                *w = 0;
             } else if base + 64 > n {
-                v[i] &= (1u64 << (n - base)) - 1;
+                *w &= (1u64 << (n - base)) - 1;
             }
         }
         Fe(v)
