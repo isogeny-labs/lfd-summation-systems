@@ -166,13 +166,31 @@ divisible by **4**. For `d = 2`, `g(E'') = 3` and the Weil bound gives
 | case | status |
 |---|---|
 | `Z/131 : U_d`, `d` odd (incl. `d = 1`, cyclic) | **closed, Theorem 2** |
-| `Z/131 : U_d`, inertia of order 5, 10, 13, 26, 65, 130 | **closed, Theorem 3** |
-| `d = 2`, types 1 and 2 | **closed, Theorem 4** |
-| `d in {10, 26, 130}`, types 1 and 2 | open: needs `E''/F_2` of genus `d+1` with a degree-`d` map to `E` and `524 | #Jac(E'')(F_2)` |
-| `d` even, type 3 | open: needs `E''` of genus `d/2 + 1` and a tamely totally ramified cyclic `Z/131` cover at `d` points |
-| `A_131` / `S_131` monodromy | open; `fix` is unconstrained so filter B is weak |
-| degree 263, and composite `n \| 131*263*p2` | open |
+| `Z/131 : U_d`, `d` even, all inertia and all 3 types | **closed** (Theorem 3 + the exact fibre-quantisation lemma, `affine-residue/`) |
+| degree 263, affine `Z/263 : U_d`, every `d` | **closed** (`other-degrees/`, two independent proofs) |
+| every composite odd degree `n \| 131*263*p2` | **closed** except `A_n`/`S_n` (`other-degrees/`) |
+| **`A_n` / `S_n` monodromy, every admissible degree `n`** | **the single remaining open case** |
 | `A` a factor with no map to `E` | open (the general window question; no decision procedure in dim 130) |
+
+**The entire affine and imprimitive residue is now closed. What remains is
+exactly one problem: `A_n`/`S_n` (full alternating/symmetric) monodromy, and it
+has the same character at every admissible degree.** The affine closure for
+even `d` comes from `affine-residue/`:
+
+**Lemma Q (exact fibre quantisation).** For `G_arith <= AGL(1,131)` with
+`G_arith = G_geom` (forced here, `e = 1`, by the `k = 1` count), a fibre of
+`C -> E` over an `F_{2^k}`-rational point carries *exactly* `0`, `1` or `131`
+points when unramified, *exactly* `1 + 130/m` under inertia `C_m`, and `1`
+under `Z/131`. Round 3's filter (2e) used only the inequality "`<= f_i`"; the
+equality is what closes the residue. Over `F_8`, `N_3(C) = 9` is required but
+the attainable totals are `{0..4} ∪ {66..69} ∪ {132..134}` once Theorem 3 has
+removed every inertia order but `C_2` -- and `9` is in none. (The one order
+that could reach `9` is `C_26`, `f = 6`; Theorem 3 excludes it, so the two
+results are jointly necessary.) The étale `Z/131` cover is **never twisted**
+(`Z/131` is characteristic in `G_geom`), which also disposes of round 2's
+trace-0 lemma as true-but-vacuous. This additionally closes the degree-2
+closed-branch-point case that round 3's "at least one rational branch point"
+had not covered.
 
 ### The gluing degree is odd (new, confirmed)
 

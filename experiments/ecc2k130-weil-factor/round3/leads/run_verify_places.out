@@ -1,0 +1,153 @@
+/home/user/lfd-summation-systems/experiments/ecc2k130-weil-factor/round3/leads/verify_places.py:12: SyntaxWarning: invalid escape sequence '\F'
+  * inert type (p = -1 mod ell, (-7/p) = -1):  alpha, beta lie in F_{p^2}\F_p
+==============================================================================
+Place and gluing structure above p | U_ell
+==============================================================================
+
+ell = 11, p = 23   (split type)
+  [ok] p divides U_11
+  [ok] p = 1 mod ell and (-7/p) = +1: p splits completely in K, giving 2(ell-1) places of residue degree 1
+    all places above p are split in K/K+, so every local Hilbert symbol (r,-7)_v there is +1
+
+ell = 17, p = 271   (inert type)
+  [ok] p divides U_17
+  [ok] beta = alpha^p is the other root (alpha+beta = -1, alpha*beta = 2)
+  [ok] beta/alpha is an ell-th root of unity (because p | U_ell)
+  [ok] ell divides p+1 (p = -1 mod ell), so mu_ell lies in F_{p^2} and zeta_0^p = zeta_0^-1
+  [ok] zeta_0 is a primitive ell-th root of unity
+  [ok] zeta_0^p = zeta_0^-1
+    beta/alpha = zeta_0^j with j = 1
+  [ok] j is found and j != 0 (alpha != beta)
+    places of K above p (= places of K+, all inert in K/K+): 16
+    self-glued: [9]   free: [1]   in glued pairs: 14 (7 pairs)
+  [ok] exactly one self-glued place v0
+  [ok] exactly one free place
+  [ok] the remaining ell-3 places form (ell-3)/2 glued pairs
+  [ok] number of places = ell - 1 = 1 + 1 + 2*(ell-3)/2
+  [ok] local index [O_K : R_0]_p = p^(1 + 2*(ell-3)/2) = p^(ell-2)
+  [ok] at v0 the residues of pi and pibar coincide
+  [ok] that common residue lies in F_p (so R_0/m = F_p while O_K/v0 = F_{p^2}: local index p)
+  [ok] the common residue lambda satisfies lambda^2 = 2 mod p
+    lambda = pi = pibar mod v0 : 96
+  [ok] at a glued (non-self-glued) place the residue of pi is not in F_p
+
+ell = 19, p = 457   (split type)
+  [ok] p divides U_19
+  [ok] p = 1 mod ell and (-7/p) = +1: p splits completely in K, giving 2(ell-1) places of residue degree 1
+    all places above p are split in K/K+, so every local Hilbert symbol (r,-7)_v there is +1
+
+ell = 29, p = 8641   (inert type)
+  [ok] p divides U_29
+  [ok] beta = alpha^p is the other root (alpha+beta = -1, alpha*beta = 2)
+  [ok] beta/alpha is an ell-th root of unity (because p | U_ell)
+  [ok] ell divides p+1 (p = -1 mod ell), so mu_ell lies in F_{p^2} and zeta_0^p = zeta_0^-1
+  [ok] zeta_0 is a primitive ell-th root of unity
+  [ok] zeta_0^p = zeta_0^-1
+    beta/alpha = zeta_0^j with j = 18
+  [ok] j is found and j != 0 (alpha != beta)
+    places of K above p (= places of K+, all inert in K/K+): 28
+    self-glued: [9]   free: [18]   in glued pairs: 26 (13 pairs)
+  [ok] exactly one self-glued place v0
+  [ok] exactly one free place
+  [ok] the remaining ell-3 places form (ell-3)/2 glued pairs
+  [ok] number of places = ell - 1 = 1 + 1 + 2*(ell-3)/2
+  [ok] local index [O_K : R_0]_p = p^(1 + 2*(ell-3)/2) = p^(ell-2)
+  [ok] at v0 the residues of pi and pibar coincide
+  [ok] that common residue lies in F_p (so R_0/m = F_p while O_K/v0 = F_{p^2}: local index p)
+  [ok] the common residue lambda satisfies lambda^2 = 2 mod p
+    lambda = pi = pibar mod v0 : 4274
+  [ok] at a glued (non-self-glued) place the residue of pi is not in F_p
+
+ell = 37, p = 73   (inert type)
+  [ok] p divides U_37
+  [ok] beta = alpha^p is the other root (alpha+beta = -1, alpha*beta = 2)
+  [ok] beta/alpha is an ell-th root of unity (because p | U_ell)
+  [ok] ell divides p+1 (p = -1 mod ell), so mu_ell lies in F_{p^2} and zeta_0^p = zeta_0^-1
+  [ok] zeta_0 is a primitive ell-th root of unity
+  [ok] zeta_0^p = zeta_0^-1
+    beta/alpha = zeta_0^j with j = 18
+  [ok] j is found and j != 0 (alpha != beta)
+    places of K above p (= places of K+, all inert in K/K+): 36
+    self-glued: [9]   free: [18]   in glued pairs: 34 (17 pairs)
+  [ok] exactly one self-glued place v0
+  [ok] exactly one free place
+  [ok] the remaining ell-3 places form (ell-3)/2 glued pairs
+  [ok] number of places = ell - 1 = 1 + 1 + 2*(ell-3)/2
+  [ok] local index [O_K : R_0]_p = p^(1 + 2*(ell-3)/2) = p^(ell-2)
+  [ok] at v0 the residues of pi and pibar coincide
+  [ok] that common residue lies in F_p (so R_0/m = F_p while O_K/v0 = F_{p^2}: local index p)
+  [ok] the common residue lambda satisfies lambda^2 = 2 mod p
+    lambda = pi = pibar mod v0 : 41
+  [ok] at a glued (non-self-glued) place the residue of pi is not in F_p
+
+ell = 37, p = 2663   (inert type)
+  [ok] p divides U_37
+  [ok] beta = alpha^p is the other root (alpha+beta = -1, alpha*beta = 2)
+  [ok] beta/alpha is an ell-th root of unity (because p | U_ell)
+  [ok] ell divides p+1 (p = -1 mod ell), so mu_ell lies in F_{p^2} and zeta_0^p = zeta_0^-1
+  [ok] zeta_0 is a primitive ell-th root of unity
+  [ok] zeta_0^p = zeta_0^-1
+    beta/alpha = zeta_0^j with j = 19
+  [ok] j is found and j != 0 (alpha != beta)
+    places of K above p (= places of K+, all inert in K/K+): 36
+    self-glued: [28]   free: [19]   in glued pairs: 34 (17 pairs)
+  [ok] exactly one self-glued place v0
+  [ok] exactly one free place
+  [ok] the remaining ell-3 places form (ell-3)/2 glued pairs
+  [ok] number of places = ell - 1 = 1 + 1 + 2*(ell-3)/2
+  [ok] local index [O_K : R_0]_p = p^(1 + 2*(ell-3)/2) = p^(ell-2)
+  [ok] at v0 the residues of pi and pibar coincide
+  [ok] that common residue lies in F_p (so R_0/m = F_p while O_K/v0 = F_{p^2}: local index p)
+  [ok] the common residue lambda satisfies lambda^2 = 2 mod p
+    lambda = pi = pibar mod v0 : 2313
+  [ok] at a glued (non-self-glued) place the residue of pi is not in F_p
+
+ell = 131, p = 263   (split type)
+  [ok] p divides U_131
+  [ok] p = 1 mod ell and (-7/p) = +1: p splits completely in K, giving 2(ell-1) places of residue degree 1
+    all places above p are split in K/K+, so every local Hilbert symbol (r,-7)_v there is +1
+
+ell = 131, p = 146505763881528721   (inert type)
+  [ok] p divides U_131
+  [ok] beta = alpha^p is the other root (alpha+beta = -1, alpha*beta = 2)
+  [ok] beta/alpha is an ell-th root of unity (because p | U_ell)
+  [ok] ell divides p+1 (p = -1 mod ell), so mu_ell lies in F_{p^2} and zeta_0^p = zeta_0^-1
+  [ok] zeta_0 is a primitive ell-th root of unity
+  [ok] zeta_0^p = zeta_0^-1
+    beta/alpha = zeta_0^j with j = 59
+  [ok] j is found and j != 0 (alpha != beta)
+    places of K above p (= places of K+, all inert in K/K+): 130
+    self-glued: [95]   free: [59]   in glued pairs: 128 (64 pairs)
+  [ok] exactly one self-glued place v0
+  [ok] exactly one free place
+  [ok] the remaining ell-3 places form (ell-3)/2 glued pairs
+  [ok] number of places = ell - 1 = 1 + 1 + 2*(ell-3)/2
+  [ok] local index [O_K : R_0]_p = p^(1 + 2*(ell-3)/2) = p^(ell-2)
+  [ok] at v0 the residues of pi and pibar coincide
+  [ok] that common residue lies in F_p (so R_0/m = F_p while O_K/v0 = F_{p^2}: local index p)
+  [ok] the common residue lambda satisfies lambda^2 = 2 mod p
+    lambda = pi = pibar mod v0 : 14975904886999252
+  [ok] at a glued (non-self-glued) place the residue of pi is not in F_p
+
+==============================================================================
+Two auxiliary facts used in the corollaries at ell = 131
+==============================================================================
+  [ok] gcd(disc Q(zeta_11), disc Q(sqrt-7)) = 1, so O_K = Z[zeta] (x) Z[alpha] and Z[pi, pibar, zeta] = O_K  (ell = 11)
+  [ok] gcd(disc Q(zeta_17), disc Q(sqrt-7)) = 1, so O_K = Z[zeta] (x) Z[alpha] and Z[pi, pibar, zeta] = O_K  (ell = 17)
+  [ok] gcd(disc Q(zeta_19), disc Q(sqrt-7)) = 1, so O_K = Z[zeta] (x) Z[alpha] and Z[pi, pibar, zeta] = O_K  (ell = 19)
+  [ok] gcd(disc Q(zeta_29), disc Q(sqrt-7)) = 1, so O_K = Z[zeta] (x) Z[alpha] and Z[pi, pibar, zeta] = O_K  (ell = 29)
+  [ok] gcd(disc Q(zeta_37), disc Q(sqrt-7)) = 1, so O_K = Z[zeta] (x) Z[alpha] and Z[pi, pibar, zeta] = O_K  (ell = 37)
+  [ok] gcd(disc Q(zeta_131), disc Q(sqrt-7)) = 1, so O_K = Z[zeta] (x) Z[alpha] and Z[pi, pibar, zeta] = O_K  (ell = 131)
+  [ok] K+ has ell-1 real places and ell-1 is even (ell = 3): a totally negative r contributes (-1)^(ell-1) = +1
+  [ok] K+ has ell-1 real places and ell-1 is even (ell = 5): a totally negative r contributes (-1)^(ell-1) = +1
+  [ok] K+ has ell-1 real places and ell-1 is even (ell = 11): a totally negative r contributes (-1)^(ell-1) = +1
+  [ok] K+ has ell-1 real places and ell-1 is even (ell = 13): a totally negative r contributes (-1)^(ell-1) = +1
+  [ok] K+ has ell-1 real places and ell-1 is even (ell = 17): a totally negative r contributes (-1)^(ell-1) = +1
+  [ok] K+ has ell-1 real places and ell-1 is even (ell = 19): a totally negative r contributes (-1)^(ell-1) = +1
+  [ok] K+ has ell-1 real places and ell-1 is even (ell = 29): a totally negative r contributes (-1)^(ell-1) = +1
+  [ok] K+ has ell-1 real places and ell-1 is even (ell = 37): a totally negative r contributes (-1)^(ell-1) = +1
+  [ok] K+ has ell-1 real places and ell-1 is even (ell = 131): a totally negative r contributes (-1)^(ell-1) = +1
+
+==============================================================================
+ALL CHECKS PASSED
+==============================================================================

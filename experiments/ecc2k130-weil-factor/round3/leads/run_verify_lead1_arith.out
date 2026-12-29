@@ -1,0 +1,181 @@
+==============================================================================
+1.  E : y^2+xy=x^3+1 over F_2, the Lucas sequences, P_A, #A(F_2)
+==============================================================================
+  #E(F_2) counted directly = 4
+  [ok] #E(F_2) = 4
+  [ok] t_1 = -1  t_1 = -1
+  [ok] t_k recursion t_{k+1} = -t_k - 2 t_{k-1} from t_0=2, t_1=-1
+  [ok] the division (1 - t_131 T^131 + 2^131 T^262)/(1+T+2T^2) is exact in Z[T]
+  [ok] deg P_A = 260
+  [ok] Weil functional equation a_{260-i} = 2^(130-i) a_i
+  [ok] a_i = U_{i+1} for i <= 130
+  #A(F_2) = P_A(1) = 680564733841876926932320129493409985129
+  [ok] #A(F_2) has 130 bits  bits = 130
+  [ok] #A(F_2) is prime (probabilistic here; certificate in section 3)
+  [ok] P_A matches the committed P_A.json (261 coefficients)
+  [ok] #A(F_2) matches P_A.json num_A_F2
+
+==============================================================================
+2.  U_ell at ell = 131 and the two prime types
+==============================================================================
+  U_131 = 38531015900842053623
+  t_131 = V_131 = -22283658519494248867
+  factorisation of |U_131| = {263: 1, 146505763881528721: 1}
+  [ok] U_131 = 263 * p2 with p2 = 146505763881528721  U_131 = 38531015900842053623
+  [ok] U_131 is squarefree (hypothesis v_p(U_ell) = 1 of the general rule)
+  [ok] U_131^2 * (-7) = (alpha-beta)^2 U_131^2 = (pi-pibar)^2 norm input
+
+  type of each prime p | U_131:
+    p = 263                  p mod 131 = 1     (-7/p) = +1
+    p = 146505763881528721   p mod 131 = 130   (-7/p) = -1
+  [ok] 263 is of split type: 263 = 1 mod 131 and (-7/263) = +1
+  [ok] p2 is of inert type: p2 = -1 mod 131 and (-7/p2) = -1
+  [ok] eps = (-7/131) = -1  eps = -1
+
+==============================================================================
+3.  Pocklington primality certificates
+==============================================================================
+    n = 263 : prime by trial division = True
+  [ok] recursive Pocklington certificate for 263
+    n = 146505763881528721
+      n-1 = {2: 4, 3: 1, 5: 1, 17: 1, 31: 1, 4001: 1, 289510489: 1}
+      F = 146505763881528720, F^2 > n : True, witnesses {2: 7, 3: 3, 5: 2, 17: 2, 31: 2, 4001: 2, 289510489: 2}
+        n = 2 : prime by trial division = True
+        n = 3 : prime by trial division = True
+        n = 5 : prime by trial division = True
+        n = 17 : prime by trial division = True
+        n = 31 : prime by trial division = True
+        n = 4001 : prime by trial division = True
+        n = 289510489 : prime by trial division = True
+  [ok] recursive Pocklington certificate for 146505763881528721
+    n = 680564733841876926932320129493409985129
+      n-1 = {2: 3, 3: 1, 11: 1, 109: 1, 131: 1, 263: 1, 21234899465981031419669: 1, 32326729: 1}
+      F = 680564733841876926932320129493409985128, F^2 > n : True, witnesses {2: 13, 3: 3, 11: 2, 109: 2, 131: 2, 263: 2, 21234899465981031419669: 2, 32326729: 2}
+        n = 2 : prime by trial division = True
+        n = 3 : prime by trial division = True
+        n = 11 : prime by trial division = True
+        n = 109 : prime by trial division = True
+        n = 131 : prime by trial division = True
+        n = 263 : prime by trial division = True
+        n = 32326729 : prime by trial division = True
+        n = 21234899465981031419669
+          n-1 = {2: 2, 71: 1, 5261: 1, 14212273858114207: 1}
+          F = 21234899465981031419668, F^2 > n : True, witnesses {2: 2, 71: 2, 5261: 2, 14212273858114207: 2}
+            n = 2 : prime by trial division = True
+            n = 71 : prime by trial division = True
+            n = 5261 : prime by trial division = True
+            n = 14212273858114207
+              n-1 = {2: 1, 3: 1, 7: 1, 101: 1, 1579: 1, 2121830917: 1}
+              F = 14212273858114206, F^2 > n : True, witnesses {2: 3, 3: 3, 7: 2, 101: 2, 1579: 2, 2121830917: 2}
+                n = 2 : prime by trial division = True
+                n = 3 : prime by trial division = True
+                n = 7 : prime by trial division = True
+                n = 101 : prime by trial division = True
+                n = 1579 : prime by trial division = True
+                n = 2121830917 : prime by trial division = True
+  [ok] recursive Pocklington certificate for 680564733841876926932320129493409985129
+
+==============================================================================
+4.  Quadratic symbols entering the rule
+==============================================================================
+    (-7/131) = -1
+    (-7/263) = +1
+    (-7/146505763881528721) = -1
+    (-7/3) = -1
+    (-7/5) = -1
+    (-7/11) = +1
+    (-7/13) = -1
+    (-7/17) = -1
+    (-7/19) = -1
+    (-7/23) = +1
+    (-7/29) = +1
+    (-7/37) = +1
+  [ok] (-7/131) = -1 (so the place of K+ above 131 is inert in K/K+)
+  [ok] (-7/11) = +1, (-7/17) = -1, (-7/19) = -1, (-7/29) = +1, (-7/37) = +1
+
+==============================================================================
+5.  Discriminants and the relative different of K/K+
+==============================================================================
+    ell=3     N(d_{K/K+}) = disc K / (disc K+)^2 = 1 (remainder 0)
+  [ok] K/K+ is unramified at every finite place (ell = 3)
+    ell=5     N(d_{K/K+}) = disc K / (disc K+)^2 = 1 (remainder 0)
+  [ok] K/K+ is unramified at every finite place (ell = 5)
+    ell=11    N(d_{K/K+}) = disc K / (disc K+)^2 = 1 (remainder 0)
+  [ok] K/K+ is unramified at every finite place (ell = 11)
+    ell=13    N(d_{K/K+}) = disc K / (disc K+)^2 = 1 (remainder 0)
+  [ok] K/K+ is unramified at every finite place (ell = 13)
+    ell=17    N(d_{K/K+}) = disc K / (disc K+)^2 = 1 (remainder 0)
+  [ok] K/K+ is unramified at every finite place (ell = 17)
+    ell=19    N(d_{K/K+}) = disc K / (disc K+)^2 = 1 (remainder 0)
+  [ok] K/K+ is unramified at every finite place (ell = 19)
+    ell=29    N(d_{K/K+}) = disc K / (disc K+)^2 = 1 (remainder 0)
+  [ok] K/K+ is unramified at every finite place (ell = 29)
+    ell=37    N(d_{K/K+}) = disc K / (disc K+)^2 = 1 (remainder 0)
+  [ok] K/K+ is unramified at every finite place (ell = 37)
+    ell=131   N(d_{K/K+}) = disc K / (disc K+)^2 = 1 (remainder 0)
+  [ok] K/K+ is unramified at every finite place (ell = 131)
+  [ok] v_q(d_{K+}) = ell-2 is odd (ell = 3)
+  [ok] v_q(d_{K+}) = ell-2 is odd (ell = 5)
+  [ok] v_q(d_{K+}) = ell-2 is odd (ell = 11)
+  [ok] v_q(d_{K+}) = ell-2 is odd (ell = 13)
+  [ok] v_q(d_{K+}) = ell-2 is odd (ell = 17)
+  [ok] v_q(d_{K+}) = ell-2 is odd (ell = 19)
+  [ok] v_q(d_{K+}) = ell-2 is odd (ell = 29)
+  [ok] v_q(d_{K+}) = ell-2 is odd (ell = 37)
+  [ok] v_q(d_{K+}) = ell-2 is odd (ell = 131)
+
+==============================================================================
+6.  The 2-adic Newton polygon of x^2 + x + 2
+==============================================================================
+  [ok] Hensel root rho of x^2+x+2 in Z_2 (unit root)
+  [ok] the two 2-adic roots have valuations 0 and 1  v(other root) = 1
+  [ok] the product of the roots is 2
+  [ok] alpha/beta is a root of 2x^2+3x+2, which is irreducible with non-unit leading coefficient, so alpha/beta is not a root of unity
+
+==============================================================================
+7.  The gluing picture above an inert-type prime
+==============================================================================
+    ell=17   p=271                  p mod ell=16    (-7/p)=-1 (2/p)=+1  lambda=96
+  [ok] lambda^2 = 2 mod p (p=271)
+    ell=19   p=457                  p mod ell=1     (-7/p)=+1 (2/p)=+1  lambda=80
+  [ok] lambda^2 = 2 mod p (p=457)
+    ell=11   p=23                   p mod ell=1     (-7/p)=+1 (2/p)=+1  lambda=5
+  [ok] lambda^2 = 2 mod p (p=23)
+    ell=131  p=263                  p mod ell=1     (-7/p)=+1 (2/p)=+1  lambda=110
+  [ok] lambda^2 = 2 mod p (p=263)
+    ell=131  p=146505763881528721   p mod ell=130   (-7/p)=-1 (2/p)=+1  lambda=14975904886999252
+  [ok] lambda^2 = 2 mod p (p=146505763881528721)
+  [ok] lambda at p2 equals the recorded 14975904886999252 (up to sign)
+    ord(lambda) at p2 = 12208813656794060  (p2-1)/12 = 12208813656794060
+  [ok] ord(lambda) = (p2-1)/12
+
+==============================================================================
+8.  The type rule and the parity prediction, over a range of ell
+==============================================================================
+   ell  eps  U_ell factorisation (type)                        n_max  prediction
+     3  -1   -                                                   0    NO ppav in the class
+     5  -1   -                                                   0    NO ppav in the class
+    11  +1   23(split)                                           0    ppav possible
+    13  -1   -                                                   0    NO ppav in the class
+    17  -1   271(inert)                                          1    ppav possible
+    19  -1   457(split)                                          0    NO ppav in the class
+    23  +1   967(split)                                          0    ppav possible
+    29  +1   8641(inert)                                         1    ppav possible
+    31  -1   7193(split)                                         0    NO ppav in the class
+    37  +1   73(inert), 2663(inert)                              2    ppav possible
+    41  -1   409(inert), 1721(inert)                             2    ppav possible
+    43  +1   257(inert), 8599(inert)                             2    ppav possible
+    47  -1   2603047(inert)                                      1    ppav possible
+    53  +1   68476319(split)                                     0    ppav possible
+    59  -1   5783(split), 77761(inert)                           1    ppav possible
+    61  -1   1951(inert), 587551(inert)                          2    ppav possible
+   131  -1   263(split), 146505763881528721(inert)               1    ppav possible
+  [ok] no prime of a third type occurs for ell <= 61 and ell = 131
+  [ok] U_ell is squarefree for every ell tested (the recorded hypothesis v_p(U_ell) = 1)
+  [ok] at ell = 3, 5, 13, 19 the rule predicts NO ppav
+  [ok] at ell = 11, 29, 37 the rule predicts a ppav exists
+  [ok] at ell = 17, 131 eps = -1 with an inert-type prime: ppav exists, forced non-maximal at an odd number of self-glued places
+
+==============================================================================
+ALL CHECKS PASSED
+==============================================================================

@@ -1,0 +1,38 @@
+Riemann-Hurwitz: sum_v delta_v = 2*131 - 2 = 260
+
+Minimum of delta over all admissible nontrivial inertia types
+   min delta = 2
+   types attaining delta = 2:
+     tame   I_0 = C_3, ind = 2  -> a single 3-cycle
+     wild   m = 1, ind(P) = 1, ind(I_0) = 1, u = 1 -> a single transposition with one break at u = 1
+
+   delta values <= 8 that occur: [2, 3, 4, 5, 6, 7, 8]
+   tame deltas are always even (orbit sizes odd): True
+   smallest ODD delta: 3 (wild only)
+
+CONSEQUENCES
+  (i)  every branch point has delta_v >= 2, so the number of geometric
+       branch points r satisfies  r <= 260/2 = 130
+  (ii) r = 130 forces every branch point to be either a single tame
+       3-cycle (then G_geom = A_131) or a single wild transposition with
+       break u = 1 (then G_geom = S_131).
+  (iii) a purely tame cover has every delta_v even, and delta_v = ind(I_0,v)
+        <= 130, so r >= 2; r = 1 forces wild inertia.
+
+  (iv) the inertia groups generate a transitive (indeed >= A_131) group,
+       so sum_v ind(I_0,v) >= 131 - 1 = 130.  Since delta_v >= ind(I_0,v),
+       the total 'wild excess' sum_v (delta_v - ind(I_0,v)) is at most
+       260 - 130 = 130
+
+EXPLICIT ADMISSIBLE CONFIGURATIONS WITH sum delta = 260
+   130 tame 3-cycles                                    r=130  delta=  2  total= 260  monodromy A_131
+   130 wild transpositions, u = 1                       r=130  delta=  2  total= 260  monodromy S_131
+   65 tame 3-cycles + 65 wild transpositions            r=130  delta=  2  total= 260  monodromy S_131
+   2 tame branch points, I_0 = C_131 (131-cycle), ind = 130 r=  2  delta=130  total= 260  monodromy <= A_131?
+   1 wild branch point with delta = 260                 r=  1  delta=260  total= 260  monodromy A_131 or S_131
+
+   the C_131 configuration: two branch points totally ramified, tame,
+   gives sum delta = 260 but the inertia is a 131-cycle, which generates
+   only Z/131 unless other branch points exist -- it is the affine case,
+   already closed by Theorem 2.  It is listed to show the enumeration is
+   not vacuous.

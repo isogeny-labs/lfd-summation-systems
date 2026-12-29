@@ -1,0 +1,166 @@
+==========================================================================
+SELF-TEST of the power-sum / moment machinery
+==========================================================================
+  E as a 1-dim'l 'Prym', beta = -1:  p_k = [-1, -3, 5, 1, -11, 9, 13, -31]  t_k = [-1, -3, 5, 1, -11, 9, 13, -31]  match: True
+  recovered m_j = sum beta^j: [1, -1, 1, -1, 1, -1, 1, -1, 1]  expected: [1, -1, 1, -1, 1, -1, 1, -1, 1]
+  40 random in-range beta-multisets, all accepted: True
+  40 planted out-of-range multisets, rejected: 40/40
+
+==========================================================================
+(A) ramification of E'' -> E and g(E''), recomputed from scratch
+==========================================================================
+Gal(E''/E) = Z/d, inertia C_2 at each branch point, break u.
+local different exponent at a point of E'' = sum_i (|I_i| - 1) = (u+1)*(2-1) = u+1
+number of points of E'' over one branch point of E = d/2
+Riemann-Hurwitz, base genus 1:  2g''-2 = d*(2*1-2) + sum over branch pts of (d/2)*(u+1)
+
+type        d  #branch   u     2g-2     g(E)    round3 g  match
+1           2        1   3        4        3           3   True
+1          10        1   3       20       11          11   True
+1          26        1   3       52       27          27   True
+1         130        1   3      260      131         131   True
+2           2        2   1        4        3           3   True
+2          10        2   1       20       11          11   True
+2          26        2   1       52       27          27   True
+2         130        2   1      260      131         131   True
+
+Consistency cross-check through D:  2g_D - 2 = 131*(2g''-2) since
+D -> E'' is etale of degree 131; and directly from the Galois
+different of D -> E, (|G|/|I_0|)*sum_i(|I_i|-1) per branch point.
+type        d    2g_D-2 via E   2g_D-2 direct      g_D   131d+1
+1           2             524             524      263      263
+1          10            2620            2620     1311     1311
+1          26            6812            6812     3407     3407
+1         130           34060           34060    17031    17031
+2           2             524             524      263      263
+2          10            2620            2620     1311     1311
+2          26            6812            6812     3407     3407
+2         130           34060           34060    17031    17031
+
+==========================================================================
+(B) E_1 = E''^(C_2) is an etale cyclic degree-d/2 cover of E
+==========================================================================
+All inertia subgroups of Gal(E''/E) = Z/d are THE unique C_2, so
+E_1 -> E is everywhere unramified: E_1 is an elliptic curve
+isogenous to E (E is ordinary: t_1 = -1 is odd).  E'' -> E_1 is a
+degree-2 Artin-Schreier cover ramified at r points.
+Deuring-Shafarevich (p=2): gamma('')-1 = 2*(gamma(E_1)-1) + r, gamma(E_1)=1
+type        d    r   2-rank ga     g(E)  ordinary?
+1           2    1           2        3      False
+1          10    5           6       11      False
+1          26   13          14       27      False
+1         130   65          66      131      False
+2           2    2           3        3       True
+2          10   10          11       11       True
+2          26   26          27       27       True
+2         130  130         131      131       True
+
+==========================================================================
+(C) IS THE ETALE Z/131 COVER TWISTED?
+==========================================================================
+
+Round 2's claim, as relayed: "Frobenius acts on Gal(D/E'') = Z/131 by
+conjugation by some u in Aut(Z/131) = U_130; if u != 1 the 130 eigen-pieces of
+Prym(D/E'') are permuted with no fixed piece, which forces the relevant trace
+to be 0."
+
+VERDICT, split into the linear algebra and the geometry.
+
+ * LINEAR ALGEBRA: TRUE, and trivially so.  If V = sum_chi V_chi and a linear
+   map F satisfies F(V_chi) = V_{chi o u^{-1}} with chi -> chi o u^{-1}
+   fixed-point-free on the index set, then in block form F has every diagonal
+   block zero, so tr(F) = 0.  More precisely tr(F^k) = 0 whenever u^k != 1.
+   This needs no Hecke algebra and is not a sketch.  (Checked numerically on
+   random block-permutation matrices below.)
+
+ * GEOMETRY: THE PREMISE u != 1 CANNOT OCCUR, so the branch is empty.
+   N = Z/131 is the unique Sylow-131 of G_geom = Z/131 : U_d, hence
+   characteristic in G_geom, hence normal in G_arith.  Therefore E'' = D/N is
+   defined over F_2 AND the Z/131-action on D is by F_2-automorphisms.  The
+   geometric Frobenius commutes with every F_2-automorphism of D, so it acts
+   trivially on Gal(D/E''): u = 1, ALWAYS.  Equivalently: there is no
+   "Frobenius element" of Gal(D/E'') to conjugate by.
+
+   What round 2 was groping for is the genuinely different phenomenon
+   G_arith = Z/131 : U_{d'} with d | d' | 130 strictly bigger than G_geom.
+   Then [E'' : E] = d', not d, and the constant field of D and of E'' is
+   F_(2^e) with e = d'/d; the cover is untwisted over F_(2^e) and class field
+   theory applies there.  The "no fixed piece" statement degenerates into
+   "a curve whose constant field is F_(2^e) has no points over F_(2^k) when
+   e nmid k".
+
+ * AND IN TYPES 1 AND 2, e = 1 IS FORCED (proof below), so the whole twisted
+   branch is empty and the untwisted class-field-theory form is the only one.
+
+Proof that e = 1 in types 1 and 2, from N_1(C) = 3 and #E(F_2) = 4:
+  If e > 1 the coset phi^1 G_geom is nontrivial, so every
+  Frob_P = (x -> ax+b) over an unramified rational P has a not in
+  U_d; in particular a != 1, so fix(Frob_P) = 1 exactly.
+  A C_2 branch fibre contributes 1 or 66 (fibre quantisation).
+   type 1: #E(F_2) = 4, 1 ramified, 3 unramified
+     forced total = 3 + (branch contributions, each >= 1) >= 4  vs  N_1(C) = 3
+     4 > 3  ->  CONTRADICTION, so e = 1.  G_arith = G_geom = Z/131 : U_d.
+   type 2: #E(F_2) = 4, 2 ramified, 2 unramified
+     forced total = 2 + (branch contributions, each >= 1) >= 4  vs  N_1(C) = 3
+     4 > 3  ->  CONTRADICTION, so e = 1.  G_arith = G_geom = Z/131 : U_d.
+
+  block-permutation trace lemma, random trial 0: tr = 0
+  block-permutation trace lemma, random trial 1: tr = 0
+  block-permutation trace lemma, random trial 2: tr = 0
+  (fixed-point-free block permutation => trace 0: verified)
+
+==========================================================================
+(D) the congruence 131 | #E''(F_2^k) + d*t_k  and the Prym
+==========================================================================
+P_D = P_{E''} * P_A^d   (Artin formalism; see docstring)
+tr(Frob^k | A) = -t_k for 131 nmid k   (round 3, Theorem 1)
+=> #D(F_2^k) = #E''(F_2^k) + d*t_k, and D -> E'' etale cyclic of
+   degree 131 forces 131 | #D(F_2^k).
+Writing Jac(E'') ~ E x Prym with dim Prym = g''-1 = d and
+p_k = tr(Frob^k | Prym):  #E''(F_2^k) = 2^k+1-t_k-p_k, so
+   p_k == 2^k + 1 + (d-1) t_k   (mod 131),   |p_k| <= 2d*2^(k/2).
+
+--- d = 2, g(E'') = 3, dim Prym = 2 ----------------------------
+    k=1: p_k in [2]
+    k=2: p_k in [2]
+    k=3: p_k in []
+    k=3: NO admissible p_k  ->  d = 2, types 1-2:  CLOSED by the congruence alone
+
+--- d = 10, g(E'') = 11, dim Prym = 10 ----------------------------
+    k=1: p_k in [-6]
+    k=2: p_k in [-22]
+    k=3: p_k in []
+    k=3: NO admissible p_k  ->  d = 10, types 1-2:  CLOSED by the congruence alone
+
+--- d = 26, g(E'') = 27, dim Prym = 26 ----------------------------
+    k=1: p_k in [-22]
+    k=2: p_k in [-70]
+    k=3: p_k in [-128, 3]
+    k=4: p_k in [-89]
+    k=5: p_k in [-242]
+    k=6: p_k in [-365, -234, -103, 28]
+    exhaustive search to k = 11 with the moment (Hankel) test: NO admissible Prym  -> CLOSED
+
+--- d = 130, g(E'') = 131, dim Prym = 130 ----------------------------
+    k=1: p_k in [-257, -126]
+    k=2: p_k in [-513, -382]
+    k=3: p_k in [-656, -525, -394, -263, -132, -1]
+    k=4: 9 candidates
+    k=5: p_k in [-1386]
+    k=6: 17 candidates
+    exhaustive search to k = 11 with the moment (Hankel) test: NO admissible Prym  -> CLOSED
+
+==========================================================================
+SUMMARY OF THIS SCRIPT
+==========================================================================
+* g(E'') = d+1 recomputed independently for types 1 and 2 (A).
+* E'' is an Artin-Schreier Z/2 cover of an elliptic curve isogenous
+  to E; in type 2 it is ordinary, in type 1 its 2-rank is d/2+1 (B).
+* The etale Z/131 cover is NEVER twisted: u = 1 is forced because
+  Z/131 is characteristic in G_geom, so it acts by F_2-automorphisms
+  and Frobenius commutes with it.  Round 2's trace-0 lemma is true
+  as linear algebra but its hypothesis is vacuous here; the real
+  phenomenon is G_arith > G_geom, and e = [G_arith:G_geom] = 1 is
+  forced in types 1 and 2 by the k=1 point count (C).
+* 131 | #E''(F_2^k) + d*t_k for all 131 nmid k is a new, sharp
+  necessary condition; it closes d = 2 on its own (D).
