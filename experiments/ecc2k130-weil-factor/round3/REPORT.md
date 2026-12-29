@@ -118,6 +118,14 @@ degrees `e <= 8`:
 **Theorem 2.** No degree-131 cover `C -> E` with `Jac(C) ~ E x A` has
 geometric monodromy `Z/131 : U_d` with `d` odd.
 
+*Robustness.* `odd_d_direct.py` re-proves Theorem 2 using **only** the
+point-count filter (2e), with no appeal to the characteristic-2 fundamental
+group (2d) at all: for `d` odd every inertia group is cyclic of odd order,
+hence tame, so the different is `delta(C_m) = 130 - 130/m` and
+`delta(Z/131) = 130`; no multiset of these summing to 260 with branch degrees
+`e <= 8` passes (2e), for any `d in {1,5,13,65}`. So Theorem 2 does not depend
+on the `pi_1` presentation.
+
 In particular `d = 1`: **no geometrically cyclic degree-131 cover of `E`
 works.** PR #70 established this only as strong numerical evidence from a
 cover-trace histogram; this is a proof, by a completely independent route.
