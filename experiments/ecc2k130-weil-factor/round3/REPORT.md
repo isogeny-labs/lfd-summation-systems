@@ -174,6 +174,36 @@ divisible by **4**. For `d = 2`, `g(E'') = 3` and the Weil bound gives
 | degree 263, and composite `n \| 131*263*p2` | open |
 | `A` a factor with no map to `E` | open (the general window question; no decision procedure in dim 130) |
 
+### The gluing degree is odd (new, confirmed)
+
+`other-degrees/part1_gluing_audit.py` audits the inherited constraint
+`n | 131 * 263 * p2`. For an optimal map `C -> E` Kani's lemma makes the
+gluing group `E[n] = ker(E -> A)^... ` a subgroup of order `n`, and the
+largest rational `n` with `n | f_A(alpha)` in `O_K` is the Kani bound. The
+computation gives, exactly,
+
+        Kani bound  =  gcd(u, v)  =  131 * |U_131|  =  131 * 263 * p2,
+
+where `f_A(alpha) = u + v*alpha` and `(alpha) = ` one prime above the split
+prime 2 in `O_{Q(sqrt(-7))}`. This is **odd**. The reduced resultant is
+`2^130` times it, but that factor is spurious: `2 = (alpha)(beta)` splits,
+`v_beta(f_A(alpha)) = 0`, and indeed `f_A(alpha)/2 notin O_K`, so 2 does not
+divide `f_A(alpha)` and cannot divide the gluing degree. A control over small
+`ell` (3..23) shows the same pattern every time: Kani bound `= ell*|U_ell|`
+(odd), reduced resultant `= 2^(ell-1)` times it.
+
+**Consequence.** The *degree* `n` of an optimal map `C -> E` is odd and
+divides `131 * 263 * p2`, so `n in {1, 131, 263, p2, 131*263, 131*p2, 263*p2,
+131*263*p2}`. This is a constraint on the cover degree, **not** on the affine
+monodromy parameter `d`: in the affine case `G = Z/131 : U_d` the cover
+`C -> E` has degree `[G : U_d] = 131` for every `d`, so `d` even is *not*
+excluded by this -- the even-`d` work of Theorems 3-4 stands. What the audit
+does rule out is any *optimal* cover of even degree, and composite odd degrees
+are now the explicit finite list above. (A non-optimal map factors through an
+isogeny and is treated separately.) Independently re-derived from the parent
+session; `part1_gluing_audit.py` runs to completion, output in
+`part1_gluing_audit.out`.
+
 ## 4. A constraint valid at every degree
 
 `P_A` is irreducible over `Q`: its 260 roots `alpha zeta^a, beta zeta^a` are

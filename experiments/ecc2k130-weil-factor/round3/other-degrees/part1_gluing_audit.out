@@ -1,0 +1,62 @@
+========================================================================
+PART 1 -- gluing-degree constraint audit
+========================================================================
+t_131  = -22283658519494248867
+U_131  = 38531015900842053623  (|U_131| = 38531015900842053623 )
+U_131 mod 2   = 1    -> U_131 is odd
+U_131 mod 131 = 130
+263 * p2       = 38531015900842053623
+|U_131| == 263*p2 : True
+  is_prime(131) = True
+  is_prime(263) = True
+  is_prime(146505763881528721) = True
+
+deg f_A = 260  remainder of the division zero: True
+f_A(1) = #A(F_2) = 680564733841876926932320129493409985129
+  bit length 130  prime: True
+Weil functional equation on P_A holds: True
+
+f_A(alpha) = u + v*alpha with
+  u = 173985343083331999053492388683639192208042
+  v = -20502390328641556619154486123585780614857
+closed form alpha^130 * 131 * U_131 ==  f_A(alpha) : True
+
+(D)  largest rational n with n | f_A(alpha) in O_K  =  gcd(u,v) = 5047563083010309024613
+     131 * |U_131| = 5047563083010309024613
+     equal: True
+     D odd: True
+     factorisation of D: 131 * 38531015900842053623 = 131 * 263 * 146505763881528721
+
+(R)  reduced resultant Res_red(f_E, f_A) = smallest positive m in (f_A(alpha))
+     N(f_A(alpha)) = 34678711041557780679300015043569062876790071141302597272935295438700457743567814656
+     R = 6870386852277989388753727370868451982441186360232043570266112
+     2^130 * 131 * |U_131| = 6870386852277989388753727370868451982441186360232043570266112
+     equal: True
+     v_2(R) = 130
+
+ratio R / D = 1361129467683753853853498429727072845824 = 2^130
+
+Why the 2-part drops in (D) but not in (R):
+  (2) = (alpha)(beta) in O_K, two distinct primes (2 splits, disc -7).
+  v_beta(f_A(alpha)) = v_beta(alpha)^130 + v_beta(131*U_131)
+    v_beta(alpha) = 0 ;  131*U_131 odd  =>  v_beta(131*U_131) = 0.
+  So v_beta(f_A(alpha)) = 0 and 2 does not divide f_A(alpha) in O_K.
+  Direct check: f_A(alpha)/2 in O_K ? False
+  (R) instead asks for the smallest *rational* multiple lying in the
+  ideal, which must absorb v_alpha = 130, giving the spurious 2^130.
+
+U_k mod 2 for k = 1..20: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+all U_k odd for 1<=k<=300: True
+
+Control: same computation for Res_{F_2^ell/F_2}(E), ell small prime.
+ ell |  gcd(u,v) (Kani bound)      |  ell*|U_ell|  | reduced resultant / Kani
+   3 | 3                          | 3             | 2^2
+   5 | 5                          | 5             | 2^4
+   7 | 49                         | 49            | 2^6
+  11 | 253                        | 253           | 2^10
+  13 | 13                         | 13            | 2^12
+  19 | 8683                       | 8683          | 2^18
+  23 | 22241                      | 22241         | 2^22
+
+In every control the Kani bound is exactly ell*|U_ell| (odd) and the
+reduced resultant is 2^(ell-1) times it.
