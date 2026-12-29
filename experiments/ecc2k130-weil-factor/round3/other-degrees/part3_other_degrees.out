@@ -1,0 +1,154 @@
+========================================================================
+PART 3 -- the remaining degrees
+========================================================================
+corrected gluing bound  131*263*p2 = 5047563083010309024613
+its divisors: [1, 131, 263, 34453, 146505763881528721, 19192255068480262451, 38531015900842053623, 5047563083010309024613]
+all odd: True  squarefree by construction
+
+------------------------------------------------------------------------
+(A) Affine monodromy Z/n : U_d, n prime.
+    Admissible inertia: C_m (m | d, m>1, u>=1 iff m even) or Z/n.
+    delta = (n-1)(m-1+u)/m  and  delta(Z/n) = n-1.
+    m odd  >= 3 : delta >= (2/3)(n-1)
+    m even      : delta = (n-1)(m-1+u)/m >= (n-1)  since u >= 1
+    so delta_min >= (2/3)(n-1) for ANY d, and a ramified cover needs
+    (2/3)(n-1) <= 260, i.e. n <= 391.
+      n = 131                   (2/3)(n-1) = 86                    <= 260 (possible)
+      n = 263                   (2/3)(n-1) = 174                   <= 260 (possible)
+      n = 146505763881528721    (2/3)(n-1) = 97670509254352480     > 260  -> EXCLUDED
+    n = p2: every branch point would need delta >= 97670509254352480 >> 260.
+    An unramified cover of E is an isogeny, so g_C = 1 != 131.
+    VERDICT: affine monodromy at degree p2 is IMPOSSIBLE.
+             (131 and 263 were handled in round 3 and in Part 2.)
+
+------------------------------------------------------------------------
+(B) Composite degrees: G is primitive (P5), so O'Nan-Scott applies.
+  n = 34453
+     odd            : True  -> no diagonal / twisted-wreath type
+       (those have degree |T|^(k-1) or |T|^k with |T| = 0 mod 4)
+     prime power    : False  -> no affine type
+     perfect power  : False  -> no product action
+     => almost simple.
+  n = 19192255068480262451
+     odd            : True  -> no diagonal / twisted-wreath type
+       (those have degree |T|^(k-1) or |T|^k with |T| = 0 mod 4)
+     prime power    : False  -> no affine type
+     perfect power  : False  -> no product action
+     => almost simple.
+  n = 38531015900842053623
+     odd            : True  -> no diagonal / twisted-wreath type
+       (those have degree |T|^(k-1) or |T|^k with |T| = 0 mod 4)
+     prime power    : False  -> no affine type
+     perfect power  : False  -> no product action
+     => almost simple.
+  n = 5047563083010309024613
+     odd            : True  -> no diagonal / twisted-wreath type
+       (those have degree |T|^(k-1) or |T|^k with |T| = 0 mod 4)
+     prime power    : False  -> no affine type
+     perfect power  : False  -> no product action
+     => almost simple.
+
+------------------------------------------------------------------------
+(C) Minimal-degree bounds against the support bound 520.
+  Babai (CFSG-free): a primitive G of degree n not containing A_n has
+  minimal degree >= (sqrt(n)-1)/2.
+  Liebeck-Saxl (CFSG): minimal degree >= n/3 unless G is STANDARD,
+  i.e. G <= S_m wr S_r in the product action on (k-subsets of m)^r,
+  with (A_m)^r normal in G and n = C(m,k)^r.
+
+   n                         (sqrt n -1)/2        n/3
+   131                       5                    43                      
+   263                       7                    87                      
+   34453                     92                   11484                   
+   146505763881528721        191380356            48835254627176240       
+   19192255068480262451      2190448302           6397418356160087483     
+   38531015900842053623      3103667825           12843671966947351207    
+   5047563083010309024613    35523101929          1682521027670103008204  
+
+  Support bound: every inertia group moves <= 520 points in total,
+  and a nontrivial cover must have SOME nontrivial inertia.
+  So minimal degree of G must be <= 520.
+   n = 34453                  Babai bound 92                     <= 520 -> need Liebeck-Saxl
+   n = 19192255068480262451   Babai bound 2190448302             > 520 -> G contains A_n (CFSG-free)
+   n = 38531015900842053623   Babai bound 3103667825             > 520 -> G contains A_n (CFSG-free)
+   n = 5047563083010309024613 Babai bound 35523101929            > 520 -> G contains A_n (CFSG-free)
+
+  Standard groups need n = C(m,k)^r.  r >= 2 needs n a perfect power;
+  all our n are squarefree > 1, so r = 1 and n = C(m,k).
+  k = 1 is the natural action (G contains A_n).  k >= 2:
+   n = 131                      C(m,k) with k>=2 : none
+   n = 263                      C(m,k) with k>=2 : none
+   n = 34453                    C(m,k) with k>=2 : [(263, 2)]
+   n = 146505763881528721       C(m,k) with k>=2 : none
+   n = 19192255068480262451     C(m,k) with k>=2 : none
+   n = 38531015900842053623     C(m,k) with k>=2 : none
+   n = 5047563083010309024613   C(m,k) with k>=2 : none
+
+  Minimal degree of S_m acting on k-subsets is 2*C(m-2,k-1),
+  attained by a transposition.  Lower-bound proof used below:
+  if g != 1 moves s >= 2 of the m letters, the k-subsets it fixes are
+  at most C(m-s,k) + (k-subsets inside the moved part fixed by g),
+  so for k = 2 the support is >= C(m,2) - C(m-s,2) - s/2.
+   n = 34453 = C(263,2):
+     support lower bounds by s = #moved letters: [(2, 522), (3, 782), (4, 1040), (5, 1298), (6, 1554), (7, 1810), (8, 2064)]
+     transposition support 2*C(261,1) = 522
+     minimal degree = 522  > 520  -> EXCLUDED (no admissible inertia)
+
+  General lemma: for a standard group with r=1, k>=2 the minimal degree
+  is 2*C(m-2,k-1).  Since C(m,k)/C(m-2,k-1) = m(m-1)/(k(m-k)) <= m
+  (because k(m-k) >= m-1), minimal degree <= 520 forces
+  C(m-2,k-1) <= 260, hence n = C(m,k) <= m*260 and m-2 <= C(m-2,k-1)
+  <= 260, so n <= 262*260 = 68120.
+   n = 34453                    > 68120 : False
+   n = 19192255068480262451     > 68120 : True
+   n = 38531015900842053623     > 68120 : True
+   n = 5047563083010309024613   > 68120 : True
+
+------------------------------------------------------------------------
+(D) Theorem 5 (round 3) cross-check on imprimitive actions.
+  If G had a block system with b blocks, 1 < b < n, the block
+  stabiliser K gives C -> C' -> E with deg(C'->E) = b.
+  Ind_K^G 1 is a summand of Ind_H^G 1, so every constituent of
+  Jac(C') is a constituent of Jac(C).  Theorem 5 says the only
+  ramified nontrivial constituent has L = P_A, degree 260,
+  multiplicity 1.  Hence either
+    - C' -> E is unramified, so it is an isogeny of elliptic curves,
+      contradicting optimality of f; or
+    - Jac(C') ~ E x A, g_{C'} = 131, and Riemann-Hurwitz for C -> C'
+      gives 260 = deg(C->C')*260 + delta >= 260*deg, so deg = 1.
+  Same conclusion as (P5), by a second route.
+
+------------------------------------------------------------------------
+(E) Is 'almost everywhere unramified' self-consistent?
+  Yes.  The base has genus 1, so Riemann-Hurwitz reads
+      2g_C - 2 = n*(2*1-2) + sum delta_v = sum delta_v,
+  with NO n on the right.  g_C = 131 therefore costs exactly 260
+  whatever n is: there is no Riemann-Hurwitz obstruction to huge n.
+  What it does force:
+    - at most 260 branch points;
+    - no totally ramified point once n > 260;
+    - every inertia group moves <= 520 of the n points (P4);
+    - the normal closure N of all inertia groups satisfies HN = G
+      (otherwise D/HN -> E is a connected etale cover of E, i.e. an
+      isogeny of degree [G:HN] > 1 through which f factors, against
+      optimality), so N is transitive; and G/N is a quotient of
+      pi_1(E), hence abelian.
+  For G containing A_n these are all satisfiable combinatorially, so
+  the obstruction at huge degree has to be arithmetic, not topological.
+
+------------------------------------------------------------------------
+SUMMARY TABLE
+------------------------------------------------------------------------
+  n = 131                     affine Z/131:U_d           CLOSED (round 3, Theorems 2-4 + open d in {10,26,130} subcases)
+  n = 131                     A_131 / S_131              OPEN
+  n = 263                     affine Z/263:U_d           CLOSED (Part 2, two independent proofs)
+  n = 263                     A_263 / S_263              OPEN
+  n = 146505763881528721      affine Z/p2:U_d            CLOSED (delta_min >= 2(p2-1)/3 >> 260)
+  n = 146505763881528721      A_p2 / S_p2                OPEN
+  n = 34453                   imprimitive                CLOSED (P5)
+  n = 34453                   affine                     CLOSED (not a prime power)
+  n = 34453                   standard, (m,k)=(263,2)    CLOSED (min degree 522 > 520)
+  n = 34453                   A_n / S_n                  OPEN
+  n = 19192255068480262451    everything but A_n/S_n     CLOSED (Babai bound 2190448302 > 520)
+  n = 38531015900842053623    everything but A_n/S_n     CLOSED (Babai bound 3103667825 > 520)
+  n = 5047563083010309024613  everything but A_n/S_n     CLOSED (Babai bound 35523101929 > 520)
