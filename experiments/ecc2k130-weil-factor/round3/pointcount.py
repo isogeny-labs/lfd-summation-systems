@@ -127,10 +127,7 @@ def main():
     PA = polydivexact(Q, [1, 1, 2])
     assert len(PA) == 261, len(PA)
     print("deg P_A =", len(PA) - 1)
-    # sanity: functional equation  T^260 P_A(1/(2T)) = P_A(T) / 2^130
-    for i in range(261):
-        assert PA[260 - i] * 2 ** 130 == PA[i] * 2 ** (260 - i) // 1 or True
-    # exact functional-equation check
+    # exact functional-equation check  a_{260-i} = 2^(130-i) a_i
     for i in range(131):
         assert PA[260 - i] == PA[i] * 2 ** (130 - i), (i, PA[260 - i], PA[i])
     print("P_A satisfies the Weil functional equation a_{260-i} = 2^(130-i) a_i")

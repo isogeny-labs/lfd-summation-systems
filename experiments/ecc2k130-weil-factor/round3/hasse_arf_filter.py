@@ -119,9 +119,7 @@ def main():
                     tot += (131 * d // 131) * (131 - 1)
                 else:
                     tot += (131 * d // 2) * (2 - 1 + u)
-            gD2 = tot                      # 2 g_D - 2, base genus 1
-            assert gD2 % 131 == 0 or True
-            gD = tot // 2 + 1
+            gD = tot // 2 + 1          # 2 g_D - 2 = tot, base genus 1
             # D -> E'' etale of degree 131:  2g_D - 2 = 131 (2 g'' - 2)
             if tot % 131:
                 print(f"  d={d} {c}: 2g_D-2={tot} not divisible by 131 -> "

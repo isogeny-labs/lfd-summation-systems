@@ -93,10 +93,13 @@ generators multiply to 1 in the prime-to-2 part of `G^ab = U_d = Z/d`.
         t_k  <=  sum over F_(2^k)-rational branch points of (f_i - 1),
 
 because each unramified rational point contributes at most 1 and each ramified
-one at most `f_i`. The binding values are `t_3 = 5`, `t_4 = 1`, `t_6 = 9`,
-`t_7 = 13`. Since `E` has no degree-3 point and at most two branch points, a
-configuration with no `F_2`-rational branch point cannot satisfy `k = 3, 4, 7`
-at once: **at least one branch point is `F_2`-rational**.
+one at most `f_i`. Already `k = 3` alone forces it: `t_3 = 5`, `E` has no
+degree-3 point, and with at most two branch points a configuration with no
+`F_2`-rational branch point gives `t_3 <= 0`. So **at least one branch point is
+`F_2`-rational**. (This covers only the case of two distinct rational branch
+points or one; the case of two conjugate branch points forming a single
+degree-2 closed point is closed separately by the exact fibre-quantisation
+lemma of `affine-residue/`, noted in Section 3.)
 
 **(2f) Filter C -- Hasse-Arf.** `D_w / E_v^unr` is abelian with group `C_m`,
 so the upper-numbering break `phi(u) = 2u/m` is an integer: **`m | 2u`**.
@@ -151,12 +154,29 @@ Put `E'' = D/(Z/131)`, so `[E'' : E] = d` and `D -> E''` is cyclic of degree
 
 *Types 1 and 2* (inertia all `C_2`): `I cap Z/131 = 1`, so `D -> E''` is
 **etale**, and `2g_D - 2 = 131(2g'' - 2)` gives `g(E'') = d + 1`.
-Class field theory then needs `131 | h`, `h = #Pic^0(E'')(F_2)`.
-But `E'' -> E` gives `Jac(E'') ~ E x Prym`, so `h = #E(F_2) * #Prym(F_2)` is
-divisible by **4**. For `d = 2`, `g(E'') = 3` and the Weil bound gives
-`h <= (1+sqrt 2)^6 = 197`, and no multiple of `lcm(4,131) = 524` is `<= 197`.
+If the etale `Z/131` cover is **untwisted** (`G_arith = G_geom`, Frobenius
+acting trivially on `Gal(D/E'') = Z/131`), class field theory needs
+`131 | h`, `h = #Pic^0(E'')(F_2)`. Then `E'' -> E` gives `Jac(E'') ~ E x Prym`,
+so `h = #E(F_2) * #Prym(F_2)` is divisible by **4**; for `d = 2`, `g(E'') = 3`,
+the Weil bound gives `h <= (1 + sqrt 2)^6 = 197`, and no multiple of
+`lcm(4,131) = 524` is `<= 197`.
 
-**Theorem 4.** `d = 2` with types 1 or 2 is impossible.
+**Theorem 4 (restated after red-team review).** `d = 2` with types 1 or 2 and
+an **untwisted** `Z/131` cover is impossible. The red-team correctly noted that
+hypothesis H3 constrains only `G_geom`, so the class-field-theory step above
+does **not** by itself exclude the *twisted* (`mu_131`) form -- and indeed A's
+Frobenius eigenvalues `alpha zeta^j` are exactly a `mu_131` signature, so the
+twisted form is the natural one. **The twisted case does not reopen `d = 2`,
+however:** the exact fibre-quantisation lemma of `affine-residue/` (Section 3,
+Lemma Q) closes every even `d` and every type, and it is twist-robust --
+`fix(g) in {0,1,131}` holds for all of `AGL(1,131)` (not just `G_geom`), and the
+branch-fibre count is all-or-nothing (`1` or `1 + 130/m`) by an argument that
+accounts for Frobenius acting by `x -> cx`. So the correct status of `d = 2` is
+**closed**, via Lemma Q rather than via Theorem 4's CFT argument alone. (An
+earlier auxiliary claim that the `Z/131` cover is "never twisted because
+`Z/131` is characteristic in `G_geom`" is withdrawn: characteristic gives that
+`G_arith` normalises `Z/131`, not that Frobenius centralises it. The closure
+does not need it.)
 
 *Type 3*: `D -> E''` is tamely totally ramified at the `d` points over the
 `Z/131` branch point, and `g(E'') = d/2 + 1`.
@@ -224,10 +244,20 @@ session; `part1_gluing_audit.py` runs to completion, output in
 
 ## 4. A constraint valid at every degree
 
-`P_A` is irreducible over `Q`: its 260 roots `alpha zeta^a, beta zeta^a` are
-distinct, because `alpha/beta = (-3-sqrt(-7))/4` is a root of `2x^2+3x+2`,
-hence not an algebraic integer, hence not a root of unity. By the Artin
-formalism `P_C/P_E = prod_rho L(rho,T)^{m_rho}` over the nontrivial
+`P_A` is irreducible over `Q`. (The earlier draft argued this from the roots
+being *distinct*, which is a non-sequitur -- distinct gives squarefree, not
+irreducible; indeed the small analogue at `ell = 7` has distinct roots yet
+`P_A^(7)` factors `6 + 6` over `Z`, because `sqrt(-7) in Q(zeta_7)`. The
+correct argument:) the 260 roots are `alpha zeta^a, beta zeta^a`
+(`a = 1..130`) with `alpha, beta` the roots of `x^2 + x + 2`, generating
+`K = Q(zeta_131, sqrt(-7))`. The quadratic subfield of `Q(zeta_131)` is
+`Q(sqrt(-131))` (since `131 = 3 mod 4`), and `-7` is not a square times `-131`
+(their ratio `7*131 = 917` is not a square), so `sqrt(-7) notin Q(zeta_131)`
+and `[K : Q] = 2 * 130 = 260`. Hence `Gal(K/Q)` acts transitively on the 260
+roots and `P_A` is irreducible. (At `ell = 7`, `sqrt(-7) in Q(zeta_7)` collapses
+the degree to 6 and `P_A` splits -- the red-team's exhibited counterexample to
+the old reasoning, which this proof correctly excludes at `ell = 131`.) By the
+Artin formalism `P_C/P_E = prod_rho L(rho,T)^{m_rho}` over the nontrivial
 `Q`-irreducible constituents of `Ind_H^G 1`, with `L(rho,T) in Z[T]`.
 Irreducibility of `P_A = P_C/P_E` therefore forces:
 
@@ -250,9 +280,11 @@ instead.
 - Filter (2e) uses only `k <= 7`; for `k >= 8` a totally split fibre becomes
   possible and the inequality goes slack. That was checked, not assumed.
 - Theorem 4 uses `h = 4 * #Prym(F_2)`, i.e. that isogenous abelian varieties
-  over a finite field have equal point counts (Tate). The class field theory
-  step assumes the `Z/131` cover is untwisted; the twisted case is folded into
-  the open row for type 3 and is being examined separately.
+  over a finite field have equal point counts (Tate). Its class-field-theory
+  step assumes the `Z/131` cover is untwisted and so does **not** close `d = 2`
+  on its own; the twisted form is the natural one here. The actual closure of
+  every even `d` (including `d = 2`) is Lemma Q of `affine-residue/`, which is
+  twist-robust -- see the restated Theorem 4 and Section 3.
 - The branch-degree scan caps `e <= 8`; degrees above 7 are indistinguishable
   for filter (2e), so the cap is harmless there, but any argument that needs
   the actual degree of a branch point must establish it separately.
