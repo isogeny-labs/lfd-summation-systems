@@ -189,7 +189,7 @@ does not need it.)
 | `Z/131 : U_d`, `d` even, all inertia and all 3 types | **closed** (Theorem 3 + the exact fibre-quantisation lemma, `affine-residue/`) |
 | degree 263, affine `Z/263 : U_d`, every `d` | **closed** (`other-degrees/`, two independent proofs) |
 | every composite odd degree `n \| 131*263*p2` | **closed** except `A_n`/`S_n` (`other-degrees/`) |
-| **`A_n` / `S_n` monodromy, every admissible degree `n`** | **the single remaining open case** |
+| **`A_n` / `S_n` monodromy, every admissible degree `n`** | **the single remaining open case** (four independent tests now powerless against it: Artin, point-count, explicit-formula, and the ordinary/2-torsion test of `a131-s131-ordinary/`) |
 | `A` a factor with no map to `E` | open (the general window question; no decision procedure in dim 130) |
 
 **The entire affine and imprimitive residue is now closed. What remains is
