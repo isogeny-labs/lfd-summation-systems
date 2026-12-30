@@ -1,0 +1,65 @@
+======================================================================
+A x F_{2^k} simple?  [Q(pi^k):Q] for pi = alpha*zeta
+======================================================================
+  k=   1: [Q(pi^k):Q] = 260  -> A x F_(2^k) SIMPLE (CM by K)
+  k=   2: [Q(pi^k):Q] = 260  -> A x F_(2^k) SIMPLE (CM by K)
+  k=   3: [Q(pi^k):Q] = 260  -> A x F_(2^k) SIMPLE (CM by K)
+  k=   4: [Q(pi^k):Q] = 260  -> A x F_(2^k) SIMPLE (CM by K)
+  k=   5: [Q(pi^k):Q] = 260  -> A x F_(2^k) SIMPLE (CM by K)
+  k=  10: [Q(pi^k):Q] = 260  -> A x F_(2^k) SIMPLE (CM by K)
+  k=  65: [Q(pi^k):Q] = 260  -> A x F_(2^k) SIMPLE (CM by K)
+  k= 130: [Q(pi^k):Q] = 260  -> A x F_(2^k) SIMPLE (CM by K)
+  k= 131: [Q(pi^k):Q] =   2  -> A x F_(2^k) splits (~ power of elliptic)
+  k= 262: [Q(pi^k):Q] =   2  -> A x F_(2^k) splits (~ power of elliptic)
+
+  beta/alpha satisfies 2y^2+3y+2=0: True; |beta/alpha|=1: True;
+  not an algebraic integer => not a root of unity (Kronecker), so the
+  eps=-1 Galois branch never fixes pi^k: [Q(pi^k):Q]=260 for 131 nmid k.
+  => minimal field over which A ~ power of an elliptic curve is F_(2^131).
+
+======================================================================
+Dimension bookkeeping: which degrees n can have std-isotypic Prym = A?
+======================================================================
+  Prym of an n-point A_n/S_n cover = std-isotypic, dim = dim(B_std)*(n-1).
+  dim A = 130, so need (n-1) | 130.  Admissible odd n | 131*263*p2:
+    n=                     131: (n-1)|130 ? True   dim B_std = 1
+    n=                     263: (n-1)|130 ? False  -> Prym cannot be A (dim mismatch)
+    n=                   34453: (n-1)|130 ? False  -> Prym cannot be A (dim mismatch)
+    n=      146505763881528721: (n-1)|130 ? False  -> Prym cannot be A (dim mismatch)
+    n=    19192255068480262451: (n-1)|130 ? False  -> Prym cannot be A (dim mismatch)
+    n=    38531015900842053623: (n-1)|130 ? False  -> Prym cannot be A (dim mismatch)
+    n=  5047563083010309024613: (n-1)|130 ? False  -> Prym cannot be A (dim mismatch)
+
+  Only n = 131 has (n-1) | 130 (dim B_std = 1, B_std an elliptic curve).
+  All other admissible degrees are excluded by the dimension mismatch.
+
+======================================================================
+ATTEMPTED splitting-field kill, and why it FAILS (recorded honestly)
+======================================================================
+  The attempt: for n=131, the Galois closure D has constant field F_{2^e},
+  e = [G_arith:G_geom] <= [S_131:A_131] = 2.  One hopes that over F_{2^e} the
+  std-isotypic structure forces A x F_{2^e} to be a power of an elliptic curve,
+  contradicting A x F_{2^e} simple (shown above, 131 nmid e).
+
+  WHY IT FAILS.  The multiplicity of std in Jac(C) = Jac(D)^H is
+      <std, Ind_H^G 1> = <std, triv (+) std> = 1,
+  so the Prym A equals the primitive multiplicity space B_std itself:
+      A = B_std,   dim B_std = dim A = 130   (NOT an elliptic curve).
+  Over F_{2^e} one gets only A x F_{2^e} = A (B_std = A), no splitting.  The
+  elliptic curve E' with A ~ E'^130 appears over F_{2^131} from A's OWN CM
+  (the zeta_131 collapse of pi = alpha*zeta), which is unrelated to the cover's
+  constant field e <= 2.  So e <= 2 does NOT force A to split early, and there
+  is NO contradiction.
+
+  The intuition "A's order-131 structure needs a large monodromy twist" also
+  fails: zeta_131 in End(A) (x) Q comes from Frobenius (zeta = alpha^{-1} pi),
+  i.e. it is ARITHMETIC (automatic for any simple ordinary A by Tate), not a
+  geometric automorphism, so it is compatible with any monodromy and imposes
+  no constraint on G_geom.
+
+  VERDICT: this attack does NOT close the window.  A_n/S_n monodromy with
+  Prym ~ A remains OPEN.  The only correct, reusable outputs of this file are
+  the arithmetic facts above (A x F_{2^k} simple for 131 nmid k; splitting
+  field F_{2^131}) and the dimension filter (only n=131 can have std-isotypic
+  Prym of dim 130); neither yields a contradiction.
+ARITHMETIC CHECKS PASSED; KILL REFUTED (no closure).
