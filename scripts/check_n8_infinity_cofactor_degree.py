@@ -4,6 +4,13 @@
 This is an exact SymPy regression of one explicit four-monomial circuit,
 not a replacement for the arbitrary-circuit Lean theorem.
 """
+# This gate carries its verdict in `assert`, which `python -O` strips: under
+# -O it printed its PASS banner having compared nothing. Refuse that mode
+# rather than report a pass it did not establish.
+import sys as _sys
+if _sys.flags.optimize:
+    raise SystemExit(__file__ + ': refuses to run under python -O, because its checks are assertions')
+
 from sympy import Matrix, Poly, Symbol, cancel, diff, factor, prod, S
 
 X = Symbol("X")

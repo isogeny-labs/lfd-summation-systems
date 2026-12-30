@@ -5,6 +5,13 @@ Checks the recurrence, degree ceiling, and all cofactor identities
 for the actual 4-term rational relation x*z - x - z - 5/2 = 0.
 This is a finite test, NOT a proof of GrowthSpread.SpreadBound.
 """
+# This gate carries its verdict in `assert`, which `python -O` strips: under
+# -O it printed its PASS banner having compared nothing. Refuse that mode
+# rather than report a pass it did not establish.
+import sys as _sys
+if _sys.flags.optimize:
+    raise SystemExit(__file__ + ': refuses to run under python -O, because its checks are assertions')
+
 from fractions import Fraction as F
 from itertools import permutations
 

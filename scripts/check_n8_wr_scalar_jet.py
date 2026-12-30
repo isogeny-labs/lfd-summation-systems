@@ -4,6 +4,13 @@
 Lean on this PR proves only the triangular jet determinant. This script
 separately tests the full prospective determinant identity over Q(X).
 """
+# This gate carries its verdict in `assert`, which `python -O` strips: under
+# -O it printed its PASS banner having compared nothing. Refuse that mode
+# rather than report a pass it did not establish.
+import sys as _sys
+if _sys.flags.optimize:
+    raise SystemExit(__file__ + ': refuses to run under python -O, because its checks are assertions')
+
 import sympy as sp
 
 X = sp.symbols("X")

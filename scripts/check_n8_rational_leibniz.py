@@ -4,6 +4,13 @@
 This does not replace the pinned Lean proof. It tests exact nontrivial
 rational numerators/denominators, including two-torsion monomials.
 """
+# This gate carries its verdict in `assert`, which `python -O` strips: under
+# -O it printed its PASS banner having compared nothing. Refuse that mode
+# rather than report a pass it did not establish.
+import sys as _sys
+if _sys.flags.optimize:
+    raise SystemExit(__file__ + ': refuses to run under python -O, because its checks are assertions')
+
 from math import comb
 
 import sympy as sp

@@ -6,6 +6,13 @@ implements the polynomial numerator recurrence.  Each tested dependence
 is the genuine identity x^(u+1) z^v = x^u z^v + x^(u+1) z^(v-1)
 + c x^u z^(v-1), where z=(x+c)/(x-1).
 """
+# This gate carries its verdict in `assert`, which `python -O` strips: under
+# -O it printed its PASS banner having compared nothing. Refuse that mode
+# rather than report a pass it did not establish.
+import sys as _sys
+if _sys.flags.optimize:
+    raise SystemExit(__file__ + ': refuses to run under python -O, because its checks are assertions')
+
 import sympy as sp
 
 x = sp.Symbol("x")
