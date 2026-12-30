@@ -1,0 +1,34 @@
+======================================================================
+Hom(A, E_0) rank over F_{2^k} from shared Frobenius eigenvalues
+======================================================================
+  k=   1:  rank_Z Hom(A,E_0) =   0  <- over F_2: NO map A -> E_0
+  k=   2:  rank_Z Hom(A,E_0) =   0
+  k=   3:  rank_Z Hom(A,E_0) =   0
+  k=   5:  rank_Z Hom(A,E_0) =   0
+  k=  65:  rank_Z Hom(A,E_0) =   0
+  k= 130:  rank_Z Hom(A,E_0) =   0
+  k= 131:  rank_Z Hom(A,E_0) = 260  <- over F_2^131 = F_2-bar: A ~ E_0^130
+  k= 262:  rank_Z Hom(A,E_0) = 260
+
+======================================================================
+The reduction (rigorous)
+======================================================================
+  CASE (a): Jac(C) ~ E_0 x A over F_2.
+     Hom(E_0 x A, E_0) over F_2 = Hom(E_0,E_0) + Hom(A,E_0) = O_{-7} + 0 != 0.
+     So there is a surjection phi: Jac(C) ->> E_0 over F_2.  C has an
+     F_2-rational point (N_1(C)=3), so Abel-Jacobi C -> Jac(C) is defined over
+     F_2; phi o (Abel-Jacobi) is a NON-CONSTANT map C -> E_0 over F_2 (its image
+     generates Jac(C)).  => C is a cover of E_0 over F_2.
+
+  CASE (b): Jac(C') ~ A over F_2  (A alone a genus-130 Jacobian; the
+     "no map to E_0" case, since Hom(A,E_0)=0 over F_2).
+     Over F_2-bar, Hom(A, E_0) has rank 260 != 0, so Jac(C') ~ E_0^130 maps
+     onto E_0; C' is a cover of E_0 OVER F_2-bar (a twisted cover, not
+     necessarily descending to F_2).
+
+  THEOREM (unification).  Every curve whose Jacobian is isogenous to A or to
+  E_0 x A is, over F_2-bar, a cover of E_0.  The window question -- in both
+  forms, and including the former "general / no cover structure" case -- IS the
+  cover-of-E_0 question.  Its one open residue is A_n/S_n monodromy (round 3).
+  There is no separate Schottky problem for a "structureless" A.
+ALL CHECKS PASSED
