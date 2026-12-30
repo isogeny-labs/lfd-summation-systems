@@ -5,6 +5,13 @@ Validates the exact Semaev identity, the Möbius involution and the
 nonvanishing denominator at its second application. These finite tests
 DO NOT establish the function-field valuation/spread theorem or certify Lean.
 """
+# This gate carries its verdict in `assert`, which `python -O` strips: under
+# -O it printed its PASS banner having compared nothing. Refuse that mode
+# rather than report a pass it did not establish.
+import sys as _sys
+if _sys.flags.optimize:
+    raise SystemExit(__file__ + ': refuses to run under python -O, because its checks are assertions')
+
 from random import Random
 
 

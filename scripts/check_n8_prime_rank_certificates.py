@@ -10,6 +10,13 @@ integer identity M*z=d*b; every prime not dividing d preserves membership.
 This tool does NOT construct N8's entire closure or prove an LFD theorem.
 No floating-point arithmetic, probabilistic rank or modular inference.
 """
+# This gate carries its verdict in `assert`, which `python -O` strips: under
+# -O it printed its PASS banner having compared nothing. Refuse that mode
+# rather than report a pass it did not establish.
+import sys as _sys
+if _sys.flags.optimize:
+    raise SystemExit(__file__ + ': refuses to run under python -O, because its checks are assertions')
+
 from dataclasses import dataclass
 from itertools import combinations
 from math import gcd

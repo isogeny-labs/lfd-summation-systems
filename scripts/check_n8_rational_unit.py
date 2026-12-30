@@ -4,6 +4,13 @@
 Uses only the standard library. The proof (in docs/proofs/N8-rational-unit-family.md)
 is symbolic and applies to every k. This script merely checks examples.
 """
+# This gate carries its verdict in `assert`, which `python -O` strips: under
+# -O it printed its PASS banner having compared nothing. Refuse that mode
+# rather than report a pass it did not establish.
+import sys as _sys
+if _sys.flags.optimize:
+    raise SystemExit(__file__ + ': refuses to run under python -O, because its checks are assertions')
+
 from math import isqrt
 
 

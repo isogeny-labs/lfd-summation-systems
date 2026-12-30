@@ -10,6 +10,13 @@ of size 2..6, and independently verify:
 
 This finite regression is not a proof of GrowthSpread.SpreadBound.
 """
+# This gate carries its verdict in `assert`, which `python -O` strips: under
+# -O it printed its PASS banner having compared nothing. Refuse that mode
+# rather than report a pass it did not establish.
+import sys as _sys
+if _sys.flags.optimize:
+    raise SystemExit(__file__ + ': refuses to run under python -O, because its checks are assertions')
+
 from functools import lru_cache
 from itertools import combinations, product
 

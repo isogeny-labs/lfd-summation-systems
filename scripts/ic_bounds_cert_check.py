@@ -722,6 +722,12 @@ def verify(a) -> dict:
     chk('config_k_p_D_match_instance', cfg['k'] == k and cfg['p'] == p and cfg['D'] == D,
         dict(config=[cfg['k'], cfg['p'], cfg['D']], instance_and_flags=[k, p, D]))
     chk('p_prime_odd_below_2^24', p % 2 == 1 and p < (1 << 24) and is_prime(p))
+    # Without a, b and target the generator cannot be tied to S_3 at all, and
+    # every later verdict is relative to whatever dictionary the instance
+    # supplies. Treat their absence as a format failure rather than letting
+    # the cross-check below be skipped.
+    missing_sg = [x for x in ('a', 'b', 'target') if x not in inst]
+    chk('instance_names_a_b_target', not missing_sg, missing_sg)
     chk('manifest_lists_every_part', len(man['ntiles']) == (2 if split else 1))
     unlisted = sorted(f for f in os.listdir(ck) if f != 'manifest.json' and f not in man['files'])
     chk('no_unlisted_files_in_checkpoint_dir', not unlisted, unlisted[:5])
@@ -881,7 +887,9 @@ def verify(a) -> dict:
     one_in_W = all(one_results.values())
     V['basis_sha256'] = hashes
     V['closed'] = bool(closed)
-    V['g_in_W'] = bool(g_ok and (V['generator']['instance_equals_formula'] is not False))
+    # `is True`, not `is not False`: None means the S_3 cross-check never ran,
+    # which is not evidence that it passed.
+    V['g_in_W'] = bool(g_ok and V['generator']['instance_equals_formula'] is True)
     V['generator_multiples_in_W'] = bool(gm_ok)
     V['one_excluded'] = bool(not one_in_W)
     if not g_ok:

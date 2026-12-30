@@ -5,6 +5,13 @@ The relation x*z = x + z + c, z=(x+c)/(x-1), gives
 z = -c*1 - x + x*z. For each omitted column check both polynomial
 cofactors, the nonzero denominator, and the derived rational quotient.
 """
+# This gate carries its verdict in `assert`, which `python -O` strips: under
+# -O it printed its PASS banner having compared nothing. Refuse that mode
+# rather than report a pass it did not establish.
+import sys as _sys
+if _sys.flags.optimize:
+    raise SystemExit(__file__ + ': refuses to run under python -O, because its checks are assertions')
+
 from fractions import Fraction
 from itertools import product
 

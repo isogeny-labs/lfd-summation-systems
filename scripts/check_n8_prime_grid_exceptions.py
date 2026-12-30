@@ -19,6 +19,13 @@ checks that every prime factor of the Fermat number 2^(2^k)+1 in range is except
 
 Record: experiments/ic-bounds-growth/prime-grid-exceptions.json. Integers only.
 """
+# This gate carries its verdict in `assert`, which `python -O` strips: under
+# -O it printed its PASS banner having compared nothing. Refuse that mode
+# rather than report a pass it did not establish.
+import sys as _sys
+if _sys.flags.optimize:
+    raise SystemExit(__file__ + ': refuses to run under python -O, because its checks are assertions')
+
 import json
 import math
 import sys

@@ -3,6 +3,13 @@
 
 Finite tests are not a proof of specialization for all but finitely many p.
 """
+# This gate carries its verdict in `assert`, which `python -O` strips: under
+# -O it printed its PASS banner having compared nothing. Refuse that mode
+# rather than report a pass it did not establish.
+import sys as _sys
+if _sys.flags.optimize:
+    raise SystemExit(__file__ + ': refuses to run under python -O, because its checks are assertions')
+
 from math import comb
 from random import Random
 from sympy import Matrix, ZZ

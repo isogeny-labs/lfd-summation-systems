@@ -491,7 +491,13 @@ jobs:
       - name: Independent fixed-curve obstructions and rational parameters
         run: python scripts/check_fixed_curve_obstructions.py
       - name: Fall counterexamples (recomputed against the record and its source hashes)
-        run: python scripts/verify_ic_fall_counterexamples.py > /dev/null
+        run: |
+          # Without --check-only the script takes its else branch: `previous`
+          # is None, the per-case and source-hash comparisons are skipped, and
+          # it REWRITES counterexamples.json and the .npz certificates. The
+          # step name promised a comparison that was never made.
+          python scripts/verify_ic_fall_counterexamples.py --check-only > /dev/null
+          git diff --exit-code -- experiments/ic-fall-counterexamples/
       - name: Growth proof, finite lemmas (Semaev identity, table of Lambda)
         run: |
           python scripts/ic_bounds_growth_lemmas.py semaev
