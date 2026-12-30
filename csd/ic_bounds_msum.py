@@ -35,6 +35,7 @@ from itertools import product
 
 import numpy as np
 
+from . import _msum_accel
 from . import ic_dreg as I
 from .ic_curve_sweep import subgroup_generator_value
 from .ic_bounds_m3 import subgroup
@@ -99,6 +100,14 @@ class BinOps:
         for i in range(order):
             log[exp[i]] = i
         self.exp, self.log = exp, log
+        self._exp_u32 = None
+        self._log_u32 = None
+
+    def _tables_u32(self):
+        if self._exp_u32 is None:
+            self._exp_u32 = np.ascontiguousarray(self.exp, dtype=np.uint32)
+            self._log_u32 = np.ascontiguousarray(self.log, dtype=np.uint32)
+        return self._exp_u32, self._log_u32
 
     def add(self, a, b):
         return a ^ b
@@ -484,6 +493,13 @@ def prime_grid(E, t, m, k, split=None, fast=True):
         ww = (B[:, :, None] * C2[None, None, :] - C[:, :, None] * B2[None, None, :]) % p
         return (uu * uu - vv * ww) % p, g0
     if m >= 3 and 2 <= j <= m - 1 and not (fast and m == 3 and j == 2):
+        df = 1 << (j - 1)
+        dg = 1 << (m - j)
+        f_highs = [S.poly_X(xs_pref)[::-1] for xs_pref in product(H, repeat=j)]
+        g_highs = [S.poly_X(list(xs_suff) + [tp])[::-1] for xs_suff in product(H, repeat=m - j)]
+        native = _msum_accel.sylvester_grid_prime(p, df, dg, f_highs, g_highs)
+        if native is not None:
+            return native.reshape((N,) * m), g0
         top_tab, bot_tab = _sylvester_tables(S, H, m, tp, j)
         out = np.zeros((len(top_tab), len(bot_tab)), dtype=np.int64)
         for ip, top in enumerate(top_tab):
@@ -713,6 +729,10 @@ def _eval_binary_truth(E, basis, m, xR, split=None, fast=True, ops=None):
         N = 1 << k
         abc1 = [S.c.s3_abc(V[c & msk], V[(c >> k) & msk]) for c in range(1 << (2 * k))]
         abc2 = [S.c.s3_abc(V[i2], xR) for i2 in range(N)]
+        exp_u32, log_u32 = ops._tables_u32()
+        native = _msum_accel.binary_m3_truth(ops.order, exp_u32, log_u32, abc1, abc2)
+        if native is not None:
+            return native
         exp, log = ops.exp, ops.log
         sh = 2 * k
         for i2, (A2, B2, C2) in enumerate(abc2):
@@ -734,16 +754,21 @@ def _eval_binary_truth(E, basis, m, xR, split=None, fast=True, ops=None):
         z = ops.zero
         n_pref = 1 << (j * k)
         n_suff = 1 << ((m - j) * k)
-        top_tab = []
-        for ip in range(n_pref):
-            xs_pref = [V[(ip >> (i * k)) & msk] for i in range(j)]
-            fh = S.poly_X(xs_pref)[::-1]
-            top_tab.append([([z] * i) + fh + ([z] * (dg - 1 - i)) for i in range(dg)])
-        bot_tab = []
-        for isuf in range(n_suff):
-            xs_suff = [V[(isuf >> (i * k)) & msk] for i in range(m - j)] + [xR]
-            gh = S.poly_X(xs_suff)[::-1]
-            bot_tab.append([([z] * i) + gh + ([z] * (df - 1 - i)) for i in range(df)])
+        f_highs = [
+            S.poly_X([V[(ip >> (i * k)) & msk] for i in range(j)])[::-1]
+            for ip in range(n_pref)
+        ]
+        g_highs = [
+            S.poly_X([V[(isuf >> (i * k)) & msk] for i in range(m - j)] + [xR])[::-1]
+            for isuf in range(n_suff)
+        ]
+        if isinstance(ops, BinOps):
+            exp_u32, log_u32 = ops._tables_u32()
+            native = _msum_accel.sylvester_grid_bin(ops.order, exp_u32, log_u32, df, dg, f_highs, g_highs)
+            if native is not None:
+                return native
+        top_tab = [[([z] * i) + fh + ([z] * (dg - 1 - i)) for i in range(dg)] for fh in f_highs]
+        bot_tab = [[([z] * i) + gh + ([z] * (df - 1 - i)) for i in range(df)] for gh in g_highs]
         sh = j * k
         if isinstance(ops, BinOps):
             for isuf, bot in enumerate(bot_tab):
