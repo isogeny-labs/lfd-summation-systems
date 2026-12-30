@@ -2674,3 +2674,55 @@ Focused successor [#709](https://github.com/isogeny-labs/lfd-summation-systems/p
 ### Uniform degree-three all-energy obstruction (2026-12-26 UTC)
 
 [Written proof](session-logs/2026-12-26-jacobian-uniform-degree-three-energy.md), commit bb122c71ab4199fe061d92a7029ea662fae0651c, blob 36083c4d53575a3aa56bf2ad092d52df8d15faef. For minimum d=3 and odd k>=7, unit B support e>=7 by Newton identities (odd coefficients vanish for e<=6, forcing zero/opposite roots). With s=11e/4, u=(3025e²-400)/576, the size-biased moment Q4/Q<=u for all e=7..65: Pollard unsigned energy for e<=32, complement convolution for 33..43, and Q4<=Q² for e>=44. Size-biased Jensen at lambda=6/5 gives uniform log N<238041072/3240000<368/5<log(ell*131^7). Conditional whole (3,7) obstruction now independent of four-energy screening, 11/17 packing or 7/9 enumeration; also covers d=3 odd k>=7 under same inherited Gram/trace/collision/valuation premises. Ten exact arithmetic assertions passed, same-coordinator written derivation; no independent review, Rust target run, RNG, measured cut, dispatch or frozen change. Copilot review quota failure. Archived 426/585 conditional,159 unresolved,94 histograms,0 solver-certified unchanged pending manifest reconciliation and independent review. Panel queued twice zero artifacts. Next independent root/Gram and manifest coverage review, then first unresolved degree-three lower-k branch if any, terminal original panel/28 predictions. General realization, aggregate CI and official index regeneration open.
+
+
+### Round 3 — the non-Galois cover-of-E residue reduces to A_n/S_n monodromy (2026-12-29 UTC)
+
+Branch `claude/ecc2k130-nongalois-cover-20261229`, PR #740;
+`experiments/ecc2k130-weil-factor/round3/`. All pure-Python exact integer
+arithmetic (PARI/GP absent from the container and its install blocked, recorded
+not worked around). Five worker lines, each verified by re-running its scripts
+here; a red-team pass drove two corrections.
+
+**New primary tool — Theorem 1 (point-count signature).** Any curve `C/F_2`
+with `Jac(C) ~ E x A` has `N_k(C) = 2^k + 1` for every `k` with `131 nmid k`,
+i.e. exactly the closed-point counts of `P^1` below degree 131. From the closed
+form `P_A(T) = (1 - t_131 T^131 + 2^131 T^262)/(1 + T + 2T^2)`; verified by
+Newton power sums and by `P_A(1)` reproducing the 130-bit ECC2K-130 prime.
+
+**What is now closed (was open or only numerical after round 2):**
+- Affine monodromy `Z/131 : U_d`, **every `d`, every ramification type** —
+  odd `d` by point counts alone (`odd_d_direct.py`); even `d` by Theorem 3
+  (Hasse-Arf) together with the exact fibre-quantisation Lemma Q
+  (`affine-residue/`), which is twist-robust. This upgrades PR #70's cyclic
+  (`d = 1`) case from a cover-trace histogram to a proof.
+- Degree 263 affine covers, every `d`, two independent ways (`other-degrees/`).
+- Every composite odd degree `n | 131*263*p2` except `A_n`/`S_n`.
+- Optimal covers of even degree: the gluing degree is **odd** (Kani bound
+  `= 131*|U_131| = 131*263*p2`; the reduced resultant's `2^130` is spurious
+  because `2 = (alpha)(beta)` splits and `v_beta(f_A(alpha)) = 0`).
+
+**The single surviving case: `A_n`/`S_n` (full alternating/symmetric)
+monodromy**, identical in character at every admissible degree. It is
+genuinely open, and the three natural attacks are *proved powerless*
+(`a131-s131/`): the Artin constraint `Ind 1 = 1 + std` is satisfied
+(`deg L(std) = 260 = deg P_A`); the point-count filter is satisfiable by an
+explicit even Frobenius cycle-type; and all explicit-formula bounds are
+vacuous. The data is realisable in char 0 (Riemann existence) and `A_131`,
+`S_131` are both `pi_1(E - pt)` quotients over `F_2-bar`, so there is no soft
+existence obstruction. The residue is the hard condition `Jac(C) ~ E^131` over
+`F_2-bar` with `E` ordinary; suggested next test is whether a genus-131 curve
+can be ordinary with `Jac(C)[2](F_2) = Z/2` under 130 wild transpositions.
+
+**Red-team corrections (both applied):** Theorem 5's conclusion (`P_A`
+irreducible) is right but its proof was a non-sequitur; the correct reason is
+`sqrt(-7) notin Q(zeta_131)` (quadratic subfield `Q(sqrt-131)`, `917` not a
+square), with `ell = 7` an exhibited counterexample to the old reasoning
+(`P_A^(7)` factors because `sqrt(-7) in Q(zeta_7)`). Theorem 4's `d = 2` CFT
+argument assumes the `Z/131` cover untwisted (the twisted `mu_131` form is the
+natural one); `d = 2` stays closed via the twist-robust Lemma Q, not CFT.
+
+**Still open beyond this:** the general window question (`A` a Jacobian via no
+map to `E`; no decision procedure in dim 130), the lead-1 Theorem B step B3
+(local unit twists; a named gap), and Lean formalization (environment absent,
+targets ranked). This line narrows the attack route; it is not a break.

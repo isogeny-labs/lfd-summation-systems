@@ -1,0 +1,83 @@
+========================================================================
+PART 2 -- degree 263
+========================================================================
+t_k   , k=1..8 : [-1, -3, 5, 1, -11, 9, 13, -31]
+#E(F_2^k), k=1..8 : [4, 8, 4, 16, 44, 56, 116, 288]
+required N_k(C) = 2^k+1 (Theorem 1, 131 nmid k): [3, 5, 9, 17, 33, 65, 129, 257]
+
+263 = (q^d-1)/(q-1) with d>=2 and q a prime power <300 : NONE
+263 is not 11 and not 23 -> no PSL_2(11), M_11, M_23.
+=> transitive degree-263 groups: Z/263 : U_d (d | 262 = 2*131), A_263, S_263.
+
+regression, degree 131 (round 3 formula delta = 130 - 130/m + 130u/m):
+  (m,u)->delta : {(2, 1): 130, (2, 2): 195, (2, 3): 260, (5, 0): 104, (10, 1): 130, (10, 2): 143, (10, 3): 156, (13, 0): 120, (26, 1): 130, (26, 2): 135, (26, 3): 140, (65, 0): 128, (130, 1): 130, (130, 2): 131, (130, 3): 132}
+  matches Theorem 3 inputs (104, 156, 260, 130).  OK
+
+Admissible inertia subgroups of G = Z/263 : U_d  (d | 262):
+  A subgroup either contains Z/263 or (Schur-Zassenhaus) is conjugate
+  into U_d, hence cyclic C_m with m | d.
+  In char 2 inertia is P : C with P a *normal* 2-subgroup and C cyclic.
+  Z/263 : C_m with m > 1 has O_2 = 1 and is non-cyclic  -> inadmissible.
+  So: C_m (m | d) and the full Z/263 (tame, cyclic).
+
+d = 1    admissible branch types with delta <= 260: NONE
+d = 2    admissible branch types with delta <= 260: NONE
+d = 131  admissible branch types with delta <= 260: [('C_131,u=0', 260, 3)]
+d = 262  admissible branch types with delta <= 260: [('C_131,u=0', 260, 3)]
+
+Full delta table (all admissible types, any size):
+   C_2    u=1  delta =    262   fibre size f = 132
+   C_2    u=2  delta =    393   fibre size f = 132
+   C_2    u=3  delta =    524   fibre size f = 132
+   C_131  u=0  delta =    260   fibre size f = 3
+   C_262  u=1  delta =    262   fibre size f = 2
+   C_262  u=2  delta =    263   fibre size f = 2
+   C_262  u=3  delta =    264   fibre size f = 2
+   Z/263       delta =    262   fibre size f = 1
+
+Exhaustive search: multisets of branch points with sum delta*deg(v) = 260.
+  d = 1    : NO ramification configuration
+  d = 2    : NO ramification configuration
+  d = 131  : [(('C_131,u=0', 260, 3),)]
+  d = 262  : [(('C_131,u=0', 260, 3),)]
+
+260 < 263 = n.  Since delta_v >= n - f_v, every branch point has
+f_v >= 263 - 260 = 3 : NO point of a degree-263 cover of E with g_C=131
+is totally ramified, for ANY monodromy group.  In the affine case this
+alone kills inertia Z/263 (f=1).
+
+Filter A (prime-to-2 fundamental group).
+  One branch point v, inertia generator sigma with [a,b]*sigma = 1 in
+  pi_1^{(2')}(E - v); abelianising, the image of sigma in the prime-to-2
+  part of G^ab must be trivial.
+  d = 131 : [G,G] = Z/263 (U_d abelian, acts faithfully), G^ab = Z/131,
+          prime-to-2 part Z/131; sigma has order 131 in U_d, so its
+          image has order 131 != 1.  CONTRADICTION.
+  d = 262 : [G,G] = Z/263 (U_d abelian, acts faithfully), G^ab = Z/262,
+          prime-to-2 part Z/131; sigma has order 131 in U_d, so its
+          image has order 131 != 1.  CONTRADICTION.
+
+Filter B (Theorem 1 point counts).
+  Surviving configuration: one branch point, inertia C_131, delta=260,
+  fibre {e=1, e=131, e=131} so f = 3 rational-at-most points above it.
+  delta = 260 and sum delta*deg(v) = 260 force deg(v) = 1: the branch
+  point is F_2-rational, hence F_8-rational.
+  fix(g) in {0,1,263} for g in Z/263 : U_d, and 263 > 2^k+1 for k <= 8,
+  so an unramified F_{2^k}-point of E carries at most 1 point of C.
+    k=1: #E(F_2^1) =  4  ->  N_1(C) <= (4-1)*1 + 3 =  6 ; required 3  OK
+    k=2: #E(F_2^2) =  8  ->  N_2(C) <= (8-1)*1 + 3 = 10 ; required 5  OK
+    k=3: #E(F_2^3) =  4  ->  N_3(C) <= (4-1)*1 + 3 =  6 ; required 9  CONTRADICTION
+    k=4: #E(F_2^4) = 16  ->  N_4(C) <= (16-1)*1 + 3 = 18 ; required 17  OK
+
+  k = 3 is the kill: #E(F_8) = 4 (E has no closed point of degree 3),
+  so N_3(C) <= 3*1 + 3 = 6, while Theorem 1 forces N_3(C) = 9.
+
+Filter C (Hasse-Arf): the only surviving inertia C_131 is tame (131 odd),
+  so there is no wild break and Hasse-Arf is vacuous at degree 263.
+
+VERDICT per d:
+  d = 1   : no admissible delta <= 260 at all (min 262)  -> excluded
+  d = 2   : no admissible delta <= 260 at all (min 262)  -> excluded
+  d = 131 : unique config (C_131, delta=260) -> killed twice (A and B)
+  d = 262 : unique config (C_131, delta=260) -> killed twice (A and B)
+  A_263 / S_263 : untouched (fix is unconstrained); OPEN

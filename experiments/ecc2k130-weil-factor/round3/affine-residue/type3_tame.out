@@ -1,0 +1,108 @@
+==========================================================================
+1. 2 is a primitive root mod 131; tame conductor condition
+==========================================================================
+  ord_131(2) = 130   (131 - 1 = 130)   primitive root: True
+  A cyclic degree-131 extension of F_(q_v)((t)) that is tame and
+  totally ramified is Galois over the base with ABELIAN group, so
+  Frobenius must act trivially on the inertia Z/131; Frobenius acts
+  on tame inertia by x -> x^(q_v).  Hence 131 | q_v - 1, i.e.
+  ord_131(2) = 130 divides deg v.
+  2^k - 1 mod 131 for k | 130: {1: 1, 2: 3, 5: 31, 10: 106, 13: 69, 26: 52, 65: 129, 130: 0}
+  -> every place v of E'' above B_1 has 130 | deg_{F_2} v.
+
+==========================================================================
+2. the branch points of C -> E are F_2-RATIONAL (degree 1)
+==========================================================================
+  smallest different degree per inertia type:
+      C_5 tame     delta = 104
+      C_13 tame    delta = 120
+      C_65 tame    delta = 128
+      C_2 u=1      delta = 130
+      C_10 u=1     delta = 130
+      C_26 u=1     delta = 130
+      C_130 u=1    delta = 130
+      Z/131        delta = 130
+  minimum delta over all admissible inertia = 104; Riemann-Hurwitz total = 260
+  => at most 2 geometric branch points.
+  Type 3 has exactly two geometric branch points, of DIFFERENT
+  inertia type (Z/131 vs C_2).  Frobenius permutes geometric branch
+  points preserving inertia type up to conjugacy, so each is a
+  Frobenius orbit of size 1:  deg B_1 = deg B_2 = 1.
+
+  Consequence for thread 1: the fibre of E'' -> E over B_1 is etale
+  (the Z/131 inertia lies in N = Gal(D/E''), so its image in
+  Gal(E''/E) is trivial), of degree [E'':E]; the closed points above
+  B_1 have degrees summing to [E'':E]*deg B_1 = [E'':E].  Each needs
+  130 | deg, so [E'':E] >= 130, i.e. [E'':E] = 130.
+
+==========================================================================
+3. arithmetic monodromy: the Frobenius congruence at B_1
+==========================================================================
+  Frobenius conjugation on the tame inertia I_{B_1} = Z/131 is
+  x -> x^(2^deg B_1) = x^2 (deg B_1 = 1 by thread 2).  Inside
+  G_arith = Z/131 : U_{d'} conjugation by (x -> ax+b) sends the
+  translation tau_c to tau_{ac}, so the image of Frobenius in
+  U_{d'} <= (Z/131)^* is the residue 2.
+  <2> = (Z/131)^* since ord_131(2) = 130, so
+  U_{d'} = U_130 and d' = [E'':E] = 130 for EVERY even d --
+  in agreement with thread 2, by a completely different route.
+     d   e=[G_ar:G_ge]    const fld of E    g(E) geom  deg_{F_q} v   res fld of v
+     2              65            F_2^65            2            2        F_2^130
+    10              13            F_2^13            6           10        F_2^130
+    26               5             F_2^5           14           26        F_2^130
+   130               1             F_2^1           66          130        F_2^130
+
+  Class field theory does NOT obstruct type 3.  Over the constant
+  field F_q, q = 2^(130/d), the ray class group of E'' with modulus
+  v sits in  1 -> F_(q^d)^* / F_q^* -> Cl_v^0 -> Pic^0(E'') -> 1 and
+  #(F_(q^d)^*/F_q^*) = (2^130 - 1)/(2^(130/d) - 1), which is
+  divisible by 131 for every d | 130:
+      d=   2: (2^130-1)/(2^65-1) mod 131 = 0
+      d=  10: (2^130-1)/(2^13-1) mod 131 = 0
+      d=  26: (2^130-1)/(2^5-1) mod 131 = 0
+      d= 130: (2^130-1)/(2^1-1) mod 131 = 0
+  So a tame totally ramified cyclic Z/131 cover of E'' at v always
+  EXISTS as far as CFT can see.  Type 3 must be killed elsewhere.
+
+==========================================================================
+4. point counts kill type 3 for every even d
+==========================================================================
+  Fibre values over an F_(2^k)-rational point of E (G_arith <=
+  AGL(1,131)):  unramified -> fix(g) in {0,1,131}; B_1 (inertia
+  Z/131, totally ramified) -> exactly 1; B_2 (inertia C_2) ->
+  exactly 1 or exactly 66.  For k <= 7, 131 is impossible because
+  N_k(C) = 2^k + 1 < 131.
+  Frobenius image in U_130 is 2 (thread 3); the coset
+  phi^k G_geom is trivial iff 2^k in U_d iff (130/d) | k.
+
+  --- d = 2, e = 130/d = 65 ---
+      k=1: 2^k=2 not in U_d (coset nontrivial).  #E(F_2^1)=4, unramified=2, each contributes exactly 1.
+            forced contribution of B_2 = 3 - 2 - 1 = 0; admissible values are 1 or 66 -> CONTRADICTION
+      => d = 2: CLOSED at k=1 (B_2 would need 0 points)
+
+  --- d = 10, e = 130/d = 13 ---
+      k=1: 2^k=2 not in U_d (coset nontrivial).  #E(F_2^1)=4, unramified=2, each contributes exactly 1.
+            forced contribution of B_2 = 3 - 2 - 1 = 0; admissible values are 1 or 66 -> CONTRADICTION
+      => d = 10: CLOSED at k=1 (B_2 would need 0 points)
+
+  --- d = 26, e = 130/d = 5 ---
+      k=1: 2^k=2 not in U_d (coset nontrivial).  #E(F_2^1)=4, unramified=2, each contributes exactly 1.
+            forced contribution of B_2 = 3 - 2 - 1 = 0; admissible values are 1 or 66 -> CONTRADICTION
+      => d = 26: CLOSED at k=1 (B_2 would need 0 points)
+
+  --- d = 130, e = 130/d = 1 ---
+      k=1: 2^k in U_d (coset trivial).  #E(F_2^1)=4, unramified=2.
+            solutions (m_k split, z_k empty, c_B2) = [(0, 1, 1)]
+      k=2: 2^k in U_d (coset trivial).  #E(F_2^2)=8, unramified=6.
+            solutions (m_k split, z_k empty, c_B2) = [(0, 3, 1)]
+      k=3: 2^k in U_d (coset trivial).  #E(F_2^3)=4, unramified=2.
+            solutions (m_k split, z_k empty, c_B2) = NONE -> CONTRADICTION
+      => d = 130: CLOSED at k=3 (no fibre assignment sums to 9)
+
+  SUMMARY, type 3:
+      d =    2: CLOSED at k=1 (B_2 would need 0 points)
+      d =   10: CLOSED at k=1 (B_2 would need 0 points)
+      d =   26: CLOSED at k=1 (B_2 would need 0 points)
+      d =  130: CLOSED at k=3 (no fibre assignment sums to 9)
+
+  TYPE 3 IS CLOSED FOR EVERY EVEN d.

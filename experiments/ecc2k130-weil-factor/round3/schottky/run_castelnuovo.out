@@ -1,0 +1,5 @@
+  CS with degrees (131,131): g(C) <= 17162  vs g(C)=131 -> non-binding
+  CS with degrees (131,263): g(C) <= 34454  vs g(C)=131 -> non-binding
+  CS with degrees (263,263): g(C) <= 69170  vs g(C)=131 -> non-binding
+  => Castelnuovo-Severi does not bite: the admissible cover degrees (>=131)
+     make the RHS ~ n^2 >> 131.  No contradiction.

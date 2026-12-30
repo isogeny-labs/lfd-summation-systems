@@ -1,0 +1,68 @@
+======================================================================
+1. The forced invariants of Jac(C) ~ E x A
+======================================================================
+  E: deg(L_E mod 2) = 1  (g=1)  -> ordinary? True
+  A: deg(L_A mod 2) = 130  (g=130) -> ordinary? True
+  => Jac(C) ~ E x A is ORDINARY: 2-rank = genus = 131.  (forced)
+
+  L_E mod 2 = 1 + T = (1-T) mod 2:  (1-T) multiplicity 1
+  L_A mod 2:  L_A(1) = N odd  =>  (1-T) multiplicity 0
+  dim_F2 Jac(C)[2](F_2) = 1 + 0 = 1
+  => Jac(C)[2](F_2) = Z/2   (forced, isogeny-invariant)
+  cross-check: v_2(#Jac(C)(F_2)) = v_2(4*N) = 2  (2-Sylow order 4; 2-rank 1 => Z/4)
+
+======================================================================
+2. Ordinarity is CONSISTENT, not contradictory
+======================================================================
+  p-rank(E)=1, p-rank(A)=130, so p-rank(Jac C)=131=g: C must be
+  ordinary, and that is exactly realisable.  The map f:C->E gives an
+  injection f* : E[2](F_2)=Z/2  ->  Jac(C)[2](F_2), and deg f = n is odd
+  so f* is split-injective on 2-torsion; A(F_2) has odd order N so
+  contributes no rational 2-torsion.  The whole of Jac(C)[2](F_2)=Z/2 is
+  accounted for by E, with A contributing 0.  No contradiction here.
+======================================================================
+3. Deuring-Shafarevich on the discriminant cover (S_n monodromy)
+======================================================================
+  If monodromy is S_n, the sign map gives a Z/2 (Artin-Schreier)
+  subcover E_disc = D/A_n -> E, branched exactly at the ODD branch points
+  (the wild transpositions).  Let R = number of such points.  In char 2 a
+  transposition's inertia is wild with break u=1 (minimal different d=2).
+  R= 65:  g(E_disc) =  66,  gamma(E_disc) =  66  => ordinary? True
+  R=100:  g(E_disc) = 101,  gamma(E_disc) = 101  => ordinary? True
+  R=130:  g(E_disc) = 131,  gamma(E_disc) = 131  => ordinary? True
+  E_disc is always ORDINARY (gamma = g) -- consistent, as it must be
+  for a subcover of an ordinary curve.  No contradiction.
+  The Prym P of E_disc (dim R) is the SIGN-isotypic part of Jac(D); sign is
+  NOT a constituent of the permutation module 1 + std, so P is orthogonal
+  to Jac(C).  Its (possibly large) rational 2-torsion does not enter
+  Jac(C)[2](F_2).  No contradiction.
+======================================================================
+4. Why the 130 wild points do NOT inflate Jac(C)[2](F_2)
+======================================================================
+  closed points of E by degree, and cumulative capacity:
+    deg  1:   4 closed points  (cumulative geom. points 4)
+    deg  2:   2 closed points  (cumulative geom. points 8)
+    deg  3:   0 closed points  (cumulative geom. points 8)
+    deg  4:   2 closed points  (cumulative geom. points 16)
+    deg  5:   8 closed points  (cumulative geom. points 56)
+    deg  6:   8 closed points  (cumulative geom. points 104)
+    deg  7:  16 closed points  (cumulative geom. points 216)
+
+  130 geometric branch points cannot all be low-degree: E has only
+  4 rational, 2 degree-2, 0 degree-3 (none!) points.  They sit in
+  Galois orbits of growing degree, so the (Z/2)^131 of wild 2-torsion
+  that ordinarity supplies is defined over extensions, not over F_2.
+  Hence Jac(C)[2](F_2) stays Z/2 -- the geometry forces exactly the
+  behaviour the isogeny class already pinned.  CONSISTENT.
+======================================================================
+VERDICT: the ordinary + Jac(C)[2](F_2)=Z/2 test is POWERLESS.
+======================================================================
+  Ordinarity is automatic (E, A both ordinary) and the 2-rank over F_2
+  is forced to 1 by P_C mod 2 -- the same datum, satisfiable.  The
+  required wild ramification is weakly ramified (break u=1), exactly what
+  ordinary curves permit (Nakajima).  Every sub-test (f* injection,
+  Deuring-Shafarevich on the discriminant cover, the sign-isotypy of its
+  Prym, the branch-locus degree count) comes out consistent.
+  New necessary conditions it DOES yield are printed above and in REPORT.md.
+
+ALL CHECKS PASSED

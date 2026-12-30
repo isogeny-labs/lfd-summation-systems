@@ -1,0 +1,51 @@
+(1) t_131                = -22283658519494248867
+    deg P_A              = 260
+    P_A(1)               = 680564733841876926932320129493409985129
+    P_A(1) == ECC2K-130  = True
+    P_C(T) = 1 - t_131 T^131 + 2^131 T^262 : exact division by P_E -> True
+(2) N_k(C) = 2^k+1 for all k <= 400 with 131 nmid k : True
+    N_131(C) - (2^131+1)  = 2919159266053746601577   == -131*t_131 -> True
+    N_262(C) - (2^262+1)  == -131*t_262 -> True
+(3) closed-point counts B_d(C), d <= 400: any negative? False []
+    B_1..B_12            = [3, 1, 2, 3, 6, 9, 18, 30, 56, 99, 186, 335]
+    B_d(C) == B_d(P^1) for d <= 130 : True
+    tail bound: B_d > 0 is forced for all d >= 17 (for ANY Weil numbers of a genus-131 curve); d < 17 checked exactly above
+(4) Kani: an optimal degree-n map forces E[n] inside the Prym, i.e.
+    n | f_A(alpha) in Z[alpha], f_A = char. poly. of Frobenius on A.
+    content(f_A(alpha))      = 5047563083010309024613
+    content(f_A(alpha)) == 131*|U_131| : True  (U_131 = 38531015900842053623 )
+    131 | f_A(alpha)         : True
+    131^2 | f_A(alpha)       : False
+    => n = 131 is admissible, and 131^2 is not; the reciprocal P_A is NOT
+       divisible by 131 (content 715954100001654527126940174036440316903161), so the char. poly. is the right object.
+(5) #E(F_2^k), k=1..8        = [4, 8, 4, 16, 44, 56, 116, 288]
+    B_d(E), d=1..10          = [4, 2, 0, 2, 8, 8, 16, 34, 56, 92]
+    degrees d<=39 with no closed point on E: [3]
+    N_1(C),N_2(C),N_3(C)     = 3 5 9
+    E(F_8) = E(F_2) (no deg-3 place) : True
+    => over the 4 points of E(F_2):  sum_v fix(sg_v)   = 3
+                                     sum_v fix(sg_v^3) = 9
+    => total number of 3-cycles in the four Frobenii  = (9-3)/3 = 2  (unramified case)
+    k=2: sum_v c_2(sg_v) + sum_{deg 2 w} fix(sg_w) = (N_2-N_1)/2 = 1
+(6) slack of the point-count filter (unramified Chebotarev form):
+      k   required deviation |t_k|   a priori Weil bound 260*2^(k/2)   ratio
+       1                          1                               520    0.00192
+       2                          3                               520    0.00577
+       4                          1                              1040    0.00096
+       6                          9                              2080    0.00433
+       8                         31                              4160    0.00745
+      10                         57                              8320    0.00685
+      20                       1201                            266240    0.00451
+      40                     654751                         272629760    0.00240
+      80              1770324383551                   285873023221760    0.00619
+     130       73000192456347156057            9592306918328966840320    0.00761
+
+(7) C over F_q, q = 2^131: Jac(C_q) ~ E_q^131 (completely decomposable).
+    N_1(C_q) = 2722258935367507710626156125507892293226
+    q + 1    = 2722258935367507707706996859454145691649
+    Weil-Serre:  |N_1 - (q+1)| = 131*|t_131| = 2919159266053746601577  <=  g*floor(2 sqrt q) = 9666093894623805046784 : True
+    closed-point counts B_d(C_q), d = 1..10, all >= 0 : True [True, True, True, True, True, True, True, True, True, True]
+    smallest B_d(C_q)/q^d ratio: 1.0
+    => the Tsfasman-Vladut / Serre / Duursma-Enjalbert explicit-formula
+       bound, which caps completely decomposable Jacobians over F_2 at
+       genus 26, is VACUOUS at q = 2^131: nothing is violated.

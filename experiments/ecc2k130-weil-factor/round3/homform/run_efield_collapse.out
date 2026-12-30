@@ -1,0 +1,57 @@
+======================================================================
+(1) A becomes E'^130 over F_{2^131}
+======================================================================
+  A has Frobenius eigenvalues {alpha*zeta^j, beta*zeta^(-j) : j=1..130},
+  zeta a primitive 131st root of unity.  Over F_{2^131} Frobenius is the
+  131st power, with eigenvalues (alpha*zeta^j)^131 = alpha^131 * zeta^(131 j)
+  = alpha^131 (since zeta^131 = 1), for EVERY j; likewise beta^131.
+  => A x F_(2^131) has Frobenius alpha^131 with multiplicity 130
+     and beta^131 with multiplicity 130, i.e. A ~ E'^130,
+     E' the elliptic curve with Frobenius {alpha^131, beta^131}.
+  E' = E_0 x F_(2^131) has exactly Frobenius {alpha^131, beta^131},
+     so A ~ (E_0 x F_(2^131))^130 and Jac(C) ~ E x A ~ E^131 over F_2-bar.
+  (The collapse happens already over F_(2^131); no larger field needed.)
+
+======================================================================
+(2) E' is ordinary and End(E') is the maximal order O_{-7}
+======================================================================
+  trace(E') = alpha^131 + beta^131 = t_131 = -22283658519494248867
+  #E'(F_(2^131)) = 2^131 + 1 - t_131 = 2722258935367507707729280517973639940516
+  ordinary iff 2 nmid t_131 : t_131 mod 2 = 1  -> ORDINARY
+  E_0/F_2: End = Z[alpha], alpha^2+alpha+2=0, disc = -7 = -7 (fundamental),
+     so Z[alpha] = O_(Q(sqrt-7)), the MAXIMAL order, class number h(-7) = 1.
+  Base change F_2 -> F_(2^131): End can only grow, but O_(-7) is already
+     maximal, so End(E') = O_(-7) stays maximal.  (E' has CM by the
+     maximal order; h = 1 so one isomorphism class of such E'.)
+  min poly of alpha^131: x^2 - (-22283658519494248867) x + 2^131, discriminant
+     t_131^2 - 2^133 = -10392474304456602211515481859928051982903 < 0 : True (imaginary, as required)
+  Z[alpha^131] has conductor f with f^2 * (-7) = -10392474304456602211515481859928051982903,
+     f^2 = 1484639186350943173073640265704007426129, f = 38531015900842053623  (f^2*(-7) matches? True)
+  So Z[Frob_{F_(2^131)}] = Z[alpha^131] sits at conductor f = 38531015900842053623 inside
+     O_(-7); End(E') = O_(-7) is the maximal order ABOVE it. (consistent)
+
+======================================================================
+(3) Hom-form reduction
+======================================================================
+  Over F_2-bar, Jac(C) ~ E^131 with End(E) = O := O_(Q(sqrt-7)) (maximal,
+  h=1).  By the standard dictionary (Serre's Hermitian appendix to Lauter):
+
+     principal polarizations on E^131 (up to iso)
+        <-->  positive-definite UNIMODULAR Hermitian O-lattices of rank 131
+              (up to isometry).
+
+  The product polarization is the lattice O^131 with the standard form:
+  DECOMPOSABLE, = Jac of a reducible/degenerate object, NOT a Jacobian.
+  A Jacobian of a SMOOTH curve is an INDECOMPOSABLE ppav, so a Jacobian in
+  this class must be an INDECOMPOSABLE unimodular Hermitian O-lattice of
+  rank 131.  (Necessary, not sufficient: by the Schottky problem, for g>=4
+  not every indecomposable ppav is a Jacobian.)
+
+  The F_2 descent (the actual curve is over F_2, Jac(C) ~ E x A over F_2)
+  adds a Frobenius-semilinear structure on the lattice -- that is lead 1's
+  parity rule.  So the full necessary conditions are:
+     (i)  an indecomposable unimodular Hermitian O-lattice of rank 131
+          (Hom-form, this file);
+     (ii) with an F_2-descent giving E x A over F_2 (lead 1 parity rule);
+     (iii) lying in the Jacobian (Torelli) locus (Schottky -- open in dim 131).
+ALL CHECKS PASSED

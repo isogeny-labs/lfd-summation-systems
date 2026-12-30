@@ -1,0 +1,53 @@
+========================================================================
+Target L-polynomial and point-count signature
+========================================================================
+  P_C(T) = 1 - t_ell T^ell + 2^ell T^(2 ell) = (1-alpha^ell T^ell)(1-beta^ell T^ell)
+  N_k(C) = 2^k + 1           for ell nmid k
+  N_ell(C) = 2^ell + 1 - ell * t_ell
+
+========================================================================
+Which primitive-root analogs (2 a primitive root mod ell) are possible?
+========================================================================
+   ell genus          t_ell                  N_ell Weil band ok?  note
+     3     3              5                     -6         False  IMPOSSIBLE (N_ell<0)
+     5     5            -11                     88          True  genus>=4: Schottky regime
+    11    11            -67                   2786          True  genus>=4: Schottky regime
+    13    13            181                   5840          True  genus>=4: Schottky regime
+    19    19            797                 509146          True  genus>=4: Schottky regime
+    29    29          40309              535701952          True  genus>=4: Schottky regime
+    37    37        -534059           137458713656          True  genus>=4: Schottky regime
+    53    53      -56619371       9007202255567656          True  genus>=4: Schottky regime
+    59    59      943548413     576460696634067122          True  genus>=4: Schottky regime
+    61    61      158598901    2305842999539160992          True  genus>=4: Schottky regime
+    67    67   -19346764963  147573953885909665450          True  genus>=4: Schottky regime
+   131   131 -22283658519494248867 2722258935367507710626156125507892293226          True  genus>=4: Schottky regime
+
+  => ell=3 (t_3=+5) gives N_3 = 9 - 15 = -6 < 0: NO genus-3 curve has
+     Jac ~ E_0 x A_3.  But ell=3 has t_ell>0 (unlike ell=131, t<0) and is
+     the ONLY decidable analog (genus 3).  Every ARITHMETICALLY POSSIBLE
+     primitive-root analog (ell=5,11,13,...,131) has genus = ell >= 5,
+     i.e. already in the Schottky regime -- so no small analog escapes it.
+
+========================================================================
+The barrier, quantitatively (why the cyclic Z/ell cover of E_0 fails)
+========================================================================
+  ell=  5: Frobenius orbit on the 4 nontrivial characters of Z/ell
+            has a single orbit of size ord_ell(2) = 4 = ell-1.
+  ell= 11: Frobenius orbit on the 10 nontrivial characters of Z/ell
+            has a single orbit of size ord_ell(2) = 10 = ell-1.
+  ell= 13: Frobenius orbit on the 12 nontrivial characters of Z/ell
+            has a single orbit of size ord_ell(2) = 12 = ell-1.
+  ell=131: Frobenius orbit on the 130 nontrivial characters of Z/ell
+            has a single orbit of size ord_ell(2) = 130 = ell-1.
+
+  For a cyclic Z/ell cover C -> E_0, H^1(C) = H^1(E_0) + sum_chi V_chi over the
+  ell-1 nontrivial characters chi.  Frobenius permutes the V_chi by chi -> chi^2.
+  Primitive root => ONE orbit of size ell-1 => no V_chi is F_2-rational, and a
+  totally ramified branch point forces N_k(C) <= #E_0(F_2^k) for small k, e.g.
+  N_3 <= #E_0(F_8) = 4, while the target needs N_3 = 9.  Closed (round-3 Thm 2).
+  Any BDS-style construction that realises the eigenvalue pattern {alpha zeta^j,
+  beta zeta^j} through a Z/ell action on a quotient = E_0 is this cyclic cover.
+  Escaping the barrier REQUIRES a non-cyclic (A_ell/S_ell) monodromy -- the open
+  residue -- or a construction with NO Z/ell action, for which the eigenvalue
+  pattern has no known source.
+ALL CHECKS PASSED
