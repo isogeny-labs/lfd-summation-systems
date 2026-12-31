@@ -35,6 +35,7 @@ from itertools import product
 
 import numpy as np
 
+from . import _msum_accel
 from . import ic_dreg as I
 from .ic_curve_sweep import subgroup_generator_value
 from .ic_bounds_m3 import subgroup
@@ -99,6 +100,14 @@ class BinOps:
         for i in range(order):
             log[exp[i]] = i
         self.exp, self.log = exp, log
+        self._exp_u32 = None
+        self._log_u32 = None
+
+    def _tables_u32(self):
+        if self._exp_u32 is None:
+            self._exp_u32 = np.ascontiguousarray(self.exp, dtype=np.uint32)
+            self._log_u32 = np.ascontiguousarray(self.log, dtype=np.uint32)
+        return self._exp_u32, self._log_u32
 
     def add(self, a, b):
         return a ^ b
@@ -130,10 +139,29 @@ class Curve:
 
     def __init__(self, ops, kind, a=0, b=0):
         self.ops, self.kind, self.a, self.b = ops, kind, a, b
+        self._is_prime_ops = kind == 'prime' and isinstance(ops, PrimeOps)
+        self._is_bin_ops = kind != 'prime' and isinstance(ops, BinOps)
 
     def s3_abc(self, u, v):
         """(A, B, C) with S_3(u, v, X) = A X^2 + B X + C."""
         o = self.ops
+        if self._is_prime_ops:
+            p = o.p
+            uv = u * v % p
+            d = u - v
+            s = u + v
+            A = d * d % p
+            B = (-2 * (s * (uv + self.a) + 2 * self.b)) % p
+            w = uv - self.a
+            C = (w * w - 4 * self.b * s) % p
+            return A, B, C
+        if self._is_bin_ops:
+            exp, log = o.exp, o.log
+            uv = 0 if (u == 0 or v == 0) else exp[log[u] + log[v]]
+            s = u ^ v
+            A = 0 if s == 0 else exp[log[s] << 1]
+            C = self.b if uv == 0 else (exp[log[uv] << 1] ^ self.b)
+            return A, uv, C
         uv = o.mul(u, v)
         if self.kind == 'prime':
             d = o.sub(u, v)
@@ -149,11 +177,100 @@ class Curve:
     def s3_value(self, u, v, w):
         A, B, C = self.s3_abc(u, v)
         o = self.ops
+        if self._is_prime_ops:
+            p = o.p
+            return ((A * w + B) * w + C) % p
+        if self._is_bin_ops:
+            if w == 0:
+                return C
+            exp, log = o.exp, o.log
+            lw = log[w]
+            lw2 = log[exp[lw << 1]]
+            t1 = 0 if A == 0 else exp[log[A] + lw2]
+            t2 = 0 if B == 0 else exp[log[B] + lw]
+            return t1 ^ t2 ^ C
         return o.add(o.add(o.mul(A, o.mul(w, w)), o.mul(B, w)), C)
+
+
+def _det_prime(p, M):
+    n = len(M)
+    M = [row[:] for row in M]
+    d = 1
+    for c in range(n):
+        piv = -1
+        for r in range(c, n):
+            if M[r][c]:
+                piv = r
+                break
+        if piv < 0:
+            return 0
+        if piv != c:
+            M[c], M[piv] = M[piv], M[c]
+            d = p - d
+        rowc = M[c]
+        pv = rowc[c]
+        d = d * pv % p
+        if c + 1 == n:
+            break
+        ip = pow(pv, -1, p)
+        nz = [(j, rowc[j]) for j in range(c + 1, n) if rowc[j]]
+        if not nz:
+            continue
+        for r in range(c + 1, n):
+            rr = M[r]
+            fc = rr[c]
+            if fc:
+                f = fc * ip % p
+                for j, rcj in nz:
+                    rr[j] = (rr[j] - f * rcj) % p
+    return d % p
+
+
+def _det_bin(o, M):
+    n = len(M)
+    M = [row[:] for row in M]
+    exp, log, order = o.exp, o.log, o.order
+    log_d = 0
+    for c in range(n):
+        piv = -1
+        for r in range(c, n):
+            if M[r][c]:
+                piv = r
+                break
+        if piv < 0:
+            return 0
+        if piv != c:
+            M[c], M[piv] = M[piv], M[c]
+        rowc = M[c]
+        pv = rowc[c]
+        lpv = log[pv]
+        log_d += lpv
+        if log_d >= order:
+            log_d -= order
+        if c + 1 == n:
+            break
+        lip = order - lpv
+        nz = [(j, log[rowc[j]]) for j in range(c + 1, n) if rowc[j]]
+        if not nz:
+            continue
+        for r in range(c + 1, n):
+            rr = M[r]
+            fc = rr[c]
+            if fc:
+                lf = log[fc] + lip
+                if lf >= order:
+                    lf -= order
+                for j, lj in nz:
+                    rr[j] ^= exp[lf + lj]
+    return exp[log_d]
 
 
 def det(o, M):
     """Determinant by Gaussian elimination over the field (list of lists, modified copy)."""
+    if isinstance(o, PrimeOps):
+        return _det_prime(o.p, M)
+    if isinstance(o, BinOps):
+        return _det_bin(o, M)
     n = len(M)
     M = [row[:] for row in M]
     d = o.one
@@ -186,19 +303,10 @@ def det(o, M):
 def sylvester_det(o, f, g):
     """Resultant of formal-degree polynomials: f, g coefficient lists LOW -> HIGH of formal lengths df+1, dg+1."""
     df, dg = len(f) - 1, len(g) - 1
-    n = df + dg
     fh, gh = f[::-1], g[::-1]
-    M = []
-    for i in range(dg):
-        row = [o.zero] * n
-        for j, c in enumerate(fh):
-            row[i + j] = c
-        M.append(row)
-    for i in range(df):
-        row = [o.zero] * n
-        for j, c in enumerate(gh):
-            row[i + j] = c
-        M.append(row)
+    z = o.zero
+    M = [([z] * i) + fh + ([z] * (dg - 1 - i)) for i in range(dg)]
+    M.extend(([z] * i) + gh + ([z] * (df - 1 - i)) for i in range(df))
     return det(o, M)
 
 
@@ -213,43 +321,84 @@ class Summation:
     def __init__(self, curve, fast=True):
         self.c, self.o, self.fast = curve, curve.ops, fast
         self._pts = {}
+        self._lagrange = {}
 
     def points(self, count):
         if count not in self._pts:
             self._pts[count] = [self.o.const(i) for i in range(count)]
         return self._pts[count]
 
+    def _lagrange_basis(self, xs):
+        key = tuple(xs)
+        cached = self._lagrange.get(key)
+        if cached is not None:
+            return cached
+        o = self.o
+        d = len(xs)
+        # cols[i][t] = coeff of X^t in prod_{j != i} (X - xs[j]) / (xs[i] - xs[j])
+        cols = []
+        for i in range(d):
+            num = [o.one]
+            den = o.one
+            xi = xs[i]
+            for j in range(d):
+                if j == i:
+                    continue
+                xj = xs[j]
+                new = [o.zero] * (len(num) + 1)
+                for t, c in enumerate(num):
+                    new[t + 1] = o.add(new[t + 1], c)
+                    new[t] = o.sub(new[t], o.mul(xj, c))
+                num = new
+                den = o.mul(den, o.sub(xi, xj))
+            iden = o.inv(den)
+            cols.append([o.mul(iden, c) for c in num])
+        rows_by_t = [[cols[i][t] for i in range(d)] for t in range(d)]
+        if isinstance(o, BinOps):
+            log = o.log
+            bin_cols = [[(t, log[c]) for t, c in enumerate(cols[i]) if c] for i in range(d)]
+            cached = (rows_by_t, bin_cols)
+        else:
+            cached = (rows_by_t, None)
+        self._lagrange[key] = cached
+        return cached
+
     def poly_X(self, ys, split=None):
         """Coefficients LOW -> HIGH (formal length 2^(j-1) + 1, j = len(ys) >= 2) of S_{j+1}(ys, X)."""
         j = len(ys)
-        o = self.o
         if j == 2:
             A, B, C = self.c.s3_abc(*ys)
             return [C, B, A]
         d = 1 << (j - 1)
         xs = self.points(d + 1)
-        vals = [self.value(list(ys) + [x], split) for x in xs]
+        prefix = list(ys)
+        vals = [self.value(prefix + [x], split) for x in xs]
         return self.interpolate(xs, vals)
 
     def interpolate(self, xs, vals):
         o = self.o
         d = len(xs)
+        if isinstance(o, (PrimeOps, BinOps)):
+            rows_by_t, bin_cols = self._lagrange_basis(xs)
+            if isinstance(o, PrimeOps):
+                p = o.p
+                return [sum(v * c for v, c in zip(vals, row)) % p for row in rows_by_t]
+            exp, log = o.exp, o.log
+            out = [0] * d
+            for v, col in zip(vals, bin_cols):
+                if v:
+                    lv = log[v]
+                    for t, lc in col:
+                        out[t] ^= exp[lv + lc]
+            return out
+        rows_by_t, _ = self._lagrange_basis(xs)
         out = [o.zero] * d
-        for i in range(d):
-            num = [o.one]
-            den = o.one
-            for j in range(d):
-                if j == i:
-                    continue
-                new = [o.zero] * (len(num) + 1)
-                for t, c in enumerate(num):
-                    new[t + 1] = o.add(new[t + 1], c)
-                    new[t] = o.sub(new[t], o.mul(xs[j], c))
-                num = new
-                den = o.mul(den, o.sub(xs[i], xs[j]))
-            f = o.mul(vals[i], o.inv(den))
-            for t in range(d):
-                out[t] = o.add(out[t], o.mul(f, num[t]))
+        for t in range(d):
+            acc = o.zero
+            row = rows_by_t[t]
+            for i in range(d):
+                acc = o.add(acc, o.mul(vals[i], row[i]))
+            out[t] = acc
         return out
 
     def value(self, ys, split=None):
@@ -262,6 +411,12 @@ class Summation:
         if self.fast and n == 4 and j == 2:
             A, B, C = self.c.s3_abc(ys[0], ys[1])
             A2, B2, C2 = self.c.s3_abc(ys[2], ys[3])
+            if isinstance(o, PrimeOps):
+                p = o.p
+                u = A * C2 - A2 * C
+                v = A * B2 - A2 * B
+                w = B * C2 - B2 * C
+                return (u * u - v * w) % p
             m = o.mul
             u = o.sub(m(A, C2), m(A2, C))
             v = o.sub(m(A, B2), m(A2, B))
@@ -285,16 +440,77 @@ def binary_curve_ops(F, a, b):
 # ---------------------------------------------------------------------------
 
 
+def _sylvester_tables(S, domain, m, last, j):
+    """Precompute top/bottom Sylvester row blocks for all N^j prefixes and N^(m - j) suffixes over ``domain``."""
+    o = S.o
+    df = 1 << (j - 1)
+    dg = 1 << (m - j)
+    z = o.zero
+    top_tab = []
+    for xs_pref in product(domain, repeat=j):
+        fh = S.poly_X(xs_pref)[::-1]
+        top_tab.append([([z] * i) + fh + ([z] * (dg - 1 - i)) for i in range(dg)])
+    bot_tab = []
+    for xs_suff in product(domain, repeat=m - j):
+        gh = S.poly_X(list(xs_suff) + [last])[::-1]
+        bot_tab.append([([z] * i) + gh + ([z] * (df - 1 - i)) for i in range(df)])
+    return top_tab, bot_tab
+
+
 def prime_grid(E, t, m, k, split=None, fast=True):
     """Values of S_{m+1}(g0^e_1, ..., g0^e_m, t) on the grid, array of shape (N,)*m (axis i = block i)."""
     p = E.p
     g0, H = subgroup(p, k)
     N = 1 << k
+    tp = t % p
     S = Summation(prime_curve_ops(p, E.a, E.b), fast=fast)
+    n = m + 1
+    j = default_split(n) if split is None else split
+    if m == 2:
+        out = np.zeros((N, N), dtype=np.int64)
+        for i0, x0 in enumerate(H):
+            for i1, x1 in enumerate(H):
+                out[i0, i1] = S.c.s3_value(x0, x1, tp)
+        return out, g0
+    if fast and m == 3 and j == 2 and p < (1 << 31):
+        Hn = np.array(H, dtype=np.int64)
+        u = Hn[:, None]
+        v = Hn[None, :]
+        uv = u * v % p
+        A = (u - v) ** 2 % p
+        s = (u + v) % p
+        B = (-2 * (s * ((uv + (E.a % p)) % p) % p + 2 * (E.b % p))) % p
+        w = (uv - (E.a % p)) % p
+        C = (w * w - 4 * (E.b % p) * s) % p
+        uv2 = Hn * tp % p
+        A2 = (Hn - tp) ** 2 % p
+        s2 = (Hn + tp) % p
+        B2 = (-2 * (s2 * ((uv2 + (E.a % p)) % p) % p + 2 * (E.b % p))) % p
+        w2 = (uv2 - (E.a % p)) % p
+        C2 = (w2 * w2 - 4 * (E.b % p) * s2) % p
+        uu = (A[:, :, None] * C2[None, None, :] - C[:, :, None] * A2[None, None, :]) % p
+        vv = (A[:, :, None] * B2[None, None, :] - B[:, :, None] * A2[None, None, :]) % p
+        ww = (B[:, :, None] * C2[None, None, :] - C[:, :, None] * B2[None, None, :]) % p
+        return (uu * uu - vv * ww) % p, g0
+    if m >= 3 and 2 <= j <= m - 1 and not (fast and m == 3 and j == 2):
+        df = 1 << (j - 1)
+        dg = 1 << (m - j)
+        f_highs = [S.poly_X(xs_pref)[::-1] for xs_pref in product(H, repeat=j)]
+        g_highs = [S.poly_X(list(xs_suff) + [tp])[::-1] for xs_suff in product(H, repeat=m - j)]
+        native = _msum_accel.sylvester_grid_prime(p, df, dg, f_highs, g_highs)
+        if native is not None:
+            return native.reshape((N,) * m), g0
+        top_tab, bot_tab = _sylvester_tables(S, H, m, tp, j)
+        out = np.zeros((len(top_tab), len(bot_tab)), dtype=np.int64)
+        for ip, top in enumerate(top_tab):
+            row_out = out[ip]
+            for isuf, bot in enumerate(bot_tab):
+                row_out[isuf] = _det_prime(p, top + bot)
+        return out.reshape((N,) * m), g0
     out = np.zeros((N,) * m, dtype=np.int64)
     flat = out.reshape(-1)
     for idx, es in enumerate(product(range(N), repeat=m)):
-        flat[idx] = S.value([H[e] for e in es] + [t % p], split)
+        flat[idx] = S.value([H[e] for e in es] + [tp], split)
     return out, g0
 
 
@@ -321,12 +537,17 @@ def forward_dft(coef, p, g0, k):
 
 def coef_to_masks(coef, k):
     """{mask: c}: block i of the mask holds the binary digits of the exponent a_i (0 coefficients dropped)."""
-    m = coef.ndim
+    nz = np.nonzero(coef)
+    if len(nz[0]) == 0:
+        return {}
+    shifts = [i * k for i in range(coef.ndim)]
+    vals = coef[nz]
     out = {}
-    for idx, a in enumerate(product(range(1 << k), repeat=m)):
-        c = int(coef.reshape(-1)[idx])
-        if c:
-            out[sum(ai << (i * k) for i, ai in enumerate(a))] = c
+    for idx in range(len(vals)):
+        mask = 0
+        for ax, sh in enumerate(shifts):
+            mask |= int(nz[ax][idx]) << sh
+        out[mask] = int(vals[idx])
     return out
 
 
@@ -340,25 +561,36 @@ def prime_generator(E, t, m, k, split=None, fast=True):
 
 def prime_zero_set(grid, m, k):
     """Z as chain masks (E_1 | E_2 << k | ...), E_i the exponent of g0 in x_i."""
-    N = 1 << k
+    nz = np.nonzero(grid == 0)
+    if len(nz[0]) == 0:
+        return []
+    shifts = [i * k for i in range(m)]
     out = []
-    flat = grid.reshape(-1)
-    for idx, es in enumerate(product(range(N), repeat=m)):
-        if flat[idx] == 0:
-            out.append(sum(e << (i * k) for i, e in enumerate(es)))
+    for idx in range(len(nz[0])):
+        mask = 0
+        for ax, sh in enumerate(shifts):
+            mask |= int(nz[ax][idx]) << sh
+        out.append(mask)
     return out
 
 
 def nf_values_at(g, m, k, p, g0, masks_points):
     """Value of the normal form {mask: c} at chain points (given as masks of the exponent vectors)."""
     N = 1 << k
+    mask_n = N - 1
+    gpow = [1] * N
+    cur = 1
+    for s in range(1, N):
+        cur = cur * g0 % p
+        gpow[s] = cur
+    terms = [([((mask >> (i * k)) & mask_n) for i in range(m)], c) for mask, c in g.items()]
     vals = []
     for pt in masks_points:
-        E = [(pt >> (i * k)) & (N - 1) for i in range(m)]
+        E = [(pt >> (i * k)) & mask_n for i in range(m)]
         tot = 0
-        for mask, c in g.items():
-            s = sum(((mask >> (i * k)) & (N - 1)) * E[i] for i in range(m)) % N
-            tot += c * pow(g0, s, p)
+        for exps, c in terms:
+            s = sum(a * e for a, e in zip(exps, E)) & mask_n
+            tot += c * gpow[s]
         vals.append(tot % p)
     return vals
 
@@ -481,10 +713,8 @@ def make_prime_instance(p, m, k, seed, planted, a=None, b=None, label=''):
 # ---------------------------------------------------------------------------
 
 
-def binary_generator(E, basis, m, xR, split=None, fast=True, ops=None):
-    """(equations, truth) for S_{m+1}(x_1..x_m, xR), x_i in span(basis), Boolean variable index i*k + j.
-    equations: sorted list of sorted lists of monomial masks (one per nonzero coordinate), the canonical form of
-    ic_bounds_binary.m3_direct_system; truth: uint64 array of the 2^(mk) values."""
+def _eval_binary_truth(E, basis, m, xR, split=None, fast=True, ops=None):
+    """Evaluate S_{m+1}(x_1..x_m, xR) over V^m in little-endian Boolean mask order (block i at bits i*k..(i+1)*k)."""
     F = E.F
     k = len(basis)
     r = m * k
@@ -493,9 +723,77 @@ def binary_generator(E, basis, m, xR, split=None, fast=True, ops=None):
     V = I.span(basis)
     T = np.zeros(1 << r, dtype=np.uint64)
     msk = (1 << k) - 1
+    n = m + 1
+    j = default_split(n) if split is None else split
+    if fast and m == 3 and j == 2 and isinstance(ops, BinOps):
+        N = 1 << k
+        abc1 = [S.c.s3_abc(V[c & msk], V[(c >> k) & msk]) for c in range(1 << (2 * k))]
+        abc2 = [S.c.s3_abc(V[i2], xR) for i2 in range(N)]
+        exp_u32, log_u32 = ops._tables_u32()
+        native = _msum_accel.binary_m3_truth(ops.order, exp_u32, log_u32, abc1, abc2)
+        if native is not None:
+            return native
+        exp, log = ops.exp, ops.log
+        sh = 2 * k
+        for i2, (A2, B2, C2) in enumerate(abc2):
+            base = i2 << sh
+            lA2 = log[A2] if A2 else -1
+            lB2 = log[B2] if B2 else -1
+            lC2 = log[C2] if C2 else -1
+            for ip, (A, B, C) in enumerate(abc1):
+                u = (0 if (A == 0 or lC2 < 0) else exp[log[A] + lC2]) ^ (0 if (C == 0 or lA2 < 0) else exp[log[C] + lA2])
+                v = (0 if (A == 0 or lB2 < 0) else exp[log[A] + lB2]) ^ (0 if (B == 0 or lA2 < 0) else exp[log[B] + lA2])
+                w = (0 if (B == 0 or lC2 < 0) else exp[log[B] + lC2]) ^ (0 if (C == 0 or lB2 < 0) else exp[log[C] + lB2])
+                u2 = 0 if u == 0 else exp[log[u] << 1]
+                vw = 0 if (v == 0 or w == 0) else exp[log[v] + log[w]]
+                T[base | ip] = u2 ^ vw
+        return T
+    if m >= 3 and 2 <= j <= m - 1 and not (fast and m == 3 and j == 2):
+        df = 1 << (j - 1)
+        dg = 1 << (m - j)
+        z = ops.zero
+        n_pref = 1 << (j * k)
+        n_suff = 1 << ((m - j) * k)
+        f_highs = [
+            S.poly_X([V[(ip >> (i * k)) & msk] for i in range(j)])[::-1]
+            for ip in range(n_pref)
+        ]
+        g_highs = [
+            S.poly_X([V[(isuf >> (i * k)) & msk] for i in range(m - j)] + [xR])[::-1]
+            for isuf in range(n_suff)
+        ]
+        if isinstance(ops, BinOps):
+            exp_u32, log_u32 = ops._tables_u32()
+            native = _msum_accel.sylvester_grid_bin(ops.order, exp_u32, log_u32, df, dg, f_highs, g_highs)
+            if native is not None:
+                return native
+        top_tab = [[([z] * i) + fh + ([z] * (dg - 1 - i)) for i in range(dg)] for fh in f_highs]
+        bot_tab = [[([z] * i) + gh + ([z] * (df - 1 - i)) for i in range(df)] for gh in g_highs]
+        sh = j * k
+        if isinstance(ops, BinOps):
+            for isuf, bot in enumerate(bot_tab):
+                base = isuf << sh
+                for ip, top in enumerate(top_tab):
+                    T[base | ip] = _det_bin(ops, top + bot)
+        else:
+            for isuf, bot in enumerate(bot_tab):
+                base = isuf << sh
+                for ip, top in enumerate(top_tab):
+                    T[base | ip] = det(ops, top + bot)
+        return T
     for c in range(1 << r):
         xs = [V[(c >> (i * k)) & msk] for i in range(m)]
         T[c] = S.value(xs + [xR], split)
+    return T
+
+
+def binary_generator(E, basis, m, xR, split=None, fast=True, ops=None):
+    """(equations, truth) for S_{m+1}(x_1..x_m, xR), x_i in span(basis), Boolean variable index i*k + j.
+    equations: sorted list of sorted lists of monomial masks (one per nonzero coordinate), the canonical form of
+    ic_bounds_binary.m3_direct_system; truth: uint64 array of the 2^(mk) values."""
+    F = E.F
+    r = m * len(basis)
+    T = _eval_binary_truth(E, basis, m, xR, split=split, fast=fast, ops=ops)
     truth = T.copy()
     for i in range(r):
         T = T.reshape(-1, 2, 1 << i)
@@ -721,15 +1019,8 @@ def binary_ladder(equations, r, points, *, cap=None, engine='py', max_columns=70
 def binary_degree_and_zeros(E, basis, m, xR, split=None, fast=True):
     """(input degree d_in, |Z|, number of monomials over all coordinates) of the direct binary system, without building the equation lists
     (large r): same evaluation and Moebius transform as binary_generator.  Added after the predictions freeze (new function, no change of the others)."""
-    F = E.F
-    k = len(basis)
-    r = m * k
-    S_ = Summation(Curve(BinOps(F), 'binary', E.a, E.b), fast=fast)
-    V = I.span(basis)
-    T = np.zeros(1 << r, dtype=np.uint64)
-    msk = (1 << k) - 1
-    for c in range(1 << r):
-        T[c] = S_.value([V[(c >> (i * k)) & msk] for i in range(m)] + [xR], split)
+    r = m * len(basis)
+    T = _eval_binary_truth(E, basis, m, xR, split=split, fast=fast)
     zeros = int(np.count_nonzero(T == 0))
     for i in range(r):
         T = T.reshape(-1, 2, 1 << i)
