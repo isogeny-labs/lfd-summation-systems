@@ -3,8 +3,10 @@ name: ci
 on:
   push:
     branches: [main]
+    paths-ignore: ['docs/**', '**.md']
   pull_request:
     branches: [main]
+    paths-ignore: ['docs/**', '**.md']
   merge_group:
   workflow_dispatch:
 
@@ -544,7 +546,7 @@ jobs:
 
   lean:
     name: Lean build and axiom audit
-    if: ${{ ((github.event_name != 'pull_request' && github.event_name != 'pull_request_target') || github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ github.event_name != 'pull_request' && github.event_name != 'pull_request_target' }}
     runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 300
     defaults:
