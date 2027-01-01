@@ -354,6 +354,17 @@ pub struct SymmClosure {
     pub rounds: u64,
     pub requeued: u64,
     pub requeue_muladds: u64,
+    /// Bytes of coefficient payload the batched loop holds in flight, the
+    /// largest any single batch reached: the lifted row copies, the formed
+    /// projections waiting to be inserted, and (with the round scheme) the
+    /// candidates a block still has pending, summed over blocks. These are
+    /// the allocations peak RSS carries on top of the stored echelons and
+    /// the space, so they are what `SymmOptions::batch` actually buys and
+    /// costs. Payload only: `Vec` headers and allocator slack are not
+    /// counted, so each is a floor on the real cost, not a bound.
+    pub copies_bytes_peak: u64,
+    pub formed_bytes_peak: u64,
+    pub pending_bytes_peak: u64,
 }
 
 // ── permutations of the m blocks ────────────────────────────────────────
@@ -1037,6 +1048,9 @@ fn insert_row(
 #[derive(Default)]
 struct BlockOut {
     muladds: u64,
+    /// Largest coefficient payload this block's pending candidates reached
+    /// over the batch's rounds (`Cand` payload only).
+    pending_bytes_peak: u64,
     inserted: u64,
     /// (position in the batch's serial order, row index in the echelon)
     made: Vec<(u32, u32)>,
@@ -1057,6 +1071,8 @@ fn insert_block_serial(
     let ncol = sp.col_orbit[block].len();
     let mut acc = vec![0u64; ncol];
     let mut o = BlockOut { rounds: 1, ..BlockOut::default() };
+    // The serial chain holds the whole list, then one row at a time in `acc`.
+    o.pending_bytes_peak = list.iter().map(|(_, r)| (r.len() * 8) as u64).sum();
     for (gi, row) in list {
         let mut from = ncol;
         for &(c, x) in &row {
@@ -1095,6 +1111,17 @@ enum Cand {
 }
 
 impl Cand {
+    /// Coefficient payload in bytes: a sparse entry is `(u32, u32)`, a dense
+    /// word is `u32`. `Vec` headers are not counted.
+    fn bytes(&self) -> u64 {
+        match self {
+            Cand::Sparse(row) => (row.len() * 8) as u64,
+            Cand::Reduced(_, data) => match data {
+                RowS::Sparse(r) => (r.len() * 8) as u64,
+                RowS::Dense { v, .. } => (v.len() * 4) as u64,
+            },
+        }
+    }
     /// Load into the (clean) dense accumulator; return the first column that
     /// can be non-zero.
     fn load(&self, acc: &mut [u64]) -> usize {
@@ -1168,6 +1195,8 @@ fn insert_block_rounds(
     while !pending.is_empty() {
         let first = o.rounds == 0;
         o.rounds += 1;
+        let held: u64 = pending.iter().map(|(_, c)| c.bytes()).sum();
+        o.pending_bytes_peak = o.pending_bytes_peak.max(held);
         let frozen: &Ech = e;
         // One private accumulator per rayon job, reused across its items;
         // `reduce` leaves it clean (we zero the tail it returns dirty).
@@ -1255,6 +1284,8 @@ fn insert_batch(
         })
         .collect();
     let mut merged: Vec<(u32, u16, u32)> = Vec::new();
+    let pending_now: u64 = done.iter().map(|o| o.pending_bytes_peak).sum();
+    out.pending_bytes_peak = out.pending_bytes_peak.max(pending_now);
     for (block, o) in done.into_iter().enumerate() {
         out.muladds += o.muladds;
         out.inserted += o.inserted;
@@ -1371,6 +1402,55 @@ fn mint_witness_covers(
             }
             buf.clear_buckets();
         }
+    }
+}
+
+/// The column structure of a cell, without running its closure.
+///
+/// `Space::build` is the only expensive step here, and it is linear in the
+/// monomial count, so this answers for cells whose closure cannot be run at
+/// all. It is what a sizing projection needs: the per-block column counts,
+/// the irrep dimensions `d_λ`, and how the columns of each block fall by
+/// degree. It allocates the space and drops it, so its own peak is the
+/// space's, not a run's.
+#[derive(Clone, Debug, Default)]
+pub struct SymmSpaceCensus {
+    pub m: usize,
+    pub t: usize,
+    pub c: u32,
+    /// Monomials of `M_{<=c}`, i.e. columns before the isotypic split.
+    pub cols: u64,
+    pub block_name: Vec<String>,
+    /// `d_lambda`: how much one stored row of the block contributes to `dim V`.
+    pub block_dim: Vec<u64>,
+    pub block_cols: Vec<u64>,
+    /// `cols_by_deg[b][d]`: columns of block `b` whose degree is `d`.
+    pub cols_by_deg: Vec<Vec<u64>>,
+}
+
+/// Build a cell's space and report its column structure, running no closure.
+pub fn symm_space_census(ring: &HkyRing, c: u32, t: usize, m: usize) -> SymmSpaceCensus {
+    assert!(m >= 2, "symm: need at least two blocks");
+    assert_eq!(ring.n_tower(), m * t, "symm: ring must have m blocks of t");
+    let sp = Space::build(ring, m, t, c);
+    let cols_by_deg = (0..sp.nblk)
+        .map(|b| {
+            let mut h = vec![0u64; c as usize + 1];
+            for &d in &sp.col_deg[b] {
+                h[d as usize] += 1;
+            }
+            h
+        })
+        .collect();
+    SymmSpaceCensus {
+        m,
+        t,
+        c,
+        cols: sp.monos.len() as u64,
+        block_name: sp.names.clone(),
+        block_dim: sp.dim.clone(),
+        block_cols: (0..sp.nblk).map(|b| sp.col_orbit[b].len() as u64).collect(),
+        cols_by_deg,
     }
 }
 
@@ -1580,6 +1660,11 @@ fn closure_symm_in_pool(
                 }
             }
         }
+        let copies_bytes: u64 = copies
+            .iter()
+            .map(|cs| cs.iter().map(|(_, mv)| (mv.len() * 8) as u64).sum::<u64>())
+            .sum();
+        out.copies_bytes_peak = out.copies_bytes_peak.max(copies_bytes);
         let formed: Vec<Vec<(usize, Vec<(u32, u32)>)>> = tasks
             .par_iter()
             .with_max_len(1)
@@ -1611,6 +1696,11 @@ fn closure_symm_in_pool(
                 })
             })
             .collect();
+        let formed_bytes: u64 = formed
+            .iter()
+            .map(|rs| rs.iter().map(|(_, r)| (r.len() * 8) as u64).sum::<u64>())
+            .sum();
+        out.formed_bytes_peak = out.formed_bytes_peak.max(formed_bytes);
         // Serial order of the batch's rows; the insert chains then run one
         // per block, in parallel (`insert_batch`).
         let mut by_block: Vec<Vec<(u32, Vec<(u32, u32)>)>> =
@@ -2119,6 +2209,18 @@ mod tests {
                             base.requeue_muladds, x.requeue_muladds,
                             "requeue_muladds {at}"
                         );
+                        assert_eq!(
+                            base.copies_bytes_peak, x.copies_bytes_peak,
+                            "copies_bytes_peak {at}"
+                        );
+                        assert_eq!(
+                            base.formed_bytes_peak, x.formed_bytes_peak,
+                            "formed_bytes_peak {at}"
+                        );
+                        assert_eq!(
+                            base.pending_bytes_peak, x.pending_bytes_peak,
+                            "pending_bytes_peak {at}"
+                        );
                     }
                 }
                 // The batch size never moves the space. With `par_reduce`
@@ -2198,6 +2300,38 @@ mod tests {
             }
         }
         assert!(requeued > 0, "the round scheme must actually collide somewhere");
+    }
+
+    /// The census must agree with a real run, or a projection built on it
+    /// is describing a different cell.
+    #[test]
+    fn the_space_census_agrees_with_a_run() {
+        for (m, t, c) in [(3usize, 3usize, 4u32), (3, 3, 5), (4, 2, 4), (3, 4, 4)] {
+            let ring = HkyRing::new(P, kummer_rules(t, m), 0);
+            let g = symmetric_gen(&ring, m, t, c);
+            let run = closure_symm(
+                &ring,
+                std::slice::from_ref(&g),
+                c,
+                t,
+                m,
+                &SymmOptions::default(),
+            );
+            let cen = symm_space_census(&ring, c, t, m);
+            let at = format!("m={m} t={t} c={c}");
+            assert_eq!(run.cols, cen.cols, "cols {at}");
+            assert_eq!(run.block_cols, cen.block_cols, "block_cols {at}");
+            assert_eq!(run.block_dim, cen.block_dim, "block_dim {at}");
+            assert_eq!(run.block_name, cen.block_name, "block_name {at}");
+            // Every column of a block falls in exactly one degree class.
+            for (b, h) in cen.cols_by_deg.iter().enumerate() {
+                assert_eq!(
+                    h.iter().sum::<u64>(),
+                    cen.block_cols[b],
+                    "cols_by_deg sums to block_cols, block {b}, {at}"
+                );
+            }
+        }
     }
 
     fn skip_opts(order: u8, witness: u8, fault: u8) -> SymmOptions {
